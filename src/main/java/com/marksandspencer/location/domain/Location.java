@@ -18,13 +18,13 @@ import javax.xml.bind.annotation.XmlType;
 		"name",
 		"type",
 		"postcode"
-})
+		})
 @XmlType(propOrder = {
 		"locationId",
 		"name",
 		"type",
 		"postcode"
-})
+		})
 @XmlRootElement(name = "location")
 // This is the annotation for MongoDB
 @Document(collection = "Location")

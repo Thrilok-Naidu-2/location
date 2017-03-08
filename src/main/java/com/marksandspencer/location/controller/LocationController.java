@@ -95,7 +95,7 @@ public class LocationController {
 		final MessageResponse msg = new MessageResponse();
 		if (mockConfig.getData()) {
 			msg.setMessage("You are mocking the data!");
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.NO_CONTENT);
+			return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
 		}
 		try {
 			final ProcessingReport report = getJsonValidationReport(location, LocationService.class.getResource("/contract/raml/post-locations-locationId.schema.json"));
@@ -103,8 +103,8 @@ public class LocationController {
 				if (locationService.existsByLocationId(locationId)) {
 					location.setLocationId(locationService.getLocationById(locationId).getLocationId());
 					locationService.updateLocation(location);
-					msg.setMessage("Location updated");
-					return new ResponseEntity<MessageResponse>(msg, HttpStatus.NO_CONTENT);
+					msg.setMessage("Successfully updated Location");
+					return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
 				} else {
 					msg.setMessage("Unable to find the given Location Id:" + locationId);
 					return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
@@ -124,12 +124,12 @@ public class LocationController {
 		final MessageResponse msg = new MessageResponse();
 		if (mockConfig.getData()) {
 			msg.setMessage("You are mocking the data!");
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.NO_CONTENT);
+			return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
 		}
 		if (locationService.existsByLocationId(locationId)) {
 			locationService.deleteByLocationId(locationId);
-			msg.setMessage("Service has been deleted");
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.NO_CONTENT);
+			msg.setMessage("Service has been successfully deleted");
+			return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
 		} else {
 			msg.setMessage("Unable to find the given Location Id for deletion:" + locationId);
 			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);

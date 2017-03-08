@@ -15,12 +15,12 @@ import javax.xml.bind.annotation.XmlType;
 		"locationId",
 		"name",
 		"type"
-})
+		})
 @XmlType(propOrder = {
 		"locationId",
 		"name",
 		"type"
-})
+		})
 @JsonRootName(value = "listing")
 //@XmlRootElement(name = "listing")
 public class LocationListing {

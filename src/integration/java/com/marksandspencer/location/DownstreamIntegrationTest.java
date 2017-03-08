@@ -6,7 +6,7 @@ import com.fasterxml.jackson.databind.node.TextNode;
 import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.location.configuration.LocationConfig;
 import com.marksandspencer.location.configuration.SecurityConfig;
-import com.marksandspencer.location.domain.RegisteredService;
+import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.repository.LocationRepository;
 import io.restassured.RestAssured;
@@ -57,13 +57,13 @@ public class DownstreamIntegrationTest {
 
 	private String path;
 
-	private List<RegisteredService> initialData;
+	private List<Location> initialData;
 
-	private List<RegisteredService> newlyCreatedRegisteredServices;
+	private List<Location> newlyCreatedLocations;
 
-	private RegisteredService testService = buildTestService();
+	private Location testService = buildTestService();
 
-	private RegisteredService buildTestService() {
+	private Location buildTestService() {
 		return LocationFactory.getLocation();
 	}
 
@@ -75,111 +75,91 @@ public class DownstreamIntegrationTest {
 	 */
 	@Before
 	public void setup() {
-		path = locationConfig.getEndpoint() + ":" + port + "/api/location/";
+		path = locationConfig.getEndpoint() + ":" + port + "/api/locations/";
 		final SecurityConfig.User user = securityConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
-		newlyCreatedRegisteredServices = new ArrayList<RegisteredService>();
+		newlyCreatedLocations = new ArrayList<Location>();
 
 		initialData = locationRepository.findAll();
 		locationRepository.save(testService);
-		newlyCreatedRegisteredServices.add(testService);
+		newlyCreatedLocations.add(testService);
 	}
 
 	@After
 	public void tearDown() {
-		if (newlyCreatedRegisteredServices != null && newlyCreatedRegisteredServices.size() > 0) {
-			locationRepository.delete(newlyCreatedRegisteredServices);
+		if (newlyCreatedLocations != null && newlyCreatedLocations.size() > 0) {
+			locationRepository.delete(newlyCreatedLocations);
 		}
 	}
 
 	@Test
-	public void getsRegisteredServices() {
+	public void getsLocations() {
 		given().config(relaxedValidationConfig).get(path + V1 + "listing")
 				.then()
 				.statusCode(200)
-				.body("location.listing.size()", equalTo(initialData.size() + 1));
+				.body("locations.listing.size()", equalTo(initialData.size() + 1));
 	}
 
 	@Test
-	public void getsRegisteredServiceByName() {
-		given().config(relaxedValidationConfig).get(path + V1 + testService.getName())
+	public void getsLocationByName() {
+		given().config(relaxedValidationConfig).get(path + V1 + testService.getLocationId())
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/get-locations-locationId.schema.json"));
 	}
 
 	@Test
-	public void putRegisteredServiceSuccess() {
+	public void putLocationSuccess() {
 		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile("put-locations-locationId-200.example.json");
-		final String mockedServiceName = "abcdaddta";
-		objectNode.set("name", new TextNode(mockedServiceName));
+		final String mockedLocationId = "1546234";
+		objectNode.set("locationId", new TextNode(mockedLocationId));
 
-		final String resourceLocation = given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON)
-				                              .when().put(path + "v1")
-				                              .then().assertThat().statusCode(HttpStatus.SC_CREATED)
-				                              .extract().header("Location");
+		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON)
+				.when().put(path + V1 + mockedLocationId)
+				.then().assertThat().statusCode(HttpStatus.SC_CREATED);
 
-
-		final RegisteredService createdRegisteredService = locationRepository.findByLocationId(mockedServiceName);
-		if (createdRegisteredService != null) {
-			newlyCreatedRegisteredServices.add(createdRegisteredService);
+		final Location createdLocation = locationRepository.findByLocationId(mockedLocationId);
+		if (createdLocation != null) {
+			newlyCreatedLocations.add(createdLocation);
 		}
 
-		given().config(relaxedValidationConfig).get(path  + V1 + mockedServiceName)
+		given().config(relaxedValidationConfig).get(path  + V1 + mockedLocationId)
 				.then().statusCode(200).body(matchesJsonSchemaInClasspath("contract/raml/get-locations-locationId.schema.json"));
 	}
 
 	@Test
-	public void putRegisteredServiceInvalidProvidersReturningError() {
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile("put-locations-locationId-200.example.json");
-		objectNode.putNull("providers");
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON)
-				.when().put(path + V1)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-	}
-
-	@Test
-	public void putRegisteredServiceForExistingResourceReturningError() {
+	public void putLocationForExistingResourceReturningError() {
 		given().config(relaxedValidationConfig).body(testService).contentType(ContentType.JSON)
-				.when().put(path + V1)
+				.when().put(path + V1 + testService.getLocationId())
 				.then().assertThat().statusCode(HttpStatus.SC_BAD_REQUEST);
 	}
 
 	@Test
-	public void postRegisteredServiceSuccess() {
-		final String mockedDescription = "MOCKED";
-		testService.setDescription("MOCKED");
+	public void postLocationSuccess() {
+		final String mockedPostcode = "MOCKED";
+		testService.setPostcode("MOCKED");
 		given().config(relaxedValidationConfig).body(testService).contentType(ContentType.JSON)
-				.when().post(path + V1 + testService.getName())
-				.then().assertThat().statusCode(HttpStatus.SC_NO_CONTENT);
+				.when().post(path + V1 + testService.getLocationId())
+				.then().assertThat().statusCode(HttpStatus.SC_OK);
 
-		final String descriptionFromDb = locationRepository.findByLocationId(testService.getName()).getDescription();
-		assertEquals("The new value given in the post body is not updated in the database", mockedDescription, descriptionFromDb);
+		final String postcodeFromDb = locationRepository.findByLocationId(testService.getLocationId()).getPostcode();
+		assertEquals("The new value given in the post body is not updated in the database", mockedPostcode, postcodeFromDb);
 	}
 
 	@Test
-	public void postRegisteredServiceInvalidRequestReturningError() {
-		testService.setConsumers(null);
-		given().config(relaxedValidationConfig).body(testService).contentType(ContentType.JSON)
-				.when().post(path + V1 + testService.getName())
-				.then().assertThat().statusCode(HttpStatus.SC_BAD_REQUEST);
-	}
-
-	@Test
-	public void deleteRegisteredServiceSuccess() {
+	public void deleteLocationSuccess() {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.when().delete(path + V1 + testService.getName())
-				.then().assertThat().statusCode(HttpStatus.SC_NO_CONTENT);
+				.when().delete(path + V1 + testService.getLocationId())
+				.then().assertThat().statusCode(HttpStatus.SC_OK);
 
-		newlyCreatedRegisteredServices.remove(testService);
+		newlyCreatedLocations.remove(testService);
 	}
 
 	@Test
-	public void deleteRegisteredServiceResourceDoesNotExists() {
-		final String nonExistingResourceName = "dummy12dataxxx12";
+	public void deleteLocationResourceDoesNotExists() {
+		final String nonExistingResourceId = "9966775533";
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.when().delete(path + V1 + nonExistingResourceName)
+				.when().delete(path + V1 + nonExistingResourceId)
 				.then().assertThat().statusCode(HttpStatus.SC_BAD_REQUEST);
 	}
 

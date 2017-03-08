@@ -100,7 +100,7 @@ traits: !include common-traits.yaml
         schema: !include post-locations-locationId.schema.xsd
         example: !include post-locations-locationId-200.example.xml
     responses:
-      204:
+      200:
         description: Successful edit of location
         body: 
           application/json:
@@ -116,7 +116,7 @@ traits: !include common-traits.yaml
     securedBy: basic
     is: [with-common-error-responses-json,with-common-error-responses-xml]
     responses:
-      204:
+      200:
         description: Successful deletion of location
         body: 
           application/json:

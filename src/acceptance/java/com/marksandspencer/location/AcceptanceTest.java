@@ -6,7 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.TextNode;
 import com.github.fge.jackson.JsonLoader;
-import com.marksandspencer.location.domain.RegisteredService;
+import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.service.LocationService;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -24,8 +24,8 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.io.IOException;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.core.IsEqual.equalTo;
-import static org.hamcrest.core.StringEndsWith.endsWith;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.never;
@@ -52,51 +52,52 @@ public class AcceptanceTest {
 
 	private String baseUrl = "https://localhost:";
 
-	private String registryServiceUri = "/api/location/v1/";
+	private String registryServiceUri = "/api/locations/v1/";
 
 	@MockBean
 	private LocationService mockLocationService;
 
-	private final String mockName = "Registry Service Test";
+	private final String mockLocationId = "1234";
 
-	private final String mockedRegistryNameForPut = "mockedregistryforput";
+	private final String mockedLocationIdForPut = "11111";
 
-	private final String mockedRegistryNameForPost = "58a464f008525e208894e265";
+	private final String mockedLocationIdForPost = "222222";
 
-	private final String mockedRegistryNameForDelete = "mockedRegistryNameDelete";
+	private final String mockedLocationIdForDelete = "333333";
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 
 	@Test
 	public void returns200() {
-		final String path = baseUrl + port + registryServiceUri + "test";
-		when(mockLocationService.getLocationById("test")).thenReturn(makeMockService());
+		final String path = baseUrl + port + registryServiceUri + mockLocationId;
+		when(mockLocationService.getLocationById(mockLocationId)).thenReturn(makeMockLocation());
 
-		given().config(relaxedValidationConfig).get(path).then().statusCode(200).body("name", equalTo(mockName));
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("locationId", equalTo(mockLocationId));
 	}
 
 	@Test
-	public void putNewRegistrySuccess() {
-		final String path = baseUrl + port + registryServiceUri;
+	public void putNewLocationSuccess() {
+		final String path = baseUrl + port + registryServiceUri + mockedLocationIdForPut;
 		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
-		objectNode.set("name", new TextNode(mockedRegistryNameForPut));
-		when(mockLocationService.addLocation(any())).thenReturn(new RegisteredService());
+		objectNode.set("locationId", new TextNode(mockedLocationIdForPut));
+		when(mockLocationService.addLocation(any())).thenReturn(new Location());
 		when(mockLocationService.existsByLocationId(any())).thenReturn(false);
 
 		given().config(relaxedValidationConfig)
 				.body(objectNode).contentType(ContentType.JSON).when().put(path)
-				.then().assertThat().header("Location", endsWith(("/api/location/v1/") + mockedRegistryNameForPut)).statusCode(HttpStatus.SC_CREATED);
+				.then().statusCode(HttpStatus.SC_CREATED).body("message", containsString("Success"));
 
 		verify(mockLocationService, times(1)).addLocation(any());
 	}
 
 	@Test
-	public void putNewRegistryWithNullName() {
-		final String path = baseUrl + port + registryServiceUri;
+	public void putNewLocationWithNullLocationId() {
+		final String path = baseUrl + port + registryServiceUri + mockedLocationIdForPut;
 		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
-		objectNode.putNull("name");
-		when(mockLocationService.addLocation(any())).thenReturn(new RegisteredService());
+		objectNode.putNull("locationId");
+		when(mockLocationService.addLocation(any())).thenReturn(new Location());
 		when(mockLocationService.existsByLocationId(any())).thenReturn(false);
 
 		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when().put(path)
@@ -105,36 +106,10 @@ public class AcceptanceTest {
 	}
 
 	@Test
-	public void putNewRegistryWithNullConsumers() {
-		final String path = baseUrl + port + registryServiceUri;
+	public void putNewLocationDuplicateResource() {
+		final String path = baseUrl + port + registryServiceUri + mockedLocationIdForPut;
 		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
-		objectNode.putNull("consumers");
-		when(mockLocationService.addLocation(any())).thenReturn(new RegisteredService());
-		when(mockLocationService.existsByLocationId(any())).thenReturn(false);
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when().put(path)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-		verify(mockLocationService, never()).addLocation(any());
-	}
-
-	@Test
-	public void putNewRegistryWithInvalidStatus() {
-		final String path = baseUrl + port + registryServiceUri;
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
-		objectNode.set("state", new TextNode("Others"));
-		when(mockLocationService.addLocation(any())).thenReturn(new RegisteredService());
-		when(mockLocationService.existsByLocationId(any())).thenReturn(false);
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when().put(path)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-		verify(mockLocationService, never()).addLocation(any());
-	}
-
-	@Test
-	public void putNewRegistryDuplicateResource() {
-		final String path = baseUrl + port + registryServiceUri;
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
-		when(mockLocationService.addLocation(any())).thenReturn(new RegisteredService());
+		when(mockLocationService.addLocation(any())).thenReturn(new Location());
 		when(mockLocationService.existsByLocationId(any())).thenReturn(true);
 
 		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when().put(path)
@@ -143,26 +118,24 @@ public class AcceptanceTest {
 	}
 
 	@Test
-	public void postRegistrySuccess() {
-		final String path =  baseUrl + port + registryServiceUri + mockedRegistryNameForPost;
-		final RegisteredService mockedRegisteredService = mockForPostRegistrySuccess();
-		final String mockRegistryId = "mockedforpostregistrysuccess";
-		mockedRegisteredService.setId(mockRegistryId);
+	public void postLocationSuccess() {
+		final String path =  baseUrl + port + registryServiceUri + mockedLocationIdForPost;
+		final Location mockedLocation = mockForPostLocationSuccess();
+		mockedLocation.setLocationId(mockedLocationIdForPost);
 		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
-		objectNode.set("name", new TextNode(mockedRegistryNameForPost));
+		objectNode.set("locationId", new TextNode(mockedLocationIdForPost));
 		when(mockLocationService.existsByLocationId(any())).thenReturn(true);
-		when(mockLocationService.getLocationById(mockedRegistryNameForPost)).thenReturn(mockedRegisteredService);
-		when(mockLocationService.updateLocation(any())).thenReturn(mockedRegisteredService);
+		when(mockLocationService.getLocationById(mockedLocationIdForPost)).thenReturn(mockedLocation);
+		when(mockLocationService.updateLocation(any())).thenReturn(mockedLocation);
 
 		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON)
 				.when().post(path)
-				.then()//.assertThat().body(matchesJsonSchemaInClasspath(POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON))
-				.statusCode(HttpStatus.SC_NO_CONTENT);
+				.then().statusCode(HttpStatus.SC_OK).body("message", containsString("Success"));
 	}
 
 	@Test
-	public void postRegistryWhenResourceDoesNotExist() {
-		final String path =  baseUrl + port + registryServiceUri + mockedRegistryNameForPost;
+	public void postLocationWhenResourceDoesNotExist() {
+		final String path =  baseUrl + port + registryServiceUri + mockedLocationIdForPost;
 		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
 		when(mockLocationService.existsByLocationId(any())).thenReturn(false);
 
@@ -173,43 +146,43 @@ public class AcceptanceTest {
 	}
 
 	@Test
-	public void deleteRegistrySuccess() {
-		final String path =  baseUrl + port + registryServiceUri  + mockedRegistryNameForDelete;
-		when(mockLocationService.existsByLocationId(mockedRegistryNameForDelete)).thenReturn(true);
-		doNothing().when(mockLocationService).deleteByLocationId(mockedRegistryNameForDelete);
+	public void deleteLocationSuccess() {
+		final String path =  baseUrl + port + registryServiceUri  + mockedLocationIdForDelete;
+		when(mockLocationService.existsByLocationId(mockedLocationIdForDelete)).thenReturn(true);
+		doNothing().when(mockLocationService).deleteByLocationId(mockedLocationIdForDelete);
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON).when().delete(path)
-				.then().statusCode(HttpStatus.SC_NO_CONTENT);
-		verify(mockLocationService, times(1)).deleteByLocationId(mockedRegistryNameForDelete);
+				.then().statusCode(HttpStatus.SC_OK).body("message", containsString("success"));
+		verify(mockLocationService, times(1)).deleteByLocationId(mockedLocationIdForDelete);
 	}
 
 	@Test
-	public void deleteRegistryWhenResourceDoesNotExist() {
-		final String path =  baseUrl + port + registryServiceUri + mockedRegistryNameForDelete;
+	public void deleteLocationWhenResourceDoesNotExist() {
+		final String path =  baseUrl + port + registryServiceUri + mockedLocationIdForDelete;
 
-		when(mockLocationService.existsByLocationId(mockedRegistryNameForDelete)).thenReturn(false);
+		when(mockLocationService.existsByLocationId(mockedLocationIdForDelete)).thenReturn(false);
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON).when().delete(path)
 				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-		verify(mockLocationService, never()).deleteByLocationId(mockedRegistryNameForDelete);
+		verify(mockLocationService, never()).deleteByLocationId(mockedLocationIdForDelete);
 	}
 
-	private RegisteredService makeMockService() {
-		final RegisteredService mockService = new RegisteredService();
-		mockService.setName(mockName);
-		return mockService;
+	private Location makeMockLocation() {
+		final Location mockLocation = new Location();
+		mockLocation.setLocationId(mockLocationId);
+		return mockLocation;
 	}
 
-	private RegisteredService mockForPostRegistrySuccess() {
-		RegisteredService registeredService = null;
+	private Location mockForPostLocationSuccess() {
+		Location location = null;
 		final ObjectMapper mapper = new ObjectMapper();
 		try {
-			registeredService = mapper.readValue(this.getClass().getResource("/" + PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON), RegisteredService.class);
+			location = mapper.readValue(this.getClass().getResource("/" + POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON), Location.class);
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
 
-		return registeredService;
+		return location;
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {

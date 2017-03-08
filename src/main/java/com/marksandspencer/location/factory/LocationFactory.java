@@ -67,7 +67,7 @@ public class LocationFactory {
 		// TODO
 		service.setName(registeredServiceForm.getName());
 		service.setType("Store");
-		service.setPostcode("");//setDescription(registeredServiceForm.getDescription());
+		service.setPostcode(""); //setDescription(registeredServiceForm.getDescription());
 
 		return service;
 	}

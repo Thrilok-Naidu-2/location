@@ -141,7 +141,7 @@ public class LocationControllerTest {
 		given().standaloneSetup(new LocationController(mockLocationService, mockConfig)).contentType(ContentType.JSON)
                 .body(location)
 				.when().post(LOCATION_PATH + mockedLocationId)
-				.then().statusCode(HttpStatus.SC_NO_CONTENT);
+				.then().statusCode(HttpStatus.SC_OK);
 		verify(mockLocationService, times(1)).updateLocation(any());
 	}
 
@@ -176,7 +176,7 @@ public class LocationControllerTest {
 		given().standaloneSetup(new LocationController(mockLocationService, mockConfig)).contentType(ContentType.JSON)
                 .body(location)
 				.when().delete(LOCATION_PATH + mockedLocationId)
-				.then().statusCode(HttpStatus.SC_NO_CONTENT);
+				.then().statusCode(HttpStatus.SC_OK);
 		verify(mockLocationService, times(1)).deleteByLocationId(any());
 	}
 

@@ -54,7 +54,7 @@ public class ExceptionControllerTest {
     @Test()
     public void throwsUnauthorisedJson() {
 		RestAssured.authentication = basic("wrong", "wrong");
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/location/v1/listing")
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/locations/v1/listing")
                 .then()
                 .statusCode(HttpStatus.UNAUTHORIZED.value())
                 .body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"));
@@ -63,7 +63,7 @@ public class ExceptionControllerTest {
     @Test()
     public void throwsUnauthorisedXml() {
 		RestAssured.authentication = basic("wrong", "wrong");
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).get(path + "/location/v1/listing")
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).get(path + "/locations/v1/listing")
                 .then()
                 .statusCode(HttpStatus.UNAUTHORIZED.value())
                 .body(matchesXsdInClasspath("contract/raml/common-error-response.schema.xsd"));
@@ -87,20 +87,20 @@ public class ExceptionControllerTest {
 
     @Test
     public void testNoMethodTypeJson() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).patch(path + "/location/v1/listing")
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).patch(path + "/locations/v1/locId")
                 .then()
                 .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
                 .body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"))
-                .header("Allow", allOf(containsString("POST"), containsString("DELETE"), containsString("GET")));
+                .header("Allow", allOf(containsString("POST"), containsString("DELETE"), containsString("PUT"), containsString("GET")));
     }
 
     @Test
     public void testNoMethodTypeXml() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).patch(path + "/location/v1/listing")
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).patch(path + "/locations/v1/locId")
                 .then()
                 .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
                 .body(matchesXsdInClasspath("contract/raml/common-error-response.schema.xsd"))
-                .header("Allow", allOf(containsString("POST"), containsString("DELETE"), containsString("GET")));
+                .header("Allow", allOf(containsString("POST"), containsString("DELETE"), containsString("PUT"), containsString("GET")));
     }
 
 }
