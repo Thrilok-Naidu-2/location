@@ -1,0 +1,8 @@
+GIT_REPO: git@github.com:DigitalInnovation/location-service.git
+SLACK_HOOK: https://hooks.slack.com/services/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
+SPRING_PROFILE: prod
+GIT_PROJECT: DigitalInnovation/location-service
+DOCKER_REGISTRY_URL: location.pulp.devops.mnscorp.net
+CONCOURSE_JAVA_DOCKER_IMAGE_NAME: build-infra/build-using-java-docker
+DOCKER_REGISTRY_USERNAME: admin
+DOCKER_HOST: tcp://54.171.114.54:2375
