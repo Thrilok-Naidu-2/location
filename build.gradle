@@ -15,7 +15,7 @@ apply plugin: "com.bmuschko.docker-java-application"
 group = "services"
 mainClassName = "com.marksandspencer.location.Application"
 project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-def registry = "location.pulp.devops.mnscorp.net"
+def registry = "registry.pulp.devops.mnscorp.net"
 
 
 repositories {
@@ -97,7 +97,7 @@ def lookupDockerRegistryPassword() {
 docker {
     url = lookupDockerHost()
     registryCredentials {
-        url = "https://location.pulp.devops.mnscorp.net/v2"
+        url = "https://registry.pulp.devops.mnscorp.net/v2"
         username = lookupDockerRegistryUser()
         password = lookupDockerRegistryPassword()
     }
