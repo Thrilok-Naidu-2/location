@@ -48,9 +48,9 @@ public class AcceptanceTest {
 	private static final String POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON = "post-locations-locationId-200.example.json";
 
 	@LocalServerPort
-	private int port = 8443;
+	private int port;
 
-	private String baseUrl = "https://localhost:";
+	private String baseUrl = "http://localhost:";
 
 	private String registryServiceUri = "/api/locations/v1/";
 

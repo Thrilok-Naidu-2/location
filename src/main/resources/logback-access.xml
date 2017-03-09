@@ -9,8 +9,6 @@
                 <timestamp>time</timestamp>
                 <message>[ignore]</message>
                 <version>[ignore]</version>
-                <levelValue>[ignore]</levelValue>
-                <thread>[ignore]</thread>
                 <fieldsRequestHeaders>request_headers</fieldsRequestHeaders>
                 <fieldsResponseHeaders>response_headers</fieldsResponseHeaders>
                 <fieldsRequestedUrl>requested_url</fieldsRequestedUrl>
