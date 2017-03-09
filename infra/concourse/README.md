@@ -1,8 +1,14 @@
+### First install fly
+Navigate to concourse and download the right system version from the bottom right corner.
+Make sure the fly binary is added to your /usr/bin path. You can then run fly commands in the terminal.
+
+#### _Create a branch named version in your git repo_
+
 ### setting the concourse context
 
 ```bash
-fly --target tutorial login --concourse-url http://192.168.100.4:8080
-fly --target tutorial sync
+fly --target dachs login --team-name mainframe-services --concourse-url https://ci.dachs.dog
+fly --target dachs sync
 ```
 
 
@@ -11,26 +17,26 @@ fly --target tutorial sync
 
 ```bash
 ### from vars on command line for your laptop ; This will take your private key - so dont use this - only for test purposeß
-fly set-pipeline --target dachs --config pipeline.yml --pipeline registry-service --var "GIT_PRIVATE_KEY=$(cat ~/.ssh/id_rsa)" --var "location" --non-interactive
+fly set-pipeline --target dachs --config pipeline.yml --pipeline location-service --var "GIT_PRIVATE_KEY=$(cat ~/.ssh/id_rsa)" --var "location" --non-interactive
 
 
-## using credentials.yml
+## using credentials.yml - navigate to concourse directory
 fly set-pipeline --target dachs \
 --config pipeline.yml \
---pipeline registry-service \
+--pipeline location-service \
 --load-vars-from credentials.yml \
 --load-vars-from params.yml \
 --non-interactive
 
 ## destroy pipeline
-fly destroy-pipeline -t dachs --pipeline registry-service
+fly destroy-pipeline -t dachs --pipeline location-service
 
 ## unpause pipeline
-fly unpause-pipeline -t dachs --pipeline registry-service
+fly unpause-pipeline -t dachs --pipeline location-service
 
 
-## 
-fly -t dachs expose-pipeline --pipeline registry-service
+## make pipeline public
+fly -t dachs expose-pipeline --pipeline location-service
 
 ```
 
@@ -38,7 +44,7 @@ fly -t dachs expose-pipeline --pipeline registry-service
 ### watching logs on the command line
 
 ```bash
-fly -t tutuorial watch --job registry-service/check --build 1
+fly -t tutuorial watch --job location-service/check --build 1
 ```
 
 

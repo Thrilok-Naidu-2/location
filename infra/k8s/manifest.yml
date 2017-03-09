@@ -68,7 +68,7 @@ spec:
     spec:
       containers:
       - name: location-service
-        image: location.pulp.devops.mnscorp.net/services/location-service:{{version}}
+        image: registry.pulp.devops.mnscorp.net/services/location-service:{{version}}
         env:
           - name: JAVA_OPTS
             value: "-Dspring.profiles.active=prod"
