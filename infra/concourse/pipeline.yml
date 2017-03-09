@@ -55,7 +55,6 @@ resources:
       paths:
         - build.gradle
 
-
   - name: git-repo
     type: git
     source: &spring-repo-source # apply a YAML anchor so we can refer to this in the cache resource
@@ -131,7 +130,6 @@ jobs:
               args:
                 - test
                 - -Dspring.profiles.active=prod
-                - --debug
         - task: acceptance
           config:
             platform: linux
@@ -151,7 +149,6 @@ jobs:
               args:
                 - acceptanceTest
                 - -Dspring.profiles.active=prod
-                - --debug
         on_failure:
           put: pull-request
           params:
@@ -226,7 +223,6 @@ jobs:
               - test
               - acceptanceTest
               - -Dspring.profiles.active=prod
-              - --debug
         on_failure:
           put: slack-alert
           params:
@@ -260,7 +256,6 @@ jobs:
             args:
               - -Dspring.profiles.active=prod
               - integrationTest
-              - --debug
         on_failure:
           put: slack-alert
           params:
@@ -279,7 +274,7 @@ jobs:
       - put: version
         params: { bump: patch }
       - put: git-repo
-        params: { repository: git-repo, tag: version/version, only_tag: true, tag_prefix: "REGISTRY-SERVICE-" }
+        params: { repository: git-repo, tag: version/version, only_tag: true, tag_prefix: "LOCATION-SERVICE-" }
       - task: build-docker-image
         config:
           platform: linux
@@ -350,7 +345,7 @@ jobs:
           put: slack-alert
           params:
             silent: true
-            text: Deployment to the Kubernetes DEV Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/orion/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Deployment to the Kubernetes DEV Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
             username: mfs
             icon_emoji: ":fire:"
       - put: slack-alert
@@ -392,7 +387,7 @@ jobs:
       - put: slack-alert
         params:
           silent: true
-          text: Environment DEV API test successfull - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+          text: Environment DEV API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
           username: mfs
           icon_emoji: ":dancing-mario:"
 
@@ -424,7 +419,7 @@ jobs:
           put: slack-alert
           params:
             silent: true
-            text: Deployment to the Kubernetes Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/orion/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Deployment to the Kubernetes Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
             username: mfs
             icon_emoji: ":fire:"
       - put: slack-alert
@@ -466,6 +461,6 @@ jobs:
       - put: slack-alert
         params:
           silent: true
-          text: Environment API test successfull - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+          text: Environment API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
           username: mfs
           icon_emoji: ":dancing-mario:"

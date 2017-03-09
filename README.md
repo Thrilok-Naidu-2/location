@@ -1,21 +1,21 @@
 
 |  Job |  Status |
 |---|---|
-| Unit and Acceptance Test  | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/registry-service/jobs/unit-and-acceptance-test/badge)](https://ci.dachs.dog/?groups=mainframe-services)|
-| Integration Test  | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/registry-service/jobs/Integration-test/badge)](https://ci.dachs.dog/?groups=mainframe-services)  |
-| Docker Push  | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/registry-service/jobs/build-and-push-docker-image/badge)](https://ci.dachs.dog/?groups=mainframe-services)  |
-| Kubernetes Deploy  | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/registry-service/jobs/deploy-to-kube-test/badge)](https://ci.dachs.dog/?groups=mainframe-services)  |
+| Unit and Acceptance Test  | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service/jobs/unit-and-acceptance-test/badge)](https://ci.dachs.dog/?groups=mainframe-services)|
+| Integration Test  | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service/jobs/Integration-test/badge)](https://ci.dachs.dog/?groups=mainframe-services)  |
+| Docker Push  | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service/jobs/build-and-push-docker-image/badge)](https://ci.dachs.dog/?groups=mainframe-services)  |
+| Kubernetes Deploy  | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service/jobs/deploy-to-kube-test/badge)](https://ci.dachs.dog/?groups=mainframe-services)  |
 
 
 ###### Pull Request Status
-[![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/registry-service/jobs/test-prs/badge)](https://ci.dachs.dog/?groups=mainframe-services)
+[![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service/jobs/test-prs/badge)](https://ci.dachs.dog/?groups=mainframe-services)
 
 ###### Merge Status
-[![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/registry-service/jobs/test-pr-merge/badge)](https://ci.dachs.dog/?groups=mainframe-services)
+[![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service/jobs/test-pr-merge/badge)](https://ci.dachs.dog/?groups=mainframe-services)
 
 
 # location-service
-Service to hold the enterprise api catalogue
+Service to hold the locations.
 
 ## Setup
 This service uses Java, Gradle, and MongoDB.
@@ -47,7 +47,7 @@ gradlew test integrationTest acceptanceTest -PprojVersion=1.0.0 -Dspring.profile
 ### Endpoints
 - This service uses Swagger. Once the app is running navigate to [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
 - For git information on the current build visit [http://localhost:8080/info](http://localhost:8080/info)
-
+- Concourse pipeline found [here](https://ci.dachs.dog/teams/mainframe-services/pipelines/location-service).
 <hr>
 
 #### Further Information
