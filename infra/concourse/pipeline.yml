@@ -134,9 +134,9 @@ jobs:
               password: {{DOCKER_REGISTRY_PASSWORD}}
               tag: 1.0.37
           inputs:
-            - name: git-repo
+            - name: spring-repo
           run:
-            dir: git-repo
+            dir: spring-repo
             path: bash
             args:
               - scripts/decrypt-files.sh
