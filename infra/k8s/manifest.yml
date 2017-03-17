@@ -2,7 +2,15 @@ apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
   name: location-service-live
+  labels:
+      app: location-service
+    annotations:
+      kubernetes.io/tls-acme: "true"
 spec:
+  tls:
+    - hosts:
+      - location-service.k8s.mnsdigital.io
+      secretName: location-service-tls
   rules:
   - host:  location-service.k8s.mnsdigital.io
     http:
@@ -16,7 +24,9 @@ spec:
 apiVersion: v1
 kind: Secret
 metadata:
-  name: registrypullsecret
+  name: locationpullsecret
+  labels:
+    app: location-service
 data:
   .dockerconfigjson: eyJhdXRocyI6eyJyZWdpc3RyeS5wdWxwLmRldm9wcy5tbnNjb3JwLm5ldCI6eyJhdXRoIjoiWVdSdGFXNDZaREJqYTJWeWN6QmphM009In19fQ==
 type: kubernetes.io/dockerconfigjson
@@ -28,7 +38,7 @@ kind: Service
 metadata:
   name: location-service
   labels:
-    app: location
+    app: location-service
 spec:
   ports:
     # the port that this service should serve on
@@ -51,10 +61,12 @@ metadata:
   #   app: redis
   #   role: master
   #   tier: backend
+  labels:
+    app: location-service
 spec:
   # this replicas value is default
   # modify it according to your case
-  replicas: 2
+  replicas: 1
   # selector can be applied automatically
   # from the labels in the pod template if not set
   # selector:
@@ -83,6 +95,6 @@ spec:
         ports:
         - containerPort: 8080
       imagePullSecrets:
-          - name: registrypullsecret
+          - name: locationpullsecret
       restartPolicy: Always
 status: {}

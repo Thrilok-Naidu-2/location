@@ -129,14 +129,14 @@ jobs:
               type: docker-image
               source: {repository: java, tag: '8u111-jdk'}
             inputs:
-             - name: spring-repo
+             - name: git-repo-prepared
              - name: gradle-dependencies-cache
             params:
               GRADLE_OPTS: -Dorg.gradle.native=false
               GRADLE_USER_HOME: ../gradle-dependencies-cache/.gradle
               TERM: dumb
             run:
-              dir: spring-repo
+              dir: git-repo-prepared
               path: ./gradlew
               args:
                 - test
@@ -148,14 +148,14 @@ jobs:
               type: docker-image
               source: {repository: java, tag: '8u111-jdk'}
             inputs:
-             - name: spring-repo
+             - name: git-repo-prepared
              - name: gradle-dependencies-cache
             params:
               GRADLE_OPTS: -Dorg.gradle.native=false
               GRADLE_USER_HOME: ../gradle-dependencies-cache/.gradle
               TERM: dumb
             run:
-              dir: spring-repo
+              dir: git-repo-prepared
               path: ./gradlew
               args:
                 - acceptanceTest
@@ -241,12 +241,12 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: git-repo-cache
           params:
             GRADLE_USER_HOME: ../git-repo-cache/.gradle
           run:
-            dir: git-repo
+            dir: git-repo-prepared
             path: ./gradlew
             args:
               - test
@@ -280,7 +280,7 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: git-repo-cache
           params:
             GRADLE_USER_HOME: ../git-repo-cache/.gradle
@@ -325,14 +325,14 @@ jobs:
               password: {{DOCKER_REGISTRY_PASSWORD}}
               tag: latest
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: version
           params:
             DOCKER_HOST: {{DOCKER_HOST}}
             DOCKER_REGISTRY_USERNAME: {{DOCKER_REGISTRY_USERNAME}}
             DOCKER_REGISTRY_PASSWORD: {{DOCKER_REGISTRY_PASSWORD}}
           run:
-            dir: git-repo
+            dir: git-repo-prepared
             path: bash
             args:
             - -ec
@@ -350,7 +350,6 @@ jobs:
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
             text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/orion/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-
       - put: slack-alert
         params:
           silent: true
@@ -362,8 +361,6 @@ jobs:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
           text: Success in pushing Image - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
-
-## Deploy to Kube Cluster
 ## Deploy to Kube Cluster
   - name: deploy-to-kube-dev
     plan:
@@ -376,17 +373,23 @@ jobs:
           platform: linux
           image_resource:
             type: docker-image
-            source: {repository: stevengonsalvez/alpine-kubectl, tag: "1.0.0"}
+            source:
+              repository: >-
+                      registry.pulp.devops.mnscorp.net/build-infra/helm-bash
+              tag: latest
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: version
           run:
             path: bash
             args:
-              - git-repo/infra/k8s/deploy_k8s.sh
-              - -i
-              - version/number
-              - -n centralservices
+              - git-repo-prepared/infra/helm/helm_deploy.sh
+              - -i version/number
+              - -r location-service
+              - -c location-service
+              - -v values_dev.yaml
               - -e dev
         timeout: 5m
         on_failure:
@@ -425,12 +428,12 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: soapui-dependencies-cache
           params:
             GRADLE_USER_HOME: ../soapui-dependencies-cache/.gradle
           run:
-            dir: git-repo/soapui
+            dir: git-repo-prepared/soapui
             path: ../gradlew
             args:
               - soaptest
@@ -468,18 +471,24 @@ jobs:
           platform: linux
           image_resource:
             type: docker-image
-            source: {repository: stevengonsalvez/alpine-kubectl, tag: "1.0.0"}
+            source:
+              repository: >-
+                      registry.pulp.devops.mnscorp.net/build-infra/helm-bash
+              tag: latest
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: version
           run:
             path: bash
             args:
-              - git-repo/infra/k8s/deploy_k8s.sh
-              - -i
-              - version/number
-              - -n mf-services-test
-              - -e test
+              - git-repo-prepared/infra/helm/helm_deploy.sh
+              - -i version/number
+              - -r location-service
+              - -c location-service
+              - -v values_dev.yaml
+              - -e dev
         timeout: 5m
         on_failure:
           put: slack-alert
@@ -517,12 +526,12 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: soapui-dependencies-cache
           params:
             GRADLE_USER_HOME: ../soapui-dependencies-cache/.gradle
           run:
-            dir: git-repo/soapui
+            dir: git-repo-prepared/soapui
             path: ../gradlew
             args:
               - soaptest
