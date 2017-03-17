@@ -1,2 +1,3 @@
+blackbox-registry-ci@mainframe-services.marks-and-spencer.com
 elizabeth.colgate@marksandspencer.com
 zak.bowyer@marks-and-spencer.com
