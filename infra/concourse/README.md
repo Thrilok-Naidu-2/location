@@ -34,19 +34,16 @@ fly destroy-pipeline -t dachs --pipeline location-service
 ## unpause pipeline
 fly unpause-pipeline -t dachs --pipeline location-service
 
-
-## make pipeline public
+## make pipeline public in order to have icons on the root README
 fly -t dachs expose-pipeline --pipeline location-service
 
 ```
-
 
 ### watching logs on the command line
 
 ```bash
 fly -t tutuorial watch --job location-service/check --build 1
 ```
-
 
 ### Logging into dachs
 
