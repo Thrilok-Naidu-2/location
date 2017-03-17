@@ -356,7 +356,7 @@ jobs:
           params:
             GRADLE_USER_HOME: ../git-repo-cache/.gradle
           run:
-            dir: git-repo
+            dir: git-repo-prepared
             path: ./gradlew
             args:
               - -Dspring.profiles.active=prod
