@@ -1,2 +1,3 @@
 infra/concourse/credentials.yml
+infra/k8s/dev-kubeconfig.yaml
 src/main/resources/application.yml
