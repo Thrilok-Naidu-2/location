@@ -120,7 +120,30 @@ jobs:
         params:
           path: spring-repo
           status: pending
-
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - aggregate:
         - task: unit
           config:
@@ -234,6 +257,30 @@ jobs:
       - get: git-repo
         trigger: true
       - get: git-repo-cache
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: unit-and-acceptancetest # this task is basically the same as the check task above
         config:
           platform: linux
@@ -273,6 +320,30 @@ jobs:
         trigger: true
       - get: git-repo-cache
         passed: [unit-and-acceptance-test]
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: IntegrationTest # this task is basically the same as the check task above
         config:
           platform: linux
@@ -313,6 +384,30 @@ jobs:
         params: { bump: patch }
       - put: git-repo
         params: { repository: git-repo, tag: version/version, only_tag: true, tag_prefix: "LOCATION-SERVICE-" }
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: build-docker-image
         config:
           platform: linux
@@ -368,6 +463,30 @@ jobs:
         passed: [build-and-push-docker-image]
         trigger: true
       - get: version
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: deploy-to-cluster
         config:
           platform: linux
@@ -414,13 +533,36 @@ jobs:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
           text: Success in deploying to kubernetes DEV cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
-
   - name: dev-api-test
     plan:
       - get: git-repo
         passed: [deploy-to-kube-dev]
         trigger: true
       - get: soapui-dependencies-cache
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: SoapUI-test # this task is basically the same as the check task above
         config:
           platform: linux
@@ -466,6 +608,30 @@ jobs:
         passed: [build-and-push-docker-image]
         trigger: true
       - get: version
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: deploy-to-cluster
         config:
           platform: linux
@@ -519,6 +685,30 @@ jobs:
         passed: [deploy-to-kube-test]
         trigger: true
       - get: soapui-dependencies-cache
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: SoapUI-test # this task is basically the same as the check task above
         config:
           platform: linux
