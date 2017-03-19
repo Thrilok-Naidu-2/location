@@ -8,6 +8,6 @@ CONCOURSE_JAVA_DOCKER_IMAGE_NAME: build-infra/build-using-java-docker
 DOCKER_REGISTRY_USERNAME: admin
 DOCKER_HOST: tcp://54.171.114.54:2375
 RELEASE_NAME: location-service
-JIRA_URL: https://jira.devops.mnscorp.net/rest/api/issue
+JIRA_URL: https://jira.devops.mnscorp.net/rest/api/2/issue
 JIRA_USER: atf.bdd
 JIRA_PROJ: MFS
