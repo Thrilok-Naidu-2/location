@@ -35,6 +35,12 @@ resource_types:
       repository: jtarchie/pr
       tag: test
 
+  - name: http-api
+    type: docker-image
+    source:
+      repository: aequitas/concourse-http-api-resource
+      tag: latest
+
 resources:
   - name: pull-request
     type: pull-request
