@@ -35,6 +35,12 @@ resource_types:
       repository: jtarchie/pr
       tag: test
 
+  - name: jira-resource
+    type: docker-image
+    source:
+      repository: danrspencer/jira-resource
+      tag: latest
+
 resources:
   - name: pull-request
     type: pull-request
@@ -105,6 +111,13 @@ resources:
       <<: *spring-repo-source
       paths:
         - soapui/build.gradle
+  - name: jira
+    type: jira-resource
+    source:
+      url: {{JIRA_URL}}
+      username: {{JIRA_USER}}
+      password: {{JIRA_PWD}}
+      project: {{JIRA_PROJ}}
 
 jobs:
 ### Job to Test Pull Request and set the status of the Pull Request
@@ -122,6 +135,11 @@ jobs:
           status: pending
       # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
       # script requires a parameter, which isn't currently supported by concourse.
+      - put: jira
+        params:
+          summary: jira concourse webhook
+          fields:
+            comment: This is in a pull request
       - task: decrypt-files
         config:
           platform: linux
