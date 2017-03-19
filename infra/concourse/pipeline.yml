@@ -123,6 +123,7 @@ resources:
         body: Build and Deploy success
       jira_url: {{JIRA_URL}}
       jira_encoded: {{JIRA_USER_PWD_ENCODED}}
+      debug: true
 
 jobs:
 ### Job to Test Pull Request and set the status of the Pull Request
