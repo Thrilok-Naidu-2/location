@@ -115,16 +115,14 @@ resources:
   - name: jira-post-comment
     type: http-api
     source:
-      uri: "{jira_secret}"
+      uri: "{jira_url}/MFS-77/comment"
       method: POST
-      #headers:
-       # Authorization: "Basic {jira_encoded}"
+      headers:
+        Authorization: "Basic {jira_encoded}"
       json:
-        body: Build and Deploy success
-      jira_secret: {{JIRA_SECRET_URL}}
-      #jira_url: {{JIRA_URL}}
-      #jira_encoded: {{JIRA_USER_PWD_ENCODED}}
-      debug: true
+        body: Concourse - successful build
+      jira_url: {{JIRA_URL}}
+      jira_encoded: {{JIRA_USER_PWD_ENCODED}}
 
 jobs:
 ### Job to Test Pull Request and set the status of the Pull Request
@@ -143,6 +141,8 @@ jobs:
       # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
       # script requires a parameter, which isn't currently supported by concourse.
       - put: jira-post-comment
+        params:
+          body: The Pull Request failed the tests  - {BUILD_PIPELINE_NAME} on {BUILD_JOB_NAME} job. {ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/{BUILD_PIPELINE_NAME}/jobs/{BUILD_JOB_NAME}/builds/{BUILD_NAME} for details!
       - task: decrypt-files
         config:
           platform: linux
