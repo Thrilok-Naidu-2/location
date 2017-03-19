@@ -115,14 +115,13 @@ resources:
   - name: jira-post-comment
     type: http-api
     source:
-      uri: "{jira_url}/MFS-77/comment"
+      uri: "https://{jira_user}:{jira_pass}@{jira_url}/MFS-77/comment"
       method: PUT
-      headers:
-        Authorization: "Basic {jira_encoded}"
       json:
         body: Build and Deploy success
       jira_url: {{JIRA_URL}}
-      jira_encoded: {{JIRA_USER_PWD_ENCODED}}
+      jira_user: {{JIRA_USER}}
+      jira_pass: {{JIRA_PWD}}
 
 jobs:
 ### Job to Test Pull Request and set the status of the Pull Request
