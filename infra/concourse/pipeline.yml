@@ -142,7 +142,7 @@ jobs:
       # script requires a parameter, which isn't currently supported by concourse.
       - put: jira-post-comment
         params:
-          body: The Pull Request failed the tests  - {BUILD_PIPELINE_NAME} on {BUILD_JOB_NAME} job. {ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/{BUILD_PIPELINE_NAME}/jobs/{BUILD_JOB_NAME}/builds/{BUILD_NAME} for details!
+          body: "The Pull Request failed the tests  - {BUILD_PIPELINE_NAME} on {BUILD_JOB_NAME} job. {ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/{BUILD_PIPELINE_NAME}/jobs/{BUILD_JOB_NAME}/builds/{BUILD_NAME} for details!"
       - task: decrypt-files
         config:
           platform: linux
