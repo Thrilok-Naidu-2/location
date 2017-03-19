@@ -115,14 +115,15 @@ resources:
   - name: jira-post-comment
     type: http-api
     source:
-      uri: "{jira_url}/MFS-77/comment"
+      uri: "{jira_secret}"
       method: POST
-      headers:
-        Authorization: "Basic {jira_encoded}"
+      #headers:
+       # Authorization: "Basic {jira_encoded}"
       json:
         body: Build and Deploy success
-      jira_url: {{JIRA_URL}}
-      jira_encoded: {{JIRA_USER_PWD_ENCODED}}
+      jira_secret: {{JIRA_SECRET_URL}}
+      #jira_url: {{JIRA_URL}}
+      #jira_encoded: {{JIRA_USER_PWD_ENCODED}}
       debug: true
 
 jobs:
