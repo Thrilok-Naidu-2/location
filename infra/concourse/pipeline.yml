@@ -120,7 +120,7 @@ resources:
       headers:
         Authorization: "Basic {jira_encoded}"
       json:
-        body: "{body}"
+        body: "Success in deploying to kubernetes {cluster} cluster - {BUILD_PIPELINE_NAME} on {BUILD_JOB_NAME} job. {ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/{BUILD_PIPELINE_NAME}/jobs/{BUILD_JOB_NAME}/builds/{BUILD_NAME} for details!"
       jira_url: {{JIRA_URL}}
       jira_encoded: {{JIRA_USER_PWD_ENCODED}}
 
@@ -142,7 +142,7 @@ jobs:
       # script requires a parameter, which isn't currently supported by concourse.
       - put: jira-post-comment
         params:
-          body: The Pull Request failed the tests  - {BUILD_PIPELINE_NAME} on {BUILD_JOB_NAME} job. {ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/{BUILD_PIPELINE_NAME}/jobs/{BUILD_JOB_NAME}/builds/{BUILD_NAME} for details!
+          cluster: dev
       - task: decrypt-files
         config:
           platform: linux
@@ -681,23 +681,23 @@ jobs:
           put: slack-alert
           params:
             silent: true
-            text: Deployment to the Kubernetes Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Deployment to the Kubernetes Test Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
             username: mfs
             icon_emoji: ":fire:"
           put: teams-alert
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Deployment to the Kubernetes Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+            text: Deployment to the Kubernetes Test Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: slack-alert
         params:
           silent: true
-          text: Success in deploying to kubernetes cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+          text: Success in deploying to kubernetes Test cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
           username: mfs
           icon_emoji: ":dancing-mario:"
       - put: teams-alert
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: Success in deploying to kubernetes cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+          text: Success in deploying to kubernetes Test cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
 
   - name: test-api-test
@@ -750,21 +750,21 @@ jobs:
           put: slack-alert
           params:
             silent: true
-            text: Test on the Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Test on the Test Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
             username: mf
             icon_emoji: ":facepalm:"
           put: teams-alert
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Test on the Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+            text: Test on the Test Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: slack-alert
         params:
           silent: true
-          text: Environment API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+          text: Test environment API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
           username: mfs
           icon_emoji: ":dancing-mario:"
       - put: teams-alert
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: Environment API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+          text: Test environment API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
