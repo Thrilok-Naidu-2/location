@@ -123,6 +123,8 @@ resources:
         body: "{msg} - {BUILD_PIPELINE_NAME} on {BUILD_JOB_NAME} job. {ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/{BUILD_PIPELINE_NAME}/jobs/{BUILD_JOB_NAME}/builds/{BUILD_NAME} for details!"
       jira_url: {{JIRA_URL}}
       jira_encoded: {{JIRA_USER_PWD_ENCODED}}
+      jira_id: {{JIRA_URL}}
+      debug: true
 
 jobs:
 ### Job to Test Pull Request and set the status of the Pull Request
@@ -138,7 +140,7 @@ jobs:
         params:
           path: spring-repo
           status: pending
-      - task: cat-param
+      - task: add-jira-comment
         config:
           platform: linux
           image_resource:
@@ -148,11 +150,18 @@ jobs:
           - name: spring-repo
           run:
             dir: spring-repo
-            path: cat
-            args: ["JIRA_ID.txt"]
-          outputs:
-          - name: jira_id_file
+            path: bash
+            args:
+              - scripts/jira-add-comment.sh
+          params:
+            JIRA_USER: {{JIRA_USER}}
+            JIRA_PWD: {{JIRA_PWD}}
+            JIRA_URL: {{JIRA_URL}}
+            ID_PATH: JIRA_ID.txt
+            MSG: Success in deploying to kubernetes DEV cluster - {BUILD_PIPELINE_NAME} on {BUILD_JOB_NAME} job. {ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/{BUILD_PIPELINE_NAME}/jobs/{BUILD_JOB_NAME}/builds/{BUILD_NAME} for details!
       - put: jira-post-comment
+        inputs:
+        - name: jira_id_file
         params:
           msg: Success in deploying to kubernetes DEV cluster
           jira_id: jira_id_file
