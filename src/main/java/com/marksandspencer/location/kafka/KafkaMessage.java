@@ -1,15 +1,18 @@
 package com.marksandspencer.location.kafka;
 
 /**
- * Created by b8966378 on 16/03/2017.
+ * Created by b8966378 on 20/03/2017.
  */
 public class KafkaMessage {
-    private String id;
-    private String message;
-
-    public KafkaMessage(String message) {
-        setMessage(message);
+    public String getId() {
+        return id;
     }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    private String id;
 
     public String getMessage() {
         return message;
@@ -19,11 +22,10 @@ public class KafkaMessage {
         this.message = message;
     }
 
-    public String getId() {
-        return id;
-    }
+    private String message;
 
-    public void setId(String id) {
-        this.id = id;
+    public KafkaMessage(String message) {
+        this.message = message;
+
     }
 }
