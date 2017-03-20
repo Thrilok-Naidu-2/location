@@ -115,12 +115,12 @@ resources:
   - name: jira-post-comment
     type: http-api
     source:
-      uri: "{jira_url}/MFS-77/comment"
+      uri: "{jira_url}/{jira_id}/comment"
       method: POST
       headers:
         Authorization: "Basic {jira_encoded}"
       json:
-        body: "Success in deploying to kubernetes {cluster} cluster - {BUILD_PIPELINE_NAME} on {BUILD_JOB_NAME} job. {ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/{BUILD_PIPELINE_NAME}/jobs/{BUILD_JOB_NAME}/builds/{BUILD_NAME} for details!"
+        body: "{msg} - {BUILD_PIPELINE_NAME} on {BUILD_JOB_NAME} job. {ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/{BUILD_PIPELINE_NAME}/jobs/{BUILD_JOB_NAME}/builds/{BUILD_NAME} for details!"
       jira_url: {{JIRA_URL}}
       jira_encoded: {{JIRA_USER_PWD_ENCODED}}
 
@@ -138,11 +138,25 @@ jobs:
         params:
           path: spring-repo
           status: pending
-      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
-      # script requires a parameter, which isn't currently supported by concourse.
+      - task: cat-param
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source: {repository: ubuntu, tag: "14.04"}
+          inputs:
+          - name: spring-repo
+          run:
+            path: cat
+            args: ["JIRA_ID.txt"]
+          outputs:
+          - name: jira_id_file
       - put: jira-post-comment
         params:
-          cluster: dev
+          msg: Success in deploying to kubernetes DEV cluster
+          jira_id: jira_id_file
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
       - task: decrypt-files
         config:
           platform: linux
@@ -553,6 +567,9 @@ jobs:
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
           text: Success in deploying to kubernetes DEV cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+      - put: jira-post-comment
+        params:
+          msg: Success in deploying to kubernetes DEV cluster
 
   - name: dev-api-test
     plan:
@@ -604,13 +621,16 @@ jobs:
           put: slack-alert
           params:
             silent: true
-            text: Test on the Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Test on the Dev Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
             username: mf
             icon_emoji: ":facepalm:"
           put: teams-alert
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Test on the Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+            text: Test on the Dev Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+          put: jira-post-comment
+          params:
+            msg: Test on the Dev Environment Failed
       - put: slack-alert
         params:
           silent: true
@@ -621,7 +641,9 @@ jobs:
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
           text: Environment DEV API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-
+      - put: jira-post-comment
+        params:
+          msg: Environment DEV API test successful
 
   - name: deploy-to-kube-test
     plan:
@@ -688,6 +710,9 @@ jobs:
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
             text: Deployment to the Kubernetes Test Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+          put: jira-post-comment
+          params:
+            msg: Deployment to the Kubernetes Test Cluster Failed
       - put: slack-alert
         params:
           silent: true
@@ -698,7 +723,9 @@ jobs:
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
           text: Success in deploying to kubernetes Test cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-
+      - put: jira-post-comment
+        params:
+          msg: Success in deploying to kubernetes Test cluster
 
   - name: test-api-test
     plan:
@@ -757,6 +784,9 @@ jobs:
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
             text: Test on the Test Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+          put: jira-post-comment
+          params:
+            msg: Test on the Test Environment Failed
       - put: slack-alert
         params:
           silent: true
@@ -767,4 +797,6 @@ jobs:
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
           text: Test environment API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-
+      - put: jira-post-comment
+        params:
+          msg: Test environment API test successful
