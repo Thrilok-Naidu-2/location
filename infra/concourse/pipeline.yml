@@ -147,6 +147,7 @@ jobs:
           inputs:
           - name: spring-repo
           run:
+            dir: spring-repo
             path: cat
             args: ["JIRA_ID.txt"]
           outputs:
