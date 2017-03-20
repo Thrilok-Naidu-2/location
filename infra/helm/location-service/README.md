@@ -19,11 +19,11 @@ If you want to see what Helm is going to deploy, before committing to actually a
 
 >For Test
 
-`export KUBECONFIG=./infra/k8s/test-kubeconfig.yaml;kubectl config set-context dev --namespace=mf-services-test`
+`export KUBECONFIG=./infra/k8s/test-kubeconfig.yaml;kubectl config set-context test --namespace=mf-services-test`
 
 >For Dev
 
-`export KUBECONFIG=./infra/k8s/dev-kubeconfig.yaml;kubectl config set-context test --namespace=centralservices`
+`export KUBECONFIG=./infra/k8s/dev-kubeconfig.yaml;kubectl config set-context dev --namespace=centralservices`
 
 
 
