@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+which curl ; echo $?
+which wget ; echo $?
+
 my_issue=`cat "$ID_PATH"`
 
 # curl -D- -u $JIRA_USER:$JIRA_PWD -X POST -d "{\"body\": \"$MSG\"}" -H "Content-Type: application/json" $JIRA_URL/$my_issue/comment
