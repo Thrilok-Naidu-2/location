@@ -25,7 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
- * Created by b8966378 on 20/03/2017.
+ * Tests for the entire messaging pipeline, following a message from MQ to Kafka to MongoDB
  */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
@@ -35,43 +35,49 @@ public class KafkaIntegrationTest {
     @Autowired
     private Listener listener;
 
-    private final String TEST_MESSAGE = "An Example Test Message Part 3";
+    private final String TEST_MESSAGE = "The Example Integration Test Message";
 
-    //@Value("{spring.kafka.topic}")
-    //private static String topic;
+    private static String topic = "topic1";
+
+    private static KafkaTemplate<KafkaMessage, String> template;
 
     @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, true, "topic1");
+    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, true, topic);
 
+    /**
+     * Temporary setup for Kafka producer
+     * To be replaced by MQ
+     * @throws Exception
+     */
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("spring.kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+        Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+        DefaultKafkaProducerFactory<KafkaMessage, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        template = new KafkaTemplate<>(pf);
     }
 
     @Before
     public void setup() throws Exception {
-        Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        DefaultKafkaProducerFactory<KafkaMessage, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         // wait a bit for the container to start
         // the above is a direct quote from the spring docs. seriously.
         Thread.sleep(1000);
-        KafkaTemplate<KafkaMessage, String> template = new KafkaTemplate<>(pf);
-        template.send("topic1", "An Example Test Message Part 6");
-    }
-
-    public List<KafkaMessage> findByMessage(String message) {
-        return locationRepository.findByMessage(message);
+        template.send(topic, TEST_MESSAGE);
     }
 
     @Test
-    public void test() throws Exception {
+    public void addKafkaMessageSuccess() throws Exception {
         listener.getLatch().await(10000, TimeUnit.MILLISECONDS);
         assertThat(listener.getLatch().getCount()).isEqualTo(0);
-        assertThat(locationRepository.findByMessage("An Example Test Message Part 6")).hasSize(1);
+        assertThat(findByMessage(TEST_MESSAGE)).hasSize(1);
     }
 
     @After
     public void tearDown() {
-        locationRepository.delete(locationRepository.findByMessage("An Example Test Message Part 6"));
+        locationRepository.delete(findByMessage(TEST_MESSAGE));
+    }
+
+    private List<KafkaMessage> findByMessage(String message) {
+        return locationRepository.findByMessage(message);
     }
 }
