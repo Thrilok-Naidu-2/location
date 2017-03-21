@@ -120,7 +120,30 @@ jobs:
         params:
           path: spring-repo
           status: pending
-
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: spring-repo
+          run:
+            dir: spring-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - aggregate:
         - task: unit
           config:
@@ -129,14 +152,14 @@ jobs:
               type: docker-image
               source: {repository: java, tag: '8u111-jdk'}
             inputs:
-             - name: spring-repo
+             - name: git-repo-prepared
              - name: gradle-dependencies-cache
             params:
               GRADLE_OPTS: -Dorg.gradle.native=false
               GRADLE_USER_HOME: ../gradle-dependencies-cache/.gradle
               TERM: dumb
             run:
-              dir: spring-repo
+              dir: git-repo-prepared
               path: ./gradlew
               args:
                 - test
@@ -148,14 +171,14 @@ jobs:
               type: docker-image
               source: {repository: java, tag: '8u111-jdk'}
             inputs:
-             - name: spring-repo
+             - name: git-repo-prepared
              - name: gradle-dependencies-cache
             params:
               GRADLE_OPTS: -Dorg.gradle.native=false
               GRADLE_USER_HOME: ../gradle-dependencies-cache/.gradle
               TERM: dumb
             run:
-              dir: spring-repo
+              dir: git-repo-prepared
               path: ./gradlew
               args:
                 - acceptanceTest
@@ -174,7 +197,7 @@ jobs:
           put: teams-alert
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: The Pull Request failed the tests  - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: The Pull Request failed the tests  - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: pull-request
         params:
           path: spring-repo
@@ -188,7 +211,7 @@ jobs:
       - put: teams-alert
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: The pull request is tested successfully - will proceed to Merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+          text: The pull request is tested successfully - will proceed to Merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
 
 ### Job to Merge the Pull Request
@@ -214,7 +237,7 @@ jobs:
           put: teams-alert
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Unable to Merge the Pull Request - Will need to be done Manually - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Unable to Merge the Pull Request - Will need to be done Manually - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: slack-alert
         params:
           silent: true
@@ -224,7 +247,7 @@ jobs:
       - put: teams-alert
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: Merge Successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+          text: Merge Successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
 
 
@@ -234,6 +257,30 @@ jobs:
       - get: git-repo
         trigger: true
       - get: git-repo-cache
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: unit-and-acceptancetest # this task is basically the same as the check task above
         config:
           platform: linux
@@ -241,12 +288,12 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: git-repo-cache
           params:
             GRADLE_USER_HOME: ../git-repo-cache/.gradle
           run:
-            dir: git-repo
+            dir: git-repo-prepared
             path: ./gradlew
             args:
               - test
@@ -262,7 +309,7 @@ jobs:
           put: teams-alert
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Unit and Acceptance Test Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Unit and Acceptance Test Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
 
 ## Job to Run Integration test post the merge
@@ -273,6 +320,30 @@ jobs:
         trigger: true
       - get: git-repo-cache
         passed: [unit-and-acceptance-test]
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: IntegrationTest # this task is basically the same as the check task above
         config:
           platform: linux
@@ -280,12 +351,12 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: git-repo-cache
           params:
             GRADLE_USER_HOME: ../git-repo-cache/.gradle
           run:
-            dir: git-repo
+            dir: git-repo-prepared
             path: ./gradlew
             args:
               - -Dspring.profiles.active=prod
@@ -300,7 +371,7 @@ jobs:
           put: teams-alert
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Integration Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Integration Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
   - name: build-and-push-docker-image
     serial_groups: [version]
@@ -313,6 +384,30 @@ jobs:
         params: { bump: patch }
       - put: git-repo
         params: { repository: git-repo, tag: version/version, only_tag: true, tag_prefix: "LOCATION-SERVICE-" }
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: build-docker-image
         config:
           platform: linux
@@ -325,14 +420,14 @@ jobs:
               password: {{DOCKER_REGISTRY_PASSWORD}}
               tag: latest
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: version
           params:
             DOCKER_HOST: {{DOCKER_HOST}}
             DOCKER_REGISTRY_USERNAME: {{DOCKER_REGISTRY_USERNAME}}
             DOCKER_REGISTRY_PASSWORD: {{DOCKER_REGISTRY_PASSWORD}}
           run:
-            dir: git-repo
+            dir: git-repo-prepared
             path: bash
             args:
             - -ec
@@ -349,8 +444,7 @@ jobs:
           put: teams-alert
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/orion/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-
+            text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/orion/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: slack-alert
         params:
           silent: true
@@ -360,10 +454,8 @@ jobs:
       - put: teams-alert
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: Success in pushing Image - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+          text: Success in pushing Image - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
-
-## Deploy to Kube Cluster
 ## Deploy to Kube Cluster
   - name: deploy-to-kube-dev
     plan:
@@ -371,22 +463,52 @@ jobs:
         passed: [build-and-push-docker-image]
         trigger: true
       - get: version
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: deploy-to-cluster
         config:
           platform: linux
           image_resource:
             type: docker-image
-            source: {repository: stevengonsalvez/alpine-kubectl, tag: "1.0.0"}
+            source:
+              repository: >-
+                      registry.pulp.devops.mnscorp.net/build-infra/helm-bash
+              tag: latest
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: version
           run:
             path: bash
             args:
-              - git-repo/infra/k8s/deploy_k8s.sh
-              - -i
-              - version/number
-              - -n centralservices
+              - git-repo-prepared/infra/helm/helm_deploy.sh
+              - -i version/number
+              - -r location-service
+              - -c location-service
+              - -v values_dev.yaml
               - -e dev
         timeout: 5m
         on_failure:
@@ -399,7 +521,7 @@ jobs:
           put: teams-alert
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Deployment to the Kubernetes DEV Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Deployment to the Kubernetes DEV Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: slack-alert
         params:
           silent: true
@@ -409,8 +531,7 @@ jobs:
       - put: teams-alert
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: Success in deploying to kubernetes DEV cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-
+          text: Success in deploying to kubernetes DEV cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
   - name: dev-api-test
     plan:
@@ -418,6 +539,30 @@ jobs:
         passed: [deploy-to-kube-dev]
         trigger: true
       - get: soapui-dependencies-cache
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: SoapUI-test # this task is basically the same as the check task above
         config:
           platform: linux
@@ -425,12 +570,12 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: soapui-dependencies-cache
           params:
             GRADLE_USER_HOME: ../soapui-dependencies-cache/.gradle
           run:
-            dir: git-repo/soapui
+            dir: git-repo-prepared/soapui
             path: ../gradlew
             args:
               - soaptest
@@ -444,7 +589,7 @@ jobs:
           put: teams-alert
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Test on the Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Test on the Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: slack-alert
         params:
           silent: true
@@ -454,7 +599,7 @@ jobs:
       - put: teams-alert
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: Environment DEV API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+          text: Environment DEV API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
 
   - name: deploy-to-kube-test
@@ -463,23 +608,53 @@ jobs:
         passed: [build-and-push-docker-image]
         trigger: true
       - get: version
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: deploy-to-cluster
         config:
           platform: linux
           image_resource:
             type: docker-image
-            source: {repository: stevengonsalvez/alpine-kubectl, tag: "1.0.0"}
+            source:
+              repository: >-
+                      registry.pulp.devops.mnscorp.net/build-infra/helm-bash
+              tag: latest
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: version
           run:
             path: bash
             args:
-              - git-repo/infra/k8s/deploy_k8s.sh
-              - -i
-              - version/number
-              - -n mf-services-test
-              - -e test
+              - git-repo-prepared/infra/helm/helm_deploy.sh
+              - -i version/number
+              - -r location-service
+              - -c location-service
+              - -v values_dev.yaml
+              - -e dev
         timeout: 5m
         on_failure:
           put: slack-alert
@@ -491,7 +666,7 @@ jobs:
           put: teams-alert
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Deployment to the Kubernetes Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Deployment to the Kubernetes Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: slack-alert
         params:
           silent: true
@@ -501,7 +676,7 @@ jobs:
       - put: teams-alert
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: Success in deploying to kubernetes cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+          text: Success in deploying to kubernetes cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
 
   - name: test-api-test
@@ -510,6 +685,30 @@ jobs:
         passed: [deploy-to-kube-test]
         trigger: true
       - get: soapui-dependencies-cache
+      # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
+      # script requires a parameter, which isn't currently supported by concourse.
+      - task: decrypt-files
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              repository: >-
+                       registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
+          inputs:
+            - name: git-repo
+          run:
+            dir: git-repo
+            path: bash
+            args:
+              - scripts/decrypt-files.sh
+          params:
+            GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+          outputs:
+            - name: git-repo-prepared
       - task: SoapUI-test # this task is basically the same as the check task above
         config:
           platform: linux
@@ -517,12 +716,12 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo
+            - name: git-repo-prepared
             - name: soapui-dependencies-cache
           params:
             GRADLE_USER_HOME: ../soapui-dependencies-cache/.gradle
           run:
-            dir: git-repo/soapui
+            dir: git-repo-prepared/soapui
             path: ../gradlew
             args:
               - soaptest
@@ -536,7 +735,7 @@ jobs:
           put: teams-alert
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Test on the Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Test on the Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: slack-alert
         params:
           silent: true
@@ -546,5 +745,5 @@ jobs:
       - put: teams-alert
         params:
           title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: Environment API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+          text: Environment API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 

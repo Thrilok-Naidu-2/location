@@ -1,0 +1,10 @@
+apiVersion: v1
+name: location-service
+version: 1
+description: Location-Service Enterprise Service for All locations
+home: https://github.com/DigitalInnovation/location-service
+sources:
+  - https://github.com/DigitalInnovation/location-service
+maintainers:
+  - name: Mainframe-Services
+    email: grp-mainframeservicesteam@mnscorp.onmicrosoft.com
