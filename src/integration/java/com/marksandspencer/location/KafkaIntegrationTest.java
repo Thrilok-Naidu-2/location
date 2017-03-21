@@ -5,6 +5,7 @@ import com.marksandspencer.location.kafka.KafkaMessage;
 import com.marksandspencer.location.kafka.Listener;
 import com.marksandspencer.location.repository.LocationRepository;
 import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.io.xml.StaxDriver;
 import org.junit.*;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,8 +37,9 @@ public class KafkaIntegrationTest {
     @Autowired
     private Listener listener;
 
-    private final String TEST_ID = "1234";
-    private final String TEST_MESSAGE = getXMLFromFile("put-locations-locationId-200.xml");
+    private final String TEST_FILENAME = "put-locations-locationId-200.xml";
+    private final String TEST_ID = getLocationIdFromFile(TEST_FILENAME);
+    private final String TEST_MESSAGE = getXMLFromFile(TEST_FILENAME);
 
     private static String topic = "topic1";
 
@@ -77,6 +79,16 @@ public class KafkaIntegrationTest {
     @After
     public void tearDown() {
         locationRepository.delete(findByLocationId(TEST_ID));
+    }
+
+    private String getLocationIdFromFile(String fileName) {
+        ClassLoader classLoader = getClass().getClassLoader();
+        File file = new File(classLoader.getResource(fileName).getFile());
+        XStream xStream = new XStream(new StaxDriver());
+        xStream.processAnnotations(Location.class);
+        xStream.ignoreUnknownElements();
+        Location location = (Location) xStream.fromXML(file);
+        return location.getLocationId();
     }
 
     private String getXMLFromFile(String fileName) {
