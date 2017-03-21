@@ -4,19 +4,20 @@ import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.kafka.KafkaMessage;
 import com.marksandspencer.location.kafka.Listener;
 import com.marksandspencer.location.repository.LocationRepository;
-import com.marksandspencer.location.repository.MongoTestRepo;
+import com.thoughtworks.xstream.XStream;
 import org.junit.*;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.core.ProducerFactory;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -31,15 +32,16 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class KafkaIntegrationTest {
     @Autowired
-    private MongoTestRepo locationRepository;
+    private LocationRepository locationRepository;
     @Autowired
     private Listener listener;
 
-    private final String TEST_MESSAGE = "The Example Integration Test Message";
+    private final String TEST_ID = "1234";
+    private final String TEST_MESSAGE = getXMLFromFile("put-locations-locationId-200.xml");
 
     private static String topic = "topic1";
 
-    private static KafkaTemplate<KafkaMessage, String> template;
+    private static KafkaTemplate<Location, String> template;
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, true, topic);
@@ -53,7 +55,7 @@ public class KafkaIntegrationTest {
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("spring.kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        DefaultKafkaProducerFactory<KafkaMessage, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        DefaultKafkaProducerFactory<Location, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
     }
 
@@ -69,15 +71,31 @@ public class KafkaIntegrationTest {
     public void addKafkaMessageSuccess() throws Exception {
         listener.getLatch().await(10000, TimeUnit.MILLISECONDS);
         assertThat(listener.getLatch().getCount()).isEqualTo(0);
-        assertThat(findByMessage(TEST_MESSAGE)).hasSize(1);
+        assertThat(findByLocationId(TEST_ID)).isNotNull();
     }
 
     @After
     public void tearDown() {
-        locationRepository.delete(findByMessage(TEST_MESSAGE));
+        locationRepository.delete(findByLocationId(TEST_ID));
     }
 
-    private List<KafkaMessage> findByMessage(String message) {
-        return locationRepository.findByMessage(message);
+    private String getXMLFromFile(String fileName) {
+        ClassLoader classLoader = getClass().getClassLoader();
+        File file = new File(classLoader.getResource(fileName).getFile());
+        StringBuilder builder = new StringBuilder();
+        try {
+            BufferedReader br = new BufferedReader(new FileReader(file));
+            String currentLine;
+            while ((currentLine = br.readLine()) != null) {
+                builder.append(currentLine);
+            }
+        } catch (Exception e) {
+            return null;
+        }
+        return builder.toString();
+    }
+
+    private Location findByLocationId(String locationId) {
+        return locationRepository.findByLocationId(locationId);
     }
 }

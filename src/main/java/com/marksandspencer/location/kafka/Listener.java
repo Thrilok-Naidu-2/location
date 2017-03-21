@@ -16,7 +16,7 @@ import java.util.concurrent.CountDownLatch;
  */
 public class Listener {
     @Autowired
-    private MongoTestRepo repository;
+    private LocationRepository repository;
 
     public CountDownLatch getLatch() {
         return latch;
@@ -30,11 +30,12 @@ public class Listener {
         xStream.processAnnotations(Location.class);
         xStream.ignoreUnknownElements();
 
-        KafkaMessage msg = new KafkaMessage((String) record.value());
+        //KafkaMessage msg = new KafkaMessage((String) record.value());
+        //repository.save(msg);
+        //latch.countDown();
+
+        Location msg = (Location) xStream.fromXML((String) record.value());
         repository.save(msg);
         latch.countDown();
-
-        //Location msg = (Location) xStream.fromXML((String) record.value());
-        //repository.save(msg);
     }
 }

@@ -3,6 +3,7 @@ package com.marksandspencer.location.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -26,8 +27,9 @@ import javax.xml.bind.annotation.XmlType;
 		"postcode"
 		})
 @XmlRootElement(name = "location")
+@XStreamAlias("location")
 // This is the annotation for MongoDB
-@Document(collection = "Location")
+@Document(collection = "LocationTest")
 public class Location {
 
 	@JsonProperty
