@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlType;
 @XmlRootElement(name = "location")
 @XStreamAlias("location")
 // This is the annotation for MongoDB
-@Document(collection = "LocationTest")
+@Document(collection = "Location")
 public class Location {
 
 	@JsonProperty
