@@ -41,6 +41,11 @@ resource_types:
       repository: aequitas/http-api-resource
       tag: latest
 
+  - name: build-metadata
+    type: docker-image
+    source:
+      repository: mastertinner/build-metadata-resource
+
 resources:
   - name: pull-request
     type: pull-request
@@ -126,6 +131,9 @@ resources:
       jira_id: {{JIRA_URL}}
       debug: true
 
+  - name: metadata
+    type: build-metadata
+
 jobs:
 ### Job to Test Pull Request and set the status of the Pull Request
   - name: test-prs
@@ -136,6 +144,7 @@ jobs:
         version: every
       - get: gradle-dependencies-cache
         resource: gradle-dependencies-cache
+      - get: metadata
       - put: pull-request
         params:
           path: spring-repo
@@ -145,20 +154,28 @@ jobs:
           platform: linux
           image_resource:
             type: docker-image
-            source: {repository: byrnedo/alpine-curl, tag: "latest"}
+            source:
+              repository: >-
+                      registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+              username: {{DOCKER_REGISTRY_USERNAME}}
+              password: {{DOCKER_REGISTRY_PASSWORD}}
+              tag: 1.0.37
           inputs:
           - name: spring-repo
+          - name: metadata
           run:
             dir: spring-repo
             path: bash
             args:
               - scripts/jira-add-comment.sh
+              - |
+                echo 'Success in deploying to kubernetes DEV cluster - $(cat ../metadata/${BUILD_PIPELINE_NAME}) on $(cat ../metadata/${BUILD_JOB_NAME}) job. $(cat ../metadata/${ATC_EXTERNAL_URL})/teams/mainframe-services/pipelines/$(cat ../metadata/${BUILD_PIPELINE_NAME})/jobs/$(cat ../metadata/${BUILD_JOB_NAME})/builds/$(cat ../metadata/${BUILD_NAME}) for details!'
           params:
             JIRA_USER: {{JIRA_USER}}
             JIRA_PWD: {{JIRA_PWD}}
             JIRA_URL: {{JIRA_URL}}
             ID_PATH: JIRA_ID.txt
-            MSG: Success in deploying to kubernetes DEV cluster - {BUILD_PIPELINE_NAME} on {BUILD_JOB_NAME} job. {ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/{BUILD_PIPELINE_NAME}/jobs/{BUILD_JOB_NAME}/builds/{BUILD_NAME} for details!
+            MSG: Success in deploying to kubernetes DEV cluster - /metadata/${BUILD_PIPELINE_NAME} on metadata.$BUILD_JOB_NAME job. metadata.${ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME for details!
       - put: jira-post-comment
         inputs:
         - name: jira_id_file
