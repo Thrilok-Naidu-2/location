@@ -1,7 +1,6 @@
 package com.marksandspencer.location;
 
 import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.kafka.KafkaMessage;
 import com.marksandspencer.location.kafka.Listener;
 import com.marksandspencer.location.repository.LocationRepository;
 import com.thoughtworks.xstream.XStream;
@@ -19,7 +18,6 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 

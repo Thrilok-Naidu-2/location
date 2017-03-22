@@ -2,7 +2,6 @@ package com.marksandspencer.location.kafka;
 
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.repository.LocationRepository;
-import com.marksandspencer.location.repository.MongoTestRepo;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -29,10 +28,6 @@ public class Listener {
         XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(Location.class);
         xStream.ignoreUnknownElements();
-
-        //KafkaMessage msg = new KafkaMessage((String) record.value());
-        //repository.save(msg);
-        //latch.countDown();
 
         Location msg = (Location) xStream.fromXML((String) record.value());
         repository.save(msg);
