@@ -164,18 +164,18 @@ jobs:
           - name: spring-repo
           - name: metadata
           run:
-            dir: spring-repo
             path: bash
             args:
-              - scripts/jira-add-comment.sh
+              - c
               - |
-                echo 'Success in deploying to kubernetes DEV cluster - $(cat ../metadata/${BUILD_PIPELINE_NAME}) on $(cat ../metadata/${BUILD_JOB_NAME}) job. $(cat ../metadata/${ATC_EXTERNAL_URL})/teams/mainframe-services/pipelines/$(cat ../metadata/${BUILD_PIPELINE_NAME})/jobs/$(cat ../metadata/${BUILD_JOB_NAME})/builds/$(cat ../metadata/${BUILD_NAME}) for details!'
+                ls metadata
+                spring-repo/scripts/jira-add-comment.sh 'Success in deploying to kubernetes DEV cluster - $(cat metadata/${BUILD_PIPELINE_NAME}) on $(cat metadata/${BUILD_JOB_NAME}) job. $(cat metadata/${ATC_EXTERNAL_URL})/teams/mainframe-services/pipelines/$(cat metadata/${BUILD_PIPELINE_NAME})/jobs/$(cat metadata/${BUILD_JOB_NAME})/builds/$(cat metadata/${BUILD_NAME}) for details!'
           params:
             JIRA_USER: {{JIRA_USER}}
             JIRA_PWD: {{JIRA_PWD}}
             JIRA_URL: {{JIRA_URL}}
             ID_PATH: JIRA_ID.txt
-            MSG: Success in deploying to kubernetes DEV cluster - /metadata/${BUILD_PIPELINE_NAME} on metadata.$BUILD_JOB_NAME job. metadata.${ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME for details!
+            MSG: Success in deploying to kubernetes DEV cluster - metadata/${BUILD_PIPELINE_NAME} on metadata.$BUILD_JOB_NAME job. metadata.${ATC_EXTERNAL_URL}/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME for details!
       - put: jira-post-comment
         inputs:
         - name: jira_id_file
