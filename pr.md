@@ -3,7 +3,7 @@
 - Pipeline changes for Concourse
 - Complete pipeline to Deploying into Kubernetes
 - testing the PR merge pipeline
-- 01
+- updated concourse pipeline for test reports and jira
 
 @DigitalInnovation/mainframe-services please review
 
