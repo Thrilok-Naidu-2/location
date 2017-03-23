@@ -396,6 +396,7 @@ jobs:
         trigger: true
       - get: git-repo-cache
         passed: [unit-and-acceptance-test]
+      - get: version
       # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
       # script requires a parameter, which isn't currently supported by concourse.
       - task: decrypt-files
