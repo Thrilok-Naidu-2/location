@@ -659,10 +659,10 @@ jobs:
                 password: {{DOCKER_REGISTRY_PASSWORD}}
                 tag: 1.0.37
             inputs:
-            - name: spring-repo
+            - name: git-repo-prepared
             - name: metadata
             run:
-              dir: spring-repo
+              dir: git-repo-prepared
               path: sh
               args:
                 - -c
@@ -746,10 +746,10 @@ jobs:
                   password: {{DOCKER_REGISTRY_PASSWORD}}
                   tag: 1.0.37
               inputs:
-              - name: spring-repo
+              - name: git-repo-prepared
               - name: metadata
               run:
-                dir: spring-repo
+                dir: git-repo-prepared
                 path: sh
                 args:
                   - -c
@@ -784,10 +784,10 @@ jobs:
                 password: {{DOCKER_REGISTRY_PASSWORD}}
                 tag: 1.0.37
             inputs:
-            - name: spring-repo
+            - name: git-repo-prepared
             - name: metadata
             run:
-              dir: spring-repo
+              dir: git-repo-prepared
               path: sh
               args:
                 - -c
@@ -878,10 +878,10 @@ jobs:
                   password: {{DOCKER_REGISTRY_PASSWORD}}
                   tag: 1.0.37
               inputs:
-              - name: spring-repo
+              - name: git-repo-prepared
               - name: metadata
               run:
-                dir: spring-repo
+                dir: git-repo-prepared
                 path: sh
                 args:
                   - -c
@@ -916,10 +916,10 @@ jobs:
                 password: {{DOCKER_REGISTRY_PASSWORD}}
                 tag: 1.0.37
             inputs:
-            - name: spring-repo
+            - name: git-repo-prepared
             - name: metadata
             run:
-              dir: spring-repo
+              dir: git-repo-prepared
               path: sh
               args:
                 - -c
@@ -1003,10 +1003,10 @@ jobs:
                   password: {{DOCKER_REGISTRY_PASSWORD}}
                   tag: 1.0.37
               inputs:
-              - name: spring-repo
+              - name: git-repo-prepared
               - name: metadata
               run:
-                dir: spring-repo
+                dir: git-repo-prepared
                 path: sh
                 args:
                   - -c
@@ -1041,10 +1041,10 @@ jobs:
                 password: {{DOCKER_REGISTRY_PASSWORD}}
                 tag: 1.0.37
             inputs:
-            - name: spring-repo
+            - name: git-repo-prepared
             - name: metadata
             run:
-              dir: spring-repo
+              dir: git-repo-prepared
               path: sh
               args:
                 - -c
