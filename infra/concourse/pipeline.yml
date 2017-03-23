@@ -169,7 +169,8 @@ jobs:
               - -c
               - |
                 ls metadata
-                spring-repo/scripts/jira-add-comment.sh 'Success in deploying to kubernetes DEV cluster - $(cat metadata/${BUILD_PIPELINE_NAME}) on $(cat metadata/BUILD_JOB_NAME) job. $(cat metadata/${ATC_EXTERNAL_URL})/teams/mainframe-services/pipelines/$(cat metadata/${BUILD_PIPELINE_NAME})/jobs/$(cat metadata/${BUILD_JOB_NAME})/builds/$(cat metadata/${BUILD_NAME}) for details!'
+                ls -latr spring-repo/scripts
+                spring-repo/scripts/jira-add-comment.sh 'Success in deploying to kubernetes DEV cluster - $(cat metadata/${BUILD_PIPELINE_NAME}) on $(cat metadata/BUILD_JOB_NAME) job. $(cat metadata/atc-external-url)/teams/mainframe-services/pipelines/$(cat metadata/${BUILD_PIPELINE_NAME})/jobs/$(cat metadata/${BUILD_JOB_NAME})/builds/$(cat metadata/${BUILD_NAME}) for details!'
           params:
             JIRA_USER: {{JIRA_USER}}
             JIRA_PWD: {{JIRA_PWD}}
