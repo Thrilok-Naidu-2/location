@@ -35,6 +35,17 @@ resource_types:
       repository: jtarchie/pr
       tag: test
 
+  - name: http-api
+    type: docker-image
+    source:
+      repository: aequitas/http-api-resource
+      tag: latest
+
+  - name: build-metadata
+    type: docker-image
+    source:
+      repository: mastertinner/build-metadata-resource
+
 resources:
   - name: pull-request
     type: pull-request
@@ -43,14 +54,14 @@ resources:
       private_key: {{GIT_PRIVATE_KEY}}
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
-      base: master
+      base: {{GIT_BRANCH}}
 
   - name: merge-pull-requests
     type: pull-request-test
     source:
       access_token: {{GIT_ACCESS_TOKEN}}
       private_key: {{GIT_PRIVATE_KEY}}
-      base: master
+      base: {{GIT_BRANCH}}
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
 
@@ -65,7 +76,7 @@ resources:
     type: git
     source: &spring-repo-source # apply a YAML anchor so we can refer to this in the cache resource
       uri: {{GIT_REPO}}
-      branch: master
+      branch: {{GIT_BRANCH}}
       private_key: {{GIT_PRIVATE_KEY}}
       ignore_paths:
         - README.md
@@ -105,6 +116,9 @@ resources:
       <<: *spring-repo-source
       paths:
         - soapui/build.gradle
+
+  - name: metadata
+    type: build-metadata
 
 jobs:
 ### Job to Test Pull Request and set the status of the Pull Request
@@ -184,20 +198,21 @@ jobs:
                 - acceptanceTest
                 - -Dspring.profiles.active=prod
         on_failure:
-          put: pull-request
-          params:
-            path: spring-repo
-            status: failure
-          put: slack-alert
-          params:
-            silent: true
-            text: The Pull Request failed the tests  - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-            username: mf
-            icon_emoji: ":campfire:"
-          put: teams-alert
-          params:
-            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: The Pull Request failed the tests  - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+          do:
+          - put: pull-request
+            params:
+              path: spring-repo
+              status: failure
+          - put: slack-alert
+            params:
+              silent: true
+              text: The Pull Request failed the tests  - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+              username: mf
+              icon_emoji: ":campfire:"
+          - put: teams-alert
+            params:
+              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+              text: The Pull Request failed the tests  - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: pull-request
         params:
           path: spring-repo
@@ -228,16 +243,17 @@ jobs:
             method: merge
             commit_msg: merge-pull-requests/pr.md
         on_failure:
-          put: slack-alert
-          params:
-            silent: true
-            text: Unable to Merge the Pull Request - Will need to be done Manually - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-            username: mf
-            icon_emoji: ":loading:"
-          put: teams-alert
-          params:
-            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Unable to Merge the Pull Request - Will need to be done Manually - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+          do:
+          - put: slack-alert
+            params:
+              silent: true
+              text: Unable to Merge the Pull Request - Will need to be done Manually - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+              username: mf
+              icon_emoji: ":loading:"
+          - put: teams-alert
+            params:
+              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+              text: Unable to Merge the Pull Request - Will need to be done Manually - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: slack-alert
         params:
           silent: true
@@ -281,6 +297,8 @@ jobs:
             GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
           outputs:
             - name: git-repo-prepared
+      - put: version
+        params: { bump: patch }
       - task: unit-and-acceptancetest # this task is basically the same as the check task above
         config:
           platform: linux
@@ -294,23 +312,81 @@ jobs:
             GRADLE_USER_HOME: ../git-repo-cache/.gradle
           run:
             dir: git-repo-prepared
-            path: ./gradlew
+            path: sh
             args:
-              - test
-              - acceptanceTest
-              - -Dspring.profiles.active=prod
+            - -c
+            - |
+              ./gradlew test acceptanceTest -Dspring.profiles.active=prod
+              cd ..
+              cp -a git-repo-prepared/build/. git-repo-prepared-reports/build/
+          outputs:
+            - name: git-repo-prepared-reports
         on_failure:
-          put: slack-alert
-          params:
-            silent: true
-            text: Unit and Acceptance Test Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-            username: mf
-            icon_emoji: ":facepalm:"
-          put: teams-alert
-          params:
-            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Unit and Acceptance Test Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-
+          do:
+          - put: slack-alert
+            params:
+              silent: true
+              text: Unit and Acceptance Test Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+              username: mf
+              icon_emoji: ":facepalm:"
+          - put: teams-alert
+            params:
+              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+              text: Unit and Acceptance Test Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+      - try:
+        do:
+        - task: upload-unit-test-reports
+          config:
+            platform: linux
+            image_resource:
+              type: docker-image
+              source:
+                repository: >-
+                         registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                username: {{DOCKER_REGISTRY_USERNAME}}
+                password: {{DOCKER_REGISTRY_PASSWORD}}
+                tag: 1.0.37
+            inputs:
+              - name: git-repo-prepared
+              - name: git-repo-prepared-reports
+              - name: version
+            params:
+              REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
+              TEST_NAME_IN: test
+              TEST_NAME_OUT: ut
+              SERVICE_NAME: {{RELEASE_NAME}}
+            run:
+              dir: git-repo-prepared-reports
+              path: bash
+              args:
+                - ../git-repo-prepared/scripts/upload-report-files.sh
+                - ../version/number
+        - task: upload-acceptance-test-reports
+          config:
+            platform: linux
+            image_resource:
+              type: docker-image
+              source:
+                repository: >-
+                         registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                username: {{DOCKER_REGISTRY_USERNAME}}
+                password: {{DOCKER_REGISTRY_PASSWORD}}
+                tag: 1.0.37
+            inputs:
+              - name: git-repo-prepared
+              - name: git-repo-prepared-reports
+              - name: version
+            params:
+              REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
+              TEST_NAME_IN: acceptanceTest
+              TEST_NAME_OUT: at
+              SERVICE_NAME: {{RELEASE_NAME}}
+            run:
+              dir: git-repo-prepared-reports
+              path: bash
+              args:
+                - ../git-repo-prepared/scripts/upload-report-files.sh
+                - ../version/number
 
 ## Job to Run Integration test post the merge
   - name: Integration-test
@@ -320,6 +396,7 @@ jobs:
         trigger: true
       - get: git-repo-cache
         passed: [unit-and-acceptance-test]
+      - get: version
       # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
       # script requires a parameter, which isn't currently supported by concourse.
       - task: decrypt-files
@@ -357,21 +434,55 @@ jobs:
             GRADLE_USER_HOME: ../git-repo-cache/.gradle
           run:
             dir: git-repo-prepared
-            path: ./gradlew
+            path: sh
             args:
-              - -Dspring.profiles.active=prod
-              - integrationTest
+            - -c
+            - |
+              ./gradlew integrationTest -Dspring.profiles.active=prod
+              cd ..
+              cp -a git-repo-prepared/build/. git-repo-prepared-reports/build/
+          outputs:
+            - name: git-repo-prepared-reports
         on_failure:
-          put: slack-alert
-          params:
-            silent: true
-            text: Integration Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-            username: mf
-            icon_emoji: ":facepalm:"
-          put: teams-alert
-          params:
-            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Integration Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+          do:
+          - put: slack-alert
+            params:
+              silent: true
+              text: Integration Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+              username: mf
+              icon_emoji: ":facepalm:"
+          - put: teams-alert
+            params:
+              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+              text: Integration Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+      - try:
+        do:
+        - task: upload-integration-test-reports
+          config:
+            platform: linux
+            image_resource:
+              type: docker-image
+              source:
+                repository: >-
+                         registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                username: {{DOCKER_REGISTRY_USERNAME}}
+                password: {{DOCKER_REGISTRY_PASSWORD}}
+                tag: 1.0.37
+            inputs:
+              - name: git-repo-prepared
+              - name: git-repo-prepared-reports
+              - name: version
+            params:
+              REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
+              TEST_NAME_IN: integrationTest
+              TEST_NAME_OUT: it
+              SERVICE_NAME: {{RELEASE_NAME}}
+            run:
+              dir: git-repo-prepared-reports
+              path: bash
+              args:
+                - ../git-repo-prepared/scripts/upload-report-files.sh
+                - ../version/number
 
   - name: build-and-push-docker-image
     serial_groups: [version]
@@ -380,8 +491,7 @@ jobs:
       - get: git-repo
         passed: [Integration-test]
         trigger: true
-      - put: version
-        params: { bump: patch }
+      - get: version
       - put: git-repo
         params: { repository: git-repo, tag: version/version, only_tag: true, tag_prefix: "LOCATION-SERVICE-" }
       # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
@@ -435,16 +545,17 @@ jobs:
               ./gradlew -PprojVersion=$(cat ../version/number) dockerPushImage
         timeout: 5m
         on_failure:
-          put: slack-alert
-          params:
-            silent: true
-            text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/orion/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-            username: mfs
-            icon_emoji: ":facepalm:"
-          put: teams-alert
-          params:
-            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/orion/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+          do:
+          - put: slack-alert
+            params:
+              silent: true
+              text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/orion/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+              username: mfs
+              icon_emoji: ":facepalm:"
+          - put: teams-alert
+            params:
+              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+              text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/orion/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: slack-alert
         params:
           silent: true
@@ -463,6 +574,7 @@ jobs:
         passed: [build-and-push-docker-image]
         trigger: true
       - get: version
+      - get: metadata
       # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
       # script requires a parameter, which isn't currently supported by concourse.
       - task: decrypt-files
@@ -512,26 +624,55 @@ jobs:
               - -e dev
         timeout: 5m
         on_failure:
-          put: slack-alert
+          do:
+          - put: slack-alert
+            params:
+              silent: true
+              text: Deployment to the Kubernetes DEV Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+              username: mfs
+              icon_emoji: ":fire:"
+          - put: teams-alert
+            params:
+              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+              text: Deployment to the Kubernetes DEV Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+      - try:
+        do:
+        - put: slack-alert
           params:
             silent: true
-            text: Deployment to the Kubernetes DEV Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Success in deploying to kubernetes DEV cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
             username: mfs
-            icon_emoji: ":fire:"
-          put: teams-alert
+            icon_emoji: ":dancing-mario:"
+        - put: teams-alert
           params:
-            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Deployment to the Kubernetes DEV Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-      - put: slack-alert
-        params:
-          silent: true
-          text: Success in deploying to kubernetes DEV cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-          username: mfs
-          icon_emoji: ":dancing-mario:"
-      - put: teams-alert
-        params:
-          title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: Success in deploying to kubernetes DEV cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
+            text: Success in deploying to kubernetes DEV cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+        - task: add-jira-comment
+          config:
+            platform: linux
+            image_resource:
+              type: docker-image
+              source:
+                repository: >-
+                        registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                username: {{DOCKER_REGISTRY_USERNAME}}
+                password: {{DOCKER_REGISTRY_PASSWORD}}
+                tag: 1.0.37
+            inputs:
+            - name: git-repo-prepared
+            - name: metadata
+            run:
+              dir: git-repo-prepared
+              path: sh
+              args:
+                - -c
+                - |
+                  sh scripts/jira-add-comment.sh "Success in deploying to kubernetes DEV cluster - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+            params:
+              JIRA_USER: {{JIRA_USER}}
+              JIRA_PWD: {{JIRA_PWD}}
+              JIRA_URL: {{JIRA_URL}}
+              ID_PATH: JIRA_ID.txt
 
   - name: dev-api-test
     plan:
@@ -539,6 +680,7 @@ jobs:
         passed: [deploy-to-kube-dev]
         trigger: true
       - get: soapui-dependencies-cache
+      - get: metadata
       # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
       # script requires a parameter, which isn't currently supported by concourse.
       - task: decrypt-files
@@ -579,28 +721,83 @@ jobs:
             path: ../gradlew
             args:
               - soaptest
+              - -Phost=registry-service.devk8s.mnsdigital.io
         on_failure:
-          put: slack-alert
+          do:
+          - put: slack-alert
+            params:
+              silent: true
+              text: Test API on the Dev Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+              username: mf
+              icon_emoji: ":facepalm:"
+          - put: teams-alert
+            params:
+              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+              text: Test API on the Dev Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+          - task: add-jira-comment
+            config:
+              platform: linux
+              image_resource:
+                type: docker-image
+                source:
+                  repository: >-
+                          registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                  username: {{DOCKER_REGISTRY_USERNAME}}
+                  password: {{DOCKER_REGISTRY_PASSWORD}}
+                  tag: 1.0.37
+              inputs:
+              - name: git-repo-prepared
+              - name: metadata
+              run:
+                dir: git-repo-prepared
+                path: sh
+                args:
+                  - -c
+                  - |
+                    sh scripts/jira-add-comment.sh "Test API on the Dev Environment Failed - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+              params:
+                JIRA_USER: {{JIRA_USER}}
+                JIRA_PWD: {{JIRA_PWD}}
+                JIRA_URL: {{JIRA_URL}}
+                ID_PATH: JIRA_ID.txt
+      - try:
+        do:
+        - put: slack-alert
           params:
             silent: true
-            text: Test on the Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-            username: mf
-            icon_emoji: ":facepalm:"
-          put: teams-alert
+            text: Environment DEV API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            username: mfs
+            icon_emoji: ":dancing-mario:"
+        - put: teams-alert
           params:
-            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Test on the Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-      - put: slack-alert
-        params:
-          silent: true
-          text: Environment DEV API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-          username: mfs
-          icon_emoji: ":dancing-mario:"
-      - put: teams-alert
-        params:
-          title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: Environment DEV API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-
+            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
+            text: Environment DEV API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+        - task: add-jira-comment
+          config:
+            platform: linux
+            image_resource:
+              type: docker-image
+              source:
+                repository: >-
+                        registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                username: {{DOCKER_REGISTRY_USERNAME}}
+                password: {{DOCKER_REGISTRY_PASSWORD}}
+                tag: 1.0.37
+            inputs:
+            - name: git-repo-prepared
+            - name: metadata
+            run:
+              dir: git-repo-prepared
+              path: sh
+              args:
+                - -c
+                - |
+                  sh scripts/jira-add-comment.sh "Environment DEV API test successful - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+            params:
+              JIRA_USER: {{JIRA_USER}}
+              JIRA_PWD: {{JIRA_PWD}}
+              JIRA_URL: {{JIRA_URL}}
+              ID_PATH: JIRA_ID.txt
 
   - name: deploy-to-kube-test
     plan:
@@ -608,6 +805,7 @@ jobs:
         passed: [build-and-push-docker-image]
         trigger: true
       - get: version
+      - get: metadata
       # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
       # script requires a parameter, which isn't currently supported by concourse.
       - task: decrypt-files
@@ -657,27 +855,81 @@ jobs:
               - -e dev
         timeout: 5m
         on_failure:
-          put: slack-alert
+          do:
+          - put: slack-alert
+            params:
+              silent: true
+              text: Deployment to the Kubernetes Test Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+              username: mfs
+              icon_emoji: ":fire:"
+          - put: teams-alert
+            params:
+              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+              text: Deployment to the Kubernetes Test Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+          - task: add-jira-comment
+            config:
+              platform: linux
+              image_resource:
+                type: docker-image
+                source:
+                  repository: >-
+                          registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                  username: {{DOCKER_REGISTRY_USERNAME}}
+                  password: {{DOCKER_REGISTRY_PASSWORD}}
+                  tag: 1.0.37
+              inputs:
+              - name: git-repo-prepared
+              - name: metadata
+              run:
+                dir: git-repo-prepared
+                path: sh
+                args:
+                  - -c
+                  - |
+                    sh scripts/jira-add-comment.sh "Deployment to the Kubernetes Test Cluster Failed - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+              params:
+                JIRA_USER: {{JIRA_USER}}
+                JIRA_PWD: {{JIRA_PWD}}
+                JIRA_URL: {{JIRA_URL}}
+                ID_PATH: JIRA_ID.txt
+      - try:
+        do:
+        - put: slack-alert
           params:
             silent: true
-            text: Deployment to the Kubernetes Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            text: Success in deploying to kubernetes Test cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
             username: mfs
-            icon_emoji: ":fire:"
-          put: teams-alert
+            icon_emoji: ":dancing-mario:"
+        - put: teams-alert
           params:
-            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Deployment to the Kubernetes Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-      - put: slack-alert
-        params:
-          silent: true
-          text: Success in deploying to kubernetes cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-          username: mfs
-          icon_emoji: ":dancing-mario:"
-      - put: teams-alert
-        params:
-          title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: Success in deploying to kubernetes cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-
+            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
+            text: Success in deploying to kubernetes Test cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+        - task: add-jira-comment
+          config:
+            platform: linux
+            image_resource:
+              type: docker-image
+              source:
+                repository: >-
+                        registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                username: {{DOCKER_REGISTRY_USERNAME}}
+                password: {{DOCKER_REGISTRY_PASSWORD}}
+                tag: 1.0.37
+            inputs:
+            - name: git-repo-prepared
+            - name: metadata
+            run:
+              dir: git-repo-prepared
+              path: sh
+              args:
+                - -c
+                - |
+                  sh scripts/jira-add-comment.sh "Success in deploying to kubernetes Test cluster - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+            params:
+              JIRA_USER: {{JIRA_USER}}
+              JIRA_PWD: {{JIRA_PWD}}
+              JIRA_URL: {{JIRA_URL}}
+              ID_PATH: JIRA_ID.txt
 
   - name: test-api-test
     plan:
@@ -685,6 +937,7 @@ jobs:
         passed: [deploy-to-kube-test]
         trigger: true
       - get: soapui-dependencies-cache
+      - get: metadata
       # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
       # script requires a parameter, which isn't currently supported by concourse.
       - task: decrypt-files
@@ -725,25 +978,80 @@ jobs:
             path: ../gradlew
             args:
               - soaptest
+              - -Phost=registry-service.testk8s.mnsdigital.io
         on_failure:
-          put: slack-alert
+          do:
+          - put: slack-alert
+            params:
+              silent: true
+              text: Test API on the Test Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+              username: mf
+              icon_emoji: ":facepalm:"
+          - put: teams-alert
+            params:
+              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+              text: Test API on the Test Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+          - task: add-jira-comment
+            config:
+              platform: linux
+              image_resource:
+                type: docker-image
+                source:
+                  repository: >-
+                          registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                  username: {{DOCKER_REGISTRY_USERNAME}}
+                  password: {{DOCKER_REGISTRY_PASSWORD}}
+                  tag: 1.0.37
+              inputs:
+              - name: git-repo-prepared
+              - name: metadata
+              run:
+                dir: git-repo-prepared
+                path: sh
+                args:
+                  - -c
+                  - |
+                    sh scripts/jira-add-comment.sh "Test API on the Test Environment Failed - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+              params:
+                JIRA_USER: {{JIRA_USER}}
+                JIRA_PWD: {{JIRA_PWD}}
+                JIRA_URL: {{JIRA_URL}}
+                ID_PATH: JIRA_ID.txt
+      - try:
+        do:
+        - put: slack-alert
           params:
             silent: true
-            text: Test on the Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-            username: mf
-            icon_emoji: ":facepalm:"
-          put: teams-alert
+            text: Test environment API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+            username: mfs
+            icon_emoji: ":dancing-mario:"
+        - put: teams-alert
           params:
-            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            text: Test on the Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-      - put: slack-alert
-        params:
-          silent: true
-          text: Environment API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-          username: mfs
-          icon_emoji: ":dancing-mario:"
-      - put: teams-alert
-        params:
-          title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
-          text: Environment API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-
+            title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
+            text: Test environment API test successful - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+        - task: add-jira-comment
+          config:
+            platform: linux
+            image_resource:
+              type: docker-image
+              source:
+                repository: >-
+                        registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                username: {{DOCKER_REGISTRY_USERNAME}}
+                password: {{DOCKER_REGISTRY_PASSWORD}}
+                tag: 1.0.37
+            inputs:
+            - name: git-repo-prepared
+            - name: metadata
+            run:
+              dir: git-repo-prepared
+              path: sh
+              args:
+                - -c
+                - |
+                  sh scripts/jira-add-comment.sh "Test environment API test successful - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+            params:
+              JIRA_USER: {{JIRA_USER}}
+              JIRA_PWD: {{JIRA_PWD}}
+              JIRA_URL: {{JIRA_URL}}
+              ID_PATH: JIRA_ID.txt
