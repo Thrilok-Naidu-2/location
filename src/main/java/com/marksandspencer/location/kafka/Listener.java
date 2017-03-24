@@ -21,6 +21,8 @@ public class Listener {
         return latch;
     }
 
+    public void resetLatch() { latch = new CountDownLatch(1); }
+
     private CountDownLatch latch = new CountDownLatch(1);
 
     @KafkaListener(topics = "topic1")
