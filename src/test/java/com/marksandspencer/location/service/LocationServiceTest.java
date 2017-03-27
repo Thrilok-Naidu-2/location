@@ -2,8 +2,11 @@ package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationListing;
+import com.marksandspencer.location.exception.LocationAlreadyExistsException;
+import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.repository.LocationRepository;
+import com.marksandspencer.location.service.impl.LocationServiceImpl;
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -12,27 +15,21 @@ import java.util.Collections;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class LocationServiceTest {
-
-    private static final String SAP = "SAP";
-
+	
     private static final String LOCATION_ID = "1234";
-
-    private static final String V1 = "v1";
-
-    private static final String V2 = "v2";
-
-    private static final String V3 = "v3";
 
 	@Test
 	public void shouldGetLocationListing() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);
-		final LocationService locationService = new LocationService(locationRepository);
+		final LocationService locationService = new LocationServiceImpl(locationRepository);
 		when(locationRepository.findAll()).thenReturn(Collections.singletonList(LocationFactory.getLocation()));
 
 		final ArrayList<LocationListing> listing = locationService.getLocationsListings();
@@ -46,7 +43,7 @@ public class LocationServiceTest {
 	@Test
 	public void shouldGetLocationByLocationId() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);
-		final LocationService locationService = new LocationService(locationRepository);
+		final LocationService locationService = new LocationServiceImpl(locationRepository);
 		when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
 
 		final Location location = locationService.getLocationById(LOCATION_ID);
@@ -62,7 +59,7 @@ public class LocationServiceTest {
 	@Test
 	public void shouldAddLocationToRepository() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
-        final LocationService locationService = new LocationService(locationRepository);
+        final LocationService locationService = new LocationServiceImpl(locationRepository);
         when(locationRepository.save(LocationFactory.getLocation())).thenReturn(LocationFactory.getLocation());
 
         final Location location = locationService.addLocation(LocationFactory.getLocation());
@@ -78,7 +75,7 @@ public class LocationServiceTest {
 	public void shouldUpdateLocation() {
 
         final LocationRepository locationRepository = mock(LocationRepository.class);
-        final LocationService locationService = new LocationService(locationRepository);
+        final LocationService locationService = new LocationServiceImpl(locationRepository);
         when(locationRepository.save(LocationFactory.getLocation())).thenReturn(LocationFactory.getLocation());
 
         final Location location = locationService.updateLocation(LocationFactory.getLocation());
@@ -94,7 +91,7 @@ public class LocationServiceTest {
 	@Test
 	public void shouldDeleteLocationByLocationId() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
-        final LocationService locationService = new LocationService(locationRepository);
+        final LocationService locationService = new LocationServiceImpl(locationRepository);
         when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
 
         locationService.deleteByLocationId(LOCATION_ID);
@@ -105,7 +102,7 @@ public class LocationServiceTest {
 	@Test
 	public void shouldCheckIfLocationExistsByLocationId_IsTrue() {
 	    final LocationRepository locationRepository = mock(LocationRepository.class);
-        final LocationService locationService = new LocationService(locationRepository);
+        final LocationService locationService = new LocationServiceImpl(locationRepository);
         when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
 
         final boolean exists = locationService.existsByLocationId(LOCATION_ID);
@@ -116,11 +113,43 @@ public class LocationServiceTest {
     @Test
     public void shouldCheckIfLocationExistsByLocationId_IsFalse() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
-        final LocationService locationService = new LocationService(locationRepository);
+        final LocationService locationService = new LocationServiceImpl(locationRepository);
         when(locationRepository.findByLocationId("999999")).thenReturn(null);
 
         final boolean exists = locationService.existsByLocationId("999999");
 
         assertThat(exists, is(false));
     }
+
+	@Test
+	public void shouldThrowLocationAlreadyExistsException() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		final Location location = new Location();
+		location.setLocationId(LOCATION_ID);
+		when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(location);
+		try {
+			locationService.addLocation(location);
+			fail("Expected an exception to be thrown as the service already exists" );
+		} catch (LocationAlreadyExistsException e) {
+			assertTrue(e.getMessage().equalsIgnoreCase("The given location already exists"));
+		}
+
+	}
+
+	@Test
+	public void shouldThrowLocationNotFoundException() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		final Location location = new Location();
+		location.setLocationId(LOCATION_ID);
+		when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(null);
+		try {
+			locationService.updateLocation(location);
+			fail("Expected an exception to be thrown as unable to find the service" );
+		} catch (NoLocationFoundException e) {
+			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Location:1234"));
+		}
+
+	}
 }

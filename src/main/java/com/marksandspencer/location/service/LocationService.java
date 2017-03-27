@@ -2,49 +2,22 @@ package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationListing;
-import com.marksandspencer.location.repository.LocationRepository;
-import org.apache.commons.lang.StringUtils;
-import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.stream.Collectors;
 
-@Service
-public class LocationService {
+public interface LocationService {
 
-	private final LocationRepository locationRepository;
 
-	public LocationService(final LocationRepository locationRepository) {
-		this.locationRepository = locationRepository;
-	}
+	ArrayList<LocationListing> getLocationsListings();
 
-	public ArrayList<LocationListing> getLocationsListings() {
-		return locationRepository.findAll().stream()
-				.map(r -> new LocationListing(r.getLocationId(), r.getName(), r.getType()))
-				.collect(Collectors.toCollection(ArrayList::new));
-	}
+	Location getLocationById(final String locationId);
 
-	public Location getLocationById(final String locationId) {
-		return locationRepository.findByLocationId(locationId);
-	}
+	Location addLocation(final Location location);
 
-	public Location addLocation(final Location location) {
-		return save(location);
-	}
+	Location updateLocation(final Location location);
 
-	public Location updateLocation(final Location location) {
-		return save(location);
-	}
+	boolean existsByLocationId(final String locationId);
 
-	public boolean existsByLocationId(final String locationId) {
-		return locationRepository.findByLocationId(locationId) != null && StringUtils.isNotEmpty(locationRepository.findByLocationId(locationId).getName());
-	}
+	void deleteByLocationId(final String locationId);
 
-    public void deleteByLocationId(final String locationId) {
-	    locationRepository.delete(locationRepository.findByLocationId(locationId).getLocationId());
-    }
-
-    private Location save(final Location location) {
-        return locationRepository.save(location);
-    }
 }
