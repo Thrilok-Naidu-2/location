@@ -91,7 +91,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public LocationService registryService(final MockConfig mockConfig, final LocationRepository repo) {
+	public LocationService locationService(final MockConfig mockConfig, final LocationRepository repo) {
 		if (!mockConfig.getData()) {
 			return new LocationServiceImpl(repo);
 		} else {

@@ -106,7 +106,7 @@ public class AcceptanceTest {
 	public void putNewLocationDuplicateResource() {
 		final String path = baseUrl + port + registryServiceUri + mockedLocationIdForPut;
 		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
-		doThrow(new LocationAlreadyExistsException("test message")).when(mockLocationService.addLocation(any()));
+		doThrow(new LocationAlreadyExistsException("test message")).when(mockLocationService).addLocation(any());
 
 		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when().put(path)
 				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
@@ -132,7 +132,7 @@ public class AcceptanceTest {
 		final String path =  baseUrl + port + registryServiceUri + mockedLocationIdForPost;
 		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
 		when(mockLocationService.existsByLocationId(any())).thenReturn(false);
-		doThrow(new LocationAlreadyExistsException("test message")).when(mockLocationService.addLocation(any()));
+		doThrow(new LocationAlreadyExistsException("test message")).when(mockLocationService).updateLocation(any());
 
 		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when()
 				.post(path)
