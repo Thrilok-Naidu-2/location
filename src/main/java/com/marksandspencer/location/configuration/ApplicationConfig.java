@@ -1,6 +1,10 @@
 package com.marksandspencer.location.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.location.repository.LocationRepository;
+import com.marksandspencer.location.service.LocationService;
+import com.marksandspencer.location.service.impl.LocationServiceImpl;
+import com.marksandspencer.location.service.impl.LocationServiceMockImpl;
 import com.mongodb.MongoClientOptions;
 import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
 import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
@@ -86,4 +90,12 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		return tomcat;
 	}
 
+	@Bean
+	public LocationService locationService(final MockConfig mockConfig, final LocationRepository repo) {
+		if (!mockConfig.getData()) {
+			return new LocationServiceImpl(repo);
+		} else {
+			return new LocationServiceMockImpl();
+		}
+	}
 }
