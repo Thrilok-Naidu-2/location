@@ -59,6 +59,7 @@ gradlew test integrationTest acceptanceTest -PprojVersion=1.0.0 -Dspring.profile
 
 ### Endpoints
 - This service uses Swagger. Once the app is running navigate to [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+- Navigate to the project root to view the basic UI.
 - For git information on the current build visit [http://localhost:8080/info](http://localhost:8080/info)
 - Concourse pipeline found [here](https://ci.dachs.dog/teams/mainframe-services/pipelines/location-service).
 <hr>
