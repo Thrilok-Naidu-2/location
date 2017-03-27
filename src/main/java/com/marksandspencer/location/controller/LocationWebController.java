@@ -1,6 +1,6 @@
 package com.marksandspencer.location.controller;
 
-import com.marksandspencer.location.domain.RegisteredServiceForm;
+import com.marksandspencer.location.domain.LocationForm;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import org.springframework.stereotype.Controller;
@@ -20,22 +20,22 @@ public class LocationWebController {
 	}
 
 	@RequestMapping(value = "/", method = RequestMethod.GET)
-	public ModelAndView getAllRegisteredServices(final ModelAndView mv) {
+	public ModelAndView getAllLocations(final ModelAndView mv) {
 		mv.addObject("listing", locationService.getLocationsListings());
-		mv.addObject("service", new RegisteredServiceForm());
-		mv.setViewName("serviceRegistry");
+		mv.addObject("location", new LocationForm());
+		mv.setViewName("locationRegistry");
 		return mv;
 	}
 
 	@RequestMapping(value = "/save", method = RequestMethod.POST)
-	public String addService(@ModelAttribute(value = "service") final RegisteredServiceForm service) {
-		locationService.addLocation(LocationFactory.createLocation(service));
+	public String addLocation(@ModelAttribute(value = "location") final LocationForm locationForm) {
+		locationService.addLocation(LocationFactory.createLocation(locationForm));
 		return "redirect:/";
 	}
 
-	@RequestMapping(value = "/delete/{name}", method = RequestMethod.POST)
-	public String deleteService(@PathVariable final String name) {
-		locationService.deleteByLocationId(name);
+	@RequestMapping(value = "/delete/{locationId}", method = RequestMethod.POST)
+	public String deleteLocation(@PathVariable final String locationId) {
+		locationService.deleteByLocationId(locationId);
 		return "redirect:/";
 	}
 }
