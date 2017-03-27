@@ -19,8 +19,20 @@ Service to hold the locations.
 
 ## Setup
 This service uses Java, Gradle, and MongoDB.
-<br>
-There is also project specific checkstyle/code style config that can be found in the config folder.  For help on how to apply this in your IDE use [this](https://confluence.devops.mnscorp.net/display/EE/Checkstyle+with+IDEA) page. 
+#### Git hooks
+You need to install the git hooks found in git/hooks into your own machine.  Do this by copying the hooks into the .git/hooks folder.  
+```
+# Navigate to the root folder of the project
+cp -R git/hooks/ .git/hooks/
+```
+Git should then pick them up automatically.  If it is not, check they are executable.  The hooks provide two aims.  One is to automatically update the JIRA_ID.txt file with the issue number found in the commit message. It can then be used in the Concourse pipeline.
+The aim of the pre-commit hook is to run checkstyle on the code. It uses our custom xml to perform the check and will fail the commit if there are any breaches. You will need to set some git config commands.
+```
+git config --add checkstyle.jar config/checkstyle/checkstyle-7.5.1-all.jar
+git config --add checkstyle.checkfile config/checkstyle/checkstyle.xml
+```
+#### Checkstyle/Codestyle
+The project specific checkstyle/code style config can be found in the config folder.  For help on how to apply this in your IDE use [this](https://confluence.devops.mnscorp.net/display/EE/Checkstyle+with+IDEA) page. 
 
 ## Build & Deploy
 Run the build.sh script from a terminal. This will create a jar file in the build folder. Then use the run.sh script to run the jar using Java. 
