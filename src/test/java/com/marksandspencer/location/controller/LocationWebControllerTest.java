@@ -1,12 +1,11 @@
 package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.domain.Location;
+import com.marksandspencer.location.domain.LocationForm;
 import com.marksandspencer.location.domain.LocationListing;
-import com.marksandspencer.location.domain.RegisteredServiceForm;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -27,58 +26,57 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@Ignore
 public class LocationWebControllerTest {
 
 	@Mock
 	private LocationService locationServiceMock;
 
 	@InjectMocks
-	private LocationWebController regstryWebController;
+	private LocationWebController locationWebController;
 
 	private MockMvc mockMvc;
 
 	@Before
 	public void setup() {
 		MockitoAnnotations.initMocks(this);
-		this.mockMvc = MockMvcBuilders.standaloneSetup(regstryWebController).build();
+		this.mockMvc = MockMvcBuilders.standaloneSetup(locationWebController).build();
 	}
 
     @Test
-    public void shouldGetRegistryListing() throws Exception {
+    public void shouldGetLocationListing() throws Exception {
 		final ArrayList<LocationListing> listing = LocationFactory.getLocationList();
         given(locationServiceMock.getLocationsListings()).willReturn(LocationFactory.getLocationList());
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
-                .andExpect(forwardedUrl("serviceRegistry"))
+                .andExpect(forwardedUrl("locationRegistry"))
                 .andExpect(model().attributeExists("listing"))
                 .andExpect(model().attribute("listing", is(listing)));
     }
 
     @Test
-    public void shouldAddService() throws Exception {
-		final RegisteredServiceForm service = getRegisteredServiceForm();
-		final Location location = LocationFactory.createLocation(service);
+    public void shouldAddLocation() throws Exception {
+		final LocationForm locationForm = getLocationForm();
+		final Location location = LocationFactory.createLocation(locationForm);
         given(locationServiceMock.addLocation(any())).willReturn(location);
-        mockMvc.perform(post("/save/").param("name", service.getName())
-                .param("description", service.getDescription())
-                .param("location", service.getLocation()))
+        mockMvc.perform(post("/save/").param("locationId", locationForm.getLocationId())
+                .param("name", locationForm.getName())
+                .param("type", locationForm.getType()))
                 .andExpect(status().is3xxRedirection());
         verify(locationServiceMock, atLeastOnce()).addLocation(any());
     }
 
 	@Test
 	public void shouldDeleteService() throws Exception {
-		mockMvc.perform(post("/delete/{name}", "Price-Service"))
+		mockMvc.perform(post("/delete/{locationId}", "8A9B001"))
 				.andExpect(status().is3xxRedirection());
-		verify(locationServiceMock, atLeastOnce()).deleteByLocationId("Price-Service");
+		verify(locationServiceMock, atLeastOnce()).deleteByLocationId("8A9B001");
 	}
 
-	private RegisteredServiceForm getRegisteredServiceForm() {
-		final RegisteredServiceForm registeredServiceForm = new RegisteredServiceForm();
-		registeredServiceForm.setName("price-service");
-		registeredServiceForm.setDescription("Price Service");
-		registeredServiceForm.setLocation("http://api.marksandspencer.com/location/v1/services/price-service");
-		return registeredServiceForm;
+	private LocationForm getLocationForm() {
+		final LocationForm locationForm = new LocationForm();
+		locationForm.setLocationId("8A9B001");
+		locationForm.setName("Marble Arch");
+		locationForm.setType("Store");
+		return locationForm;
 	}
 }

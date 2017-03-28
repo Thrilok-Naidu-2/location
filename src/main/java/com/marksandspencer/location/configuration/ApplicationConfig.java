@@ -1,6 +1,10 @@
 package com.marksandspencer.location.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.location.repository.LocationRepository;
+import com.marksandspencer.location.service.LocationService;
+import com.marksandspencer.location.service.impl.LocationServiceImpl;
+import com.marksandspencer.location.service.impl.LocationServiceMockImpl;
 import com.mongodb.MongoClientOptions;
 import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
 import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
@@ -16,7 +20,7 @@ import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 import org.thymeleaf.spring4.SpringTemplateEngine;
 import org.thymeleaf.spring4.view.ThymeleafViewResolver;
-import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
+import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
 @Configuration
 @EnableWebMvc
@@ -55,9 +59,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean(name = "templateResolver")
-	public ServletContextTemplateResolver getTemplateResolver() {
-		final ServletContextTemplateResolver templateResolver = new ServletContextTemplateResolver();
-		templateResolver.setPrefix("WEB-INF/views/");
+	public ClassLoaderTemplateResolver getTemplateResolver() {
+		final ClassLoaderTemplateResolver templateResolver = new ClassLoaderTemplateResolver();
+		//templateResolver.setPrefix("WEB-INF/views/");
 		templateResolver.setSuffix(".html");
 		templateResolver.setTemplateMode("HTML5");
 		return templateResolver;
@@ -86,4 +90,12 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		return tomcat;
 	}
 
+	@Bean
+	public LocationService locationService(final MockConfig mockConfig, final LocationRepository repo) {
+		if (!mockConfig.getData()) {
+			return new LocationServiceImpl(repo);
+		} else {
+			return new LocationServiceMockImpl();
+		}
+	}
 }

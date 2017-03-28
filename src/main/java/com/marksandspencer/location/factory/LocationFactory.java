@@ -2,7 +2,7 @@ package com.marksandspencer.location.factory;
 
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationListing;
-import com.marksandspencer.location.domain.RegisteredServiceForm;
+import com.marksandspencer.location.domain.LocationForm;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
@@ -53,22 +53,19 @@ public class LocationFactory {
 		return service;
 	}
 
-	public static Location createLocation(final RegisteredServiceForm registeredServiceForm) {
+	public static Location createLocation(final LocationForm locationForm) {
 
-		final Location service = new Location();
+		final Location location = new Location();
 
-		// change this to the locationId
-		service.setLocationId("1234");
-		if (StringUtils.isNotEmpty(registeredServiceForm.getName())) {
-			service.setName(registeredServiceForm.getName());
+		if (StringUtils.isNotEmpty(locationForm.getLocationId())) {
+			location.setLocationId(locationForm.getLocationId());
 		} else {
-			service.setName(("Service : " + UUID.randomUUID()));
+			location.setName(("ID : " + UUID.randomUUID()));
 		}
-		// TODO
-		service.setName(registeredServiceForm.getName());
-		service.setType("Store");
-		service.setPostcode(""); //setDescription(registeredServiceForm.getDescription());
+		location.setName(locationForm.getName());
+		location.setType(locationForm.getType());
+		location.setPostcode("");
 
-		return service;
+		return location;
 	}
 }
