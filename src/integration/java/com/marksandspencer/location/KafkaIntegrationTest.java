@@ -9,7 +9,7 @@ import com.ibm.mq.MQQueueManager;
 import com.ibm.mq.constants.MQConstants;
 import com.marksandspencer.helper.FileUtils;
 import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.kafka.Listener;
+import com.marksandspencer.location.kafka.LocationKafkaListener;
 import com.marksandspencer.location.repository.LocationRepository;
 import org.junit.After;
 import org.junit.Before;
@@ -37,7 +37,7 @@ public class KafkaIntegrationTest {
     private LocationRepository locationRepository;
 
     @Autowired
-    private Listener listener;
+    private LocationKafkaListener listener;
 
     private final String locationFileName = "sample-location.xml";
 

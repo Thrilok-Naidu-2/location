@@ -13,7 +13,7 @@ import java.util.concurrent.CountDownLatch;
 /**
  * Created by b8966378 on 16/03/2017.
  */
-public class Listener {
+public class LocationKafkaListener {
     @Autowired
     private LocationService locationService;
 

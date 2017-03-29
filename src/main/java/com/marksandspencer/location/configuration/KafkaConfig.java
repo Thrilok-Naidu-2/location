@@ -1,6 +1,6 @@
 package com.marksandspencer.location.configuration;
 
-import com.marksandspencer.location.kafka.Listener;
+import com.marksandspencer.location.kafka.LocationKafkaListener;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -52,7 +52,7 @@ public class KafkaConfig {
     }
 
     @Bean
-    public Listener listener() {
-        return new Listener();
+    public LocationKafkaListener listener() {
+        return new LocationKafkaListener();
     }
 }
