@@ -2,11 +2,10 @@ package com.marksandspencer.location;
 
 import com.ibm.mq.*;
 import com.ibm.mq.constants.MQConstants;
+import com.marksandspencer.helper.FileUtils;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.kafka.Listener;
 import com.marksandspencer.location.repository.LocationRepository;
-import com.thoughtworks.xstream.XStream;
-import com.thoughtworks.xstream.io.xml.StaxDriver;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -17,9 +16,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
@@ -38,8 +34,9 @@ public class KafkaIntegrationTest {
     private Listener listener;
 
     private final String TEST_FILENAME = "sample-location.xml";
-    private final String TEST_ID = getLocationIdFromFile(TEST_FILENAME);
-    private final String TEST_MESSAGE = getXMLFromFile(TEST_FILENAME);
+    private final Location TEST_LOCATION = (Location) FileUtils.convertXMLFileToObject(TEST_FILENAME, Location.class);
+    private final String TEST_ID = TEST_LOCATION.getLocationId();
+    private final String TEST_MESSAGE = FileUtils.readFile(TEST_FILENAME);
 
     @Value("${mq.hostname}")
     private String mqHostName;
@@ -50,7 +47,7 @@ public class KafkaIntegrationTest {
     @Value("${mq.port}")
     private int mqPort;
 
-    @Value("${spring.kafka.timeout}")
+    @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
     @Value("${mq.queueManagerName}")
@@ -96,32 +93,6 @@ public class KafkaIntegrationTest {
         inputQ.put(mqMessage, pmo);
         inputQ.close();
         qMgr.disconnect();
-    }
-
-    private String getLocationIdFromFile(String fileName) {
-        ClassLoader classLoader = getClass().getClassLoader();
-        File file = new File(classLoader.getResource(fileName).getFile());
-        XStream xStream = new XStream(new StaxDriver());
-        xStream.processAnnotations(Location.class);
-        xStream.ignoreUnknownElements();
-        Location location = (Location) xStream.fromXML(file);
-        return location.getLocationId();
-    }
-
-    private String getXMLFromFile(String fileName) {
-        ClassLoader classLoader = getClass().getClassLoader();
-        File file = new File(classLoader.getResource(fileName).getFile());
-        StringBuilder builder = new StringBuilder();
-        try {
-            BufferedReader br = new BufferedReader(new FileReader(file));
-            String currentLine;
-            while ((currentLine = br.readLine()) != null) {
-                builder.append(currentLine);
-            }
-        } catch (Exception e) {
-            return null;
-        }
-        return builder.toString();
     }
 
     private Location findByLocationId(String locationId) {

@@ -22,8 +22,11 @@ import java.util.Map;
 @Configuration
 @EnableKafka
 public class KafkaConfig {
-    @Value("${spring.kafka.bootstrap-server}")
+    @Value("${kafka.bootstrap-server}")
     private String bootstrapServers;
+
+    @Value("${kafka.group}")
+    private String groupId;
 
     @Bean
     KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>> kafkaListenerContainerFactory() {
@@ -44,7 +47,7 @@ public class KafkaConfig {
         propsMap.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
         propsMap.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
         propsMap.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
-        propsMap.put(ConsumerConfig.GROUP_ID_CONFIG, "group1");
+        propsMap.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
         return propsMap;
     }
 

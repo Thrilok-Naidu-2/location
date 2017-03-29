@@ -1,7 +1,7 @@
 package com.marksandspencer.location.kafka;
 
 import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.repository.LocationRepository;
+import com.marksandspencer.location.service.LocationService;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -15,7 +15,7 @@ import java.util.concurrent.CountDownLatch;
  */
 public class Listener {
     @Autowired
-    private LocationRepository repository;
+    private LocationService locationService;
 
     public CountDownLatch getLatch() {
         return latch;
@@ -25,14 +25,15 @@ public class Listener {
 
     private CountDownLatch latch = new CountDownLatch(1);
 
-    @KafkaListener(topics = "topic1")
+    @KafkaListener(topics = "${kafka.topic}")
     public void listen(ConsumerRecord<?, ?> record) {
         XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(Location.class);
         xStream.ignoreUnknownElements();
 
         Location msg = (Location) xStream.fromXML((String) record.value());
-        repository.save(msg);
+        locationService.addLocation(msg);
         latch.countDown();
     }
+
 }
