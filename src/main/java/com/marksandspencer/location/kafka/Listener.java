@@ -21,17 +21,19 @@ public class Listener {
         return latch;
     }
 
-    public void resetLatch() { latch = new CountDownLatch(1); }
+    public void resetLatch() {
+        latch = new CountDownLatch(1);
+    }
 
     private CountDownLatch latch = new CountDownLatch(1);
 
     @KafkaListener(topics = "${kafka.topic}")
-    public void listen(ConsumerRecord<?, ?> record) {
-        XStream xStream = new XStream(new StaxDriver());
+    public void listen(final ConsumerRecord<?, ?> record) {
+        final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(Location.class);
         xStream.ignoreUnknownElements();
 
-        Location msg = (Location) xStream.fromXML((String) record.value());
+        final Location msg = (Location) xStream.fromXML((String) record.value());
         locationService.addLocation(msg);
         latch.countDown();
     }

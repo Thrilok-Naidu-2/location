@@ -1,6 +1,11 @@
 package com.marksandspencer.location;
 
-import com.ibm.mq.*;
+import com.ibm.mq.MQEnvironment;
+import com.ibm.mq.MQException;
+import com.ibm.mq.MQMessage;
+import com.ibm.mq.MQPutMessageOptions;
+import com.ibm.mq.MQQueue;
+import com.ibm.mq.MQQueueManager;
 import com.ibm.mq.constants.MQConstants;
 import com.marksandspencer.helper.FileUtils;
 import com.marksandspencer.location.domain.Location;
@@ -23,20 +28,24 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
- * Tests for the entire messaging pipeline, following a message from MQ to Kafka to MongoDB
+ * Tests for the entire messaging pipeline, following a message from MQ to Kafka to MongoDB.
  */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class KafkaIntegrationTest {
     @Resource
     private LocationRepository locationRepository;
+
     @Autowired
     private Listener listener;
 
-    private final String TEST_FILENAME = "sample-location.xml";
-    private final Location TEST_LOCATION = (Location) FileUtils.convertXMLFileToObject(TEST_FILENAME, Location.class);
-    private final String TEST_ID = TEST_LOCATION.getLocationId();
-    private final String TEST_MESSAGE = FileUtils.readFile(TEST_FILENAME);
+    private final String locationFileName = "sample-location.xml";
+
+    private final Location location = (Location) FileUtils.convertXmlFileToObject(locationFileName, Location.class);
+
+    private final String locationId = location.getLocationId();
+
+    private final String locationMessage = FileUtils.readFile(locationFileName);
 
     @Value("${mq.hostname}")
     private String mqHostName;
@@ -71,31 +80,31 @@ public class KafkaIntegrationTest {
 
     @Test
     public void addKafkaMessageSuccess() throws Exception {
-        putMessageOnMQ(TEST_MESSAGE);
+        putMessageOnMq(locationMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         assertThat(listener.getLatch().getCount()).isEqualTo(0);
-        assertThat(findByLocationId(TEST_ID)).isNotNull();
+        assertThat(findByLocationId(locationId)).isNotNull();
     }
 
     @After
     public void tearDown() {
         listener.resetLatch();
-        locationRepository.delete(findByLocationId(TEST_ID));
+        locationRepository.delete(findByLocationId(locationId));
     }
 
-    private void putMessageOnMQ(String message) throws MQException, IOException {
-        MQQueueManager qMgr = new MQQueueManager(mqQueueManagerName);
-        int openOptions = MQConstants.MQOO_OUTPUT;
-        MQQueue inputQ = qMgr.accessQueue(mqQueueName, openOptions);
-        MQMessage mqMessage = new MQMessage();
+    private void putMessageOnMq(final String message) throws MQException, IOException {
+        final MQQueueManager qMgr = new MQQueueManager(mqQueueManagerName);
+        final int openOptions = MQConstants.MQOO_OUTPUT;
+        final MQQueue inputQ = qMgr.accessQueue(mqQueueName, openOptions);
+        final MQMessage mqMessage = new MQMessage();
         mqMessage.writeString(message);
-        MQPutMessageOptions pmo = new MQPutMessageOptions();
+        final MQPutMessageOptions pmo = new MQPutMessageOptions();
         inputQ.put(mqMessage, pmo);
         inputQ.close();
         qMgr.disconnect();
     }
 
-    private Location findByLocationId(String locationId) {
+    private Location findByLocationId(final String locationId) {
         return locationRepository.findByLocationId(locationId);
     }
 }

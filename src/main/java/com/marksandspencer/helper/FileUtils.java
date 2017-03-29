@@ -3,40 +3,43 @@ package com.marksandspencer.helper;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
 import java.net.URL;
 
 /**
  * Created by b8966378 on 28/03/2017.
  */
 public class FileUtils {
-    public static File getFile(String fileName) {
-        URL resource = FileUtils.class.getClassLoader().getResource(fileName);
+    public static File getFile(final String fileName) {
+        final URL resource = FileUtils.class.getClassLoader().getResource(fileName);
         if (resource == null) {
             throw new RuntimeException("File \"" + fileName + "\" not found");
         }
         return new File(resource.getFile());
     }
 
-    public static String readFile(String fileName) {
-        StringBuilder builder = new StringBuilder();
+    public static String readFile(final String fileName) {
+        final StringBuilder builder = new StringBuilder();
         try (BufferedReader br = new BufferedReader((new FileReader(getFile(fileName))))) {
             String currentLine;
             while ((currentLine = br.readLine()) != null) {
                 builder.append(currentLine);
             }
             return builder.toString();
-        }
-        catch (FileNotFoundException e) {
+        } catch (FileNotFoundException e) {
             throw new RuntimeException(e);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
-    public static Object convertXMLFileToObject(String fileName, Class className) {
-        File file = FileUtils.getFile(fileName);
-        XStream xStream = new XStream(new StaxDriver());
+    public static Object convertXmlFileToObject(final String fileName, final Class className) {
+        final File file = FileUtils.getFile(fileName);
+        final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
         return xStream.fromXML(file);
