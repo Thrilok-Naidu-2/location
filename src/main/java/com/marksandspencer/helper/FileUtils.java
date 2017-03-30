@@ -1,6 +1,7 @@
 package com.marksandspencer.helper;
 
 import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.converters.basic.DateConverter;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 
 import java.io.BufferedReader;
@@ -37,11 +38,18 @@ public class FileUtils {
         }
     }
 
-    public static Object convertXmlFileToObject(final String fileName, final Class className) {
-        final File file = FileUtils.getFile(fileName);
+    public static Object convertXMLToObject(final String xml, final Class className) {
         final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
-        return xStream.fromXML(file);
+
+        String[] formats = {"yyyy-MM-dd"};
+        xStream.registerConverter(new DateConverter("yyyy-MM-dd", formats));
+        return xStream.fromXML(xml);
+    }
+
+    public static Object convertXmlFileToObject(final String fileName, final Class className) {
+        String xml = readFile(fileName);
+        return convertXMLToObject(xml, className);
     }
 }

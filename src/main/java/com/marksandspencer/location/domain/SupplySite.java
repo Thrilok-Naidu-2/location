@@ -2,8 +2,12 @@ package com.marksandspencer.location.domain;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
-import javax.xml.bind.annotation.*;
-import javax.xml.datatype.XMLGregorianCalendar;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlSchemaType;
+import javax.xml.bind.annotation.XmlType;
+import java.util.Date;
+
 
 /**
      * <p>Java class for anonymous complex type.
@@ -54,10 +58,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
         private String articleGrp;
         @XStreamAlias("DCValidFromDate")
         @XmlSchemaType(name = "date")
-        private XMLGregorianCalendar dcValidFromDate;
+        private Date dcValidFromDate;
         @XStreamAlias("DCValidToDate")
         @XmlSchemaType(name = "date")
-        private XMLGregorianCalendar dcValidToDate;
+        private Date dcValidToDate;
         @XStreamAlias("DepotSiteCode")
         private String depotSiteCode;
         @XStreamAlias("DeptNo")
@@ -104,10 +108,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
          *
          * @return
          *     possible object is
-         *     {@link XMLGregorianCalendar }
+         *     {@link Date }
          *
          */
-        public XMLGregorianCalendar getDCValidFromDate() {
+        public Date getDCValidFromDate() {
             return dcValidFromDate;
         }
 
@@ -116,10 +120,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
          *
          * @param value
          *     allowed object is
-         *     {@link XMLGregorianCalendar }
+         *     {@link Date }
          *
          */
-        public void setDCValidFromDate(XMLGregorianCalendar value) {
+        public void setDCValidFromDate(Date value) {
             this.dcValidFromDate = value;
         }
 
@@ -128,10 +132,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
          *
          * @return
          *     possible object is
-         *     {@link XMLGregorianCalendar }
+         *     {@link Date }
          *
          */
-        public XMLGregorianCalendar getDCValidToDate() {
+        public Date getDCValidToDate() {
             return dcValidToDate;
         }
 
@@ -140,10 +144,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
          *
          * @param value
          *     allowed object is
-         *     {@link XMLGregorianCalendar }
+         *     {@link Date }
          *
          */
-        public void setDCValidToDate(XMLGregorianCalendar value) {
+        public void setDCValidToDate(Date value) {
             this.dcValidToDate = value;
         }
 

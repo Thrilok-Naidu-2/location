@@ -1,10 +1,14 @@
 package com.marksandspencer.location.domain;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
+import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
-import javax.xml.bind.annotation.*;
-import javax.xml.datatype.XMLGregorianCalendar;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlSchemaType;
+import javax.xml.bind.annotation.XmlType;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 
@@ -71,10 +75,10 @@ public  class Customer {
     private String custNo;
     @XStreamAlias("ChangeStartDate")
     @XmlSchemaType(name = "date")
-    private XMLGregorianCalendar changeStartDate;
+    private Date changeStartDate;
     @XStreamAlias("ChangeEndDate")
     @XmlSchemaType(name = "date")
-    private XMLGregorianCalendar changeEndDate;
+    private Date changeEndDate;
     @XStreamAlias("DeliveryMethod")
     private String deliveryMethod;
     @XStreamAlias("PriceListType")
@@ -91,10 +95,10 @@ public  class Customer {
     private String lastName;
     @XStreamAlias("ValidFromDate")
     @XmlSchemaType(name = "date")
-    private XMLGregorianCalendar validFromDate;
+    private Date validFromDate;
     @XStreamAlias("ValidToDate")
     @XmlSchemaType(name = "date")
-    private XMLGregorianCalendar validToDate;
+    private Date validToDate;
     @XStreamAlias("SupplySiteDeptCode")
     private String supplySiteDeptCode;
     @XStreamAlias("StockMaintainDeptCode")
@@ -105,7 +109,7 @@ public  class Customer {
     private String rdcCode;
     @XStreamAlias("AccountGrp")
     private String accountGrp;
-    @XStreamAlias("Partner")
+    @XStreamImplicit(itemFieldName="Partner")
     private List<Partner> partner;
 
     /**
@@ -372,9 +376,9 @@ public  class Customer {
      * Gets the value of the changeStartDate property.
      *
      * @return possible object is
-     * {@link XMLGregorianCalendar }
+     * {@link Date }
      */
-    public XMLGregorianCalendar getChangeStartDate() {
+    public Date getChangeStartDate() {
         return changeStartDate;
     }
 
@@ -382,9 +386,9 @@ public  class Customer {
      * Sets the value of the changeStartDate property.
      *
      * @param value allowed object is
-     *              {@link XMLGregorianCalendar }
+     *              {@link Date }
      */
-    public void setChangeStartDate(XMLGregorianCalendar value) {
+    public void setChangeStartDate(Date value) {
         this.changeStartDate = value;
     }
 
@@ -392,9 +396,9 @@ public  class Customer {
      * Gets the value of the changeEndDate property.
      *
      * @return possible object is
-     * {@link XMLGregorianCalendar }
+     * {@link Date }
      */
-    public XMLGregorianCalendar getChangeEndDate() {
+    public Date getChangeEndDate() {
         return changeEndDate;
     }
 
@@ -402,9 +406,9 @@ public  class Customer {
      * Sets the value of the changeEndDate property.
      *
      * @param value allowed object is
-     *              {@link XMLGregorianCalendar }
+     *              {@link Date }
      */
-    public void setChangeEndDate(XMLGregorianCalendar value) {
+    public void setChangeEndDate(Date value) {
         this.changeEndDate = value;
     }
 
@@ -552,9 +556,9 @@ public  class Customer {
      * Gets the value of the validFromDate property.
      *
      * @return possible object is
-     * {@link XMLGregorianCalendar }
+     * {@link Date }
      */
-    public XMLGregorianCalendar getValidFromDate() {
+    public Date getValidFromDate() {
         return validFromDate;
     }
 
@@ -562,9 +566,9 @@ public  class Customer {
      * Sets the value of the validFromDate property.
      *
      * @param value allowed object is
-     *              {@link XMLGregorianCalendar }
+     *              {@link Date }
      */
-    public void setValidFromDate(XMLGregorianCalendar value) {
+    public void setValidFromDate(Date value) {
         this.validFromDate = value;
     }
 
@@ -572,9 +576,9 @@ public  class Customer {
      * Gets the value of the validToDate property.
      *
      * @return possible object is
-     * {@link XMLGregorianCalendar }
+     * {@link Date }
      */
-    public XMLGregorianCalendar getValidToDate() {
+    public Date getValidToDate() {
         return validToDate;
     }
 
@@ -582,9 +586,9 @@ public  class Customer {
      * Sets the value of the validToDate property.
      *
      * @param value allowed object is
-     *              {@link XMLGregorianCalendar }
+     *              {@link Date }
      */
-    public void setValidToDate(XMLGregorianCalendar value) {
+    public void setValidToDate(Date value) {
         this.validToDate = value;
     }
 

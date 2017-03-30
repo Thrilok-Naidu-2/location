@@ -1,8 +1,8 @@
 package com.marksandspencer.location.controller;
 
-import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationForm;
 import com.marksandspencer.location.domain.LocationListing;
+import com.marksandspencer.location.domain.Site;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import org.junit.Before;
@@ -26,7 +26,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-public class LocationWebControllerTest {
+public class SiteWebControllerTest {
 
 	@Mock
 	private LocationService locationServiceMock;
@@ -45,7 +45,7 @@ public class LocationWebControllerTest {
     @Test
     public void shouldGetLocationListing() throws Exception {
 		final ArrayList<LocationListing> listing = LocationFactory.getLocationList();
-        given(locationServiceMock.getLocationsListings()).willReturn(LocationFactory.getLocationList());
+        //given(locationServiceMock.getLocationsListings()).willReturn(LocationFactory.getLocationList());
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(forwardedUrl("locationRegistry"))
@@ -53,10 +53,10 @@ public class LocationWebControllerTest {
                 .andExpect(model().attribute("listing", is(listing)));
     }
 
-    @Test
+	@Test
     public void shouldAddLocation() throws Exception {
 		final LocationForm locationForm = getLocationForm();
-		final Location location = LocationFactory.createLocation(locationForm);
+		final Site location = LocationFactory.createLocation(locationForm);
         given(locationServiceMock.addLocation(any())).willReturn(location);
         mockMvc.perform(post("/save/").param("locationId", locationForm.getLocationId())
                 .param("name", locationForm.getName())

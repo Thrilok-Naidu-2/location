@@ -2,8 +2,11 @@ package com.marksandspencer.location.domain;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
-import javax.xml.bind.annotation.*;
-import javax.xml.datatype.XMLGregorianCalendar;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlSchemaType;
+import javax.xml.bind.annotation.XmlType;
+import java.util.Date;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -33,10 +36,10 @@ public  class Layout {
     private String blockingReason;
     @XStreamAlias("BlockFromDate")
     @XmlSchemaType(name = "date")
-    private XMLGregorianCalendar blockFromDate;
+    private Date blockFromDate;
     @XStreamAlias("BlockToDate")
     @XmlSchemaType(name = "date")
-    private XMLGregorianCalendar blockToDate;
+    private Date blockToDate;
 
     /**
      * Gets the value of the layout property.
@@ -187,10 +190,10 @@ public  class Layout {
      *
      * @return
      *     possible object is
-     *     {@link XMLGregorianCalendar }
+     *     {@link Date }
      *
      */
-    public XMLGregorianCalendar getBlockFromDate() {
+    public Date getBlockFromDate() {
         return blockFromDate;
     }
 
@@ -199,10 +202,10 @@ public  class Layout {
      *
      * @param value
      *     allowed object is
-     *     {@link XMLGregorianCalendar }
+     *     {@link Date }
      *
      */
-    public void setBlockFromDate(XMLGregorianCalendar value) {
+    public void setBlockFromDate(Date value) {
         this.blockFromDate = value;
     }
 
@@ -211,10 +214,10 @@ public  class Layout {
      *
      * @return
      *     possible object is
-     *     {@link XMLGregorianCalendar }
+     *     {@link Date }
      *
      */
-    public XMLGregorianCalendar getBlockToDate() {
+    public Date getBlockToDate() {
         return blockToDate;
     }
 
@@ -223,10 +226,10 @@ public  class Layout {
      *
      * @param value
      *     allowed object is
-     *     {@link XMLGregorianCalendar }
+     *     {@link Date }
      *
      */
-    public void setBlockToDate(XMLGregorianCalendar value) {
+    public void setBlockToDate(Date value) {
         this.blockToDate = value;
     }
 

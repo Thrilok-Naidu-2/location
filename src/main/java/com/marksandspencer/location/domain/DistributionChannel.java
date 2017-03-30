@@ -1,10 +1,10 @@
 package com.marksandspencer.location.domain;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
+import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlType;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,9 +18,9 @@ import java.util.List;
 public  class DistributionChannel {
     @XStreamAlias("SalesOffice")
     private String salesOffice;
-    @XStreamAlias("SalesOrg")
+    @XStreamImplicit(itemFieldName="SalesOrg")
     private List<String> salesOrg;
-    @XStreamAlias("DistrChannel")
+    @XStreamImplicit(itemFieldName="DistrChannel")
     private List<String> distrChannel;
 
         /**

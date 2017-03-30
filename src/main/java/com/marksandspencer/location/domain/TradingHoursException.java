@@ -2,8 +2,12 @@ package com.marksandspencer.location.domain;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
-import javax.xml.bind.annotation.*;
-import javax.xml.datatype.XMLGregorianCalendar;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlSchemaType;
+import javax.xml.bind.annotation.XmlType;
+import java.util.Date;
+
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "TradingHoursException", propOrder = {
@@ -15,10 +19,10 @@ public  class TradingHoursException {
 
     @XStreamAlias("ValidFromDate")
     @XmlSchemaType(name = "date")
-    private XMLGregorianCalendar validFromDate;
+    private Date validFromDate;
     @XStreamAlias("ValidToDate")
     @XmlSchemaType(name = "date")
-    private XMLGregorianCalendar validToDate;
+    private Date validToDate;
     //TODO add required tag
     @XStreamAlias("Validity")
     private Validity validity;
@@ -28,10 +32,10 @@ public  class TradingHoursException {
      *
      * @return
      *     possible object is
-     *     {@link XMLGregorianCalendar }
+     *     {@link Date }
      *
      */
-    public XMLGregorianCalendar getValidFromDate() {
+    public Date getValidFromDate() {
         return validFromDate;
     }
 
@@ -40,10 +44,10 @@ public  class TradingHoursException {
      *
      * @param value
      *     allowed object is
-     *     {@link XMLGregorianCalendar }
+     *     {@link Date }
      *
      */
-    public void setValidFromDate(XMLGregorianCalendar value) {
+    public void setValidFromDate(Date value) {
         this.validFromDate = value;
     }
 
@@ -52,10 +56,10 @@ public  class TradingHoursException {
      *
      * @return
      *     possible object is
-     *     {@link XMLGregorianCalendar }
+     *     {@link Date }
      *
      */
-    public XMLGregorianCalendar getValidToDate() {
+    public Date getValidToDate() {
         return validToDate;
     }
 
@@ -64,10 +68,10 @@ public  class TradingHoursException {
      *
      * @param value
      *     allowed object is
-     *     {@link XMLGregorianCalendar }
+     *     {@link Date }
      *
      */
-    public void setValidToDate(XMLGregorianCalendar value) {
+    public void setValidToDate(Date value) {
         this.validToDate = value;
     }
 

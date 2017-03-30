@@ -8,7 +8,7 @@ import javax.validation.constraints.NotNull;
 import java.net.URI;
 
 @Configuration("LocationConfig")
-@ConfigurationProperties(prefix = "location")
+@ConfigurationProperties(prefix = "site")
 public class LocationConfig {
     @NotNull
     private String endpoint;

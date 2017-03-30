@@ -2,78 +2,24 @@ package com.marksandspencer.location.domain;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
+import org.springframework.data.annotation.Id;
 
-import java.util.ArrayList;
-import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlSchemaType;
-import javax.xml.bind.annotation.XmlType;
-import javax.xml.datatype.XMLGregorianCalendar;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 
 
-@XmlAccessorType//(XmlAccessType.FIELD)
-@XmlType(propOrder = {
-        "siteNo",
-        "site",
-        "calender",
-        "receivePt",
-        "unloadPt",
-        "paymentCardType",
-        "merchantID",
-        "autoDASInd",
-        "siteLatitude",
-        "siteLongitude",
-        "owner",
-        "intlLocNo1",
-        "intLocNo2",
-        "intLocNoInd",
-        "custOrderCollectionType",
-        "channelCode",
-        "closingDate",
-        "openingDate",
-        "divisionCode",
-        "divisionID",
-        "areaID",
-        "mainCtrySite",
-        "deliveryStatus",
-        "singleDeliveryInd",
-        "storeTypeCode",
-        "storeReportSeqNo",
-        "cftoInd",
-        "locationTypeName",
-        "vatRegionNo",
-        "divisionDesc",
-        "areaDesc",
-        "storeClass",
-        "siteProfile",
-        "exportInterInd",
-        "siteCat",
-        "locationType",
-        "salesOrg",
-        "distrChannel",
-        "accountGrp",
-        "customerNumber",
-        "articleGroup",
-        "organisation",
-        "distributionChannel",
-        "goodsReceipt",
-        "tradingHoursException",
-        "deliveryStatusException",
-        "listing",
-        "purchasing",
-        "pos",
-        "layout",
-        "customer",
-        "supplySite"
-})
+@XmlAccessorType(XmlAccessType.FIELD)
 @XmlRootElement(name = "Site")
 @XStreamAlias("Site")
 public class Site {
 
+    @Id
     @XStreamAlias("SiteNo")
     private String siteNo;
 
@@ -86,19 +32,19 @@ public class Site {
     private String calender;
 
 
-    @XStreamAlias("ReceivePt")
+    @XStreamImplicit(itemFieldName="ReceivePt")
     private List<String> receivePt;
 
 
-    @XStreamAlias("UnloadPt")
+    @XStreamImplicit(itemFieldName="UnloadPt")
     private List<String> unloadPt;
 
 
-    @XStreamAlias("PaymentCardType")
+    @XStreamImplicit(itemFieldName="PaymentCardType")
     private List<String> paymentCardType;
 
 
-    @XStreamAlias("MerchantID")
+    @XStreamImplicit(itemFieldName="MerchantID")
     private List<String> merchantID;
 
 
@@ -141,12 +87,12 @@ public class Site {
 
     @XmlSchemaType(name = "date")
     @XStreamAlias("ClosingDate")
-    private XMLGregorianCalendar closingDate;
+    private Date closingDate;
 
 
     @XmlSchemaType(name = "date")
     @XStreamAlias("OpeningDate")
-    private XMLGregorianCalendar openingDate;
+    private Date openingDate;
 
 
     @XStreamAlias("DivisionCode")
@@ -731,10 +677,10 @@ public class Site {
      *
      * @return
      *     possible object is
-     *     {@link XMLGregorianCalendar }
+     *     {@link Date }
      *
      */
-    public XMLGregorianCalendar getClosingDate() {
+    public Date getClosingDate() {
         return closingDate;
     }
 
@@ -743,10 +689,10 @@ public class Site {
      *
      * @param value
      *     allowed object is
-     *     {@link XMLGregorianCalendar }
+     *     {@link Date }
      *
      */
-    public void setClosingDate(XMLGregorianCalendar value) {
+    public void setClosingDate(Date value) {
         this.closingDate = value;
     }
 
@@ -755,10 +701,10 @@ public class Site {
      *
      * @return
      *     possible object is
-     *     {@link XMLGregorianCalendar }
+     *     {@link Date }
      *
      */
-    public XMLGregorianCalendar getOpeningDate() {
+    public Date getOpeningDate() {
         return openingDate;
     }
 
@@ -767,10 +713,10 @@ public class Site {
      *
      * @param value
      *     allowed object is
-     *     {@link XMLGregorianCalendar }
+     *     {@link Date }
      *
      */
-    public void setOpeningDate(XMLGregorianCalendar value) {
+    public void setOpeningDate(Date value) {
         this.openingDate = value;
     }
 
