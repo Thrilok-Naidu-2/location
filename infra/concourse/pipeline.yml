@@ -472,6 +472,9 @@ jobs:
             - name: version
           params:
             DOCKER_HOST: {{DOCKER_HOST}}
+            DOCKER_SUPPORT_KEY: {{DOCKER_SUPPORT_KEY}}
+            DOCKER_SUPPORT_CA: {{DOCKER_SUPPORT_CA}}
+            DOCKER_SUPPORT_CERT: {{DOCKER_SUPPORT_CERT}}
             DOCKER_REGISTRY_USERNAME: {{DOCKER_REGISTRY_USERNAME}}
             DOCKER_REGISTRY_PASSWORD: {{DOCKER_REGISTRY_PASSWORD}}
           run:
