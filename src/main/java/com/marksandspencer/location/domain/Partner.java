@@ -5,27 +5,31 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(propOrder = {
+@XmlType(propOrder =
+        {
         "partnerNo",
         "partnerFuncCode",
         "purchasingOrg",
         "partnerName",
         "partnerFuncDesc"
-})
+        })
 public  class Partner {
 
     @XStreamAlias("PartnerNo")
     private String partnerNo;
+
     @XStreamAlias("PartnerFuncCode")
     private String partnerFuncCode;
+
     @XStreamAlias("PurchasingOrg")
     private String purchasingOrg;
+
     @XStreamAlias("PartnerName")
     private String partnerName;
+
     @XStreamAlias("PartnerFuncDesc")
     private String partnerFuncDesc;
 
@@ -49,7 +53,7 @@ public  class Partner {
      *     {@link String }
      *
      */
-    public void setPartnerNo(String value) {
+    public void setPartnerNo(final String value) {
         this.partnerNo = value;
     }
 
@@ -73,7 +77,7 @@ public  class Partner {
      *     {@link String }
      *
      */
-    public void setPartnerFuncCode(String value) {
+    public void setPartnerFuncCode(final String value) {
         this.partnerFuncCode = value;
     }
 
@@ -97,7 +101,7 @@ public  class Partner {
      *     {@link String }
      *
      */
-    public void setPurchasingOrg(String value) {
+    public void setPurchasingOrg(final String value) {
         this.purchasingOrg = value;
     }
 
@@ -121,7 +125,7 @@ public  class Partner {
      *     {@link String }
      *
      */
-    public void setPartnerName(String value) {
+    public void setPartnerName(final String value) {
         this.partnerName = value;
     }
 
@@ -145,7 +149,7 @@ public  class Partner {
      *     {@link String }
      *
      */
-    public void setPartnerFuncDesc(String value) {
+    public void setPartnerFuncDesc(final String value) {
         this.partnerFuncDesc = value;
     }
 

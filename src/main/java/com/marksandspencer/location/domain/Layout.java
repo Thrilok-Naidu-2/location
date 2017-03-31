@@ -11,7 +11,8 @@ import java.util.Date;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "Layout", propOrder = {
+@XmlType(name = "Layout", propOrder =
+        {
         "layout",
         "areaSchema",
         "salesArea",
@@ -20,24 +21,31 @@ import java.util.Date;
         "blockingReason",
         "blockFromDate",
         "blockToDate"
-})
+        })
 public  class Layout {
 
     @XStreamAlias("Layout")
     private String layout;
+
     @XStreamAlias("AreaSchema")
     private String areaSchema;
+
     @XStreamAlias("SalesArea")
     private String salesArea;
+
     @XStreamAlias("SalesAreaUnit")
     private String salesAreaUnit;
+
     @XStreamAlias("SpaceMgmtProfile")
     private String spaceMgmtProfile;
+
     @XStreamAlias("BlockingReason")
     private String blockingReason;
+
     @XStreamAlias("BlockFromDate")
     @XmlSchemaType(name = "date")
     private LocalDate blockFromDate;
+
     @XStreamAlias("BlockToDate")
     @XmlSchemaType(name = "date")
     private LocalDate blockToDate;
@@ -62,7 +70,7 @@ public  class Layout {
      *     {@link String }
      *
      */
-    public void setLayout(String value) {
+    public void setLayout(final String value) {
         this.layout = value;
     }
 
@@ -86,7 +94,7 @@ public  class Layout {
      *     {@link String }
      *
      */
-    public void setAreaSchema(String value) {
+    public void setAreaSchema(final String value) {
         this.areaSchema = value;
     }
 
@@ -110,7 +118,7 @@ public  class Layout {
      *     {@link String }
      *
      */
-    public void setSalesArea(String value) {
+    public void setSalesArea(final String value) {
         this.salesArea = value;
     }
 
@@ -134,7 +142,7 @@ public  class Layout {
      *     {@link String }
      *
      */
-    public void setSalesAreaUnit(String value) {
+    public void setSalesAreaUnit(final String value) {
         this.salesAreaUnit = value;
     }
 
@@ -158,7 +166,7 @@ public  class Layout {
      *     {@link String }
      *
      */
-    public void setSpaceMgmtProfile(String value) {
+    public void setSpaceMgmtProfile(final String value) {
         this.spaceMgmtProfile = value;
     }
 
@@ -182,7 +190,7 @@ public  class Layout {
      *     {@link String }
      *
      */
-    public void setBlockingReason(String value) {
+    public void setBlockingReason(final String value) {
         this.blockingReason = value;
     }
 
@@ -206,7 +214,7 @@ public  class Layout {
      *     {@link Date }
      *
      */
-    public void setBlockFromDate(LocalDate value) {
+    public void setBlockFromDate(final LocalDate value) {
         this.blockFromDate = value;
     }
 
@@ -230,7 +238,7 @@ public  class Layout {
      *     {@link Date }
      *
      */
-    public void setBlockToDate(LocalDate value) {
+    public void setBlockToDate(final LocalDate value) {
         this.blockToDate = value;
     }
 

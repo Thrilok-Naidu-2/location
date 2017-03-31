@@ -1,28 +1,30 @@
 package com.marksandspencer.location.domain;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
-
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "Listing", propOrder = {
+@XmlType(name = "Listing", propOrder =
+        {
         "listingConditionInd",
         "subseqListingInd",
         "listingProcedure",
         "listingRule"
-})
+        })
 public  class Listing {
 
     @XStreamAlias("ListingConditionInd")
     private String listingConditionInd;
+
     @XStreamAlias("SubseqListingInd")
     private String subseqListingInd;
+
     @XStreamAlias("ListingProcedure")
     private String listingProcedure;
+
     @XStreamAlias("ListingRule")
     private String listingRule;
 
@@ -46,7 +48,7 @@ public  class Listing {
      *     {@link String }
      *
      */
-    public void setListingConditionInd(String value) {
+    public void setListingConditionInd(final String value) {
         this.listingConditionInd = value;
     }
 
@@ -70,7 +72,7 @@ public  class Listing {
      *     {@link String }
      *
      */
-    public void setSubseqListingInd(String value) {
+    public void setSubseqListingInd(final String value) {
         this.subseqListingInd = value;
     }
 
@@ -94,7 +96,7 @@ public  class Listing {
      *     {@link String }
      *
      */
-    public void setListingProcedure(String value) {
+    public void setListingProcedure(final String value) {
         this.listingProcedure = value;
     }
 
@@ -118,7 +120,7 @@ public  class Listing {
      *     {@link String }
      *
      */
-    public void setListingRule(String value) {
+    public void setListingRule(final String value) {
         this.listingRule = value;
     }
 

@@ -11,19 +11,22 @@ import java.util.Date;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "TradingHoursException", propOrder = {
+@XmlType(name = "TradingHoursException", propOrder =
+        {
         "validFromDate",
         "validToDate",
         "validity"
-})
+        })
 public  class TradingHoursException {
 
     @XStreamAlias("ValidFromDate")
     @XmlSchemaType(name = "date")
     private LocalDate validFromDate;
+
     @XStreamAlias("ValidToDate")
     @XmlSchemaType(name = "date")
     private LocalDate validToDate;
+
     //TODO add required tag
     @XStreamAlias("Validity")
     private Validity validity;
@@ -48,7 +51,7 @@ public  class TradingHoursException {
      *     {@link Date }
      *
      */
-    public void setValidFromDate(LocalDate value) {
+    public void setValidFromDate(final LocalDate value) {
         this.validFromDate = value;
     }
 
@@ -72,7 +75,7 @@ public  class TradingHoursException {
      *     {@link Date }
      *
      */
-    public void setValidToDate(LocalDate value) {
+    public void setValidToDate(final LocalDate value) {
         this.validToDate = value;
     }
 
@@ -96,7 +99,7 @@ public  class TradingHoursException {
      *     {@link Validity }
      *
      */
-    public void setValidity(Validity value) {
+    public void setValidity(final Validity value) {
         this.validity = value;
     }
 

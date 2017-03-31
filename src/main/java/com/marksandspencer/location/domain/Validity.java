@@ -5,12 +5,14 @@ package com.marksandspencer.location.domain;
  */
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
-
-import javax.xml.bind.annotation.*;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "Validity", propOrder = {
+@XmlType(name = "Validity", propOrder =
+        {
         "sunday",
         "monday",
         "tuesday",
@@ -18,21 +20,27 @@ import javax.xml.bind.annotation.*;
         "thursday",
         "friday",
         "saturday"
-})
+        })
 public  class Validity {
 
     @XStreamAlias("Sunday")
     private DayOfWeek sunday;
+
     @XStreamAlias("Monday")
     private DayOfWeek monday;
+
     @XStreamAlias("Tuesday")
     private DayOfWeek tuesday;
+
     @XStreamAlias("Wednesday")
     private DayOfWeek wednesday;
+
     @XStreamAlias("Thursday")
     private DayOfWeek thursday;
+
     @XStreamAlias("Friday")
     private DayOfWeek friday;
+
     @XStreamAlias("Saturday")
     private DayOfWeek saturday;
 
@@ -40,7 +48,7 @@ public  class Validity {
         return sunday;
     }
 
-    public void setSunday(DayOfWeek sunday) {
+    public void setSunday(final DayOfWeek sunday) {
         this.sunday = sunday;
     }
 
@@ -48,7 +56,7 @@ public  class Validity {
         return monday;
     }
 
-    public void setMonday(DayOfWeek monday) {
+    public void setMonday(final DayOfWeek monday) {
         this.monday = monday;
     }
 
@@ -56,7 +64,7 @@ public  class Validity {
         return tuesday;
     }
 
-    public void setTuesday(DayOfWeek tuesday) {
+    public void setTuesday(final DayOfWeek tuesday) {
         this.tuesday = tuesday;
     }
 
@@ -64,7 +72,7 @@ public  class Validity {
         return wednesday;
     }
 
-    public void setWednesday(DayOfWeek wednesday) {
+    public void setWednesday(final DayOfWeek wednesday) {
         this.wednesday = wednesday;
     }
 
@@ -72,7 +80,7 @@ public  class Validity {
         return thursday;
     }
 
-    public void setThursday(DayOfWeek thursday) {
+    public void setThursday(final DayOfWeek thursday) {
         this.thursday = thursday;
     }
 
@@ -80,7 +88,7 @@ public  class Validity {
         return friday;
     }
 
-    public void setFriday(DayOfWeek friday) {
+    public void setFriday(final DayOfWeek friday) {
         this.friday = friday;
     }
 
@@ -88,7 +96,7 @@ public  class Validity {
         return saturday;
     }
 
-    public void setSaturday(DayOfWeek saturday) {
+    public void setSaturday(final DayOfWeek saturday) {
         this.saturday = saturday;
     }
 

@@ -33,24 +33,24 @@ public class Site {
     private String calender;
 
 
-    @XStreamImplicit(itemFieldName="ReceivePt")
+    @XStreamImplicit(itemFieldName = "ReceivePt")
     private List<String> receivePt;
 
 
-    @XStreamImplicit(itemFieldName="UnloadPt")
+    @XStreamImplicit(itemFieldName = "UnloadPt")
     private List<String> unloadPt;
 
 
-    @XStreamImplicit(itemFieldName="PaymentCardType")
+    @XStreamImplicit(itemFieldName = "PaymentCardType")
     private List<String> paymentCardType;
 
 
-    @XStreamImplicit(itemFieldName="MerchantID")
-    private List<String> merchantID;
+    @XStreamImplicit(itemFieldName = "MerchantID")
+    private List<String> merchantId;
 
 
     @XStreamAlias("AutoDASInd")
-    private String autoDASInd;
+    private String autoDasInd;
 
 
     @XStreamAlias("SiteLatitude")
@@ -101,11 +101,11 @@ public class Site {
 
 
     @XStreamAlias("DivisionID")
-    private String divisionID;
+    private String divisionId;
 
 
     @XStreamAlias("AreaID")
-    private String areaID;
+    private String areaId;
 
 
 
@@ -181,92 +181,88 @@ public class Site {
     private String accountGrp;
 
 
-    public void setReceivePt(List<String> receivePt) {
+    public void setReceivePt(final List<String> receivePt) {
         this.receivePt = receivePt;
     }
 
-    public void setUnloadPt(List<String> unloadPt) {
+    public void setUnloadPt(final List<String> unloadPt) {
         this.unloadPt = unloadPt;
     }
 
-    public void setPaymentCardType(List<String> paymentCardType) {
+    public void setPaymentCardType(final List<String> paymentCardType) {
         this.paymentCardType = paymentCardType;
     }
 
-    public void setMerchantID(List<String> merchantID) {
-        this.merchantID = merchantID;
+    public void setMerchantId(final List<String> merchantId) {
+        this.merchantId = merchantId;
     }
 
-    public String getCftoInd() {
-        return cftoInd;
-    }
-
-    public void setCftoInd(String cftoInd) {
-        this.cftoInd = cftoInd;
-    }
-
-    public void setArticleGroup(List<ArticleGroup> articleGroup) {
+    public void setArticleGroup(final List<ArticleGroup> articleGroup) {
         this.articleGroup = articleGroup;
     }
 
-    public void setOrganisation(List<Organisation> organisation) {
+    public void setOrganisation(final List<Organisation> organisation) {
         this.organisation = organisation;
     }
 
-    public void setDistributionChannel(List<DistributionChannel> distributionChannel) {
+    public void setDistributionChannel(final List<DistributionChannel> distributionChannel) {
         this.distributionChannel = distributionChannel;
     }
 
-    public void setTradingHoursException(List<TradingHoursException> tradingHoursException) {
+    public void setTradingHoursException(final List<TradingHoursException> tradingHoursException) {
         this.tradingHoursException = tradingHoursException;
     }
 
-    public void setDeliveryStatusException(List<DeliveryStatusException> deliveryStatusException) {
+    public void setDeliveryStatusException(final List<DeliveryStatusException> deliveryStatusException) {
         this.deliveryStatusException = deliveryStatusException;
     }
 
-    public POS getPos() {
-        return pos;
-    }
 
-    public void setPos(POS pos) {
-        this.pos = pos;
-    }
-
-    public void setCustomer(List<Customer> customer) {
+    public void setCustomer(final List<Customer> customer) {
         this.customer = customer;
     }
 
-    public void setSupplySite(List<SupplySite> supplySite) {
+    public void setSupplySite(final List<SupplySite> supplySite) {
         this.supplySite = supplySite;
     }
 
     @XStreamAlias("CustomerNumber")
-
     private String customerNumber;
-    @XStreamImplicit(itemFieldName="ArticleGroup")
+    
+    @XStreamImplicit(itemFieldName = "ArticleGroup")
     private List<ArticleGroup> articleGroup;
-    @XStreamImplicit(itemFieldName="Organisation")
+    
+    @XStreamImplicit(itemFieldName = "Organisation")
     private List<Organisation> organisation;
-    @XStreamImplicit(itemFieldName="DistributionChannel")
+    
+    @XStreamImplicit(itemFieldName = "DistributionChannel")
     private List<DistributionChannel> distributionChannel;
+    
     @XStreamAlias("GoodsReceipt")
     private GoodsReceipt goodsReceipt;
-    @XStreamImplicit(itemFieldName="TradingHoursException")
+    
+    @XStreamImplicit(itemFieldName = "TradingHoursException")
     private List<TradingHoursException> tradingHoursException;
-    @XStreamImplicit(itemFieldName="DeliveryStatusException")
+    
+    @XStreamImplicit(itemFieldName = "DeliveryStatusException")
     private List<DeliveryStatusException> deliveryStatusException;
+    
     @XStreamAlias("Listing")
     private Listing listing;
+    
     @XStreamAlias("Purchasing")
     private Purchasing purchasing;
+    
     @XStreamAlias("POS")
-    private POS pos;
+    private Pos pos;
+    
     @XStreamAlias("Layout")
     private Layout layout;
-    @XStreamImplicit(itemFieldName="Customer")
+    
+    @XStreamImplicit(itemFieldName = "Customer")
     private List<Customer> customer;
-    @XStreamImplicit(itemFieldName="SupplySite")
+    
+    @XStreamImplicit(itemFieldName = "SupplySite")
     private List<SupplySite> supplySite;
 
     /**
@@ -289,7 +285,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setSiteNo(String value) {
+    public void setSiteNo(final String value) {
         this.siteNo = value;
     }
 
@@ -313,7 +309,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setSite(String value) {
+    public void setSite(final String value) {
         this.site = value;
     }
 
@@ -337,28 +333,28 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setCalender(String value) {
+    public void setCalender(final String value) {
         this.calender = value;
     }
 
     /**
      * Gets the value of the receivePt property.
      *
-     * <p>
-     * This accessor method returns a reference to the live list,
+     *
+     *<p>This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
      * This is why there is not a <CODE>set</CODE> method for the receivePt property.
      *
-     * <p>
-     * For example, to add a new item, do as follows:
+     *
+     * <p>For example, to add a new item, do as follows:
      * <pre>
      *    getReceivePt().add(newItem);
      * </pre>
      *
      *
-     * <p>
-     * Objects of the following type(s) are allowed in the list
+     *
+     * <p>Objects of the following type(s) are allowed in the list
      * {@link String }
      *
      *
@@ -373,21 +369,21 @@ public class Site {
     /**
      * Gets the value of the unloadPt property.
      *
-     * <p>
-     * This accessor method returns a reference to the live list,
+     *
+     * <p>This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
      * This is why there is not a <CODE>set</CODE> method for the unloadPt property.
      *
-     * <p>
-     * For example, to add a new item, do as follows:
+     *
+     * <p>For example, to add a new item, do as follows:
      * <pre>
      *    getUnloadPt().add(newItem);
      * </pre>
      *
      *
-     * <p>
-     * Objects of the following type(s) are allowed in the list
+     *
+     * <p>Objects of the following type(s) are allowed in the list
      * {@link String }
      *
      *
@@ -402,21 +398,21 @@ public class Site {
     /**
      * Gets the value of the paymentCardType property.
      *
-     * <p>
-     * This accessor method returns a reference to the live list,
+     *
+     * <p>This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
      * This is why there is not a <CODE>set</CODE> method for the paymentCardType property.
      *
-     * <p>
-     * For example, to add a new item, do as follows:
+     *
+     * <p>For example, to add a new item, do as follows:
      * <pre>
      *    getPaymentCardType().add(newItem);
      * </pre>
      *
      *
-     * <p>
-     * Objects of the following type(s) are allowed in the list
+     *
+     * <p>Objects of the following type(s) are allowed in the list
      * {@link String }
      *
      *
@@ -429,56 +425,56 @@ public class Site {
     }
 
     /**
-     * Gets the value of the merchantID property.
+     * Gets the value of the merchantId property.
      *
-     * <p>
-     * This accessor method returns a reference to the live list,
+     *
+     * <p>This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the merchantID property.
+     * This is why there is not a <CODE>set</CODE> method for the merchantId property.
      *
-     * <p>
-     * For example, to add a new item, do as follows:
+     *
+     * <p>For example, to add a new item, do as follows:
      * <pre>
-     *    getMerchantID().add(newItem);
+     *    getMerchantId().add(newItem);
      * </pre>
      *
      *
-     * <p>
-     * Objects of the following type(s) are allowed in the list
+     *
+     * <p>Objects of the following type(s) are allowed in the list
      * {@link String }
      *
      *
      */
-    public List<String> getMerchantID() {
-        if (merchantID == null) {
-            merchantID = new ArrayList<String>();
+    public List<String> getMerchantId() {
+        if (merchantId == null) {
+            merchantId = new ArrayList<String>();
         }
-        return this.merchantID;
+        return this.merchantId;
     }
 
     /**
-     * Gets the value of the autoDASInd property.
+     * Gets the value of the autoDasInd property.
      *
      * @return
      *     possible object is
      *     {@link String }
      *
      */
-    public String getAutoDASInd() {
-        return autoDASInd;
+    public String getAutoDasInd() {
+        return autoDasInd;
     }
 
     /**
-     * Sets the value of the autoDASInd property.
+     * Sets the value of the autoDasInd property.
      *
      * @param value
      *     allowed object is
      *     {@link String }
      *
      */
-    public void setAutoDASInd(String value) {
-        this.autoDASInd = value;
+    public void setAutoDasInd(final String value) {
+        this.autoDasInd = value;
     }
 
     /**
@@ -501,7 +497,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setSiteLatitude(String value) {
+    public void setSiteLatitude(final String value) {
         this.siteLatitude = value;
     }
 
@@ -525,7 +521,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setSiteLongitude(String value) {
+    public void setSiteLongitude(final String value) {
         this.siteLongitude = value;
     }
 
@@ -549,7 +545,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setOwner(String value) {
+    public void setOwner(final String value) {
         this.owner = value;
     }
 
@@ -573,7 +569,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setIntlLocNo1(String value) {
+    public void setIntlLocNo1(final String value) {
         this.intlLocNo1 = value;
     }
 
@@ -597,7 +593,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setIntLocNo2(String value) {
+    public void setIntLocNo2(final String value) {
         this.intLocNo2 = value;
     }
 
@@ -621,7 +617,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setIntLocNoInd(String value) {
+    public void setIntLocNoInd(final String value) {
         this.intLocNoInd = value;
     }
 
@@ -645,7 +641,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setCustOrderCollectionType(String value) {
+    public void setCustOrderCollectionType(final String value) {
         this.custOrderCollectionType = value;
     }
 
@@ -669,7 +665,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setChannelCode(String value) {
+    public void setChannelCode(final String value) {
         this.channelCode = value;
     }
 
@@ -693,7 +689,7 @@ public class Site {
      *     {@link Date }
      *
      */
-    public void setClosingDate(LocalDate value) {
+    public void setClosingDate(final LocalDate value) {
         this.closingDate = value;
     }
 
@@ -717,7 +713,7 @@ public class Site {
      *     {@link Date }
      *
      */
-    public void setOpeningDate(LocalDate value) {
+    public void setOpeningDate(final LocalDate value) {
         this.openingDate = value;
     }
 
@@ -741,56 +737,56 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setDivisionCode(String value) {
+    public void setDivisionCode(final String value) {
         this.divisionCode = value;
     }
 
     /**
-     * Gets the value of the divisionID property.
+     * Gets the value of the divisionId property.
      *
      * @return
      *     possible object is
      *     {@link String }
      *
      */
-    public String getDivisionID() {
-        return divisionID;
+    public String getDivisionId() {
+        return divisionId;
     }
 
     /**
-     * Sets the value of the divisionID property.
+     * Sets the value of the divisionId property.
      *
      * @param value
      *     allowed object is
      *     {@link String }
      *
      */
-    public void setDivisionID(String value) {
-        this.divisionID = value;
+    public void setDivisionId(final String value) {
+        this.divisionId = value;
     }
 
     /**
-     * Gets the value of the areaID property.
+     * Gets the value of the areaId property.
      *
      * @return
      *     possible object is
      *     {@link String }
      *
      */
-    public String getAreaID() {
-        return areaID;
+    public String getAreaId() {
+        return areaId;
     }
 
     /**
-     * Sets the value of the areaID property.
+     * Sets the value of the areaId property.
      *
      * @param value
      *     allowed object is
      *     {@link String }
      *
      */
-    public void setAreaID(String value) {
-        this.areaID = value;
+    public void setAreaId(final String value) {
+        this.areaId = value;
     }
 
     /**
@@ -813,7 +809,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setMainCtrySite(String value) {
+    public void setMainCtrySite(final String value) {
         this.mainCtrySite = value;
     }
 
@@ -837,7 +833,7 @@ public class Site {
      *     {@link DeliveryStatus }
      *
      */
-    public void setDeliveryStatus(DeliveryStatus value) {
+    public void setDeliveryStatus(final DeliveryStatus value) {
         this.deliveryStatus = value;
     }
 
@@ -861,7 +857,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setSingleDeliveryInd(String value) {
+    public void setSingleDeliveryInd(final String value) {
         this.singleDeliveryInd = value;
     }
 
@@ -885,7 +881,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setStoreTypeCode(String value) {
+    public void setStoreTypeCode(final String value) {
         this.storeTypeCode = value;
     }
 
@@ -909,7 +905,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setStoreReportSeqNo(String value) {
+    public void setStoreReportSeqNo(final String value) {
         this.storeReportSeqNo = value;
     }
 
@@ -921,7 +917,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public String getCFTOInd() {
+    public String getCftoInd() {
         return cftoInd;
     }
 
@@ -933,7 +929,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setCFTOInd(String value) {
+    public void setCftoInd(final String value) {
         this.cftoInd = value;
     }
 
@@ -957,7 +953,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setLocationTypeName(String value) {
+    public void setLocationTypeName(final String value) {
         this.locationTypeName = value;
     }
 
@@ -981,7 +977,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setVatRegionNo(String value) {
+    public void setVatRegionNo(final String value) {
         this.vatRegionNo = value;
     }
 
@@ -1005,7 +1001,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setDivisionDesc(String value) {
+    public void setDivisionDesc(final String value) {
         this.divisionDesc = value;
     }
 
@@ -1029,7 +1025,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setAreaDesc(String value) {
+    public void setAreaDesc(final String value) {
         this.areaDesc = value;
     }
 
@@ -1053,7 +1049,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setStoreClass(String value) {
+    public void setStoreClass(final String value) {
         this.storeClass = value;
     }
 
@@ -1077,7 +1073,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setSiteProfile(String value) {
+    public void setSiteProfile(final String value) {
         this.siteProfile = value;
     }
 
@@ -1101,7 +1097,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setExportInterInd(String value) {
+    public void setExportInterInd(final String value) {
         this.exportInterInd = value;
     }
 
@@ -1125,7 +1121,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setSiteCat(String value) {
+    public void setSiteCat(final String value) {
         this.siteCat = value;
     }
 
@@ -1149,7 +1145,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setLocationType(String value) {
+    public void setLocationType(final String value) {
         this.locationType = value;
     }
 
@@ -1173,7 +1169,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setSalesOrg(String value) {
+    public void setSalesOrg(final String value) {
         this.salesOrg = value;
     }
 
@@ -1197,7 +1193,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setDistrChannel(String value) {
+    public void setDistrChannel(final String value) {
         this.distrChannel = value;
     }
 
@@ -1221,7 +1217,7 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setAccountGrp(String value) {
+    public void setAccountGrp(final String value) {
         this.accountGrp = value;
     }
 
@@ -1245,28 +1241,28 @@ public class Site {
      *     {@link String }
      *
      */
-    public void setCustomerNumber(String value) {
+    public void setCustomerNumber(final String value) {
         this.customerNumber = value;
     }
 
     /**
      * Gets the value of the articleGroup property.
      *
-     * <p>
-     * This accessor method returns a reference to the live list,
+     *
+     * <p>This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
      * This is why there is not a <CODE>set</CODE> method for the articleGroup property.
      *
-     * <p>
-     * For example, to add a new item, do as follows:
+     *
+     * <p>For example, to add a new item, do as follows:
      * <pre>
      *    getArticleGroup().add(newItem);
      * </pre>
      *
      *
-     * <p>
-     * Objects of the following type(s) are allowed in the list
+     *
+     * <p>Objects of the following type(s) are allowed in the list
      * {@link ArticleGroup }
      *
      *
@@ -1281,21 +1277,21 @@ public class Site {
     /**
      * Gets the value of the organisation property.
      *
-     * <p>
-     * This accessor method returns a reference to the live list,
+     *
+     * <p>This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
      * This is why there is not a <CODE>set</CODE> method for the organisation property.
      *
-     * <p>
-     * For example, to add a new item, do as follows:
+     *
+     * <p>For example, to add a new item, do as follows:
      * <pre>
      *    getOrganisation().add(newItem);
      * </pre>
      *
      *
-     * <p>
-     * Objects of the following type(s) are allowed in the list
+     *
+     * <p>Objects of the following type(s) are allowed in the list
      * {@link Organisation }
      *
      *
@@ -1310,21 +1306,21 @@ public class Site {
     /**
      * Gets the value of the distributionChannel property.
      *
-     * <p>
-     * This accessor method returns a reference to the live list,
+     *
+     * <p>This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
      * This is why there is not a <CODE>set</CODE> method for the distributionChannel property.
      *
-     * <p>
-     * For example, to add a new item, do as follows:
+     *
+     * <p>For example, to add a new item, do as follows:
      * <pre>
      *    getDistributionChannel().add(newItem);
      * </pre>
      *
      *
-     * <p>
-     * Objects of the following type(s) are allowed in the list
+     *
+     * <p>Objects of the following type(s) are allowed in the list
      * {@link DistributionChannel }
      *
      *
@@ -1356,28 +1352,28 @@ public class Site {
      *     {@link GoodsReceipt }
      *
      */
-    public void setGoodsReceipt(GoodsReceipt value) {
+    public void setGoodsReceipt(final GoodsReceipt value) {
         this.goodsReceipt = value;
     }
 
     /**
      * Gets the value of the tradingHoursException property.
      *
-     * <p>
-     * This accessor method returns a reference to the live list,
+     *
+     * <p>This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
      * This is why there is not a <CODE>set</CODE> method for the tradingHoursException property.
      *
-     * <p>
-     * For example, to add a new item, do as follows:
+     *
+     * <p>For example, to add a new item, do as follows:
      * <pre>
      *    getTradingHoursException().add(newItem);
      * </pre>
      *
      *
-     * <p>
-     * Objects of the following type(s) are allowed in the list
+     *
+     * <p>Objects of the following type(s) are allowed in the list
      * {@link TradingHoursException }
      *
      *
@@ -1392,21 +1388,21 @@ public class Site {
     /**
      * Gets the value of the deliveryStatusException property.
      *
-     * <p>
-     * This accessor method returns a reference to the live list,
+     *
+     * <p>This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
      * This is why there is not a <CODE>set</CODE> method for the deliveryStatusException property.
      *
-     * <p>
-     * For example, to add a new item, do as follows:
+     *
+     * <p>For example, to add a new item, do as follows:
      * <pre>
      *    getDeliveryStatusException().add(newItem);
      * </pre>
      *
      *
-     * <p>
-     * Objects of the following type(s) are allowed in the list
+     *
+     * <p>Objects of the following type(s) are allowed in the list
      * {@link DeliveryStatusException }
      *
      *
@@ -1438,7 +1434,7 @@ public class Site {
      *     {@link Listing }
      *
      */
-    public void setListing(Listing value) {
+    public void setListing(final Listing value) {
         this.listing = value;
     }
 
@@ -1462,7 +1458,7 @@ public class Site {
      *     {@link Purchasing }
      *
      */
-    public void setPurchasing(Purchasing value) {
+    public void setPurchasing(final Purchasing value) {
         this.purchasing = value;
     }
 
@@ -1471,10 +1467,10 @@ public class Site {
      *
      * @return
      *     possible object is
-     *     {@link POS }
+     *     {@link Pos }
      *
      */
-    public POS getPOS() {
+    public Pos getPos() {
         return pos;
     }
 
@@ -1483,10 +1479,10 @@ public class Site {
      *
      * @param value
      *     allowed object is
-     *     {@link POS }
+     *     {@link Pos }
      *
      */
-    public void setPOS(POS value) {
+    public void setPos(final Pos value) {
         this.pos = value;
     }
 
@@ -1510,28 +1506,28 @@ public class Site {
      *     {@link Layout }
      *
      */
-    public void setLayout(Layout value) {
+    public void setLayout(final Layout value) {
         this.layout = value;
     }
 
     /**
      * Gets the value of the customer property.
      *
-     * <p>
-     * This accessor method returns a reference to the live list,
+     *
+     * <p>This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
      * This is why there is not a <CODE>set</CODE> method for the customer property.
      *
-     * <p>
-     * For example, to add a new item, do as follows:
+     *
+     * <p>For example, to add a new item, do as follows:
      * <pre>
      *    getCustomer().add(newItem);
      * </pre>
      *
      *
-     * <p>
-     * Objects of the following type(s) are allowed in the list
+     *
+     * <p>Objects of the following type(s) are allowed in the list
      * {@link Customer }
      *
      *
@@ -1546,21 +1542,21 @@ public class Site {
     /**
      * Gets the value of the supplySite property.
      *
-     * <p>
-     * This accessor method returns a reference to the live list,
+     *
+     * <p>This accessor method returns a reference to the live list,
      * not a snapshot. Therefore any modification you make to the
      * returned list will be present inside the JAXB object.
      * This is why there is not a <CODE>set</CODE> method for the supplySite property.
      *
-     * <p>
-     * For example, to add a new item, do as follows:
+     *
+     * <p>For example, to add a new item, do as follows:
      * <pre>
      *    getSupplySite().add(newItem);
      * </pre>
      *
      *
-     * <p>
-     * Objects of the following type(s) are allowed in the list
+     *
+     * <p>Objects of the following type(s) are allowed in the list
      * {@link SupplySite }
      *
      *

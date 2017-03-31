@@ -11,20 +11,23 @@ import java.util.Date;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "DeliveryStatusException", propOrder = {
+@XmlType (name = "DeliveryStatusException", propOrder =
+        {
         "validFromDate",
         "validToDate",
         "deliveryStatus"
-})
+        })
 public  class DeliveryStatusException {
 
     //TODO
     @XStreamAlias("ValidFromDate")
     @XmlSchemaType(name = "date")
     private LocalDate validFromDate;
+
     @XStreamAlias("ValidToDate")
     @XmlSchemaType(name = "date")
     private LocalDate validToDate;
+
     @XStreamAlias("DeliveryStatus")
     private String deliveryStatus;
 
@@ -44,7 +47,7 @@ public  class DeliveryStatusException {
      * @param value allowed object is
      *              {@link Date }
      */
-    public void setValidFromDate(LocalDate value) {
+    public void setValidFromDate(final LocalDate value) {
         this.validFromDate = value;
     }
 
@@ -64,7 +67,7 @@ public  class DeliveryStatusException {
      * @param value allowed object is
      *              {@link Date }
      */
-    public void setValidToDate(LocalDate value) {
+    public void setValidToDate(final LocalDate value) {
         this.validToDate = value;
     }
 
@@ -84,10 +87,10 @@ public  class DeliveryStatusException {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setDeliveryStatus(String value) {
+    public void setDeliveryStatus(final String value) {
         this.deliveryStatus = value;
     }
 
 
 
-    }
+}

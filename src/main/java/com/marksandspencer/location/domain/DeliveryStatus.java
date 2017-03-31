@@ -1,55 +1,52 @@
 package com.marksandspencer.location.domain;
 
-import javax.xml.bind.annotation.*;
+import com.thoughtworks.xstream.annotations.XStreamAlias;
+import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name="DeliveryStatus",propOrder = {
-    "value"
-})
+@XmlType (name = "DeliveryStatus", propOrder =
+        {
+            "value"
+        })
 public  class DeliveryStatus {
 
-    //TODO
-    @XmlValue
-    private String value;
-    @XmlAttribute(name = "Sun")
+
+    @XStreamAlias("Sun")
+    @XStreamAsAttribute
     private String sun;
-    @XmlAttribute(name = "Mon")
+
+    @XStreamAlias("Mon")
+    @XStreamAsAttribute
     private String mon;
-    @XmlAttribute(name = "Tue")
+
+    @XStreamAlias("Tue")
+    @XStreamAsAttribute
     private String tue;
-    @XmlAttribute(name = "Wed")
+
+    @XStreamAlias("Wed")
+    @XStreamAsAttribute
     private String wed;
-    @XmlAttribute(name = "Thu")
+
+    @XStreamAlias("Thu")
+    @XStreamAsAttribute
     private String thu;
-    @XmlAttribute(name = "Fri")
+
+    @XStreamAlias("Fri")
+    @XStreamAsAttribute
     private String fri;
-    @XmlAttribute(name = "Sat")
+
+
+    @XStreamAlias("Sat")
+    @XStreamAsAttribute
     private String sat;
 
-    /**
-     * Gets the value of the value property.
-     *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
-     */
-    public String getValue() {
-        return value;
-    }
 
-    /**
-     * Sets the value of the value property.
-     *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
-     */
-    public void setValue(String value) {
-        this.value = value;
-    }
+
 
     /**
      * Gets the value of the sun property.
@@ -71,7 +68,7 @@ public  class DeliveryStatus {
      *     {@link String }
      *
      */
-    public void setSun(String value) {
+    public void setSun(final String value) {
         this.sun = value;
     }
 
@@ -95,7 +92,7 @@ public  class DeliveryStatus {
      *     {@link String }
      *
      */
-    public void setMon(String value) {
+    public void setMon(final String value) {
         this.mon = value;
     }
 
@@ -119,7 +116,7 @@ public  class DeliveryStatus {
      *     {@link String }
      *
      */
-    public void setTue(String value) {
+    public void setTue(final String value) {
         this.tue = value;
     }
 
@@ -143,7 +140,7 @@ public  class DeliveryStatus {
      *     {@link String }
      *
      */
-    public void setWed(String value) {
+    public void setWed(final String value) {
         this.wed = value;
     }
 
@@ -167,7 +164,7 @@ public  class DeliveryStatus {
      *     {@link String }
      *
      */
-    public void setThu(String value) {
+    public void setThu(final String value) {
         this.thu = value;
     }
 
@@ -191,7 +188,7 @@ public  class DeliveryStatus {
      *     {@link String }
      *
      */
-    public void setFri(String value) {
+    public void setFri(final String value) {
         this.fri = value;
     }
 
@@ -215,7 +212,7 @@ public  class DeliveryStatus {
      *     {@link String }
      *
      */
-    public void setSat(String value) {
+    public void setSat(final String value) {
         this.sat = value;
     }
 

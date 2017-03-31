@@ -4,47 +4,49 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(propOrder = {
+@XmlType(propOrder =
+        {
         "autoPO",
         "roiInd",
         "incrementTime"
-})
+        })
 public  class Purchasing {
 
     @XStreamAlias("AutoPO")
-    private String autoPO;
+    private String autoPo;
+
     @XStreamAlias("ROIInd")
     private String roiInd;
+
     @XStreamAlias("IncrementTime")
     private String incrementTime;
 
     /**
-     * Gets the value of the autoPO property.
+     * Gets the value of the autoPo property.
      *
      * @return
      *     possible object is
      *     {@link String }
      *
      */
-    public String getAutoPO() {
-        return autoPO;
+    public String getAutoPo() {
+        return autoPo;
     }
 
     /**
-     * Sets the value of the autoPO property.
+     * Sets the value of the autoPo property.
      *
      * @param value
      *     allowed object is
      *     {@link String }
      *
      */
-    public void setAutoPO(String value) {
-        this.autoPO = value;
+    public void setAutoPo(final String value) {
+        this.autoPo = value;
     }
 
     /**
@@ -55,7 +57,7 @@ public  class Purchasing {
      *     {@link String }
      *
      */
-    public String getROIInd() {
+    public String getRoiInd() {
         return roiInd;
     }
 
@@ -67,7 +69,7 @@ public  class Purchasing {
      *     {@link String }
      *
      */
-    public void setROIInd(String value) {
+    public void setRoiInd(final String value) {
         this.roiInd = value;
     }
 
@@ -91,7 +93,7 @@ public  class Purchasing {
      *     {@link String }
      *
      */
-    public void setIncrementTime(String value) {
+    public void setIncrementTime(final String value) {
         this.incrementTime = value;
     }
 

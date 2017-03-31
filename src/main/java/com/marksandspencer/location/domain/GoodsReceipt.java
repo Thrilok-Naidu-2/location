@@ -1,19 +1,22 @@
 package com.marksandspencer.location.domain;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
-
-import javax.xml.bind.annotation.*;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "GoodsReceipt", propOrder = {
+@XmlType (name = "GoodsReceipt", propOrder =
+        {
         "goodsReceiptHrs",
         "validity"
-})
+        })
 public  class GoodsReceipt {
 
     @XStreamAlias("GoodsReceiptHrs")
     private String goodsReceiptHrs;
+
     @XStreamAlias("Validity")
     public  Validity validity;
 
@@ -37,7 +40,7 @@ public  class GoodsReceipt {
      *     {@link String }
      *
      */
-    public void setGoodsReceiptHrs(String value) {
+    public void setGoodsReceiptHrs(final String value) {
         this.goodsReceiptHrs = value;
     }
 
@@ -61,7 +64,7 @@ public  class GoodsReceipt {
      *     {@link Validity }
      *
      */
-    public void setValidity(Validity value) {
+    public void setValidity(final Validity value) {
         this.validity = value;
     }
 

@@ -4,12 +4,12 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(propOrder = {
+@XmlType(propOrder =
+        {
         "salesOrg",
         "distrChannel",
         "division",
@@ -19,25 +19,33 @@ import javax.xml.bind.annotation.XmlType;
         "currency",
         "orderBlock",
         "deleteFlag"
-})
+        })
 public  class Organisation {
 
     @XStreamAlias("SalesOrg")
     private String salesOrg;
+
     @XStreamAlias("DistrChannel")
     private String distrChannel;
+
     @XStreamAlias("Division")
     private String division;
+
     @XStreamAlias("SalesDistrict")
     private String salesDistrict;
+
     @XStreamAlias("SalesOffice")
     private String salesOffice;
+
     @XStreamAlias("SalesAreaDetermination")
     private String salesAreaDetermination;
+
     @XStreamAlias("Currency")
     private String currency;
+
     @XStreamAlias("OrderBlock")
     private String orderBlock;
+
     @XStreamAlias("DeleteFlag")
     private String deleteFlag;
 
@@ -61,7 +69,7 @@ public  class Organisation {
      *     {@link String }
      *
      */
-    public void setSalesOrg(String value) {
+    public void setSalesOrg(final String value) {
         this.salesOrg = value;
     }
 
@@ -85,7 +93,7 @@ public  class Organisation {
      *     {@link String }
      *
      */
-    public void setDistrChannel(String value) {
+    public void setDistrChannel(final String value) {
         this.distrChannel = value;
     }
 
@@ -109,7 +117,7 @@ public  class Organisation {
      *     {@link String }
      *
      */
-    public void setDivision(String value) {
+    public void setDivision(final String value) {
         this.division = value;
     }
 
@@ -133,7 +141,7 @@ public  class Organisation {
      *     {@link String }
      *
      */
-    public void setSalesDistrict(String value) {
+    public void setSalesDistrict(final String value) {
         this.salesDistrict = value;
     }
 
@@ -157,7 +165,7 @@ public  class Organisation {
      *     {@link String }
      *
      */
-    public void setSalesOffice(String value) {
+    public void setSalesOffice(final String value) {
         this.salesOffice = value;
     }
 
@@ -181,7 +189,7 @@ public  class Organisation {
      *     {@link String }
      *
      */
-    public void setSalesAreaDetermination(String value) {
+    public void setSalesAreaDetermination(final String value) {
         this.salesAreaDetermination = value;
     }
 
@@ -205,7 +213,7 @@ public  class Organisation {
      *     {@link String }
      *
      */
-    public void setCurrency(String value) {
+    public void setCurrency(final String value) {
         this.currency = value;
     }
 
@@ -229,7 +237,7 @@ public  class Organisation {
      *     {@link String }
      *
      */
-    public void setOrderBlock(String value) {
+    public void setOrderBlock(final String value) {
         this.orderBlock = value;
     }
 
@@ -253,7 +261,7 @@ public  class Organisation {
      *     {@link String }
      *
      */
-    public void setDeleteFlag(String value) {
+    public void setDeleteFlag(final String value) {
         this.deleteFlag = value;
     }
 
