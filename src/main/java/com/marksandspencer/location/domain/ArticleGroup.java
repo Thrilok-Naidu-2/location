@@ -67,7 +67,7 @@ public  class ArticleGroup {
     }
 
 
-    public void setDeptNo(String value) {
+    public void setDeptNo(final String value) {
         this.deptNo = value;
     }
 
@@ -77,7 +77,7 @@ public  class ArticleGroup {
     }
 
 
-    public void setItemPriceListType(String value) {
+    public void setItemPriceListType(final String value) {
         this.itemPriceListType = value;
     }
 
@@ -87,7 +87,7 @@ public  class ArticleGroup {
     }
 
 
-    public void setAssortmentLength(String value) {
+    public void setAssortmentLength(final String value) {
         this.assortmentLength = value;
     }
 
@@ -96,7 +96,7 @@ public  class ArticleGroup {
         return price;
     }
 
-    public void setPrice(String value) {
+    public void setPrice(final String value) {
         this.price = value;
     }
 
@@ -106,7 +106,7 @@ public  class ArticleGroup {
     }
 
 
-    public void setArticleGrpExcludeInd(String value) {
+    public void setArticleGrpExcludeInd(final String value) {
         this.articleGrpExcludeInd = value;
     }
 
@@ -116,7 +116,7 @@ public  class ArticleGroup {
     }
 
 
-    public void setPricingStrategy(String value) {
+    public void setPricingStrategy(final String value) {
         this.pricingStrategy = value;
     }
 
@@ -126,7 +126,7 @@ public  class ArticleGroup {
     }
 
 
-    public void setReplenishReqmtGrp(String value) {
+    public void setReplenishReqmtGrp(final String value) {
         this.replenishReqmtGrp = value;
     }
 
@@ -136,7 +136,7 @@ public  class ArticleGroup {
     }
 
 
-    public void setStoreProcureProfile(String value) {
+    public void setStoreProcureProfile(final String value) {
         this.storeProcureProfile = value;
     }
 
@@ -146,7 +146,7 @@ public  class ArticleGroup {
     }
 
 
-    public void setRetailRevalProfile(String value) {
+    public void setRetailRevalProfile(final String value) {
         this.retailRevalProfile = value;
     }
 
@@ -156,7 +156,7 @@ public  class ArticleGroup {
     }
 
 
-    public void setInvMgmtExceptionInd(String value) {
+    public void setInvMgmtExceptionInd(final String value) {
         this.invMgmtExceptionInd = value;
     }
 
@@ -166,7 +166,7 @@ public  class ArticleGroup {
     }
 
 
-    public void setArticleGrpArticle(String value) {
+    public void setArticleGrpArticle(final String value) {
         this.articleGrpArticle = value;
     }
 
