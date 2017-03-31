@@ -132,7 +132,7 @@ jobs:
 ### Job to Test Pull Request and set the status of the Pull Request
   - name: test-prs
     plan:
-      - get: spring-repo
+      - get: git-repo
         resource: pull-request
         trigger: true
         version: every
@@ -140,7 +140,7 @@ jobs:
         resource: gradle-dependencies-cache
       - put: pull-request
         params:
-          path: spring-repo
+          path: git-repo
           status: pending
       - get: docker-java-builder
       - task: decrypt-files
@@ -191,7 +191,7 @@ jobs:
           do:
           - put: pull-request
             params:
-              path: spring-repo
+              path: git-repo
               status: failure
           - put: slack-alert
             params:
@@ -205,7 +205,7 @@ jobs:
               text: The Pull Request failed the tests  - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
       - put: pull-request
         params:
-          path: spring-repo
+          path: git-repo
           status: success
       - put: slack-alert
         params:
