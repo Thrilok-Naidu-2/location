@@ -4,25 +4,28 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(propOrder = {
+@XmlType(propOrder =
+        {
         "posOutProfile",
         "posInProfile",
         "posCurrency",
         "assortListProfile"
-})
-public  class POS {
+        })
+public  class Pos {
 
     @XStreamAlias("POSOutProfile")
     private String posOutProfile;
+
     @XStreamAlias("POSInProfile")
     private String posInProfile;
+
     @XStreamAlias("POSCurrency")
     private String posCurrency;
+
     @XStreamAlias("AssortListProfile")
     private String assortListProfile;
 
@@ -34,7 +37,7 @@ public  class POS {
      *     {@link String }
      *
      */
-    public String getPOSOutProfile() {
+    public String getPosOutProfile() {
         return posOutProfile;
     }
 
@@ -46,7 +49,7 @@ public  class POS {
      *     {@link String }
      *
      */
-    public void setPOSOutProfile(String value) {
+    public void setPosOutProfile(final String value) {
         this.posOutProfile = value;
     }
 
@@ -58,7 +61,7 @@ public  class POS {
      *     {@link String }
      *
      */
-    public String getPOSInProfile() {
+    public String getPosInProfile() {
         return posInProfile;
     }
 
@@ -70,7 +73,7 @@ public  class POS {
      *     {@link String }
      *
      */
-    public void setPOSInProfile(String value) {
+    public void setPosInProfile(final String value) {
         this.posInProfile = value;
     }
 
@@ -82,7 +85,7 @@ public  class POS {
      *     {@link String }
      *
      */
-    public String getPOSCurrency() {
+    public String getPosCurrency() {
         return posCurrency;
     }
 
@@ -94,7 +97,7 @@ public  class POS {
      *     {@link String }
      *
      */
-    public void setPOSCurrency(String value) {
+    public void setPosCurrency(final String value) {
         this.posCurrency = value;
     }
 
@@ -118,7 +121,7 @@ public  class POS {
      *     {@link String }
      *
      */
-    public void setAssortListProfile(String value) {
+    public void setAssortListProfile(final String value) {
         this.assortListProfile = value;
     }
 
