@@ -1,56 +1,36 @@
 package com.marksandspencer.location.domain;
 
-import javax.xml.bind.annotation.*;
 
+import com.thoughtworks.xstream.annotations.XStreamAlias;
+import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
+
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAccessType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(propOrder = {
-        "value"
-})
-public class DayOfWeek{
-    //TODO
-    @XmlValue
-    private String value;
-    @XmlAttribute(name = "Morning")
+public class DayOfWeek {
+
+    @XStreamAlias("Morning")
+    @XStreamAsAttribute
     private String morning;
-    @XmlAttribute(name = "MorningFrom")
+
+    @XStreamAlias("MorningFrom")
+    @XStreamAsAttribute
     private String morningFrom;
-    @XmlAttribute(name = "AfternoonFrom")
+
+    @XStreamAlias("AfternoonFrom")
+    @XStreamAsAttribute
     private String afternoonFrom;
-    @XmlAttribute(name = "Noon")
+
+    @XStreamAlias("Noon")
+    @XStreamAsAttribute
     private String noon;
-
-    /**
-     * Gets the value of the value property.
-     *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
-     */
-    public String getValue() {
-        return value;
-    }
-
-    /**
-     * Sets the value of the value property.
-     *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
-     */
-    public void setValue(String value) {
-        this.value = value;
-    }
 
     /**
      * Gets the value of the morning property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getMorning() {
         return morning;
@@ -59,22 +39,18 @@ public class DayOfWeek{
     /**
      * Sets the value of the morning property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
-    public void setMorning(String value) {
+    public void setMorning(final String value) {
         this.morning = value;
     }
 
     /**
      * Gets the value of the morningFrom property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getMorningFrom() {
         return morningFrom;
@@ -83,22 +59,18 @@ public class DayOfWeek{
     /**
      * Sets the value of the morningFrom property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
-    public void setMorningFrom(String value) {
+    public void setMorningFrom(final String value) {
         this.morningFrom = value;
     }
 
     /**
      * Gets the value of the afternoonFrom property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getAfternoonFrom() {
         return afternoonFrom;
@@ -107,22 +79,18 @@ public class DayOfWeek{
     /**
      * Sets the value of the afternoonFrom property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
-    public void setAfternoonFrom(String value) {
+    public void setAfternoonFrom(final String value) {
         this.afternoonFrom = value;
     }
 
     /**
      * Gets the value of the noon property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getNoon() {
         return noon;
@@ -131,12 +99,10 @@ public class DayOfWeek{
     /**
      * Sets the value of the noon property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
-    public void setNoon(String value) {
+    public void setNoon(final String value) {
         this.noon = value;
     }
 
