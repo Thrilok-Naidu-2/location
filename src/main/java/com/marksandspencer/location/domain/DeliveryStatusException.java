@@ -19,7 +19,7 @@ import java.util.Date;
         })
 public  class DeliveryStatusException {
 
-    //TODO
+
     @XStreamAlias("ValidFromDate")
     @XmlSchemaType(name = "date")
     private LocalDate validFromDate;
