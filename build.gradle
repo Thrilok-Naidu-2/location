@@ -11,6 +11,7 @@ plugins {
 apply plugin: "application"
 apply plugin: "com.bmuschko.docker-java-application"
 
+import java.nio.file.Files
 
 group = "services"
 mainClassName = "com.marksandspencer.location.Application"
