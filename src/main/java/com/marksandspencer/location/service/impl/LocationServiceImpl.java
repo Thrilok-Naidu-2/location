@@ -65,18 +65,18 @@ public class LocationServiceImpl implements LocationService {
 
 	@Override
 	public ArrayList<LocationListing> getLocationsListingsSortedOnName() {
-		return getLoationListing(locationRepository.findAllByOrderByNameAsc());
+		return getLocationListing(locationRepository.findAllByOrderByNameAsc());
 	}
 
 	@Override
 	public ArrayList<LocationListing> getLocationsListingsSortedOnType() {
-        return getLoationListing(locationRepository.findAllByOrderByTypeAsc());
+        return getLocationListing(locationRepository.findAllByOrderByTypeAsc());
 
 	}
 
 	@Override
 	public ArrayList<LocationListing> getLocationsListingsSortedOnLocationId() {
-	    return getLoationListing(locationRepository.findAllByOrderByLocationId());
+	    return getLocationListing(locationRepository.findAllByOrderByLocationId());
     }
 
 	@Override
@@ -89,7 +89,7 @@ public class LocationServiceImpl implements LocationService {
 	    return locationRepository.findByNameOrPostcode(name, postcode);
 	}
 
-    private ArrayList<LocationListing> getLoationListing(final ArrayList<Location> locationServices) {
+    private ArrayList<LocationListing> getLocationListing(final ArrayList<Location> locationServices) {
         return locationServices
                 .stream()
                 .map(r -> new LocationListing(r.getLocationId(), r.getName(), r.getType()))
