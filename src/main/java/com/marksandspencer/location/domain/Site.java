@@ -8,6 +8,7 @@ import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlSchemaType;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -87,12 +88,12 @@ public class Site {
 
     @XmlSchemaType(name = "date")
     @XStreamAlias("ClosingDate")
-    private Date closingDate;
+    private LocalDate closingDate;
 
 
     @XmlSchemaType(name = "date")
     @XStreamAlias("OpeningDate")
-    private Date openingDate;
+    private LocalDate openingDate;
 
 
     @XStreamAlias("DivisionCode")
@@ -680,7 +681,7 @@ public class Site {
      *     {@link Date }
      *
      */
-    public Date getClosingDate() {
+    public LocalDate getClosingDate() {
         return closingDate;
     }
 
@@ -692,7 +693,7 @@ public class Site {
      *     {@link Date }
      *
      */
-    public void setClosingDate(Date value) {
+    public void setClosingDate(LocalDate value) {
         this.closingDate = value;
     }
 
@@ -704,7 +705,7 @@ public class Site {
      *     {@link Date }
      *
      */
-    public Date getOpeningDate() {
+    public LocalDate getOpeningDate() {
         return openingDate;
     }
 
@@ -716,7 +717,7 @@ public class Site {
      *     {@link Date }
      *
      */
-    public void setOpeningDate(Date value) {
+    public void setOpeningDate(LocalDate value) {
         this.openingDate = value;
     }
 

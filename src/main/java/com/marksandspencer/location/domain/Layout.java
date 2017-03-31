@@ -6,6 +6,7 @@ import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlSchemaType;
 import javax.xml.bind.annotation.XmlType;
+import java.time.LocalDate;
 import java.util.Date;
 
 
@@ -36,10 +37,10 @@ public  class Layout {
     private String blockingReason;
     @XStreamAlias("BlockFromDate")
     @XmlSchemaType(name = "date")
-    private Date blockFromDate;
+    private LocalDate blockFromDate;
     @XStreamAlias("BlockToDate")
     @XmlSchemaType(name = "date")
-    private Date blockToDate;
+    private LocalDate blockToDate;
 
     /**
      * Gets the value of the layout property.
@@ -193,7 +194,7 @@ public  class Layout {
      *     {@link Date }
      *
      */
-    public Date getBlockFromDate() {
+    public LocalDate getBlockFromDate() {
         return blockFromDate;
     }
 
@@ -205,7 +206,7 @@ public  class Layout {
      *     {@link Date }
      *
      */
-    public void setBlockFromDate(Date value) {
+    public void setBlockFromDate(LocalDate value) {
         this.blockFromDate = value;
     }
 
@@ -217,7 +218,7 @@ public  class Layout {
      *     {@link Date }
      *
      */
-    public Date getBlockToDate() {
+    public LocalDate getBlockToDate() {
         return blockToDate;
     }
 
@@ -229,7 +230,7 @@ public  class Layout {
      *     {@link Date }
      *
      */
-    public void setBlockToDate(Date value) {
+    public void setBlockToDate(LocalDate value) {
         this.blockToDate = value;
     }
 

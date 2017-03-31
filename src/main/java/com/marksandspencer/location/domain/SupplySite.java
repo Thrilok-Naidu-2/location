@@ -6,6 +6,7 @@ import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlSchemaType;
 import javax.xml.bind.annotation.XmlType;
+import java.time.LocalDate;
 import java.util.Date;
 
 
@@ -58,10 +59,10 @@ import java.util.Date;
         private String articleGrp;
         @XStreamAlias("DCValidFromDate")
         @XmlSchemaType(name = "date")
-        private Date dcValidFromDate;
+        private LocalDate dcValidFromDate;
         @XStreamAlias("DCValidToDate")
         @XmlSchemaType(name = "date")
-        private Date dcValidToDate;
+        private LocalDate dcValidToDate;
         @XStreamAlias("DepotSiteCode")
         private String depotSiteCode;
         @XStreamAlias("DeptNo")
@@ -111,7 +112,7 @@ import java.util.Date;
          *     {@link Date }
          *
          */
-        public Date getDCValidFromDate() {
+        public LocalDate getDCValidFromDate() {
             return dcValidFromDate;
         }
 
@@ -123,7 +124,7 @@ import java.util.Date;
          *     {@link Date }
          *
          */
-        public void setDCValidFromDate(Date value) {
+        public void setDCValidFromDate(LocalDate value) {
             this.dcValidFromDate = value;
         }
 
@@ -135,7 +136,7 @@ import java.util.Date;
          *     {@link Date }
          *
          */
-        public Date getDCValidToDate() {
+        public LocalDate getDCValidToDate() {
             return dcValidToDate;
         }
 
@@ -147,7 +148,7 @@ import java.util.Date;
          *     {@link Date }
          *
          */
-        public void setDCValidToDate(Date value) {
+        public void setDCValidToDate(LocalDate value) {
             this.dcValidToDate = value;
         }
 

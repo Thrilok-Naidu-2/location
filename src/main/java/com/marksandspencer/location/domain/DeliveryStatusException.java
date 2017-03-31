@@ -6,6 +6,7 @@ import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlSchemaType;
 import javax.xml.bind.annotation.XmlType;
+import java.time.LocalDate;
 import java.util.Date;
 
 
@@ -20,10 +21,10 @@ public  class DeliveryStatusException {
     //TODO
     @XStreamAlias("ValidFromDate")
     @XmlSchemaType(name = "date")
-    private Date validFromDate;
+    private LocalDate validFromDate;
     @XStreamAlias("ValidToDate")
     @XmlSchemaType(name = "date")
-    private Date validToDate;
+    private LocalDate validToDate;
     @XStreamAlias("DeliveryStatus")
     private String deliveryStatus;
 
@@ -33,7 +34,7 @@ public  class DeliveryStatusException {
      * @return possible object is
      * {@link Date }
      */
-    public Date getValidFromDate() {
+    public LocalDate getValidFromDate() {
         return validFromDate;
     }
 
@@ -43,7 +44,7 @@ public  class DeliveryStatusException {
      * @param value allowed object is
      *              {@link Date }
      */
-    public void setValidFromDate(Date value) {
+    public void setValidFromDate(LocalDate value) {
         this.validFromDate = value;
     }
 
@@ -53,7 +54,7 @@ public  class DeliveryStatusException {
      * @return possible object is
      * {@link Date }
      */
-    public Date getValidToDate() {
+    public LocalDate getValidToDate() {
         return validToDate;
     }
 
@@ -63,7 +64,7 @@ public  class DeliveryStatusException {
      * @param value allowed object is
      *              {@link Date }
      */
-    public void setValidToDate(Date value) {
+    public void setValidToDate(LocalDate value) {
         this.validToDate = value;
     }
 

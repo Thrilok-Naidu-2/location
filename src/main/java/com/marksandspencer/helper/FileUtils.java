@@ -1,7 +1,7 @@
 package com.marksandspencer.helper;
 
+import com.marksandspencer.helper.date.LocalDateConverter;
 import com.thoughtworks.xstream.XStream;
-import com.thoughtworks.xstream.converters.basic.DateConverter;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 
 import java.io.BufferedReader;
@@ -43,8 +43,9 @@ public class FileUtils {
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
 
-        String[] formats = {"yyyy-MM-dd"};
-        xStream.registerConverter(new DateConverter("yyyy-MM-dd", formats));
+        LocalDateConverter dateConverter = new LocalDateConverter();
+        xStream.registerConverter(dateConverter);
+
         return xStream.fromXML(xml);
     }
 

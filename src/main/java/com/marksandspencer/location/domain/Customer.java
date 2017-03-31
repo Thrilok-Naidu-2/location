@@ -7,6 +7,7 @@ import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlSchemaType;
 import javax.xml.bind.annotation.XmlType;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -75,10 +76,10 @@ public  class Customer {
     private String custNo;
     @XStreamAlias("ChangeStartDate")
     @XmlSchemaType(name = "date")
-    private Date changeStartDate;
+    private LocalDate changeStartDate;
     @XStreamAlias("ChangeEndDate")
     @XmlSchemaType(name = "date")
-    private Date changeEndDate;
+    private LocalDate changeEndDate;
     @XStreamAlias("DeliveryMethod")
     private String deliveryMethod;
     @XStreamAlias("PriceListType")
@@ -95,10 +96,10 @@ public  class Customer {
     private String lastName;
     @XStreamAlias("ValidFromDate")
     @XmlSchemaType(name = "date")
-    private Date validFromDate;
+    private LocalDate validFromDate;
     @XStreamAlias("ValidToDate")
     @XmlSchemaType(name = "date")
-    private Date validToDate;
+    private LocalDate validToDate;
     @XStreamAlias("SupplySiteDeptCode")
     private String supplySiteDeptCode;
     @XStreamAlias("StockMaintainDeptCode")
@@ -378,7 +379,7 @@ public  class Customer {
      * @return possible object is
      * {@link Date }
      */
-    public Date getChangeStartDate() {
+    public LocalDate getChangeStartDate() {
         return changeStartDate;
     }
 
@@ -388,7 +389,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link Date }
      */
-    public void setChangeStartDate(Date value) {
+    public void setChangeStartDate(LocalDate value) {
         this.changeStartDate = value;
     }
 
@@ -398,7 +399,7 @@ public  class Customer {
      * @return possible object is
      * {@link Date }
      */
-    public Date getChangeEndDate() {
+    public LocalDate getChangeEndDate() {
         return changeEndDate;
     }
 
@@ -408,7 +409,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link Date }
      */
-    public void setChangeEndDate(Date value) {
+    public void setChangeEndDate(LocalDate value) {
         this.changeEndDate = value;
     }
 
@@ -558,7 +559,7 @@ public  class Customer {
      * @return possible object is
      * {@link Date }
      */
-    public Date getValidFromDate() {
+    public LocalDate getValidFromDate() {
         return validFromDate;
     }
 
@@ -568,7 +569,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link Date }
      */
-    public void setValidFromDate(Date value) {
+    public void setValidFromDate(LocalDate value) {
         this.validFromDate = value;
     }
 
@@ -578,7 +579,7 @@ public  class Customer {
      * @return possible object is
      * {@link Date }
      */
-    public Date getValidToDate() {
+    public LocalDate getValidToDate() {
         return validToDate;
     }
 
@@ -588,7 +589,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link Date }
      */
-    public void setValidToDate(Date value) {
+    public void setValidToDate(LocalDate value) {
         this.validToDate = value;
     }
 

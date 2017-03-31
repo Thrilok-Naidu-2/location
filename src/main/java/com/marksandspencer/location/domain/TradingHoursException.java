@@ -6,6 +6,7 @@ import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlSchemaType;
 import javax.xml.bind.annotation.XmlType;
+import java.time.LocalDate;
 import java.util.Date;
 
 
@@ -19,10 +20,10 @@ public  class TradingHoursException {
 
     @XStreamAlias("ValidFromDate")
     @XmlSchemaType(name = "date")
-    private Date validFromDate;
+    private LocalDate validFromDate;
     @XStreamAlias("ValidToDate")
     @XmlSchemaType(name = "date")
-    private Date validToDate;
+    private LocalDate validToDate;
     //TODO add required tag
     @XStreamAlias("Validity")
     private Validity validity;
@@ -35,7 +36,7 @@ public  class TradingHoursException {
      *     {@link Date }
      *
      */
-    public Date getValidFromDate() {
+    public LocalDate getValidFromDate() {
         return validFromDate;
     }
 
@@ -47,7 +48,7 @@ public  class TradingHoursException {
      *     {@link Date }
      *
      */
-    public void setValidFromDate(Date value) {
+    public void setValidFromDate(LocalDate value) {
         this.validFromDate = value;
     }
 
@@ -59,7 +60,7 @@ public  class TradingHoursException {
      *     {@link Date }
      *
      */
-    public Date getValidToDate() {
+    public LocalDate getValidToDate() {
         return validToDate;
     }
 
@@ -71,7 +72,7 @@ public  class TradingHoursException {
      *     {@link Date }
      *
      */
-    public void setValidToDate(Date value) {
+    public void setValidToDate(LocalDate value) {
         this.validToDate = value;
     }
 
