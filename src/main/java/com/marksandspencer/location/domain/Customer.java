@@ -14,7 +14,8 @@ import java.util.List;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name="Customer",propOrder = {
+@XmlType(name = "Customer" , propOrder =
+        {
         "bankCtryCode",
         "bankCode",
         "bankAccNo",
@@ -45,72 +46,101 @@ import java.util.List;
         "rdcCode",
         "accountGrp",
         "partner"
-})
+        })
 public  class Customer {
 
     @XStreamAlias("BankCtryCode")
     private String bankCtryCode;
+
     @XStreamAlias("BankCode")
     private String bankCode;
+
     @XStreamAlias("BankAccNo")
     private String bankAccNo;
+
     @XStreamAlias("CompanyCode")
     private String companyCode;
+
     @XStreamAlias("ReconAccNo")
     private String reconAccNo;
+
     @XStreamAlias("SortKey")
     private String sortKey;
+
     @XStreamAlias("CashMgmtGrp")
     private String cashMgmtGrp;
+
     @XStreamAlias("PaymentTerms")
     private String paymentTerms;
+
     @XStreamAlias("TaxClassificationInd")
     private String taxClassificationInd;
+
     @XStreamAlias("PriceGrp")
     private String priceGrp;
+
     @XStreamAlias("PricingProcInd")
     private String pricingProcInd;
+
     @XStreamAlias("PartnerFuncCode")
     private String partnerFuncCode;
+
     @XStreamAlias("CustNo")
     private String custNo;
+
     @XStreamAlias("ChangeStartDate")
     @XmlSchemaType(name = "date")
     private LocalDate changeStartDate;
+
     @XStreamAlias("ChangeEndDate")
     @XmlSchemaType(name = "date")
     private LocalDate changeEndDate;
+
     @XStreamAlias("DeliveryMethod")
     private String deliveryMethod;
+
     @XStreamAlias("PriceListType")
     private String priceListType;
+
     @XStreamAlias("SupplyingSite")
     private String supplyingSite;
+
     @XStreamAlias("LifeCaptureInd")
     private String lifeCaptureInd;
+
     @XStreamAlias("DeptNo")
     private String deptNo;
+
     @XStreamAlias("Role")
     private String role;
+
     @XStreamAlias("LastName")
     private String lastName;
+
     @XStreamAlias("ValidFromDate")
     @XmlSchemaType(name = "date")
     private LocalDate validFromDate;
+
     @XStreamAlias("ValidToDate")
     @XmlSchemaType(name = "date")
     private LocalDate validToDate;
+
     @XStreamAlias("SupplySiteDeptCode")
     private String supplySiteDeptCode;
+
     @XStreamAlias("StockMaintainDeptCode")
     private String stockMaintainDeptCode;
+
     @XStreamAlias("StockMaintainInd")
     private String stockMaintainInd;
+
     @XStreamAlias("RDCCode")
     private String rdcCode;
+
     @XStreamAlias("AccountGrp")
     private String accountGrp;
-    @XStreamImplicit(itemFieldName="Partner")
+
+    @XStreamImplicit(itemFieldName = "Partner")
     private List<Partner> partner;
 
     /**
@@ -129,7 +159,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setBankCtryCode(String value) {
+    public void setBankCtryCode(final String value) {
         this.bankCtryCode = value;
     }
 
@@ -149,7 +179,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setBankCode(String value) {
+    public void setBankCode(final String value) {
         this.bankCode = value;
     }
 
@@ -169,7 +199,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setBankAccNo(String value) {
+    public void setBankAccNo(final String value) {
         this.bankAccNo = value;
     }
 
@@ -189,7 +219,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setCompanyCode(String value) {
+    public void setCompanyCode(final String value) {
         this.companyCode = value;
     }
 
@@ -209,7 +239,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setReconAccNo(String value) {
+    public void setReconAccNo(final String value) {
         this.reconAccNo = value;
     }
 
@@ -229,7 +259,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setSortKey(String value) {
+    public void setSortKey(final String value) {
         this.sortKey = value;
     }
 
@@ -249,7 +279,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setCashMgmtGrp(String value) {
+    public void setCashMgmtGrp(final String value) {
         this.cashMgmtGrp = value;
     }
 
@@ -269,7 +299,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setPaymentTerms(String value) {
+    public void setPaymentTerms(final String value) {
         this.paymentTerms = value;
     }
 
@@ -289,7 +319,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setTaxClassificationInd(String value) {
+    public void setTaxClassificationInd(final String value) {
         this.taxClassificationInd = value;
     }
 
@@ -309,7 +339,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setPriceGrp(String value) {
+    public void setPriceGrp(final String value) {
         this.priceGrp = value;
     }
 
@@ -329,7 +359,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setPricingProcInd(String value) {
+    public void setPricingProcInd(final String value) {
         this.pricingProcInd = value;
     }
 
@@ -349,7 +379,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setPartnerFuncCode(String value) {
+    public void setPartnerFuncCode(final String value) {
         this.partnerFuncCode = value;
     }
 
@@ -369,7 +399,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setCustNo(String value) {
+    public void setCustNo(final String value) {
         this.custNo = value;
     }
 
@@ -389,7 +419,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link Date }
      */
-    public void setChangeStartDate(LocalDate value) {
+    public void setChangeStartDate(final LocalDate value) {
         this.changeStartDate = value;
     }
 
@@ -409,7 +439,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link Date }
      */
-    public void setChangeEndDate(LocalDate value) {
+    public void setChangeEndDate(final LocalDate value) {
         this.changeEndDate = value;
     }
 
@@ -429,7 +459,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setDeliveryMethod(String value) {
+    public void setDeliveryMethod(final String value) {
         this.deliveryMethod = value;
     }
 
@@ -449,7 +479,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setPriceListType(String value) {
+    public void setPriceListType(final String value) {
         this.priceListType = value;
     }
 
@@ -469,7 +499,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setSupplyingSite(String value) {
+    public void setSupplyingSite(final String value) {
         this.supplyingSite = value;
     }
 
@@ -489,7 +519,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setLifeCaptureInd(String value) {
+    public void setLifeCaptureInd(final String value) {
         this.lifeCaptureInd = value;
     }
 
@@ -509,7 +539,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setDeptNo(String value) {
+    public void setDeptNo(final String value) {
         this.deptNo = value;
     }
 
@@ -529,7 +559,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setRole(String value) {
+    public void setRole(final String value) {
         this.role = value;
     }
 
@@ -549,7 +579,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setLastName(String value) {
+    public void setLastName(final String value) {
         this.lastName = value;
     }
 
@@ -569,7 +599,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link Date }
      */
-    public void setValidFromDate(LocalDate value) {
+    public void setValidFromDate(final LocalDate value) {
         this.validFromDate = value;
     }
 
@@ -589,7 +619,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link Date }
      */
-    public void setValidToDate(LocalDate value) {
+    public void setValidToDate(final LocalDate value) {
         this.validToDate = value;
     }
 
@@ -609,7 +639,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setSupplySiteDeptCode(String value) {
+    public void setSupplySiteDeptCode(final String value) {
         this.supplySiteDeptCode = value;
     }
 
@@ -629,7 +659,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setStockMaintainDeptCode(String value) {
+    public void setStockMaintainDeptCode(final String value) {
         this.stockMaintainDeptCode = value;
     }
 
@@ -649,7 +679,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setStockMaintainInd(String value) {
+    public void setStockMaintainInd(final String value) {
         this.stockMaintainInd = value;
     }
 
@@ -659,7 +689,7 @@ public  class Customer {
      * @return possible object is
      * {@link String }
      */
-    public String getRDCCode() {
+    public String getRdcCode() {
         return rdcCode;
     }
 
@@ -669,7 +699,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setRDCCode(String value) {
+    public void setRdcCode(final String value) {
         this.rdcCode = value;
     }
 
@@ -689,7 +719,7 @@ public  class Customer {
      * @param value allowed object is
      *              {@link String }
      */
-    public void setAccountGrp(String value) {
+    public void setAccountGrp(final String value) {
         this.accountGrp = value;
     }
 
