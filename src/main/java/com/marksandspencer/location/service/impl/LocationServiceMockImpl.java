@@ -34,7 +34,30 @@ public class LocationServiceMockImpl implements LocationService {
 	}
 
 	@Override
-	public void deleteByLocationId(final String locationId) {
+	public void deleteByLocationId(final String locationId) {}
 
+	@Override
+	public ArrayList<LocationListing> getLocationsListingsSortedOnName() {
+		return LocationFactory.getLocationList();
+	}
+
+	@Override
+	public ArrayList<LocationListing> getLocationsListingsSortedOnType() {
+		return LocationFactory.getLocationList();
+	}
+
+	@Override
+	public ArrayList<LocationListing> getLocationsListingsSortedOnLocationId() {
+		return LocationFactory.getLocationList();
+	}
+
+	@Override
+	public Location findByNameAndPostcode(final String name, final String postcode) {
+		return LocationFactory.getLocation();
+	}
+
+	@Override
+	public Location findByNameOrPostcode(final String name, final String postcode) {
+		return LocationFactory.getLocation();
 	}
 }
