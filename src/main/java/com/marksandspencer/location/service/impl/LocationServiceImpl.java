@@ -1,7 +1,7 @@
 package com.marksandspencer.location.service.impl;
 
 
-import com.marksandspencer.location.domain.Site;
+import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.repository.LocationRepository;
@@ -21,18 +21,18 @@ public class LocationServiceImpl implements LocationService {
 	//@Override
 	//public ArrayList<LocationListing> getLocationsListings() {
 	//	return locationRepository.findAll().stream()
-	//			.map(r -> new LocationListing(r.getSiteNo(), r.getName(), r.getType()))
+	//			.map(r -> new LocationListing(r.getLocationId(), r.getName(), r.getType()))
 	//			.collect(Collectors.toCollection(ArrayList::new));
 	//}
 
 	@Override
-	public Site getLocationById(final String siteNo) {
-		return locationRepository.findBySiteNo(siteNo);
+	public Location getLocationById(final String locationId) {
+		return locationRepository.findByLocationId(locationId);
 	}
 
 	@Override
-	public Site addLocation(final Site location) {
-		if (this.existsByLocationId(location.getSiteNo())) {
+	public Location addLocation(final Location location) {
+		if (this.existsByLocationId(location.getLocationId())) {
 			throw new LocationAlreadyExistsException("The given location already exists");
 		}
 		save(location);
@@ -40,27 +40,27 @@ public class LocationServiceImpl implements LocationService {
 	}
 
 	@Override
-	public Site updateLocation(final Site location) {
-		if (this.existsByLocationId(location.getSiteNo())) {
-			location.setSiteNo(this.getLocationById(location.getSiteNo()).getSiteNo());
+	public Location updateLocation(final Location location) {
+		if (this.existsByLocationId(location.getLocationId())) {
+			location.setLocationId(this.getLocationById(location.getLocationId()).getLocationId());
 			save(location);
 		} else {
-			throw new NoLocationFoundException("Unable to find the given Site:" + location.getSiteNo());
+			throw new NoLocationFoundException("Unable to find the given Location:" + location.getLocationId());
 		}
 		return location;
 	}
 
 	@Override
 	public boolean existsByLocationId(final String locationId) {
-		return locationRepository.findBySiteNo(locationId) != null && StringUtils.isNotEmpty(locationRepository.findBySiteNo(locationId).getSiteNo());
+		return locationRepository.findByLocationId(locationId) != null && StringUtils.isNotEmpty(locationRepository.findByLocationId(locationId).getLocationId());
 	}
 
 	@Override
 	public void deleteByLocationId(final String locationId) {
-		locationRepository.delete(locationRepository.findBySiteNo(locationId).getSiteNo());
+		locationRepository.delete(locationRepository.findByLocationId(locationId).getLocationId());
 	}
 
-	private void save(final Site Location) {
+	private void save(final Location Location) {
         locationRepository.save(Location);
     }
 }

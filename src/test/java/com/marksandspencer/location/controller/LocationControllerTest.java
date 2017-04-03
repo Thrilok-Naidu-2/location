@@ -1,6 +1,6 @@
 package com.marksandspencer.location.controller;
 
-import com.marksandspencer.location.domain.Site;
+import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.factory.LocationFactory;
@@ -14,9 +14,15 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
 import static org.mockito.Matchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
-public class SiteControllerTest {
+public class LocationControllerTest {
 
 	private static final String LOCATION_PATH = "/api/locations/v1/";
 
@@ -63,8 +69,8 @@ public class SiteControllerTest {
 	@Test
 	public void shouldPutService() {
 		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-		final Site location = LocationFactory.getLocation();
-		location.setSiteNo(mockedLocationId);
+		final Location location = LocationFactory.getLocation();
+		location.setLocationId(mockedLocationId);
 		when(locationService.existsByLocationId(any())).thenReturn(false);
 
 		given().standaloneSetup(new LocationController(locationService)).contentType(ContentType.JSON)
@@ -78,8 +84,8 @@ public class SiteControllerTest {
 	@Test
 	public void putServiceForExistingResourceShouldFail() {
 		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-		final Site location = LocationFactory.getLocation();
-		location.setSiteNo(mockedLocationId);
+		final Location location = LocationFactory.getLocation();
+		location.setLocationId(mockedLocationId);
 		doThrow(new LocationAlreadyExistsException("test message")).when(locationService).addLocation(any());
 
 		given().standaloneSetup(new LocationController(locationService)).contentType(ContentType.JSON)
@@ -92,8 +98,8 @@ public class SiteControllerTest {
 	@Test
 	public void putServiceForRequestWithNullIdShouldFail() {
 		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-		final Site location = LocationFactory.getLocation();
-		location.setSiteNo(null);
+		final Location location = LocationFactory.getLocation();
+		location.setLocationId(null);
 		//when(locationService.existsByLocationId(any())).thenReturn(false);
 
 		given().standaloneSetup(new LocationController(locationService)).contentType(ContentType.JSON)
@@ -107,8 +113,8 @@ public class SiteControllerTest {
 	@Test
 	public void shouldPostService() {
 		final LocationServiceImpl mockLocationService = mock(LocationServiceImpl.class);
-		final Site location = LocationFactory.getLocation();
-		location.setSiteNo(mockedLocationId);
+		final Location location = LocationFactory.getLocation();
+		location.setLocationId(mockedLocationId);
 		when(mockLocationService.existsByLocationId(mockedLocationId)).thenReturn(true);
 		when(mockLocationService.getLocationById(mockedLocationId)).thenReturn(location);
 
@@ -122,8 +128,8 @@ public class SiteControllerTest {
 	@Test
 	public void postServiceShouldFail() {
 		final LocationServiceImpl mockLocationService = mock(LocationServiceImpl.class);
-		final Site location = LocationFactory.getLocation();
-		location.setSiteNo(mockedLocationId);
+		final Location location = LocationFactory.getLocation();
+		location.setLocationId(mockedLocationId);
 		doThrow(new NoLocationFoundException("test message")).when(mockLocationService).updateLocation(any());
 
 		given().standaloneSetup(new LocationController(mockLocationService)).contentType(ContentType.JSON)
@@ -136,8 +142,8 @@ public class SiteControllerTest {
 	@Test
 	public void shouldDeleteService() {
 		final LocationServiceImpl mockLocationService = mock(LocationServiceImpl.class);
-		final Site location = LocationFactory.getLocation();
-		location.setSiteNo(mockedLocationId);
+		final Location location = LocationFactory.getLocation();
+		location.setLocationId(mockedLocationId);
 		when(mockLocationService.existsByLocationId(mockedLocationId)).thenReturn(true);
 		doNothing().when(mockLocationService).deleteByLocationId(any());
 
@@ -151,8 +157,8 @@ public class SiteControllerTest {
 	@Test
 	public void deleteServiceForNonExistingResourceShouldFail() {
 		final LocationServiceImpl mockLocationService = mock(LocationServiceImpl.class);
-		final Site location = LocationFactory.getLocation();
-		location.setSiteNo(mockedLocationId);
+		final Location location = LocationFactory.getLocation();
+		location.setLocationId(mockedLocationId);
 		when(mockLocationService.existsByLocationId(mockedLocationId)).thenReturn(false);
 		doNothing().when(mockLocationService).deleteByLocationId(any());
 

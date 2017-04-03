@@ -1,7 +1,7 @@
 package com.marksandspencer.location.kafka;
 
 import com.marksandspencer.helper.FileUtils;
-import com.marksandspencer.location.domain.Site;
+import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.service.LocationService;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,8 +28,8 @@ public class LocationKafkaListener {
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
-        final Site site = (Site) FileUtils.convertXMLToObject((String) record.value(), Site.class);
-        locationService.addLocation(site);
+        final Location location = (Location) FileUtils.convertXMLToObject((String) record.value(), Location.class);
+        locationService.addLocation(location);
         latch.countDown();
     }
 

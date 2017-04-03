@@ -6,7 +6,7 @@ import com.github.fge.jackson.JsonLoader;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import com.github.fge.jsonschema.main.JsonValidator;
-import com.marksandspencer.location.domain.Site;
+import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationList;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
@@ -42,23 +42,23 @@ public class LocationController {
 	}
 
 	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.GET)
-	public ResponseEntity<Site> getLocationByLocationId(@PathVariable final String locationId) {
-		return new ResponseEntity<Site>(locationService.getLocationById(locationId), HttpStatus.OK);
+	public ResponseEntity<Location> getLocationByLocationId(@PathVariable final String locationId) {
+		return new ResponseEntity<Location>(locationService.getLocationById(locationId), HttpStatus.OK);
 	}
 
 	/**
 	 * This controller method is to post a new service into the database.  It checks the json against our contracted json.
 	 *
-	 * @param site attempted json of a new service
+	 * @param location attempted json of a new service
 	 * @return A success or failure message.
 	 */
 	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.PUT, consumes = {"application/json", "application/xml"})
-	public ResponseEntity<MessageResponse> addLocation(@PathVariable final String locationId, @Valid @RequestBody final Site site) {
+	public ResponseEntity<MessageResponse> addLocation(@PathVariable final String locationId, @Valid @RequestBody final Location location) {
 		final MessageResponse msg = new MessageResponse();
 		try {
-			final ProcessingReport report = getJsonValidationReport(site, LocationService.class.getResource("/contract/raml/put-locations-locationId.schema.json"));
+			final ProcessingReport report = getJsonValidationReport(location, LocationService.class.getResource("/contract/raml/put-locations-locationId.schema.json"));
 			if (report.isSuccess()) {
-				locationService.addLocation(site);
+				locationService.addLocation(location);
 				msg.setMessage("Successful Addition");
 				return new ResponseEntity<MessageResponse>(msg, HttpStatus.CREATED);
 			} else {
@@ -72,13 +72,13 @@ public class LocationController {
 	}
 
 	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity<MessageResponse> update(@PathVariable final String locationId, @Valid @RequestBody final Site site) {
+	public ResponseEntity<MessageResponse> update(@PathVariable final String locationId, @Valid @RequestBody final Location location) {
 		final MessageResponse msg = new MessageResponse();
 		try {
-			final ProcessingReport report = getJsonValidationReport(site, LocationService.class.getResource("/contract/raml/post-locations-locationId.schema.json"));
+			final ProcessingReport report = getJsonValidationReport(location, LocationService.class.getResource("/contract/raml/post-locations-locationId.schema.json"));
 			if (report.isSuccess()) {
-				locationService.updateLocation(site);
-				msg.setMessage("Successfully updated Site");
+				locationService.updateLocation(location);
+				msg.setMessage("Successfully updated Location");
 				return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
@@ -98,7 +98,7 @@ public class LocationController {
 			msg.setMessage("Service has been successfully deleted");
 			return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
 		} else {
-			msg.setMessage("Unable to find the given Site Id for deletion:" + locationId);
+			msg.setMessage("Unable to find the given Location Id for deletion:" + locationId);
 			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
 		}
 	}

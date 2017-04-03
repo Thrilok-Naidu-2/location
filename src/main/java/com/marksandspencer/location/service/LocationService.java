@@ -1,17 +1,17 @@
 package com.marksandspencer.location.service;
 
-import com.marksandspencer.location.domain.Site;
+import com.marksandspencer.location.domain.Location;
 
 public interface LocationService {
 
 
 	//ArrayList<LocationListing> getLocationsListings();
 
-	Site getLocationById(final String locationId);
+	Location getLocationById(final String locationId);
 
-	Site addLocation(final Site location);
+	Location addLocation(final Location location);
 
-	Site updateLocation(final Site location);
+	Location updateLocation(final Location location);
 
 	boolean existsByLocationId(final String locationId);
 
