@@ -8,7 +8,7 @@ import com.ibm.mq.MQQueue;
 import com.ibm.mq.MQQueueManager;
 import com.ibm.mq.constants.MQConstants;
 import com.marksandspencer.helper.FileUtils;
-import com.marksandspencer.location.domain.Site;
+import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.kafka.LocationKafkaListener;
 import com.marksandspencer.location.repository.LocationRepository;
 import org.junit.After;
@@ -41,9 +41,9 @@ public class KafkaIntegrationTest {
 
     private final String locationFileName = "sample-location.xml";
 
-    private final Site site = (Site) FileUtils.convertXmlFileToObject(locationFileName, Site.class);
+    private final Location location = (Location) FileUtils.convertXmlFileToObject(locationFileName, Location.class);
 
-    private final String siteNo = site.getSiteNo();
+    private final String locationId = location.getLocationId();
 
     private final String locationMessage = FileUtils.readFile(locationFileName);
 
@@ -83,13 +83,13 @@ public class KafkaIntegrationTest {
         putMessageOnMq(locationMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         assertThat(listener.getLatch().getCount()).isEqualTo(0);
-        assertThat(findBySiteNo(siteNo)).isNotNull();
+        assertThat(findByLocationId(locationId)).isNotNull();
     }
 
     @After
     public void tearDown() {
         listener.resetLatch();
-        locationRepository.delete(findBySiteNo(siteNo));
+        //locationRepository.delete(findByLocationId(locationId));
     }
 
     private void putMessageOnMq(final String message) throws MQException, IOException {
@@ -104,7 +104,7 @@ public class KafkaIntegrationTest {
         qMgr.disconnect();
     }
 
-    private Site findBySiteNo(final String siteNo) {
-        return locationRepository.findBySiteNo(siteNo);
+    private Location findByLocationId(final String locationId) {
+        return locationRepository.findByLocationId(locationId);
     }
 }

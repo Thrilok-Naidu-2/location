@@ -18,11 +18,11 @@ import java.util.List;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlRootElement(name = "Site")
 @XStreamAlias("Site")
-public class Site {
+public class Location {
 
     @Id
     @XStreamAlias("SiteNo")
-    private String siteNo;
+    private String locationId;
 
 
     @XStreamAlias("Site")
@@ -266,27 +266,27 @@ public class Site {
     private List<SupplySite> supplySite;
 
     /**
-     * Gets the value of the siteNo property.
+     * Gets the value of the locationId property.
      *
      * @return
      *     possible object is
      *     {@link String }
      *
      */
-    public String getSiteNo() {
-        return siteNo;
+    public String getLocationId() {
+        return locationId;
     }
 
     /**
-     * Sets the value of the siteNo property.
+     * Sets the value of the locationId property.
      *
      * @param value
      *     allowed object is
      *     {@link String }
      *
      */
-    public void setSiteNo(final String value) {
-        this.siteNo = value;
+    public void setLocationId(final String value) {
+        this.locationId = value;
     }
 
     /**

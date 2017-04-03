@@ -1,6 +1,6 @@
 package com.marksandspencer.location.factory;
 
-import com.marksandspencer.location.domain.Site;
+import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationForm;
 import com.marksandspencer.location.domain.LocationListing;
 import org.apache.commons.lang3.StringUtils;
@@ -37,15 +37,15 @@ public class LocationFactory {
 	}
 
 	/**
-	 * The fields of Site with mock data added in.
+	 * The fields of Location with mock data added in.
 	 *
 	 * @return mocked location object
 	 */
-	public static Site getLocation() {
+	public static Location getLocation() {
 
-		final Site service = new Site();
+		final Location service = new Location();
 
-//		service.setSiteNo("1234");
+//		service.setLocationId("1234");
 //		service.setName("Marble Arch");
 //		service.setType("Store");
 //		service.setPostcode("W1 11X");
@@ -53,19 +53,19 @@ public class LocationFactory {
 		return service;
 	}
 
-	public static Site createLocation(final LocationForm locationForm) {
+	public static Location createLocation(final LocationForm locationForm) {
 
-		final Site site = new Site();
+		final Location location = new Location();
 
 		if (StringUtils.isNotEmpty(locationForm.getLocationId())) {
-			site.setSiteNo(locationForm.getLocationId());
+			location.setLocationId(locationForm.getLocationId());
 		} else {
-			site.setSiteNo(("ID : " + UUID.randomUUID()));
+			location.setLocationId(("ID : " + UUID.randomUUID()));
 		}
-		//site.setName(locationForm.getName());
-		//site.setType(locationForm.getType());
-		//site.setPostcode("");
+		//location.setName(locationForm.getName());
+		//location.setType(locationForm.getType());
+		//location.setPostcode("");
 
-		return site;
+		return location;
 	}
 }

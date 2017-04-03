@@ -1,6 +1,6 @@
 package com.marksandspencer.location.service;
 
-import com.marksandspencer.location.domain.Site;
+import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.factory.LocationFactory;
@@ -21,7 +21,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-public class SiteServiceTest {
+public class LocationServiceTest {
 	
     private static final String LOCATION_ID = "1234";
 
@@ -43,9 +43,9 @@ public class SiteServiceTest {
 	public void shouldGetLocationByLocationId() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findBySiteNo(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
+		when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
 
-		final Site location = locationService.getLocationById(LOCATION_ID);
+		final Location location = locationService.getLocationById(LOCATION_ID);
 
 		assertNotNull(location);
         //assertThat(location.getLocationId(), is(LOCATION_ID));
@@ -61,7 +61,7 @@ public class SiteServiceTest {
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
         when(locationRepository.save(LocationFactory.getLocation())).thenReturn(LocationFactory.getLocation());
 
-        final Site location = locationService.addLocation(LocationFactory.getLocation());
+        final Location location = locationService.addLocation(LocationFactory.getLocation());
 
         assertNotNull(location);
         //assertThat(location.getLocationId(), is(LOCATION_ID));
@@ -74,7 +74,7 @@ public class SiteServiceTest {
 	public void shouldUpdateLocation() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        when(locationRepository.findBySiteNo(LocationFactory.getLocation().getSiteNo())).thenReturn(LocationFactory.getLocation());
+        when(locationRepository.findByLocationId(LocationFactory.getLocation().getLocationId())).thenReturn(LocationFactory.getLocation());
 
         locationService.updateLocation(LocationFactory.getLocation());
 		verify(locationRepository, times(1)).save(LocationFactory.getLocation());
@@ -84,7 +84,7 @@ public class SiteServiceTest {
 	public void shouldDeleteLocationByLocationId() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        when(locationRepository.findBySiteNo(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
+        when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
 
         locationService.deleteByLocationId(LOCATION_ID);
 
@@ -95,7 +95,7 @@ public class SiteServiceTest {
 	public void shouldCheckIfLocationExistsByLocationId_IsTrue() {
 	    final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        when(locationRepository.findBySiteNo(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
+        when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
 
         final boolean exists = locationService.existsByLocationId(LOCATION_ID);
 
@@ -106,7 +106,7 @@ public class SiteServiceTest {
     public void shouldCheckIfLocationExistsByLocationId_IsFalse() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        when(locationRepository.findBySiteNo("999999")).thenReturn(null);
+        when(locationRepository.findByLocationId("999999")).thenReturn(null);
 
         final boolean exists = locationService.existsByLocationId("999999");
 
@@ -117,9 +117,9 @@ public class SiteServiceTest {
 	public void shouldThrowLocationAlreadyExistsException() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		final Site location = new Site();
-		location.setSiteNo(LOCATION_ID);
-		when(locationRepository.findBySiteNo(LOCATION_ID)).thenReturn(location);
+		final Location location = new Location();
+		location.setLocationId(LOCATION_ID);
+		when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(location);
 		try {
 			locationService.addLocation(location);
 			fail("Expected an exception to be thrown as the service already exists" );
@@ -133,14 +133,14 @@ public class SiteServiceTest {
 	public void shouldThrowLocationNotFoundException() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		final Site location = new Site();
-		location.setSiteNo(LOCATION_ID);
-		when(locationRepository.findBySiteNo(LOCATION_ID)).thenReturn(null);
+		final Location location = new Location();
+		location.setLocationId(LOCATION_ID);
+		when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(null);
 		try {
 			locationService.updateLocation(location);
 			fail("Expected an exception to be thrown as unable to find the service" );
 		} catch (NoLocationFoundException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Site:1234"));
+			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Location:1234"));
 		}
 
 	}

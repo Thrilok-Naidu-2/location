@@ -1,6 +1,6 @@
 package com.marksandspencer.location.service.impl;
 
-import com.marksandspencer.location.domain.Site;
+import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import org.springframework.stereotype.Service;
@@ -14,17 +14,17 @@ public class LocationServiceMockImpl implements LocationService {
 	//}
 
 	@Override
-	public Site getLocationById(final String locationId) {
+	public Location getLocationById(final String locationId) {
 		return LocationFactory.getLocation();
 	}
 
 	@Override
-	public Site addLocation(final Site location) {
+	public Location addLocation(final Location location) {
 		return LocationFactory.getLocation();
 	}
 
 	@Override
-	public Site updateLocation(final Site location) {
+	public Location updateLocation(final Location location) {
 		return LocationFactory.getLocation();
 	}
 
