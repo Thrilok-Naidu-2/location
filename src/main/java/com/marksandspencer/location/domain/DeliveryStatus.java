@@ -9,10 +9,6 @@ import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-//@XmlType (name = "DeliveryStatus", propOrder =
-//        {
-//            "value"
-//        })
 @XmlType(name = "DeliveryStatus")
 public  class DeliveryStatus {
 
