@@ -11,17 +11,7 @@ import java.util.Date;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "Layout", propOrder =
-        {
-        "layout",
-        "areaSchema",
-        "salesArea",
-        "salesAreaUnit",
-        "spaceMgmtProfile",
-        "blockingReason",
-        "blockFromDate",
-        "blockToDate"
-        })
+@XmlType(name = "Layout")
 public  class Layout {
 
     @XStreamAlias("Layout")
