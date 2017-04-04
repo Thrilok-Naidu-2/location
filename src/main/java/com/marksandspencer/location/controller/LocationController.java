@@ -39,10 +39,10 @@ public class LocationController {
      * Get location listing.
      * @return {@link LocationList}
      */
-//	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-//	public ResponseEntity<LocationList> getAllLocations() {
-//		return new ResponseEntity<>(new LocationList(locationService.getLocationsListings()), HttpStatus.OK);
-//	}
+	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
+	public ResponseEntity<LocationList> getAllLocations() {
+		return new ResponseEntity<>(new LocationList(locationService.getLocationsListings()), HttpStatus.OK);
+	}
 
     /**
      * Get {@link Location} based on LocationId.
