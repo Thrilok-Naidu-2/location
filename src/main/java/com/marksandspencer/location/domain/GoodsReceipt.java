@@ -7,11 +7,7 @@ import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType (name = "GoodsReceipt", propOrder =
-        {
-        "goodsReceiptHrs",
-        "validity"
-        })
+@XmlType (name = "GoodsReceipt")
 public  class GoodsReceipt {
 
     @XStreamAlias("GoodsReceiptHrs")
