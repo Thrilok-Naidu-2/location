@@ -10,6 +10,7 @@ import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 @Service
 public class LocationServiceImpl implements LocationService {
@@ -20,12 +21,12 @@ public class LocationServiceImpl implements LocationService {
 		this.locationRepository = locationRepository;
 	}
 
-	//@Override
-	//public ArrayList<LocationListing> getLocationsListings() {
-	//	return locationRepository.findAll().stream()
-	//			.map(r -> new LocationListing(r.getLocationId(), r.getName(), r.getType()))
-	//			.collect(Collectors.toCollection(ArrayList::new));
-	//}
+	@Override
+	public ArrayList<LocationListing> getLocationsListings() {
+		return locationRepository.findAll().stream()
+				.map(r -> new LocationListing(r.getLocationId(), r.getSite(), r.getStoreTypeCode()))
+				.collect(Collectors.toCollection(ArrayList::new));
+	}
 
 	@Override
 	public Location getLocationById(final String locationId) {
