@@ -39,10 +39,10 @@ public class LocationController {
      * Get location listing.
      * @return {@link LocationList}
      */
-	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<LocationList> getAllLocations() {
-		return new ResponseEntity<>(new LocationList(locationService.getLocationsListings()), HttpStatus.OK);
-	}
+//	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
+//	public ResponseEntity<LocationList> getAllLocations() {
+//		return new ResponseEntity<>(new LocationList(locationService.getLocationsListings()), HttpStatus.OK);
+//	}
 
     /**
      * Get {@link Location} based on LocationId.
@@ -58,50 +58,50 @@ public class LocationController {
      * Get location listing sorted on LocationId ascending (a -> z).
      * @return {@link LocationList}
      */
-	@RequestMapping(value = "/v1/listingSortedByLocationId", method = RequestMethod.GET)
-	public ResponseEntity<LocationList> getAllLocationsSortedByLocationaId() {
-		return new ResponseEntity<>(new LocationList(locationService.getLocationsListingsSortedOnLocationId()), HttpStatus.OK);
-	}
-
-    /**
-     * Get location listing sorted on Type ascending (a -> z).
-     * @return {@link LocationList}
-     */
-    @RequestMapping(value = "/v1/listingSortedByType", method = RequestMethod.GET)
-    public ResponseEntity<LocationList> getAllLocationsSortedByType() {
-        return new ResponseEntity<>(new LocationList(locationService.getLocationsListingsSortedOnType()), HttpStatus.OK);
-    }
-
-    /**
-     * Get location listing sorted on Name ascending (a -> z).
-     * @return {@link LocationList}
-     */
-    @RequestMapping(value = "/v1/listingSortedByName", method = RequestMethod.GET)
-    public ResponseEntity<LocationList> getAllLocationsSortedByName() {
-        return new ResponseEntity<>(new LocationList(locationService.getLocationsListingsSortedOnName()), HttpStatus.OK);
-    }
-
-    /**
-     * Get {@link Location} based on name and postcode.
-     * @param name is the name of the Location.
-     * @param postcode is the postcode of the location.
-     * @return {@link Location}
-     */
-    @RequestMapping(value = "/v1/nameAndPostcode/{name}/{postcode}", method = RequestMethod.GET)
-    public ResponseEntity<Location> getLocationByNameAndPostcode(@PathVariable final String name, @PathVariable final String postcode) {
-        return new ResponseEntity<>(locationService.findByNameAndPostcode(name, postcode), HttpStatus.OK);
-    }
-
-    /**
-     * Get {@link Location} based on name or postcode.
-     * @param name is the name of the Location.
-     * @param postcode is the postcode of the location.
-     * @return {@link Location}
-     */
-    @RequestMapping(value = "/v1/nameOrPostcode/{name}/{postcode}", method = RequestMethod.GET)
-    public ResponseEntity<Location> getLocationByNameOrPostcode(@PathVariable final String name, @PathVariable final String postcode) {
-        return new ResponseEntity<>(locationService.findByNameOrPostcode(name, postcode), HttpStatus.OK);
-    }
+//	@RequestMapping(value = "/v1/listingSortedByLocationId", method = RequestMethod.GET)
+//	public ResponseEntity<LocationList> getAllLocationsSortedByLocationaId() {
+//		return new ResponseEntity<>(new LocationList(locationService.getLocationsListingsSortedOnLocationId()), HttpStatus.OK);
+//	}
+//
+//    /**
+//     * Get location listing sorted on Type ascending (a -> z).
+//     * @return {@link LocationList}
+//     */
+//    @RequestMapping(value = "/v1/listingSortedByType", method = RequestMethod.GET)
+//    public ResponseEntity<LocationList> getAllLocationsSortedByType() {
+//        return new ResponseEntity<>(new LocationList(locationService.getLocationsListingsSortedOnType()), HttpStatus.OK);
+//    }
+//
+//    /**
+//     * Get location listing sorted on Name ascending (a -> z).
+//     * @return {@link LocationList}
+//     */
+//    @RequestMapping(value = "/v1/listingSortedByName", method = RequestMethod.GET)
+//    public ResponseEntity<LocationList> getAllLocationsSortedByName() {
+//        return new ResponseEntity<>(new LocationList(locationService.getLocationsListingsSortedOnName()), HttpStatus.OK);
+//    }
+//
+//    /**
+//     * Get {@link Location} based on name and postcode.
+//     * @param name is the name of the Location.
+//     * @param postcode is the postcode of the location.
+//     * @return {@link Location}
+//     */
+//    @RequestMapping(value = "/v1/nameAndPostcode/{name}/{postcode}", method = RequestMethod.GET)
+//    public ResponseEntity<Location> getLocationByNameAndPostcode(@PathVariable final String name, @PathVariable final String postcode) {
+//        return new ResponseEntity<>(locationService.findByNameAndPostcode(name, postcode), HttpStatus.OK);
+//    }
+//
+//    /**
+//     * Get {@link Location} based on name or postcode.
+//     * @param name is the name of the Location.
+//     * @param postcode is the postcode of the location.
+//     * @return {@link Location}
+//     */
+//    @RequestMapping(value = "/v1/nameOrPostcode/{name}/{postcode}", method = RequestMethod.GET)
+//    public ResponseEntity<Location> getLocationByNameOrPostcode(@PathVariable final String name, @PathVariable final String postcode) {
+//        return new ResponseEntity<>(locationService.findByNameOrPostcode(name, postcode), HttpStatus.OK);
+//    }
 
 	/**
 	 * This controller method is to post a new service into the database.  It checks the json against our contracted json.
