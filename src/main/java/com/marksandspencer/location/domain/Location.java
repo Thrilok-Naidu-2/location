@@ -1,5 +1,8 @@
 package com.marksandspencer.location.domain;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 import org.springframework.data.annotation.Id;
@@ -15,7 +18,13 @@ import java.util.Date;
 import java.util.List;
 
 
-
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder(
+        {
+        "locationId",
+        "site",
+        "storeTypeCode"
+        })
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlRootElement(name = "Site")
 @XStreamAlias("Site")
@@ -23,10 +32,11 @@ import java.util.List;
 public class Location {
 
     @Id
+    @JsonProperty
     @XStreamAlias("SiteNo")
     private String locationId;
 
-
+    @JsonProperty
     @XStreamAlias("Site")
     private String site;
 
@@ -123,6 +133,7 @@ public class Location {
     private String singleDeliveryInd;
 
 
+    @JsonProperty
     @XStreamAlias("StoreTypeCode")
     private String storeTypeCode;
 
