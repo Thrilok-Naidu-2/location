@@ -45,7 +45,7 @@ public class LocationFactory {
 
 		final Location service = new Location();
 
-//		service.setLocationId("1234");
+		service.setLocationId("1234");
 //		service.setName("Marble Arch");
 //		service.setType("Store");
 //		service.setPostcode("W1 11X");
