@@ -9,22 +9,7 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XStreamAlias("ArticleGroup")
-@XmlType(name = "ArticleGroup",
-        propOrder =
-        {
-        "deptNo",
-        "itemPriceListType",
-        "assortmentLength",
-        "price",
-        "articleGrpExcludeInd",
-        "pricingStrategy",
-        "replenishReqmtGrp",
-        "storeProcureProfile",
-        "retailRevalProfile",
-        "invMgmtExceptionInd",
-        "articleGrpArticle"
-        }
-        )
+@XmlType(name = "ArticleGroup")
 
 public  class ArticleGroup {
 
