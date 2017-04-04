@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public interface LocationService {
 
-	ArrayList<LocationListing> getLocationsListings();
+	ArrayList<LocationListing> getLocationListing(final String sortBy, final String sortOrder);
 
 	Location getLocationById(final String locationId);
 
@@ -18,12 +18,6 @@ public interface LocationService {
 	boolean existsByLocationId(final String locationId);
 
 	void deleteByLocationId(final String locationId);
-
-	ArrayList<LocationListing> getLocationsListingsSortedOnName();
-
-	ArrayList<LocationListing> getLocationsListingsSortedOnType();
-
-    ArrayList<LocationListing> getLocationsListingsSortedOnLocationId();
 
     Location findByNameAndPostcode(String name, String postcode);
 

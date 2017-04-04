@@ -45,7 +45,7 @@ public class LocationWebControllerTest {
     @Test
     public void shouldGetLocationListing() throws Exception {
 		final ArrayList<LocationListing> listing = LocationFactory.getLocationList();
-        given(locationServiceMock.getLocationsListings()).willReturn(LocationFactory.getLocationList());
+        given(locationServiceMock.getLocationListing("", "")).willReturn(LocationFactory.getLocationList());
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(forwardedUrl("locationRegistry"))

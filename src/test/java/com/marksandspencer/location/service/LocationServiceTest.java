@@ -38,7 +38,7 @@ public class LocationServiceTest {
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
 		when(locationRepository.findAll()).thenReturn(Collections.singletonList(LocationFactory.getLocation()));
 
-		final ArrayList<LocationListing> listing = locationService.getLocationsListings();
+		final ArrayList<LocationListing> listing = locationService.getLocationListing("", "");
 
 		assertThat(listing.size(), is(1));
 		assertThat(listing.get(0).getLocationId(), is(LOCATION_ID));

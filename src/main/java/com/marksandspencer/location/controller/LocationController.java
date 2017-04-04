@@ -14,16 +14,18 @@ import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.service.LocationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import javax.validation.Valid;
 import java.io.IOException;
 import java.net.URL;
+import java.util.Optional;
 
 @RestController
 @RequestMapping(value = "/api/locations", produces = {"application/json", "application/xml"})
@@ -36,12 +38,15 @@ public class LocationController {
     }
 
     /**
-     * Get location listing.
+     * Get {@link LocationList} with optional sorting.
+     *
+     * @param sortBy is the attribute to sort list on.
+     * @param sortOrder order in which to sort .i.e asc or dsc.
      * @return {@link LocationList}
      */
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<LocationList> getAllLocations() {
-		return new ResponseEntity<>(new LocationList(locationService.getLocationsListings()), HttpStatus.OK);
+	public ResponseEntity<LocationList> getAllLocations(@RequestParam("sortBy") final Optional<String> sortBy, @RequestParam("sortOrder") final Optional<String> sortOrder) {
+		return new ResponseEntity<>(new LocationList(locationService.getLocationListing(sortBy.get(), sortOrder.get())), HttpStatus.OK);
 	}
 
     /**
@@ -53,33 +58,6 @@ public class LocationController {
 	public ResponseEntity<Location> getLocationByLocationId(@PathVariable final String locationId) {
 		return new ResponseEntity<>(locationService.getLocationById(locationId), HttpStatus.OK);
 	}
-
-    /**
-     * Get location listing sorted on LocationId ascending (a -> z).
-     * @return {@link LocationList}
-     */
-	@RequestMapping(value = "/v1/listingSortedByLocationId", method = RequestMethod.GET)
-	public ResponseEntity<LocationList> getAllLocationsSortedByLocationaId() {
-		return new ResponseEntity<>(new LocationList(locationService.getLocationsListingsSortedOnLocationId()), HttpStatus.OK);
-	}
-
-    /**
-     * Get location listing sorted on Type ascending (a -> z).
-     * @return {@link LocationList}
-     */
-    @RequestMapping(value = "/v1/listingSortedByType", method = RequestMethod.GET)
-    public ResponseEntity<LocationList> getAllLocationsSortedByType() {
-        return new ResponseEntity<>(new LocationList(locationService.getLocationsListingsSortedOnType()), HttpStatus.OK);
-    }
-
-    /**
-     * Get location listing sorted on Name ascending (a -> z).
-     * @return {@link LocationList}
-     */
-    @RequestMapping(value = "/v1/listingSortedByName", method = RequestMethod.GET)
-    public ResponseEntity<LocationList> getAllLocationsSortedByName() {
-        return new ResponseEntity<>(new LocationList(locationService.getLocationsListingsSortedOnName()), HttpStatus.OK);
-    }
 
     /**
      * Get {@link Location} based on name and postcode.

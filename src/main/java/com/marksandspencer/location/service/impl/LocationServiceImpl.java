@@ -17,15 +17,19 @@ public class LocationServiceImpl implements LocationService {
 
 	private final LocationRepository locationRepository;
 
+    private static final String NAME = "Name";
+
+    private static final String TYPE = "Type";
+
+    private static final String ASCENDING = "Asc";
+
 	public LocationServiceImpl(final LocationRepository locationRepository) {
 		this.locationRepository = locationRepository;
 	}
 
 	@Override
-	public ArrayList<LocationListing> getLocationsListings() {
-		return locationRepository.findAll().stream()
-				.map(r -> new LocationListing(r.getLocationId(), r.getName(), r.getType()))
-				.collect(Collectors.toCollection(ArrayList::new));
+	public ArrayList<LocationListing> getLocationListing(final String sortBy, final String sortOrder) {
+	    return getListing(sortBy, sortOrder);
 	}
 
 	@Override
@@ -64,22 +68,6 @@ public class LocationServiceImpl implements LocationService {
 	}
 
 	@Override
-	public ArrayList<LocationListing> getLocationsListingsSortedOnName() {
-		return getLocationListing(locationRepository.findAllByOrderByNameAsc());
-	}
-
-	@Override
-	public ArrayList<LocationListing> getLocationsListingsSortedOnType() {
-        return getLocationListing(locationRepository.findAllByOrderByTypeAsc());
-
-	}
-
-	@Override
-	public ArrayList<LocationListing> getLocationsListingsSortedOnLocationId() {
-	    return getLocationListing(locationRepository.findAllByOrderByLocationId());
-    }
-
-	@Override
 	public Location findByNameAndPostcode(final String name, final String postcode) {
         return locationRepository.findLocationByNameAndPostcode(name, postcode);
 	}
@@ -89,14 +77,40 @@ public class LocationServiceImpl implements LocationService {
 	    return locationRepository.findByNameOrPostcode(name, postcode);
 	}
 
-    private ArrayList<LocationListing> getLocationListing(final ArrayList<Location> locationServices) {
-        return locationServices
+    private ArrayList<LocationListing> getListing(final String sortBy, final String sortOrder) {
+        if (StringUtils.isNotEmpty(sortBy)) {
+            if (StringUtils.equals(sortBy, NAME)) {
+                if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
+                    return getListing(locationRepository.findAllByOrderByNameAsc());
+                } else {
+                    return getListing(locationRepository.findAllByOrderByNameDsc());
+                }
+            } else if (StringUtils.equals(sortBy, TYPE)) {
+                if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
+                    return getListing(locationRepository.findAllByOrderByTypeAsc());
+                } else {
+                    return getListing(locationRepository.findAllByOrderByTypeDsc());
+                }
+            } else {
+                if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
+                    return getListing(locationRepository.findAllByOrderByLocationIdAsc());
+                } else {
+                    return getListing(locationRepository.findAllByOrderByLocationIdDsc());
+                }
+            }
+        } else {
+            return getListing(new ArrayList<>(locationRepository.findAll()));
+        }
+    }
+
+    private ArrayList<LocationListing> getListing(final ArrayList<Location> locations) {
+	    return locations
                 .stream()
                 .map(r -> new LocationListing(r.getLocationId(), r.getName(), r.getType()))
                 .collect(Collectors.toCollection(ArrayList::new));
     }
 
-	private void save(final Location Location) {
+    private void save(final Location Location) {
         locationRepository.save(Location);
     }
 }

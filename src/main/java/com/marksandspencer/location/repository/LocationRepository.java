@@ -12,13 +12,22 @@ public interface LocationRepository extends MongoRepository<Location, String> {
 	Location findByLocationId(String locationId);
 
     //Find by LocationId sort by order alphabetically ascending ( a -> z )
-    ArrayList<Location> findAllByOrderByLocationId();
+    ArrayList<Location> findAllByOrderByLocationIdAsc();
 
     //Find by Type sort by order alphabetically ascending ( a -> z )
     ArrayList<Location> findAllByOrderByTypeAsc();
 
     //Find by Name sort by order alphabetically ascending ( a -> z )
     ArrayList<Location> findAllByOrderByNameAsc();
+
+    //Find by LocationId sort by order alphabetically descending ( z -> a )
+    ArrayList<Location> findAllByOrderByLocationIdDsc();
+
+    //Find by Type sort by order alphabetically descending ( z -> a )
+    ArrayList<Location> findAllByOrderByTypeDsc();
+
+    //Find by Name sort by order alphabetically descending ( z -> a )
+    ArrayList<Location> findAllByOrderByNameDsc();
 
     // Query where query condition set by two parameters
     @Query(" { 'name' : ?0 }, { 'postcode' : ?1 } ")
