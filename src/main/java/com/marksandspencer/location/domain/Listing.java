@@ -7,13 +7,7 @@ import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "Listing", propOrder =
-        {
-        "listingConditionInd",
-        "subseqListingInd",
-        "listingProcedure",
-        "listingRule"
-        })
+@XmlType(name = "Listing")
 public  class Listing {
 
     @XStreamAlias("ListingConditionInd")
