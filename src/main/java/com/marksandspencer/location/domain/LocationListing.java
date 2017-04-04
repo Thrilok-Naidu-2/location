@@ -13,14 +13,10 @@ import javax.xml.bind.annotation.XmlType;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
 		"locationId",
-		"name",
-		"type"
+		"site",
+		"storeTypeCode"
 		})
-@XmlType(propOrder = {
-		"locationId",
-		"name",
-		"type"
-		})
+@XmlType
 @JsonRootName(value = "listing")
 //@XmlRootElement(name = "listing")
 public class LocationListing {
@@ -29,21 +25,21 @@ public class LocationListing {
 	private String locationId;
 
 	@JsonProperty
-	private String name;
+	private String site;
 
 	/**
 	 * This is the type of location, e.g. store or depot.
 	 */
 	@JsonProperty
-	private String type;
+	private String storeTypeCode;
 
 	public LocationListing() {
 	}
 
 	public LocationListing(final String locationId, final String name, final String type) {
 		this.locationId = locationId;
-		this.name = name;
-		this.type = type;
+		this.site = name;
+		this.storeTypeCode = type;
 	}
 
 	public String getLocationId() {
@@ -54,20 +50,20 @@ public class LocationListing {
 		this.locationId = locationId;
 	}
 
-	public String getName() {
-		return name;
+	public String getSite() {
+		return site;
 	}
 
-	public void setName(final String name) {
-		this.name = name;
+	public void setSite(final String site) {
+		this.site = site;
 	}
 
-	public String getType() {
-		return type;
+	public String getStoreTypeCode() {
+		return storeTypeCode;
 	}
 
-	public void setType(final String type) {
-		this.type = type;
+	public void setStoreTypeCode(final String storeTypeCode) {
+		this.storeTypeCode = storeTypeCode;
 	}
 
 	@Override
@@ -78,15 +74,15 @@ public class LocationListing {
 		final LocationListing that = (LocationListing) o;
 
 		if (!locationId.equals(that.locationId)) return false;
-		if (!name.equals(that.name)) return false;
-		return type.equals(that.type);
+		if (!site.equals(that.site)) return false;
+		return storeTypeCode.equals(that.storeTypeCode);
 	}
 
 	@Override
 	public int hashCode() {
 		int result = locationId.hashCode();
-		result = 31 * result + name.hashCode();
-		result = 31 * result + type.hashCode();
+		result = 31 * result + site.hashCode();
+		result = 31 * result + storeTypeCode.hashCode();
 		return result;
 	}
 
@@ -94,8 +90,8 @@ public class LocationListing {
 	public String toString() {
 		return "LocationListing{"
 				+ "locationId='" + locationId + '\''
-				+ ", name='" + name + '\''
-				+ ", type='" + type + '\''
+				+ ", name='" + site + '\''
+				+ ", type='" + storeTypeCode + '\''
 				+ '}';
 	}
 }
