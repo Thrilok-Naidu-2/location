@@ -14,39 +14,7 @@ import java.util.List;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "Customer" , propOrder =
-        {
-        "bankCtryCode",
-        "bankCode",
-        "bankAccNo",
-        "companyCode",
-        "reconAccNo",
-        "sortKey",
-        "cashMgmtGrp",
-        "paymentTerms",
-        "taxClassificationInd",
-        "priceGrp",
-        "pricingProcInd",
-        "partnerFuncCode",
-        "custNo",
-        "changeStartDate",
-        "changeEndDate",
-        "deliveryMethod",
-        "priceListType",
-        "supplyingSite",
-        "lifeCaptureInd",
-        "deptNo",
-        "role",
-        "lastName",
-        "validFromDate",
-        "validToDate",
-        "supplySiteDeptCode",
-        "stockMaintainDeptCode",
-        "stockMaintainInd",
-        "rdcCode",
-        "accountGrp",
-        "partner"
-        })
+@XmlType(name = "Customer")
 public  class Customer {
 
     @XStreamAlias("BankCtryCode")
