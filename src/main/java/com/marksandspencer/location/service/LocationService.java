@@ -1,10 +1,13 @@
 package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.Location;
+import com.marksandspencer.location.domain.LocationListing;
+
+import java.util.ArrayList;
 
 public interface LocationService {
 
-	//ArrayList<LocationListing> getLocationsListings();
+	ArrayList<LocationListing> getLocationsListings();
 
 	Location getLocationById(final String locationId);
 
