@@ -8,13 +8,7 @@ import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(propOrder =
-        {
-        "posOutProfile",
-        "posInProfile",
-        "posCurrency",
-        "assortListProfile"
-        })
+@XmlType
 public  class Pos {
 
     @XStreamAlias("POSOutProfile")

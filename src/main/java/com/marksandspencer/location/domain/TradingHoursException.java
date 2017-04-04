@@ -2,6 +2,7 @@ package com.marksandspencer.location.domain;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
+
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlSchemaType;
@@ -11,12 +12,7 @@ import java.util.Date;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "TradingHoursException", propOrder =
-        {
-        "validFromDate",
-        "validToDate",
-        "validity"
-        })
+@XmlType
 public  class TradingHoursException {
 
     @XStreamAlias("ValidFromDate")
@@ -28,6 +24,7 @@ public  class TradingHoursException {
     private LocalDate validToDate;
 
     //TODO add required tag
+    //@NotNull
     @XStreamAlias("Validity")
     private Validity validity;
 

@@ -11,16 +11,7 @@ import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "Validity", propOrder =
-        {
-        "sunday",
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday",
-        "saturday"
-        })
+@XmlType
 public  class Validity {
 
     @XStreamAlias("Sunday")

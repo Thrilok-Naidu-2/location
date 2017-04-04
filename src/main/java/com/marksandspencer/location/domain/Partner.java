@@ -8,14 +8,7 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(propOrder =
-        {
-        "partnerNo",
-        "partnerFuncCode",
-        "purchasingOrg",
-        "partnerName",
-        "partnerFuncDesc"
-        })
+@XmlType
 public  class Partner {
 
     @XStreamAlias("PartnerNo")

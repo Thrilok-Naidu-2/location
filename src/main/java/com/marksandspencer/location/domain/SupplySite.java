@@ -12,20 +12,7 @@ import java.util.Date;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder =
-        {
-        "articleGrp",
-        "dcValidFromDate",
-        "dcValidToDate",
-        "depotSiteCode",
-        "deptNo",
-        "role",
-        "altDeptNo",
-        "storeSiteCode",
-        "supplySiteNo",
-        "storeSiteDeptNo",
-        "storeSiteRole"
-        })
+@XmlType
 public  class SupplySite {
 
     @XStreamAlias("ArticleGrp")

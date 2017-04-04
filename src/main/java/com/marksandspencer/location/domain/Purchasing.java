@@ -8,12 +8,7 @@ import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(propOrder =
-        {
-        "autoPo",
-        "roiInd",
-        "incrementTime"
-        })
+@XmlType
 public  class Purchasing {
 
     @XStreamAlias("AutoPO")
