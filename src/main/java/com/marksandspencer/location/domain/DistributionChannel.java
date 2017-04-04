@@ -10,12 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType (name = "DistributionChannel", propOrder =
-        {
-                "salesOffice",
-                "salesOrg",
-                "distrChannel"
-        })
+@XmlType (name = "DistributionChannel")
 public  class DistributionChannel {
 
     @XStreamAlias("SalesOffice")
