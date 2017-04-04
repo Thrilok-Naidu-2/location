@@ -11,12 +11,7 @@ import java.util.Date;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType (name = "DeliveryStatusException", propOrder =
-        {
-        "validFromDate",
-        "validToDate",
-        "deliveryStatus"
-        })
+@XmlType (name = "DeliveryStatusException")
 public  class DeliveryStatusException {
 
 
