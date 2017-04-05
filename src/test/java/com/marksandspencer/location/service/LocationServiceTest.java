@@ -78,9 +78,9 @@ public class LocationServiceTest {
         final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
         when(locationRepository.findByLocationId(LocationFactory.getLocation().getLocationId())).thenReturn(LocationFactory.getLocation());
-
-        locationService.updateLocation(LocationFactory.getLocation());
-		verify(locationRepository, times(1)).save(LocationFactory.getLocation());
+		final Location location = LocationFactory.getLocation();
+        locationService.updateLocation(location);
+		verify(locationRepository, times(1)).save(location);
     }
 
 	@Test

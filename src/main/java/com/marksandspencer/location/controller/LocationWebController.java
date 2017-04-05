@@ -21,7 +21,7 @@ public class LocationWebController {
 
 	@RequestMapping(value = "/", method = RequestMethod.GET)
 	public ModelAndView getAllLocations(final ModelAndView mv) {
-		//mv.addObject("listing", locationService.getLocationsListings());
+		mv.addObject("listing", locationService.getLocationsListings());
 		mv.addObject("location", new LocationForm());
 		mv.setViewName("locationRegistry");
 		return mv;

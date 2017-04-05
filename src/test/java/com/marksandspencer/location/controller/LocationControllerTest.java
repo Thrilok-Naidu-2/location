@@ -28,14 +28,11 @@ public class LocationControllerTest {
 
 	private final String mockedLocationId = "1234";
 
-    private static final String NAME = "Marble Arch";
-
-    private static final String POSTCODE = "W1 11X";
 
 	@Test
 	public void shouldGetRegistryListingForJson() {
 		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-		//when(locationService.getLocationsListings()).thenReturn(LocationFactory.getLocationList());
+		when(locationService.getLocationsListings()).thenReturn(LocationFactory.getLocationList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new LocationController(locationService))
 				.when().get(LOCATION_PATH + "listing").then().statusCode(200).assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-locations-schema.json"));
@@ -44,7 +41,7 @@ public class LocationControllerTest {
 	@Test
 	public void shouldGetRegistryListingForXml() {
 		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-		//when(locationService.getLocationsListings()).thenReturn(LocationFactory.getLocationList());
+		when(locationService.getLocationsListings()).thenReturn(LocationFactory.getLocationList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
                 .when().get(LOCATION_PATH + "listing").then().statusCode(200).assertThat().body(matchesXsdInClasspath("contract/raml/get-locations-schema.xsd"));
@@ -66,7 +63,8 @@ public class LocationControllerTest {
 		when(locationService.getLocationById(mockedLocationId)).thenReturn(LocationFactory.getLocation());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + mockedLocationId).then().statusCode(200).assertThat()
+                .when().get(LOCATION_PATH + mockedLocationId).then().statusCode(200)
+				 .assertThat()
                 .body(matchesXsdInClasspath("contract/raml/get-locations-locationId.schema.xsd"));
 	}
 
