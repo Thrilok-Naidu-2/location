@@ -90,11 +90,10 @@ public class LocationServiceImpl implements LocationService {
 //	}
 
     private ArrayList<LocationListing> getLocationListing(final ArrayList<Location> locationServices) {
-		return null;
-//        return locationServices
-//                .stream()
-//                .map(r -> new LocationListing(r.getLocationId(), r.getName(), r.getType()))
-//                .collect(Collectors.toCollection(ArrayList::new));
+		return locationServices
+                .stream()
+                .map(r -> new LocationListing(r.getLocationId(), r.getSite(), r.getStoreTypeCode()))
+                .collect(Collectors.toCollection(ArrayList::new));
     }
 
 	private void save(final Location Location) {
