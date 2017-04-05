@@ -5,14 +5,14 @@ package com.marksandspencer.location.domain;
  */
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
+
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlType;
+
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType
-public  class Validity {
+public class Validity {
 
     @XStreamAlias("Sunday")
     private DayOfWeek sunday;
@@ -90,8 +90,5 @@ public  class Validity {
     public void setSaturday(final DayOfWeek saturday) {
         this.saturday = saturday;
     }
-
-
-
 
 }

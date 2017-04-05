@@ -4,12 +4,11 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlType;
+
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType
-public  class Purchasing {
+public class Purchasing {
 
     @XStreamAlias("AutoPO")
     private String autoPo;
@@ -23,10 +22,8 @@ public  class Purchasing {
     /**
      * Gets the value of the autoPo property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getAutoPo() {
         return autoPo;
@@ -35,10 +32,8 @@ public  class Purchasing {
     /**
      * Sets the value of the autoPo property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setAutoPo(final String value) {
         this.autoPo = value;
@@ -47,10 +42,8 @@ public  class Purchasing {
     /**
      * Gets the value of the roiInd property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getRoiInd() {
         return roiInd;
@@ -59,10 +52,8 @@ public  class Purchasing {
     /**
      * Sets the value of the roiInd property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setRoiInd(final String value) {
         this.roiInd = value;
@@ -71,10 +62,8 @@ public  class Purchasing {
     /**
      * Gets the value of the incrementTime property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getIncrementTime() {
         return incrementTime;
@@ -83,10 +72,8 @@ public  class Purchasing {
     /**
      * Sets the value of the incrementTime property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setIncrementTime(final String value) {
         this.incrementTime = value;

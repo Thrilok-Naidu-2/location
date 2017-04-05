@@ -6,7 +6,6 @@ import com.thoughtworks.xstream.annotations.XStreamImplicit;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlSchemaType;
-import javax.xml.bind.annotation.XmlType;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
@@ -14,8 +13,7 @@ import java.util.List;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "Customer")
-public  class Customer {
+public class Customer {
 
     @XStreamAlias("BankCtryCode")
     private String bankCtryCode;

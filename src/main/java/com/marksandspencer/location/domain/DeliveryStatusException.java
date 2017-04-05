@@ -5,14 +5,12 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlSchemaType;
-import javax.xml.bind.annotation.XmlType;
 import java.time.LocalDate;
 import java.util.Date;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType (name = "DeliveryStatusException")
-public  class DeliveryStatusException {
+public class DeliveryStatusException {
 
 
     @XStreamAlias("ValidFromDate")
@@ -85,7 +83,5 @@ public  class DeliveryStatusException {
     public void setDeliveryStatus(final String value) {
         this.deliveryStatus = value;
     }
-
-
 
 }

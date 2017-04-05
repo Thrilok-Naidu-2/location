@@ -5,11 +5,10 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlType;
+
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType
-public  class Partner {
+public class Partner {
 
     @XStreamAlias("PartnerNo")
     private String partnerNo;
@@ -29,10 +28,8 @@ public  class Partner {
     /**
      * Gets the value of the partnerNo property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getPartnerNo() {
         return partnerNo;
@@ -41,10 +38,8 @@ public  class Partner {
     /**
      * Sets the value of the partnerNo property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setPartnerNo(final String value) {
         this.partnerNo = value;
@@ -53,10 +48,8 @@ public  class Partner {
     /**
      * Gets the value of the partnerFuncCode property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getPartnerFuncCode() {
         return partnerFuncCode;
@@ -65,10 +58,8 @@ public  class Partner {
     /**
      * Sets the value of the partnerFuncCode property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setPartnerFuncCode(final String value) {
         this.partnerFuncCode = value;
@@ -77,10 +68,8 @@ public  class Partner {
     /**
      * Gets the value of the purchasingOrg property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getPurchasingOrg() {
         return purchasingOrg;
@@ -89,10 +78,8 @@ public  class Partner {
     /**
      * Sets the value of the purchasingOrg property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setPurchasingOrg(final String value) {
         this.purchasingOrg = value;
@@ -101,10 +88,8 @@ public  class Partner {
     /**
      * Gets the value of the partnerName property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getPartnerName() {
         return partnerName;
@@ -113,10 +98,8 @@ public  class Partner {
     /**
      * Sets the value of the partnerName property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setPartnerName(final String value) {
         this.partnerName = value;
@@ -125,10 +108,8 @@ public  class Partner {
     /**
      * Gets the value of the partnerFuncDesc property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getPartnerFuncDesc() {
         return partnerFuncDesc;
@@ -137,10 +118,8 @@ public  class Partner {
     /**
      * Sets the value of the partnerFuncDesc property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setPartnerFuncDesc(final String value) {
         this.partnerFuncDesc = value;

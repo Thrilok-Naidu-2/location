@@ -1,28 +1,26 @@
 package com.marksandspencer.location.domain;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
+
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlType;
+
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType (name = "GoodsReceipt")
-public  class GoodsReceipt {
+public class GoodsReceipt {
 
     @XStreamAlias("GoodsReceiptHrs")
     private String goodsReceiptHrs;
 
     @XStreamAlias("Validity")
-    public  Validity validity;
+    public Validity validity;
 
     /**
      * Gets the value of the goodsReceiptHrs property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getGoodsReceiptHrs() {
         return goodsReceiptHrs;
@@ -31,10 +29,8 @@ public  class GoodsReceipt {
     /**
      * Sets the value of the goodsReceiptHrs property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setGoodsReceiptHrs(final String value) {
         this.goodsReceiptHrs = value;
@@ -43,10 +39,8 @@ public  class GoodsReceipt {
     /**
      * Gets the value of the validity property.
      *
-     * @return
-     *     possible object is
-     *     {@link Validity }
-     *
+     * @return possible object is
+     * {@link Validity }
      */
     public Validity getValidity() {
         return validity;
@@ -55,16 +49,12 @@ public  class GoodsReceipt {
     /**
      * Sets the value of the validity property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link Validity }
-     *
+     * @param value allowed object is
+     *              {@link Validity }
      */
     public void setValidity(final Validity value) {
         this.validity = value;
     }
-
-
 
 
 }
