@@ -24,13 +24,17 @@ import static org.mockito.Mockito.when;
 
 public class LocationServiceTest {
 	
-    private static final String LOCATION_ID = "1234";
+    private static final String LOCATION_ID = "78945";
 
-    private static final String NAME = "Marble Arch";
+    private static final String SITE = "Donnington";
 
-    private static final String TYPE = "Store";
+    private static final String STORETYPECODE = "Food - Hall";
 
-    private static final String POSTCODE = "W1 11X";
+    private static final String DIV_ID = "Div-1";
+
+    private static final String CUST_ORDER_COLLECTION_TYPE = "CollectionPoint";
+
+    private static final String CHANNEL_CODE = "Code - 0909";
 
 	@Test
 	public void shouldGetLocationListing() {
@@ -42,8 +46,8 @@ public class LocationServiceTest {
 
 		assertThat(listing.size(), is(1));
 		assertThat(listing.get(0).getLocationId(), is(LOCATION_ID));
-		assertThat(listing.get(0).getName(), is(NAME));
-		assertThat(listing.get(0).getType(), is(TYPE));
+		assertThat(listing.get(0).getSite(), is(SITE));
+		assertThat(listing.get(0).getStoreTypeCode(), is(STORETYPECODE));
 	}
 
 	@Test
@@ -56,10 +60,8 @@ public class LocationServiceTest {
 
 		assertNotNull(location);
         assertThat(location.getLocationId(), is(LOCATION_ID));
-        assertThat(location.getName(), is(NAME));
-        assertThat(location.getType(), is(TYPE));
-        assertThat(location.getPostcode(), is(POSTCODE));
-
+        assertThat(location.getSite(), is(SITE));
+        assertThat(location.getStoreTypeCode(), is(STORETYPECODE));
     }
 
 	@Test
@@ -72,9 +74,8 @@ public class LocationServiceTest {
 
         assertNotNull(location);
         assertThat(location.getLocationId(), is(LOCATION_ID));
-        assertThat(location.getName(), is(NAME));
-        assertThat(location.getType(), is(TYPE));
-        assertThat(location.getPostcode(), is(POSTCODE));
+        assertThat(location.getSite(), is(SITE));
+        assertThat(location.getStoreTypeCode(), is(STORETYPECODE));
 	}
 
 	@Test
@@ -146,37 +147,41 @@ public class LocationServiceTest {
 			locationService.updateLocation(location);
 			fail("Expected an exception to be thrown as unable to find the service" );
 		} catch (NoLocationFoundException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Location:1234"));
+			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Location:78945"));
 		}
 	}
 
 	@Test
-	public void shouldGetLocationByNameAndPostcode() {
+	public void shouldGetLocationByLocationIdAndSite() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        when(locationRepository.findLocationByNameAndPostcode(NAME, POSTCODE)).thenReturn(LocationFactory.getLocation());
+        when(locationRepository.findLocationByLocationIdAndSite(LOCATION_ID, SITE)).thenReturn(LocationFactory.getLocation());
 
-        final Location location = locationService.findByNameAndPostcode(NAME, POSTCODE);
+        final Location location = locationService.findByLocationIdAndSite(LOCATION_ID, SITE);
 
         assertNotNull(location);
         assertThat(location.getLocationId(), is(LOCATION_ID));
-        assertThat(location.getName(), is(NAME));
-        assertThat(location.getType(), is(TYPE));
-        assertThat(location.getPostcode(), is(POSTCODE));
+        assertThat(location.getSite(), is(SITE));
+        assertThat(location.getStoreTypeCode(), is(STORETYPECODE));
+        assertThat(location.getDivisionId(), is(DIV_ID));
+        assertThat(location.getCustOrderCollectionType(), is(CUST_ORDER_COLLECTION_TYPE));
+        assertThat(location.getChannelCode(), is(CHANNEL_CODE));
     }
 
     @Test
-    public void shouldGetLocationByNameOrPostcode() {
+    public void shouldGetLocationByLocationIdOrSite() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        when(locationRepository.findByNameOrPostcode(NAME, POSTCODE)).thenReturn(LocationFactory.getLocation());
+        when(locationRepository.findByLocationIdOrSite(LOCATION_ID, SITE)).thenReturn(LocationFactory.getLocation());
 
-        final Location location = locationService.findByNameOrPostcode(NAME, POSTCODE);
+        final Location location = locationService.findByLocationIdOrSite(LOCATION_ID, SITE);
 
         assertNotNull(location);
         assertThat(location.getLocationId(), is(LOCATION_ID));
-        assertThat(location.getName(), is(NAME));
-        assertThat(location.getType(), is(TYPE));
-        assertThat(location.getPostcode(), is(POSTCODE));
+        assertThat(location.getSite(), is(SITE));
+        assertThat(location.getStoreTypeCode(), is(STORETYPECODE));
+        assertThat(location.getDivisionId(), is(DIV_ID));
+        assertThat(location.getCustOrderCollectionType(), is(CUST_ORDER_COLLECTION_TYPE));
+        assertThat(location.getChannelCode(), is(CHANNEL_CODE));
     }
 }

@@ -13,37 +13,33 @@ import javax.xml.bind.annotation.XmlType;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
 		"locationId",
-		"name",
-		"type"
+		"site",
+		"storeTypeCode"
 		})
 @XmlType(propOrder = {
 		"locationId",
-		"name",
-		"type"
+		"site",
+		"storeTypeCode"
 		})
 @JsonRootName(value = "listing")
-//@XmlRootElement(name = "listing")
 public class LocationListing {
 
 	@JsonProperty
 	private String locationId;
 
 	@JsonProperty
-	private String name;
+	private String site;
 
-	/**
-	 * This is the type of location, e.g. store or depot.
-	 */
 	@JsonProperty
-	private String type;
+	private String storeTypeCode;
 
 	public LocationListing() {
 	}
 
-	public LocationListing(final String locationId, final String name, final String type) {
+	public LocationListing(final String locationId, final String site, final String storeTypeCode) {
 		this.locationId = locationId;
-		this.name = name;
-		this.type = type;
+		this.site = site;
+		this.storeTypeCode = storeTypeCode;
 	}
 
 	public String getLocationId() {
@@ -54,48 +50,54 @@ public class LocationListing {
 		this.locationId = locationId;
 	}
 
-	public String getName() {
-		return name;
+	public String getSite() {
+		return site;
 	}
 
-	public void setName(final String name) {
-		this.name = name;
+	public void setSite(final String site) {
+		this.site = site;
 	}
 
-	public String getType() {
-		return type;
+	public String getStoreTypeCode() {
+		return storeTypeCode;
 	}
 
-	public void setType(final String type) {
-		this.type = type;
+	public void setStoreTypeCode(final String storeTypeCode) {
+		this.storeTypeCode = storeTypeCode;
 	}
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) return true;
-		if (o == null || getClass() != o.getClass()) return false;
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        final LocationListing that = (LocationListing) o;
+        if (locationId != null ? !locationId.equals(that.locationId) : that.locationId != null) {
+            return false;
+        }
+        if (site != null ? !site.equals(that.site) : that.site != null) {
+            return false;
+        }
+        return storeTypeCode != null ? storeTypeCode.equals(that.storeTypeCode) : that.storeTypeCode == null;
+    }
 
-		final LocationListing that = (LocationListing) o;
+    @Override
+    public int hashCode() {
+        int result = locationId != null ? locationId.hashCode() : 0;
+        result = 31 * result + (site != null ? site.hashCode() : 0);
+        result = 31 * result + (storeTypeCode != null ? storeTypeCode.hashCode() : 0);
+        return result;
+    }
 
-		if (!locationId.equals(that.locationId)) return false;
-		if (!name.equals(that.name)) return false;
-		return type.equals(that.type);
-	}
-
-	@Override
-	public int hashCode() {
-		int result = locationId.hashCode();
-		result = 31 * result + name.hashCode();
-		result = 31 * result + type.hashCode();
-		return result;
-	}
-
-	@Override
-	public String toString() {
-		return "LocationListing{"
-				+ "locationId='" + locationId + '\''
-				+ ", name='" + name + '\''
-				+ ", type='" + type + '\''
-				+ '}';
-	}
+    @Override
+    public String toString() {
+        return "LocationListing{"
+                + "locationId='" + locationId + '\''
+                + ", site='" + site + '\''
+                + ", storeTypeCode='" + storeTypeCode + '\''
+                + '}';
+    }
 }

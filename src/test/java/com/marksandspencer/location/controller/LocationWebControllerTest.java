@@ -53,14 +53,14 @@ public class LocationWebControllerTest {
                 .andExpect(model().attribute("listing", is(listing)));
     }
 
-    @Test
+	@Test
     public void shouldAddLocation() throws Exception {
 		final LocationForm locationForm = getLocationForm();
 		final Location location = LocationFactory.createLocation(locationForm);
         given(locationServiceMock.addLocation(any())).willReturn(location);
         mockMvc.perform(post("/save/").param("locationId", locationForm.getLocationId())
-                .param("name", locationForm.getName())
-                .param("type", locationForm.getType()))
+                .param("site", locationForm.getSite())
+                .param("storeTypeCode", locationForm.getStoreTypeCode()))
                 .andExpect(status().is3xxRedirection());
         verify(locationServiceMock, atLeastOnce()).addLocation(any());
     }
@@ -75,8 +75,8 @@ public class LocationWebControllerTest {
 	private LocationForm getLocationForm() {
 		final LocationForm locationForm = new LocationForm();
 		locationForm.setLocationId("8A9B001");
-		locationForm.setName("Marble Arch");
-		locationForm.setType("Store");
+		locationForm.setSite("Donnington");
+		locationForm.setStoreTypeCode("Food - Hall");
 		return locationForm;
 	}
 }

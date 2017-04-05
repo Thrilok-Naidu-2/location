@@ -60,30 +60,29 @@ public class LocationController {
 	}
 
     /**
-     * Get {@link Location} based on name and postcode.
-     * @param name is the name of the Location.
-     * @param postcode is the postcode of the location.
+     * Find the {@link Location} based on locationId AND site criteria.
+     * @param locationId is the location's Id.
+     * @param site is the site name.
      * @return {@link Location}
      */
-    @RequestMapping(value = "/v1/nameAndPostcode/{name}/{postcode}", method = RequestMethod.GET)
-    public ResponseEntity<Location> getLocationByNameAndPostcode(@PathVariable final String name, @PathVariable final String postcode) {
-        return new ResponseEntity<>(locationService.findByNameAndPostcode(name, postcode), HttpStatus.OK);
+    @RequestMapping(value = "/v1/idAndSite/{locationId}/{site}", method = RequestMethod.GET)
+    public ResponseEntity<Location> getLocationByNameAndPostcode(@PathVariable final String locationId, @PathVariable final String site) {
+        return new ResponseEntity<>(locationService.findByLocationIdAndSite(locationId, site), HttpStatus.OK);
     }
 
     /**
-     * Get {@link Location} based on name or postcode.
-     * @param name is the name of the Location.
-     * @param postcode is the postcode of the location.
+     * Find the {@link Location} based on locationId OR site criteria.
+     * @param locationId is the location's Id.
+     * @param site is the site name.
      * @return {@link Location}
      */
-    @RequestMapping(value = "/v1/nameOrPostcode/{name}/{postcode}", method = RequestMethod.GET)
-    public ResponseEntity<Location> getLocationByNameOrPostcode(@PathVariable final String name, @PathVariable final String postcode) {
-        return new ResponseEntity<>(locationService.findByNameOrPostcode(name, postcode), HttpStatus.OK);
+    @RequestMapping(value = "/v1/idOrSite/{locationId}/{site}", method = RequestMethod.GET)
+    public ResponseEntity<Location> getLocationByNameOrPostcode(@PathVariable final String locationId, @PathVariable final String site) {
+        return new ResponseEntity<>(locationService.findByLocationIdOrSite(locationId, site), HttpStatus.OK);
     }
 
 	/**
 	 * This controller method is to post a new service into the database.  It checks the json against our contracted json.
-	 *
 	 * @param location attempted json of a new service.
 	 * @return A success or failure message.
 	 */
@@ -106,6 +105,12 @@ public class LocationController {
 		}
 	}
 
+    /**
+     * Update Location with location details provided.
+     * @param locationId the id of the location.
+     * @param location the updated location.
+     * @return {@link MessageResponse} containing a success or failure message.
+     */
 	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
 	public ResponseEntity<MessageResponse> update(@PathVariable final String locationId, @Valid @RequestBody final Location location) {
 		final MessageResponse msg = new MessageResponse();
@@ -125,6 +130,11 @@ public class LocationController {
 		}
 	}
 
+    /**
+     * Delete a location using the locationId provided.
+     * @param locationId the id of the location.
+     * @return {@link MessageResponse} containing a success or failure message.
+     */
 	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.DELETE )
 	public ResponseEntity<MessageResponse> delete(@PathVariable final String locationId) {
 		final MessageResponse msg = new MessageResponse();

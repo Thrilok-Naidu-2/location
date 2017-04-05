@@ -2,8 +2,8 @@ package com.marksandspencer.location.service.impl;
 
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationListing;
-import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
+import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.repository.LocationRepository;
 import com.marksandspencer.location.service.LocationService;
 import org.apache.commons.lang.StringUtils;
@@ -17,9 +17,7 @@ public class LocationServiceImpl implements LocationService {
 
 	private final LocationRepository locationRepository;
 
-    private static final String NAME = "Name";
-
-    private static final String TYPE = "Type";
+    private static final String SITE = "Site";
 
     private static final String ASCENDING = "Asc";
 
@@ -68,28 +66,22 @@ public class LocationServiceImpl implements LocationService {
 	}
 
 	@Override
-	public Location findByNameAndPostcode(final String name, final String postcode) {
-        return locationRepository.findLocationByNameAndPostcode(name, postcode);
+	public Location findByLocationIdAndSite(final String locationId, final String site) {
+        return locationRepository.findLocationByLocationIdAndSite(locationId, site);
 	}
 
 	@Override
-	public Location findByNameOrPostcode(final String name, final String postcode) {
-	    return locationRepository.findByNameOrPostcode(name, postcode);
+	public Location findByLocationIdOrSite(final String locationId, final String site) {
+	    return locationRepository.findByLocationIdOrSite(locationId, site);
 	}
 
     private ArrayList<LocationListing> getListing(final String sortBy, final String sortOrder) {
         if (StringUtils.isNotEmpty(sortBy)) {
-            if (StringUtils.equals(sortBy, NAME)) {
+            if (StringUtils.equals(sortBy, SITE)) {
                 if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
-                    return getListing(locationRepository.findAllByOrderByNameAsc());
+                    return getListing(locationRepository.findAllByOrderBySiteAsc());
                 } else {
-                    return getListing(locationRepository.findAllByOrderByNameDsc());
-                }
-            } else if (StringUtils.equals(sortBy, TYPE)) {
-                if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
-                    return getListing(locationRepository.findAllByOrderByTypeAsc());
-                } else {
-                    return getListing(locationRepository.findAllByOrderByTypeDsc());
+                    return getListing(locationRepository.findAllByOrderBySiteDsc());
                 }
             } else {
                 if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
@@ -106,7 +98,7 @@ public class LocationServiceImpl implements LocationService {
     private ArrayList<LocationListing> getListing(final ArrayList<Location> locations) {
 	    return locations
                 .stream()
-                .map(r -> new LocationListing(r.getLocationId(), r.getName(), r.getType()))
+                .map(r -> new LocationListing(r.getLocationId(), r.getSite(), r.getStoreTypeCode()))
                 .collect(Collectors.toCollection(ArrayList::new));
     }
 

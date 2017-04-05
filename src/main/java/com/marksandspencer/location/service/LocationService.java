@@ -19,7 +19,7 @@ public interface LocationService {
 
 	void deleteByLocationId(final String locationId);
 
-    Location findByNameAndPostcode(String name, String postcode);
+    Location findByLocationIdAndSite(String locationId, String site);
 
-    Location findByNameOrPostcode(String name, String postcode);
+    Location findByLocationIdOrSite(String locationId, String site);
 }

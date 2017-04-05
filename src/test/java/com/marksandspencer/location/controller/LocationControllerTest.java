@@ -45,6 +45,7 @@ public class LocationControllerTest {
 	@Test
 	public void shouldGetRegistryListingForXml() {
 		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
+
 		when(locationService.getLocationListing("", "")).thenReturn(LocationFactory.getLocationList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
@@ -174,6 +175,7 @@ public class LocationControllerTest {
 		verify(mockLocationService, never()).deleteByLocationId(any());
 	}
 
+	/**
     @Test
     public void shouldGetServiceByNameAndPostcodeForJson() {
         final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
@@ -212,5 +214,5 @@ public class LocationControllerTest {
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
                 .when().get(LOCATION_PATH + "nameOrPostcode/" + NAME + "/W1 11X").then().statusCode(200).assertThat()
                 .body(matchesXsdInClasspath("contract/raml/get-locations-locationId.schema.xsd"));
-    }
+    } **/
 }

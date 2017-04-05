@@ -15,26 +15,20 @@ public interface LocationRepository extends MongoRepository<Location, String> {
     ArrayList<Location> findAllByOrderByLocationIdAsc();
 
     //Find by Type sort by order alphabetically ascending ( a -> z )
-    ArrayList<Location> findAllByOrderByTypeAsc();
-
-    //Find by Name sort by order alphabetically ascending ( a -> z )
-    ArrayList<Location> findAllByOrderByNameAsc();
+    ArrayList<Location> findAllByOrderBySiteAsc();
 
     //Find by LocationId sort by order alphabetically descending ( z -> a )
     ArrayList<Location> findAllByOrderByLocationIdDsc();
 
     //Find by Type sort by order alphabetically descending ( z -> a )
-    ArrayList<Location> findAllByOrderByTypeDsc();
-
-    //Find by Name sort by order alphabetically descending ( z -> a )
-    ArrayList<Location> findAllByOrderByNameDsc();
+    ArrayList<Location> findAllByOrderBySiteDsc();
 
     // Query where query condition set by two parameters
-    @Query(" { 'name' : ?0 }, { 'postcode' : ?1 } ")
-    Location findLocationByNameAndPostcode(String name, String postcode);
+    @Query(" { 'id' : ?0 }, { 'site' : ?1 } ")
+    Location findLocationByLocationIdAndSite(String locationId, String site);
 
-    //Find by Name OR Postcode
+    //Find by LocationId OR Site
     //This Query will check on the name and the description and which ever parameter it finds first it will return
-    //the resulting object .i.e it won't check all names first then the all descriptions
-    Location findByNameOrPostcode(String name, String postcode);
+    //the resulting object .i.e it won't check all LocationIds first then the all Sites.
+    Location findByLocationIdOrSite(String locationId, String site);
 }

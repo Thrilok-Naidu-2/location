@@ -40,12 +40,12 @@ public class LocationServiceMockImpl implements LocationService {
 	public void deleteByLocationId(final String locationId) {}
 
 	@Override
-	public Location findByNameAndPostcode(final String name, final String postcode) {
+	public Location findByLocationIdAndSite(final String id, final String site) {
 		return LocationFactory.getLocation();
 	}
 
 	@Override
-	public Location findByNameOrPostcode(final String name, final String postcode) {
+	public Location findByLocationIdOrSite(final String id, final String site) {
 		return LocationFactory.getLocation();
 	}
 }
