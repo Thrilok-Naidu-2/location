@@ -26,8 +26,7 @@ import java.util.List;
         "storeTypeCode"
         })
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlRootElement(name = "Site")
-@XStreamAlias("Site")
+@XmlRootElement(name = "location")
 @Document(collection = "Location")
 public class Location {
 

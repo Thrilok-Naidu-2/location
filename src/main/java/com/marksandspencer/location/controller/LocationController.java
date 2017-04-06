@@ -11,6 +11,7 @@ import com.marksandspencer.location.domain.LocationList;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
+import com.marksandspencer.location.service.EventHubService;
 import com.marksandspencer.location.service.LocationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
+
 
 import javax.validation.Valid;
 import java.io.IOException;
@@ -31,8 +33,11 @@ public class LocationController {
 
 	private final LocationService locationService;
 
-    public LocationController(final LocationService locationService) {
+	private final EventHubService eventHubService;
+
+    public LocationController(final LocationService locationService, final EventHubService eventHubService) {
         this.locationService = locationService;
+        this.eventHubService = eventHubService;
     }
 
     /**
@@ -158,6 +163,18 @@ public class LocationController {
 			msg.setMessage("Unable to find the given Location Id for deletion:" + locationId);
 			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
 		}
+	}
+
+	@RequestMapping(value = "/v1/send/{message}", method = RequestMethod.PUT )
+	public ResponseEntity<MessageResponse> sendToEventHub(@PathVariable final String message) {
+		final MessageResponse msg = new MessageResponse();
+		try {
+			eventHubService.sendEvent(message);
+		} catch (Exception e) {
+			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
+		}
+
+		return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
 	}
 
 	private ProcessingReport getJsonValidationReport(final Object location, final URL schemaUrl) throws IOException {

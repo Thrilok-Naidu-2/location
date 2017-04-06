@@ -1,6 +1,7 @@
 package com.marksandspencer.helper;
 
 import com.marksandspencer.helper.date.LocalDateConverter;
+import com.marksandspencer.location.domain.Location;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 
@@ -42,6 +43,7 @@ public class FileUtils {
         final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
+        xStream.alias("Site", Location.class);
 
         LocalDateConverter dateConverter = new LocalDateConverter();
         xStream.registerConverter(dateConverter);
