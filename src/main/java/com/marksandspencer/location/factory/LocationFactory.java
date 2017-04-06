@@ -41,12 +41,10 @@ public class LocationFactory {
 	 */
 	public static Location getLocation() {
 		final Location service = new Location();
-
 		service.setLocationId("78945");
 		service.setSite("Donnington");
         service.setStoreTypeCode("Food - Hall");
         service.setAreaDesc("Warehouse");
-
         service.setDivisionId("Div-1");
         service.setCustOrderCollectionType("CollectionPoint");
         service.setChannelCode("Code - 0909");

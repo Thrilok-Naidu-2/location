@@ -81,13 +81,13 @@ public class LocationServiceImpl implements LocationService {
                 if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
                     return getListing(locationRepository.findAllByOrderBySiteAsc());
                 } else {
-                    return getListing(locationRepository.findAllByOrderBySiteDsc());
+                    return getListing(locationRepository.findAllByOrderBySiteDesc());
                 }
             } else {
                 if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
                     return getListing(locationRepository.findAllByOrderByLocationIdAsc());
                 } else {
-                    return getListing(locationRepository.findAllByOrderByLocationIdDsc());
+                    return getListing(locationRepository.findAllByOrderByLocationIdDesc());
                 }
             }
         } else {

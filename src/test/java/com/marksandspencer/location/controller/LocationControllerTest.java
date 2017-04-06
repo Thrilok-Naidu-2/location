@@ -28,10 +28,6 @@ public class LocationControllerTest {
 
 	private final String mockedLocationId = "1234";
 
-    private static final String NAME = "Marble Arch";
-
-    private static final String POSTCODE = "W1 11X";
-
 	@Test
 	public void shouldGetRegistryListingForJson() {
 		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);

@@ -18,10 +18,10 @@ public interface LocationRepository extends MongoRepository<Location, String> {
     ArrayList<Location> findAllByOrderBySiteAsc();
 
     //Find by LocationId sort by order alphabetically descending ( z -> a )
-    ArrayList<Location> findAllByOrderByLocationIdDsc();
+    ArrayList<Location> findAllByOrderByLocationIdDesc();
 
     //Find by Type sort by order alphabetically descending ( z -> a )
-    ArrayList<Location> findAllByOrderBySiteDsc();
+    ArrayList<Location> findAllByOrderBySiteDesc();
 
     // Query where query condition set by two parameters
     @Query(" { 'id' : ?0 }, { 'site' : ?1 } ")

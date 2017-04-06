@@ -66,7 +66,7 @@ public class LocationController {
      * @return {@link Location}
      */
     @RequestMapping(value = "/v1/idAndSite/{locationId}/{site}", method = RequestMethod.GET)
-    public ResponseEntity<Location> getLocationByNameAndPostcode(@PathVariable final String locationId, @PathVariable final String site) {
+    public ResponseEntity<Location> getLocationByLocationIdAndSite(@PathVariable final String locationId, @PathVariable final String site) {
         return new ResponseEntity<>(locationService.findByLocationIdAndSite(locationId, site), HttpStatus.OK);
     }
 
@@ -77,7 +77,7 @@ public class LocationController {
      * @return {@link Location}
      */
     @RequestMapping(value = "/v1/idOrSite/{locationId}/{site}", method = RequestMethod.GET)
-    public ResponseEntity<Location> getLocationByNameOrPostcode(@PathVariable final String locationId, @PathVariable final String site) {
+    public ResponseEntity<Location> getLocationByLocationIdOrSite(@PathVariable final String locationId, @PathVariable final String site) {
         return new ResponseEntity<>(locationService.findByLocationIdOrSite(locationId, site), HttpStatus.OK);
     }
 
@@ -119,14 +119,14 @@ public class LocationController {
 			if (report.isSuccess()) {
 				locationService.updateLocation(location);
 				msg.setMessage("Successfully updated Location");
-				return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
+				return new ResponseEntity<>(msg, HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
-				return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
+				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
 			}
 		} catch (IOException e) {
 			msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
+			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
 		}
 	}
 
@@ -141,10 +141,10 @@ public class LocationController {
 		if (locationService.existsByLocationId(locationId)) {
 			locationService.deleteByLocationId(locationId);
 			msg.setMessage("Service has been successfully deleted");
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
+			return new ResponseEntity<>(msg, HttpStatus.OK);
 		} else {
 			msg.setMessage("Unable to find the given Location Id for deletion:" + locationId);
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
+			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
 		}
 	}
 
