@@ -32,7 +32,7 @@ import java.net.URL;
 public class LocationController {
 
 	private final LocationService locationService;
-	
+
 	private final EventHubService eventHubService;
 
     public LocationController(final LocationService locationService, final EventHubService eventHubService) {
@@ -104,7 +104,7 @@ public class LocationController {
 		} else {
 			msg.setMessage("Unable to find the given Location Id for deletion:" + locationId);
 			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
-		}
+		}	
 	}
 
 	@RequestMapping(value = "/v1/send/{message}", method = RequestMethod.PUT )
