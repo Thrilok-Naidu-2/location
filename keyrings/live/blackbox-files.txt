@@ -1,4 +1,3 @@
-Users/b8280463/documents/bob_code/location-service/gradle.properties
 gradle.properties
 infra/concourse/credentials.yml
 infra/concourse/gpg-public.key
