@@ -4,9 +4,7 @@ import com.marksandspencer.helper.FileUtils;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.service.LocationService;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.javers.core.Javers;
-import org.javers.core.JaversBuilder;
-import org.javers.core.diff.Diff;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 
@@ -44,7 +42,7 @@ public class LocationKafkaListener {
 
         final Location existingLocation = locationService.getLocationById(location.getLocationId());
         if (existingLocation != null) {
-            storeDiff(location, existingLocation);
+            //storeDiff(location, existingLocation);
             locationService.updateLocation(location);
         } else {
             locationService.addLocation(location);
@@ -52,10 +50,10 @@ public class LocationKafkaListener {
         latch.countDown();
     }
 
-    public void storeDiff(Location location, Location existingLocation) {
-        Javers javers = JaversBuilder.javers().build();
-        Diff diff = javers.compare(existingLocation, location);
-        System.out.println(diff);
-    }
+//    public void storeDiff(final Location location,final  Location existingLocation) {
+//        final Javers javers = JaversBuilder.javers().build();
+//        final Diff diff = javers.compare(existingLocation, location);
+//       // System.out.println(diff);
+//    }
 
 }
