@@ -18,6 +18,10 @@ project.version = project.hasProperty("projVersion") ? project["projVersion"] : 
 def registry = "registry.pulp.devops.mnscorp.net"
 
 
+repositories {
+    mavenCentral()
+}
+
 springBoot {
     mainClass = "com.marksandspencer.location.Application"
 }
@@ -33,7 +37,6 @@ jar {
 
 repositories {
     mavenCentral()
-
 }
 
 bootRun {
