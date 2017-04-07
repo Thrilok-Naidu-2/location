@@ -95,7 +95,7 @@
             <div class="rTableRow1"  th:each="location : ${listing}">
                 <div class="rTableCell" th:text="${location.locationId}"></div>
                 <div class="rTableCell" align="center" th:text="${location.site}"></div>
-                <div class="rTableCell" align="center" th:text="${location.type}"></div>
+                <div class="rTableCell" align="center" th:text="${location.storeTypeCode}"></div>
                 <!--<div align="center" class="rTableCell">-->
                      <!--<button class="btn btn-large btn-success">Change</button>-->
                 <!--</div>-->
@@ -115,8 +115,8 @@
                 <form th:action="@{/save}" th:object="${location}" method="post">
                     <div align="center" class="rTableCell1">
                         LocationId: <input type="text" th:field="*{locationId}" th:maxlength="25"/>
-                        Name: <input pattern=".{3,50}" type="text" th:field="*{site}"/>
-                        Type: <input pattern=".{3,150}"  type="text" th:field="*{storeTypeCode}"/>
+                        Site: <input pattern=".{3,50}" type="text" th:field="*{site}"/>
+                        Store Type Code: <input pattern=".{3,150}"  type="text" th:field="*{storeTypeCode}"/>
                         <button class="btn btn-large btn-success">Add Location</button>
                     </div>
                 </form>

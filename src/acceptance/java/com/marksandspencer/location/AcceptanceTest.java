@@ -58,7 +58,7 @@ public class AcceptanceTest {
 	@MockBean(name = "locationService")
 	private LocationService mockLocationService;
 
-	private final String mockLocationId = "1234";
+	private final String mockLocationId = "78945";
 
 	private final String mockedLocationIdForPut = "11111";
 

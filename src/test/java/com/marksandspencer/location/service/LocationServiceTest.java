@@ -30,12 +30,6 @@ public class LocationServiceTest {
 
     private static final String STORETYPECODE = "Food - Hall";
 
-    private static final String DIV_ID = "Div-1";
-
-    private static final String CUST_ORDER_COLLECTION_TYPE = "CollectionPoint";
-
-    private static final String CHANNEL_CODE = "Code - 0909";
-
 	@Test
 	public void shouldGetLocationListing() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);
@@ -164,9 +158,6 @@ public class LocationServiceTest {
         assertThat(location.getLocationId(), is(LOCATION_ID));
         assertThat(location.getSite(), is(SITE));
         assertThat(location.getStoreTypeCode(), is(STORETYPECODE));
-        assertThat(location.getDivisionId(), is(DIV_ID));
-        assertThat(location.getCustOrderCollectionType(), is(CUST_ORDER_COLLECTION_TYPE));
-        assertThat(location.getChannelCode(), is(CHANNEL_CODE));
     }
 
     @Test
@@ -181,8 +172,5 @@ public class LocationServiceTest {
         assertThat(location.getLocationId(), is(LOCATION_ID));
         assertThat(location.getSite(), is(SITE));
         assertThat(location.getStoreTypeCode(), is(STORETYPECODE));
-        assertThat(location.getDivisionId(), is(DIV_ID));
-        assertThat(location.getCustOrderCollectionType(), is(CUST_ORDER_COLLECTION_TYPE));
-        assertThat(location.getChannelCode(), is(CHANNEL_CODE));
     }
 }

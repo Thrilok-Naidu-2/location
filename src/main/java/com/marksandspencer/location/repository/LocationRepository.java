@@ -24,7 +24,7 @@ public interface LocationRepository extends MongoRepository<Location, String> {
     ArrayList<Location> findAllByOrderBySiteDesc();
 
     // Query where query condition set by two parameters
-    @Query(" { 'id' : ?0 }, { 'site' : ?1 } ")
+    @Query(" { 'locationId' : ?0 }, { 'site' : ?1 } ")
     Location findLocationByLocationIdAndSite(String locationId, String site);
 
     //Find by LocationId OR Site

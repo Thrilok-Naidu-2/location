@@ -1,6 +1,5 @@
 {
   "locationId" : "1234",
-  "name" : "Marble Arch",
-  "type" : "Store",
-  "postcode" : "W1 33R"
+  "site" : "Marble Arch",
+  "storeTypeCode" : "Store"
 }

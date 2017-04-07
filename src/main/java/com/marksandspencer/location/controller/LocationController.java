@@ -25,7 +25,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import javax.validation.Valid;
 import java.io.IOException;
 import java.net.URL;
-import java.util.Optional;
 
 @RestController
 @RequestMapping(value = "/api/locations", produces = {"application/json", "application/xml"})
@@ -39,14 +38,14 @@ public class LocationController {
 
     /**
      * Get {@link LocationList} with optional sorting.
-     *
      * @param sortBy is the attribute to sort list on.
      * @param sortOrder order in which to sort .i.e asc or dsc.
      * @return {@link LocationList}
      */
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<LocationList> getAllLocations(@RequestParam("sortBy") final Optional<String> sortBy, @RequestParam("sortOrder") final Optional<String> sortOrder) {
-		return new ResponseEntity<>(new LocationList(locationService.getLocationListing(sortBy.get(), sortOrder.get())), HttpStatus.OK);
+	public ResponseEntity<LocationList> getAllLocations(@RequestParam(value = "sortBy", required = false ) final String sortBy,
+														@RequestParam(value = "sortOrder", required = false ) final String sortOrder ) {
+        return new ResponseEntity<>(new LocationList(locationService.getLocationListing(sortBy, sortOrder)), HttpStatus.OK);
 	}
 
     /**

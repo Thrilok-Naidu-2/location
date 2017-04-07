@@ -11,29 +11,29 @@ import java.util.UUID;
 
 public class LocationFactory {
 
-	/**
-	 * Create a mock list of locations.
-	 * @return {@link LocationList}
-	 */
-	public static ArrayList<LocationListing> getLocationList() {
+    /**
+     * Create a mock list of locations.
+     * @return {@link LocationList}
+     */
+    public static ArrayList<LocationListing> getLocationList() {
 
-		final ArrayList<LocationListing> locationList = new ArrayList<LocationListing>();
+        final ArrayList<LocationListing> listing = new ArrayList<>();
 
-		final LocationListing list_one = new LocationListing();
-		list_one.setLocationId("1234");
-		list_one.setSite("Donnington");
-		list_one.setStoreTypeCode("Store - food");
+        final LocationListing list_one = new LocationListing();
+        list_one.setLocationId("1234");
+        list_one.setSite("Donnington");
+        list_one.setStoreTypeCode("Store - food");
 
-		final LocationListing list_two = new LocationListing();
-		list_two.setLocationId("78945");
-		list_one.setSite("Bradford NDC");
-		list_one.setStoreTypeCode("Depot");
+      //  final LocationListing list_two = new LocationListing();
+       // list_two.setLocationId("78945");
+       // list_two.setSite("Bradford NDC");
+       // list_two.setStoreTypeCode("Depot");
 
-		locationList.add(list_one);
-		locationList.add(list_two);
+        listing.add(list_one);
+       // listing.add(list_two);
 
-		return locationList;
-	}
+        return listing;
+    }
 
 	/**
 	 * The fields of Location with mock data added.
@@ -44,11 +44,6 @@ public class LocationFactory {
 		service.setLocationId("78945");
 		service.setSite("Donnington");
         service.setStoreTypeCode("Food - Hall");
-        service.setAreaDesc("Warehouse");
-        service.setDivisionId("Div-1");
-        service.setCustOrderCollectionType("CollectionPoint");
-        service.setChannelCode("Code - 0909");
-
 		return service;
 	}
 
@@ -66,6 +61,11 @@ public class LocationFactory {
 		}
         location.setSite(locationForm.getSite());
         location.setStoreTypeCode(locationForm.getStoreTypeCode());
+
+		location.setAreaDesc("Warehouse");
+		location.setDivisionId("Div-1");
+		location.setCustOrderCollectionType("CollectionPoint");
+		location.setChannelCode("Code - 0909");
 		return location;
 	}
 }
