@@ -11,7 +11,6 @@ import com.marksandspencer.location.domain.LocationList;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
-import com.marksandspencer.location.service.EventHubService;
 import com.marksandspencer.location.service.LocationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,11 +32,8 @@ public class LocationController {
 
 	private final LocationService locationService;
 
-	private final EventHubService eventHubService;
-
-    public LocationController(final LocationService locationService, final EventHubService eventHubService) {
+    public LocationController(final LocationService locationService) {
         this.locationService = locationService;
-        this.eventHubService = eventHubService;
     }
 
     /**
@@ -60,7 +56,8 @@ public class LocationController {
 	}
 
     /**
-     * Get location listing sorted on LocationId ascending (a -> z).
+     * Get location listing sorte
+	 * d on LocationId ascending (a -> z).
      * @return {@link LocationList}
      */
 //	@RequestMapping(value = "/v1/listingSortedByLocationId", method = RequestMethod.GET)
@@ -163,18 +160,6 @@ public class LocationController {
 			msg.setMessage("Unable to find the given Location Id for deletion:" + locationId);
 			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
 		}
-	}
-
-	@RequestMapping(value = "/v1/send/{message}", method = RequestMethod.PUT )
-	public ResponseEntity<MessageResponse> sendToEventHub(@PathVariable final String message) {
-		final MessageResponse msg = new MessageResponse();
-		try {
-			eventHubService.sendEvent(message);
-		} catch (Exception e) {
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
-		}
-
-		return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
 	}
 
 	private ProcessingReport getJsonValidationReport(final Object location, final URL schemaUrl) throws IOException {

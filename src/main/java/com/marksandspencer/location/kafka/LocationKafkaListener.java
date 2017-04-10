@@ -4,7 +4,6 @@ import com.marksandspencer.helper.FileUtils;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.service.LocationService;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 
@@ -47,6 +46,7 @@ public class LocationKafkaListener {
         } else {
             locationService.addLocation(location);
         }
+
         latch.countDown();
     }
 
