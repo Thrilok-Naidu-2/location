@@ -16,6 +16,9 @@ public class LocationKafkaListener {
     @Autowired
     private LocationService locationService;
 
+    @Autowired
+    private LocationUpdateMessageHandler locationUpdateHandler;
+
     public CountDownLatch getLatch() {
         return latch;
     }
@@ -29,20 +32,9 @@ public class LocationKafkaListener {
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
         final Location location = (Location) FileUtils.convertXMLToObject((String) record.value(), Location.class);
-        locationService.addLocation(location);
-        latch.countDown();
-    }
-
-    @KafkaListener(topics = "${kafka.difftopic}")
-    public void listenForDiffs(final ConsumerRecord<?, ?> record) {
-        final String locationFileName = "sample-location.xml";
-        final Location location = (Location) FileUtils.convertXmlFileToObject(locationFileName, Location.class);
-        //final Location location = (Location) FileUtils.convertXMLToObject((String) record.value(), Location.class);
-
         final Location existingLocation = locationService.getLocationById(location.getLocationId());
         if (existingLocation != null) {
-            //storeDiff(location, existingLocation);
-            locationService.updateLocation(location);
+            locationUpdateHandler.processMessage(location , existingLocation);
         } else {
             locationService.addLocation(location);
         }
@@ -50,10 +42,8 @@ public class LocationKafkaListener {
         latch.countDown();
     }
 
-//    public void storeDiff(final Location location,final  Location existingLocation) {
-//        final Javers javers = JaversBuilder.javers().build();
-//        final Diff diff = javers.compare(existingLocation, location);
-//       // System.out.println(diff);
-//    }
+
+
+
 
 }
