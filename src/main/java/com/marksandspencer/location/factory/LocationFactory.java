@@ -1,8 +1,8 @@
 package com.marksandspencer.location.factory;
 
 import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.LocationForm;
+import com.marksandspencer.location.domain.LocationListing;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
@@ -22,13 +22,13 @@ public class LocationFactory {
 
 		final LocationListing list_one = new LocationListing();
 		list_one.setLocationId("1234");
-		list_one.setName("Marble Arch");
-		list_one.setType("Store");
+		list_one.setSite("Marble Arch");
+		list_one.setStoreTypeCode("Store");
 
 		final LocationListing list_two = new LocationListing();
 		list_two.setLocationId("78945");
-		list_two.setName("Bradford NDC");
-		list_two.setType("Depot");
+		list_two.setSite("Bradford NDC");
+		list_two.setStoreTypeCode("Depot");
 
 		locationList.add(list_one);
 		locationList.add(list_two);
@@ -46,9 +46,8 @@ public class LocationFactory {
 		final Location service = new Location();
 
 		service.setLocationId("1234");
-		service.setName("Marble Arch");
-		service.setType("Store");
-		service.setPostcode("W1 11X");
+		service.setSite("Marble Arch");
+		service.setStoreTypeCode("Store");
 
 		return service;
 	}
@@ -60,11 +59,10 @@ public class LocationFactory {
 		if (StringUtils.isNotEmpty(locationForm.getLocationId())) {
 			location.setLocationId(locationForm.getLocationId());
 		} else {
-			location.setName(("ID : " + UUID.randomUUID()));
+			location.setLocationId(("ID : " + UUID.randomUUID()));
 		}
-		location.setName(locationForm.getName());
-		location.setType(locationForm.getType());
-		location.setPostcode("");
+		location.setSite(locationForm.getName());
+		location.setStoreTypeCode(locationForm.getType());
 
 		return location;
 	}

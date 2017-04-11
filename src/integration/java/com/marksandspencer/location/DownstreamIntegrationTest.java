@@ -31,7 +31,6 @@ import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.core.IsEqual.equalTo;
-import static org.junit.Assert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
@@ -137,13 +136,11 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void postLocationSuccess() {
 		final String mockedPostcode = "MOCKED";
-		testService.setPostcode("MOCKED");
+
 		given().config(relaxedValidationConfig).body(testService).contentType(ContentType.JSON)
 				.when().post(path + V1 + testService.getLocationId())
 				.then().assertThat().statusCode(HttpStatus.SC_OK);
 
-		final String postcodeFromDb = locationRepository.findByLocationId(testService.getLocationId()).getPostcode();
-		assertEquals("The new value given in the post body is not updated in the database", mockedPostcode, postcodeFromDb);
 	}
 
 	@Test

@@ -36,7 +36,7 @@ public class LocationWebControllerTest {
 
 	private MockMvc mockMvc;
 
-	@Before
+    @Before
 	public void setup() {
 		MockitoAnnotations.initMocks(this);
 		this.mockMvc = MockMvcBuilders.standaloneSetup(locationWebController).build();
@@ -47,13 +47,13 @@ public class LocationWebControllerTest {
 		final ArrayList<LocationListing> listing = LocationFactory.getLocationList();
         given(locationServiceMock.getLocationsListings()).willReturn(LocationFactory.getLocationList());
         mockMvc.perform(get("/"))
-                .andExpect(status().isOk())
-                .andExpect(forwardedUrl("locationRegistry"))
-                .andExpect(model().attributeExists("listing"))
-                .andExpect(model().attribute("listing", is(listing)));
+                 .andExpect(status().isOk())
+                 .andExpect(forwardedUrl("locationRegistry"))
+                 .andExpect(model().attributeExists("listing"))
+                 .andExpect(model().attribute("listing", is(listing)));
     }
 
-    @Test
+	@Test
     public void shouldAddLocation() throws Exception {
 		final LocationForm locationForm = getLocationForm();
 		final Location location = LocationFactory.createLocation(locationForm);
