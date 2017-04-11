@@ -17,15 +17,19 @@ public class LocationServiceImpl implements LocationService {
 
 	private final LocationRepository locationRepository;
 
+    private static final String SITE = "Site";
+
+	private static final String LOCATIONID = "LocationId";
+
+    private static final String ASCENDING = "Asc";
+
 	public LocationServiceImpl(final LocationRepository locationRepository) {
 		this.locationRepository = locationRepository;
 	}
 
 	@Override
-	public ArrayList<LocationListing> getLocationsListings() {
-		return locationRepository.findAll().stream()
-				.map(r -> new LocationListing(r.getLocationId(), r.getSite(), r.getStoreTypeCode()))
-				.collect(Collectors.toCollection(ArrayList::new));
+	public ArrayList<LocationListing> getLocationListing(final String sortBy, final String sortOrder) {
+	    return getListing(sortBy, sortOrder);
 	}
 
 	@Override
@@ -63,40 +67,46 @@ public class LocationServiceImpl implements LocationService {
 		locationRepository.delete(locationRepository.findByLocationId(locationId).getLocationId());
 	}
 
-//	@Override
-//	public ArrayList<LocationListing> getLocationsListingsSortedOnName() {
-//		return getLocationListing(locationRepository.findAllByOrderByNameAsc());
-//	}
-//
-//	@Override
-//	public ArrayList<LocationListing> getLocationsListingsSortedOnType() {
-//        return getLocationListing(locationRepository.findAllByOrderByTypeAsc());
-//
-//	}
-//
-//	@Override
-//	public ArrayList<LocationListing> getLocationsListingsSortedOnLocationId() {
-//	    return getLocationListing(locationRepository.findAllByOrderByLocationId());
-//    }
-//
-//	@Override
-//	public Location findByNameAndPostcode(final String name, final String postcode) {
-//        return locationRepository.findLocationByNameAndPostcode(name, postcode);
-//	}
-//
-//	@Override
-//	public Location findByNameOrPostcode(final String name, final String postcode) {
-//	    return locationRepository.findByNameOrPostcode(name, postcode);
-//	}
+	@Override
+	public Location findByLocationIdAndSite(final String locationId, final String site) {
+        return locationRepository.findLocationByLocationIdAndSite(locationId, site);
+	}
 
-    private ArrayList<LocationListing> getLocationListing(final ArrayList<Location> locationServices) {
-		return locationServices
+	@Override
+	public Location findByLocationIdOrSite(final String locationId, final String site) {
+	    return locationRepository.findByLocationIdOrSite(locationId, site);
+	}
+
+    private ArrayList<LocationListing> getListing(final String sortBy, final String sortOrder) {
+        if (StringUtils.isNotEmpty(sortBy)) {
+            if (StringUtils.equals(sortBy, SITE)) {
+				if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
+					return getListing(locationRepository.findAllByOrderBySiteAsc());
+				} else {
+					return getListing(locationRepository.findAllByOrderBySiteDesc());
+				}
+			} else if (StringUtils.equals(sortBy, LOCATIONID)) {
+				if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
+					return getListing(locationRepository.findAllByOrderByLocationIdAsc());
+				} else {
+					return getListing(locationRepository.findAllByOrderByLocationIdDesc());
+				}
+            } else  {
+                return getListing(locationRepository.findAllByOrderBySiteAsc());
+            }
+        } else {
+            return getListing(new ArrayList<>(locationRepository.findAll()));
+        }
+    }
+
+    private ArrayList<LocationListing> getListing(final ArrayList<Location> locations) {
+	    return locations
                 .stream()
                 .map(r -> new LocationListing(r.getLocationId(), r.getSite(), r.getStoreTypeCode()))
                 .collect(Collectors.toCollection(ArrayList::new));
     }
 
-	private void save(final Location Location) {
+    private void save(final Location Location) {
         locationRepository.save(Location);
     }
 }

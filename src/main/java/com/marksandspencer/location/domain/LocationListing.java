@@ -16,9 +16,12 @@ import javax.xml.bind.annotation.XmlType;
 		"site",
 		"storeTypeCode"
 		})
-@XmlType
+@XmlType(propOrder = {
+		"locationId",
+		"site",
+		"storeTypeCode"
+		})
 @JsonRootName(value = "listing")
-//@XmlRootElement(name = "listing")
 public class LocationListing {
 
 	@JsonProperty
@@ -27,19 +30,16 @@ public class LocationListing {
 	@JsonProperty
 	private String site;
 
-	/**
-	 * This is the type of location, e.g. store or depot.
-	 */
 	@JsonProperty
 	private String storeTypeCode;
 
 	public LocationListing() {
 	}
 
-	public LocationListing(final String locationId, final String name, final String type) {
+	public LocationListing(final String locationId, final String site, final String storeTypeCode) {
 		this.locationId = locationId;
-		this.site = name;
-		this.storeTypeCode = type;
+		this.site = site;
+		this.storeTypeCode = storeTypeCode;
 	}
 
 	public String getLocationId() {
@@ -66,32 +66,38 @@ public class LocationListing {
 		this.storeTypeCode = storeTypeCode;
 	}
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) return true;
-		if (o == null || getClass() != o.getClass()) return false;
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        final LocationListing that = (LocationListing) o;
+        if (locationId != null ? !locationId.equals(that.locationId) : that.locationId != null) {
+            return false;
+        }
+        if (site != null ? !site.equals(that.site) : that.site != null) {
+            return false;
+        }
+        return storeTypeCode != null ? storeTypeCode.equals(that.storeTypeCode) : that.storeTypeCode == null;
+    }
 
-		final LocationListing that = (LocationListing) o;
+    @Override
+    public int hashCode() {
+        int result = locationId != null ? locationId.hashCode() : 0;
+        result = 31 * result + (site != null ? site.hashCode() : 0);
+        result = 31 * result + (storeTypeCode != null ? storeTypeCode.hashCode() : 0);
+        return result;
+    }
 
-		if (!locationId.equals(that.locationId)) return false;
-		if (!site.equals(that.site)) return false;
-		return storeTypeCode.equals(that.storeTypeCode);
-	}
-
-	@Override
-	public int hashCode() {
-		int result = locationId.hashCode();
-		result = 31 * result + site.hashCode();
-		result = 31 * result + storeTypeCode.hashCode();
-		return result;
-	}
-
-	@Override
-	public String toString() {
-		return "LocationListing{"
-				+ "locationId='" + locationId + '\''
-				+ ", name='" + site + '\''
-				+ ", type='" + storeTypeCode + '\''
-				+ '}';
-	}
+    @Override
+    public String toString() {
+        return "LocationListing{"
+                + "locationId='" + locationId + '\''
+                + ", site='" + site + '\''
+                + ", storeTypeCode='" + storeTypeCode + '\''
+                + '}';
+    }
 }

@@ -14,12 +14,13 @@ import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.service.LocationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import javax.validation.Valid;
 import java.io.IOException;
@@ -36,12 +37,15 @@ public class LocationController {
     }
 
     /**
-     * Get location listing.
+     * Get {@link LocationList} with optional sorting.
+     * @param sortBy is the attribute to sort list on.
+     * @param sortOrder order in which to sort .i.e asc or dsc.
      * @return {@link LocationList}
      */
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<LocationList> getAllLocations() {
-		return new ResponseEntity<>(new LocationList(locationService.getLocationsListings()), HttpStatus.OK);
+	public ResponseEntity<LocationList> getAllLocations(@RequestParam(value = "sortBy", required = false ) final String sortBy,
+														@RequestParam(value = "sortOrder", required = false ) final String sortOrder ) {
+        return new ResponseEntity<>(new LocationList(locationService.getLocationListing(sortBy, sortOrder)), HttpStatus.OK);
 	}
 
     /**
@@ -55,57 +59,29 @@ public class LocationController {
 	}
 
     /**
-     * Get location listing sorted on LocationId ascending (a -> z).
-     * @return {@link LocationList}
+     * Find the {@link Location} based on locationId AND site criteria.
+     * @param locationId is the location's Id.
+     * @param site is the site name.
+     * @return {@link Location}
      */
-//	@RequestMapping(value = "/v1/listingSortedByLocationId", method = RequestMethod.GET)
-//	public ResponseEntity<LocationList> getAllLocationsSortedByLocationaId() {
-//		return new ResponseEntity<>(new LocationList(locationService.getLocationsListingsSortedOnLocationId()), HttpStatus.OK);
-//	}
-//
-//    /**
-//     * Get location listing sorted on Type ascending (a -> z).
-//     * @return {@link LocationList}
-//     */
-//    @RequestMapping(value = "/v1/listingSortedByType", method = RequestMethod.GET)
-//    public ResponseEntity<LocationList> getAllLocationsSortedByType() {
-//        return new ResponseEntity<>(new LocationList(locationService.getLocationsListingsSortedOnType()), HttpStatus.OK);
-//    }
-//
-//    /**
-//     * Get location listing sorted on Name ascending (a -> z).
-//     * @return {@link LocationList}
-//     */
-//    @RequestMapping(value = "/v1/listingSortedByName", method = RequestMethod.GET)
-//    public ResponseEntity<LocationList> getAllLocationsSortedByName() {
-//        return new ResponseEntity<>(new LocationList(locationService.getLocationsListingsSortedOnName()), HttpStatus.OK);
-//    }
-//
-//    /**
-//     * Get {@link Location} based on name and postcode.
-//     * @param name is the name of the Location.
-//     * @param postcode is the postcode of the location.
-//     * @return {@link Location}
-//     */
-//    @RequestMapping(value = "/v1/nameAndPostcode/{name}/{postcode}", method = RequestMethod.GET)
-//    public ResponseEntity<Location> getLocationByNameAndPostcode(@PathVariable final String name, @PathVariable final String postcode) {
-//        return new ResponseEntity<>(locationService.findByNameAndPostcode(name, postcode), HttpStatus.OK);
-//    }
-//
-//    /**
-//     * Get {@link Location} based on name or postcode.
-//     * @param name is the name of the Location.
-//     * @param postcode is the postcode of the location.
-//     * @return {@link Location}
-//     */
-//    @RequestMapping(value = "/v1/nameOrPostcode/{name}/{postcode}", method = RequestMethod.GET)
-//    public ResponseEntity<Location> getLocationByNameOrPostcode(@PathVariable final String name, @PathVariable final String postcode) {
-//        return new ResponseEntity<>(locationService.findByNameOrPostcode(name, postcode), HttpStatus.OK);
-//    }
+    @RequestMapping(value = "/v1/idAndSite/{locationId}/{site}", method = RequestMethod.GET)
+    public ResponseEntity<Location> getLocationByLocationIdAndSite(@PathVariable final String locationId, @PathVariable final String site) {
+        return new ResponseEntity<>(locationService.findByLocationIdAndSite(locationId, site), HttpStatus.OK);
+    }
+
+    /**
+     * Find the {@link Location} based on locationId OR site criteria.
+     * @param locationId is the location's Id.
+     * @param site is the site name.
+     * @return {@link Location}
+     */
+    @RequestMapping(value = "/v1/idOrSite/{locationId}/{site}", method = RequestMethod.GET)
+    public ResponseEntity<Location> getLocationByLocationIdOrSite(@PathVariable final String locationId, @PathVariable final String site) {
+        return new ResponseEntity<>(locationService.findByLocationIdOrSite(locationId, site), HttpStatus.OK);
+    }
 
 	/**
 	 * This controller method is to post a new service into the database.  It checks the json against our contracted json.
-	 *
 	 * @param location attempted json of a new service.
 	 * @return A success or failure message.
 	 */
@@ -128,6 +104,12 @@ public class LocationController {
 		}
 	}
 
+    /**
+     * Update Location with location details provided.
+     * @param locationId the id of the location.
+     * @param location the updated location.
+     * @return {@link MessageResponse} containing a success or failure message.
+     */
 	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
 	public ResponseEntity<MessageResponse> update(@PathVariable final String locationId, @Valid @RequestBody final Location location) {
 		final MessageResponse msg = new MessageResponse();
@@ -136,27 +118,32 @@ public class LocationController {
 			if (report.isSuccess()) {
 				locationService.updateLocation(location);
 				msg.setMessage("Successfully updated Location");
-				return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
+				return new ResponseEntity<>(msg, HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
-				return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
+				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
 			}
 		} catch (IOException e) {
 			msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
+			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
 		}
 	}
 
+    /**
+     * Delete a location using the locationId provided.
+     * @param locationId the id of the location.
+     * @return {@link MessageResponse} containing a success or failure message.
+     */
 	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.DELETE )
 	public ResponseEntity<MessageResponse> delete(@PathVariable final String locationId) {
 		final MessageResponse msg = new MessageResponse();
 		if (locationService.existsByLocationId(locationId)) {
 			locationService.deleteByLocationId(locationId);
 			msg.setMessage("Service has been successfully deleted");
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
+			return new ResponseEntity<>(msg, HttpStatus.OK);
 		} else {
 			msg.setMessage("Unable to find the given Location Id for deletion:" + locationId);
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
+			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
 		}
 	}
 

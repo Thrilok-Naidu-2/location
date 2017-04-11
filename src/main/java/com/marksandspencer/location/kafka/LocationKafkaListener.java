@@ -31,7 +31,7 @@ public class LocationKafkaListener {
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
-        final Location location = (Location) FileUtils.convertXMLToObject((String) record.value(), Location.class);
+        final Location location = (Location) FileUtils.convertXmlToObject((String) record.value(), Location.class);
         locationService.addLocation(location);
         latch.countDown();
     }
@@ -52,9 +52,9 @@ public class LocationKafkaListener {
         latch.countDown();
     }
 
-    public void storeDiff(Location location, Location existingLocation) {
-        Javers javers = JaversBuilder.javers().build();
-        Diff diff = javers.compare(existingLocation, location);
+    public void storeDiff(final Location location, final Location existingLocation) {
+        final Javers javers = JaversBuilder.javers().build();
+        final Diff diff = javers.compare(existingLocation, location);
         System.out.println(diff);
     }
 
