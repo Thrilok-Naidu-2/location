@@ -44,9 +44,9 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 public class AcceptanceTest {
 
-	private static final String PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON = "put-locations-locationId-200.example.json";
+	private static final String PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON = "contract/raml/put-locations-locationId-200.example.json";
 
-	private static final String POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON = "post-locations-locationId-200.example.json";
+	private static final String POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON = "contract/raml/post-locations-locationId-200.example.json";
 
 	@LocalServerPort
 	private int port;
@@ -58,7 +58,7 @@ public class AcceptanceTest {
 	@MockBean(name = "locationService")
 	private LocationService mockLocationService;
 
-	private final String mockLocationId = "78945";
+	private final String mockLocationId = "178945";
 
 	private final String mockedLocationIdForPut = "11111";
 
