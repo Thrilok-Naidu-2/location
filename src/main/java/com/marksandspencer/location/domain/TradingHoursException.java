@@ -2,22 +2,16 @@ package com.marksandspencer.location.domain;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
+
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlSchemaType;
-import javax.xml.bind.annotation.XmlType;
 import java.time.LocalDate;
 import java.util.Date;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "TradingHoursException", propOrder =
-        {
-        "validFromDate",
-        "validToDate",
-        "validity"
-        })
-public  class TradingHoursException {
+public class TradingHoursException {
 
     @XStreamAlias("ValidFromDate")
     @XmlSchemaType(name = "date")
@@ -28,16 +22,15 @@ public  class TradingHoursException {
     private LocalDate validToDate;
 
     //TODO add required tag
+    //@NotNull
     @XStreamAlias("Validity")
     private Validity validity;
 
     /**
      * Gets the value of the validFromDate property.
      *
-     * @return
-     *     possible object is
-     *     {@link Date }
-     *
+     * @return possible object is
+     * {@link Date }
      */
     public LocalDate getValidFromDate() {
         return validFromDate;
@@ -46,10 +39,8 @@ public  class TradingHoursException {
     /**
      * Sets the value of the validFromDate property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link Date }
-     *
+     * @param value allowed object is
+     *              {@link Date }
      */
     public void setValidFromDate(final LocalDate value) {
         this.validFromDate = value;
@@ -58,10 +49,8 @@ public  class TradingHoursException {
     /**
      * Gets the value of the validToDate property.
      *
-     * @return
-     *     possible object is
-     *     {@link Date }
-     *
+     * @return possible object is
+     * {@link Date }
      */
     public LocalDate getValidToDate() {
         return validToDate;
@@ -70,10 +59,8 @@ public  class TradingHoursException {
     /**
      * Sets the value of the validToDate property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link Date }
-     *
+     * @param value allowed object is
+     *              {@link Date }
      */
     public void setValidToDate(final LocalDate value) {
         this.validToDate = value;
@@ -82,10 +69,8 @@ public  class TradingHoursException {
     /**
      * Gets the value of the validity property.
      *
-     * @return
-     *     possible object is
-     *     {@link Validity }
-     *
+     * @return possible object is
+     * {@link Validity }
      */
     public Validity getValidity() {
         return validity;
@@ -94,16 +79,12 @@ public  class TradingHoursException {
     /**
      * Sets the value of the validity property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link Validity }
-     *
+     * @param value allowed object is
+     *              {@link Validity }
      */
     public void setValidity(final Validity value) {
         this.validity = value;
     }
-
-
 
 
 }

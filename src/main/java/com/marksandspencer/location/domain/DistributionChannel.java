@@ -5,18 +5,11 @@ import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlType;
 import java.util.ArrayList;
 import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType (name = "DistributionChannel", propOrder =
-        {
-                "salesOffice",
-                "salesOrg",
-                "distrChannel"
-        })
-public  class DistributionChannel {
+public class DistributionChannel {
 
     @XStreamAlias("SalesOffice")
     private String salesOffice;
@@ -30,10 +23,8 @@ public  class DistributionChannel {
     /**
      * Gets the value of the salesOffice property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getSalesOffice() {
         return salesOffice;
@@ -42,10 +33,8 @@ public  class DistributionChannel {
     /**
      * Sets the value of the salesOffice property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setSalesOffice(final String value) {
         this.salesOffice = value;
@@ -70,8 +59,6 @@ public  class DistributionChannel {
      *
      * <p>Objects of the following type(s) are allowed in the list
      * {@link String }
-     *
-     *
      */
     public List<String> getSalesOrg() {
         if (salesOrg == null) {
@@ -99,8 +86,6 @@ public  class DistributionChannel {
      *
      * <p>Objects of the following type(s) are allowed in the list
      * {@link String }
-     *
-     *
      */
     public List<String> getDistrChannel() {
         if (distrChannel == null) {

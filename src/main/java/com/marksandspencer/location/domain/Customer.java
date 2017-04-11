@@ -6,7 +6,6 @@ import com.thoughtworks.xstream.annotations.XStreamImplicit;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlSchemaType;
-import javax.xml.bind.annotation.XmlType;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
@@ -14,40 +13,7 @@ import java.util.List;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "Customer" , propOrder =
-        {
-        "bankCtryCode",
-        "bankCode",
-        "bankAccNo",
-        "companyCode",
-        "reconAccNo",
-        "sortKey",
-        "cashMgmtGrp",
-        "paymentTerms",
-        "taxClassificationInd",
-        "priceGrp",
-        "pricingProcInd",
-        "partnerFuncCode",
-        "custNo",
-        "changeStartDate",
-        "changeEndDate",
-        "deliveryMethod",
-        "priceListType",
-        "supplyingSite",
-        "lifeCaptureInd",
-        "deptNo",
-        "role",
-        "lastName",
-        "validFromDate",
-        "validToDate",
-        "supplySiteDeptCode",
-        "stockMaintainDeptCode",
-        "stockMaintainInd",
-        "rdcCode",
-        "accountGrp",
-        "partner"
-        })
-public  class Customer {
+public class Customer {
 
     @XStreamAlias("BankCtryCode")
     private String bankCtryCode;

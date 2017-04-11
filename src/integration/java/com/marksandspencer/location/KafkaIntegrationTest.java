@@ -41,11 +41,17 @@ public class KafkaIntegrationTest {
 
     private final String locationFileName = "sample-location.xml";
 
+    private final String updatedLocationFileName = "sample-location-updated.xml";
+
     private final Location location = (Location) FileUtils.convertXmlFileToObject(locationFileName, Location.class);
+
+    private final Location updatedLocation = (Location) FileUtils.convertXmlFileToObject(updatedLocationFileName, Location.class);
 
     private final String locationId = location.getLocationId();
 
     private final String locationMessage = FileUtils.readFile(locationFileName);
+
+    private final String updatedLocationMessage = FileUtils.readFile(updatedLocationFileName);
 
     @Value("${mq.hostname}")
     private String mqHostName;
@@ -84,6 +90,18 @@ public class KafkaIntegrationTest {
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         assertThat(listener.getLatch().getCount()).isEqualTo(0);
         assertThat(findByLocationId(locationId)).isNotNull();
+    }
+
+    @Test
+    public void updateKafkaMessageSuccess() throws Exception {
+        addKafkaMessageSuccess();
+        listener.resetLatch();
+        putMessageOnMq(updatedLocationMessage);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        assertThat(listener.getLatch().getCount()).isEqualTo(0);
+        final Location addedLocation = findByLocationId(locationId);
+        assertThat(addedLocation).isNotNull();
+        assertThat(addedLocation).isNotEqualTo(location);
     }
 
     @After

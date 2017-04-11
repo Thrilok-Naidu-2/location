@@ -4,29 +4,11 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XStreamAlias("ArticleGroup")
-@XmlType(name = "ArticleGroup",
-        propOrder =
-        {
-        "deptNo",
-        "itemPriceListType",
-        "assortmentLength",
-        "price",
-        "articleGrpExcludeInd",
-        "pricingStrategy",
-        "replenishReqmtGrp",
-        "storeProcureProfile",
-        "retailRevalProfile",
-        "invMgmtExceptionInd",
-        "articleGrpArticle"
-        }
-        )
-
-public  class ArticleGroup {
+public class ArticleGroup {
 
     @XStreamAlias("DeptNo")
     private String deptNo;

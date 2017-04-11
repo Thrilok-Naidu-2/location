@@ -1,5 +1,11 @@
 {
+<<<<<<< HEAD
   "locationId" : "1234",
   "site" : "Marble Arch",
   "storeTypeCode" : "Store"
+=======
+  "locationId": "1234",
+  "site": "Marble Arch",
+  "storeTypeCode": "Store"
+>>>>>>> 547f08b9c45826a05c5c6b97775f3b14228c483d
 }

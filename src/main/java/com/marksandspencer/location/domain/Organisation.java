@@ -4,23 +4,10 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlType;
 
 
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(propOrder =
-        {
-        "salesOrg",
-        "distrChannel",
-        "division",
-        "salesDistrict",
-        "salesOffice",
-        "salesAreaDetermination",
-        "currency",
-        "orderBlock",
-        "deleteFlag"
-        })
-public  class Organisation {
+public class Organisation {
 
     @XStreamAlias("SalesOrg")
     private String salesOrg;
@@ -52,10 +39,8 @@ public  class Organisation {
     /**
      * Gets the value of the salesOrg property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getSalesOrg() {
         return salesOrg;
@@ -64,10 +49,8 @@ public  class Organisation {
     /**
      * Sets the value of the salesOrg property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setSalesOrg(final String value) {
         this.salesOrg = value;
@@ -76,10 +59,8 @@ public  class Organisation {
     /**
      * Gets the value of the distrChannel property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getDistrChannel() {
         return distrChannel;
@@ -88,10 +69,8 @@ public  class Organisation {
     /**
      * Sets the value of the distrChannel property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setDistrChannel(final String value) {
         this.distrChannel = value;
@@ -100,10 +79,8 @@ public  class Organisation {
     /**
      * Gets the value of the division property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getDivision() {
         return division;
@@ -112,10 +89,8 @@ public  class Organisation {
     /**
      * Sets the value of the division property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setDivision(final String value) {
         this.division = value;
@@ -124,10 +99,8 @@ public  class Organisation {
     /**
      * Gets the value of the salesDistrict property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getSalesDistrict() {
         return salesDistrict;
@@ -136,10 +109,8 @@ public  class Organisation {
     /**
      * Sets the value of the salesDistrict property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setSalesDistrict(final String value) {
         this.salesDistrict = value;
@@ -148,10 +119,8 @@ public  class Organisation {
     /**
      * Gets the value of the salesOffice property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getSalesOffice() {
         return salesOffice;
@@ -160,10 +129,8 @@ public  class Organisation {
     /**
      * Sets the value of the salesOffice property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setSalesOffice(final String value) {
         this.salesOffice = value;
@@ -172,10 +139,8 @@ public  class Organisation {
     /**
      * Gets the value of the salesAreaDetermination property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getSalesAreaDetermination() {
         return salesAreaDetermination;
@@ -184,10 +149,8 @@ public  class Organisation {
     /**
      * Sets the value of the salesAreaDetermination property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setSalesAreaDetermination(final String value) {
         this.salesAreaDetermination = value;
@@ -196,10 +159,8 @@ public  class Organisation {
     /**
      * Gets the value of the currency property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getCurrency() {
         return currency;
@@ -208,10 +169,8 @@ public  class Organisation {
     /**
      * Sets the value of the currency property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setCurrency(final String value) {
         this.currency = value;
@@ -220,10 +179,8 @@ public  class Organisation {
     /**
      * Gets the value of the orderBlock property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getOrderBlock() {
         return orderBlock;
@@ -232,10 +189,8 @@ public  class Organisation {
     /**
      * Sets the value of the orderBlock property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setOrderBlock(final String value) {
         this.orderBlock = value;
@@ -244,10 +199,8 @@ public  class Organisation {
     /**
      * Gets the value of the deleteFlag property.
      *
-     * @return
-     *     possible object is
-     *     {@link String }
-     *
+     * @return possible object is
+     * {@link String }
      */
     public String getDeleteFlag() {
         return deleteFlag;
@@ -256,10 +209,8 @@ public  class Organisation {
     /**
      * Sets the value of the deleteFlag property.
      *
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *
+     * @param value allowed object is
+     *              {@link String }
      */
     public void setDeleteFlag(final String value) {
         this.deleteFlag = value;

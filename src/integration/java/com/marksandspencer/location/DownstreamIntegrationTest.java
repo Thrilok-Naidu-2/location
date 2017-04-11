@@ -136,13 +136,11 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void postLocationSuccess() {
 		final String mockedPostcode = "MOCKED";
-		//testService.setPostcode("MOCKED");
+
 		given().config(relaxedValidationConfig).body(testService).contentType(ContentType.JSON)
 				.when().post(path + V1 + testService.getLocationId())
 				.then().assertThat().statusCode(HttpStatus.SC_OK);
 
-		//final String postcodeFromDb = locationRepository.findByLocationId(testService.getLocationId()).getPostcode();
-		//assertEquals("The new value given in the post body is not updated in the database", mockedPostcode, postcodeFromDb);
 	}
 
 	@Test
