@@ -23,15 +23,7 @@ public class LocationFactory {
         list_one.setLocationId("1234");
         list_one.setSite("Donnington");
         list_one.setStoreTypeCode("Store - food");
-
-      //  final LocationListing list_two = new LocationListing();
-       // list_two.setLocationId("78945");
-       // list_two.setSite("Bradford NDC");
-       // list_two.setStoreTypeCode("Depot");
-
         listing.add(list_one);
-       // listing.add(list_two);
-
         return listing;
     }
 
@@ -41,7 +33,7 @@ public class LocationFactory {
 	 */
 	public static Location getLocation() {
 		final Location service = new Location();
-		service.setLocationId("78945");
+		service.setLocationId("178945");
 		service.setSite("Donnington");
         service.setStoreTypeCode("Food - Hall");
 		return service;
@@ -68,4 +60,35 @@ public class LocationFactory {
 		location.setChannelCode("Code - 0909");
 		return location;
 	}
+
+    /**
+     * Get a list of Locations.
+     * @return ArrayList<>{@link Location}
+     */
+    public static ArrayList<Location> getLocations() {
+
+        final ArrayList<Location> locations = new ArrayList<>();
+
+        final Location location = new Location();
+        location.setLocationId("278945");
+        location.setSite("Donnington");
+        location.setStoreTypeCode("Food - Hall");
+
+        final Location location_1 = new Location();
+        location_1.setLocationId("378945");
+        location_1.setSite("Oxford Street");
+        location_1.setStoreTypeCode("Main - Store");
+
+        final Location location_2 = new Location();
+        location_2.setLocationId("478945");
+        location_2.setSite("Marble Arch");
+        location_2.setStoreTypeCode("Main - Store");
+
+        final Location location_3 = new Location();
+        location_2.setLocationId("578945");
+        location_2.setSite("MSQ");
+        location_2.setStoreTypeCode("HQ");
+
+        return locations;
+    }
 }

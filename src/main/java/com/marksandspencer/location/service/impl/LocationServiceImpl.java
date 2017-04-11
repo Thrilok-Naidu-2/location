@@ -19,6 +19,8 @@ public class LocationServiceImpl implements LocationService {
 
     private static final String SITE = "Site";
 
+	private static final String LOCATIONID = "LocationId";
+
     private static final String ASCENDING = "Asc";
 
 	public LocationServiceImpl(final LocationRepository locationRepository) {
@@ -78,17 +80,19 @@ public class LocationServiceImpl implements LocationService {
     private ArrayList<LocationListing> getListing(final String sortBy, final String sortOrder) {
         if (StringUtils.isNotEmpty(sortBy)) {
             if (StringUtils.equals(sortBy, SITE)) {
-                if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
-                    return getListing(locationRepository.findAllByOrderBySiteAsc());
-                } else {
-                    return getListing(locationRepository.findAllByOrderBySiteDesc());
-                }
-            } else {
-                if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
-                    return getListing(locationRepository.findAllByOrderByLocationIdAsc());
-                } else {
-                    return getListing(locationRepository.findAllByOrderByLocationIdDesc());
-                }
+				if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
+					return getListing(locationRepository.findAllByOrderBySiteAsc());
+				} else {
+					return getListing(locationRepository.findAllByOrderBySiteDesc());
+				}
+			} else if (StringUtils.equals(sortBy, LOCATIONID)) {
+				if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
+					return getListing(locationRepository.findAllByOrderByLocationIdAsc());
+				} else {
+					return getListing(locationRepository.findAllByOrderByLocationIdDesc());
+				}
+            } else  {
+                return getListing(locationRepository.findAllByOrderBySiteAsc());
             }
         } else {
             return getListing(new ArrayList<>(locationRepository.findAll()));

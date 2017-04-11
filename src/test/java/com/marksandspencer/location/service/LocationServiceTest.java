@@ -24,7 +24,7 @@ import static org.mockito.Mockito.when;
 
 public class LocationServiceTest {
 	
-    private static final String LOCATION_ID = "78945";
+    private static final String LOCATION_ID = "178945";
 
     private static final String SITE = "Donnington";
 
@@ -142,7 +142,7 @@ public class LocationServiceTest {
 			locationService.updateLocation(location);
 			fail("Expected an exception to be thrown as unable to find the service" );
 		} catch (NoLocationFoundException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Location:78945"));
+			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Location:178945"));
 		}
 	}
 
@@ -172,5 +172,49 @@ public class LocationServiceTest {
         assertThat(location.getLocationId(), is(LOCATION_ID));
         assertThat(location.getSite(), is(SITE));
         assertThat(location.getStoreTypeCode(), is(STORETYPECODE));
+    }
+
+    @Test
+    public void shouldGetLocationListingSortBySiteAsc() {
+        final LocationRepository locationRepository = mock(LocationRepository.class);
+        final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+        when(locationRepository.findAllByOrderBySiteAsc()).thenReturn(LocationFactory.getLocations());
+
+        final ArrayList<LocationListing> locationListings = locationService.getLocationListing("Site", "Asc");
+
+        assertNotNull(locationListings);
+    }
+
+    @Test
+    public void shouldGetLocationListingSortBySiteDsc() {
+        final LocationRepository locationRepository = mock(LocationRepository.class);
+        final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+        when(locationRepository.findAllByOrderBySiteDesc()).thenReturn(LocationFactory.getLocations());
+
+        final ArrayList<LocationListing> locationListings = locationService.getLocationListing("Site", "Desc");
+
+        assertNotNull(locationListings);
+    }
+
+    @Test
+    public void shouldGetLocationListingSortByLocationIdAsc() {
+        final LocationRepository locationRepository = mock(LocationRepository.class);
+        final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+        when(locationRepository.findAllByOrderByLocationIdAsc()).thenReturn(LocationFactory.getLocations());
+
+        final ArrayList<LocationListing> locationListings = locationService.getLocationListing("LocationId", "Asc");
+
+        assertNotNull(locationListings);
+    }
+
+    @Test
+    public void shouldGetLocationListingSortByLocationIdDsc() {
+        final LocationRepository locationRepository = mock(LocationRepository.class);
+        final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+        when(locationRepository.findAllByOrderByLocationIdDesc()).thenReturn(LocationFactory.getLocations());
+
+        final ArrayList<LocationListing> locationListings = locationService.getLocationListing("LocationId", "Desc");
+
+        assertNotNull(locationListings);
     }
 }
