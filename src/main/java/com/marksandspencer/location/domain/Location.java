@@ -22,12 +22,13 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder(
         {
-        "locationId",
+        "loca  tionId",
         "site",
         "storeTypeCode"
         })
+
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlRootElement(name = "Location")
+@XmlRootElement(name = "location")
 @Document(collection = "Location")
 public class Location {
 
