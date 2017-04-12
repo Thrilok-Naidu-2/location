@@ -1,6 +1,7 @@
 package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.Location;
+import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.factory.LocationFactory;
@@ -8,7 +9,11 @@ import com.marksandspencer.location.repository.LocationRepository;
 import com.marksandspencer.location.service.impl.LocationServiceImpl;
 import org.junit.Test;
 
+import java.util.ArrayList;
+import java.util.Collections;
+
 import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
@@ -28,50 +33,49 @@ public class LocationServiceTest {
 
     private static final String POSTCODE = "W1 11X";
 
-//	@Test
-//	public void shouldGetLocationListing() {
-//		final LocationRepository locationRepository = mock(LocationRepository.class);
-//		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-//		when(locationRepository.findAll()).thenReturn(Collections.singletonList(LocationFactory.getLocation()));
-//
-//		final ArrayList<LocationListing> listing = locationService.getLocationsListings();
-//
-//		assertThat(listing.size(), is(1));
-//		assertThat(listing.get(0).getLocationId(), is(LOCATION_ID));
-//		assertThat(listing.get(0).getName(), is(NAME));
-//		assertThat(listing.get(0).getType(), is(TYPE));
-//	}
+	@Test
+	public void shouldGetLocationListing() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findAll()).thenReturn(Collections.singletonList(LocationFactory.getLocation()));
 
-//	@Test
-//	public void shouldGetLocationByLocationId() {
-//		final LocationRepository locationRepository = mock(LocationRepository.class);
-//		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-//		when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
-//
-//		final Location location = locationService.getLocationById(LOCATION_ID);
-//
-//		assertNotNull(location);
-//        assertThat(location.getLocationId(), is(LOCATION_ID));
-//        assertThat(location.getName(), is(NAME));
-//        assertThat(location.getType(), is(TYPE));
-//        assertThat(location.getPostcode(), is(POSTCODE));
-//
-//    }
-//
-//	@Test
-//	public void shouldAddLocationToRepository() {
-//        final LocationRepository locationRepository = mock(LocationRepository.class);
-//        final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-//        when(locationRepository.save(LocationFactory.getLocation())).thenReturn(LocationFactory.getLocation());
-//
-//        final Location location = locationService.addLocation(LocationFactory.getLocation());
-//
-//        assertNotNull(location);
-//        assertThat(location.getLocationId(), is(LOCATION_ID));
-//        assertThat(location.getName(), is(NAME));
-//        assertThat(location.getType(), is(TYPE));
-//        assertThat(location.getPostcode(), is(POSTCODE));
-//	}
+		final ArrayList<LocationListing> listing = locationService.getLocationsListings();
+
+		assertThat(listing.size(), is(1));
+		assertThat(listing.get(0).getLocationId(), is(LOCATION_ID));
+		assertThat(listing.get(0).getSite(), is(NAME));
+		assertThat(listing.get(0).getStoreTypeCode(), is(TYPE));
+	}
+
+	@Test
+	public void shouldGetLocationByLocationId() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
+
+		final Location location = locationService.getLocationById(LOCATION_ID);
+
+		assertNotNull(location);
+        assertThat(location.getLocationId(), is(LOCATION_ID));
+        assertThat(location.getSite(), is(NAME));
+        assertThat(location.getStoreTypeCode(), is(TYPE));
+
+    }
+
+	@Test
+	public void shouldAddLocationToRepository() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.save(LocationFactory.getLocation())).thenReturn(LocationFactory.getLocation());
+
+		final Location location = locationService.addLocation(LocationFactory.getLocation());
+
+		assertNotNull(location);
+		assertThat(location.getLocationId(), is(LOCATION_ID));
+		assertThat(location.getSite(), is(NAME));
+		assertThat(location.getStoreTypeCode(), is(TYPE));
+
+	}
 
 	@Test
 	public void shouldUpdateLocation() {
