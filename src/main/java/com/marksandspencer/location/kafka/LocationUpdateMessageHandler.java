@@ -1,27 +1,22 @@
 package com.marksandspencer.location.kafka;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.databind.node.POJONode;
+import com.marksandspencer.location.configuration.LocationConfig;
 import com.marksandspencer.location.domain.EventMetaData;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationUpdateEvent;
+import com.marksandspencer.location.domain.environment.ServerInfo;
 import com.marksandspencer.location.service.EventHubService;
 import com.marksandspencer.location.service.LocationService;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Change;
 import org.javers.core.diff.Diff;
-import org.javers.core.diff.changetype.ReferenceChange;
 import org.javers.core.diff.changetype.ValueChange;
-import org.javers.core.diff.changetype.container.ValueAdded;
-import org.javers.core.diff.changetype.container.ValueRemoved;
-import org.javers.core.diff.changetype.container.ElementValueChange;
-import org.javers.core.diff.changetype.container.ListChange;
-import org.javers.core.diff.changetype.container.ContainerElementChange;
-
-import org.javers.core.metamodel.object.GlobalId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-
 
 import java.util.HashMap;
 import java.util.Map;
@@ -32,12 +27,27 @@ import java.util.Map;
 
 @Component
 public class LocationUpdateMessageHandler {
+
+    private static final String UPDATE_EVENT_TYPE = "product update";
+
+    private static final String UPDATE_EVENT_MESSAGE = "changed attributes";
+
     @Autowired
     private LocationService locationService;
 
     @Autowired
     private EventHubService eventHubService;
 
+    @Autowired
+    private LocationConfig locationConfig;
+
+    public static final String pathToResource = "/api/locations/";
+
+    public static final String version = "v1/";
+
+
+    @Autowired
+    private ServerInfo serverInfo;
 
     public void processMessage(final Location location, final Location existingLocation) {
 
@@ -56,59 +66,37 @@ public class LocationUpdateMessageHandler {
 
     private LocationUpdateEvent buildUpdateEvent(final Location location , final Location existingLocation) {
         final LocationUpdateEvent event = new LocationUpdateEvent();
-        event.setEventHash("hash");
-        event.setEventTime("10392039203");
-        event.setEventType("Update");
+        event.setEventTime(generateEventTime());
+        event.setEventType(UPDATE_EVENT_TYPE);
 
         final EventMetaData eventMetaData = new EventMetaData();
-        eventMetaData.setEventMessage("Changed attributes");
+        eventMetaData.setEventMessage(UPDATE_EVENT_MESSAGE);
         eventMetaData.setLocationId(location.getLocationId());
         final Map changedAttributes = new HashMap();
+
         final Diff diff = findDelta(location, existingLocation);
         for (Change change : diff.getChanges()) {
-
-            final GlobalId globalId = change.getAffectedGlobalId();
-
             if (change instanceof ValueChange) {
                 final ValueChange valueChange = (ValueChange) change;
                 changedAttributes.put(valueChange.getPropertyName(), valueChange.getRight());
             }
-
-            if (change instanceof ListChange) {
-                final ListChange listChange = (ListChange) change;
-                final String propertyName = listChange.getPropertyName();
-                Object newValue = null;
-                for (ContainerElementChange containerChange : listChange.getChanges()) {
-                    if (containerChange instanceof ElementValueChange) {
-                        newValue = ((ElementValueChange) containerChange).getRightValue();
-                    }
-
-                    if (containerChange instanceof ValueAdded) {
-                        newValue = ((ValueAdded) containerChange).getAddedValue();
-                    }
-
-                    if (containerChange instanceof ValueRemoved) {
-                        newValue = ((ValueRemoved) containerChange).getRemovedValue();
-                    }
-
-                    if (newValue != null) {
-                        changedAttributes.put(propertyName, newValue);
-                    }
-                }
-
-            }
-
-            if (change instanceof ReferenceChange) {
-                final ReferenceChange referenceChange = (ReferenceChange) change;
-                changedAttributes.put(referenceChange.getPropertyName() , referenceChange.getRight() );
-            }
         }
 
-
-
         eventMetaData.setChangedAttributes(changedAttributes);
+        event.setUrl(generateUri(location));
+        event.setEventHash(generateEventHash(changedAttributes));
         event.setEventMetaData(eventMetaData);
         return event;
+
+    }
+
+    private String generateEventTime() {
+        final long timeinMillis = System.currentTimeMillis();
+        return Long.toString(timeinMillis);
+    }
+
+    private String generateEventHash(final Map changedAttributes) {
+        return Integer.toHexString(changedAttributes.hashCode() % Integer.MAX_VALUE);
 
     }
 
@@ -116,11 +104,20 @@ public class LocationUpdateMessageHandler {
 
         final ObjectMapper mapper = new ObjectMapper();
         try {
-            final String eventString = mapper.writeValueAsString(event);
+
+            final ObjectNode objectNode = mapper.createObjectNode();
+            objectNode.set("event" , new POJONode(event));
+
+            final String eventString = mapper.writeValueAsString(objectNode);
             eventHubService.sendEvent(eventString);
         } catch (Exception e) {
             e.printStackTrace();
         }
 
+    }
+
+    private String generateUri(final Location location) {
+        final String apiKey = locationConfig.getEndpoint() + ":" + serverInfo.getPort() + pathToResource + version + location.getLocationId();
+        return apiKey;
     }
 }
