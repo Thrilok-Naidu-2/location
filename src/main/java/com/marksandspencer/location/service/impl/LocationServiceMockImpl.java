@@ -12,7 +12,7 @@ import java.util.ArrayList;
 public class LocationServiceMockImpl implements LocationService {
 
 	@Override
-	public ArrayList<LocationListing> getLocationListing(final String sortBy, final String sortOrder) {
+	public ArrayList<LocationListing> getLocationListing(final String regex, final String sortBy, final String sortOrder) {
 		return LocationFactory.getLocationList();
 	}
 

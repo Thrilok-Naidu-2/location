@@ -28,8 +28,8 @@ public class LocationServiceImpl implements LocationService {
 	}
 
 	@Override
-	public ArrayList<LocationListing> getLocationListing(final String sortBy, final String sortOrder) {
-	    return getListing(sortBy, sortOrder);
+	public ArrayList<LocationListing> getLocationListing(final String regex, final String sortBy, final String sortOrder) {
+	    return getListing(regex, sortBy, sortOrder);
 	}
 
 	@Override
@@ -77,7 +77,10 @@ public class LocationServiceImpl implements LocationService {
 	    return locationRepository.findByLocationIdOrSite(locationId, site);
 	}
 
-    private ArrayList<LocationListing> getListing(final String sortBy, final String sortOrder) {
+    private ArrayList<LocationListing> getListing(final String regex, final String sortBy, final String sortOrder) {
+		if (StringUtils.isNotEmpty(regex)) {
+			return getListing(locationRepository.findAllBySiteMatchesRegex(regex));
+		}
         if (StringUtils.isNotEmpty(sortBy)) {
             if (StringUtils.equals(sortBy, SITE)) {
 				if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
