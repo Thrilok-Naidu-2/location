@@ -36,7 +36,7 @@ public class LocationWebControllerTest {
 
 	private MockMvc mockMvc;
 
-    @Before
+	@Before
 	public void setup() {
 		MockitoAnnotations.initMocks(this);
 		this.mockMvc = MockMvcBuilders.standaloneSetup(locationWebController).build();
@@ -45,12 +45,12 @@ public class LocationWebControllerTest {
     @Test
     public void shouldGetLocationListing() throws Exception {
 		final ArrayList<LocationListing> listing = LocationFactory.getLocationList();
-        given(locationServiceMock.getLocationsListings()).willReturn(LocationFactory.getLocationList());
+        given(locationServiceMock.getLocationListing("", "")).willReturn(LocationFactory.getLocationList());
         mockMvc.perform(get("/"))
-                 .andExpect(status().isOk())
-                 .andExpect(forwardedUrl("locationRegistry"))
-                 .andExpect(model().attributeExists("listing"))
-                 .andExpect(model().attribute("listing", is(listing)));
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("locationRegistry"))
+                .andExpect(model().attributeExists("listing"))
+                .andExpect(model().attribute("listing", is(listing)));
     }
 
 	@Test
@@ -59,8 +59,8 @@ public class LocationWebControllerTest {
 		final Location location = LocationFactory.createLocation(locationForm);
         given(locationServiceMock.addLocation(any())).willReturn(location);
         mockMvc.perform(post("/save/").param("locationId", locationForm.getLocationId())
-                .param("name", locationForm.getName())
-                .param("type", locationForm.getType()))
+                .param("site", locationForm.getSite())
+                .param("storeTypeCode", locationForm.getStoreTypeCode()))
                 .andExpect(status().is3xxRedirection());
         verify(locationServiceMock, atLeastOnce()).addLocation(any());
     }
@@ -75,8 +75,8 @@ public class LocationWebControllerTest {
 	private LocationForm getLocationForm() {
 		final LocationForm locationForm = new LocationForm();
 		locationForm.setLocationId("8A9B001");
-		locationForm.setName("Marble Arch");
-		locationForm.setType("Store");
+		locationForm.setSite("Donnington");
+		locationForm.setStoreTypeCode("Food - Hall");
 		return locationForm;
 	}
 }

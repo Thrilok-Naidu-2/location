@@ -1598,11 +1598,4 @@ public class Location {
         }
         return this.supplySite;
     }
-
-
-
-
-
-
-
 }

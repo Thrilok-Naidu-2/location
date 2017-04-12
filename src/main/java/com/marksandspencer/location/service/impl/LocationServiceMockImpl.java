@@ -12,7 +12,7 @@ import java.util.ArrayList;
 public class LocationServiceMockImpl implements LocationService {
 
 	@Override
-	public ArrayList<LocationListing> getLocationsListings() {
+	public ArrayList<LocationListing> getLocationListing(final String sortBy, final String sortOrder) {
 		return LocationFactory.getLocationList();
 	}
 
@@ -39,28 +39,13 @@ public class LocationServiceMockImpl implements LocationService {
 	@Override
 	public void deleteByLocationId(final String locationId) {}
 
-//	@Override
-//	public ArrayList<LocationListing> getLocationsListingsSortedOnName() {
-//		return LocationFactory.getLocationList();
-//	}
-//
-//	@Override
-//	public ArrayList<LocationListing> getLocationsListingsSortedOnType() {
-//		return LocationFactory.getLocationList();
-//	}
-//
-//	@Override
-//	public ArrayList<LocationListing> getLocationsListingsSortedOnLocationId() {
-//		return LocationFactory.getLocationList();
-//	}
-//
-//	@Override
-//	public Location findByNameAndPostcode(final String name, final String postcode) {
-//		return LocationFactory.getLocation();
-//	}
-//
-//	@Override
-//	public Location findByNameOrPostcode(final String name, final String postcode) {
-//		return LocationFactory.getLocation();
-//	}
+	@Override
+	public Location findByLocationIdAndSite(final String id, final String site) {
+		return LocationFactory.getLocation();
+	}
+
+	@Override
+	public Location findByLocationIdOrSite(final String id, final String site) {
+		return LocationFactory.getLocation();
+	}
 }
