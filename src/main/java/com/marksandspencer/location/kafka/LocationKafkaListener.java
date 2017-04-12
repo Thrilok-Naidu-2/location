@@ -30,7 +30,7 @@ public class LocationKafkaListener {
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
-        final Location location = (Location) FileUtils.convertXMLToObject((String) record.value(), Location.class);
+        final Location location = (Location) FileUtils.convertXmlToObject((String) record.value(), Location.class);
         final Location existingLocation = locationService.getLocationById(location.getLocationId());
         if (existingLocation != null) {
             locationUpdateHandler.processMessage(location , existingLocation);
