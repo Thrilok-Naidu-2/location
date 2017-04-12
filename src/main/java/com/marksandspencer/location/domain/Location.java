@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
+import org.javers.core.metamodel.annotation.DiffIgnore;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -45,17 +46,20 @@ public class Location {
 
 
     @XStreamImplicit(itemFieldName = "ReceivePt")
+    @DiffIgnore
     private List<String> receivePt;
 
 
     @XStreamImplicit(itemFieldName = "UnloadPt")
+    @DiffIgnore
     private List<String> unloadPt;
 
 
     @XStreamImplicit(itemFieldName = "PaymentCardType")
+    @DiffIgnore
     private List<String> paymentCardType;
 
-
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "MerchantID")
     private List<String> merchantId;
 
@@ -123,7 +127,7 @@ public class Location {
     @XStreamAlias("MainCtrySite")
     private String mainCtrySite;
 
-
+    @DiffIgnore
     @XStreamAlias("DeliveryStatus")
     private DeliveryStatus deliveryStatus;
 
@@ -240,40 +244,55 @@ public class Location {
 
     @XStreamAlias("CustomerNumber")
     private String customerNumber;
-    
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "ArticleGroup")
     private List<ArticleGroup> articleGroup;
-    
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "Organisation")
     private List<Organisation> organisation;
-    
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "DistributionChannel")
     private List<DistributionChannel> distributionChannel;
-    
+
+
+    @DiffIgnore
     @XStreamAlias("GoodsReceipt")
     private GoodsReceipt goodsReceipt;
-    
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "TradingHoursException")
     private List<TradingHoursException> tradingHoursException;
-    
+
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "DeliveryStatusException")
     private List<DeliveryStatusException> deliveryStatusException;
-    
+
+    @DiffIgnore
     @XStreamAlias("Listing")
     private Listing listing;
-    
+
+
+    @DiffIgnore
     @XStreamAlias("Purchasing")
     private Purchasing purchasing;
-    
+
+    @DiffIgnore
     @XStreamAlias("POS")
     private Pos pos;
-    
+
+    @DiffIgnore
     @XStreamAlias("Layout")
     private Layout layout;
-    
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "Customer")
     private List<Customer> customer;
-    
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "SupplySite")
     private List<SupplySite> supplySite;
 
