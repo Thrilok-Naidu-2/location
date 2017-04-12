@@ -2,10 +2,18 @@ package com.marksandspencer.location.domain;
 
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 /**
  * Created by c2072347 on 07/04/2017.
  */
+@JsonPropertyOrder(value =
+                {"eventType" ,
+                "eventTime" ,
+                "eventHash" ,
+                "eventMetaData" ,
+                "url"
+                })
 public class LocationUpdateEvent {
 
     @JsonProperty
@@ -17,6 +25,10 @@ public class LocationUpdateEvent {
     @JsonProperty
     private String eventHash;
 
+    @JsonProperty
+    private String url;
+
+    @JsonProperty
     private EventMetaData eventMetaData;
 
     public String getEventType() {
@@ -50,6 +62,15 @@ public class LocationUpdateEvent {
 
     public void setEventMetaData(final EventMetaData eventMetaData) {
         this.eventMetaData = eventMetaData;
+    }
+
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(final String url) {
+        this.url = url;
     }
 }
 
