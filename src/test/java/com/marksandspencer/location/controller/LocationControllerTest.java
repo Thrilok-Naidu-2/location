@@ -33,7 +33,7 @@ public class LocationControllerTest {
 	@Test
 	public void shouldGetRegistryListingForJson() {
 		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-		when(locationService.getLocationListing(null, null )).thenReturn(LocationFactory.getLocationList());
+		when(locationService.getLocationListing(null, null, null )).thenReturn(LocationFactory.getLocationList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new LocationController(locationService))
 				.when().get(LOCATION_PATH + "listing" ).then().statusCode(200).assertThat()
@@ -43,7 +43,7 @@ public class LocationControllerTest {
     @Test
     public void shouldGetRegistryListingSortedForJson() {
         final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-        when(locationService.getLocationListing(null, null )).thenReturn(LocationFactory.getLocationList());
+        when(locationService.getLocationListing(null, null, null )).thenReturn(LocationFactory.getLocationList());
 
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new LocationController(locationService))
                 .when().get(LOCATION_PATH + "listing" ).then().statusCode(200).assertThat()
@@ -53,7 +53,7 @@ public class LocationControllerTest {
 	@Test
 	public void shouldGetRegistryListingForXml() {
 		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-		when(locationService.getLocationListing(null, null )).thenReturn(LocationFactory.getLocationList());
+		when(locationService.getLocationListing(null, null, null )).thenReturn(LocationFactory.getLocationList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
                 .when().get(LOCATION_PATH + "listing").then().statusCode(200).assertThat()
@@ -63,7 +63,7 @@ public class LocationControllerTest {
     @Test
     public void shouldGetRegistryListingSortedForXml() {
         final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-        when(locationService.getLocationListing("Site", "Asc" )).thenReturn(LocationFactory.getLocationList());
+        when(locationService.getLocationListing(null, "Site", "Asc" )).thenReturn(LocationFactory.getLocationList());
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
                 .when().get(LOCATION_PATH + "listing?sortBy=Site&sortOrder=Asc" ).then().statusCode(200).assertThat()

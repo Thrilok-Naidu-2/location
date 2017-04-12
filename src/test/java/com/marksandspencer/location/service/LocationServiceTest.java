@@ -36,7 +36,7 @@ public class LocationServiceTest {
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
 		when(locationRepository.findAll()).thenReturn(Collections.singletonList(LocationFactory.getLocation()));
 
-		final ArrayList<LocationListing> listing = locationService.getLocationListing("", "");
+		final ArrayList<LocationListing> listing = locationService.getLocationListing(null, "", "");
 
 		assertThat(listing.size(), is(1));
 		assertThat(listing.get(0).getLocationId(), is(LOCATION_ID));
@@ -180,7 +180,7 @@ public class LocationServiceTest {
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
         when(locationRepository.findAllByOrderBySiteAsc()).thenReturn(LocationFactory.getLocations());
 
-        final ArrayList<LocationListing> locationListings = locationService.getLocationListing("Site", "Asc");
+        final ArrayList<LocationListing> locationListings = locationService.getLocationListing(null, "Site", "Asc");
 
         assertNotNull(locationListings);
     }
@@ -191,7 +191,7 @@ public class LocationServiceTest {
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
         when(locationRepository.findAllByOrderBySiteDesc()).thenReturn(LocationFactory.getLocations());
 
-        final ArrayList<LocationListing> locationListings = locationService.getLocationListing("Site", "Desc");
+        final ArrayList<LocationListing> locationListings = locationService.getLocationListing(null, "Site", "Desc");
 
         assertNotNull(locationListings);
     }
@@ -202,7 +202,7 @@ public class LocationServiceTest {
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
         when(locationRepository.findAllByOrderByLocationIdAsc()).thenReturn(LocationFactory.getLocations());
 
-        final ArrayList<LocationListing> locationListings = locationService.getLocationListing("LocationId", "Asc");
+        final ArrayList<LocationListing> locationListings = locationService.getLocationListing(null, "LocationId", "Asc");
 
         assertNotNull(locationListings);
     }
@@ -213,7 +213,7 @@ public class LocationServiceTest {
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
         when(locationRepository.findAllByOrderByLocationIdDesc()).thenReturn(LocationFactory.getLocations());
 
-        final ArrayList<LocationListing> locationListings = locationService.getLocationListing("LocationId", "Desc");
+        final ArrayList<LocationListing> locationListings = locationService.getLocationListing(null, "LocationId", "Desc");
 
         assertNotNull(locationListings);
     }
