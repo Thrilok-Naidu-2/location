@@ -8,10 +8,13 @@ import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.repository.LocationRepository;
 import com.marksandspencer.location.service.impl.LocationServiceImpl;
 import org.junit.Test;
+import org.mockito.Mockito;
+
 import java.util.ArrayList;
 import java.util.Collections;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
@@ -182,7 +185,7 @@ public class LocationServiceTest {
 
         final ArrayList<LocationListing> locationListings = locationService.getLocationListing(null, "Site", "Asc");
 
-        assertNotNull(locationListings);
+		assertEquals(4, locationListings.size());
     }
 
     @Test
@@ -193,7 +196,7 @@ public class LocationServiceTest {
 
         final ArrayList<LocationListing> locationListings = locationService.getLocationListing(null, "Site", "Desc");
 
-        assertNotNull(locationListings);
+		assertEquals(4, locationListings.size());
     }
 
     @Test
@@ -204,7 +207,7 @@ public class LocationServiceTest {
 
         final ArrayList<LocationListing> locationListings = locationService.getLocationListing(null, "LocationId", "Asc");
 
-        assertNotNull(locationListings);
+		assertEquals(4, locationListings.size());
     }
 
     @Test
@@ -215,6 +218,17 @@ public class LocationServiceTest {
 
         final ArrayList<LocationListing> locationListings = locationService.getLocationListing(null, "LocationId", "Desc");
 
-        assertNotNull(locationListings);
+		assertEquals(4, locationListings.size());
     }
+
+    @Test
+	public void shouldGetLocationListingFromRegex() {
+		final String regex = "[a-z]*";
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findBySiteMatchesRegexOrderBySiteAsc(regex)).thenReturn(LocationFactory.getLocations());
+		final ArrayList<LocationListing> locationListings = locationService.getLocationListing(regex, "", "");
+		Mockito.verify(locationRepository, times(1)).findBySiteMatchesRegexOrderBySiteAsc(regex);
+		assertEquals(4, locationListings.size());
+	}
 }

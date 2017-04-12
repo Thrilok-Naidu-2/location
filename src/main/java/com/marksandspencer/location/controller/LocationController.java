@@ -43,7 +43,7 @@ public class LocationController {
      * @return {@link LocationList}
      */
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<LocationList> getAllLocations(@RequestParam(value = "site", required = false) final String siteRegex,
+	public ResponseEntity<LocationList> getAllLocations(@RequestParam(value = "siteRegex", required = false) final String siteRegex,
 														@RequestParam(value = "sortBy", required = false ) final String sortBy,
 														@RequestParam(value = "sortOrder", required = false ) final String sortOrder ) {
         return new ResponseEntity<>(new LocationList(locationService.getLocationListing(siteRegex, sortBy, sortOrder)), HttpStatus.OK);

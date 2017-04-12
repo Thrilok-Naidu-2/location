@@ -79,9 +79,8 @@ public class LocationServiceImpl implements LocationService {
 
     private ArrayList<LocationListing> getListing(final String regex, final String sortBy, final String sortOrder) {
 		if (StringUtils.isNotEmpty(regex)) {
-			return getListing(locationRepository.findAllBySiteMatchesRegex(regex));
-		}
-        if (StringUtils.isNotEmpty(sortBy)) {
+			return getListing(locationRepository.findBySiteMatchesRegexOrderBySiteAsc(regex));
+		} else if (StringUtils.isNotEmpty(sortBy)) {
             if (StringUtils.equals(sortBy, SITE)) {
 				if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
 					return getListing(locationRepository.findAllByOrderBySiteAsc());
