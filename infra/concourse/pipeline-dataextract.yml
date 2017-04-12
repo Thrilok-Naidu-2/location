@@ -91,12 +91,12 @@ resources:
         - README.md
         - aml/*.*
 
-  - name: git-repo-cache
-    type: gradle-cache
-    source:
-      <<: *spring-repo-source
-      paths:
-        - build.gradle
+#  - name: git-repo-cache
+#    type: gradle-cache
+#    source:
+#      <<: *spring-repo-source
+#      paths:
+#        - build.gradle
 
   - name: slack-alert
     type: slack-notification
@@ -113,7 +113,7 @@ resources:
     source:
       driver: git
       uri: {{GIT_REPO}}
-      branch: version
+      branch: version-webservice
       file: version
       initial_version: 1.0.0
       private_key: {{GIT_PRIVATE_KEY}}
@@ -262,7 +262,7 @@ jobs:
     plan:
       - get: git-repo
         trigger: true
-      - get: git-repo-cache
+#      - get: git-repo-cache
       - get: docker-java-builder
       - task: decrypt-files
         image: docker-java-builder
@@ -279,9 +279,9 @@ jobs:
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
             - name: git-repo-prepared
-            - name: git-repo-cache
+#            - name: git-repo-cache
           params:
-            GRADLE_USER_HOME: ../git-repo-cache/.gradle
+            GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
             dir: git-repo-prepared
             path: sh
@@ -326,7 +326,8 @@ jobs:
               REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
               TEST_NAME_IN: test
               TEST_NAME_OUT: ut
-              SERVICE_NAME: {{RELEASE_NAME}}
+              SERVICE_NAME: >-
+                {{RELEASE_NAME}}-dataextract
             run:
               dir: git-repo-prepared-reports
               path: bash
@@ -352,7 +353,8 @@ jobs:
               REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
               TEST_NAME_IN: acceptanceTest
               TEST_NAME_OUT: at
-              SERVICE_NAME: {{RELEASE_NAME}}
+              SERVICE_NAME: >-
+                {{RELEASE_NAME}}-dataextract
             run:
               dir: git-repo-prepared-reports
               path: bash
@@ -366,8 +368,8 @@ jobs:
       - get: git-repo
         passed: [unit-and-acceptance-test]
         trigger: true
-      - get: git-repo-cache
-        passed: [unit-and-acceptance-test]
+#      - get: git-repo-cache
+#        passed: [unit-and-acceptance-test]
       - get: version
       - get: docker-java-builder
       - task: decrypt-files
@@ -383,9 +385,9 @@ jobs:
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
             - name: git-repo-prepared
-            - name: git-repo-cache
+#            - name: git-repo-cache
           params:
-            GRADLE_USER_HOME: ../git-repo-cache/.gradle
+            GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
             dir: git-repo-prepared
             path: sh
@@ -430,7 +432,8 @@ jobs:
               REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
               TEST_NAME_IN: integrationTest
               TEST_NAME_OUT: it
-              SERVICE_NAME: {{RELEASE_NAME}}
+              SERVICE_NAME: >-
+                {{RELEASE_NAME}}-dataextract
             run:
               dir: git-repo-prepared-reports
               path: bash
@@ -447,7 +450,7 @@ jobs:
         trigger: true
       - get: version
       - put: git-repo
-        params: { repository: git-repo, tag: version/version, only_tag: true, tag_prefix: "LOCATION-SERVICE-" }
+        params: { repository: git-repo, tag: version/version, only_tag: true, tag_prefix: "WEBSERVICE-" }
       # get your umbrella because this isn't DRY. can't externalise this task (yet) as the
       # script requires a parameter, which isn't currently supported by concourse.
       - get: docker-java-builder
