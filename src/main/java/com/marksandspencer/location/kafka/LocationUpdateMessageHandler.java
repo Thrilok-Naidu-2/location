@@ -60,7 +60,6 @@ public class LocationUpdateMessageHandler {
     private Diff findDelta(final Location location, final Location existingLocation) {
         final Javers javers = JaversBuilder.javers().build();
         final Diff diff = javers.compare(existingLocation, location);
-        System.out.println(diff);
         return diff;
     }
 

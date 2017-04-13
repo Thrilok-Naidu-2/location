@@ -22,7 +22,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder(
         {
-        "loca  tionId",
+        "locationId",
         "site",
         "storeTypeCode"
         })
