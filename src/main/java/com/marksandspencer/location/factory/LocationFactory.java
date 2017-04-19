@@ -73,21 +73,25 @@ public class LocationFactory {
         location.setLocationId("278945");
         location.setSite("Donnington");
         location.setStoreTypeCode("Food - Hall");
+        locations.add(location);
 
         final Location location_1 = new Location();
         location_1.setLocationId("378945");
         location_1.setSite("Oxford Street");
         location_1.setStoreTypeCode("Main - Store");
+		locations.add(location_1);
 
         final Location location_2 = new Location();
         location_2.setLocationId("478945");
         location_2.setSite("Marble Arch");
         location_2.setStoreTypeCode("Main - Store");
+		locations.add(location_2);
 
         final Location location_3 = new Location();
-        location_2.setLocationId("578945");
-        location_2.setSite("MSQ");
-        location_2.setStoreTypeCode("HQ");
+        location_3.setLocationId("578945");
+        location_3.setSite("MSQ");
+        location_3.setStoreTypeCode("HQ");
+		locations.add(location_3);
 
         return locations;
     }
