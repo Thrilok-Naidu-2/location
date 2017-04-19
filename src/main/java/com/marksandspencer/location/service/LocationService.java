@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public interface LocationService {
 
-	ArrayList<LocationListing> getLocationListing(final String sortBy, final String sortOrder);
+	ArrayList<LocationListing> getLocationListing(final String siteRegex, final String sortBy, final String sortOrder);
 
 	Location getLocationById(final String locationId);
 

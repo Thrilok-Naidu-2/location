@@ -11,6 +11,8 @@ import java.util.ArrayList;
 public interface LocationRepository extends MongoRepository<Location, String> {
 	Location findByLocationId(String locationId);
 
+	ArrayList<Location> findBySiteMatchesRegexOrderBySiteAsc(String regex);
+
     //Find by LocationId sort by order alphabetically ascending ( a -> z )
     ArrayList<Location> findAllByOrderByLocationIdAsc();
 

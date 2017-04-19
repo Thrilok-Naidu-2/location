@@ -10,6 +10,7 @@ import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.stream.Collectors;
 
 @Service
@@ -23,13 +24,15 @@ public class LocationServiceImpl implements LocationService {
 
     private static final String ASCENDING = "Asc";
 
+	private static final String DESCENDING = "Desc";
+
 	public LocationServiceImpl(final LocationRepository locationRepository) {
 		this.locationRepository = locationRepository;
 	}
 
 	@Override
-	public ArrayList<LocationListing> getLocationListing(final String sortBy, final String sortOrder) {
-	    return getListing(sortBy, sortOrder);
+	public ArrayList<LocationListing> getLocationListing(final String regex, final String sortBy, final String sortOrder) {
+	    return getListing(regex, sortBy, sortOrder);
 	}
 
 	@Override
@@ -77,15 +80,19 @@ public class LocationServiceImpl implements LocationService {
 	    return locationRepository.findByLocationIdOrSite(locationId, site);
 	}
 
-    private ArrayList<LocationListing> getListing(final String sortBy, final String sortOrder) {
-        if (StringUtils.isNotEmpty(sortBy)) {
-            if (StringUtils.equals(sortBy, SITE)) {
+    private ArrayList<LocationListing> getListing(final String regex, final String sortBy, final String sortOrder) {
+		if (StringUtils.isNotEmpty(regex)) {
+			final ArrayList<LocationListing> listings;
+			listings =  getListing(locationRepository.findBySiteMatchesRegexOrderBySiteAsc(regex));
+			return sortList(listings, sortBy, sortOrder);
+		} else if (StringUtils.isNotEmpty(sortBy)) {
+            if (StringUtils.equalsIgnoreCase(sortBy, SITE)) {
 				if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
 					return getListing(locationRepository.findAllByOrderBySiteAsc());
 				} else {
 					return getListing(locationRepository.findAllByOrderBySiteDesc());
 				}
-			} else if (StringUtils.equals(sortBy, LOCATIONID)) {
+			} else if (StringUtils.equalsIgnoreCase(sortBy, LOCATIONID)) {
 				if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
 					return getListing(locationRepository.findAllByOrderByLocationIdAsc());
 				} else {
@@ -109,4 +116,20 @@ public class LocationServiceImpl implements LocationService {
     private void save(final Location Location) {
         locationRepository.save(Location);
     }
+
+    private ArrayList<LocationListing> sortList(final ArrayList<LocationListing> listings, final String sortBy, final String sortOrder) {
+		if (sortBy.equalsIgnoreCase(SITE)) {
+			if (!sortOrder.equalsIgnoreCase(ASCENDING)) {
+				Collections.sort(listings, (l1, l2) -> l2.getSite().compareTo(l1.getSite()));
+			}
+		} else if (sortBy.equalsIgnoreCase(LOCATIONID)) {
+			if (sortOrder.equalsIgnoreCase(DESCENDING)) {
+				Collections.sort(listings, (l1, l2) -> l2.getLocationId().compareTo(l1.getLocationId()));
+			} else if (sortOrder.equalsIgnoreCase(ASCENDING)) {
+				Collections.sort(listings, (l1, l2) -> l1.getLocationId().compareTo(l2.getLocationId()));
+			}
+
+		}
+		return listings;
+	}
 }
