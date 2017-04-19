@@ -1,3 +1,4 @@
+gradle.properties
 infra/concourse/credentials.yml
 infra/concourse/gpg-public.key
 infra/concourse/gpg_private.key

@@ -1,7 +1,11 @@
 package com.marksandspencer.location.domain;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
+import org.javers.core.metamodel.annotation.DiffIgnore;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -14,17 +18,26 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder(
+        {
+        "locationId",
+        "site",
+        "storeTypeCode"
+        })
+
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlRootElement(name = "Site")
-@XStreamAlias("Site")
+@XmlRootElement(name = "location")
 @Document(collection = "Location")
 public class Location {
 
     @Id
+    @JsonProperty
     @XStreamAlias("SiteNo")
     private String locationId;
 
-
+    @JsonProperty
     @XStreamAlias("Site")
     private String site;
 
@@ -34,17 +47,20 @@ public class Location {
 
 
     @XStreamImplicit(itemFieldName = "ReceivePt")
+    @DiffIgnore
     private List<String> receivePt;
 
 
     @XStreamImplicit(itemFieldName = "UnloadPt")
+    @DiffIgnore
     private List<String> unloadPt;
 
 
     @XStreamImplicit(itemFieldName = "PaymentCardType")
+    @DiffIgnore
     private List<String> paymentCardType;
 
-
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "MerchantID")
     private List<String> merchantId;
 
@@ -112,7 +128,7 @@ public class Location {
     @XStreamAlias("MainCtrySite")
     private String mainCtrySite;
 
-
+    @DiffIgnore
     @XStreamAlias("DeliveryStatus")
     private DeliveryStatus deliveryStatus;
 
@@ -121,6 +137,7 @@ public class Location {
     private String singleDeliveryInd;
 
 
+    @JsonProperty
     @XStreamAlias("StoreTypeCode")
     private String storeTypeCode;
 
@@ -228,40 +245,55 @@ public class Location {
 
     @XStreamAlias("CustomerNumber")
     private String customerNumber;
-    
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "ArticleGroup")
     private List<ArticleGroup> articleGroup;
-    
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "Organisation")
     private List<Organisation> organisation;
-    
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "DistributionChannel")
     private List<DistributionChannel> distributionChannel;
-    
+
+
+    @DiffIgnore
     @XStreamAlias("GoodsReceipt")
     private GoodsReceipt goodsReceipt;
-    
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "TradingHoursException")
     private List<TradingHoursException> tradingHoursException;
-    
+
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "DeliveryStatusException")
     private List<DeliveryStatusException> deliveryStatusException;
-    
+
+    @DiffIgnore
     @XStreamAlias("Listing")
     private Listing listing;
-    
+
+
+    @DiffIgnore
     @XStreamAlias("Purchasing")
     private Purchasing purchasing;
-    
+
+    @DiffIgnore
     @XStreamAlias("POS")
     private Pos pos;
-    
+
+    @DiffIgnore
     @XStreamAlias("Layout")
     private Layout layout;
-    
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "Customer")
     private List<Customer> customer;
-    
+
+    @DiffIgnore
     @XStreamImplicit(itemFieldName = "SupplySite")
     private List<SupplySite> supplySite;
 

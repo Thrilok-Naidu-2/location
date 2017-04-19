@@ -1,5 +1,6 @@
 package com.marksandspencer.location.configuration;
 
+
 import org.springframework.web.WebApplicationInitializer;
 import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
 import org.springframework.web.servlet.DispatcherServlet;
@@ -14,6 +15,7 @@ public class WebAppInitializer implements WebApplicationInitializer {
 		ctx.register(ApplicationConfig.class);
 		ctx.setServletContext(servletContext);
 		final Dynamic dynamic = servletContext.addServlet("dispatcher", new DispatcherServlet(ctx));
+		servletContext.addListener(new ApplicationEventListener());
 		dynamic.addMapping("/");
 		dynamic.setLoadOnStartup(1);
 	}

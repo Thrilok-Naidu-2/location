@@ -31,3 +31,4 @@ npm-debug.log
 /keystore.p12
 /infra/concourse/gpg-public.key
 /infra/concourse/gpg_private.key
+/gradle.properties

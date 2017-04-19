@@ -2,10 +2,12 @@ package com.marksandspencer.location.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.location.repository.LocationRepository;
+import com.marksandspencer.location.service.EventHubService;
 import com.marksandspencer.location.service.LocationService;
 import com.marksandspencer.location.service.impl.LocationServiceImpl;
 import com.marksandspencer.location.service.impl.LocationServiceMockImpl;
 import com.mongodb.MongoClientOptions;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
 import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
 import org.springframework.cache.annotation.EnableCaching;
@@ -97,5 +99,15 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		} else {
 			return new LocationServiceMockImpl();
 		}
+	}
+
+	@Bean
+	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
+														   @Value("${eventhub.sasKeyName}") final String sasKeyName,
+														   @Value("${eventhub.storageAccountName}") final String storageAccountName,
+														   @Value("${eventhub.storageAccountKey}") final String storageAccountKey,
+														   @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
+														   @Value("${eventhub.eventHubName}") final String eventHubName) {
+		return new EventHubService(sasKey, sasKeyName, storageAccountName, storageAccountKey, nameSpaceName, eventHubName);
 	}
 }
