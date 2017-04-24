@@ -22,6 +22,10 @@ springBoot {
 }
 
 dependencies {
+    compile "org.javers:javers-core:3.1.0"
+    compile "com.thoughtworks.xstream:xstream:1.4.9"
     compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.3.RELEASE"
+    compile "com.fasterxml.jackson.dataformat:jackson-dataformat-csv:2.8.6"
+
     testCompile group: 'junit', name: 'junit', version: '4.11'
 }

@@ -1,22 +1,31 @@
-package com.marksandspencer.dataextract.domain.response;
+package com.marksandspencer.dataextract.domain;
 
-/**
- * Created by b8569616_Sachin_Shetty on 20/04/2017.
- */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.Date;
 
+/**
+ * Created by b8569616_Sachin_Shetty on 21/04/2017.
+ */
 
-@Document(collection="ExtractStatus")
-public class ExtractStatus {
+@Document(collection = "DataExtractStatus")
+public class DataExtractStatus {
 
-    public ExtractStatus(String extractName,Date extractTime,String extractStatus){
+    public DataExtractStatus(String extractName, Date extractTime, String extractStatus){
         this.extractName = extractName;
         this.extractTime = extractTime;
         this.extractStatus = extractStatus;
     }
+
+    @Id
+    private String id;
+
+    private String extractName;
+
+    private Date extractTime;
+
+    private String extractStatus;
 
     public String getId() {
         return id;
@@ -25,14 +34,6 @@ public class ExtractStatus {
     public void setId(String id) {
         this.id = id;
     }
-
-    @Id
-    private String id;
-    private String extractName;
-
-    private Date extractTime;
-
-    private String extractStatus;
 
     public String getExtractName() {
         return extractName;
@@ -57,6 +58,4 @@ public class ExtractStatus {
     public void setExtractStatus(String extractStatus) {
         this.extractStatus = extractStatus;
     }
-
-
 }

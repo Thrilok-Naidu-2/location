@@ -1,4 +1,4 @@
-package com.marksandspencer.dataextract.domain.response;
+package com.marksandspencer.dataextract.domain;
 
 /**
  * Created by c2072347 on 29/03/2017.
