@@ -1,1 +1,4 @@
-rootProject.name = 'location-service'
+include 'extractor'
+include 'webservice'
+include 'dataextract'
+include 'flume'

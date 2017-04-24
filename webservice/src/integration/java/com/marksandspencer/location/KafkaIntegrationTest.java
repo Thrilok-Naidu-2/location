@@ -107,7 +107,7 @@ public class KafkaIntegrationTest {
     @After
     public void tearDown() {
         listener.resetLatch();
-        locationRepository.delete(findByLocationId(locationId));
+        //locationRepository.delete(findByLocationId(locationId));
     }
 
     private void putMessageOnMq(final String message) throws MQException, IOException {
