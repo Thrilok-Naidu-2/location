@@ -1,18 +1,18 @@
 {
-  "registry": {
+  "location": {
     "listing": [
       {
-        "name": "test-service1",
+        "name": "test-location1",
         "location": "http://github.com/DigitalInnovation/master/test-service1/price-service-swagger.yaml",
         "state": "live"
       },
       {
-        "name": "test-service2",
+        "name": "test-location2",
         "location": "http://github.com/DigitalInnovation/master/test-service2/price-service-swagger.yaml",
         "state": "live"
       },
       {
-        "name": "test-service3",
+        "name": "test-location3",
         "location": "http://github.com/DigitalInnovation/master/test-service3/price-service-swagger.yaml",
         "state": "live"
       }

@@ -29,7 +29,7 @@ var authHeader = authentication();
 
 console.log('auth header is', authHeader);
 
-describe('Registry API ',function() {
+describe('Location API ',function() {
   before(function () {
       this.timeout(100000);
   });
@@ -48,13 +48,13 @@ describe('Registry API ',function() {
     }
 
         
-	describe('Registry Test for Json Response : GET /location/listing', function() {
+	describe('Location Test for Json Response : GET /location/listing', function() {
 	    	
 		this.timeout(10000);
 	    	
 	    	var getRequest = validListingRequest();
 	    	
-	    	it('Should return ' + getRequest.responseAssert + ' and return some services', function(done) {
+	    	it('Should return ' + getRequest.responseAssert + ' and return some locations', function(done) {
 	    		console.log("\n************************** test 1 smoke test to check that api works the following deployment **********************");
 	    		
 	    	    var options = {
@@ -70,12 +70,12 @@ describe('Registry API ',function() {
                    console.log("response body is : \n", body);
                    var jsonResponseBody = JSON.parse(body);
                    console.log(jsonResponseBody["location"]);
-                   console.log(jsonResponseBody.registry.listing[1].name);
+                   console.log(jsonResponseBody.location.listing[1].name);
                    assert.equal(getRequest.responseCode, response.statusCode );
                    assert.property(jsonResponseBody, 'location');
-                   assert.equal(jsonResponseBody.registry.listing[0].name, 'test-service1');
-                   assert.equal(jsonResponseBody.registry.listing[1].name, 'test-service2');
-                   assert.equal(jsonResponseBody.registry.listing[2].name, 'test-service3');
+                   assert.equal(jsonResponseBody.location.listing[0].name, 'test-service1');
+                   assert.equal(jsonResponseBody.location.listing[1].name, 'test-service2');
+                   assert.equal(jsonResponseBody.location.listing[2].name, 'test-service3');
                    done();
 	               console.log("\n************************** test 1 end **********************");
     	        })   	

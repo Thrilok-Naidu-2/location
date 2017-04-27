@@ -21,6 +21,7 @@ hs_err_pid*
 /node_modules/*
 /aml/target/*
 /aml/apiproxy/resources/node/node_modules/*
+/aml/node_modules/*
 npm-debug.log
 /keyrings/live/pubring.gpg~
 /keyrings/live/pubring.kbx~
