@@ -8,8 +8,8 @@
                     <xs:complexType>
                         <xs:sequence>
                             <xs:element name="locationId" type="xs:string" minOccurs="1"/>
-                            <xs:element name="site" type="xs:string" minOccurs="1"/>
-                            <xs:element name="storeTypeCode" type="xs:string" minOccurs="1"/>
+                            <xs:element name="name" type="xs:string" minOccurs="1"/>
+                            <xs:element name="description" type="xs:string" minOccurs="1"/>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>

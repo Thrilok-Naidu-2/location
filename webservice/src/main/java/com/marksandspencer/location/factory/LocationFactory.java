@@ -1,8 +1,8 @@
 package com.marksandspencer.location.factory;
 
+
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationForm;
-import com.marksandspencer.location.domain.LocationList;
 import com.marksandspencer.location.domain.LocationListing;
 import org.apache.commons.lang3.StringUtils;
 
@@ -11,9 +11,17 @@ import java.util.UUID;
 
 public class LocationFactory {
 
+    private static final String WAREHOUSE = "Warehouse";
+
+    private static final String LONDON = "London";
+
+    private static final String DEPOT = "Depot";
+
+    private static final String ACTIVE = "Active";
+
     /**
      * Create a mock list of locations.
-     * @return {@link LocationList}
+     * @return {@link LocationListing}
      */
     public static ArrayList<LocationListing> getLocationList() {
 
@@ -21,8 +29,8 @@ public class LocationFactory {
 
         final LocationListing list_one = new LocationListing();
         list_one.setLocationId("1234");
-        list_one.setSite("Donnington");
-        list_one.setStoreTypeCode("Store - food");
+        list_one.setName("Donnington");
+        list_one.setDescription("Store - food");
         listing.add(list_one);
         return listing;
     }
@@ -34,10 +42,27 @@ public class LocationFactory {
 	public static Location getLocation() {
 		final Location service = new Location();
 		service.setLocationId("178945");
-		service.setSite("Donnington");
-        service.setStoreTypeCode("Food - Hall");
+		service.setLocationName("Donnington");
+        service.setLocationCategory("Food - Hall");
+        service.setLocationClass(DEPOT);
+        service.setLocationStatus(ACTIVE);
 		return service;
 	}
+
+    /**
+     * The fields of Location for Listing with mock data added.
+     * @return {@link Location}
+     */
+    public static Location getLocationForListing() {
+        final Location service = new Location();
+        service.setLocationId("178945");
+        service.setLocationName("Donnington");
+        service.setLocationCategory("Food - Hall");
+        service.setLocationClass(DEPOT);
+        service.setLocationStatus(ACTIVE);
+        service.setLocationDescription(LONDON);
+        return service;
+    }
 
     /**
      * Create {@link Location} with a default setup.
@@ -51,13 +76,12 @@ public class LocationFactory {
 		} else {
 			location.setLocationId(("ID : " + UUID.randomUUID()));
 		}
-        location.setSite(locationForm.getSite());
-        location.setStoreTypeCode(locationForm.getStoreTypeCode());
-
-		location.setAreaDesc("Warehouse");
-		location.setDivisionId("Div-1");
-		location.setCustOrderCollectionType("CollectionPoint");
-		location.setChannelCode("Code - 0909");
+        location.setLocationName(locationForm.getName());
+        location.setLocationDescription(locationForm.getDescription());
+		location.setLocationCategory(WAREHOUSE);
+		location.setCurrencyCode("EUR");
+		location.setLocationClass(DEPOT);
+		location.setLocationStatus(ACTIVE);
 		return location;
 	}
 
@@ -66,31 +90,46 @@ public class LocationFactory {
      * @return ArrayList<>{@link Location}
      */
     public static ArrayList<Location> getLocations() {
-
         final ArrayList<Location> locations = new ArrayList<>();
 
         final Location location = new Location();
-        location.setLocationId("278945");
-        location.setSite("Donnington");
-        location.setStoreTypeCode("Food - Hall");
+        location.setLocationName("Oxford Street");
+        location.setLocationId("378945");
+        location.setLocationDescription(LONDON);
+        location.setLocationCategory(WAREHOUSE);
+        location.setCurrencyCode("EUR");
+        location.setLocationClass(DEPOT);
+        location.setLocationStatus(ACTIVE);
         locations.add(location);
 
         final Location location_1 = new Location();
-        location_1.setLocationId("378945");
-        location_1.setSite("Oxford Street");
-        location_1.setStoreTypeCode("Main - Store");
+        location_1.setLocationName("Brent Cross");
+        location_1.setLocationId("17281945");
+        location_1.setLocationDescription(LONDON);
+        location_1.setLocationCategory(WAREHOUSE);
+        location_1.setCurrencyCode("Sterling");
+        location_1.setLocationClass(DEPOT);
+        location_1.setLocationStatus(ACTIVE);
 		locations.add(location_1);
 
         final Location location_2 = new Location();
-        location_2.setLocationId("478945");
-        location_2.setSite("Marble Arch");
-        location_2.setStoreTypeCode("Main - Store");
+        location_2.setLocationName("Marble Arch");
+        location_2.setLocationId("198099");
+        location_2.setLocationDescription(LONDON);
+        location_2.setLocationCategory(WAREHOUSE);
+        location_2.setCurrencyCode("Rupee");
+        location_2.setLocationClass(DEPOT);
+        location_2.setLocationStatus(ACTIVE);
 		locations.add(location_2);
 
         final Location location_3 = new Location();
-        location_3.setLocationId("578945");
-        location_3.setSite("MSQ");
-        location_3.setStoreTypeCode("HQ");
+        location_3.setLocationName("Donnington");
+        location_3.setLocationId("1980999989");
+        location_3.setLocationDescription(LONDON);
+        location_3.setLocationCategory(WAREHOUSE);
+        location_3.setCurrencyCode("Dollar");
+        location_3.setLocationClass(DEPOT);
+        location_3.setLocationStatus(ACTIVE);
 		locations.add(location_3);
 
         return locations;

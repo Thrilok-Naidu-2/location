@@ -1,0 +1,129 @@
+#%RAML 1.0
+title: location-service
+version: v1
+baseUri: http://api.marksandspencer.com/api/locations/{apiversion}
+#baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/location/{apiversion}
+description: This is the parent resource for all enterprise services on the location
+baseUriParameters:
+ apiversion:
+   displayName: ApiVersion
+   type: string
+   enum: [ "1" ]
+mediaType: application/json
+securitySchemes:
+  basic:
+    description: |
+      This API supports Basic Authentication.
+    type: Basic Authentication
+securedBy: [basic]
+schemas: 
+  common-error-response-json: !include common-error-response.schema.json
+  common-error-response-xml: !include common-error-response.schema.xsd
+documentation:
+  - title: Home
+    content: This is the **location service Frontend RESTful web service API**.
+resourceTypes: 
+  general-types: !include header-resourcetypes-trait.yaml
+traits: !include common-traits.yaml
+/listing:
+  description: listing of locations
+  type: general-types
+  get:
+    description: This will return a collection list of all the locations and the hypermedia
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include get-locations-schema.json
+            example: !include get-locations-200.example.json
+          application/xml:
+            schema: !include get-locations-schema.xsd
+            example: !include get-locations-200.example.xml
+/{locationId}:
+  description: Interact with a specific location
+  type: general-types
+  displayName: Location details
+  uriParameters: 
+    locationId: 
+      displayName: locationId
+      description: unique ID of the location
+      example: "1234"
+      required: true
+  get:
+    displayName: Get Location
+    description: This will return an object of the location details and the hypermedia
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include get-locations-locationId.schema.json
+            example: !include get-locations-locationId-200.example.json
+          application/xml:
+            schema: !include get-locations-locationId.schema.xsd
+            example: !include get-locations-locationId-200.example.xml
+  put:
+    description: This will create a new location entry
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    body:
+      application/json:
+        schema: !include put-locations-locationId.schema.json
+        example: !include put-locations-locationId-200.example.json
+      application/xml:
+        schema: !include put-locations-locationId.schema.xsd
+        example: !include put-locations-locationId-200.example.xml
+    responses:
+      201:
+        description: Successful creation of location
+        body: 
+          application/json:
+            schema: common-error-response-json
+            example: |
+              { "message":"Successfully added location"}
+          application/xml:
+            schema: common-error-response-xml
+            example: |
+              <message>Successfully added location</message>
+  post:
+    description: This will updateLocation an existing location entry
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    body:
+      application/json:
+        schema: !include post-locations-locationId.schema.json
+        example: !include post-locations-locationId-200.example.json
+      application/xml:
+        schema: !include post-locations-locationId.schema.xsd
+        example: !include post-locations-locationId-200.example.xml
+    responses:
+      200:
+        description: Successful edit of location
+        body: 
+          application/json:
+            schema: common-error-response-json
+            example: |
+              { "message":"Successfully edited location"}
+          application/xml:
+            schema: common-error-response-xml
+            example: |
+              <message>Successfully edited location</message>
+  delete:
+    description: This will delete the given location
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    responses:
+      200:
+        description: Successful deletion of location
+        body: 
+          application/json:
+            schema: common-error-response-json
+            example: |
+              { "message":"Successfully deleted location"}
+          application/xml:
+            schema: common-error-response-xml
+            example: |
+              <message>Successfully deleted location</message>

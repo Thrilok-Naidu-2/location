@@ -135,8 +135,6 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void postLocationSuccess() {
-		final String mockedPostcode = "MOCKED";
-
 		given().config(relaxedValidationConfig).body(testService).contentType(ContentType.JSON)
 				.when().post(path + V1 + testService.getLocationId())
 				.then().assertThat().statusCode(HttpStatus.SC_OK);
