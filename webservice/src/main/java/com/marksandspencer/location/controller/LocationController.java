@@ -60,25 +60,25 @@ public class LocationController {
 	}
 
     /**
-     * Find the {@link Location} based on locationId AND site criteria.
+     * Find the {@link Location} based on locationId AND locationName criteria.
      * @param locationId is the location's Id.
-     * @param site is the site name.
+     * @param locationName is the location name.
      * @return {@link Location}
      */
-    @RequestMapping(value = "/v1/idAndSite/{locationId}/{site}", method = RequestMethod.GET)
-    public ResponseEntity<Location> getLocationByLocationIdAndSite(@PathVariable final String locationId, @PathVariable final String site) {
-        return new ResponseEntity<>(locationService.findByLocationIdAndSite(locationId, site), HttpStatus.OK);
+    @RequestMapping(value = "/v1/idAndName/{locationId}/{locationName}", method = RequestMethod.GET)
+    public ResponseEntity<Location> getLocationByLocationIdAndSite(@PathVariable final String locationId, @PathVariable final String locationName) {
+        return new ResponseEntity<>(locationService.findByLocationIdAndLocationName(locationId, locationName), HttpStatus.OK);
     }
 
     /**
-     * Find the {@link Location} based on locationId OR site criteria.
+     * Find the {@link Location} based on locationId OR locationName criteria.
      * @param locationId is the location's Id.
-     * @param site is the site name.
+     * @param locationName is the location name.
      * @return {@link Location}
      */
-    @RequestMapping(value = "/v1/idOrSite/{locationId}/{site}", method = RequestMethod.GET)
-    public ResponseEntity<Location> getLocationByLocationIdOrSite(@PathVariable final String locationId, @PathVariable final String site) {
-        return new ResponseEntity<>(locationService.findByLocationIdOrSite(locationId, site), HttpStatus.OK);
+    @RequestMapping(value = "/v1/idOrName/{locationId}/{locationName}", method = RequestMethod.GET)
+    public ResponseEntity<Location> getLocationByLocationIdOrSite(@PathVariable final String locationId, @PathVariable final String locationName) {
+        return new ResponseEntity<>(locationService.findByLocationIdOrLocationName(locationId, locationName), HttpStatus.OK);
     }
 
 	/**

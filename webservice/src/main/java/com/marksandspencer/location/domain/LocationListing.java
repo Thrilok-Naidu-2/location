@@ -7,19 +7,16 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 
 import javax.xml.bind.annotation.XmlType;
 
-/**
- * This class creates the location summary objects to go into the locations list.
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
 		"locationId",
-		"site",
-		"storeTypeCode"
+		"name",
+		"description"
 		})
 @XmlType(propOrder = {
 		"locationId",
-		"site",
-		"storeTypeCode"
+		"name",
+		"description"
 		})
 @JsonRootName(value = "listing")
 public class LocationListing {
@@ -28,43 +25,43 @@ public class LocationListing {
 	private String locationId;
 
 	@JsonProperty
-	private String site;
+	private String name;
 
 	@JsonProperty
-	private String storeTypeCode;
+	private String description;
 
 	public LocationListing() {
 	}
 
-	public LocationListing(final String locationId, final String site, final String storeTypeCode) {
-		this.locationId = locationId;
-		this.site = site;
-		this.storeTypeCode = storeTypeCode;
-	}
+    public LocationListing(final String locationId, final String name, final String description) {
+        this.locationId = locationId;
+        this.name = name;
+        this.description = description;
+    }
 
-	public String getLocationId() {
-		return locationId;
-	}
+    public String getLocationId() {
+        return locationId;
+    }
 
-	public void setLocationId(final String locationId) {
-		this.locationId = locationId;
-	}
+    public void setLocationId(final String locationId) {
+        this.locationId = locationId;
+    }
 
-	public String getSite() {
-		return site;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public void setSite(final String site) {
-		this.site = site;
-	}
+    public void setName(final String name) {
+        this.name = name;
+    }
 
-	public String getStoreTypeCode() {
-		return storeTypeCode;
-	}
+    public String getDescription() {
+        return description;
+    }
 
-	public void setStoreTypeCode(final String storeTypeCode) {
-		this.storeTypeCode = storeTypeCode;
-	}
+    public void setDescription(final String description) {
+        this.description = description;
+    }
 
     @Override
     public boolean equals(final Object o) {
@@ -74,21 +71,23 @@ public class LocationListing {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
+
         final LocationListing that = (LocationListing) o;
-        if (locationId != null ? !locationId.equals(that.locationId) : that.locationId != null) {
+
+        if (getLocationId() != null ? !getLocationId().equals(that.getLocationId()) : that.getLocationId() != null) {
             return false;
         }
-        if (site != null ? !site.equals(that.site) : that.site != null) {
+        if (getName() != null ? !getName().equals(that.getName()) : that.getName() != null) {
             return false;
         }
-        return storeTypeCode != null ? storeTypeCode.equals(that.storeTypeCode) : that.storeTypeCode == null;
+        return getDescription() != null ? getDescription().equals(that.getDescription()) : that.getDescription() == null;
     }
 
     @Override
     public int hashCode() {
-        int result = locationId != null ? locationId.hashCode() : 0;
-        result = 31 * result + (site != null ? site.hashCode() : 0);
-        result = 31 * result + (storeTypeCode != null ? storeTypeCode.hashCode() : 0);
+        int result = getLocationId() != null ? getLocationId().hashCode() : 0;
+        result = 31 * result + (getName() != null ? getName().hashCode() : 0);
+        result = 31 * result + (getDescription() != null ? getDescription().hashCode() : 0);
         return result;
     }
 
@@ -96,8 +95,8 @@ public class LocationListing {
     public String toString() {
         return "LocationListing{"
                 + "locationId='" + locationId + '\''
-                + ", site='" + site + '\''
-                + ", storeTypeCode='" + storeTypeCode + '\''
+                + ", name='" + name + '\''
+                + ", description='" + description + '\''
                 + '}';
     }
 }

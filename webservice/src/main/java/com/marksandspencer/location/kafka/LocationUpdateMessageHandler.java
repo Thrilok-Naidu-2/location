@@ -45,7 +45,6 @@ public class LocationUpdateMessageHandler {
 
     public static final String version = "v1/";
 
-
     @Autowired
     private ServerInfo serverInfo;
 

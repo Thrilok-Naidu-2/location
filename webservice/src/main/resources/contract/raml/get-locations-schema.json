@@ -13,17 +13,17 @@
               "locationId": {
                 "type": "string"
               },
-              "site": {
+              "name": {
                 "type": "string"
               },
-              "storeTypeCode": {
+              "category": {
                 "type": "string"
               }
             },
             "required": [
               "locationId",
-              "site",
-              "storeTypeCode"
+              "name",
+              "description"
             ]
           }
         }
