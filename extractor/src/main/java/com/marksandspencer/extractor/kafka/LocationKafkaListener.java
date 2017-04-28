@@ -1,11 +1,15 @@
-package com.marksandspencer.location.kafka;
+package com.marksandspencer.extractor.kafka;
 
+import com.marksandspencer.extractor.domain.kafka.SiteCdf;
+import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.handler.LocationUpdateMessageHandler;
+import com.marksandspencer.extractor.parser.I005Parser;
+import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
-import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.service.LocationService;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
+
 import java.util.concurrent.CountDownLatch;
 
 /**
@@ -13,10 +17,13 @@ import java.util.concurrent.CountDownLatch;
  */
 public class LocationKafkaListener {
     @Autowired
-    private LocationService locationService;
+    private LocationRepository locationRepository;
 
     @Autowired
     private LocationUpdateMessageHandler locationUpdateHandler;
+
+    @Autowired
+    private I005Parser i005Parser;
 
     public CountDownLatch getLatch() {
         return latch;
@@ -30,19 +37,14 @@ public class LocationKafkaListener {
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
-        final Location location = (Location) FileUtils.convertXmlToObject((String) record.value(), Location.class);
-        final Location existingLocation = locationService.getLocationById(location.getLocationId());
+        final SiteCdf siteCdf = (SiteCdf) FileUtils.convertXmlStringToObject((String) record.value(), SiteCdf.class);
+        final Location location = i005Parser.parse(siteCdf);
+        final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
         if (existingLocation != null) {
             locationUpdateHandler.processMessage(location , existingLocation);
         } else {
-            locationService.addLocation(location);
+            locationRepository.save(location);
         }
-
         latch.countDown();
     }
-
-
-
-
-
 }

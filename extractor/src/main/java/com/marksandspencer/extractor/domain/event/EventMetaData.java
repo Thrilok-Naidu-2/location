@@ -1,4 +1,4 @@
-package com.marksandspencer.location.domain;
+package com.marksandspencer.extractor.domain.event;
 
 import com.fasterxml.jackson.annotation.JsonClassDescription;
 import com.fasterxml.jackson.annotation.JsonProperty;
