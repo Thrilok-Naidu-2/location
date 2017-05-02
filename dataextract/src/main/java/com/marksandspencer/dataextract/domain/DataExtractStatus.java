@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.domain;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.time.Instant;
 import java.util.Date;
 
 /**
@@ -12,7 +13,7 @@ import java.util.Date;
 @Document(collection = "DataExtractStatus")
 public class DataExtractStatus {
 
-    public DataExtractStatus(String extractName, Date extractTime, String extractStatus){
+    public DataExtractStatus(String extractName, Instant extractTime, String extractStatus){
         this.extractName = extractName;
         this.extractTime = extractTime;
         this.extractStatus = extractStatus;
@@ -23,7 +24,7 @@ public class DataExtractStatus {
 
     private String extractName;
 
-    private Date extractTime;
+    private Instant extractTime;
 
     private String extractStatus;
 
@@ -39,7 +40,7 @@ public class DataExtractStatus {
         return extractName;
     }
 
-    public Date getExtractTime() {
+    public Instant getExtractTime() {
         return extractTime;
     }
 
@@ -51,7 +52,7 @@ public class DataExtractStatus {
         this.extractName = extractName;
     }
 
-    public void setExtractTime(Date extractTime) {
+    public void setExtractTime(Instant extractTime) {
         this.extractTime = extractTime;
     }
 

@@ -13,8 +13,10 @@ import java.util.concurrent.Future;
 
 public interface DataExtractService {
 
-    Future<String> extractData() throws IOException, NoExtractCreatedException;
+    Future<String> extractData();
 
     boolean isDataExtractionRunning();
+
+    boolean getLatestExtract();
 
 }
