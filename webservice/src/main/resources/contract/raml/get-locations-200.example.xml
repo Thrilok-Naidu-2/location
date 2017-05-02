@@ -2,12 +2,12 @@
 <locations>
 	<listing>
 		<locationId>1234</locationId>
-		<site>Marble Arch</site>
-		<storeTypeCode>Store</storeTypeCode>
+		<name>Marble Arch</name>
+		<description>Store</description>
 	</listing>
 	<listing>
 		<locationId>7845</locationId>
-		<site>Bradford NDC</site>
-		<storeTypeCode>Depot</storeTypeCode>
+		<name>Bradford NDC</name>
+		<description>Depot</description>
 	</listing>
 </locations>
