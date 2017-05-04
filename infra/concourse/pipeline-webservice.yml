@@ -125,6 +125,18 @@ resources:
       paths:
         - soapui/build.gradle
 
+  - name: jmeter-dependencies-cache
+    type: gradle-cache
+    source:
+      <<: *spring-repo-source
+      paths:
+        - jmeter/build.gradle
+
+  - name: my-timer
+    type: time
+    source:
+      interval: 30m
+
   - name: metadata
     type: build-metadata
 
@@ -929,3 +941,81 @@ jobs:
               JIRA_PWD: {{JIRA_PWD}}
               JIRA_URL: {{JIRA_URL}}
               ID_PATH: JIRA_ID.txt
+
+# jmeter tests
+  - name: jmeter-benchmark
+    plan:
+      - get: my-timer
+        trigger: true
+      - get: git-repo
+      - get: jmeter-dependencies-cache
+      - get: docker-java-builder
+      - task: decrypt-files
+        image: docker-java-builder
+        file: git-repo/infra/concourse/decrypt-files.yml
+        params:
+          GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+      - task: jmeter-test # this task is basically the same as the check task above
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source: {repository: java, tag: '8u111-jdk'}
+          inputs:
+            - name: git-repo-prepared
+            - name: jmeter-dependencies-cache
+          params:
+            GRADLE_USER_HOME: ../jmeter-dependencies-cache/.gradle
+          run:
+            dir: git-repo-prepared/jmeter
+            path: sh
+            args:
+            - -c
+            - |
+              ../gradlew jmRun -Phostn=api-dev.marksandspencer.com --info
+              cd ../..
+              cp -a git-repo-prepared/jmeter/. git-repo-prepared-jmeter-raw/jmeter/
+          outputs:
+            - name: git-repo-prepared-jmeter-raw
+        on_failure:
+          do:
+          - put: slack-alert
+            params:
+              silent: true
+              text: Benchmark Test Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+              username: mf
+              icon_emoji: ":facepalm:"
+          - put: teams-alert
+            params:
+              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+              text: Benchmark Test Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+        ensure:
+          try:
+            do:
+            - task: upload-test-reports
+              config:
+                platform: linux
+                image_resource:
+                  type: docker-image
+                  source:
+                    repository: >-
+                             registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                    username: {{DOCKER_REGISTRY_USERNAME}}
+                    password: {{DOCKER_REGISTRY_PASSWORD}}
+                    tag: 1.0.37
+                inputs:
+                  - name: git-repo-prepared
+                  - name: git-repo-prepared-jmeter-raw
+                params:
+                  REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
+                  TEST_NAME_OUT: jt
+                  SERVICE_NAME: {{RELEASE_NAME}}
+                run:
+                  path: sh
+                  args:
+                  - -c
+                  - |
+                    cd git-repo-prepared-jmeter-raw/jmeter
+                    ../../git-repo-prepared/gradlew jmReport -Phostn=location-service.devk8s.mnsdigital.io --info
+                    cd ..
+                    sh ../git-repo-prepared/scripts/upload-jmeter-report-files.sh
