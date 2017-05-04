@@ -91,7 +91,7 @@ public class ExceptionControllerTest {
                 .then()
                 .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
                 .body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"))
-                .header("Allow", allOf(containsString("POST"), containsString("DELETE"), containsString("PUT"), containsString("GET")));
+                .header("Allow", allOf(containsString("POST"), containsString("GET")));
     }
 
     @Test
@@ -100,7 +100,7 @@ public class ExceptionControllerTest {
                 .then()
                 .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
                 .body(matchesXsdInClasspath("contract/raml/common-error-response.schema.xsd"))
-                .header("Allow", allOf(containsString("POST"), containsString("DELETE"), containsString("PUT"), containsString("GET")));
+                .header("Allow", allOf(containsString("POST"), containsString("GET")));
     }
 
 }
