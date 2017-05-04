@@ -6,18 +6,6 @@ resource_types:
       repository: cfcommunity/slack-notification-resource
       tag: 'v1.0.1'
 
-  - name: pull-request
-    type: docker-image
-    source:
-      repository: jtarchie/pr
-      tag: 'v20'
-
-  - name: pull-request-test
-    type: docker-image
-    source:
-      repository: jtarchie/pr
-      tag: test
-
   - name: teams-notification
     type: docker-image
     source:
@@ -35,25 +23,6 @@ resources:
       password: {{DOCKER_REGISTRY_PASSWORD}}
       tag: 1.0.37
 
-
-  - name: pull-request
-    type: pull-request
-    source: &git-repo-source
-      access_token: {{GIT_ACCESS_TOKEN}}
-      private_key: {{GIT_PRIVATE_KEY}}
-      repo: {{GIT_PROJECT}}
-      uri: {{GIT_REPO}}
-      base: {{GIT_BRANCH}}
-
-  - name: merge-pull-requests
-    type: pull-request-test
-    source:
-      access_token: {{GIT_ACCESS_TOKEN}}
-      private_key: {{GIT_PRIVATE_KEY}}
-      base: {{GIT_BRANCH}}
-      repo: {{GIT_PROJECT}}
-      uri: {{GIT_REPO}}
-
   - name: git-repo
     type: git
     source: &spring-repo-source # apply a YAML anchor so we can refer to this in the cache resource
@@ -61,7 +30,7 @@ resources:
       branch: {{GIT_BRANCH}}
       private_key: {{GIT_PRIVATE_KEY}}
       paths:
-        - location-service/flume/*.*
+        - flume/*.*
         - pr.md
 
   - name: slack-alert
@@ -181,29 +150,3 @@ jobs:
           params:
             title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - SUCCESS
             text: Success in deploying to kubernetes DEV cluster - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-        - task: add-jira-comment
-          config:
-            platform: linux
-            image_resource:
-              type: docker-image
-              source:
-                repository: >-
-                        registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
-                username: {{DOCKER_REGISTRY_USERNAME}}
-                password: {{DOCKER_REGISTRY_PASSWORD}}
-                tag: 1.0.37
-            inputs:
-            - name: git-repo-prepared
-            - name: metadata
-            run:
-              dir: git-repo-prepared
-              path: sh
-              args:
-                - -c
-                - |
-                  sh scripts/jira-add-comment.sh "Success in deploying to kubernetes DEV cluster - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
-            params:
-              JIRA_USER: {{JIRA_USER}}
-              JIRA_PWD: {{JIRA_PWD}}
-              JIRA_URL: {{JIRA_URL}}
-              ID_PATH: JIRA_ID.txt
