@@ -3,13 +3,13 @@
     "listing": [
       {
         "locationId": "1234",
-        "site": "Marble Arch",
-        "storeTypeCode": "Store"
+        "name": "Marble Arch",
+        "description": "Store"
       },
       {
         "locationId": "7845",
-        "site": "Bradford NDC",
-        "storeTypeCode": "Depot"
+        "name": "Bradford NDC",
+        "description": "Depot"
       }
     ]
   }

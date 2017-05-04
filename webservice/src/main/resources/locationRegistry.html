@@ -82,10 +82,10 @@
                     <strong>Location ID</strong>
                 </div>
                 <div class="rTableHead" align="center">
-                    <span style="font-weight: bold;">Site</span>
+                    <span style="font-weight: bold;">Location Name</span>
                 </div>
                 <div class="rTableHead" align="center">
-                    <span style="font-weight: bold;">Store Type Code</span>
+                    <span style="font-weight: bold;">Description</span>
                 </div>
                 <!--<div class="rTableHead">-->
                 <!--</div>-->
@@ -94,8 +94,8 @@
             </div>
             <div class="rTableRow1"  th:each="location : ${listing}">
                 <div class="rTableCell" th:text="${location.locationId}"></div>
-                <div class="rTableCell" align="center" th:text="${location.site}"></div>
-                <div class="rTableCell" align="center" th:text="${location.storeTypeCode}"></div>
+                <div class="rTableCell" align="center" th:text="${location.name}"></div>
+                <div class="rTableCell" align="center" th:text="${location.description}"></div>
                 <!--<div align="center" class="rTableCell">-->
                      <!--<button class="btn btn-large btn-success">Change</button>-->
                 <!--</div>-->
@@ -115,8 +115,8 @@
                 <form th:action="@{/save}" th:object="${location}" method="post">
                     <div align="center" class="rTableCell1">
                         LocationId: <input type="text" th:field="*{locationId}" th:maxlength="25"/>
-                        Site: <input pattern=".{3,50}" type="text" th:field="*{site}"/>
-                        Store Type Code: <input pattern=".{3,150}"  type="text" th:field="*{storeTypeCode}"/>
+                        Name: <input pattern=".{3,50}" type="text" th:field="*{name}"/>
+                        Description: <input pattern=".{3,150}"  type="text" th:field="*{description}"/>
                         <button class="btn btn-large btn-success">Add Location</button>
                     </div>
                 </form>

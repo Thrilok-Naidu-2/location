@@ -29,22 +29,24 @@ public class LocationServiceTest {
 	
     private static final String LOCATION_ID = "178945";
 
-    private static final String SITE = "Donnington";
+    private static final String NAME = "Donnington";
 
-    private static final String STORETYPECODE = "Food - Hall";
+    private static final String DESCRIPTION = "London";
+
+    private static final String CATEGORY = "Food - Hall";
 
 	@Test
 	public void shouldGetLocationListing() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findAll()).thenReturn(Collections.singletonList(LocationFactory.getLocation()));
+		when(locationRepository.findAll()).thenReturn(Collections.singletonList(LocationFactory.getLocationForListing()));
 
 		final ArrayList<LocationListing> listing = locationService.getLocationListing(null, "", "");
 
 		assertThat(listing.size(), is(1));
 		assertThat(listing.get(0).getLocationId(), is(LOCATION_ID));
-		assertThat(listing.get(0).getSite(), is(SITE));
-		assertThat(listing.get(0).getStoreTypeCode(), is(STORETYPECODE));
+		assertThat(listing.get(0).getName(), is(NAME));
+		assertThat(listing.get(0).getDescription(), is(DESCRIPTION));
 	}
 
 	@Test
@@ -57,8 +59,8 @@ public class LocationServiceTest {
 
 		assertNotNull(location);
         assertThat(location.getLocationId(), is(LOCATION_ID));
-        assertThat(location.getSite(), is(SITE));
-        assertThat(location.getStoreTypeCode(), is(STORETYPECODE));
+        assertThat(location.getLocationName(), is(NAME));
+        assertThat(location.getLocationCategory(), is(CATEGORY));
     }
 
 	@Test
@@ -71,8 +73,8 @@ public class LocationServiceTest {
 
         assertNotNull(location);
         assertThat(location.getLocationId(), is(LOCATION_ID));
-        assertThat(location.getSite(), is(SITE));
-        assertThat(location.getStoreTypeCode(), is(STORETYPECODE));
+        assertThat(location.getLocationName(), is(NAME));
+        assertThat(location.getLocationCategory(), is(CATEGORY));
 	}
 
 	@Test
@@ -150,51 +152,51 @@ public class LocationServiceTest {
 	}
 
 	@Test
-	public void shouldGetLocationByLocationIdAndSite() {
+	public void shouldGetLocationByLocationIdAndLocationName() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        when(locationRepository.findLocationByLocationIdAndSite(LOCATION_ID, SITE)).thenReturn(LocationFactory.getLocation());
+        when(locationRepository.findLocationByLocationIdAndLocationName(LOCATION_ID, NAME)).thenReturn(LocationFactory.getLocation());
 
-        final Location location = locationService.findByLocationIdAndSite(LOCATION_ID, SITE);
+        final Location location = locationService.findByLocationIdAndLocationName(LOCATION_ID, NAME);
 
         assertNotNull(location);
         assertThat(location.getLocationId(), is(LOCATION_ID));
-        assertThat(location.getSite(), is(SITE));
-        assertThat(location.getStoreTypeCode(), is(STORETYPECODE));
+        assertThat(location.getLocationName(), is(NAME));
+        assertThat(location.getLocationCategory(), is(CATEGORY));
     }
 
     @Test
-    public void shouldGetLocationByLocationIdOrSite() {
+    public void shouldGetLocationByLocationIdOrLocationName() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        when(locationRepository.findByLocationIdOrSite(LOCATION_ID, SITE)).thenReturn(LocationFactory.getLocation());
+        when(locationRepository.findByLocationIdOrLocationName(LOCATION_ID, NAME)).thenReturn(LocationFactory.getLocation());
 
-        final Location location = locationService.findByLocationIdOrSite(LOCATION_ID, SITE);
+        final Location location = locationService.findByLocationIdOrLocationName(LOCATION_ID, NAME);
 
         assertNotNull(location);
         assertThat(location.getLocationId(), is(LOCATION_ID));
-        assertThat(location.getSite(), is(SITE));
-        assertThat(location.getStoreTypeCode(), is(STORETYPECODE));
+        assertThat(location.getLocationName(), is(NAME));
+        assertThat(location.getLocationCategory(), is(CATEGORY));
     }
 
     @Test
-    public void shouldGetLocationListingSortBySiteAsc() {
+    public void shouldGetLocationListingSortByLocationNameAsc() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        when(locationRepository.findAllByOrderBySiteAsc()).thenReturn(LocationFactory.getLocations());
+        when(locationRepository.findAllByOrderByLocationNameAsc()).thenReturn(LocationFactory.getLocations());
 
-        final ArrayList<LocationListing> locationListings = locationService.getLocationListing(null, "Site", "Asc");
+        final ArrayList<LocationListing> locationListings = locationService.getLocationListing(null, "LocationName", "Asc");
 
 		assertEquals(4, locationListings.size());
     }
 
     @Test
-    public void shouldGetLocationListingSortBySiteDsc() {
+    public void shouldGetLocationListingSortByLocationNameDsc() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        when(locationRepository.findAllByOrderBySiteDesc()).thenReturn(LocationFactory.getLocations());
+        when(locationRepository.findAllByOrderByLocationNameDesc()).thenReturn(LocationFactory.getLocations());
 
-        final ArrayList<LocationListing> locationListings = locationService.getLocationListing(null, "Site", "Desc");
+        final ArrayList<LocationListing> locationListings = locationService.getLocationListing(null, "LocationName", "Desc");
 
 		assertEquals(4, locationListings.size());
     }
@@ -226,23 +228,23 @@ public class LocationServiceTest {
 		final String regex = "[a-z]*";
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findBySiteMatchesRegexOrderBySiteAsc(regex)).thenReturn(LocationFactory.getLocations());
+		when(locationRepository.findByLocationNameMatchesRegexOrderByLocationNameAsc(regex)).thenReturn(LocationFactory.getLocations());
 		final ArrayList<LocationListing> locationListings = locationService.getLocationListing(regex, "", "");
-		Mockito.verify(locationRepository, times(1)).findBySiteMatchesRegexOrderBySiteAsc(regex);
+		Mockito.verify(locationRepository, times(1)).findByLocationNameMatchesRegexOrderByLocationNameAsc(regex);
 		assertEquals(4, locationListings.size());
 	}
 
 	@Test
-	public void shouldGetLocationListingSortedBySiteDescFromRegex() {
+	public void shouldGetLocationListingSortedByLocationNameDescFromRegex() {
 		final String regex = "[a-z]*";
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findBySiteMatchesRegexOrderBySiteAsc(regex)).thenReturn(LocationFactory.getLocations());
-		final ArrayList<LocationListing> locationListings = locationService.getLocationListing(regex, "Site", "Desc");
-		Mockito.verify(locationRepository, times(1)).findBySiteMatchesRegexOrderBySiteAsc(regex);
+		when(locationRepository.findByLocationNameMatchesRegexOrderByLocationNameAsc(regex)).thenReturn(LocationFactory.getLocations());
+		final ArrayList<LocationListing> locationListings = locationService.getLocationListing(regex, "LocationName", "Desc");
+		Mockito.verify(locationRepository, times(1)).findByLocationNameMatchesRegexOrderByLocationNameAsc(regex);
 		assertEquals(4, locationListings.size());
-		assertEquals("Oxford Street", locationListings.get(0).getSite());
-		assertEquals("Donnington", locationListings.get(3).getSite());
+		assertEquals("Oxford Street", locationListings.get(0).getName());
+		assertEquals("Brent Cross", locationListings.get(3).getName());
 	}
 
 	@Test
@@ -250,12 +252,12 @@ public class LocationServiceTest {
 		final String regex = "[a-z]*";
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findBySiteMatchesRegexOrderBySiteAsc(regex)).thenReturn(LocationFactory.getLocations());
+		when(locationRepository.findByLocationNameMatchesRegexOrderByLocationNameAsc(regex)).thenReturn(LocationFactory.getLocations());
 		final ArrayList<LocationListing> locationListings = locationService.getLocationListing(regex, "locationId", "Asc");
-		Mockito.verify(locationRepository, times(1)).findBySiteMatchesRegexOrderBySiteAsc(regex);
+		Mockito.verify(locationRepository, times(1)).findByLocationNameMatchesRegexOrderByLocationNameAsc(regex);
 		assertEquals(4, locationListings.size());
-		assertEquals("278945", locationListings.get(0).getLocationId());
-		assertEquals("578945", locationListings.get(3).getLocationId());
+		assertEquals("17281945", locationListings.get(0).getLocationId());
+		assertEquals("378945", locationListings.get(3).getLocationId());
 	}
 
 	@Test
@@ -263,11 +265,11 @@ public class LocationServiceTest {
 		final String regex = "[a-z]*";
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findBySiteMatchesRegexOrderBySiteAsc(regex)).thenReturn(LocationFactory.getLocations());
+		when(locationRepository.findByLocationNameMatchesRegexOrderByLocationNameAsc(regex)).thenReturn(LocationFactory.getLocations());
 		final ArrayList<LocationListing> locationListings = locationService.getLocationListing(regex, "locationId", "Desc");
-		Mockito.verify(locationRepository, times(1)).findBySiteMatchesRegexOrderBySiteAsc(regex);
+		Mockito.verify(locationRepository, times(1)).findByLocationNameMatchesRegexOrderByLocationNameAsc(regex);
 		assertEquals(4, locationListings.size());
-		assertEquals("578945", locationListings.get(0).getLocationId());
-		assertEquals("278945", locationListings.get(3).getLocationId());
+		assertEquals("378945", locationListings.get(0).getLocationId());
+		assertEquals("17281945", locationListings.get(3).getLocationId());
 	}
 }

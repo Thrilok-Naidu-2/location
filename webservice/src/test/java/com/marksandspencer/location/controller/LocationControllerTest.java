@@ -28,7 +28,7 @@ public class LocationControllerTest {
 
 	private final String mockedLocationId = "1234";
 
-	private final String site = "Donnington";
+	private final String locationName = "Donnington";
 
 	@Test
 	public void shouldGetRegistryListingForJson() {
@@ -194,42 +194,41 @@ public class LocationControllerTest {
 	}
 
     @Test
-    public void shouldGetServiceByLocationIdAndSiteForJson() {
+    public void shouldGetServiceByLocationIdAndLocationNameForJson() {
         final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-        when(locationService.findByLocationIdAndSite(mockedLocationId, site)).thenReturn(LocationFactory.getLocation());
+        when(locationService.findByLocationIdAndLocationName(mockedLocationId, locationName)).thenReturn(LocationFactory.getLocation());
 
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + "idAndSite/" + mockedLocationId + "/" + site).then().statusCode(200).assertThat()
+                .when().get(LOCATION_PATH + "idAndName/" + mockedLocationId + "/" + locationName).then().statusCode(200).assertThat()
                 .body(matchesJsonSchemaInClasspath("contract/raml/get-locations-locationId.schema.json"));
     }
 
     @Test
-    public void shouldGetServiceByLocationIdAndSiteForXml() {
+    public void shouldGetServiceByLocationIdAndNameForXml() {
         final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-        when(locationService.findByLocationIdAndSite(mockedLocationId, site)).thenReturn(LocationFactory.getLocation());
+        when(locationService.findByLocationIdAndLocationName(mockedLocationId, locationName)).thenReturn(LocationFactory.getLocation());
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + "idAndSite/" + mockedLocationId + "/" + site).then().statusCode(200).assertThat()
+                .when().get(LOCATION_PATH + "idAndName/" + mockedLocationId + "/" + locationName).then().statusCode(200).assertThat()
                 .body(matchesXsdInClasspath("contract/raml/get-locations-locationId.schema.xsd"));
     }
 
     @Test
-    public void shouldGetServiceByLocationIdOrSiteForJson() {
+    public void shouldGetServiceByLocationIdOrNameForJson() {
         final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-        when(locationService.findByLocationIdOrSite(mockedLocationId, site)).thenReturn(LocationFactory.getLocation());
-
+        when(locationService.findByLocationIdOrLocationName(mockedLocationId, locationName)).thenReturn(LocationFactory.getLocation());
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + "idOrSite/" + mockedLocationId + "/" + site).then().statusCode(200).assertThat()
+                .when().get(LOCATION_PATH + "idOrName/" + mockedLocationId + "/" + locationName).then().statusCode(200).assertThat()
                 .body(matchesJsonSchemaInClasspath("contract/raml/get-locations-locationId.schema.json"));
     }
 
     @Test
-    public void shouldGetServiceByLocationIdOrSiteForXml() {
+    public void shouldGetServiceByLocationIdOrLocatiooNameForXml() {
         final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-        when(locationService.findByLocationIdOrSite(mockedLocationId, site)).thenReturn(LocationFactory.getLocation());
+        when(locationService.findByLocationIdOrLocationName(mockedLocationId, locationName)).thenReturn(LocationFactory.getLocation());
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + "idOrSite/" + mockedLocationId + "/" + site).then().statusCode(200).assertThat()
+                .when().get(LOCATION_PATH + "idOrName/" + mockedLocationId + "/" + locationName).then().statusCode(200).assertThat()
                 .body(matchesXsdInClasspath("contract/raml/get-locations-locationId.schema.xsd"));
     }
 }

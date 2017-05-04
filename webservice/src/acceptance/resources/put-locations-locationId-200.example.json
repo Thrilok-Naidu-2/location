@@ -1,5 +1,5 @@
 {
-  "locationId": "1234",
-  "site": "Marble Arch",
-  "storeTypeCode": "Store"
+  "locationId" : "1234",
+  "locationName" : "Marble Arch",
+  "locationCategory" : "Store"
 }

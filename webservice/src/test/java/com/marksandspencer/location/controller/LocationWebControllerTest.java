@@ -59,8 +59,8 @@ public class LocationWebControllerTest {
 		final Location location = LocationFactory.createLocation(locationForm);
         given(locationServiceMock.addLocation(any())).willReturn(location);
         mockMvc.perform(post("/save/").param("locationId", locationForm.getLocationId())
-                .param("site", locationForm.getSite())
-                .param("storeTypeCode", locationForm.getStoreTypeCode()))
+                .param("name", locationForm.getName())
+                .param("description", locationForm.getDescription()))
                 .andExpect(status().is3xxRedirection());
         verify(locationServiceMock, atLeastOnce()).addLocation(any());
     }
@@ -75,8 +75,8 @@ public class LocationWebControllerTest {
 	private LocationForm getLocationForm() {
 		final LocationForm locationForm = new LocationForm();
 		locationForm.setLocationId("8A9B001");
-		locationForm.setSite("Donnington");
-		locationForm.setStoreTypeCode("Food - Hall");
+		locationForm.setName("Donnington");
+		locationForm.setDescription("Food - Hall");
 		return locationForm;
 	}
 }

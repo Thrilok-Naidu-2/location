@@ -1,5 +1,7 @@
 {
   "locationId" : "1234",
-  "site" : "Marble Arch",
-  "storeTypeCode" : "Store"
+  "locationName" : "Marble Arch",
+  "locationCategory" : "Store",
+  "locationClass" : "Depot",
+  "locationStatus" : "Active"
 }
