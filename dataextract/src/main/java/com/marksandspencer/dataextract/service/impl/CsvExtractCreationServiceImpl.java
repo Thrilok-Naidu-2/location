@@ -18,7 +18,7 @@ public class CsvExtractCreationServiceImpl implements CsvExtractCreationService 
 
     @Override
     public void createCsv(List<Location> location) throws IOException {
-        CsvMapper mapper = new CsvMapper();
+        CsvMapper mapper = createMapper();
         CsvSchema schema = mapper.schemaFor(Location.class);
         schema = schema.withColumnSeparator(',');
         schema = schema.withHeader();
@@ -30,5 +30,10 @@ public class CsvExtractCreationServiceImpl implements CsvExtractCreationService 
         BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(tempFileOutputStream, 1024);
         OutputStreamWriter writerOutputStream = new OutputStreamWriter(bufferedOutputStream, "UTF-8");
         myObjectWriter.writeValue(writerOutputStream, location);
+    }
+
+    public CsvMapper createMapper(){
+        CsvMapper csvMapper = new CsvMapper();
+        return csvMapper;
     }
 }

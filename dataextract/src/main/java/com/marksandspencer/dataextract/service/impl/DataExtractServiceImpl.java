@@ -105,7 +105,7 @@ public class DataExtractServiceImpl implements DataExtractService {
             dataExtractStatusRepository.save(extractStatus);
         }
     }
-    
+
     public boolean getLatestExtract() {
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
         Instant lastExtractDateTime = dataExtractStatus.getExtractTime();

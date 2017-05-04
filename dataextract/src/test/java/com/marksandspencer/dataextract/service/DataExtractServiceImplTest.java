@@ -1,10 +1,10 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
-import com.marksandspencer.dataextract.domain.Location;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.LocationRepository;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
+import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.InjectMocks;
@@ -14,8 +14,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+
 
 import static org.mockito.Mockito.*;
 
@@ -36,12 +37,11 @@ public class DataExtractServiceImplTest {
 
 
     @InjectMocks
-    private DataExtractServiceImpl mockDataExtractService;
+    private DataExtractServiceImpl dataExtractService;
 
-    private MockMvc mockMvc;
 
     @Mock
-    private CsvExtractCreationService csvExtractCreationService;
+    private CsvExtractCreationService mockCsvExtractCreationService;
 
     @Mock
     private CloudBlobService mockCloudBlobService;
@@ -49,17 +49,32 @@ public class DataExtractServiceImplTest {
     @Before
     public void setup(){
         MockitoAnnotations.initMocks(this);
-        this.mockMvc = MockMvcBuilders.standaloneSetup(mockDataExtractService).build();
     }
 
     @Test
     public void extractData() throws IOException {
         when(mockDataExtractRepository.findByExtractName("location")).thenReturn(mockDataExtractStatus);
-        mockDataExtractService.extractData();
+        dataExtractService.extractData();
         verify(mockDataExtractStatus,times(1)).setExtractStatus("started");
-        verify(csvExtractCreationService,times(1)).createCsv(anyList());
+        verify(mockCsvExtractCreationService,times(1)).createCsv(anyList());
         verify(mockDataExtractStatus,times(1)).setExtractStatus("completed");
         verify(mockDataExtractRepository,times(2)).save(mockDataExtractStatus);
         verify(mockCloudBlobService,times(1)).uploadDataExtract();
+    }
+
+    @Test
+    public void isExtractLatest() {
+        DataExtractStatus dataExtractStatus = new DataExtractStatus("location",Instant.now().minus(9,ChronoUnit.HOURS),"completed");
+        when(mockDataExtractRepository.findByExtractName("location")).thenReturn(dataExtractStatus);
+        boolean flag = dataExtractService.getLatestExtract();
+        Assert.assertTrue("Extract has expired",flag);
+    }
+
+    @Test
+    public void isExtractExpired() {
+        DataExtractStatus dataExtractStatus = new DataExtractStatus("location",Instant.now().minus(7,ChronoUnit.HOURS),"completed");
+        when(mockDataExtractRepository.findByExtractName("location")).thenReturn(dataExtractStatus);
+        boolean flag = dataExtractService.getLatestExtract();
+        Assert.assertFalse(flag);
     }
 }

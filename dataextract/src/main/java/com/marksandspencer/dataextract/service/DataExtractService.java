@@ -1,9 +1,11 @@
 package com.marksandspencer.dataextract.service;
 
 
+import com.marksandspencer.dataextract.domain.Location;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.concurrent.Future;
 
 /**
@@ -12,6 +14,8 @@ import java.util.concurrent.Future;
 
 
 public interface DataExtractService {
+
+    List<Location> getLocationListing();
 
     Future<String> extractData();
 

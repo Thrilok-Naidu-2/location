@@ -79,6 +79,10 @@ public class CloudBlobServiceImpl implements CloudBlobService {
         }
     }
 
+    public CloudBlobContainer getCloudBlobContainerForTest(){
+        return getCloudBlobContainer();
+    }
+
     private Date getExpiryDate() {
         Instant currentInstant = Instant.now().plus(10, ChronoUnit.HOURS);
         return Date.from(currentInstant);

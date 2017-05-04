@@ -14,7 +14,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import static org.junit.Assert.assertThat;
 import static org.mockito.Mockito.*;
 
 
@@ -39,7 +38,7 @@ public class DataExtractControllerTest {
     @Before
     public void setup(){
         MockitoAnnotations.initMocks(this);
-        this.mockMvc = MockMvcBuilders.standaloneSetup(mockDataExtractController).build();
+       this.mockMvc = MockMvcBuilders.standaloneSetup(mockDataExtractController).build();
     }
 
 
