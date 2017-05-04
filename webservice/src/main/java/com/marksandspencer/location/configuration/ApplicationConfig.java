@@ -27,7 +27,7 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 @Configuration
 @EnableWebMvc
 @EnableCaching
-@PropertySource(value = {"classpath:/location.properties", "classpath:/kafka.properties"}, ignoreResourceNotFound = true)
+@PropertySource(value = {"classpath:/location.properties"}, ignoreResourceNotFound = true)
 @Order(0)
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 

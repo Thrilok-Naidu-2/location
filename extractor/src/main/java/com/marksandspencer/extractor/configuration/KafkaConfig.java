@@ -1,6 +1,7 @@
-package com.marksandspencer.location.configuration;
+package com.marksandspencer.extractor.configuration;
 
-import com.marksandspencer.location.kafka.LocationKafkaListener;
+
+import com.marksandspencer.extractor.kafka.LocationKafkaListener;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Value;

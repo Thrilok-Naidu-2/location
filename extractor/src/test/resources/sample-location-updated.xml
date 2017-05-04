@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns0:MnSDocument xmlns:ns0="marksspencer.com/is/2009/schemas/envelope/">
+	<ns0:Payload>
+		<ns0:Site>
+			<IntlLocNo1>5012068</IntlLocNo1>
+			<IntLocNo2>00437</IntLocNo2>
+			<IntLocNoInd>6</IntLocNoInd>
+			<ClosingDate>99991231</ClosingDate>
+			<OpeningDate>19281128</OpeningDate>
+			<SiteCat>B</SiteCat>
+			<ns0:Contacts>
+				<SupplierName>LIVERPOOL_STREET22</SupplierName>
+			</ns0:Contacts>
+			<POS>
+				<POSOutProfile>Z002</POSOutProfile>
+				<POSInProfile>Z002</POSInProfile>
+				<POSCurrency>EUR</POSCurrency>
+				<AssortListProfile>Z002</AssortListProfile>
+			</POS>
+			<Layout>
+				<SalesArea>0</SalesArea>
+				<BlockingReason>01</BlockingReason>
+				<BlockFromDate>19880101</BlockFromDate>
+				<BlockToDate>99991231</BlockToDate>
+			</Layout>
+		</ns0:Site>
+	</ns0:Payload>
+</ns0:MnSDocument>
