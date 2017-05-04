@@ -80,7 +80,7 @@
         </Response>
     </PostFlow>
     <HTTPProxyConnection>
-        <BasePath>v1/registry/</BasePath>
+        <BasePath>v1/locations/</BasePath>
         <VirtualHost>secure</VirtualHost>
     </HTTPProxyConnection>
     <FaultRules>

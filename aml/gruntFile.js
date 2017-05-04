@@ -24,7 +24,7 @@ module.exports = function (grunt) {
             },
             sit1: {env: "sit1"},
             perf: {
-                env: "test",
+                env: "perf",
                 "xmlReplacements": amlGrunt.xmlReplacements(envConfiguration.targetEndpoint()[grunt.option("env")])
             },
             stage: {env: "stage"},

@@ -65,29 +65,6 @@ traits: !include common-traits.yaml
           application/xml:
             schema: !include get-locations-locationId.schema.xsd
             example: !include get-locations-locationId-200.example.xml
-  put:
-    description: This will create a new location entry
-    securedBy: basic
-    is: [with-common-error-responses-json,with-common-error-responses-xml]
-    body:
-      application/json:
-        schema: !include put-locations-locationId.schema.json
-        example: !include put-locations-locationId-200.example.json
-      application/xml:
-        schema: !include put-locations-locationId.schema.xsd
-        example: !include put-locations-locationId-200.example.xml
-    responses:
-      201:
-        description: Successful creation of location
-        body: 
-          application/json:
-            schema: common-error-response-json
-            example: |
-              { "message":"Successfully added location"}
-          application/xml:
-            schema: common-error-response-xml
-            example: |
-              <message>Successfully added location</message>
   post:
     description: This will updateLocation an existing location entry
     securedBy: basic
@@ -111,19 +88,3 @@ traits: !include common-traits.yaml
             schema: common-error-response-xml
             example: |
               <message>Successfully edited location</message>
-  delete:
-    description: This will delete the given location
-    securedBy: basic
-    is: [with-common-error-responses-json,with-common-error-responses-xml]
-    responses:
-      200:
-        description: Successful deletion of location
-        body: 
-          application/json:
-            schema: common-error-response-json
-            example: |
-              { "message":"Successfully deleted location"}
-          application/xml:
-            schema: common-error-response-xml
-            example: |
-              <message>Successfully deleted location</message>

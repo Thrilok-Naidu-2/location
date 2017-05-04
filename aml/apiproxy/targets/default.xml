@@ -13,6 +13,6 @@
     </PostFlow>
     <HTTPTargetConnection>
         <Properties/>
-        <URL>http://registry-service.k8s.mnsdigital.io/registry</URL>
+        <URL>http://location-service.k8s.mnsdigital.io/location</URL>
     </HTTPTargetConnection>
 </TargetEndpoint>

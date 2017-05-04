@@ -4,7 +4,7 @@ exports.targetEndpoint = function () {
         'dev': {
             "HTTPTargetConnection": {
                 "xpath": "//TargetEndpoint/HTTPTargetConnection/URL",
-                "value": "http://location-service.k8s.mnsdigital.io/api/location/v1",
+                "value": "http://location-service.devk8s.mnsdigital.io/api/locations/v1",
                 "files": {
                     "target/apiproxy/targets/default.xml": "apiproxy/targets/default.xml"
                 }
@@ -13,7 +13,7 @@ exports.targetEndpoint = function () {
         'test': {
             "HTTPTargetConnection": {
                 "xpath": "//TargetEndpoint/HTTPTargetConnection/URL",
-                "value": "http://location-service.k8s.mnsdigital.io/api/location/v1",
+                "value": "http://location-service.k8s.mnsdigital.io/api/locations/v1",
                 "files": {
                     "target/apiproxy/targets/default.xml": "apiproxy/targets/default.xml"
                 }
@@ -22,7 +22,7 @@ exports.targetEndpoint = function () {
         'stage': {
             "HTTPTargetConnection": {
                 "xpath": "//TargetEndpoint/HTTPTargetConnection/URL",
-                "value": "http://location-service.k8s.mnsdigital.io/api/location/v1",
+                "value": "http://location-service.k8s.mnsdigital.io/api/locations/v1",
                 "files": {
                     "target/apiproxy/targets/default.xml": "apiproxy/targets/default.xml"
                 }
@@ -31,7 +31,7 @@ exports.targetEndpoint = function () {
         'perf': {
             "HTTPTargetConnection": {
                 "xpath": "//TargetEndpoint/HTTPTargetConnection/URL",
-                "value": "http://location-service.k8s.mnsdigital.io/api/location/v1",
+                "value": "http://location-service.perfk8s.mnsdigital.io/api/locations/v1",
                 "files": {
                     "target/apiproxy/targets/default.xml": "apiproxy/targets/default.xml"
                 }
@@ -40,7 +40,7 @@ exports.targetEndpoint = function () {
         'preprod': {
             "HTTPTargetConnection": {
                 "xpath": "//TargetEndpoint/HTTPTargetConnection/URL",
-                "value": "http://location-service.k8s.mnsdigital.io/api/location/v1",
+                "value": "http://location-service.k8s.mnsdigital.io/api/locations/v1",
                 "files": {
                     "target/apiproxy/targets/default.xml": "apiproxy/targets/default.xml"
                 }
@@ -49,7 +49,7 @@ exports.targetEndpoint = function () {
         'prod': {
             "HTTPTargetConnection": {
                 "xpath": "//TargetEndpoint/HTTPTargetConnection/URL",
-                "value": "http://location-service.k8s.mnsdigital.io/api/location/v1",
+                "value": "http://location-service.k8s.mnsdigital.io/api/locations/v1",
                 "files": {
                     "target/apiproxy/targets/default.xml": "apiproxy/targets/default.xml"
                 }
