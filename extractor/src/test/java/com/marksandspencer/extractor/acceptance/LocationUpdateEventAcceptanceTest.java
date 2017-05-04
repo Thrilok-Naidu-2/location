@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.acceptance;
 
 
-import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.kafka.LocationKafkaListener;
 import com.marksandspencer.extractor.parser.I005Parser;
@@ -26,7 +25,10 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.anyString;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
@@ -106,8 +108,8 @@ public class LocationUpdateEventAcceptanceTest {
         template.send(topic, message);
     }
 
-    private Location getMockedLocation(){
-        Location location = new Location();
+    private Location getMockedLocation() {
+        final Location location = new Location();
         location.setLocationDescription("LIVERPOOL");
         location.setLocationId("5012068004376");
         location.setLocationName("LIVERPOOL");

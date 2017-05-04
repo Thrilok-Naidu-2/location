@@ -5,8 +5,12 @@ import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.kafka.LocationKafkaListener;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
-
-import org.junit.*;
+import org.junit.After;
+import org.junit.AfterClass;
+import org.junit.Before;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
+import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -70,7 +74,7 @@ public class KafkaIntegrationTest {
     }
 
     @Before
-    public void before(){
+    public void before() {
         locationId = retrieveLocationId();
     }
 
@@ -122,11 +126,11 @@ public class KafkaIntegrationTest {
         template.send(topic, message);
     }
 
-    private String retrieveLocationId(){
-        final StringBuilder builder = new StringBuilder().
-                append(siteCdf.getPayload().getSite().getIntlLocNo1() != null ? siteCdf.getPayload().getSite().getIntlLocNo1() : "").
-                append(siteCdf.getPayload().getSite().getIntLocNo2() != null ? siteCdf.getPayload().getSite().getIntLocNo2() : "").
-                append(siteCdf.getPayload().getSite().getIntLocNoInd() != null ? siteCdf.getPayload().getSite().getIntLocNoInd() : "");
+    private String retrieveLocationId() {
+        final StringBuilder builder = new StringBuilder()
+                .append(siteCdf.getPayload().getSite().getIntlLocNo1() != null ? siteCdf.getPayload().getSite().getIntlLocNo1() : "")
+                .append(siteCdf.getPayload().getSite().getIntLocNo2() != null ? siteCdf.getPayload().getSite().getIntLocNo2() : "")
+                .append(siteCdf.getPayload().getSite().getIntLocNoInd() != null ? siteCdf.getPayload().getSite().getIntLocNoInd() : "");
         return  builder.toString();
     }
 }
