@@ -1,7 +1,5 @@
 package com.marksandspencer.extractor;
 
-
-
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.event.LocationUpdateEvent;
 import com.marksandspencer.extractor.factory.LocationFactory;

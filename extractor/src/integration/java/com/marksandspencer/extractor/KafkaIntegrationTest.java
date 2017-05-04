@@ -1,13 +1,13 @@
-package com.marksandspencer.extractor.acceptance;
+package com.marksandspencer.extractor;
 
-
+import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.kafka.LocationKafkaListener;
-import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
-import com.marksandspencer.location.service.EventHubService;
+import org.junit.After;
 import org.junit.AfterClass;
+import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -15,39 +15,30 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import javax.annotation.Resource;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import static org.mockito.Mockito.anyString;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
- * Created by c2072347 on 20/04/2017.
+ * Tests for the entire messaging pipeline, following a message from MQ to Kafka to MongoDB.
  */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-public class LocationUpdateEventAcceptanceTest {
+public class KafkaIntegrationTest {
+    @Resource
+    private LocationRepository locationRepository;
+
     @Autowired
     private LocationKafkaListener listener;
-
-    @Autowired
-    private I005Parser i005Parser;
-
-    @MockBean(name = "eventHubService")
-    EventHubService eventHubService;
-
-    @MockBean(name = "locationRepository")
-    LocationRepository locationRepository;
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -58,15 +49,19 @@ public class LocationUpdateEventAcceptanceTest {
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
-    private static KafkaTemplate<Location, String> template;
-
     private final String locationFileName = "sample-location.xml";
 
     private final String updatedLocationFileName = "sample-location-updated.xml";
 
+    private final SiteCdf siteCdf = (SiteCdf) FileUtils.convertXmlFileToObject(locationFileName, SiteCdf.class);
+
     private final String locationMessage = FileUtils.readFile(locationFileName);
 
-    private final String mockedLocationId = getMockedLocation().getLocationId();
+    private final String updatedLocationMessage = FileUtils.readFile(updatedLocationFileName);
+
+    private static KafkaTemplate<Location, String> template;
+
+    private static String locationId;
 
     private boolean slept = false;
 
@@ -78,21 +73,40 @@ public class LocationUpdateEventAcceptanceTest {
         template = new KafkaTemplate<>(pf);
     }
 
-    @Test
-    public void processKafkaMessageForNewProductShouldNotEmitEvents() throws Exception {
-        when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(null);
-        putMessageOnKafka(topic, locationMessage);
-        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        verify(eventHubService, never()).sendEvent(anyString());
+    @Before
+    public void before() {
+        locationId = retrieveLocationId();
     }
 
     @Test
-    public void processKafkaMessageForExistingProductShouldEmitEvents() throws Exception {
-        final String messageForLocationUpdate = FileUtils.readFile(updatedLocationFileName);
-        when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(getMockedLocation());
-        putMessageOnKafka(topic, messageForLocationUpdate);
+    public void addKafkaMessageSuccess() throws Exception {
+        putMessageOnKafka(topic, locationMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        verify(eventHubService).sendEvent(anyString());
+        assertThat(listener.getLatch().getCount()).isEqualTo(0);
+        assertThat(findByLocationId(locationId)).isNotNull();
+    }
+
+    @Test
+    public void updateKafkaMessageSuccess() throws Exception {
+        putMessageOnKafka(topic, locationMessage);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        listener.resetLatch();
+        Thread.sleep(200);
+
+        final Location existingLocation = findByLocationId(locationId);
+        putMessageOnKafka(topic, updatedLocationMessage);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        assertThat(listener.getLatch().getCount()).isEqualTo(0);
+        Thread.sleep(100);
+        final Location addedLocation = findByLocationId(locationId);
+        assertThat(addedLocation).isNotNull();
+        assertThat(addedLocation.getLocationName()).isNotEqualTo(existingLocation.getLocationName());
+    }
+
+    @After
+    public void tearDown() {
+        listener.resetLatch();
+        locationRepository.delete(findByLocationId(locationId));
     }
 
     @AfterClass
@@ -100,24 +114,23 @@ public class LocationUpdateEventAcceptanceTest {
         Thread.sleep(10000);
     }
 
+    private Location findByLocationId(final String locationId) {
+        return locationRepository.findByLocationId(locationId);
+    }
+
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
         if (!slept) {
-            Thread.sleep(1000);
+            Thread.sleep(2000);
             slept = true;
         }
         template.send(topic, message);
     }
 
-    private Location getMockedLocation() {
-        final Location location = new Location();
-        location.setLocationDescription("LIVERPOOL");
-        location.setLocationId("5012068004376");
-        location.setLocationName("LIVERPOOL");
-        location.setLocationStatus("Open for Delivery");
-        location.setLocationType("A");
-        location.setCurrencyCode("GBP");
-        return location;
+    private String retrieveLocationId() {
+        final StringBuilder builder = new StringBuilder()
+                .append(siteCdf.getPayload().getSite().getIntlLocNo1() != null ? siteCdf.getPayload().getSite().getIntlLocNo1() : "")
+                .append(siteCdf.getPayload().getSite().getIntLocNo2() != null ? siteCdf.getPayload().getSite().getIntLocNo2() : "")
+                .append(siteCdf.getPayload().getSite().getIntLocNoInd() != null ? siteCdf.getPayload().getSite().getIntLocNoInd() : "");
+        return  builder.toString();
     }
-
 }
-
