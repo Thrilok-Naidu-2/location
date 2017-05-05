@@ -18,7 +18,7 @@ public class I005ParserTest {
     public void testParserWhenSiteCdfIsValidIsSuccessful() {
         final Location location = parser.parse(buildMockedSiteCdf());
         assertThat(location.getCurrencyCode(), is("EUR"));
-        assertThat(location.getLocationId(), is("1234567678909") );
+        assertThat(location.getLocationId(), is("67890") );
         assertThat(location.getLocationDescription(), is("SUPPLIER") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus(), is("Open for Delivery"));
@@ -34,7 +34,7 @@ public class I005ParserTest {
     @Test(expected = RuntimeException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
-        siteCdf.getPayload().getSite().setIntLocNoInd(null);
+        siteCdf.getPayload().getSite().setIntLocNo2(null);
         parser.parse(siteCdf);
     }
 
@@ -42,7 +42,7 @@ public class I005ParserTest {
         final SiteCdf siteCdf = new SiteCdf();
         final SiteCdf.Site site = new SiteCdf.Site();
         site.setIntlLocNo1("1234567");
-        site.setIntLocNo2("67890");
+        site.setIntLocNo2("000067890");
         site.setIntLocNoInd("9");
 
         final SiteCdf.Site.Contacts contacts = new SiteCdf.Site.Contacts();
