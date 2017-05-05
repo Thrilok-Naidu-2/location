@@ -1,7 +1,7 @@
 {
   "name": "api-template",
   "version": "1.0.0",
-  "description": "The Registry API sitting in ApiGee",
+  "description": "The Location API sitting in ApiGee",
   "readme": "README.md",
   "keywords": [
     "api",

@@ -1,7 +1,5 @@
 package com.marksandspencer.extractor;
 
-
-
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.event.LocationUpdateEvent;
 import com.marksandspencer.extractor.factory.LocationFactory;
@@ -19,7 +17,10 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Matchers.anyString;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 
 /**
  * Created by c2072347 on 21/04/2017.
@@ -40,43 +41,43 @@ public class LocationUpdateHandlerTest {
     private LocationUpdateMessageHandler locationUpdateMessageHandler;
 
     @Before
-    public void setUp(){
+    public void setUp() {
         locationRepository = mock(LocationRepository.class);
         eventHubService = mock(EventHubService.class);
         locationUpdateMessageHandler = new LocationUpdateMessageHandler();
         locationUpdateMessageHandler.setEventHubService(eventHubService);
         locationUpdateMessageHandler.setLocationRepository(locationRepository);
-        ReflectionTestUtils.setField(locationUpdateMessageHandler ,"baseUrl" , baseUrl);
-
+        ReflectionTestUtils.setField(locationUpdateMessageHandler, "baseUrl", baseUrl);
     }
+
     @Test
-    public void testHandlerIfProductIsUpdatedInDb() throws Exception{
-        Location existingLocation  = LocationFactory.getLocation_001();
-        Location newLocation = LocationFactory.getLocation_001_Changed();
-        locationUpdateMessageHandler.processMessage(newLocation , existingLocation);
+    public void testHandlerIfProductIsUpdatedInDb() throws Exception {
+        final Location existingLocation = LocationFactory.getLocation_001();
+        final Location newLocation = LocationFactory.getLocation_001_Changed();
+        locationUpdateMessageHandler.processMessage(newLocation, existingLocation);
         verify(locationRepository , times(1)).save(newLocation );
     }
 
     @Test
-    public void testHandlerIfEventIsEmitted() throws Exception{
-      Location existingLocation  = LocationFactory.getLocation_001();
-      Location newLocation = LocationFactory.getLocation_001_Changed();
-      locationUpdateMessageHandler.processMessage(newLocation , existingLocation);
-      verify(eventHubService , times(1)).sendEvent(anyString());
+    public void testHandlerIfEventIsEmitted() throws Exception {
+        final Location existingLocation = LocationFactory.getLocation_001();
+        final Location newLocation = LocationFactory.getLocation_001_Changed();
+        locationUpdateMessageHandler.processMessage(newLocation , existingLocation);
+        verify(eventHubService , times(1)).sendEvent(anyString());
     }
 
     @Test
-    public void testHandlerIfNoEventIsEmittedWhenValuesAreNotChanged() throws Exception{
-        Location existingLocation  = LocationFactory.getLocation_001();
+    public void testHandlerIfNoEventIsEmittedWhenValuesAreNotChanged() throws Exception {
+        final Location existingLocation = LocationFactory.getLocation_001();
         locationUpdateMessageHandler.processMessage(existingLocation, existingLocation);
-        verify(eventHubService , never()).sendEvent(anyString());
+        verify(eventHubService, never()).sendEvent(anyString());
     }
 
     @Test
-    public void testHandlerIfEventObjectHasMandatoryAttributesWhenTheProductIsChanged() throws Exception{
-        Location existingLocation  = LocationFactory.getLocation_001();
-        Location newLocation = LocationFactory.getLocation_001_Changed();
-        LocationUpdateEvent event = locationUpdateMessageHandler.buildUpdateEvent(existingLocation, newLocation );
+    public void testHandlerIfEventObjectHasMandatoryAttributesWhenTheProductIsChanged() throws Exception {
+        final Location existingLocation = LocationFactory.getLocation_001();
+        final Location newLocation = LocationFactory.getLocation_001_Changed();
+        final LocationUpdateEvent event = locationUpdateMessageHandler.buildUpdateEvent(existingLocation, newLocation);
         assertNotNull(event.getEventHash());
         assertNotNull(event.getEventMetaData());
         assertNotNull(event.getEventTime());
@@ -88,26 +89,23 @@ public class LocationUpdateHandlerTest {
     }
 
     @Test
-    public void testHandlerIfEventObjectHasValidAttributesWhenTheProductIsChanged() throws Exception{
-        Location existingLocation  = LocationFactory.getLocation_001();
-        Location newLocation = LocationFactory.getLocation_001_Changed();
-        LocationUpdateEvent event = locationUpdateMessageHandler.buildUpdateEvent(existingLocation, newLocation );
-        assertEquals("Event Type should be "+UPDATE_EVENT_TYPE, UPDATE_EVENT_TYPE , event.getEventType());
-        assertEquals("EventMessage is not valid"+UPDATE_EVENT_MESSAGE , UPDATE_EVENT_MESSAGE , event.getEventMetaData().getEventMessage());
+    public void testHandlerIfEventObjectHasValidAttributesWhenTheProductIsChanged() throws Exception {
+        final Location existingLocation = LocationFactory.getLocation_001();
+        final Location newLocation = LocationFactory.getLocation_001_Changed();
+        final LocationUpdateEvent event = locationUpdateMessageHandler.buildUpdateEvent(existingLocation, newLocation );
+        assertEquals("Event Type should be " + UPDATE_EVENT_TYPE, UPDATE_EVENT_TYPE, event.getEventType());
+        assertEquals("EventMessage is not valid" + UPDATE_EVENT_MESSAGE, UPDATE_EVENT_MESSAGE, event.getEventMetaData().getEventMessage());
         assertTrue("Changed Attributes in eventmetadata should not be empty", event.getEventMetaData().getChangedAttributes().size() > 0);
     }
 
     @Test
-    public void testHandlerIfChangedAttributesAreValidWhenTheProductIsChanged() throws Exception{
-        Location existingLocation  = LocationFactory.getLocation_001();
-        Location newLocation = LocationFactory.getLocation_001_Changed();
-        LocationUpdateEvent event = locationUpdateMessageHandler.buildUpdateEvent(existingLocation, newLocation );
-        assertTrue("Changed Attributes in eventmetadata should not be empty",event.getEventMetaData().getChangedAttributes().size() > 0);
-        Map changedAttributes = event.getEventMetaData().getChangedAttributes();
+    public void testHandlerIfChangedAttributesAreValidWhenTheProductIsChanged() throws Exception {
+        final Location existingLocation  = LocationFactory.getLocation_001();
+        final Location newLocation = LocationFactory.getLocation_001_Changed();
+        final LocationUpdateEvent event = locationUpdateMessageHandler.buildUpdateEvent(existingLocation, newLocation);
+        assertTrue("Changed Attributes in eventmetadata should not be empty", event.getEventMetaData().getChangedAttributes().size() > 0);
+        final Map changedAttributes = event.getEventMetaData().getChangedAttributes();
         assertTrue(changedAttributes.containsKey("locationName") || changedAttributes.containsKey("locationType"));
     }
-
-
-
 
 }

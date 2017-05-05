@@ -1,7 +1,6 @@
 package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.impl.LocationServiceImpl;
@@ -14,10 +13,8 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
 import static org.mockito.Matchers.any;
-import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -28,7 +25,7 @@ public class LocationControllerTest {
 
 	private final String mockedLocationId = "1234";
 
-	private final String site = "Donnington";
+	private final String locationName = "Donnington";
 
 	@Test
 	public void shouldGetRegistryListingForJson() {
@@ -91,50 +88,6 @@ public class LocationControllerTest {
 	}
 
 	@Test
-	public void shouldPutService() {
-		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-		final Location location = LocationFactory.getLocation();
-		location.setLocationId(mockedLocationId);
-		when(locationService.existsByLocationId(any())).thenReturn(false);
-
-		given().standaloneSetup(new LocationController(locationService)).contentType(ContentType.JSON)
-                .body(location)
-				.when().put(LOCATION_PATH + mockedLocationId)
-				.then().statusCode(201);
-				//.assertThat().message?
-		verify(locationService, times(1)).addLocation(any());
-	}
-
-	@Test
-	public void putServiceForExistingResourceShouldFail() {
-		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-		final Location location = LocationFactory.getLocation();
-		location.setLocationId(mockedLocationId);
-		doThrow(new LocationAlreadyExistsException("test message")).when(locationService).addLocation(any());
-
-		given().standaloneSetup(new LocationController(locationService)).contentType(ContentType.JSON)
-                .body(location)
-				.when().put(LOCATION_PATH + mockedLocationId)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-		verify(locationService, times(1)).addLocation(any());
-	}
-
-	@Test
-	public void putServiceForRequestWithNullIdShouldFail() {
-		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-		final Location location = LocationFactory.getLocation();
-		location.setLocationId(null);
-		when(locationService.existsByLocationId(any())).thenReturn(false);
-
-		given().standaloneSetup(new LocationController(locationService)).contentType(ContentType.JSON)
-                .body(location)
-				.when().put(LOCATION_PATH + mockedLocationId)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-
-		verify(locationService, never()).addLocation(any());
-	}
-
-	@Test
 	public void shouldPostService() {
 		final LocationServiceImpl mockLocationService = mock(LocationServiceImpl.class);
 		final Location location = LocationFactory.getLocation();
@@ -163,73 +116,42 @@ public class LocationControllerTest {
 		verify(mockLocationService, times(1)).updateLocation(any());
 	}
 
-	@Test
-	public void shouldDeleteService() {
-		final LocationServiceImpl mockLocationService = mock(LocationServiceImpl.class);
-		final Location location = LocationFactory.getLocation();
-		location.setLocationId(mockedLocationId);
-		when(mockLocationService.existsByLocationId(mockedLocationId)).thenReturn(true);
-		doNothing().when(mockLocationService).deleteByLocationId(any());
-
-		given().standaloneSetup(new LocationController(mockLocationService)).contentType(ContentType.JSON)
-                .body(location)
-				.when().delete(LOCATION_PATH + mockedLocationId)
-				.then().statusCode(HttpStatus.SC_OK);
-		verify(mockLocationService, times(1)).deleteByLocationId(any());
-	}
-
-	@Test
-	public void deleteServiceForNonExistingResourceShouldFail() {
-		final LocationServiceImpl mockLocationService = mock(LocationServiceImpl.class);
-		final Location location = LocationFactory.getLocation();
-		location.setLocationId(mockedLocationId);
-		when(mockLocationService.existsByLocationId(mockedLocationId)).thenReturn(false);
-		doNothing().when(mockLocationService).deleteByLocationId(any());
-
-		given().standaloneSetup(new LocationController(mockLocationService)).contentType(ContentType.JSON)
-                .body(location)
-				.when().delete(LOCATION_PATH + mockedLocationId)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-		verify(mockLocationService, never()).deleteByLocationId(any());
-	}
-
     @Test
-    public void shouldGetServiceByLocationIdAndSiteForJson() {
+    public void shouldGetServiceByLocationIdAndLocationNameForJson() {
         final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-        when(locationService.findByLocationIdAndSite(mockedLocationId, site)).thenReturn(LocationFactory.getLocation());
+        when(locationService.findByLocationIdAndLocationName(mockedLocationId, locationName)).thenReturn(LocationFactory.getLocation());
 
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + "idAndSite/" + mockedLocationId + "/" + site).then().statusCode(200).assertThat()
+                .when().get(LOCATION_PATH + "idAndName/" + mockedLocationId + "/" + locationName).then().statusCode(200).assertThat()
                 .body(matchesJsonSchemaInClasspath("contract/raml/get-locations-locationId.schema.json"));
     }
 
     @Test
-    public void shouldGetServiceByLocationIdAndSiteForXml() {
+    public void shouldGetServiceByLocationIdAndNameForXml() {
         final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-        when(locationService.findByLocationIdAndSite(mockedLocationId, site)).thenReturn(LocationFactory.getLocation());
+        when(locationService.findByLocationIdAndLocationName(mockedLocationId, locationName)).thenReturn(LocationFactory.getLocation());
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + "idAndSite/" + mockedLocationId + "/" + site).then().statusCode(200).assertThat()
+                .when().get(LOCATION_PATH + "idAndName/" + mockedLocationId + "/" + locationName).then().statusCode(200).assertThat()
                 .body(matchesXsdInClasspath("contract/raml/get-locations-locationId.schema.xsd"));
     }
 
     @Test
-    public void shouldGetServiceByLocationIdOrSiteForJson() {
+    public void shouldGetServiceByLocationIdOrNameForJson() {
         final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-        when(locationService.findByLocationIdOrSite(mockedLocationId, site)).thenReturn(LocationFactory.getLocation());
-
+        when(locationService.findByLocationIdOrLocationName(mockedLocationId, locationName)).thenReturn(LocationFactory.getLocation());
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + "idOrSite/" + mockedLocationId + "/" + site).then().statusCode(200).assertThat()
+                .when().get(LOCATION_PATH + "idOrName/" + mockedLocationId + "/" + locationName).then().statusCode(200).assertThat()
                 .body(matchesJsonSchemaInClasspath("contract/raml/get-locations-locationId.schema.json"));
     }
 
     @Test
-    public void shouldGetServiceByLocationIdOrSiteForXml() {
+    public void shouldGetServiceByLocationIdOrLocatiooNameForXml() {
         final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-        when(locationService.findByLocationIdOrSite(mockedLocationId, site)).thenReturn(LocationFactory.getLocation());
+        when(locationService.findByLocationIdOrLocationName(mockedLocationId, locationName)).thenReturn(LocationFactory.getLocation());
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + "idOrSite/" + mockedLocationId + "/" + site).then().statusCode(200).assertThat()
+                .when().get(LOCATION_PATH + "idOrName/" + mockedLocationId + "/" + locationName).then().statusCode(200).assertThat()
                 .body(matchesXsdInClasspath("contract/raml/get-locations-locationId.schema.xsd"));
     }
 }

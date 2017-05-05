@@ -60,50 +60,26 @@ public class LocationController {
 	}
 
     /**
-     * Find the {@link Location} based on locationId AND site criteria.
+     * Find the {@link Location} based on locationId AND locationName criteria.
      * @param locationId is the location's Id.
-     * @param site is the site name.
+     * @param locationName is the location name.
      * @return {@link Location}
      */
-    @RequestMapping(value = "/v1/idAndSite/{locationId}/{site}", method = RequestMethod.GET)
-    public ResponseEntity<Location> getLocationByLocationIdAndSite(@PathVariable final String locationId, @PathVariable final String site) {
-        return new ResponseEntity<>(locationService.findByLocationIdAndSite(locationId, site), HttpStatus.OK);
+    @RequestMapping(value = "/v1/idAndName/{locationId}/{locationName}", method = RequestMethod.GET)
+    public ResponseEntity<Location> getLocationByLocationIdAndSite(@PathVariable final String locationId, @PathVariable final String locationName) {
+        return new ResponseEntity<>(locationService.findByLocationIdAndLocationName(locationId, locationName), HttpStatus.OK);
     }
 
     /**
-     * Find the {@link Location} based on locationId OR site criteria.
+     * Find the {@link Location} based on locationId OR locationName criteria.
      * @param locationId is the location's Id.
-     * @param site is the site name.
+     * @param locationName is the location name.
      * @return {@link Location}
      */
-    @RequestMapping(value = "/v1/idOrSite/{locationId}/{site}", method = RequestMethod.GET)
-    public ResponseEntity<Location> getLocationByLocationIdOrSite(@PathVariable final String locationId, @PathVariable final String site) {
-        return new ResponseEntity<>(locationService.findByLocationIdOrSite(locationId, site), HttpStatus.OK);
+    @RequestMapping(value = "/v1/idOrName/{locationId}/{locationName}", method = RequestMethod.GET)
+    public ResponseEntity<Location> getLocationByLocationIdOrSite(@PathVariable final String locationId, @PathVariable final String locationName) {
+        return new ResponseEntity<>(locationService.findByLocationIdOrLocationName(locationId, locationName), HttpStatus.OK);
     }
-
-	/**
-	 * This controller method is to post a new service into the database.  It checks the json against our contracted json.
-	 * @param location attempted json of a new service.
-	 * @return A success or failure message.
-	 */
-	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.PUT, consumes = {"application/json", "application/xml"})
-	public ResponseEntity<MessageResponse> addLocation(@PathVariable final String locationId, @Valid @RequestBody final Location location) {
-		final MessageResponse msg = new MessageResponse();
-		try {
-			final ProcessingReport report = getJsonValidationReport(location, LocationService.class.getResource("/contract/raml/put-locations-locationId.schema.json"));
-			if (report.isSuccess()) {
-				locationService.addLocation(location);
-				msg.setMessage("Successful Addition");
-				return new ResponseEntity<MessageResponse>(msg, HttpStatus.CREATED);
-			} else {
-				msg.setMessage(report.toString());
-				return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
-			}
-		} catch (final IOException ex) {
-        	msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
-		}
-	}
 
     /**
      * Update Location with location details provided.
@@ -126,24 +102,6 @@ public class LocationController {
 			}
 		} catch (IOException e) {
 			msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-		}
-	}
-
-    /**
-     * Delete a location using the locationId provided.
-     * @param locationId the id of the location.
-     * @return {@link MessageResponse} containing a success or failure message.
-     */
-	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.DELETE )
-	public ResponseEntity<MessageResponse> delete(@PathVariable final String locationId) {
-		final MessageResponse msg = new MessageResponse();
-		if (locationService.existsByLocationId(locationId)) {
-			locationService.deleteByLocationId(locationId);
-			msg.setMessage("Service has been successfully deleted");
-			return new ResponseEntity<>(msg, HttpStatus.OK);
-		} else {
-			msg.setMessage("Unable to find the given Location Id for deletion:" + locationId);
 			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
 		}
 	}
