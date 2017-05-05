@@ -4,7 +4,6 @@ plugins {
     id "com.marksandspencer.acceptance-test" version "1.0.2"
     id "com.marksandspencer.integration-test" version "1.0.1"
     id "java"
-    id "checkstyle"
     id "com.bmuschko.docker-remote-api" version "3.0.5"
 }
 
@@ -148,7 +147,7 @@ docker {
         baseImage = "openjdk:8u121-jdk"
         maintainer = "Mainframe Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
         ports = [8080]
-        tag = "${registry}/${group}/${name}:${project.version}"
+        tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
     }
 }
 
