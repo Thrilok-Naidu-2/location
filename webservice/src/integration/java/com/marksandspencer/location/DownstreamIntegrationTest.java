@@ -158,6 +158,15 @@ public class DownstreamIntegrationTest {
 				.then().assertThat().statusCode(HttpStatus.SC_BAD_REQUEST);
 	}
 
+	@Test
+	public void getLocationsByLocationIds() {
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"locationId\":[\"1\",\"2\"]" + "\n}")
+				.post(path + V1 + "details")
+				.then()
+				.statusCode(200)
+				.body("locations.listing.size()", equalTo(initialData.size()));
+	}
+
 	private JsonNode getJsonObjectFromFile(final String fileName) {
 		final JsonNode jsonNode;
 		try {

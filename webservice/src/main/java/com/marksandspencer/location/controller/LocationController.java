@@ -7,7 +7,9 @@ import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import com.github.fge.jsonschema.main.JsonValidator;
 import com.marksandspencer.location.domain.Location;
+import com.marksandspencer.location.domain.LocationIds;
 import com.marksandspencer.location.domain.LocationList;
+import com.marksandspencer.location.domain.LocationsList;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
@@ -31,6 +33,8 @@ import java.net.URL;
 public class LocationController {
 
 	private final LocationService locationService;
+
+	private final String schemaUrl = "/contract/raml/details-locations-locationIds.schema.json";
 
     public LocationController(final LocationService locationService) {
         this.locationService = locationService;
@@ -148,10 +152,45 @@ public class LocationController {
 		}
 	}
 
+	/**
+	 * Returns a list of the given locations.
+	 *
+	 * @param locationIds the location ids.
+	 * @return {@link MessageResponse} containing locations detail for the given location.
+	 */
+
+	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
+	public ResponseEntity getLocations(@Valid @RequestBody final LocationIds locationIds) {
+		final MessageResponse msg = new MessageResponse();
+
+		try {
+			final ProcessingReport report = getJsonValidationReport(locationIds);
+			if (report.isSuccess()) {
+				return new ResponseEntity<>(new LocationsList(locationService.getLocationById(locationIds.getLocationId())), HttpStatus.OK);
+			} else {
+				msg.setMessage(report.toString());
+				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+			}
+
+		} catch (IOException e) {
+			msg.setMessage("Unable to load json schema");
+			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+		}
+	}
+
 	private ProcessingReport getJsonValidationReport(final Object location, final URL schemaUrl) throws IOException {
 		final ObjectMapper mapper = new ObjectMapper();
 		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
 		final JsonNode node = mapper.valueToTree(location);
+		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
+		return validator.validateUnchecked(schema, node, true);
+	}
+
+	private ProcessingReport getJsonValidationReport(final Object locationIds) throws IOException {
+		final URL schemaUrl =  LocationIds.class.getResource(this.schemaUrl);
+		final ObjectMapper mapper = new ObjectMapper();
+		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
+		final JsonNode node = mapper.valueToTree(locationIds);
 		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
 		return validator.validateUnchecked(schema, node, true);
 	}

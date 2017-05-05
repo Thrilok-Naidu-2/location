@@ -4,12 +4,15 @@ import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationListing;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public interface LocationService {
 
 	ArrayList<LocationListing> getLocationListing(final String siteRegex, final String sortBy, final String sortOrder);
 
 	Location getLocationById(final String locationId);
+
+	List<Location> getLocationById(List<String> locationId);
 
 	Location addLocation(final Location location);
 
@@ -22,4 +25,5 @@ public interface LocationService {
     Location findByLocationIdAndLocationName(String locationId, String locationName);
 
     Location findByLocationIdOrLocationName(String locationId, String locationName);
+
 }
