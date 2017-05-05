@@ -12,7 +12,7 @@ spec:
   replicas: {{default 1 .Values.replicas }}
   template:
     metadata:
-      name: {{ .Values.name }}-app
+      name: {{ template "fullname" . }}-app
       namespace: {{ .Values.namespace }}
       labels:
         app: {{ template "fullname" . }}
@@ -21,7 +21,7 @@ spec:
         chart: {{.Chart.Name}}-{{.Chart.Version}}
     spec:
       containers:
-      - name: location-service
+      - name: {{ template "fullname" . }}
         image: {{ template "docker-image" . }}
         imagePullPolicy: IfNotPresent
         env:
