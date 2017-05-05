@@ -1,7 +1,7 @@
 apiVersion: v1
-name: location-service
+name: location-service-webservice
 version: 1
-description: Location-Service Enterprise Service for All locations
+description: Location-Service Enterprise Web Service for All locations
 home: https://github.com/DigitalInnovation/location-service
 sources:
   - https://github.com/DigitalInnovation/location-service
