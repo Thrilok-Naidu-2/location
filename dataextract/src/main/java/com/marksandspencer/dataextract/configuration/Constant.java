@@ -1,4 +1,4 @@
-package com.marksandspencer.dataextract.config;
+package com.marksandspencer.dataextract.configuration;
 
 /**
  * Created by b8569616_Sachin_Shetty on 02/05/2017.

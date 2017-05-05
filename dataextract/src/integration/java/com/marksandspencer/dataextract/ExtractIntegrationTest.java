@@ -1,30 +1,23 @@
 package com.marksandspencer.dataextract;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 
-import com.marksandspencer.dataextract.config.Constant;
+import com.marksandspencer.dataextract.configuration.Constant;
 
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Location;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.LocationRepository;
-import com.marksandspencer.dataextract.service.CsvExtractCreationService;
 import com.marksandspencer.dataextract.service.DataExtractService;
-import io.restassured.RestAssured;
-import javafx.scene.chart.XYChart;
 import org.hamcrest.CoreMatchers;
 import org.junit.*;
 import org.junit.runner.RunWith;
 
-import org.junit.runners.MethodSorters;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
-import org.springframework.web.client.RestTemplate;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;

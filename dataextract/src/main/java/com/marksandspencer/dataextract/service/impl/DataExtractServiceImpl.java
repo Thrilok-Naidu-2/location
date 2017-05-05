@@ -1,28 +1,20 @@
 package com.marksandspencer.dataextract.service.impl;
 
-import com.fasterxml.jackson.databind.ObjectWriter;
-import com.fasterxml.jackson.dataformat.csv.CsvMapper;
-import com.fasterxml.jackson.dataformat.csv.CsvSchema;
+
+import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Location;
-import com.marksandspencer.dataextract.exception.ExtractUploadException;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
-import com.marksandspencer.dataextract.exception.SharedAccessSignatureException;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.LocationRepository;
-import com.marksandspencer.dataextract.service.CloudBlobService;
 import com.marksandspencer.dataextract.service.CsvExtractCreationService;
 import com.marksandspencer.dataextract.service.DataExtractService;
-import com.microsoft.azure.storage.CloudStorageAccount;
-import com.microsoft.azure.storage.StorageException;
-import com.microsoft.azure.storage.blob.*;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 
 import java.io.*;
-import java.net.URISyntaxException;
-import java.security.InvalidKeyException;
 import java.time.*;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -39,9 +31,14 @@ public class DataExtractServiceImpl implements DataExtractService {
     private LocationRepository locationRepository;
     private DataExtractStatusRepository dataExtractStatusRepository;
     private CsvExtractCreationService csvExtractCreationService;
+
     private CloudBlobService cloudBlobService;
 
-    public DataExtractServiceImpl(LocationRepository locationRepository, DataExtractStatusRepository dataExtractStatusRepository, CsvExtractCreationService csvExtractCreationService, CloudBlobService cloudBlobService){
+    @Value("${blob.extractInterval}")
+    private int extractInterval;
+
+    public DataExtractServiceImpl(LocationRepository locationRepository, DataExtractStatusRepository dataExtractStatusRepository,
+                                  CsvExtractCreationService csvExtractCreationService,CloudBlobService cloudBlobService){
         this.locationRepository = locationRepository;
         this.dataExtractStatusRepository = dataExtractStatusRepository;
         this.csvExtractCreationService = csvExtractCreationService;
@@ -59,9 +56,9 @@ public class DataExtractServiceImpl implements DataExtractService {
         try {
             setExtractionStatus("started");
             List<Location> location = getLocationListing();
-            csvExtractCreationService.createCsv(location);
+            String csvExtractName = csvExtractCreationService.createCsv(location);
             setExtractionStatus("completed");
-            cloudBlobService.uploadDataExtract();
+            cloudBlobService.uploadDataExtract(csvExtractName);
 
         } catch (IOException e) {
             throw new NoExtractCreatedException(e.getMessage());
@@ -107,13 +104,16 @@ public class DataExtractServiceImpl implements DataExtractService {
     }
 
     public boolean getLatestExtract() {
+        boolean status = true;
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
-        Instant lastExtractDateTime = dataExtractStatus.getExtractTime();
-        Instant currentDate = Instant.now();
-        if (ChronoUnit.HOURS.between(lastExtractDateTime,currentDate) > 8)
-            return true;
-        else
-            return false;
+        if (dataExtractStatus != null) {
+            Instant lastExtractDateTime = dataExtractStatus.getExtractTime();
+            Instant currentDate = Instant.now();
+
+            if (ChronoUnit.HOURS.between(lastExtractDateTime, currentDate) < extractInterval)
+                status = false;
+        }
+        return status;
     }
 
 }

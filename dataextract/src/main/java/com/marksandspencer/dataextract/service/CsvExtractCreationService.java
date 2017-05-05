@@ -10,5 +10,5 @@ import java.util.List;
  */
 public interface CsvExtractCreationService {
 
-    void createCsv(List<Location> location) throws IOException;
+    String createCsv(List<Location> location) throws IOException;
 }

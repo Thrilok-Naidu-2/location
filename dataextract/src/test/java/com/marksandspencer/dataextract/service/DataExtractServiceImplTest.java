@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.Location;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.LocationRepository;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
@@ -10,12 +11,12 @@ import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 
 
 import static org.mockito.Mockito.*;
@@ -27,9 +28,6 @@ import static org.mockito.Mockito.*;
 public class DataExtractServiceImplTest {
 
     @Mock
-    private LocationRepository mockLocationRepository;
-
-    @Mock
     private DataExtractStatusRepository mockDataExtractRepository;
 
     @Mock
@@ -39,6 +37,9 @@ public class DataExtractServiceImplTest {
     @InjectMocks
     private DataExtractServiceImpl dataExtractService;
 
+    @Mock
+    private LocationRepository mockLocationRepository;
+
 
     @Mock
     private CsvExtractCreationService mockCsvExtractCreationService;
@@ -46,20 +47,24 @@ public class DataExtractServiceImplTest {
     @Mock
     private CloudBlobService mockCloudBlobService;
 
+    private List<Location> locationList = new ArrayList<>();
+
     @Before
     public void setup(){
         MockitoAnnotations.initMocks(this);
     }
 
+
     @Test
     public void extractData() throws IOException {
         when(mockDataExtractRepository.findByExtractName("location")).thenReturn(mockDataExtractStatus);
+        when(mockLocationRepository.findAll()).thenReturn(locationList);
         dataExtractService.extractData();
         verify(mockDataExtractStatus,times(1)).setExtractStatus("started");
         verify(mockCsvExtractCreationService,times(1)).createCsv(anyList());
         verify(mockDataExtractStatus,times(1)).setExtractStatus("completed");
         verify(mockDataExtractRepository,times(2)).save(mockDataExtractStatus);
-        verify(mockCloudBlobService,times(1)).uploadDataExtract();
+        verify(mockCloudBlobService,times(1)).uploadDataExtract(anyString());
     }
 
     @Test

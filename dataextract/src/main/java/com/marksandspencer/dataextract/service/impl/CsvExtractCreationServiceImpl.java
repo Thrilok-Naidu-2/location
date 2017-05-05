@@ -17,7 +17,7 @@ import java.util.List;
 public class CsvExtractCreationServiceImpl implements CsvExtractCreationService {
 
     @Override
-    public void createCsv(List<Location> location) throws IOException {
+    public String createCsv(List<Location> location) throws IOException {
         CsvMapper mapper = createMapper();
         CsvSchema schema = mapper.schemaFor(Location.class);
         schema = schema.withColumnSeparator(',');
@@ -30,6 +30,7 @@ public class CsvExtractCreationServiceImpl implements CsvExtractCreationService 
         BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(tempFileOutputStream, 1024);
         OutputStreamWriter writerOutputStream = new OutputStreamWriter(bufferedOutputStream, "UTF-8");
         myObjectWriter.writeValue(writerOutputStream, location);
+        return tempFile.getName();
     }
 
     public CsvMapper createMapper(){

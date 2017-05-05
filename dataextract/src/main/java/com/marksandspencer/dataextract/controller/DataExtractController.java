@@ -1,10 +1,9 @@
 package com.marksandspencer.dataextract.controller;
 
-import com.marksandspencer.dataextract.config.Constant;
-import com.marksandspencer.dataextract.service.CloudBlobService;
+import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.dataextract.configuration.Constant;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -28,7 +27,7 @@ public class DataExtractController {
         this.cloudBlobService = cloudBlobService;
     }
 
-    @RequestMapping(value="/api/v1/extractdata", method= RequestMethod.GET)
+    @RequestMapping(value="/api/location/v1/extractdata", method= RequestMethod.GET)
     public ResponseEntity<String> extractData() {
         String message = Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE;
         if (!dataExtractService.isDataExtractionRunning()) {
