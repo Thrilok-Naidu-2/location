@@ -2,10 +2,6 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
-import javax.xml.bind.annotation.XmlSchemaType;
-import java.time.LocalDate;
-
-
 /**
  * Created by c2072347 on 26/04/2017.
  */
@@ -58,13 +54,11 @@ public class SiteCdf {
         @XStreamAlias("SiteCat")
         protected String siteCat;
 
-        @XmlSchemaType(name = "date")
         @XStreamAlias("ClosingDate")
-        private LocalDate closingDate;
+        private String closingDate;
 
-        @XmlSchemaType(name = "date")
         @XStreamAlias("OpeningDate")
-        private LocalDate openingDate;
+        private String openingDate;
 
         @XStreamAlias("POS")
         private  Pos pos;
@@ -148,19 +142,19 @@ public class SiteCdf {
             this.siteCat = siteCat;
         }
 
-        public LocalDate getClosingDate() {
+        public String getClosingDate() {
             return closingDate;
         }
 
-        public void setClosingDate(final LocalDate closingDate) {
+        public void setClosingDate(final String closingDate) {
             this.closingDate = closingDate;
         }
 
-        public LocalDate getOpeningDate() {
+        public String getOpeningDate() {
             return openingDate;
         }
 
-        public void setOpeningDate(final LocalDate openingDate) {
+        public void setOpeningDate(final String openingDate) {
             this.openingDate = openingDate;
         }
 

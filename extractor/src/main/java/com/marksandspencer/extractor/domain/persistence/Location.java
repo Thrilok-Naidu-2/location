@@ -2,8 +2,6 @@ package com.marksandspencer.extractor.domain.persistence;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
-import java.time.LocalDate;
-
 
 @Document(collection = "Location")
 public class Location {
@@ -16,9 +14,9 @@ public class Location {
 
     private String locationDescription;
 
-    private LocalDate locationOpeningDate;
+    private String locationOpeningDate;
 
-    private LocalDate locationClosingDate;
+    private String locationClosingDate;
 
     private String locationStatus;
 
@@ -57,19 +55,19 @@ public class Location {
         this.locationDescription = locationDescription;
     }
 
-    public LocalDate getLocationOpeningDate() {
+    public String getLocationOpeningDate() {
         return locationOpeningDate;
     }
 
-    public void setLocationOpeningDate(final LocalDate locationOpeningDate) {
+    public void setLocationOpeningDate(final String locationOpeningDate) {
         this.locationOpeningDate = locationOpeningDate;
     }
 
-    public LocalDate getLocationClosingDate() {
+    public String getLocationClosingDate() {
         return locationClosingDate;
     }
 
-    public void setLocationClosingDate(final LocalDate locationClosingDate) {
+    public void setLocationClosingDate(final String locationClosingDate) {
         this.locationClosingDate = locationClosingDate;
     }
 
