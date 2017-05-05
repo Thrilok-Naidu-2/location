@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.kafka.LocationKafkaListener;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
@@ -127,10 +128,7 @@ public class KafkaIntegrationTest {
     }
 
     private String retrieveLocationId() {
-        final StringBuilder builder = new StringBuilder()
-                .append(siteCdf.getPayload().getSite().getIntlLocNo1() != null ? siteCdf.getPayload().getSite().getIntlLocNo1() : "")
-                .append(siteCdf.getPayload().getSite().getIntLocNo2() != null ? siteCdf.getPayload().getSite().getIntLocNo2() : "")
-                .append(siteCdf.getPayload().getSite().getIntLocNoInd() != null ? siteCdf.getPayload().getSite().getIntLocNoInd() : "");
-        return  builder.toString();
+        final String intlLocNo2 = siteCdf.getPayload().getSite().getIntLocNo2();
+        return  (intlLocNo2 != null ? StringUtils.stripStart(intlLocNo2, "0") : "");
     }
 }
