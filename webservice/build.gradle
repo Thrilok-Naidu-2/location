@@ -37,6 +37,7 @@ repositories {
     flatDir {
         dirs '../gradle/dependencies'
     }
+    // We currently are having issues connecting to nexus from concourse so this is jar is held here for now
 //    maven{
 //        credentials {
 //            username nexusUser
