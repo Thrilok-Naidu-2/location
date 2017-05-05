@@ -110,7 +110,7 @@ public class LocationUpdateEventAcceptanceTest {
     private Location getMockedLocation() {
         final Location location = new Location();
         location.setLocationDescription("LIVERPOOL");
-        location.setLocationId("5012068004376");
+        location.setLocationId("437");
         location.setLocationName("LIVERPOOL");
         location.setLocationStatus("Open for Delivery");
         location.setLocationType("A");

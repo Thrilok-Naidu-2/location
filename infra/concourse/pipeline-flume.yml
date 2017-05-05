@@ -58,7 +58,7 @@ resources:
     type: docker-image
     source:
       repository: >-
-        registry.pulp.devops.mnscorp.net/mq/location-flume
+        registry.pulp.devops.mnscorp.net/services/location-flume
       username: {{DOCKER_REGISTRY_USERNAME}}
       password: {{DOCKER_REGISTRY_PASSWORD}}
 
