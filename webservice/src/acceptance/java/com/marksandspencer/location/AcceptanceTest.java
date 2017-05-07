@@ -31,9 +31,7 @@ import static org.hamcrest.core.IsEqual.equalTo;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyString;
-import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -47,8 +45,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 public class AcceptanceTest {
-
-	private static final String PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON = "contract/raml/put-locations-locationId-200.example.json";
 
 	private static final String POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON = "contract/raml/post-locations-locationId-200.example.json";
 
@@ -65,8 +61,6 @@ public class AcceptanceTest {
 	private LocationService mockLocationService;
 
 	private final String mockLocationId = "178945";
-
-	private final String mockedLocationIdForPut = "11111";
 
 	private final String mockedLocationIdForPost = "222222";
 
@@ -96,38 +90,6 @@ public class AcceptanceTest {
 	}
 
 	@Test
-	public void putNewLocationSuccess() {
-		final String path = baseUrl + port + registryServiceUri + mockedLocationIdForPut;
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
-		objectNode.set("locationId", new TextNode(mockedLocationIdForPut));
-		when(mockLocationService.existsByLocationId(any())).thenReturn(false);
-
-		given().config(relaxedValidationConfig)
-				.body(objectNode).contentType(ContentType.JSON).when().put(path)
-				.then().statusCode(HttpStatus.SC_CREATED).body("message", containsString("Success"));
-	}
-
-	@Test
-	public void putNewLocationWithNullLocationId() {
-		final String path = baseUrl + port + registryServiceUri + mockedLocationIdForPut;
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
-		objectNode.putNull("locationId");
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when().put(path)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-	}
-
-	@Test
-	public void putNewLocationDuplicateResource() {
-		final String path = baseUrl + port + registryServiceUri + mockedLocationIdForPut;
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(PUT_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
-		doThrow(new LocationAlreadyExistsException("test message")).when(mockLocationService).addLocation(any());
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when().put(path)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-	}
-
-	@Test
 	public void postLocationSuccess() {
 		final String path =  baseUrl + port + registryServiceUri + mockedLocationIdForPost;
 		final Location mockedLocation = LocationFactory.getLocation();
@@ -152,29 +114,6 @@ public class AcceptanceTest {
 		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when()
 				.post(path)
 				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-	}
-
-	@Test
-	public void deleteLocationSuccess() {
-		final String path =  baseUrl + port + registryServiceUri  + mockedLocationIdForDelete;
-		when(mockLocationService.existsByLocationId(mockedLocationIdForDelete)).thenReturn(true);
-		doNothing().when(mockLocationService).deleteByLocationId(mockedLocationIdForDelete);
-
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON).when().delete(path)
-				.then().statusCode(HttpStatus.SC_OK).body("message", containsString("success"));
-		verify(mockLocationService, times(1)).deleteByLocationId(mockedLocationIdForDelete);
-	}
-
-	@Test
-	public void deleteLocationWhenResourceDoesNotExist() {
-		final String path =  baseUrl + port + registryServiceUri + mockedLocationIdForDelete;
-
-		when(mockLocationService.existsByLocationId(mockedLocationIdForDelete)).thenReturn(false);
-
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON).when().delete(path)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-		verify(mockLocationService, never()).deleteByLocationId(mockedLocationIdForDelete);
-		verify(mockLocationService, times(1)).existsByLocationId(any());
 	}
 
 	@Test

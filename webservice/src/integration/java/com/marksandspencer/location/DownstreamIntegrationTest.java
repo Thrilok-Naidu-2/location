@@ -1,8 +1,6 @@
 package com.marksandspencer.location;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.fasterxml.jackson.databind.node.TextNode;
 import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.location.configuration.LocationConfig;
 import com.marksandspencer.location.configuration.SecurityConfig;
@@ -108,54 +106,11 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void putLocationSuccess() {
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile("put-locations-locationId-200.example.json");
-		final String mockedLocationId = "1546234";
-		objectNode.set("locationId", new TextNode(mockedLocationId));
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON)
-				.when().put(path + V1 + mockedLocationId)
-				.then().assertThat().statusCode(HttpStatus.SC_CREATED);
-
-		final Location createdLocation = locationRepository.findByLocationId(mockedLocationId);
-		if (createdLocation != null) {
-			newlyCreatedLocations.add(createdLocation);
-		}
-
-		given().config(relaxedValidationConfig).get(path  + V1 + mockedLocationId)
-				.then().statusCode(200).body(matchesJsonSchemaInClasspath("contract/raml/get-locations-locationId.schema.json"));
-	}
-
-	@Test
-	public void putLocationForExistingResourceReturningError() {
-		given().config(relaxedValidationConfig).body(testService).contentType(ContentType.JSON)
-				.when().put(path + V1 + testService.getLocationId())
-				.then().assertThat().statusCode(HttpStatus.SC_BAD_REQUEST);
-	}
-
-	@Test
 	public void postLocationSuccess() {
 		given().config(relaxedValidationConfig).body(testService).contentType(ContentType.JSON)
 				.when().post(path + V1 + testService.getLocationId())
 				.then().assertThat().statusCode(HttpStatus.SC_OK);
 
-	}
-
-	@Test
-	public void deleteLocationSuccess() {
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.when().delete(path + V1 + testService.getLocationId())
-				.then().assertThat().statusCode(HttpStatus.SC_OK);
-
-		newlyCreatedLocations.remove(testService);
-	}
-
-	@Test
-	public void deleteLocationResourceDoesNotExists() {
-		final String nonExistingResourceId = "9966775533";
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.when().delete(path + V1 + nonExistingResourceId)
-				.then().assertThat().statusCode(HttpStatus.SC_BAD_REQUEST);
 	}
 
 	@Test
