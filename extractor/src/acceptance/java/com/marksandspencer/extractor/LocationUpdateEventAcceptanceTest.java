@@ -85,14 +85,14 @@ public class LocationUpdateEventAcceptanceTest {
         verify(eventHubService, never()).sendEvent(anyString());
     }
 
-   /* @Test
+    @Test
     public void processKafkaMessageForExistingLocationShouldEmitEvents() throws Exception {
         final String messageForLocationUpdate = FileUtils.readFile(updatedLocationFileName);
         when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(getMockedLocation());
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         verify(eventHubService).sendEvent(anyString());
-    }*/
+    }
 
     @AfterClass
     public static void tearDownAfterClass() throws Exception {
@@ -119,4 +119,3 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
 }
-
