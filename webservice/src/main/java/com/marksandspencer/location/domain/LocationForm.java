@@ -4,9 +4,9 @@ public class LocationForm {
 
     private String locationId;
 
-    private String site;
+    private String name;
 
-    private String storeTypeCode;
+    private String description;
 
     public String getLocationId() {
         return locationId;
@@ -16,19 +16,19 @@ public class LocationForm {
         this.locationId = locationId;
     }
 
-    public String getSite() {
-        return site;
+    public String getName() {
+        return name;
     }
 
-    public void setSite(final String site) {
-        this.site = site;
+    public void setName(final String name) {
+        this.name = name;
     }
 
-    public String getStoreTypeCode() {
-        return storeTypeCode;
+    public String getDescription() {
+        return description;
     }
 
-    public void setStoreTypeCode(final String storeTypeCode) {
-        this.storeTypeCode = storeTypeCode;
+    public void setDescription(final String description) {
+        this.description = description;
     }
 }
