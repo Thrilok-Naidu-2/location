@@ -23,10 +23,10 @@ springBoot {
 }
 
 jar {
-    baseName = 'location-service'
+    baseName = 'location-service-webservice'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Location-Service',
+        attributes 'Implementation-Title': 'Location-Service-Webservice',
                 'Implementation-Version': version
     }
 }
