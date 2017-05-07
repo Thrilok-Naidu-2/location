@@ -134,7 +134,7 @@ resources:
   - name: my-timer
     type: time
     source:
-      interval: 30m
+      interval: 1440m
 
   - name: metadata
     type: build-metadata

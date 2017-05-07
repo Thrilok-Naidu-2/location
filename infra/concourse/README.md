@@ -34,8 +34,8 @@ fly --target dachs sync
 
 ## using credentials.yml - navigate to concourse directory
 fly set-pipeline --target dachs \
---config pipeline-webservice.yml \
---pipeline location-service-webservice \
+--config pipeline-{apptype}.yml \
+--pipeline location-service-{apptype} \
 --load-vars-from credentials.yml \
 --load-vars-from params.yml \
 --non-interactive
