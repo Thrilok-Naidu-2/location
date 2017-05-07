@@ -36,6 +36,7 @@ test {
 dependencies {
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
     compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.3.RELEASE"
+    compile "org.apache.commons:commons-lang3:3.5"
     compile "com.github.fge:json-schema-validator:2.2.6"
     compile "org.apache.tomcat.embed:tomcat-embed-core"
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
