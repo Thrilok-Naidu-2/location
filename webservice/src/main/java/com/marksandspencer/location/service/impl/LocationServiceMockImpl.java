@@ -7,6 +7,7 @@ import com.marksandspencer.location.service.LocationService;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class LocationServiceMockImpl implements LocationService {
@@ -19,6 +20,11 @@ public class LocationServiceMockImpl implements LocationService {
 	@Override
 	public Location getLocationById(final String locationId) {
 		return LocationFactory.getLocation();
+	}
+
+	@Override
+	public List<Location> getLocationById(final List<String> locationId) {
+		return LocationFactory.getLocations();
 	}
 
 	@Override

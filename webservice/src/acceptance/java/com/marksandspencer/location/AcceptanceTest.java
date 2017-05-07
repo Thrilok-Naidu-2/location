@@ -22,11 +22,15 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyList;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -51,12 +55,26 @@ public class AcceptanceTest {
 
 	private String registryServiceUri = "/api/locations/v1/";
 
+	private final String getLocationByLocationsId = "details";
+
 	@MockBean(name = "locationService")
 	private LocationService mockLocationService;
 
 	private final String mockLocationId = "178945";
 
 	private final String mockedLocationIdForPost = "222222";
+
+	private final String mockedLocationIdForDelete = "333333";
+
+	private final String mockLocationId1 = "378945";
+
+	private final String mockLocationId2 = "17281945";
+
+	private final String mockLocationId3 = "198099";
+
+	private final String mockLocationId4 = "1980999989";
+
+	private final List<String> mockLocationIds =  Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4);
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
@@ -68,7 +86,7 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("locationId", equalTo(mockLocationId));
-		verify(mockLocationService, times(1)).getLocationById(any());
+		verify(mockLocationService, times(1)).getLocationById(anyString());
 	}
 
 	@Test
@@ -96,6 +114,25 @@ public class AcceptanceTest {
 		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when()
 				.post(path)
 				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
+	}
+
+	@Test
+	public void shouldGetLocations() {
+		final String path = baseUrl + port + registryServiceUri + getLocationByLocationsId;
+		when(mockLocationService.getLocationById(mockLocationIds)).thenReturn(LocationFactory.getLocations());
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"locationId\":[\""
+				+ mockLocationId1
+				+ "\",\""
+				+ mockLocationId2
+				+ "\",\""
+				+ mockLocationId3
+				+ "\",\""
+				+ mockLocationId4
+				+ "\"]"
+				+ "\n}")
+				.post(path).then().statusCode(HttpStatus.SC_OK).body("locations.listing.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+		verify(mockLocationService, times(1)).getLocationById(anyList());
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {

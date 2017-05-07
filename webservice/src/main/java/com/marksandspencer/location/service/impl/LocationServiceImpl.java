@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
@@ -38,6 +39,11 @@ public class LocationServiceImpl implements LocationService {
 	@Override
 	public Location getLocationById(final String locationId) {
 		return locationRepository.findByLocationId(locationId);
+	}
+
+	@Override
+	public List<Location> getLocationById(final List<String> locationId) {
+		return locationRepository.findByLocationIdIn(locationId);
 	}
 
 	@Override
@@ -80,7 +86,7 @@ public class LocationServiceImpl implements LocationService {
 	    return locationRepository.findByLocationIdOrLocationName(locationId, locationName);
 	}
 
-    private ArrayList<LocationListing> getListing(final String regex, final String sortBy, final String sortOrder) {
+	private ArrayList<LocationListing> getListing(final String regex, final String sortBy, final String sortOrder) {
 		if (StringUtils.isNotEmpty(regex)) {
 			final ArrayList<LocationListing> listings;
 			listings =  getListing(locationRepository.findByLocationNameMatchesRegexOrderByLocationNameAsc(regex));
