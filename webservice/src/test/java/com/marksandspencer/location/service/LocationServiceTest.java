@@ -11,7 +11,9 @@ import org.junit.Test;
 import org.mockito.Mockito;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
@@ -34,6 +36,17 @@ public class LocationServiceTest {
     private static final String DESCRIPTION = "London";
 
     private static final String CATEGORY = "Food - Hall";
+
+	private final String mockLocationId1 = "378945";
+
+	private final String mockLocationId2 = "17281945";
+
+	private final String mockLocationId3 = "198099";
+
+	private final String mockLocationId4 = "1980999989";
+
+	private final List<String> mockLocationIds =  Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4);
+
 
 	@Test
 	public void shouldGetLocationListing() {
@@ -271,5 +284,16 @@ public class LocationServiceTest {
 		assertEquals(4, locationListings.size());
 		assertEquals("378945", locationListings.get(0).getLocationId());
 		assertEquals("17281945", locationListings.get(3).getLocationId());
+	}
+
+	@Test
+	public void shouldGetLocationsByLocationId() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findByLocationIdIn(mockLocationIds)).thenReturn(LocationFactory.getLocations());
+
+		final List<Location> locationListings = locationService.getLocationById(mockLocationIds);
+
+		assertEquals(4, locationListings.size());
 	}
 }
