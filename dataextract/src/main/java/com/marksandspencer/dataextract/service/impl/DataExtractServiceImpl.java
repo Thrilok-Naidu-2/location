@@ -5,9 +5,9 @@ import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Location;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
+import com.marksandspencer.dataextract.helper.CsvExtractUtility;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.LocationRepository;
-import com.marksandspencer.dataextract.service.CsvExtractCreationService;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
@@ -30,7 +30,6 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     private LocationRepository locationRepository;
     private DataExtractStatusRepository dataExtractStatusRepository;
-    private CsvExtractCreationService csvExtractCreationService;
 
     private CloudBlobService cloudBlobService;
 
@@ -38,10 +37,9 @@ public class DataExtractServiceImpl implements DataExtractService {
     private int extractInterval;
 
     public DataExtractServiceImpl(LocationRepository locationRepository, DataExtractStatusRepository dataExtractStatusRepository,
-                                  CsvExtractCreationService csvExtractCreationService,CloudBlobService cloudBlobService){
+                                  CloudBlobService cloudBlobService){
         this.locationRepository = locationRepository;
         this.dataExtractStatusRepository = dataExtractStatusRepository;
-        this.csvExtractCreationService = csvExtractCreationService;
         this.cloudBlobService = cloudBlobService;
     }
 
@@ -56,7 +54,8 @@ public class DataExtractServiceImpl implements DataExtractService {
         try {
             setExtractionStatus("started");
             List<Location> location = getLocationListing();
-            String csvExtractName = csvExtractCreationService.createCsv(location);
+//            String csvExtractName = csvExtractCreationService.createCsv(location);
+            String csvExtractName = CsvExtractUtility.createCsv(location);
             setExtractionStatus("completed");
             cloudBlobService.uploadDataExtract(csvExtractName);
 

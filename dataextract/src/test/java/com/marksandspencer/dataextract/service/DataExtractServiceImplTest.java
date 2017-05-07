@@ -1,7 +1,9 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Location;
+import com.marksandspencer.dataextract.helper.CsvExtractUtility;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.LocationRepository;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
@@ -42,7 +44,7 @@ public class DataExtractServiceImplTest {
 
 
     @Mock
-    private CsvExtractCreationService mockCsvExtractCreationService;
+    private CsvExtractUtility mockCsvExtractCreationService;
 
     @Mock
     private CloudBlobService mockCloudBlobService;
@@ -61,7 +63,6 @@ public class DataExtractServiceImplTest {
         when(mockLocationRepository.findAll()).thenReturn(locationList);
         dataExtractService.extractData();
         verify(mockDataExtractStatus,times(1)).setExtractStatus("started");
-        verify(mockCsvExtractCreationService,times(1)).createCsv(anyList());
         verify(mockDataExtractStatus,times(1)).setExtractStatus("completed");
         verify(mockDataExtractRepository,times(2)).save(mockDataExtractStatus);
         verify(mockCloudBlobService,times(1)).uploadDataExtract(anyString());
