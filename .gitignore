@@ -39,3 +39,4 @@ npm-debug.log
 /extractor/gradle.properties
 build
 /dataextract/src/main/resources/application.yml
+/dataextract/gradle.properties
