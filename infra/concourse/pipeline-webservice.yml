@@ -88,7 +88,7 @@ resources:
       branch: {{GIT_BRANCH}}
       private_key: {{GIT_PRIVATE_KEY}}
       paths:
-        - webservice/*.*
+        - webservice/**
 
 #  - name: git-repo-cache
 #    type: gradle-cache
@@ -134,7 +134,7 @@ resources:
   - name: my-timer
     type: time
     source:
-      interval: 30m
+      interval: 1440m
 
   - name: metadata
     type: build-metadata

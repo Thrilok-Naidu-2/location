@@ -21,6 +21,36 @@ springBoot {
     mainClass = "com.marksandspencer.dataextract.Application"
 }
 
+jar {
+    baseName = 'location-dataextract'
+    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes 'Implementation-Title': 'Location-DataExtract',
+                'Implementation-Version': version
+    }
+}
+
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+//    systemProperty "spring.profiles.active", "prod"
+}
+
+test{
+    systemProperties = System.properties
+
+}
+
+acceptanceTest{
+    systemProperties = System.properties
+
+}
+
+integrationTest {
+    systemProperties = System.properties
+
+}
+
 dependencies {
     compile "org.javers:javers-core:3.1.0"
     compile "com.thoughtworks.xstream:xstream:1.4.9"

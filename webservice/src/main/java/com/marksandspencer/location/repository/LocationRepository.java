@@ -6,10 +6,13 @@ import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @Repository
 public interface LocationRepository extends MongoRepository<Location, String> {
 	Location findByLocationId(String locationId);
+
+    List<Location> findByLocationIdIn(List<String> locationId);
 
 	ArrayList<Location> findByLocationNameMatchesRegexOrderByLocationNameAsc(String regex);
 

@@ -34,25 +34,25 @@ fly --target dachs sync
 
 ## using credentials.yml - navigate to concourse directory
 fly set-pipeline --target dachs \
---config pipeline.yml \
---pipeline location-service \
+--config pipeline-{apptype}.yml \
+--pipeline location-service-{apptype} \
 --load-vars-from credentials.yml \
 --load-vars-from params.yml \
 --non-interactive
 
 ## destroy pipeline
-fly destroy-pipeline -t dachs --pipeline location-service
+fly destroy-pipeline -t dachs --pipeline location-service-webservice
 
 ## unpause pipeline
-fly unpause-pipeline -t dachs --pipeline location-service
+fly unpause-pipeline -t dachs --pipeline location-service-webservice
 
 ## make pipeline public in order to have icons on the root README
-fly -t dachs expose-pipeline --pipeline location-service
+fly -t dachs expose-pipeline --pipeline location-service-webservice
 
 # extractor, flume, dataextract pipeline creation
-fly set-pipeline --target dachs --config pipeline-extractor.yml --pipeline product-service-extractor --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
-fly set-pipeline --target dachs --config pipeline-dataextract.yml --pipeline product-service-dataextract --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
-fly set-pipeline --target dachs --config pipeline-flume.yml --pipeline product-service-flume --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
+fly set-pipeline --target dachs --config pipeline-extractor.yml --pipeline location-service-extractor --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
+fly set-pipeline --target dachs --config pipeline-dataextract.yml --pipeline location-service-dataextract --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
+fly set-pipeline --target dachs --config pipeline-flume.yml --pipeline location-service-flume --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
 
 ```
 

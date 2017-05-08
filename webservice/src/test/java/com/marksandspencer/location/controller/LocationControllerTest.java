@@ -13,6 +13,7 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
 import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyList;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -26,6 +27,8 @@ public class LocationControllerTest {
 	private final String mockedLocationId = "1234";
 
 	private final String locationName = "Donnington";
+
+	private final String urlGetByIds = "details";
 
 	@Test
 	public void shouldGetRegistryListingForJson() {
@@ -154,4 +157,19 @@ public class LocationControllerTest {
                 .when().get(LOCATION_PATH + "idOrName/" + mockedLocationId + "/" + locationName).then().statusCode(200).assertThat()
                 .body(matchesXsdInClasspath("contract/raml/get-locations-locationId.schema.xsd"));
     }
+
+	@Test
+	public void shouldGetLocationsByLocationId() {
+		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
+		when(locationService.getLocationById(anyList())).thenReturn(LocationFactory.getLocations());
+
+		given().standaloneSetup(new LocationController(locationService)).contentType(ContentType.JSON)
+				.body("{\"locationId\":[\"1\",\"2\"]"
+						+ "\n}")
+				.when().post(LOCATION_PATH
+				+ urlGetByIds)
+				.then().statusCode(200);
+
+		verify(locationService, times(1)).getLocationById(anyList());
+	}
 }

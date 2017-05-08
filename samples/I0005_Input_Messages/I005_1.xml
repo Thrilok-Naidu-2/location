@@ -101,12 +101,12 @@
  <ns0:Payload>
   <ns0:Site>
    <SiteNo></SiteNo>
-   <SiteNo1>0000000437</SiteNo1>
-   <Site>0437</Site>
+   <SiteNo1>0000000438</SiteNo1>
+   <Site>0438</Site>
    <AutoDASInd>2</AutoDASInd>
    <Owner>P1190726</Owner>
    <IntlLocNo1>5012068</IntlLocNo1>
-   <IntLocNo2>00437</IntLocNo2>
+   <IntLocNo2>00438</IntLocNo2>
    <IntLocNoInd>6</IntLocNoInd>
    <CustOrderCollectionType>1</CustOrderCollectionType>
    <CSSMStoreflag>X</CSSMStoreflag>
@@ -122,8 +122,8 @@
    <CFTOInd>Y</CFTOInd>
    <LocationTypeName>Full Line</LocationTypeName>
    <VatRegionNo>GB232128892</VatRegionNo>
-   <DivisionDesc>Premier Major & High St</DivisionDesc>
-   <AreaDesc>Merseyside Cheshire & North Wa</AreaDesc>
+   <DivisionDesc>Premier Major  High St</DivisionDesc>
+   <AreaDesc>Merseyside Cheshire  North Wa</AreaDesc>
    <StoreClass>ZCCL18</StoreClass>
    <SiteProfile>Z001</SiteProfile>
    <SiteCat>A</SiteCat>

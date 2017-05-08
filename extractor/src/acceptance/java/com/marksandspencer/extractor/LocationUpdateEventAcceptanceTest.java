@@ -78,7 +78,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
-    public void processKafkaMessageForNewProductShouldNotEmitEvents() throws Exception {
+    public void processKafkaMessageForNewLocationShouldNotEmitEvents() throws Exception {
         when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(null);
         putMessageOnKafka(topic, locationMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
@@ -86,7 +86,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
-    public void processKafkaMessageForExistingProductShouldEmitEvents() throws Exception {
+    public void processKafkaMessageForExistingLocationShouldEmitEvents() throws Exception {
         final String messageForLocationUpdate = FileUtils.readFile(updatedLocationFileName);
         when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(getMockedLocation());
         putMessageOnKafka(topic, messageForLocationUpdate);
@@ -119,4 +119,3 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
 }
-
