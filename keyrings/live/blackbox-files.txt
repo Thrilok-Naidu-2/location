@@ -8,3 +8,4 @@ webservice/gradle.properties
 webservice/src/main/resources/application.yml
 extractor/src/main/resources/application.yml
 extractor/gradle.properties
+dataextract/src/main/resources/application.yml
