@@ -5,7 +5,12 @@ import com.fasterxml.jackson.dataformat.csv.CsvMapper;
 import com.fasterxml.jackson.dataformat.csv.CsvSchema;
 import com.marksandspencer.dataextract.domain.Location;
 
-import java.io.*;
+import java.io.BufferedOutputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.File;
+
+import java.io.OutputStreamWriter;
 import java.util.List;
 
 /**
@@ -13,18 +18,18 @@ import java.util.List;
  */
 public class CsvExtractUtility {
 
-    public static String createCsv(List<Location> location) throws IOException {
-        CsvMapper csvMapper = new CsvMapper();
+    public static String createCsv(final List<Location> location) throws IOException {
+        final CsvMapper csvMapper = new CsvMapper();
         CsvSchema schema = csvMapper.schemaFor(Location.class);
         schema = schema.withColumnSeparator(',');
         schema = schema.withHeader();
 
-        ObjectWriter myObjectWriter = csvMapper.writer(schema);
-        File tempFile = new File("locations.csv");
+        final ObjectWriter myObjectWriter = csvMapper.writer(schema);
+        final File tempFile = new File("locations.csv");
 
-        FileOutputStream tempFileOutputStream = new FileOutputStream(tempFile);
-        BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(tempFileOutputStream, 1024);
-        OutputStreamWriter writerOutputStream = new OutputStreamWriter(bufferedOutputStream, "UTF-8");
+        final FileOutputStream tempFileOutputStream = new FileOutputStream(tempFile);
+        final BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(tempFileOutputStream, 1024);
+        final OutputStreamWriter writerOutputStream = new OutputStreamWriter(bufferedOutputStream, "UTF-8");
         myObjectWriter.writeValue(writerOutputStream, location);
         return tempFile.getName();
     }
