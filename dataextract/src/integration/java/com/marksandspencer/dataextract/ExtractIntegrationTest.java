@@ -10,7 +10,10 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.LocationRepository;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.hamcrest.CoreMatchers;
-import org.junit.*;
+import org.junit.Test;
+import org.junit.Assert;
+import org.junit.Before;
+
 import org.junit.runner.RunWith;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,7 +45,7 @@ public class ExtractIntegrationTest {
 
     private String baseUrl = "http://localhost:";
 
-    private String extractServiceUri = "/api/v1/extractdata";
+    private String extractServiceUri = "/api/location/v1/extractdata";
 
     @Autowired
     private DataExtractService dataExtractService;
@@ -65,8 +68,8 @@ public class ExtractIntegrationTest {
     public void extractionStarted() throws InterruptedException {
 
         final String path = baseUrl + port + extractServiceUri;
-        DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("location");
-        dataExtractStatus.setExtractTime(Instant.now().minus(9,ChronoUnit.HOURS));
+        final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("location");
+        dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
         dataExtractStatusRepository.save(dataExtractStatus);
         given().when().get(path).then().body(CoreMatchers.containsString(Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE)).statusCode(201);
     }
@@ -75,10 +78,10 @@ public class ExtractIntegrationTest {
     public void downloadExtract() throws UnsupportedEncodingException, InterruptedException {
 
         final String path = baseUrl + port + extractServiceUri;
-        List<Location> locationList = dataExtractService.getLocationListing();
-        String sasUri = given().when().get(path).then().extract().response().asString();
-        String decodedSasUri = URLDecoder.decode(sasUri,"UTF-8");
-        String blobContent = given().when().get(decodedSasUri).then().extract().asString();
+        final List<Location> locationList = dataExtractService.getLocationListing();
+        final String sasUri = given().when().get(path).then().extract().response().asString();
+        final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
+        final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
         Assert.assertTrue(blobContent.contains(locationList.get(0).getLocationId()));
     }
 
@@ -87,23 +90,23 @@ public class ExtractIntegrationTest {
     public void checkDownloadExtractContent() throws UnsupportedEncodingException, InterruptedException {
         final String path = baseUrl + port + extractServiceUri;
 
-        Location location = new Location();
+        final Location location = new Location();
         location.setLocationId("L001");
         location.setSite("Hemel");
         location.setStoreTypeCode("Depot");
 
         locationRepository.save(location);
 
-        DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("location");
-        dataExtractStatus.setExtractTime(Instant.now().minus(9,ChronoUnit.HOURS));
+        final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("location");
+        dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
         dataExtractStatusRepository.save(dataExtractStatus);
 
         given().when().get(path).then().body(CoreMatchers.containsString(Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE)).statusCode(201);
         Thread.sleep(100);
 
-        String sasUri = given().when().get(path).then().extract().response().asString();
-        String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
-        String blobContent = given().when().get(decodedSasUri).then().extract().asString();
+        final String sasUri = given().when().get(path).then().extract().response().asString();
+        final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
+        final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
 
 
         Assert.assertTrue(blobContent.contains(location.getLocationId()));
