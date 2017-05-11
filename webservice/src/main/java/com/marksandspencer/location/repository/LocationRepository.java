@@ -1,32 +1,21 @@
 package com.marksandspencer.location.repository;
 
 import com.marksandspencer.location.domain.Location;
-import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.Query;
+import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Repository
-public interface LocationRepository extends MongoRepository<Location, String> {
+public interface LocationRepository extends PagingAndSortingRepository<Location, String> {
 	Location findByLocationId(String locationId);
 
     List<Location> findByLocationIdIn(List<String> locationId);
 
-	ArrayList<Location> findByLocationNameMatchesRegexOrderByLocationNameAsc(String regex);
-
-    //Find by LocationId sort by order alphabetically ascending ( a -> z )
-    ArrayList<Location> findAllByOrderByLocationIdAsc();
-
-    //Find by Type sort by order alphabetically ascending ( a -> z )
-    ArrayList<Location> findAllByOrderByLocationNameAsc();
-
-    //Find by LocationId sort by order alphabetically descending ( z -> a )
-    ArrayList<Location> findAllByOrderByLocationIdDesc();
-
-    //Find by Type sort by order alphabetically descending ( z -> a )
-    ArrayList<Location> findAllByOrderByLocationNameDesc();
+    Page<Location> findByLocationNameMatchesRegex(final Pageable pageable, String regex);
 
     // Query where query condition set by two parameters
     @Query(" { 'locationId' : ?0 }, { 'locationName' : ?1 } ")

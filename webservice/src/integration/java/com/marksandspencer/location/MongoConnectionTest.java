@@ -23,7 +23,7 @@ public class MongoConnectionTest {
 
 	@Test
 	public void testConnection() {
-		assertNotEquals("Checking that there is at least one document in the collection", 0, repo.findAll().size());
+		assertNotEquals("Checking that there is at least one document in the collection", 0, (int) repo.count());
 		// final RegisteredService doc = repo.findByName("test-service");
 		// assertTrue("test service for testing purposes".equals(doc.getDescription()));
 	}

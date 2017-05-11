@@ -3,6 +3,7 @@ package com.marksandspencer.location.controller;
 import com.marksandspencer.location.domain.LocationForm;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,8 +21,8 @@ public class LocationWebController {
 	}
 
 	@RequestMapping(value = "/", method = RequestMethod.GET)
-	public ModelAndView getAllLocations(final ModelAndView mv) {
-		mv.addObject("listing", locationService.getLocationListing("", "", ""));
+	public ModelAndView getAllLocations(final ModelAndView mv, final Pageable pageable) {
+		mv.addObject("listing", locationService.getLocationListing("", pageable));
 		mv.addObject("location", new LocationForm());
 		mv.setViewName("locationRegistry");
 		return mv;
