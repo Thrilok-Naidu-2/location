@@ -68,3 +68,7 @@ dependencies {
     testCompile "org.springframework.boot:spring-boot-starter-test"
 
 }
+
+check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest, checkstyleIntegrationTest
+acceptanceTest.dependsOn checkstyleAcceptanceTest
+integrationTest.dependsOn checkstyleIntegrationTest
