@@ -11,7 +11,7 @@ var chaiHttp = require('chai-http');
 var fs = require('fs');
 var async = require('async');
 var isProdEnv = false;
-var baseurl =  grunt.template.process("<%= 'https://api-' +   grunt.option('env') +  '.marksandspencer.com/v1/location/mock/listing' %>");
+var baseurl =  grunt.template.process("<%= 'https://api-' +   grunt.option('env') +  '.marksandspencer.com/v1/locations/mock/listing' %>");
 
 chai.use(chaiHttp);
 if (grunt.option('env') == 'prod') {
@@ -48,7 +48,7 @@ describe('Location API ',function() {
     }
 
         
-	describe('Location Test for Json Response : GET /location/listing', function() {
+	describe('Location Test for Json Response : GET /locations/listing', function() {
 	    	
 		this.timeout(10000);
 	    	
@@ -69,13 +69,13 @@ describe('Location API ',function() {
                 request.get(options, function (error, response, body) {
                    console.log("response body is : \n", body);
                    var jsonResponseBody = JSON.parse(body);
-                   console.log(jsonResponseBody["location"]);
-                   console.log(jsonResponseBody.location.listing[1].name);
+                   console.log(jsonResponseBody["locations"]);
+                   console.log(jsonResponseBody.locations.listing[1].name);
                    assert.equal(getRequest.responseCode, response.statusCode );
                    assert.property(jsonResponseBody, 'location');
-                   assert.equal(jsonResponseBody.location.listing[0].name, 'test-service1');
-                   assert.equal(jsonResponseBody.location.listing[1].name, 'test-service2');
-                   assert.equal(jsonResponseBody.location.listing[2].name, 'test-service3');
+                   assert.equal(jsonResponseBody.locations.listing[0].name, 'test-service1');
+                   assert.equal(jsonResponseBody.locations.listing[1].name, 'test-service2');
+                   assert.equal(jsonResponseBody.locations.listing[2].name, 'test-service3');
                    done();
 	               console.log("\n************************** test 1 end **********************");
     	        })   	

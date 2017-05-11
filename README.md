@@ -69,3 +69,4 @@ For more information visit the [Confluence](https://confluence.devops.mnscorp.ne
 Any questions, email the team at *grp-mainframeservicesteam@mnscorp.onmicrosoft.com*
 
 ## PR check
+To check the PR do the following steps

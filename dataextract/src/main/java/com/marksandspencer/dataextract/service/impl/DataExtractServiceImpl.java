@@ -14,10 +14,10 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 
-import java.io.*;
-import java.time.*;
+import java.io.IOException;
+import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.*;
+import java.util.List;
 import java.util.concurrent.Future;
 
 
@@ -29,6 +29,7 @@ import java.util.concurrent.Future;
 public class DataExtractServiceImpl implements DataExtractService {
 
     private LocationRepository locationRepository;
+
     private DataExtractStatusRepository dataExtractStatusRepository;
 
     private CloudBlobService cloudBlobService;
@@ -36,8 +37,8 @@ public class DataExtractServiceImpl implements DataExtractService {
     @Value("${blob.extractInterval}")
     private int extractInterval;
 
-    public DataExtractServiceImpl(LocationRepository locationRepository, DataExtractStatusRepository dataExtractStatusRepository,
-                                  CloudBlobService cloudBlobService){
+    public DataExtractServiceImpl(final LocationRepository locationRepository, final DataExtractStatusRepository dataExtractStatusRepository,
+                                  final CloudBlobService cloudBlobService) {
         this.locationRepository = locationRepository;
         this.dataExtractStatusRepository = dataExtractStatusRepository;
         this.cloudBlobService = cloudBlobService;
@@ -45,7 +46,7 @@ public class DataExtractServiceImpl implements DataExtractService {
 
 
     public List<Location> getLocationListing() {
-        List<Location> locationList = locationRepository.findAll();
+        final List<Location> locationList = locationRepository.findAll();
         return locationList;
     }
 
@@ -53,9 +54,9 @@ public class DataExtractServiceImpl implements DataExtractService {
     public Future<String> extractData() {
         try {
             setExtractionStatus("started");
-            List<Location> location = getLocationListing();
+            final List<Location> location = getLocationListing();
 //            String csvExtractName = csvExtractCreationService.createCsv(location);
-            String csvExtractName = CsvExtractUtility.createCsv(location);
+            final String csvExtractName = CsvExtractUtility.createCsv(location);
             setExtractionStatus("completed");
             cloudBlobService.uploadDataExtract(csvExtractName);
 
@@ -66,36 +67,33 @@ public class DataExtractServiceImpl implements DataExtractService {
     }
 
 
-    public boolean isDataExtractionRunning(){
-        DataExtractStatus dataExtractStatus = getDataExtractStatus();
+    public boolean isDataExtractionRunning() {
+        final DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus != null && dataExtractStatus.getExtractStatus().equalsIgnoreCase("started")) {
             return true;
-        }
-        else {
+        } else {
             return false;
         }
     }
 
-    private DataExtractStatus getDataExtractStatus(){
+    private DataExtractStatus getDataExtractStatus() {
         return dataExtractStatusRepository.findByExtractName("location");
     }
 
 
-    private void setExtractionStatus(String status){
+    private void setExtractionStatus(final String status) {
         if (status.equalsIgnoreCase("started")) {
             DataExtractStatus dataExtractStatus = getDataExtractStatus();
             if (dataExtractStatus != null) {
                 dataExtractStatus.setExtractStatus(status);
                 dataExtractStatus.setExtractTime(Instant.now());
                 dataExtractStatusRepository.save(dataExtractStatus);
-            }
-            else {
+            } else {
                 dataExtractStatus = new DataExtractStatus("location", Instant.now(), status);
                 dataExtractStatusRepository.save(dataExtractStatus);
             }
-        }
-        else if (status.equalsIgnoreCase("completed")) {
-            DataExtractStatus extractStatus = getDataExtractStatus();
+        } else if (status.equalsIgnoreCase("completed")) {
+            final DataExtractStatus extractStatus = getDataExtractStatus();
             extractStatus.setExtractStatus(status);
             extractStatus.setExtractTime(Instant.now());
             dataExtractStatusRepository.save(extractStatus);
@@ -104,13 +102,14 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     public boolean getLatestExtract() {
         boolean status = true;
-        DataExtractStatus dataExtractStatus = getDataExtractStatus();
+        final DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus != null) {
-            Instant lastExtractDateTime = dataExtractStatus.getExtractTime();
-            Instant currentDate = Instant.now();
+            final Instant lastExtractDateTime = dataExtractStatus.getExtractTime();
+            final Instant currentDate = Instant.now();
 
-            if (ChronoUnit.HOURS.between(lastExtractDateTime, currentDate) < 8)
+            if (ChronoUnit.HOURS.between(lastExtractDateTime, currentDate) < 8) {
                 status = false;
+            }
         }
         return status;
     }
