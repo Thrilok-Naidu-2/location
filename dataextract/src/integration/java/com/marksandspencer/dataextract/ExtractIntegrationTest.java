@@ -12,7 +12,6 @@ import com.marksandspencer.dataextract.service.DataExtractService;
 import org.hamcrest.CoreMatchers;
 import org.junit.Test;
 import org.junit.Assert;
-import org.junit.Before;
 
 import org.junit.runner.RunWith;
 
@@ -58,12 +57,6 @@ public class ExtractIntegrationTest {
     private LocationRepository locationRepository;
 
 
-    @Before
-    public void setup(){
-
-
-    }
-
     @Test
     public void extractionStarted() throws InterruptedException {
 
@@ -92,8 +85,8 @@ public class ExtractIntegrationTest {
 
         final Location location = new Location();
         location.setLocationId("L001");
-        location.setSite("Hemel");
-        location.setStoreTypeCode("Depot");
+        location.setLocationManagerId("Hemel");
+        location.setLocationCategory("Depot");
 
         locationRepository.save(location);
 
