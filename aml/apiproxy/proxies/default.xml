@@ -37,13 +37,6 @@
                 <Name>Quota_LimitTraffic</Name>
             </Step>
             <Step>
-                <Name>JavaScript_SetCacheKey</Name>
-            </Step>
-            <Step>
-                <Condition>(request.header.ms_cacheDisabled == null OR request.header.ms_cacheDisabled != true)</Condition>
-                <Name>ResponseCache_SetCache</Name>
-            </Step>
-            <Step>
                 <Name>BasicAuthentication_SetHeaders</Name>
             </Step>
         </Request>
@@ -54,22 +47,7 @@
     <PostFlow name="PostFlow">
         <Response>
             <Step>
-                <Condition>(request.header.ms_cacheDisabled == null OR request.header.ms_cacheDisabled != true)</Condition>
-                <Name>JavaScript_SetResponseCacheValues</Name>
-            </Step>
-            <Step>
-                <Condition>(request.header.ms_cacheDisabled == null OR request.header.ms_cacheDisabled != true)</Condition>
-                <Name>JavaScript_SetExpiresInHeaderBeforeCache</Name>
-            </Step>
-            <Step>
-                <Condition>((flow.mscache.cacheValueInSeconds != null) AND (request.header.ms_cacheDisabled == null OR request.header.ms_cacheDisabled != true))</Condition>
-                <Name>ResponseCache_SetCache</Name>
-            </Step>
-            <Step>
                 <Name>JavaScript_SetQuotaHeaders</Name>
-            </Step>
-            <Step>
-                <Name>JavaScript_SetMaxAgeInHeaderAfterCache</Name>
             </Step>
             <Step>
                 <Name>JavaScript_WrapAsJSONPIfNeeded</Name>
