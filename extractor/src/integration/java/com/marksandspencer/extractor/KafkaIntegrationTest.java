@@ -64,8 +64,6 @@ public class KafkaIntegrationTest {
 
     private static String locationId;
 
-    private boolean slept = false;
-
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
@@ -83,7 +81,7 @@ public class KafkaIntegrationTest {
     public void addKafkaMessageSuccess() throws Exception {
         putMessageOnKafka(topic, locationMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        assertThat(listener.getLatch().getCount()).isEqualTo(0);
+        Thread.sleep(400);
         assertThat(findByLocationId(locationId)).isNotNull();
     }
 
@@ -92,13 +90,12 @@ public class KafkaIntegrationTest {
         putMessageOnKafka(topic, locationMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         listener.resetLatch();
-        Thread.sleep(200);
+        Thread.sleep(300);
 
         final Location existingLocation = findByLocationId(locationId);
         putMessageOnKafka(topic, updatedLocationMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        assertThat(listener.getLatch().getCount()).isEqualTo(0);
-        Thread.sleep(100);
+        Thread.sleep(400);
         final Location addedLocation = findByLocationId(locationId);
         assertThat(addedLocation).isNotNull();
         assertThat(addedLocation.getLocationName()).isNotEqualTo(existingLocation.getLocationName());
@@ -120,15 +117,12 @@ public class KafkaIntegrationTest {
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
-        if (!slept) {
-            Thread.sleep(2000);
-            slept = true;
-        }
+        Thread.sleep(2000);
         template.send(topic, message);
     }
 
     private String retrieveLocationId() {
         final String intlLocNo2 = siteCdf.getPayload().getSite().getIntLocNo2();
-        return  (intlLocNo2 != null ? StringUtils.stripStart(intlLocNo2, "0") : "");
+        return  (intlLocNo2 != null ? StringUtils.right(intlLocNo2, 4) : "");
     }
 }
