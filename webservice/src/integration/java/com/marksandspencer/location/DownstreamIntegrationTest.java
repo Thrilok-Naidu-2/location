@@ -54,7 +54,7 @@ public class DownstreamIntegrationTest {
 
 	private String path;
 
-	private List<Location> initialData;
+	private int initialData;
 
 	private List<Location> newlyCreatedLocations;
 
@@ -77,7 +77,7 @@ public class DownstreamIntegrationTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedLocations = new ArrayList<Location>();
 
-		initialData = locationRepository.findAll();
+		initialData = (int) locationRepository.count();
 		locationRepository.save(testService);
 		newlyCreatedLocations.add(testService);
 	}
@@ -94,7 +94,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + "listing")
 				.then()
 				.statusCode(200)
-				.body("locations.listing.size()", equalTo(initialData.size() + 1));
+				.body("locations.listing.content.size()", equalTo(initialData + 1));
 	}
 
 	@Test

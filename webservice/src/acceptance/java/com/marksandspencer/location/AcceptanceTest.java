@@ -119,7 +119,7 @@ public class AcceptanceTest {
 	@Test
 	public void shouldGetLocations() {
 		final String path = baseUrl + port + registryServiceUri + getLocationByLocationsId;
-		when(mockLocationService.getLocationById(mockLocationIds)).thenReturn(LocationFactory.getLocations());
+		when(mockLocationService.getLocationById(mockLocationIds)).thenReturn(LocationFactory.getLocationsList());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"locationId\":[\""
 				+ mockLocationId1
