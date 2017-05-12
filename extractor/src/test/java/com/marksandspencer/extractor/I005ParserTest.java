@@ -18,7 +18,7 @@ public class I005ParserTest {
     public void testParserWhenSiteCdfIsValidIsSuccessful() {
         final Location location = parser.parse(buildMockedSiteCdf());
         assertThat(location.getCurrencyCode(), is("EUR"));
-        assertThat(location.getLocationId(), is("67890") );
+        assertThat(location.getLocationId(), is("7890") );
         assertThat(location.getLocationDescription(), is("SUPPLIER") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus(), is("Open for Delivery"));
