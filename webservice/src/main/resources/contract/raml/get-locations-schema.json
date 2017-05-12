@@ -6,25 +6,30 @@
       "type": "object",
       "properties": {
         "listing": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "locationId": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "category": {
-                "type": "string"
+          "type": "object",
+          "properties": {
+            "content": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "locationId": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "locationId",
+                  "name",
+                  "description"
+                ]
               }
-            },
-            "required": [
-              "locationId",
-              "name",
-              "description"
-            ]
+            }
           }
         }
       }

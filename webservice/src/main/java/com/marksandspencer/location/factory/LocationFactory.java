@@ -5,8 +5,11 @@ import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationForm;
 import com.marksandspencer.location.domain.LocationListing;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class LocationFactory {
@@ -21,18 +24,33 @@ public class LocationFactory {
 
     /**
      * Create a mock list of locations.
-     * @return {@link LocationListing}
+     * @return List {@link LocationListing}
      */
-    public static ArrayList<LocationListing> getLocationList() {
+    public static List<LocationListing> getLocationList() {
 
         final ArrayList<LocationListing> listing = new ArrayList<>();
 
         final LocationListing list_one = new LocationListing();
         list_one.setLocationId("1234");
-        list_one.setName("Donnington");
-        list_one.setDescription("Store - food");
+        list_one.setName("Marble Arch");
+        list_one.setDescription("Store");
         listing.add(list_one);
+
+        final LocationListing list_two = new LocationListing();
+        list_two.setLocationId("7845");
+        list_two.setName("Bradford NDC");
+        list_two.setDescription("Depot");
+        listing.add(list_two);
+
         return listing;
+    }
+
+    /**
+     * Create a mock page of locations.
+     * @return Page {@link LocationListing}
+     */
+    public static Page<LocationListing> getLocationListPage() {
+        return new PageImpl<LocationListing>(getLocationList());
     }
 
 	/**
@@ -87,9 +105,9 @@ public class LocationFactory {
 
     /**
      * Get a list of Locations.
-     * @return ArrayList<>{@link Location}
+     * @return Page<>{@link Location}
      */
-    public static ArrayList<Location> getLocations() {
+    public static List<Location> getLocationsList() {
         final ArrayList<Location> locations = new ArrayList<>();
 
         final Location location = new Location();
@@ -110,7 +128,7 @@ public class LocationFactory {
         location_1.setCurrencyCode("Sterling");
         location_1.setLocationClass(DEPOT);
         location_1.setLocationStatus(ACTIVE);
-		locations.add(location_1);
+        locations.add(location_1);
 
         final Location location_2 = new Location();
         location_2.setLocationName("Marble Arch");
@@ -120,7 +138,7 @@ public class LocationFactory {
         location_2.setCurrencyCode("Rupee");
         location_2.setLocationClass(DEPOT);
         location_2.setLocationStatus(ACTIVE);
-		locations.add(location_2);
+        locations.add(location_2);
 
         final Location location_3 = new Location();
         location_3.setLocationName("Donnington");
@@ -130,8 +148,16 @@ public class LocationFactory {
         location_3.setCurrencyCode("Dollar");
         location_3.setLocationClass(DEPOT);
         location_3.setLocationStatus(ACTIVE);
-		locations.add(location_3);
+        locations.add(location_3);
 
         return locations;
+    }
+
+    /**
+     * Get a list of Locations.
+     * @return Page<>{@link Location}
+     */
+    public static Page<Location> getLocations() {
+        return new PageImpl<Location>(getLocationsList());
     }
 }

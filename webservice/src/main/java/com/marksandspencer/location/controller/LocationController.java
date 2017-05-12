@@ -9,11 +9,16 @@ import com.github.fge.jsonschema.main.JsonValidator;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationIds;
 import com.marksandspencer.location.domain.LocationList;
+import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.LocationsList;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.service.LocationService;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -42,15 +47,23 @@ public class LocationController {
 
     /**
      * Get {@link LocationList} with optional sorting.
-     * @param sortBy is the attribute to sort list on.
-     * @param sortOrder order in which to sort .i.e asc or dsc.
+     * @param siteRegex search keyword.
+     * @param pageable what to sort by and order in which to sort .i.e asc or dsc.
      * @return {@link LocationList}
      */
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page."),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")})
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
 	public ResponseEntity<LocationList> getAllLocations(@RequestParam(value = "siteRegex", required = false) final String siteRegex,
-														@RequestParam(value = "sortBy", required = false ) final String sortBy,
-														@RequestParam(value = "sortOrder", required = false ) final String sortOrder ) {
-        return new ResponseEntity<>(new LocationList(locationService.getLocationListing(siteRegex, sortBy, sortOrder)), HttpStatus.OK);
+														final Pageable pageable) {
+        return new ResponseEntity<>(new LocationList((PageImpl<LocationListing>) locationService.getLocationListing(siteRegex, pageable)), HttpStatus.OK);
 	}
 
     /**

@@ -4,17 +4,18 @@ import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class LocationServiceMockImpl implements LocationService {
 
 	@Override
-	public ArrayList<LocationListing> getLocationListing(final String regex, final String sortBy, final String sortOrder) {
-		return LocationFactory.getLocationList();
+	public Page<LocationListing> getLocationListing(final String regex, final Pageable pageable) {
+		return LocationFactory.getLocationListPage();
 	}
 
 	@Override
@@ -24,7 +25,7 @@ public class LocationServiceMockImpl implements LocationService {
 
 	@Override
 	public List<Location> getLocationById(final List<String> locationId) {
-		return LocationFactory.getLocations();
+		return LocationFactory.getLocationsList();
 	}
 
 	@Override
