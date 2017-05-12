@@ -4,9 +4,9 @@ import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.impl.LocationServiceImpl;
 import io.restassured.http.ContentType;
+import org.apache.http.HttpStatus;
 import org.junit.Test;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
@@ -39,7 +39,7 @@ public class LocationControllerTest {
 		when(locationService.getLocationListing(anyString(), anyObject() )).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(MockMvcBuilders.standaloneSetup(new LocationController(locationService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
-				.when().get(LOCATION_PATH + "listing" ).then().statusCode(HttpStatus.OK.value()).assertThat()
+				.when().get(LOCATION_PATH + "listing" ).then().statusCode(HttpStatus.SC_OK).assertThat()
 				.body(matchesJsonSchemaInClasspath("contract/raml/get-locations-schema.json"));
 	}
 
@@ -50,7 +50,7 @@ public class LocationControllerTest {
 
         given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(MockMvcBuilders.standaloneSetup(new LocationController(locationService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
-                .when().get(LOCATION_PATH + "listing" ).then().statusCode(HttpStatus.OK.value()).assertThat()
+                .when().get(LOCATION_PATH + "listing" ).then().statusCode(HttpStatus.SC_OK).assertThat()
                 .body(matchesJsonSchemaInClasspath("contract/raml/get-locations-200.example.json"));
     }
 
@@ -60,7 +60,7 @@ public class LocationControllerTest {
 		when(locationService.getLocationById(mockedLocationId)).thenReturn(LocationFactory.getLocation());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.OK.value()).assertThat()
+                .when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
                 .body(matchesJsonSchemaInClasspath("contract/raml/get-locations-locationId.schema.json"));
 	}
 
@@ -70,7 +70,7 @@ public class LocationControllerTest {
 		when(locationService.getLocationById(mockedLocationId)).thenReturn(LocationFactory.getLocation());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.OK.value()).assertThat()
+                .when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
                 .body(matchesXsdInClasspath("contract/raml/get-locations-locationId.schema.xsd"));
 	}
 
@@ -80,7 +80,7 @@ public class LocationControllerTest {
 		when(locationService.getLocationById(mockedLocationId)).thenThrow(new NoLocationFoundException("No location with location ID " + mockedLocationId + " found."));
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new LocationController(locationService))
-				.when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.NOT_FOUND.value()).assertThat()
+				.when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
 				.body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"));
 	}
 

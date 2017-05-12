@@ -42,7 +42,7 @@ public class LocationServiceImpl implements LocationService {
 	public Location getLocationById(final String locationId) {
 		final Location location = locationRepository.findByLocationId(locationId);
 		if (location == null) {
-			throw new NoLocationFoundException("Location with id " + locationId + " could not be found");
+			throw new NoLocationFoundException("Location with id " + locationId + " could not be found.");
 		}
 		return location;
 	}
