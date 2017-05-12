@@ -71,7 +71,7 @@ public class LocationController {
      * @param locationId LocationId of location.
      * @return {@link Location}
      */
-	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/id/{locationId}", method = RequestMethod.GET)
 	public ResponseEntity<Location> getLocationByLocationId(@PathVariable final String locationId) {
 		return new ResponseEntity<>(locationService.getLocationById(locationId), HttpStatus.OK);
 	}
@@ -97,31 +97,6 @@ public class LocationController {
     public ResponseEntity<Location> getLocationByLocationIdOrSite(@PathVariable final String locationId, @PathVariable final String locationName) {
         return new ResponseEntity<>(locationService.findByLocationIdOrLocationName(locationId, locationName), HttpStatus.OK);
     }
-
-    /**
-     * Update Location with location details provided.
-     * @param locationId the id of the location.
-     * @param location the updated location.
-     * @return {@link MessageResponse} containing a success or failure message.
-     */
-	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity<MessageResponse> update(@PathVariable final String locationId, @Valid @RequestBody final Location location) {
-		final MessageResponse msg = new MessageResponse();
-		try {
-			final ProcessingReport report = getJsonValidationReport(location, LocationService.class.getResource("/contract/raml/post-locations-locationId.schema.json"));
-			if (report.isSuccess()) {
-				locationService.updateLocation(location);
-				msg.setMessage("Successfully updated Location");
-				return new ResponseEntity<>(msg, HttpStatus.OK);
-			} else {
-				msg.setMessage(report.toString());
-				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-			}
-		} catch (IOException e) {
-			msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-		}
-	}
 
 	/**
 	 * Returns a list of the given locations.
@@ -167,12 +142,12 @@ public class LocationController {
 	}
 
 	@ExceptionHandler(LocationAlreadyExistsException.class)
-	public ResponseEntity<MessageResponse> serviceAlreadyExistsExceptionHandler(final LocationAlreadyExistsException ex) {
+	public ResponseEntity<MessageResponse> locationAlreadyExistsExceptionHandler(final LocationAlreadyExistsException ex) {
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(NoLocationFoundException.class)
-	public ResponseEntity<MessageResponse> noServiceFoundExceptionHandler(final NoLocationFoundException ex) {
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
+	public ResponseEntity<MessageResponse> noLocationFoundExceptionHandler(final NoLocationFoundException ex) {
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
 	}
 }

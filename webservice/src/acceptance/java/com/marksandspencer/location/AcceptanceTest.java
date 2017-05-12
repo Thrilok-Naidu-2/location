@@ -1,11 +1,7 @@
 package com.marksandspencer.location;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.fasterxml.jackson.databind.node.TextNode;
 import com.github.fge.jackson.JsonLoader;
-import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import io.restassured.RestAssured;
@@ -26,12 +22,9 @@ import java.util.Arrays;
 import java.util.List;
 
 import static io.restassured.RestAssured.given;
-import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.core.IsEqual.equalTo;
-import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyString;
-import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -54,6 +47,8 @@ public class AcceptanceTest {
 	private String baseUrl = "http://localhost:";
 
 	private String registryServiceUri = "/api/locations/v1/";
+
+	private final String getLocationPath = "id/";
 
 	private final String getLocationByLocationsId = "details";
 
@@ -81,39 +76,12 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetLocation() {
-		final String path = baseUrl + port + registryServiceUri + mockLocationId;
+		final String path = baseUrl + port + registryServiceUri + getLocationPath + mockLocationId;
 		when(mockLocationService.getLocationById(mockLocationId)).thenReturn(LocationFactory.getLocation());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("locationId", equalTo(mockLocationId));
 		verify(mockLocationService, times(1)).getLocationById(anyString());
-	}
-
-	@Test
-	public void postLocationSuccess() {
-		final String path =  baseUrl + port + registryServiceUri + mockedLocationIdForPost;
-		final Location mockedLocation = LocationFactory.getLocation();
-		mockedLocation.setLocationId(mockedLocationIdForPost);
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
-		objectNode.set("locationId", new TextNode(mockedLocationIdForPost));
-		when(mockLocationService.existsByLocationId(any())).thenReturn(true);
-		when(mockLocationService.getLocationById(mockedLocationIdForPost)).thenReturn(mockedLocation);
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON)
-				.when().post(path)
-				.then().statusCode(HttpStatus.SC_OK).body("message", containsString("Success"));
-	}
-
-	@Test
-	public void postLocationWhenResourceDoesNotExist() {
-		final String path =  baseUrl + port + registryServiceUri + mockedLocationIdForPost;
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
-		when(mockLocationService.existsByLocationId(any())).thenReturn(false);
-		doThrow(new LocationAlreadyExistsException("test message")).when(mockLocationService).updateLocation(any());
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when()
-				.post(path)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
 	}
 
 	@Test
