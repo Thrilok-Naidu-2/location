@@ -7,6 +7,8 @@ import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.repository.LocationRepository;
 import com.marksandspencer.location.service.LocationService;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -32,13 +34,17 @@ public class LocationServiceImpl implements LocationService {
 	}
 
 	@Override
-	public ArrayList<LocationListing> getLocationListing(final String regex, final String sortBy, final String sortOrder) {
-	    return getListing(regex, sortBy, sortOrder);
+	public Page<LocationListing> getLocationListing(final String regex, final Pageable pageable) {
+	    return getListing(regex, pageable);
 	}
 
 	@Override
 	public Location getLocationById(final String locationId) {
-		return locationRepository.findByLocationId(locationId);
+		final Location location = locationRepository.findByLocationId(locationId);
+		if (location == null) {
+			throw new NoLocationFoundException("Location with id " + locationId + " could not be found.");
+		}
+		return location;
 	}
 
 	@Override
@@ -86,30 +92,14 @@ public class LocationServiceImpl implements LocationService {
 	    return locationRepository.findByLocationIdOrLocationName(locationId, locationName);
 	}
 
-	private ArrayList<LocationListing> getListing(final String regex, final String sortBy, final String sortOrder) {
+	private Page<LocationListing> getListing(final String regex, final Pageable pageable) {
+		Page<Location> pageLocation = null;
 		if (StringUtils.isNotEmpty(regex)) {
-			final ArrayList<LocationListing> listings;
-			listings =  getListing(locationRepository.findByLocationNameMatchesRegexOrderByLocationNameAsc(regex));
-			return sortList(listings, sortBy, sortOrder);
-		} else if (StringUtils.isNotEmpty(sortBy)) {
-            if (StringUtils.equalsIgnoreCase(sortBy, LOCATIONAME)) {
-				if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
-					return getListing(locationRepository.findAllByOrderByLocationNameAsc());
-				} else {
-					return getListing(locationRepository.findAllByOrderByLocationNameDesc());
-				}
-			} else if (StringUtils.equalsIgnoreCase(sortBy, LOCATIONID)) {
-				if (StringUtils.isNotEmpty(sortOrder) && StringUtils.equals(sortOrder, ASCENDING)) {
-					return getListing(locationRepository.findAllByOrderByLocationIdAsc());
-				} else {
-					return getListing(locationRepository.findAllByOrderByLocationIdDesc());
-				}
-            } else  {
-                return getListing(locationRepository.findAllByOrderByLocationNameAsc());
-            }
-        } else {
-            return getListing(new ArrayList<>(locationRepository.findAll()));
+			pageLocation = locationRepository.findByLocationNameMatchesRegex(pageable, regex);
+		} else {
+			pageLocation = locationRepository.findAll(pageable);
         }
+		return pageLocation.map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()));
     }
 
     private ArrayList<LocationListing> getListing(final ArrayList<Location> locations) {

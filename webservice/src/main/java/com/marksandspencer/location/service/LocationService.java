@@ -2,13 +2,14 @@ package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationListing;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public interface LocationService {
 
-	ArrayList<LocationListing> getLocationListing(final String siteRegex, final String sortBy, final String sortOrder);
+	Page<LocationListing> getLocationListing(final String siteRegex, final Pageable pageable);
 
 	Location getLocationById(final String locationId);
 

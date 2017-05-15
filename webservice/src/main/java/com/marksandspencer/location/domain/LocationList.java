@@ -6,9 +6,10 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import org.springframework.data.domain.PageImpl;
 
 import javax.xml.bind.annotation.XmlRootElement;
-import java.util.List;
+
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
@@ -22,27 +23,28 @@ import java.util.List;
 public class LocationList {
 
 	@JsonProperty("listing")
-	private List<LocationListing> listing;
+	private PageImpl<LocationListing> listing;
 
 	public LocationList() {
 	}
 
-	public LocationList(final List<LocationListing> listing) {
+	public LocationList(final PageImpl<LocationListing> listing) {
 		this.listing = listing;
 	}
 
-	public List<LocationListing> getListing() {
+	public PageImpl<LocationListing> getListing() {
 		return listing;
 	}
 
-	public void setListing(final List<LocationListing> listing) {
+	public void setListing(final PageImpl<LocationListing> listing) {
 		this.listing = listing;
 	}
 
 	@Override
 	public String toString() {
 		return "LocationList{"
-				+ "listing=" + listing
+				+ "listing="
+				+ listing
 				+ '}';
 	}
 }

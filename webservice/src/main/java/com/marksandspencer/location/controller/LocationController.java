@@ -9,11 +9,16 @@ import com.github.fge.jsonschema.main.JsonValidator;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationIds;
 import com.marksandspencer.location.domain.LocationList;
+import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.LocationsList;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.service.LocationService;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -42,15 +47,23 @@ public class LocationController {
 
     /**
      * Get {@link LocationList} with optional sorting.
-     * @param sortBy is the attribute to sort list on.
-     * @param sortOrder order in which to sort .i.e asc or dsc.
+     * @param siteRegex search keyword.
+     * @param pageable what to sort by and order in which to sort .i.e asc or dsc.
      * @return {@link LocationList}
      */
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page."),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")})
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
 	public ResponseEntity<LocationList> getAllLocations(@RequestParam(value = "siteRegex", required = false) final String siteRegex,
-														@RequestParam(value = "sortBy", required = false ) final String sortBy,
-														@RequestParam(value = "sortOrder", required = false ) final String sortOrder ) {
-        return new ResponseEntity<>(new LocationList(locationService.getLocationListing(siteRegex, sortBy, sortOrder)), HttpStatus.OK);
+														final Pageable pageable) {
+        return new ResponseEntity<>(new LocationList((PageImpl<LocationListing>) locationService.getLocationListing(siteRegex, pageable)), HttpStatus.OK);
 	}
 
     /**
@@ -58,7 +71,7 @@ public class LocationController {
      * @param locationId LocationId of location.
      * @return {@link Location}
      */
-	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/id/{locationId}", method = RequestMethod.GET)
 	public ResponseEntity<Location> getLocationByLocationId(@PathVariable final String locationId) {
 		return new ResponseEntity<>(locationService.getLocationById(locationId), HttpStatus.OK);
 	}
@@ -84,31 +97,6 @@ public class LocationController {
     public ResponseEntity<Location> getLocationByLocationIdOrSite(@PathVariable final String locationId, @PathVariable final String locationName) {
         return new ResponseEntity<>(locationService.findByLocationIdOrLocationName(locationId, locationName), HttpStatus.OK);
     }
-
-    /**
-     * Update Location with location details provided.
-     * @param locationId the id of the location.
-     * @param location the updated location.
-     * @return {@link MessageResponse} containing a success or failure message.
-     */
-	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity<MessageResponse> update(@PathVariable final String locationId, @Valid @RequestBody final Location location) {
-		final MessageResponse msg = new MessageResponse();
-		try {
-			final ProcessingReport report = getJsonValidationReport(location, LocationService.class.getResource("/contract/raml/post-locations-locationId.schema.json"));
-			if (report.isSuccess()) {
-				locationService.updateLocation(location);
-				msg.setMessage("Successfully updated Location");
-				return new ResponseEntity<>(msg, HttpStatus.OK);
-			} else {
-				msg.setMessage(report.toString());
-				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-			}
-		} catch (IOException e) {
-			msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-		}
-	}
 
 	/**
 	 * Returns a list of the given locations.
@@ -154,12 +142,12 @@ public class LocationController {
 	}
 
 	@ExceptionHandler(LocationAlreadyExistsException.class)
-	public ResponseEntity<MessageResponse> serviceAlreadyExistsExceptionHandler(final LocationAlreadyExistsException ex) {
+	public ResponseEntity<MessageResponse> locationAlreadyExistsExceptionHandler(final LocationAlreadyExistsException ex) {
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(NoLocationFoundException.class)
-	public ResponseEntity<MessageResponse> noServiceFoundExceptionHandler(final NoLocationFoundException ex) {
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
+	public ResponseEntity<MessageResponse> noLocationFoundExceptionHandler(final NoLocationFoundException ex) {
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
 	}
 }

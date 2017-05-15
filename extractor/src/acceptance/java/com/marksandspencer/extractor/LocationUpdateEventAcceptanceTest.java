@@ -67,7 +67,6 @@ public class LocationUpdateEventAcceptanceTest {
 
     private final String mockedLocationId = getMockedLocation().getLocationId();
 
-    private boolean slept = false;
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -82,8 +81,11 @@ public class LocationUpdateEventAcceptanceTest {
         when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(null);
         putMessageOnKafka(topic, locationMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(300);
         verify(eventHubService, never()).sendEvent(anyString());
     }
+
+
 
     @Test
     public void processKafkaMessageForExistingLocationShouldEmitEvents() throws Exception {
@@ -91,6 +93,7 @@ public class LocationUpdateEventAcceptanceTest {
         when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(getMockedLocation());
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(500);
         verify(eventHubService).sendEvent(anyString());
     }
 
@@ -100,17 +103,14 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
-        if (!slept) {
-            Thread.sleep(1000);
-            slept = true;
-        }
+        Thread.sleep(1000);
         template.send(topic, message);
     }
 
     private Location getMockedLocation() {
         final Location location = new Location();
         location.setLocationDescription("LIVERPOOL");
-        location.setLocationId("437");
+        location.setLocationId("0439");
         location.setLocationName("LIVERPOOL");
         location.setLocationStatus("Open for Delivery");
         location.setLocationType("A");
