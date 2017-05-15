@@ -1,6 +1,5 @@
 package com.marksandspencer.location.controller;
 
-import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.impl.LocationServiceImpl;
@@ -19,7 +18,6 @@ import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
-import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -28,6 +26,8 @@ import static org.mockito.Mockito.when;
 public class LocationControllerTest {
 
 	private static final String LOCATION_PATH = "/api/locations/v1/";
+
+	private static final String getLocationPath = "id/";
 
 	private final String mockedLocationId = "1234";
 
@@ -43,7 +43,7 @@ public class LocationControllerTest {
 		when(locationService.getLocationListing(anyString(), anyObject() )).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(MockMvcBuilders.standaloneSetup(new LocationController(locationService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
-				.when().get(LOCATION_PATH + "listing" ).then().statusCode(200).assertThat()
+				.when().get(LOCATION_PATH + "listing" ).then().statusCode(HttpStatus.SC_OK).assertThat()
 				.body(matchesJsonSchemaInClasspath("contract/raml/get-locations-schema.json"));
 	}
 
@@ -54,7 +54,7 @@ public class LocationControllerTest {
 
         given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(MockMvcBuilders.standaloneSetup(new LocationController(locationService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
-                .when().get(LOCATION_PATH + "listing" ).then().statusCode(200).assertThat()
+                .when().get(LOCATION_PATH + "listing" ).then().statusCode(HttpStatus.SC_OK).assertThat()
                 .body(matchesJsonSchemaInClasspath(getLocations200exampleJson));
     }
 
@@ -64,7 +64,7 @@ public class LocationControllerTest {
 		when(locationService.getLocationById(mockedLocationId)).thenReturn(LocationFactory.getLocation());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + mockedLocationId).then().statusCode(200).assertThat()
+                .when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
                 .body(matchesJsonSchemaInClasspath("contract/raml/get-locations-locationId.schema.json"));
 	}
 
@@ -74,37 +74,18 @@ public class LocationControllerTest {
 		when(locationService.getLocationById(mockedLocationId)).thenReturn(LocationFactory.getLocation());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
-                .when().get(LOCATION_PATH + mockedLocationId).then().statusCode(200).assertThat()
+                .when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
                 .body(matchesXsdInClasspath("contract/raml/get-locations-locationId.schema.xsd"));
 	}
 
 	@Test
-	public void shouldPostLocation() {
-		final LocationServiceImpl mockLocationService = mock(LocationServiceImpl.class);
-		final Location location = LocationFactory.getLocation();
-		location.setLocationId(mockedLocationId);
-		when(mockLocationService.existsByLocationId(mockedLocationId)).thenReturn(true);
-		when(mockLocationService.getLocationById(mockedLocationId)).thenReturn(location);
+	public void shouldGet404ForUnavailableProductByProductId() {
+		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
+		when(locationService.getLocationById(mockedLocationId)).thenThrow(new NoLocationFoundException("No location with location ID " + mockedLocationId + " found."));
 
-		given().standaloneSetup(new LocationController(mockLocationService)).contentType(ContentType.JSON)
-                .body(location)
-				.when().post(LOCATION_PATH + mockedLocationId)
-				.then().statusCode(HttpStatus.SC_OK);
-		verify(mockLocationService, times(1)).updateLocation(any());
-	}
-
-	@Test
-	public void postLocationShouldFail() {
-		final LocationServiceImpl mockLocationService = mock(LocationServiceImpl.class);
-		final Location location = LocationFactory.getLocation();
-		location.setLocationId(mockedLocationId);
-		doThrow(new NoLocationFoundException("test message")).when(mockLocationService).updateLocation(any());
-
-		given().standaloneSetup(new LocationController(mockLocationService)).contentType(ContentType.JSON)
-                .body(location)
-				.when().post(LOCATION_PATH + mockedLocationId)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-		verify(mockLocationService, times(1)).updateLocation(any());
+		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new LocationController(locationService))
+				.when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
+				.body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"));
 	}
 
 	@Test

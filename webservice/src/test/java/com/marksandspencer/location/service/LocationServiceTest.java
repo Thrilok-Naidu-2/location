@@ -75,6 +75,21 @@ public class LocationServiceTest {
     }
 
 	@Test
+	public void shouldThrowNoLocationFoundException() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		final String id = LocationFactory.getLocation().getLocationId();
+		when(locationRepository.findByLocationId(id)).thenReturn(null);
+
+		try {
+			locationService.getLocationById(id);
+			fail("Expected an exception to be thrown as the location does not exist" );
+		} catch (NoLocationFoundException e) {
+			assertTrue(e.getMessage().equalsIgnoreCase("Location with id " + id + " could not be found."));
+		}
+	}
+
+	@Test
 	public void shouldAddLocationToRepository() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);

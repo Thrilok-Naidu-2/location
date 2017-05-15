@@ -19,7 +19,6 @@ import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.matcher.RestAssuredMatchers.matchesXsdInClasspath;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.hamcrest.CoreMatchers.allOf;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -87,20 +86,20 @@ public class ExceptionControllerTest {
 
     @Test
     public void testNoMethodTypeJson() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).patch(path + "/locations/v1/locId")
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).patch(path + "/locations/v1/id/locId")
                 .then()
                 .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
                 .body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"))
-                .header("Allow", allOf(containsString("POST"), containsString("GET")));
+                .header("Allow", containsString("GET"));
     }
 
     @Test
     public void testNoMethodTypeXml() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).patch(path + "/locations/v1/locId")
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).patch(path + "/locations/v1/id/locId")
                 .then()
                 .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
                 .body(matchesXsdInClasspath("contract/raml/common-error-response.schema.xsd"))
-                .header("Allow", allOf(containsString("POST"), containsString("GET")));
+                .header("Allow", containsString("GET"));
     }
 
 }

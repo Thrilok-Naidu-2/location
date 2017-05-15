@@ -90,7 +90,7 @@ public class LocationController {
      * @param locationId LocationId of location.
      * @return {@link Location}
      */
-	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/id/{locationId}", method = RequestMethod.GET)
 	public ResponseEntity<Location> getLocationByLocationId(@PathVariable final String locationId) {
 		return new ResponseEntity<>(locationService.getLocationById(locationId), HttpStatus.OK);
 	}
@@ -164,12 +164,12 @@ public class LocationController {
 	}
 
 	@ExceptionHandler(LocationAlreadyExistsException.class)
-	public ResponseEntity<MessageResponse> serviceAlreadyExistsExceptionHandler(final LocationAlreadyExistsException ex) {
+	public ResponseEntity<MessageResponse> locationAlreadyExistsExceptionHandler(final LocationAlreadyExistsException ex) {
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(NoLocationFoundException.class)
-	public ResponseEntity<MessageResponse> noServiceFoundExceptionHandler(final NoLocationFoundException ex) {
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
+	public ResponseEntity<MessageResponse> noLocationFoundExceptionHandler(final NoLocationFoundException ex) {
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
 	}
 }

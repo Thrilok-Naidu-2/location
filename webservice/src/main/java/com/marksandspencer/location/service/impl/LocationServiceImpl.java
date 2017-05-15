@@ -40,7 +40,11 @@ public class LocationServiceImpl implements LocationService {
 
 	@Override
 	public Location getLocationById(final String locationId) {
-		return locationRepository.findByLocationId(locationId);
+		final Location location = locationRepository.findByLocationId(locationId);
+		if (location == null) {
+			throw new NoLocationFoundException("Location with id " + locationId + " could not be found.");
+		}
+		return location;
 	}
 
 	@Override

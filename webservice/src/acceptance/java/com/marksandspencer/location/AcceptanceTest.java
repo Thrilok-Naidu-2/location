@@ -56,6 +56,8 @@ public class AcceptanceTest {
 
 	private String locationServiceUri = "/api/locations/v1/";
 
+	private final String getLocationPath = "id/";
+
 	private final String getLocationByLocationsId = "details";
 
 	private final String searchUrl = "search";
@@ -90,7 +92,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetLocation() {
-		final String path = baseUrl + port + locationServiceUri + mockLocationId;
+		final String path = baseUrl + port + locationServiceUri + getLocationPath + mockLocationId;
 		when(mockLocationService.getLocationById(mockLocationId)).thenReturn(LocationFactory.getLocation());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)

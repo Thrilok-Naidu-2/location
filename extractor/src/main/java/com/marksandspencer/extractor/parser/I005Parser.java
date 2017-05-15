@@ -37,7 +37,7 @@ public class I005Parser {
 
     private String retrieveLocationId(final SiteCdf.Site site) {
         final String intlLocNo2 = site.getIntLocNo2();
-        return StringUtils.stripStart(intlLocNo2, "0");
+        return StringUtils.right(intlLocNo2, 4);
     }
 
     private String retrieveLocationStatus(final SiteCdf.Site site) {

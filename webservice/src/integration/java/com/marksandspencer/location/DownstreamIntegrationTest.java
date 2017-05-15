@@ -11,7 +11,6 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
-import org.apache.http.HttpStatus;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -53,6 +52,8 @@ public class DownstreamIntegrationTest {
 	private int port;
 
 	private String path;
+
+	private final String getLocationPath = "id/";
 
 	private int initialData;
 
@@ -102,19 +103,11 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void getsLocationByName() {
-		given().config(relaxedValidationConfig).get(path + V1 + testService.getLocationId())
+	public void getsLocationById() {
+		given().config(relaxedValidationConfig).get(path + V1 + getLocationPath + testService.getLocationId())
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/get-locations-locationId.schema.json"));
-	}
-
-	@Test
-	public void postLocationSuccess() {
-		given().config(relaxedValidationConfig).body(testService).contentType(ContentType.JSON)
-				.when().post(path + V1 + testService.getLocationId())
-				.then().assertThat().statusCode(HttpStatus.SC_OK);
-
 	}
 
 	@Test
