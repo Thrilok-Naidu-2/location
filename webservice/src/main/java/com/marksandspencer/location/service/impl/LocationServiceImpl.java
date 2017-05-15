@@ -79,13 +79,19 @@ public class LocationServiceImpl implements LocationService {
 	}
 
 	@Override
-	public Location findByLocationIdAndLocationName(final String locationId, final String locationName) {
-        return locationRepository.findLocationByLocationIdAndLocationName(locationId, locationName);
-	}
+	public Page<LocationListing> searchLocations(final String idRegex, final String nameRegex, final Pageable pageable) {
+		Page<Location> pageLocation = null;
+		if (StringUtils.isNotEmpty(idRegex) && StringUtils.isNotEmpty(nameRegex)) {
+			pageLocation = locationRepository.findByLocationNameMatchesRegexAndLocationIdMatchesRegex(pageable, nameRegex, idRegex);
+		} else if (StringUtils.isNotEmpty(nameRegex)) {
+			pageLocation = locationRepository.findByLocationNameMatchesRegex(pageable, nameRegex);
+		} else if (StringUtils.isNotEmpty(idRegex)) {
+			pageLocation = locationRepository.findByLocationIdMatchesRegex(pageable, idRegex);
+		} else {
+			pageLocation = locationRepository.findAll(pageable);
+		}
 
-	@Override
-	public Location findByLocationIdOrLocationName(final String locationId, final String locationName) {
-	    return locationRepository.findByLocationIdOrLocationName(locationId, locationName);
+		return pageLocation.map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()));
 	}
 
 	private Page<LocationListing> getListing(final String regex, final Pageable pageable) {

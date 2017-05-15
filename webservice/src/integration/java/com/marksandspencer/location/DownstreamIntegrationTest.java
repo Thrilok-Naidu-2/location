@@ -60,6 +60,10 @@ public class DownstreamIntegrationTest {
 
 	private Location testService = buildTestService();
 
+	private String mockLocationId = "1";
+
+	private String mockLocationName = "Do";
+
 	private Location buildTestService() {
 		return LocationFactory.getLocation();
 	}
@@ -120,6 +124,13 @@ public class DownstreamIntegrationTest {
 				.then()
 				.statusCode(200)
 				.body("locations.listing.size()", equalTo(1));
+	}
+
+	@Test
+	public void searchLocations() {
+		given().config(relaxedValidationConfig).get(path + V1 + "search?locationId=" + mockLocationId + "&locationName=" + mockLocationName)
+				.then()
+				.statusCode(200);
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {

@@ -30,6 +30,7 @@ import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyList;
+import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.times;
@@ -53,9 +54,13 @@ public class AcceptanceTest {
 
 	private String baseUrl = "http://localhost:";
 
-	private String registryServiceUri = "/api/locations/v1/";
+	private String locationServiceUri = "/api/locations/v1/";
 
 	private final String getLocationByLocationsId = "details";
+
+	private final String searchUrl = "search";
+
+	private final String mockLocationName = "Marble";
 
 	@MockBean(name = "locationService")
 	private LocationService mockLocationService;
@@ -74,6 +79,10 @@ public class AcceptanceTest {
 
 	private final String mockLocationId4 = "1980999989";
 
+	private final String mockLocationId5 = "1234";
+
+	private final String mockLocationId6 = "7845";
+
 	private final List<String> mockLocationIds =  Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4);
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
@@ -81,7 +90,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetLocation() {
-		final String path = baseUrl + port + registryServiceUri + mockLocationId;
+		final String path = baseUrl + port + locationServiceUri + mockLocationId;
 		when(mockLocationService.getLocationById(mockLocationId)).thenReturn(LocationFactory.getLocation());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
@@ -91,7 +100,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void postLocationSuccess() {
-		final String path =  baseUrl + port + registryServiceUri + mockedLocationIdForPost;
+		final String path =  baseUrl + port + locationServiceUri + mockedLocationIdForPost;
 		final Location mockedLocation = LocationFactory.getLocation();
 		mockedLocation.setLocationId(mockedLocationIdForPost);
 		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
@@ -106,7 +115,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void postLocationWhenResourceDoesNotExist() {
-		final String path =  baseUrl + port + registryServiceUri + mockedLocationIdForPost;
+		final String path =  baseUrl + port + locationServiceUri + mockedLocationIdForPost;
 		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON);
 		when(mockLocationService.existsByLocationId(any())).thenReturn(false);
 		doThrow(new LocationAlreadyExistsException("test message")).when(mockLocationService).updateLocation(any());
@@ -118,7 +127,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetLocations() {
-		final String path = baseUrl + port + registryServiceUri + getLocationByLocationsId;
+		final String path = baseUrl + port + locationServiceUri + getLocationByLocationsId;
 		when(mockLocationService.getLocationById(mockLocationIds)).thenReturn(LocationFactory.getLocationsList());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"locationId\":[\""
@@ -133,6 +142,16 @@ public class AcceptanceTest {
 				+ "\n}")
 				.post(path).then().statusCode(HttpStatus.SC_OK).body("locations.listing.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
 		verify(mockLocationService, times(1)).getLocationById(anyList());
+	}
+
+	@Test
+	public void shouldSearchLocations() {
+		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&locationName=" + mockLocationName;
+		when(mockLocationService.searchLocations(anyString(), anyString(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), anyObject());
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {
