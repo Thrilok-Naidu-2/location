@@ -22,7 +22,7 @@ public class LocationWebController {
 
 	@RequestMapping(value = "/", method = RequestMethod.GET)
 	public ModelAndView getAllLocations(final ModelAndView mv, final Pageable pageable) {
-		mv.addObject("listing", locationService.getLocationListing("", pageable));
+		mv.addObject("listing", locationService.getLocationListing(pageable));
 		mv.addObject("location", new LocationForm());
 		mv.setViewName("locationRegistry");
 		return mv;

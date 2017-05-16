@@ -47,7 +47,6 @@ public class LocationController {
 
     /**
      * Get {@link LocationList} with optional sorting.
-     * @param siteRegex search keyword.
      * @param pageable what to sort by and order in which to sort .i.e asc or dsc.
      * @return {@link LocationList}
      */
@@ -61,9 +60,8 @@ public class LocationController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<LocationList> getAllLocations(@RequestParam(value = "siteRegex", required = false) final String siteRegex,
-														final Pageable pageable) {
-        return new ResponseEntity<>(new LocationList((PageImpl<LocationListing>) locationService.getLocationListing(siteRegex, pageable)), HttpStatus.OK);
+	public ResponseEntity<LocationList> getAllLocations(final Pageable pageable) {
+        return new ResponseEntity<>(new LocationList((PageImpl<LocationListing>) locationService.getLocationListing(pageable)), HttpStatus.OK);
 	}
 
 	/**
@@ -93,31 +91,6 @@ public class LocationController {
 	@RequestMapping(value = "/v1/id/{locationId}", method = RequestMethod.GET)
 	public ResponseEntity<Location> getLocationByLocationId(@PathVariable final String locationId) {
 		return new ResponseEntity<>(locationService.getLocationById(locationId), HttpStatus.OK);
-	}
-
-    /**
-     * Update Location with location details provided.
-     * @param locationId the id of the location.
-     * @param location the updated location.
-     * @return {@link MessageResponse} containing a success or failure message.
-     */
-	@RequestMapping(value = "/v1/{locationId}", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity<MessageResponse> update(@PathVariable final String locationId, @Valid @RequestBody final Location location) {
-		final MessageResponse msg = new MessageResponse();
-		try {
-			final ProcessingReport report = getJsonValidationReport(location, LocationService.class.getResource("/contract/raml/post-locations-locationId.schema.json"));
-			if (report.isSuccess()) {
-				locationService.updateLocation(location);
-				msg.setMessage("Successfully updated Location");
-				return new ResponseEntity<>(msg, HttpStatus.OK);
-			} else {
-				msg.setMessage(report.toString());
-				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-			}
-		} catch (IOException e) {
-			msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-		}
 	}
 
 	/**

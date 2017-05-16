@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface LocationService {
 
-	Page<LocationListing> getLocationListing(final String siteRegex, final Pageable pageable);
+	Page<LocationListing> getLocationListing(final Pageable pageable);
 
 	Location getLocationById(final String locationId);
 

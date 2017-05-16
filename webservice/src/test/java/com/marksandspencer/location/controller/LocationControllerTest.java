@@ -17,7 +17,6 @@ import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.m
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyObject;
-import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -40,7 +39,7 @@ public class LocationControllerTest {
 	@Test
 	public void shouldGetLocationListingForJson() {
 		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-		when(locationService.getLocationListing(anyString(), anyObject() )).thenReturn(LocationFactory.getLocationListPage());
+		when(locationService.getLocationListing(anyObject() )).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(MockMvcBuilders.standaloneSetup(new LocationController(locationService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
 				.when().get(LOCATION_PATH + "listing" ).then().statusCode(HttpStatus.SC_OK).assertThat()
@@ -50,7 +49,7 @@ public class LocationControllerTest {
     @Test
     public void shouldGetLocationListingSortedForJson() {
         final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-        when(locationService.getLocationListing(anyString(), anyObject() )).thenReturn(LocationFactory.getLocationListPage());
+        when(locationService.getLocationListing(anyObject() )).thenReturn(LocationFactory.getLocationListPage());
 
         given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(MockMvcBuilders.standaloneSetup(new LocationController(locationService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))

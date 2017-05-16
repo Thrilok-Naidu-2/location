@@ -48,18 +48,6 @@ public class LocationServiceTest {
 
 	private final List<String> mockLocationIds =  Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4);
 
-
-	@Test
-	public void shouldGetLocationListing() {
-		final LocationRepository locationRepository = mock(LocationRepository.class);
-		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findAll((Pageable) anyObject())).thenReturn(LocationFactory.getLocations());
-
-		final Page<LocationListing> listing = locationService.getLocationListing(null, null);
-
-		assertThat(listing.getTotalPages(), is(1));
-	}
-
 	@Test
 	public void shouldGetLocationByLocationId() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);
@@ -178,13 +166,12 @@ public class LocationServiceTest {
 	}
 
     @Test
-	public void shouldGetLocationListingFromRegex() {
-		final String regex = "[a-z]*";
+	public void shouldGetLocationListing() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findByLocationNameMatchesRegex(null, regex)).thenReturn(LocationFactory.getLocations());
-		final Page<LocationListing> locationListings = locationService.getLocationListing(regex, null);
-		Mockito.verify(locationRepository, times(1)).findByLocationNameMatchesRegex(null, regex);
+		when(locationRepository.findAll((Pageable) null)).thenReturn(LocationFactory.getLocations());
+		final Page<LocationListing> locationListings = locationService.getLocationListing(null);
+		Mockito.verify(locationRepository, times(1)).findAll((Pageable) null);
 		assertEquals(4, locationListings.getNumberOfElements());
 	}
 

@@ -14,7 +14,7 @@ import java.util.List;
 public class LocationServiceMockImpl implements LocationService {
 
 	@Override
-	public Page<LocationListing> getLocationListing(final String regex, final Pageable pageable) {
+	public Page<LocationListing> getLocationListing(final Pageable pageable) {
 		return LocationFactory.getLocationListPage();
 	}
 

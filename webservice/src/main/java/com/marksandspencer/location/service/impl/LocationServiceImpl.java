@@ -12,7 +12,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -34,8 +33,9 @@ public class LocationServiceImpl implements LocationService {
 	}
 
 	@Override
-	public Page<LocationListing> getLocationListing(final String regex, final Pageable pageable) {
-	    return getListing(regex, pageable);
+	public Page<LocationListing> getLocationListing(final Pageable pageable) {
+		final Page<Location> pageLocation =  locationRepository.findAll(pageable);
+		return pageLocation.map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()));
 	}
 
 	@Override
@@ -98,16 +98,6 @@ public class LocationServiceImpl implements LocationService {
 		return pageLocation.map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()));
 	}
 
-	private Page<LocationListing> getListing(final String regex, final Pageable pageable) {
-		Page<Location> pageLocation = null;
-		if (StringUtils.isNotEmpty(regex)) {
-			pageLocation = locationRepository.findByLocationNameMatchesRegex(pageable, regex);
-		} else {
-			pageLocation = locationRepository.findAll(pageable);
-        }
-		return pageLocation.map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()));
-    }
-
     private ArrayList<LocationListing> getListing(final ArrayList<Location> locations) {
 	    return locations
                 .stream()
@@ -119,19 +109,4 @@ public class LocationServiceImpl implements LocationService {
         locationRepository.save(Location);
     }
 
-    private ArrayList<LocationListing> sortList(final ArrayList<LocationListing> listings, final String sortBy, final String sortOrder) {
-		if (sortBy.equalsIgnoreCase(LOCATIONAME)) {
-			if (!sortOrder.equalsIgnoreCase(ASCENDING)) {
-				Collections.sort(listings, (l1, l2) -> l2.getName().compareTo(l1.getName()));
-			}
-		} else if (sortBy.equalsIgnoreCase(LOCATIONID)) {
-			if (sortOrder.equalsIgnoreCase(DESCENDING)) {
-				Collections.sort(listings, (l1, l2) -> l2.getLocationId().compareTo(l1.getLocationId()));
-			} else if (sortOrder.equalsIgnoreCase(ASCENDING)) {
-				Collections.sort(listings, (l1, l2) -> l1.getLocationId().compareTo(l2.getLocationId()));
-			}
-
-		}
-		return listings;
-	}
 }
