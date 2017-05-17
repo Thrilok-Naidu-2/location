@@ -8,13 +8,14 @@ plugins {
     id "checkstyle"
     id "com.bmuschko.docker-remote-api" version "3.0.5"
 }
-group 'com.marksandspencer.location'
 version '1.0-SNAPSHOT'
 
 apply plugin: 'java'
 apply plugin: "com.bmuschko.docker-java-application"
 
 sourceCompatibility = 1.8
+
+group = "services"
 
 def registry = "registry.pulp.devops.mnscorp.net"
 
