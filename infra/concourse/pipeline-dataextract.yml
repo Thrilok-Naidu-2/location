@@ -289,8 +289,10 @@ jobs:
             - -c
             - |
               ./gradlew test acceptanceTest -Dspring.profiles.active=prod
+              exitStatus=`echo $?`
               cd ../..
-              cp -a git-repo-prepared/build/. git-repo-prepared-reports/build/
+              cp -a git-repo-prepared/dataextract/build/. git-repo-prepared-reports/build/
+              exit $exitStatus
           outputs:
             - name: git-repo-prepared-reports
         on_failure:
@@ -305,6 +307,65 @@ jobs:
             params:
               title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
               text: Unit and Acceptance Test Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+        ensure:
+          try:
+            do:
+            - task: upload-unit-test-reports
+              config:
+                platform: linux
+                image_resource:
+                  type: docker-image
+                  source:
+                    repository: >-
+                             registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                    username: {{DOCKER_REGISTRY_USERNAME}}
+                    password: {{DOCKER_REGISTRY_PASSWORD}}
+                    tag: 1.0.37
+                inputs:
+                  - name: git-repo-prepared
+                  - name: git-repo-prepared-reports
+                  - name: version
+                params:
+                  REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
+                  TEST_NAME_IN: test
+                  TEST_NAME_OUT: ut
+                  SERVICE_NAME: >-
+                    {{RELEASE_NAME}}-dataextract
+                run:
+                  dir: git-repo-prepared-reports
+                  path: bash
+                  args:
+                    - ../git-repo-prepared/scripts/upload-report-files.sh
+                    - ../version/number
+              timeout: 10s
+            - task: upload-acceptance-test-reports
+              timeout: 20s
+              config:
+                platform: linux
+                image_resource:
+                  type: docker-image
+                  source:
+                    repository: >-
+                             registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                    username: {{DOCKER_REGISTRY_USERNAME}}
+                    password: {{DOCKER_REGISTRY_PASSWORD}}
+                    tag: 1.0.37
+                inputs:
+                  - name: git-repo-prepared
+                  - name: git-repo-prepared-reports
+                  - name: version
+                params:
+                  REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
+                  TEST_NAME_IN: acceptanceTest
+                  TEST_NAME_OUT: at
+                  SERVICE_NAME: >-
+                    {{RELEASE_NAME}}-dataextract
+                run:
+                  dir: git-repo-prepared-reports
+                  path: bash
+                  args:
+                    - ../git-repo-prepared/scripts/upload-report-files.sh
+                    - ../version/number
 
 ## Job to Run Integration test post the merge
   - name: Integration-test
@@ -333,14 +394,16 @@ jobs:
           params:
             GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
-            dir: git-repo-prepared
+            dir: git-repo-prepared/dataextract
             path: sh
             args:
             - -c
             - |
               ./gradlew integrationTest -Dspring.profiles.active=prod
-              cd ..
-              cp -a git-repo-prepared/build/. git-repo-prepared-reports/build/
+              exitStatus=`echo $?`
+              cd ../..
+              cp -a git-repo-prepared/dataextract/build/. git-repo-prepared-reports/build/
+              exit $exitStatus
           outputs:
             - name: git-repo-prepared-reports
         on_failure:
@@ -355,6 +418,37 @@ jobs:
             params:
               title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
               text: Integration Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+        ensure:
+          try:
+            do:
+            - task: upload-integration-test-reports
+              timeout: 20s
+              config:
+                platform: linux
+                image_resource:
+                  type: docker-image
+                  source:
+                    repository: >-
+                             registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
+                    username: {{DOCKER_REGISTRY_USERNAME}}
+                    password: {{DOCKER_REGISTRY_PASSWORD}}
+                    tag: 1.0.37
+                inputs:
+                  - name: git-repo-prepared
+                  - name: git-repo-prepared-reports
+                  - name: version
+                params:
+                  REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
+                  TEST_NAME_IN: integrationTest
+                  TEST_NAME_OUT: it
+                  SERVICE_NAME: >-
+                    {{RELEASE_NAME}}-dataextract
+                run:
+                  dir: git-repo-prepared-reports
+                  path: bash
+                  args:
+                    - ../git-repo-prepared/scripts/upload-report-files.sh
+                    - ../version/number
 
   - name: build-and-push-docker-image
     serial_groups: [version]
@@ -401,7 +495,7 @@ jobs:
             args:
             - -ec
             - |
-              ./gradlew -PprojVersion=1.0.6 dockerPushImage
+              ./gradlew -PprojVersion=$(cat ../../version/number) dockerPushImage
         timeout: 5m
 
 ## Deploy to Kube Cluster
