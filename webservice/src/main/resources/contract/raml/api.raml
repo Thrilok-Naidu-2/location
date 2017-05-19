@@ -87,7 +87,7 @@ traits: !include common-traits.yaml
             schema: !include get-locations-locationId.schema.xsd
             example: !include get-locations-locationId-200.example.xml
 /details:
-    description: search locations with either locationId and locationName
+    description: returns detailed locations for the given locationIds
     type: general-types
     post:
         description: This will return a detailed list for the locations id submitted
