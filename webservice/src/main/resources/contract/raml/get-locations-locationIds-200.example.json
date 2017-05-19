@@ -1,0 +1,20 @@
+{
+  "locations": {
+    "listing": [
+      {
+        "locationId": "1",
+        "locationName": "Donnington",
+        "locationCategory": "Food - Hall",
+        "locationClass": "Depot",
+        "locationStatus": "active"
+      },
+      {
+        "locationId": "2",
+        "locationName": "Donnington",
+        "locationCategory": "Food - Hall",
+        "locationClass": "Depot",
+        "locationStatus": "active"
+      }
+    ]
+  }
+}
