@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface LocationService {
 
-	Page<LocationListing> getLocationListing(final String siteRegex, final Pageable pageable);
+	Page<LocationListing> getLocationListing(final Pageable pageable);
 
 	Location getLocationById(final String locationId);
 
@@ -23,8 +23,5 @@ public interface LocationService {
 
 	void deleteByLocationId(final String locationId);
 
-    Location findByLocationIdAndLocationName(String locationId, String locationName);
-
-    Location findByLocationIdOrLocationName(String locationId, String locationName);
-
+	Page<LocationListing> searchLocations(String idRegex, String nameRegex, Pageable pageable);
 }

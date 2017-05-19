@@ -64,6 +64,8 @@ resources:
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
       base: {{GIT_BRANCH}}
+      paths:
+        - dataextract/**
 
   - name: merge-pull-requests
     type: pull-request-test
@@ -74,12 +76,12 @@ resources:
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
 
-  - name: gradle-dependencies-cache
-    type: gradle-cache
-    source:
-      <<: *git-repo-source
-      paths:
-        - build.gradle
+#  - name: gradle-dependencies-cache
+#    type: gradle-cache
+#    source:
+#      <<: *git-repo-source
+#      paths:
+#        - build.gradle
 
   - name: git-repo
     type: git
@@ -136,8 +138,8 @@ jobs:
         resource: pull-request
         trigger: true
         version: every
-      - get: gradle-dependencies-cache
-        resource: gradle-dependencies-cache
+#      - get: gradle-dependencies-cache
+#        resource: gradle-dependencies-cache
       - put: pull-request
         params:
           path: git-repo
@@ -157,10 +159,10 @@ jobs:
               source: {repository: java, tag: '8u111-jdk'}
             inputs:
              - name: git-repo-prepared
-             - name: gradle-dependencies-cache
+#             - name: gradle-dependencies-cache
             params:
               GRADLE_OPTS: -Dorg.gradle.native=false
-              GRADLE_USER_HOME: ../gradle-dependencies-cache/.gradle
+              GRADLE_USER_HOME: ../git-repo-prepared/.gradle
               TERM: dumb
             run:
               dir: git-repo-prepared/dataextract
@@ -176,10 +178,10 @@ jobs:
               source: {repository: java, tag: '8u111-jdk'}
             inputs:
              - name: git-repo-prepared
-             - name: gradle-dependencies-cache
+#             - name: gradle-dependencies-cache
             params:
               GRADLE_OPTS: -Dorg.gradle.native=false
-              GRADLE_USER_HOME: ../gradle-dependencies-cache/.gradle
+              GRADLE_USER_HOME: ../git-repo-prepared/.gradle
               TERM: dumb
             run:
               dir: git-repo-prepared

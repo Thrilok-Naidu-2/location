@@ -17,6 +17,10 @@ public interface LocationRepository extends PagingAndSortingRepository<Location,
 
     Page<Location> findByLocationNameMatchesRegex(final Pageable pageable, String regex);
 
+    Page<Location> findByLocationIdMatchesRegex(final Pageable pageable, String regex);
+
+    Page<Location> findByLocationNameMatchesRegexAndLocationIdMatchesRegex(Pageable pageable, String nameRegex, String idRegex);
+
     // Query where query condition set by two parameters
     @Query(" { 'locationId' : ?0 }, { 'locationName' : ?1 } ")
     Location findLocationByLocationIdAndLocationName(String locationId, String locationName);

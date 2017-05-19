@@ -12,7 +12,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -34,8 +33,9 @@ public class LocationServiceImpl implements LocationService {
 	}
 
 	@Override
-	public Page<LocationListing> getLocationListing(final String regex, final Pageable pageable) {
-	    return getListing(regex, pageable);
+	public Page<LocationListing> getLocationListing(final Pageable pageable) {
+		final Page<Location> pageLocation =  locationRepository.findAll(pageable);
+		return pageLocation.map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()));
 	}
 
 	@Override
@@ -83,24 +83,20 @@ public class LocationServiceImpl implements LocationService {
 	}
 
 	@Override
-	public Location findByLocationIdAndLocationName(final String locationId, final String locationName) {
-        return locationRepository.findLocationByLocationIdAndLocationName(locationId, locationName);
-	}
-
-	@Override
-	public Location findByLocationIdOrLocationName(final String locationId, final String locationName) {
-	    return locationRepository.findByLocationIdOrLocationName(locationId, locationName);
-	}
-
-	private Page<LocationListing> getListing(final String regex, final Pageable pageable) {
+	public Page<LocationListing> searchLocations(final String idRegex, final String nameRegex, final Pageable pageable) {
 		Page<Location> pageLocation = null;
-		if (StringUtils.isNotEmpty(regex)) {
-			pageLocation = locationRepository.findByLocationNameMatchesRegex(pageable, regex);
+		if (StringUtils.isNotEmpty(idRegex) && StringUtils.isNotEmpty(nameRegex)) {
+			pageLocation = locationRepository.findByLocationNameMatchesRegexAndLocationIdMatchesRegex(pageable, nameRegex, idRegex);
+		} else if (StringUtils.isNotEmpty(nameRegex)) {
+			pageLocation = locationRepository.findByLocationNameMatchesRegex(pageable, nameRegex);
+		} else if (StringUtils.isNotEmpty(idRegex)) {
+			pageLocation = locationRepository.findByLocationIdMatchesRegex(pageable, idRegex);
 		} else {
 			pageLocation = locationRepository.findAll(pageable);
-        }
+		}
+
 		return pageLocation.map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()));
-    }
+	}
 
     private ArrayList<LocationListing> getListing(final ArrayList<Location> locations) {
 	    return locations
@@ -113,19 +109,4 @@ public class LocationServiceImpl implements LocationService {
         locationRepository.save(Location);
     }
 
-    private ArrayList<LocationListing> sortList(final ArrayList<LocationListing> listings, final String sortBy, final String sortOrder) {
-		if (sortBy.equalsIgnoreCase(LOCATIONAME)) {
-			if (!sortOrder.equalsIgnoreCase(ASCENDING)) {
-				Collections.sort(listings, (l1, l2) -> l2.getName().compareTo(l1.getName()));
-			}
-		} else if (sortBy.equalsIgnoreCase(LOCATIONID)) {
-			if (sortOrder.equalsIgnoreCase(DESCENDING)) {
-				Collections.sort(listings, (l1, l2) -> l2.getLocationId().compareTo(l1.getLocationId()));
-			} else if (sortOrder.equalsIgnoreCase(ASCENDING)) {
-				Collections.sort(listings, (l1, l2) -> l1.getLocationId().compareTo(l2.getLocationId()));
-			}
-
-		}
-		return listings;
-	}
 }
