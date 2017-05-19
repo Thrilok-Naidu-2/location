@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "locationId": {
+      "type": "string"
+    },
+    "locationDescription": {
+      "type": "string"
+    },
+    "locationName": {
+      "type": "string"
+    },
+    "address": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "postcode": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "contactInfo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "city",
+        "postcode",
+        "country",
+        "contactInfo"
+      ]
+    },
+    "locationProfile": {
+      "enum": [
+        "franchise",
+        "store"
+      ]
+    },
+    "taxIndicator": {
+      "enum": [
+        "tax_exempt",
+        "not_tax_exempt"
+      ]
+    },
+    "locationCategory": {
+      "type": "string"
+    },
+    "locationClass": {
+      "type": "string"
+    },
+    "currencyCode": "currency Code",
+    "longitude": {
+      "type": "string"
+    },
+    "latitude": {
+      "type": "string"
+    },
+    "locationManagerId": {
+      "type": "string"
+    },
+    "locationOpeningDate": {
+      "type": "string"
+    },
+    "locationOpenForDeliveriesDate": {
+      "type": "string"
+    },
+    "locationClosingDate": {
+      "type": "string"
+    },
+    "timeZoneOffset": {
+      "type": "string"
+    },
+    "locationStatus": {
+      "type": "string"
+    },
+    "locationHierarchies": {
+      "type": "object",
+      "properties": {
+        "locationHierarchy": {
+          "type": "object",
+          "properties": {
+            "hierarchyId": {
+              "type": "string"
+            },
+            "hierarchyNodeId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "hierarchyId",
+            "hierarchyNodeId"
+          ]
+        }
+      },
+      "required": [
+        "locationHierarchy"
+      ]
+    }
+  },
+  "required": [
+    "locationId",
+    "locationDescription",
+    "address",
+    "locationProfile",
+    "taxIndicator",
+    "locationCategory",
+    "locationClass",
+    "currencyCode",
+    "longitude",
+    "latitude",
+    "locationManagerId",
+    "locationOpeningDate",
+    "locationOpenForDeliveriesDate",
+    "locationClosingDate",
+    "timeZoneOffset",
+    "locationStatus",
+    "locationHierarchies"
+  ]
+}
