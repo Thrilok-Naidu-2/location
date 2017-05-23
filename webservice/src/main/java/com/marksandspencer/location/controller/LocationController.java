@@ -7,6 +7,7 @@ import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import com.github.fge.jsonschema.main.JsonValidator;
 import com.marksandspencer.location.domain.Location;
+import com.marksandspencer.location.domain.LocationForm;
 import com.marksandspencer.location.domain.LocationIds;
 import com.marksandspencer.location.domain.LocationList;
 import com.marksandspencer.location.domain.LocationListing;
@@ -14,6 +15,7 @@ import com.marksandspencer.location.domain.LocationsList;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
+import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -105,6 +107,7 @@ public class LocationController {
 		final MessageResponse msg = new MessageResponse();
 
 		try {
+
 			final ProcessingReport report = getJsonValidationReport(locationIds);
 			if (report.isSuccess()) {
 				return new ResponseEntity<>(new LocationsList(locationService.getLocationById(locationIds.getLocationId())), HttpStatus.OK);

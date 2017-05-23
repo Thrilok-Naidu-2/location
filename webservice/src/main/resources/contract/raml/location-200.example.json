@@ -2,11 +2,13 @@
   "locationId": "1234",
   "locationDescription": "Marble Arch",
   "locationName": "Marble Arch",
+  "telephone": "01607 234 234",
+  "email": "store@marks-and-spencer.com",
   "address": {
     "city": "London",
     "postcode": "WC1 2JF",
     "country": "UK",
-    "contactInfo": "John Doe"
+    "addressLine": "12 Marble Arch"
   },
   "locationProfile": "franchise",
   "taxIndicator": "tax_exempt",
@@ -20,11 +22,9 @@
   "locationOpenForDeliveriesDate": "2017-05-24",
   "locationClosingDate": "2017-05-24",
   "timeZoneOffset": "time offset",
-  "locationStatus": "location Status",
-  "locationHierarchies": {
-    "locationHierarchy": {
-      "hierarchyId": "1234",
-      "hierarchyNodeId": "5678"
-    }
+  "locationStatus": {
+    "blockingReason": "01",
+    "blockFromDate": "2017-05-24",
+    "blockToDate": "2017-05-24"
   }
 }

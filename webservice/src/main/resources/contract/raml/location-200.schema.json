@@ -11,6 +11,12 @@
     "locationName": {
       "type": "string"
     },
+    "telephone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
     "address": {
       "type": "object",
       "properties": {
@@ -23,7 +29,7 @@
         "country": {
           "type": "string"
         },
-        "contactInfo": {
+        "addressLine": {
           "type": "string"
         }
       },
@@ -31,7 +37,7 @@
         "city",
         "postcode",
         "country",
-        "contactInfo"
+        "addressLine"
       ]
     },
     "locationProfile": {
@@ -75,29 +81,20 @@
       "type": "string"
     },
     "locationStatus": {
-      "type": "string"
-    },
-    "locationHierarchies": {
       "type": "object",
       "properties": {
-        "locationHierarchy": {
-          "type": "object",
-          "properties": {
-            "hierarchyId": {
-              "type": "string"
-            },
-            "hierarchyNodeId": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "hierarchyId",
-            "hierarchyNodeId"
-          ]
+        "blockingReason": {
+          "type": "string"
+        },
+        "blockFromDate": {
+          "type": "string"
+        },
+        "blockToDate": {
+          "type": "string"
         }
       },
       "required": [
-        "locationHierarchy"
+        "blockingReason"
       ]
     }
   },
@@ -106,18 +103,9 @@
     "locationDescription",
     "address",
     "locationProfile",
-    "taxIndicator",
     "locationCategory",
     "locationClass",
     "currencyCode",
-    "longitude",
-    "latitude",
-    "locationManagerId",
-    "locationOpeningDate",
-    "locationOpenForDeliveriesDate",
-    "locationClosingDate",
-    "timeZoneOffset",
-    "locationStatus",
-    "locationHierarchies"
+    "locationStatus"
   ]
 }

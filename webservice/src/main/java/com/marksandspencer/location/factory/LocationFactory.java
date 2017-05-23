@@ -4,6 +4,7 @@ package com.marksandspencer.location.factory;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationForm;
 import com.marksandspencer.location.domain.LocationListing;
+import com.marksandspencer.location.domain.LocationStatus;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -63,7 +64,7 @@ public class LocationFactory {
 		service.setLocationName("Donnington");
         service.setLocationCategory("Food - Hall");
         service.setLocationClass(DEPOT);
-        service.setLocationStatus(ACTIVE);
+        service.setLocationStatus(new LocationStatus());
 		return service;
 	}
 
@@ -77,7 +78,7 @@ public class LocationFactory {
         service.setLocationName("Donnington");
         service.setLocationCategory("Food - Hall");
         service.setLocationClass(DEPOT);
-        service.setLocationStatus(ACTIVE);
+        service.setLocationStatus(new LocationStatus());
         service.setLocationDescription(LONDON);
         return service;
     }
@@ -99,7 +100,7 @@ public class LocationFactory {
 		location.setLocationCategory(WAREHOUSE);
 		location.setCurrencyCode("EUR");
 		location.setLocationClass(DEPOT);
-		location.setLocationStatus(ACTIVE);
+		location.setLocationStatus(new LocationStatus());
 		return location;
 	}
 
@@ -117,7 +118,7 @@ public class LocationFactory {
         location.setLocationCategory(WAREHOUSE);
         location.setCurrencyCode("EUR");
         location.setLocationClass(DEPOT);
-        location.setLocationStatus(ACTIVE);
+        location.setLocationStatus(new LocationStatus());
         locations.add(location);
 
         final Location location_1 = new Location();
@@ -127,7 +128,7 @@ public class LocationFactory {
         location_1.setLocationCategory(WAREHOUSE);
         location_1.setCurrencyCode("Sterling");
         location_1.setLocationClass(DEPOT);
-        location_1.setLocationStatus(ACTIVE);
+        location_1.setLocationStatus(new LocationStatus());
         locations.add(location_1);
 
         final Location location_2 = new Location();
@@ -137,7 +138,7 @@ public class LocationFactory {
         location_2.setLocationCategory(WAREHOUSE);
         location_2.setCurrencyCode("Rupee");
         location_2.setLocationClass(DEPOT);
-        location_2.setLocationStatus(ACTIVE);
+        location_2.setLocationStatus(new LocationStatus());
         locations.add(location_2);
 
         final Location location_3 = new Location();
@@ -147,7 +148,7 @@ public class LocationFactory {
         location_3.setLocationCategory(WAREHOUSE);
         location_3.setCurrencyCode("Dollar");
         location_3.setLocationClass(DEPOT);
-        location_3.setLocationStatus(ACTIVE);
+        location_3.setLocationStatus(new LocationStatus());
         locations.add(location_3);
 
         return locations;
