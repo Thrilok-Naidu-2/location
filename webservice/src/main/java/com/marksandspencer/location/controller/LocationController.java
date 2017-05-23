@@ -47,7 +47,6 @@ public class LocationController {
 
     /**
      * Get {@link LocationList} with optional sorting.
-     * @param siteRegex search keyword.
      * @param pageable what to sort by and order in which to sort .i.e asc or dsc.
      * @return {@link LocationList}
      */
@@ -61,9 +60,27 @@ public class LocationController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<LocationList> getAllLocations(@RequestParam(value = "siteRegex", required = false) final String siteRegex,
-														final Pageable pageable) {
-        return new ResponseEntity<>(new LocationList((PageImpl<LocationListing>) locationService.getLocationListing(siteRegex, pageable)), HttpStatus.OK);
+	public ResponseEntity<LocationList> getAllLocations(final Pageable pageable) {
+        return new ResponseEntity<>(new LocationList((PageImpl<LocationListing>) locationService.getLocationListing(pageable)), HttpStatus.OK);
+	}
+
+	/**
+	 * Search Location.
+	 * @return {@link LocationList}
+	 */
+	@RequestMapping(value = "/v1/search", method = RequestMethod.GET, produces = "application/json")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page."),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")
+					})
+	public ResponseEntity<LocationList> searchLocations(final Pageable pageable , @RequestParam(value = "locationId", required = false) final String idRegex, @RequestParam(value = "locationName", required = false) final String nameRegex) {
+		return new ResponseEntity(new LocationList((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, pageable)), HttpStatus.OK);
 	}
 
     /**
@@ -75,28 +92,6 @@ public class LocationController {
 	public ResponseEntity<Location> getLocationByLocationId(@PathVariable final String locationId) {
 		return new ResponseEntity<>(locationService.getLocationById(locationId), HttpStatus.OK);
 	}
-
-    /**
-     * Find the {@link Location} based on locationId AND locationName criteria.
-     * @param locationId is the location's Id.
-     * @param locationName is the location name.
-     * @return {@link Location}
-     */
-    @RequestMapping(value = "/v1/idAndName/{locationId}/{locationName}", method = RequestMethod.GET)
-    public ResponseEntity<Location> getLocationByLocationIdAndSite(@PathVariable final String locationId, @PathVariable final String locationName) {
-        return new ResponseEntity<>(locationService.findByLocationIdAndLocationName(locationId, locationName), HttpStatus.OK);
-    }
-
-    /**
-     * Find the {@link Location} based on locationId OR locationName criteria.
-     * @param locationId is the location's Id.
-     * @param locationName is the location name.
-     * @return {@link Location}
-     */
-    @RequestMapping(value = "/v1/idOrName/{locationId}/{locationName}", method = RequestMethod.GET)
-    public ResponseEntity<Location> getLocationByLocationIdOrSite(@PathVariable final String locationId, @PathVariable final String locationName) {
-        return new ResponseEntity<>(locationService.findByLocationIdOrLocationName(locationId, locationName), HttpStatus.OK);
-    }
 
 	/**
 	 * Returns a list of the given locations.

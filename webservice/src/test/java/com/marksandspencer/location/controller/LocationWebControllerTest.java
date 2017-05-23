@@ -17,7 +17,6 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import static org.hamcrest.Matchers.is;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Matchers.anyObject;
-import static org.mockito.Matchers.anyString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
@@ -42,7 +41,7 @@ public class LocationWebControllerTest {
     @Test
     public void shouldGetLocationListing() throws Exception {
 		final Page<LocationListing> listing = LocationFactory.getLocationListPage();
-        given(locationServiceMock.getLocationListing(anyString(), anyObject())).willReturn(LocationFactory.getLocationListPage());
+        given(locationServiceMock.getLocationListing(anyObject())).willReturn(LocationFactory.getLocationListPage());
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(forwardedUrl("locationRegistry"))

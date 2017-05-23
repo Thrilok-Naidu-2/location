@@ -50,6 +50,7 @@ fly unpause-pipeline -t dachs --pipeline location-service-webservice
 fly -t dachs expose-pipeline --pipeline location-service-webservice
 
 # extractor, flume, dataextract pipeline creation
+fly set-pipeline --target dachs --config pipeline-webservice.yml --pipeline location-service-webservice --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
 fly set-pipeline --target dachs --config pipeline-extractor.yml --pipeline location-service-extractor --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
 fly set-pipeline --target dachs --config pipeline-dataextract.yml --pipeline location-service-dataextract --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
 fly set-pipeline --target dachs --config pipeline-flume.yml --pipeline location-service-flume --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive

@@ -14,7 +14,7 @@ import java.util.List;
 public class LocationServiceMockImpl implements LocationService {
 
 	@Override
-	public Page<LocationListing> getLocationListing(final String regex, final Pageable pageable) {
+	public Page<LocationListing> getLocationListing(final Pageable pageable) {
 		return LocationFactory.getLocationListPage();
 	}
 
@@ -47,12 +47,8 @@ public class LocationServiceMockImpl implements LocationService {
 	public void deleteByLocationId(final String locationId) {}
 
 	@Override
-	public Location findByLocationIdAndLocationName(final String id, final String locationName) {
-		return LocationFactory.getLocation();
+	public Page<LocationListing> searchLocations(final String idRegex, final String nameRegex, final Pageable pageable) {
+		return LocationFactory.getLocationListPage();
 	}
 
-	@Override
-	public Location findByLocationIdOrLocationName(final String id, final String locationName) {
-		return LocationFactory.getLocation();
-	}
 }
