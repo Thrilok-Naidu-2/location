@@ -36,3 +36,28 @@ kubectl config view -o template --template='{{ index . "current-context" }}'
 ##### To delete all resources with a paticular label
 
 ``kubectl delete deployments,services -l app=location-service``
+
+
+The new Dev cluster details are given below.
+Ingress domain:         <SUBDOMAIN>.dev.platform.mnscorp.net
+Auth App:               https://authenticate.public.dev.platform.mnscorp.net/
+Grafana:                https://grafana.dev.platform.mnscorp.net/login
+ 
+Some of the main features of this cluster are,
+Ability manage network address space for cluster
+Ability setup network policies
+Ability annotate ingress rules via helm
+ 
+Your namespace and services are as follows.
+Namespace:              centralservices
+Service account Name:   centralservices
+ 
+Copy the attached file to ~/.kube and rename to config
+Test by running following command
+$ kubectl cluster-info
+ 
+Expected output:
+Kubernetes master is running at https://k8s-platform-dev.uksouth.cloudapp.azure.com
+Heapster is running at https://k8s-platform-dev.uksouth.cloudapp.azure.com/api/v1/proxy/namespaces/kube-system/services/heapster
+KubeDNS is running at https://k8s-platform-dev.uksouth.cloudapp.azure.com/api/v1/proxy/namespaces/kube-system/services/kube-dns
+kubernetes-dashboard is running at https://k8s-platform-dev.uksouth.cloudapp.azure.com/api/v1/proxy/namespaces/kube-system/services/kubernetes-dashboard
