@@ -14,7 +14,9 @@ import java.util.UUID;
 
 public class LocationFactory {
 
-    private static final String WAREHOUSE = "Warehouse";
+	public static final String DEFAULT_LOCATION_ID = "178945";
+
+	private static final String WAREHOUSE = "Warehouse";
 
     private static final String LONDON = "London";
 
@@ -59,7 +61,7 @@ public class LocationFactory {
 	 */
 	public static Location getLocation() {
 		final Location service = new Location();
-		service.setLocationId("178945");
+		service.setLocationId(DEFAULT_LOCATION_ID);
 		service.setLocationName("Donnington");
         service.setLocationCategory("Food - Hall");
         service.setLocationClass(DEPOT);
@@ -73,7 +75,7 @@ public class LocationFactory {
      */
     public static Location getLocationForListing() {
         final Location service = new Location();
-        service.setLocationId("178945");
+        service.setLocationId(DEFAULT_LOCATION_ID);
         service.setLocationName("Donnington");
         service.setLocationCategory("Food - Hall");
         service.setLocationClass(DEPOT);
