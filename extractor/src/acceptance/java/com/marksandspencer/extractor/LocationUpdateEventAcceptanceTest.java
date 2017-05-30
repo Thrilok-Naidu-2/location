@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.extractor.kafka.LocationKafkaListener;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.repository.LocationRepository;
@@ -112,8 +113,7 @@ public class LocationUpdateEventAcceptanceTest {
         location.setLocationDescription("LIVERPOOL");
         location.setLocationId("0439");
         location.setLocationName("LIVERPOOL");
-        location.setLocationStatus("Open for Delivery");
-        location.setLocationType("A");
+        location.setLocationStatus(new LocationStatus());
         location.setCurrencyCode("GBP");
         return location;
     }

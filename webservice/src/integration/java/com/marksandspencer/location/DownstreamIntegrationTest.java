@@ -37,7 +37,9 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class DownstreamIntegrationTest {
 
-	public static final String V1 = "v1/";
+	private static final String V1 = "v1/";
+
+	private static final String DEFAULT_LOCATION_ID = LocationFactory.DEFAULT_LOCATION_ID;
 
 	@Autowired
 	private LocationRepository locationRepository;
@@ -96,33 +98,47 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getsLocations() {
-		given().config(relaxedValidationConfig).get(path + V1 + "listing")
-				.then()
+		given()
+				.config(relaxedValidationConfig)
+		.when()
+				.get(path + V1 + "listing")
+		.then()
 				.statusCode(200)
 				.body("locations.listing.content.size()", equalTo(initialData + 1));
 	}
 
 	@Test
 	public void getsLocationById() {
-		given().config(relaxedValidationConfig).get(path + V1 + getLocationPath + testService.getLocationId())
-				.then()
+		given()
+				.config(relaxedValidationConfig)
+		.when()
+				.get(path + V1 + getLocationPath + testService.getLocationId())
+		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/location-200.schema.json"));
 	}
 
 	@Test
 	public void getLocationsByLocationIds() {
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"locationId\":[\"7845\",\"2\"]" + "\n}")
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body("{\"locationId\":[\"" + DEFAULT_LOCATION_ID + "\",\"fakeid*!_***&&&&\"]}")
+		.when()
 				.post(path + V1 + "details")
-				.then()
+		.then()
 				.statusCode(200)
-				.body("locations.listing.size()", equalTo(1));
+				.body("locations.listing.size()", equalTo(1))
+				.body("locations.listing[0].locationId", equalTo(DEFAULT_LOCATION_ID));
 	}
 
 	@Test
 	public void searchLocations() {
-		given().config(relaxedValidationConfig).get(path + V1 + "search?locationId=" + mockLocationId + "&locationName=" + mockLocationName)
-				.then()
+		given()
+				.config(relaxedValidationConfig)
+		.when()
+				.get(path + V1 + "search?locationId=" + mockLocationId + "&locationName=" + mockLocationName)
+		.then()
 				.statusCode(200);
 	}
 

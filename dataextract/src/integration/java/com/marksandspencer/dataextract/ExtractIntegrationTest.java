@@ -86,7 +86,7 @@ public class ExtractIntegrationTest {
         final Location location = new Location();
         location.setLocationId("L001");
         location.setLocationManagerId("Hemel");
-        location.setLocationCategory("Depot");
+        location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
 
         locationRepository.save(location);
 
