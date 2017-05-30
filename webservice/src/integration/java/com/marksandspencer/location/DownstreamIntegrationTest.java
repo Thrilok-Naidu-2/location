@@ -107,7 +107,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + getLocationPath + testService.getLocationId())
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-locations-locationId.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/location-200.schema.json"));
 	}
 
 	@Test

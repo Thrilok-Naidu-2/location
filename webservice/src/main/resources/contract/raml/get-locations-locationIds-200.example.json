@@ -2,18 +2,50 @@
   "locations": {
     "listing": [
       {
-        "locationId": "1",
-        "locationName": "Donnington",
-        "locationCategory": "Food - Hall",
-        "locationClass": "Depot",
-        "locationStatus": "active"
+        "locationId": "0438",
+        "locationDescription": "LIVERPOOL",
+        "locationName": "LIVERPOOL",
+        "telephone": "0151 708 8383",
+        "address": {
+          "city": "Liverpool",
+          "postcode": "L1 1DF",
+          "country": "United Kingdom",
+          "addressLine": "35 Church Street"
+        },
+        "locationProfile": "M_&_S_Stores",
+        "locationCategory": "Store",
+        "locationClass": "ZCCL18",
+        "currencyCode": "GBP",
+        "locationOpeningDate": "19281128",
+        "locationClosingDate": "99991231",
+        "locationStatus": {
+          "blockingReason": "Open for Delivery",
+          "blockFromDate": "19880101",
+          "blockToDate": "99991231"
+        }
       },
       {
         "locationId": "2",
-        "locationName": "Donnington",
-        "locationCategory": "Food - Hall",
-        "locationClass": "Depot",
-        "locationStatus": "active"
+        "locationDescription": "Manchester",
+        "locationName": "Manchester",
+        "telephone": "0151 708 1111",
+        "address": {
+          "city": "Manchester",
+          "postcode": "M1 1DF",
+          "country": "United Kingdom",
+          "addressLine": "35 Road Street"
+        },
+        "locationProfile": "M_&_S_Stores",
+        "locationCategory": "Store",
+        "locationClass": "ZCCL18",
+        "currencyCode": "GBP",
+        "locationOpeningDate": "19281128",
+        "locationClosingDate": "99991231",
+        "locationStatus": {
+          "blockingReason": "Open for Delivery",
+          "blockFromDate": "19880101",
+          "blockToDate": "99991231"
+        }
       }
     ]
   }

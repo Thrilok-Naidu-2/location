@@ -59,7 +59,7 @@ public class LocationServiceTest {
 		assertNotNull(location);
         assertThat(location.getLocationId(), is(LOCATION_ID));
         assertThat(location.getLocationName(), is(NAME));
-        assertThat(location.getLocationCategory(), is(CATEGORY));
+        assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
     }
 
 	@Test
@@ -88,7 +88,7 @@ public class LocationServiceTest {
         assertNotNull(location);
         assertThat(location.getLocationId(), is(LOCATION_ID));
         assertThat(location.getLocationName(), is(NAME));
-        assertThat(location.getLocationCategory(), is(CATEGORY));
+        assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
 	}
 
 	@Test

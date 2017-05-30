@@ -21,7 +21,7 @@ public class I005ParserTest {
         assertThat(location.getLocationId(), is("7890") );
         assertThat(location.getLocationDescription(), is("SUPPLIER") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
-        assertThat(location.getLocationStatus(), is("Open for Delivery"));
+        assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
     }
 
     @Test(expected = RuntimeException.class)

@@ -1,6 +1,7 @@
 package com.marksandspencer.location.factory;
 
 
+import com.marksandspencer.location.domain.Address;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationForm;
 import com.marksandspencer.location.domain.LocationListing;
@@ -59,13 +60,29 @@ public class LocationFactory {
      * @return {@link Location}
 	 */
 	public static Location getLocation() {
-		final Location service = new Location();
-		service.setLocationId("178945");
-		service.setLocationName("Donnington");
-        service.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
-        service.setLocationClass(DEPOT);
-        service.setLocationStatus(new LocationStatus());
-		return service;
+		final Location location = new Location();
+        location.setLocationId("178945");
+        location.setLocationName("Donnington");
+        location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
+        location.setLocationClass(DEPOT);
+        location.setTelephone("01304 234 234");
+        location.setLocationClosingDate("24041999");
+        location.setLocationOpeningDate("12031999");
+        location.setCurrencyCode("£");
+        location.setLocationDescription("Manchester");
+        location.setLocationProfile(Location.LocationProfile.DO_NOT_USE);
+        final Address address = new Address();
+        address.setAddressLine("12 Road Street");
+        address.setPostcode("M2 3FG");
+        address.setCountry("UK");
+        address.setCity("Manchester");
+        location.setAddress(address);
+        final LocationStatus locationStatus = new LocationStatus();
+        locationStatus.setBlockingReason("Blocked");
+        locationStatus.setBlockToDate("12031999");
+        locationStatus.setBlockFromDate("13021999");
+        location.setLocationStatus(locationStatus);
+		return location;
 	}
 
     /**

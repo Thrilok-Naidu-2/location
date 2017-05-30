@@ -60,7 +60,9 @@
     "locationClass": {
       "type": "string"
     },
-    "currencyCode": "currency Code",
+    "currencyCode": {
+      "type": "string"
+    },
     "longitude": {
       "type": "string"
     },
