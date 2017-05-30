@@ -42,18 +42,20 @@
     },
     "locationProfile": {
       "enum": [
-        "franchise",
-        "store"
-      ]
-    },
-    "taxIndicator": {
-      "enum": [
-        "tax_exempt",
-        "not_tax_exempt"
+        "M_&_S_Stores",
+        "M_&_S_Distribution_Centres",
+        "Partner_Stores",
+        "Dummy_Stores_M_&_S",
+        "Do_Not_Use",
+        "Partner_DC",
+        "FSV_Locations"
       ]
     },
     "locationCategory": {
-      "type": "string"
+      "enum": [
+        "Store",
+        "Distribution_Center"
+      ]
     },
     "locationClass": {
       "type": "string"

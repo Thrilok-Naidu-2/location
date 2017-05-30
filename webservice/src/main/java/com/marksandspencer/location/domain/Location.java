@@ -27,7 +27,6 @@ import java.util.Map;
         "email",
         "address",
         "locationProfile",
-        "taxIndicator",
         "locationCategory",
         "locationClass",
         "currencyCode",
@@ -48,7 +47,6 @@ import java.util.Map;
         "email",
         "address",
         "locationProfile",
-        "taxIndicator",
         "locationCategory",
         "locationClass",
         "currencyCode",
@@ -120,10 +118,6 @@ public class Location {
     private String locationDescription;
 
     @JsonProperty
-    @XStreamAlias("LocationCategory")
-    private String locationCategory;
-
-    @JsonProperty
     @XStreamAlias("telephone")
     private String telephone;
 
@@ -140,8 +134,9 @@ public class Location {
     private Location.LocationProfile locationProfile;
 
     @JsonProperty
-    @XStreamAlias("taxIndicator")
-    private Location.TaxIndicator taxIndicator;
+    @XStreamAlias("LocationCategory")
+    private Location.LocationCategory locationCategory;
+
 
     public String getLocationId() {
         return locationId;
@@ -239,11 +234,11 @@ public class Location {
         this.locationDescription = locationDescription;
     }
 
-    public String getLocationCategory() {
+    public LocationCategory getLocationCategory() {
         return locationCategory;
     }
 
-    public void setLocationCategory(final String locationCategory) {
+    public void setLocationCategory(final LocationCategory locationCategory) {
         this.locationCategory = locationCategory;
     }
 
@@ -287,14 +282,6 @@ public class Location {
         this.locationProfile = locationProfile;
     }
 
-    public TaxIndicator getTaxIndicator() {
-        return taxIndicator;
-    }
-
-    public void setTaxIndicator(final TaxIndicator taxIndicator) {
-        this.taxIndicator = taxIndicator;
-    }
-
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -322,7 +309,6 @@ public class Location {
                 .append(email, location.email)
                 .append(address, location.address)
                 .append(locationProfile, location.locationProfile)
-                .append(taxIndicator, location.taxIndicator)
                 .isEquals();
     }
 
@@ -347,7 +333,6 @@ public class Location {
                 .append(email)
                 .append(address)
                 .append(locationProfile)
-                .append(taxIndicator)
                 .toHashCode();
     }
 
@@ -404,15 +389,58 @@ public class Location {
                 + address
                 + ", locationProfile="
                 + locationProfile
-                + ", taxIndicator="
-                + taxIndicator
                 + '}';
+    }
+
+    public enum LocationCategory {
+
+        STORE("Store"),
+        DISTRIBUTION_CENTER("Distribution_Center");
+
+        private final String value;
+        private static final Map<String, Location.LocationCategory> CONSTANTS = new HashMap<String, Location.LocationCategory>();
+
+        static {
+            for (Location.LocationCategory c: values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        private LocationCategory(final String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        @JsonValue
+        public String value() {
+            return this.value;
+        }
+
+        @JsonCreator
+        public static Location.LocationCategory fromValue(final String value) {
+            final Location.LocationCategory constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+
     }
 
     public enum LocationProfile {
 
-        FRANCHISE("franchise"),
-        STORE("store");
+        M_S_STORES("M_&_S_Stores"),
+        M_S_DISTRIBUTION_CENTRES("M_&_S_Distribution_Centres"),
+        PARTNER_STORES("Partner_Stores"),
+        DUMMY_STORES_M_S("Dummy_Stores_M_&_S"),
+        DO_NOT_USE("Do_Not_Use"),
+        PARTNER_DC("Partner_DC"),
+        FSV_LOCATIONS("FSV_Locations");
 
         private static final Map<String, LocationProfile> CONSTANTS = new HashMap<String, LocationProfile>();
 
@@ -442,47 +470,6 @@ public class Location {
         @JsonCreator
         public static Location.LocationProfile fromValue(final String value) {
             final Location.LocationProfile constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
-        }
-
-    }
-
-    public enum TaxIndicator {
-
-        TAX_EXEMPT("tax_exempt"),
-        NOT_TAX_EXEMPT("not_tax_exempt");
-
-        private final String value;
-
-        private static final Map<String, Location.TaxIndicator> CONSTANTS = new HashMap<String, Location.TaxIndicator>();
-
-        static {
-            for (Location.TaxIndicator c: values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
-
-        private TaxIndicator(final String value) {
-            this.value = value;
-        }
-
-        @Override
-        public String toString() {
-            return this.value;
-        }
-
-        @JsonValue
-        public String value() {
-            return this.value;
-        }
-
-        @JsonCreator
-        public static Location.TaxIndicator fromValue(final String value) {
-            final Location.TaxIndicator constant = CONSTANTS.get(value);
             if (constant == null) {
                 throw new IllegalArgumentException(value);
             } else {

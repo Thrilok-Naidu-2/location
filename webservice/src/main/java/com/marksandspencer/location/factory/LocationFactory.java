@@ -62,7 +62,7 @@ public class LocationFactory {
 		final Location service = new Location();
 		service.setLocationId("178945");
 		service.setLocationName("Donnington");
-        service.setLocationCategory("Food - Hall");
+        service.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         service.setLocationClass(DEPOT);
         service.setLocationStatus(new LocationStatus());
 		return service;
@@ -76,7 +76,7 @@ public class LocationFactory {
         final Location service = new Location();
         service.setLocationId("178945");
         service.setLocationName("Donnington");
-        service.setLocationCategory("Food - Hall");
+        service.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         service.setLocationClass(DEPOT);
         service.setLocationStatus(new LocationStatus());
         service.setLocationDescription(LONDON);
@@ -97,7 +97,7 @@ public class LocationFactory {
 		}
         location.setLocationName(locationForm.getName());
         location.setLocationDescription(locationForm.getDescription());
-		location.setLocationCategory(WAREHOUSE);
+		location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
 		location.setCurrencyCode("EUR");
 		location.setLocationClass(DEPOT);
 		location.setLocationStatus(new LocationStatus());
@@ -115,7 +115,7 @@ public class LocationFactory {
         location.setLocationName("Oxford Street");
         location.setLocationId("378945");
         location.setLocationDescription(LONDON);
-        location.setLocationCategory(WAREHOUSE);
+        location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location.setCurrencyCode("EUR");
         location.setLocationClass(DEPOT);
         location.setLocationStatus(new LocationStatus());
@@ -125,7 +125,7 @@ public class LocationFactory {
         location_1.setLocationName("Brent Cross");
         location_1.setLocationId("17281945");
         location_1.setLocationDescription(LONDON);
-        location_1.setLocationCategory(WAREHOUSE);
+        location_1.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location_1.setCurrencyCode("Sterling");
         location_1.setLocationClass(DEPOT);
         location_1.setLocationStatus(new LocationStatus());
@@ -135,7 +135,7 @@ public class LocationFactory {
         location_2.setLocationName("Marble Arch");
         location_2.setLocationId("198099");
         location_2.setLocationDescription(LONDON);
-        location_2.setLocationCategory(WAREHOUSE);
+        location_2.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location_2.setCurrencyCode("Rupee");
         location_2.setLocationClass(DEPOT);
         location_2.setLocationStatus(new LocationStatus());
@@ -145,7 +145,7 @@ public class LocationFactory {
         location_3.setLocationName("Donnington");
         location_3.setLocationId("1980999989");
         location_3.setLocationDescription(LONDON);
-        location_3.setLocationCategory(WAREHOUSE);
+        location_3.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location_3.setCurrencyCode("Dollar");
         location_3.setLocationClass(DEPOT);
         location_3.setLocationStatus(new LocationStatus());

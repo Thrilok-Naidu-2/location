@@ -2,7 +2,9 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
+import com.marksandspencer.extractor.domain.persistence.Address;
 import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
@@ -26,7 +28,14 @@ public class I005Parser {
             location.setLocationName(retrieveLocationName(site));
             //Location Description and locationName are same
             location.setLocationDescription(retrieveLocationName(site));
-            location.setLocationType(retrieveLocationType(site));
+            location.setLocationClass(site.getStoreClass());
+            location.setLatitude(site.getSiteLatitude());
+            location.setLongitude(site.getSiteLongitude());
+            location.setLocationCategory(retrieveCategory(site));
+            location.setTelephone(retrieveTelephone(site));
+            location.setEmail(retrieveEmail(site));
+            location.setAddress(retrieveAddress(site));
+            location.setLocationProfile(retrieveProfile(site));
             location.setLocationStatus(retrieveLocationStatus(site));
             location.setCurrencyCode(
                     site.getPos() != null && site.getPos().getPosCurrency() != null
@@ -40,21 +49,87 @@ public class I005Parser {
         return StringUtils.right(intlLocNo2, 4);
     }
 
-    private String retrieveLocationStatus(final SiteCdf.Site site) {
+    private LocationStatus retrieveLocationStatus(final SiteCdf.Site site) {
+        final LocationStatus locationStatus = new LocationStatus();
         if (site.getLayout() != null && site.getLayout().getBlockingReason() != null) {
-            return SiteConstants.blockingReasonMap.get(site.getLayout().getBlockingReason());
+            locationStatus.setBlockingReason(SiteConstants.blockingReasonMap.get(site.getLayout().getBlockingReason()));
+            locationStatus.setBlockFromDate(site.getLayout().getBlockFromDate());
+            locationStatus.setBlockToDate(site.getLayout().getBlockToDate());
+            return locationStatus;
         }
         return null;
     }
 
     private String retrieveLocationName(final SiteCdf.Site site) {
-        return site.getContacts() != null && site.getContacts().getSupplierName() != null
-                ? site.getContacts().getSupplierName() : null;
+        if (site.getContacts() != null) {
+            if (site.getContacts().getPartnerName2() != null) {
+                return site.getContacts().getPartnerName2();
+            } else if (site.getContacts().getSupplierName() != null) {
+                return site.getContacts().getSupplierName();
+            } else {
+                return site.getContacts().getSupplierAliasName();
+            }
+        }
+        return null;
     }
 
-    private String retrieveLocationType(final SiteCdf.Site site) {
+    private String retrieveTelephone(final SiteCdf.Site site) {
+        if (site.getContacts() != null) {
+            return site.getContacts().getTelephoneNo();
+        }
+        return  null;
+    }
+
+    private Location.LocationCategory retrieveCategory(final SiteCdf.Site site) {
         if (site.getSiteCat() != null) {
-            return SiteConstants.siteCatMap.get(site.getSiteCat());
+            if ("A".equalsIgnoreCase(site.getSiteCat())) {
+                return Location.LocationCategory.STORE;
+            } else if ("B".equalsIgnoreCase(site.getSiteCat())) {
+                return Location.LocationCategory.DISTRIBUTION_CENTER;
+            }
+        }
+        return  null;
+    }
+
+    private Location.LocationProfile retrieveProfile(final SiteCdf.Site site) {
+        if (site.getSiteProfile() != null) {
+            if ("Z001".equalsIgnoreCase(site.getSiteProfile())) {
+                return Location.LocationProfile.M_S_STORES;
+            } else if ("Z002".equalsIgnoreCase(site.getSiteProfile())) {
+                return Location.LocationProfile.M_S_DISTRIBUTION_CENTRES;
+            } else if ("Z003".equalsIgnoreCase(site.getSiteProfile())) {
+                return Location.LocationProfile.PARTNER_STORES;
+            } else if ("Z004".equalsIgnoreCase(site.getSiteProfile())) {
+                return Location.LocationProfile.DUMMY_STORES_M_S;
+            } else if ("Z005".equalsIgnoreCase(site.getSiteProfile())) {
+                return Location.LocationProfile.DO_NOT_USE;
+            } else if ("Z006".equalsIgnoreCase(site.getSiteProfile())) {
+                return Location.LocationProfile.PARTNER_DC;
+            } else if ("Z007".equalsIgnoreCase(site.getSiteProfile())) {
+                return Location.LocationProfile.FSV_LOCATIONS;
+            }
+        }
+        return  null;
+    }
+
+    private String retrieveEmail(final SiteCdf.Site site) {
+        if (site.getContacts() != null) {
+            return site.getContacts().getEmailId();
+        }
+        return  null;
+    }
+
+    private Address retrieveAddress(final SiteCdf.Site site) {
+        final Address address = new Address();
+        if (site.getContacts() != null) {
+            if (site.getContacts().getPostalAddress() != null) {
+                address.setAddressLine(site.getContacts().getPostalAddress().getStreet());
+                address.setCity(site.getContacts().getPostalAddress().getCity());
+                address.setCountry(site.getContacts().getPostalAddress().getCtryName());
+            }
+            address.setPostcode(site.getContacts().getCompanyPostalCode());
+
+            return address;
         }
         return  null;
     }

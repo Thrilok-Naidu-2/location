@@ -12,7 +12,6 @@ public class LocationFactory {
 		final Location location = new Location();
 		location.setLocationId("001");
 		location.setLocationName("Donnington");
-        location.setLocationType("Food - Hall");
 		return location;
 	}
 
@@ -24,7 +23,6 @@ public class LocationFactory {
         final Location location = new Location();
         location.setLocationId("001");
         location.setLocationName("Donnington_CHanged");
-        location.setLocationType("Food - Hall_Changed");
         return location;
     }
 
