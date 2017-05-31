@@ -30,9 +30,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-/**
- * Created by c2072347 on 20/04/2017.
- */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class LocationUpdateEventAcceptanceTest {
@@ -43,10 +40,10 @@ public class LocationUpdateEventAcceptanceTest {
     private I005Parser i005Parser;
 
     @MockBean(name = "eventHubService")
-    EventHubService eventHubService;
+     private EventHubService eventHubService;
 
     @MockBean(name = "locationRepository")
-    LocationRepository locationRepository;
+    private LocationRepository locationRepository;
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -110,7 +107,7 @@ public class LocationUpdateEventAcceptanceTest {
     private Location getMockedLocation() {
         final Location location = new Location();
         location.setLocationDescription("LIVERPOOL");
-        location.setLocationId("0439");
+        location.setLocationId("5012068004396");
         location.setLocationName("LIVERPOOL");
         location.setLocationStatus("Open for Delivery");
         location.setLocationType("A");
