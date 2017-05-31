@@ -10,6 +10,8 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.LocationRepository;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.hamcrest.CoreMatchers;
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.Assert;
 
@@ -18,6 +20,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -37,6 +40,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
+@ActiveProfiles("test")
 public class ExtractIntegrationTest {
 
     @LocalServerPort
@@ -56,14 +60,35 @@ public class ExtractIntegrationTest {
     @Autowired
     private LocationRepository locationRepository;
 
+    final Location location = new Location();
+
+    @Before
+    public void setup() {
+        location.setLocationId("L001");
+        location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
+        location.setLocationManagerId("M001");
+        location.setCurrencyCode("GBP");
+        location.setLatitude("1001");
+        location.setLocationClass("Class");
+        location.setLocationClosingDate("99991231");
+        location.setLocationDescription("Outlet");
+        location.setLocationName("Hemel");
+        location.setLocationOpenForDeliveriesDate("yes");
+        location.setLocationOpeningDate("20151231");
+        location.setLongitude("1001");
+
+        locationRepository.save(location);
+    }
+
 
     @Test
     public void extractionStarted() throws InterruptedException {
-
         final String path = baseUrl + port + extractServiceUri;
         final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("location");
-        dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
-        dataExtractStatusRepository.save(dataExtractStatus);
+        if (dataExtractStatus != null) {
+            dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
+            dataExtractStatusRepository.save(dataExtractStatus);
+        }
         given().when().get(path).then().body(CoreMatchers.containsString(Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE)).statusCode(201);
     }
 
@@ -83,27 +108,22 @@ public class ExtractIntegrationTest {
     public void checkDownloadExtractContent() throws UnsupportedEncodingException, InterruptedException {
         final String path = baseUrl + port + extractServiceUri;
 
-        final Location location = new Location();
-        location.setLocationId("L001");
-        location.setLocationManagerId("Hemel");
-        location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
-
-        locationRepository.save(location);
-
         final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("location");
-        dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
-        dataExtractStatusRepository.save(dataExtractStatus);
-
+        if (dataExtractStatus != null) {
+            dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
+            dataExtractStatusRepository.save(dataExtractStatus);
+        }
         given().when().get(path).then().body(CoreMatchers.containsString(Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE)).statusCode(201);
         Thread.sleep(100);
 
         final String sasUri = given().when().get(path).then().extract().response().asString();
         final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
         final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
-
-
         Assert.assertTrue(blobContent.contains(location.getLocationId()));
-        locationRepository.delete(location.getLocationId());
     }
 
+    @After
+    public void teardown() {
+        locationRepository.delete(location.getLocationId());
+    }
 }
