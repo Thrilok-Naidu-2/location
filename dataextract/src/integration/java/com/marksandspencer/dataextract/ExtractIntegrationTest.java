@@ -40,7 +40,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
-@ActiveProfiles("test")
 public class ExtractIntegrationTest {
 
     @LocalServerPort
@@ -83,7 +82,6 @@ public class ExtractIntegrationTest {
 
     @Test
     public void extractionStarted() throws InterruptedException {
-
         final String path = baseUrl + port + extractServiceUri;
         final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("location");
         if (dataExtractStatus != null) {
@@ -120,15 +118,12 @@ public class ExtractIntegrationTest {
         final String sasUri = given().when().get(path).then().extract().response().asString();
         final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
         final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
-
-
         Assert.assertTrue(blobContent.contains(location.getLocationId()));
-        locationRepository.delete(location.getLocationId());
     }
 
-   /* @After
+   @After
     public void teardown() {
         locationRepository.delete(location.getLocationId());
-    }*/
+    }
 
 }
