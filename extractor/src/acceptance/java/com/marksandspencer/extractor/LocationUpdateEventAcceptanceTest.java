@@ -103,7 +103,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
-        Thread.sleep(1000);
+        Thread.sleep(5000);
         template.send(topic, message);
     }
 
