@@ -66,27 +66,12 @@ public class I005Parser {
 
         final SiteCdf.Site site = siteCdf.getPayload().getSite();
 
-        if (site.getIntlLocNo1() == null ) {
+        if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null ) {
             throw new RuntimeException(
-                    "The mandatory parameter-intlLocNo1 is missing in I005 Message. "
-                            + "intlLocNo2 is " + site.getIntLocNo2()
-                            + "intLocNoInd is " + site.getIntLocNoInd()
-                            + " Header Timestamp " + (siteCdf.getHeader() != null ? siteCdf.getHeader().getCreatedAt() : null));
-        }
-
-        if (site.getIntLocNo2() == null ) {
-            throw new RuntimeException(
-                    "The mandatory parameter-intlLocNo2 is missing in I005 Message. "
-                            + "intlLocNo1 is " + site.getIntlLocNo1()
-                            + "intLocNoInd is " + site.getIntLocNoInd()
-                            + " Header Timestamp " + (siteCdf.getHeader() != null ? siteCdf.getHeader().getCreatedAt() : null));
-        }
-
-        if (site.getIntLocNoInd() == null ) {
-            throw new RuntimeException(
-                    "The mandatory parameter-intLocNoInd is missing in I005 Message. "
+                    "One or more mandatory parameters is missing in I005 Message. "
                             + "intlLocNo1 is " + site.getIntlLocNo1()
                             + "intlLocNo2 is " + site.getIntLocNo2()
+                            + "intLocNoInd is " + site.getIntLocNoInd()
                             + " Header Timestamp " + (siteCdf.getHeader() != null ? siteCdf.getHeader().getCreatedAt() : null));
         }
     }
