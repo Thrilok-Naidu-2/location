@@ -42,10 +42,10 @@
     },
     "locationProfile": {
       "enum": [
-        "M_&_S_Stores",
-        "M_&_S_Distribution_Centres",
+        "M_S_Stores",
+        "M_S_Distribution_Centres",
         "Partner_Stores",
-        "Dummy_Stores_M_&_S",
+        "Dummy_Stores_M_S",
         "Do_Not_Use",
         "Partner_DC",
         "FSV_Locations"

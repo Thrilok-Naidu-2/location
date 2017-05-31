@@ -12,7 +12,7 @@
           "country": "United Kingdom",
           "addressLine": "35 Church Street"
         },
-        "locationProfile": "M_&_S_Stores",
+        "locationProfile": "M_S_Stores",
         "locationCategory": "Store",
         "locationClass": "ZCCL18",
         "currencyCode": "GBP",
@@ -35,7 +35,7 @@
           "country": "United Kingdom",
           "addressLine": "35 Road Street"
         },
-        "locationProfile": "M_&_S_Stores",
+        "locationProfile": "M_S_Stores",
         "locationCategory": "Store",
         "locationClass": "ZCCL18",
         "currencyCode": "GBP",

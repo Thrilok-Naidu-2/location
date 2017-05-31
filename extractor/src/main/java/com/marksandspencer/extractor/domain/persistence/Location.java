@@ -286,10 +286,10 @@ public class Location {
 
     public enum LocationProfile {
 
-        M_S_STORES("M_&_S_Stores"),
-        M_S_DISTRIBUTION_CENTRES("M_&_S_Distribution_Centres"),
+        M_S_STORES("M_S_Stores"),
+        M_S_DISTRIBUTION_CENTRES("M_S_Distribution_Centres"),
         PARTNER_STORES("Partner_Stores"),
-        DUMMY_STORES_M_S("Dummy_Stores_M_&_S"),
+        DUMMY_STORES_M_S("Dummy_Stores_M_S"),
         DO_NOT_USE("Do_Not_Use"),
         PARTNER_DC("Partner_DC"),
         FSV_LOCATIONS("FSV_Locations");
