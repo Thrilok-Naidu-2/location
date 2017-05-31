@@ -18,7 +18,7 @@ import java.util.List;
 @XmlType(propOrder = {
         "locationId"
         })
-@XmlRootElement(name = "service")
+@XmlRootElement(name = "locations")
 public class LocationIds {
 
     @JsonProperty("locationId")
