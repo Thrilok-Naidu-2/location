@@ -122,8 +122,8 @@ public class ExtractIntegrationTest {
         Assert.assertTrue(blobContent.contains(location.getLocationId()));
     }
 
-   @After
-   public void teardown() {
+    @After
+    public void teardown() {
         locationRepository.delete(location.getLocationId());
     }
 }
