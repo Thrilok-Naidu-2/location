@@ -40,6 +40,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
+@ActiveProfiles("test")
 public class ExtractIntegrationTest {
 
     @LocalServerPort
@@ -122,8 +123,7 @@ public class ExtractIntegrationTest {
     }
 
    @After
-    public void teardown() {
+   public void teardown() {
         locationRepository.delete(location.getLocationId());
     }
-
 }
