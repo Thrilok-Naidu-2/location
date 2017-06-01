@@ -105,6 +105,7 @@ public class LocationController {
 		final MessageResponse msg = new MessageResponse();
 
 		try {
+
 			final ProcessingReport report = getJsonValidationReport(locationIds);
 			if (report.isSuccess()) {
 				return new ResponseEntity<>(new LocationsList(locationService.getLocationById(locationIds.getLocationId())), HttpStatus.OK);

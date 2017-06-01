@@ -64,7 +64,7 @@ public class ExtractIntegrationTest {
     public void setup() {
         location.setLocationId("L001");
         location.setSapSiteCode("L001");
-        location.setLocationCategory("Depot");
+        location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location.setLocationManagerId("M001");
         location.setCurrencyCode("GBP");
         location.setLatitude("1001");

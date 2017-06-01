@@ -1,0 +1,56 @@
+<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:element name="location">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element type="xs:string" name="locationId"/>
+                <xs:element type="xs:string" name="locationDescription"/>
+                <xs:element type="xs:string" name="locationName"/>
+                <xs:element type="xs:string" name="telephone"/>
+                <xs:element name="address">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element type="xs:string" name="city"/>
+                            <xs:element type="xs:string" name="postcode"/>
+                            <xs:element type="xs:string" name="country"/>
+                            <xs:element type="xs:string" name="addressLine"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="locationProfile">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="M_S_STORES"/>
+                            <xs:enumeration value="M_S_DISTRIBUTION_CENTRES"/>
+                            <xs:enumeration value="PARTNER_STORES"/>
+                            <xs:enumeration value="DUMMY_STORES_M_S"/>
+                            <xs:enumeration value="DO_NOT_USE"/>
+                            <xs:enumeration value="PARTNER_DC"/>
+                            <xs:enumeration value="FSV_LOCATIONS"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="locationCategory">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="STORE"/>
+                            <xs:enumeration value="DISTRIBUTION_CENTER"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element type="xs:string" name="locationClass"/>
+                <xs:element type="xs:string" name="currencyCode"/>
+                <xs:element type="xs:int" name="locationOpeningDate"/>
+                <xs:element type="xs:int" name="locationClosingDate"/>
+                <xs:element name="locationStatus">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element type="xs:string" name="blockingReason"/>
+                            <xs:element type="xs:int" name="blockFromDate"/>
+                            <xs:element type="xs:int" name="blockToDate"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

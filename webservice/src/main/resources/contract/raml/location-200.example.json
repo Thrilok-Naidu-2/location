@@ -1,0 +1,29 @@
+{
+  "locationId": "1234",
+  "locationDescription": "Marble Arch",
+  "locationName": "Marble Arch",
+  "telephone": "01607 234 234",
+  "email": "store@marks-and-spencer.com",
+  "address": {
+    "city": "London",
+    "postcode": "WC1 2JF",
+    "country": "UK",
+    "addressLine": "12 Marble Arch"
+  },
+  "locationProfile": "M_S_Stores",
+  "locationCategory": "Distribution_Center",
+  "locationClass": "location class",
+  "currencyCode": "currency Code",
+  "longitude": "123",
+  "latitude": "234",
+  "locationManagerId": "manager Id",
+  "locationOpeningDate": "2017-05-24",
+  "locationOpenForDeliveriesDate": "2017-05-24",
+  "locationClosingDate": "2017-05-24",
+  "timeZoneOffset": "time offset",
+  "locationStatus": {
+    "blockingReason": "01",
+    "blockFromDate": "2017-05-24",
+    "blockToDate": "2017-05-24"
+  }
+}

@@ -19,8 +19,7 @@ public class I005ParserTest {
         assertThat(location.getSapSiteCode(), is("1234"));
         assertThat(location.getLocationDescription(), is("SUPPLIER") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
-        assertThat(location.getLocationStatus(), is("Open for Delivery"));
-        assertThat(location.getLocationType(), is("Warehouse"));
+        assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
     }
 
     @Test(expected = RuntimeException.class)
