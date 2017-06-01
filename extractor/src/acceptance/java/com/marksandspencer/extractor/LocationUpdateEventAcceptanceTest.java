@@ -2,7 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
-import com.marksandspencer.extractor.kafka.LocationKafkaListener;
+import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
@@ -35,7 +35,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class LocationUpdateEventAcceptanceTest {
     @Autowired
-    private LocationKafkaListener listener;
+    private LocationExtractor listener;
 
     @Autowired
     private I005Parser i005Parser;
