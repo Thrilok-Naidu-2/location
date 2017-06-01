@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "locationId": {
+      "type": "string"
+    },
+    "locationDescription": {
+      "type": "string"
+    },
+    "locationName": {
+      "type": "string"
+    },
+    "telephone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "address": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "postcode": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "addressLine": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "city",
+        "postcode",
+        "country",
+        "addressLine"
+      ]
+    },
+    "locationProfile": {
+      "enum": [
+        "M_S_Stores",
+        "M_S_Distribution_Centres",
+        "Partner_Stores",
+        "Dummy_Stores_M_S",
+        "Do_Not_Use",
+        "Partner_DC",
+        "FSV_Locations"
+      ]
+    },
+    "locationCategory": {
+      "enum": [
+        "Store",
+        "Distribution_Center"
+      ]
+    },
+    "locationClass": {
+      "type": "string"
+    },
+    "currencyCode": {
+      "type": "string"
+    },
+    "longitude": {
+      "type": "string"
+    },
+    "latitude": {
+      "type": "string"
+    },
+    "locationManagerId": {
+      "type": "string"
+    },
+    "locationOpeningDate": {
+      "type": "string"
+    },
+    "locationOpenForDeliveriesDate": {
+      "type": "string"
+    },
+    "locationClosingDate": {
+      "type": "string"
+    },
+    "timeZoneOffset": {
+      "type": "string"
+    },
+    "locationStatus": {
+      "type": "object",
+      "properties": {
+        "blockingReason": {
+          "type": "string"
+        },
+        "blockFromDate": {
+          "type": "string"
+        },
+        "blockToDate": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "blockingReason"
+      ]
+    }
+  },
+  "required": [
+    "locationId",
+    "locationDescription",
+    "address",
+    "locationProfile",
+    "locationCategory",
+    "locationClass",
+    "currencyCode",
+    "locationStatus"
+  ]
+}

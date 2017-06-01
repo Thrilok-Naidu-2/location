@@ -1,0 +1,94 @@
+package com.marksandspencer.location.domain;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder({
+        "blockingReason",
+        "blockFromDate",
+        "blockToDate"
+        })
+@XmlType(propOrder = {
+        "blockingReason",
+        "blockFromDate",
+        "blockToDate"
+        })
+@XmlRootElement(name = "locationStatus")
+@Document(collection = "LocationStatus")
+public class LocationStatus {
+
+    @JsonProperty
+    private String blockingReason;
+
+    @JsonProperty
+    private String blockFromDate;
+
+    @JsonProperty
+    private String blockToDate;
+
+    public String getBlockingReason() {
+        return blockingReason;
+    }
+
+    public void setBlockingReason(final String blockingReason) {
+        this.blockingReason = blockingReason;
+    }
+
+    public String getBlockFromDate() {
+        return blockFromDate;
+    }
+
+    public void setBlockFromDate(final String blockFromDate) {
+        this.blockFromDate = blockFromDate;
+    }
+
+    public String getBlockToDate() {
+        return blockToDate;
+    }
+
+    public void setBlockToDate(final String blockToDate) {
+        this.blockToDate = blockToDate;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) return true;
+
+        if (o == null || getClass() != o.getClass()) return false;
+
+        final LocationStatus that = (LocationStatus) o;
+
+        return new EqualsBuilder()
+                .append(blockingReason, that.blockingReason)
+                .append(blockFromDate, that.blockFromDate)
+                .append(blockToDate, that.blockToDate)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(blockingReason)
+                .append(blockFromDate)
+                .append(blockToDate)
+                .toHashCode();
+    }
+
+    @Override
+    public String toString() {
+        return "LocationStatus{"
+                + "blockingReason='" + blockingReason + '\''
+                + ", blockFromDate='" + blockFromDate + '\''
+                + ", blockToDate='" + blockToDate + '\''
+                + '}';
+    }
+}

@@ -64,7 +64,7 @@ public class LocationControllerTest {
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new LocationController(locationService))
                 .when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
-                .body(matchesJsonSchemaInClasspath("contract/raml/get-locations-locationId.schema.json"));
+                .body(matchesJsonSchemaInClasspath("contract/raml/location-200.schema.json"));
 	}
 
 	@Test
@@ -74,7 +74,7 @@ public class LocationControllerTest {
 
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new LocationController(locationService))
                 .when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
-                .body(matchesXsdInClasspath("contract/raml/get-locations-locationId.schema.xsd"));
+                .body(matchesXsdInClasspath("contract/raml/location-200.schema.xsd"));
 	}
 
 	@Test

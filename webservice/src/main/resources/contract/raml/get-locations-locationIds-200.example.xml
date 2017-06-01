@@ -1,17 +1,49 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <locations>
 	<listing>
-		<locationId>1</locationId>
-		<locationName>Donnington</locationName>
-		<locationCategory>Food - Hall</locationCategory>
-		<locationClass>Depot</locationClass>
-		<locationStatus>active</locationStatus>
+		<locationId>0438</locationId>
+		<locationDescription>LIVERPOOL</locationDescription>
+		<locationName>LIVERPOOL</locationName>
+		<telephone>0151 708 8383</telephone>
+		<address>
+			<city>Liverpool</city>
+			<postcode>L1 1DF</postcode>
+			<country>United Kingdom</country>
+			<addressLine>35 Church Street</addressLine>
+		</address>
+		<locationProfile>M_S_STORES</locationProfile>
+		<locationCategory>STORE</locationCategory>
+		<locationClass>ZCCL18</locationClass>
+		<currencyCode>GBP</currencyCode>
+		<locationOpeningDate>19281128</locationOpeningDate>
+		<locationClosingDate>99991231</locationClosingDate>
+		<locationStatus>
+			<blockingReason>Open for Delivery</blockingReason>
+			<blockFromDate>19880101</blockFromDate>
+			<blockToDate>99991231</blockToDate>
+		</locationStatus>
 	</listing>
 	<listing>
 		<locationId>2</locationId>
-		<locationName>Donnington</locationName>
-		<locationCategory>Food - Hall</locationCategory>
-		<locationClass>Depot</locationClass>
-		<locationStatus>active</locationStatus>
+		<locationDescription>Manchester</locationDescription>
+		<locationName>Manchester</locationName>
+		<telephone>0151 708 1111</telephone>
+		<address>
+			<city>Manchester</city>
+			<postcode>M1 1DF</postcode>
+			<country>United Kingdom</country>
+			<addressLine>35 Road Street</addressLine>
+		</address>
+		<locationProfile>M_S_STORES</locationProfile>
+		<locationCategory>STORE</locationCategory>
+		<locationClass>ZCCL18</locationClass>
+		<currencyCode>GBP</currencyCode>
+		<locationOpeningDate>19281128</locationOpeningDate>
+		<locationClosingDate>99991231</locationClosingDate>
+		<locationStatus>
+			<blockingReason>Open for Delivery</blockingReason>
+			<blockFromDate>19880101</blockFromDate>
+			<blockToDate>99991231</blockToDate>
+		</locationStatus>
 	</listing>
 </locations>

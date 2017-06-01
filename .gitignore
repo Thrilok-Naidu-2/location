@@ -41,3 +41,4 @@ npm-debug.log
 build
 /dataextract/src/main/resources/application.yml
 /dataextract/gradle.properties
+/dataextract/locations.csv
