@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.Location;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Component;
 
 
@@ -17,6 +18,7 @@ public class I005Parser {
         if (siteCdf.getPayload() != null && siteCdf.getPayload().getSite() != null) {
             final SiteCdf.Site site = siteCdf.getPayload().getSite();
             location.setLocationId(retrieveLocationId(site));
+            location.setSapSiteCode(StringUtils.right(site.getIntLocNo2(), 4));
             location.setLocationClosingDate(site.getClosingDate());
             location.setLocationOpeningDate(site.getOpeningDate());
             location.setLocationName(retrieveLocationName(site));

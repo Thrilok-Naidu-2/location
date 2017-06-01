@@ -108,6 +108,7 @@ public class LocationUpdateEventAcceptanceTest {
         final Location location = new Location();
         location.setLocationDescription("LIVERPOOL");
         location.setLocationId("5012068004396");
+        location.setSapSiteCode("0439");
         location.setLocationName("LIVERPOOL");
         location.setLocationStatus("Open for Delivery");
         location.setLocationType("A");

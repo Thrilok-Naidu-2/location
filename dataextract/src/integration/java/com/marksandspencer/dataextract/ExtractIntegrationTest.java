@@ -33,9 +33,7 @@ import java.util.List;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
-/**
- * Created by b8569616_Sachin_Shetty on 02/05/2017.
- */
+
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
@@ -60,11 +58,12 @@ public class ExtractIntegrationTest {
     @Autowired
     private LocationRepository locationRepository;
 
-    final Location location = new Location();
+    private final Location location = new Location();
 
     @Before
     public void setup() {
         location.setLocationId("L001");
+        location.setSapSiteCode("L001");
         location.setLocationCategory("Depot");
         location.setLocationManagerId("M001");
         location.setCurrencyCode("GBP");
