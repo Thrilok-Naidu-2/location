@@ -3,17 +3,13 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.Location;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
-/**
- * Created by c2072347 on 26/04/2017.
- */
 
 @Component
 public class I005Parser {
 
-    Location location;
+    private Location location;
 
     public Location parse(final SiteCdf siteCdf) {
         location = new Location();
@@ -37,7 +33,9 @@ public class I005Parser {
 
     private String retrieveLocationId(final SiteCdf.Site site) {
         final String intlLocNo2 = site.getIntLocNo2();
-        return StringUtils.right(intlLocNo2, 4);
+        final String intLocNo1 = site.getIntlLocNo1();
+        final String intLocNoInd = site.getIntLocNoInd();
+        return intLocNo1 + intlLocNo2 + intLocNoInd;
     }
 
     private String retrieveLocationStatus(final SiteCdf.Site site) {
@@ -67,31 +65,15 @@ public class I005Parser {
         }
 
         final SiteCdf.Site site = siteCdf.getPayload().getSite();
-        //To be uncommented later
 
-//        if (site.getIntlLocNo1() == null ) {
-//            throw new RuntimeException(
-//                    "The mandatory parameter-intlLocNo1 is missing in I005 Message. "
-//                            + "intlLocNo2 is " + site.getIntLocNo2()
-//                            + "intLocNoInd is " + site.getIntLocNoInd()
-//                            + " Header Timestamp " + (siteCdf.getHeader() != null ? siteCdf.getHeader().getCreatedAt() : null));
-//        }
-
-        if (site.getIntLocNo2() == null ) {
+        if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null ) {
             throw new RuntimeException(
-                    "The mandatory parameter-intlLocNo2 is missing in I005 Message. "
+                    "One or more mandatory parameters is missing in I005 Message. "
                             + "intlLocNo1 is " + site.getIntlLocNo1()
+                            + "intlLocNo2 is " + site.getIntLocNo2()
                             + "intLocNoInd is " + site.getIntLocNoInd()
                             + " Header Timestamp " + (siteCdf.getHeader() != null ? siteCdf.getHeader().getCreatedAt() : null));
         }
-
-//        if (site.getIntLocNoInd() == null ) {
-//            throw new RuntimeException(
-//                    "The mandatory parameter-intLocNoInd is missing in I005 Message. "
-//                            + "intlLocNo1 is " + site.getIntlLocNo1()
-//                            + "intlLocNo2 is " + site.getIntLocNo2()
-//                            + " Header Timestamp " + (siteCdf.getHeader() != null ? siteCdf.getHeader().getCreatedAt() : null));
-//        }
     }
 
 
