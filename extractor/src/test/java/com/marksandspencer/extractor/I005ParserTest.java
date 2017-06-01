@@ -8,21 +8,19 @@ import org.junit.Test;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 
-/**
- * Created by c2072347 on 28/04/2017.
- */
 public class I005ParserTest {
-    I005Parser parser = new I005Parser();
+    private I005Parser parser = new I005Parser();
 
     @Test
     public void testParserWhenSiteCdfIsValidIsSuccessful() {
         final Location location = parser.parse(buildMockedSiteCdf());
         assertThat(location.getCurrencyCode(), is("EUR"));
-        assertThat(location.getLocationId(), is("7890") );
+        assertThat(location.getLocationId(), is("12345670000678909") );
         assertThat(location.getSapSiteCode(), is("7890"));
         assertThat(location.getLocationDescription(), is("SUPPLIER") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus(), is("Open for Delivery"));
+        assertThat(location.getLocationType(), is("Warehouse"));
     }
 
     @Test(expected = RuntimeException.class)
@@ -33,9 +31,23 @@ public class I005ParserTest {
     }
 
     @Test(expected = RuntimeException.class)
-    public void testParserShouldThrowExceptionWhenMandatoryParameterIsMissing() {
+    public void testParserShouldThrowExceptionWhenMandatoryParameterIntlLocNo1IsMissing() {
+        final SiteCdf siteCdf = buildMockedSiteCdf();
+        siteCdf.getPayload().getSite().setIntlLocNo1(null);
+        parser.parse(siteCdf);
+    }
+
+    @Test(expected = RuntimeException.class)
+    public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNo2IsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.getPayload().getSite().setIntLocNo2(null);
+        parser.parse(siteCdf);
+    }
+
+    @Test(expected = RuntimeException.class)
+    public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNoIndIsMissing() {
+        final SiteCdf siteCdf = buildMockedSiteCdf();
+        siteCdf.getPayload().getSite().setIntLocNoInd(null);
         parser.parse(siteCdf);
     }
 
@@ -52,6 +64,7 @@ public class I005ParserTest {
         layout.setBlockingReason("02");
         final SiteCdf.Site.Pos pos = new SiteCdf.Site.Pos();
         pos.setPosCurrency("EUR");
+        site.setSiteCat("B");
         site.setContacts(contacts);
         site.setLayout(layout);
         site.setPos(pos);
