@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.kafka.LocationKafkaListener;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
@@ -35,6 +34,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class KafkaIntegrationTest {
+
     @Resource
     private LocationRepository locationRepository;
 
@@ -117,12 +117,19 @@ public class KafkaIntegrationTest {
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
-        Thread.sleep(2000);
+        Thread.sleep(5000);
         template.send(topic, message);
     }
 
     private String retrieveLocationId() {
-        final String intlLocNo2 = siteCdf.getPayload().getSite().getIntLocNo2();
-        return  (intlLocNo2 != null ? StringUtils.right(intlLocNo2, 4) : "");
+        final SiteCdf.Site site = siteCdf.getPayload().getSite();
+        final String intlLocNo2 = site.getIntLocNo2();
+        final String intlLocNo1 = site.getIntlLocNo1();
+        final String intLocNoInd = site.getIntLocNoInd();
+        if (intlLocNo1 != null && intlLocNo2 != null && intLocNoInd != null) {
+            return intlLocNo1 + intlLocNo2 + intLocNoInd;
+        } else {
+            return "";
+        }
     }
 }
