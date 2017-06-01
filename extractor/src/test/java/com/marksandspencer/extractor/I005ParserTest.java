@@ -19,6 +19,7 @@ public class I005ParserTest {
         final Location location = parser.parse(buildMockedSiteCdf());
         assertThat(location.getCurrencyCode(), is("EUR"));
         assertThat(location.getLocationId(), is("7890") );
+        assertThat(location.getSapSiteCode(), is("7890"));
         assertThat(location.getLocationDescription(), is("SUPPLIER") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus(), is("Open for Delivery"));

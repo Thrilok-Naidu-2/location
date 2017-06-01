@@ -6,14 +6,11 @@ import com.marksandspencer.extractor.domain.persistence.Location;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
-/**
- * Created by c2072347 on 26/04/2017.
- */
 
 @Component
 public class I005Parser {
 
-    Location location;
+    private Location location;
 
     public Location parse(final SiteCdf siteCdf) {
         location = new Location();

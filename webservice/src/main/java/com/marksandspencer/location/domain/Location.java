@@ -15,6 +15,7 @@ import javax.xml.bind.annotation.XmlType;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "locationId",
+        "sapSiteCode",
         "locationName",
         "locationCategory",
         "locationClass",
@@ -32,6 +33,7 @@ import javax.xml.bind.annotation.XmlType;
         })
 @XmlType(propOrder = {
         "locationId",
+        "sapSiteCode",
         "locationName",
         "locationCategory",
         "locationClass",
@@ -56,6 +58,10 @@ public class Location {
     @XStreamAlias("LocationId")
     @Id
     private String locationId;
+
+    @JsonProperty
+    @XStreamAlias("SapSiteCode")
+    private String sapSiteCode;
 
     @JsonProperty
     @XStreamAlias("LocationOpeningDate")
@@ -120,6 +126,12 @@ public class Location {
     public void setLocationId(final String locationId) {
         this.locationId = locationId;
     }
+
+    public String getSapSiteCode() {
+        return sapSiteCode; }
+
+    public void setSapSiteCode(final String sapSiteCode) {
+        this.sapSiteCode = sapSiteCode; }
 
     public String getLocationOpeningDate() {
         return locationOpeningDate;

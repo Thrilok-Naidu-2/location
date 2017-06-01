@@ -8,6 +8,8 @@ public class Location {
     @Id
     private String locationId;
 
+    private String sapSiteCode;
+
     private String locationName;
 
     private String locationType;
@@ -30,6 +32,11 @@ public class Location {
         this.locationId = locationId;
     }
 
+    public String getSapSiteCode() {
+        return  sapSiteCode; }
+
+    public void setSapSiteCode(final String sapSiteCode) {
+        this.sapSiteCode = sapSiteCode; }
 
     public String getLocationName() {
         return locationName;
