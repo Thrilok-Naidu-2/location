@@ -12,10 +12,7 @@ import org.springframework.kafka.annotation.KafkaListener;
 
 import java.util.concurrent.CountDownLatch;
 
-/**
- * Created by b8966378 on 16/03/2017.
- */
-public class LocationKafkaListener {
+public class LocationExtractor {
     @Autowired
     private LocationRepository locationRepository;
 
