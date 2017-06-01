@@ -122,6 +122,16 @@ public class AcceptanceTest {
 		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), anyObject());
 	}
 
+	@Test
+	public void shouldGetLocationsFromSapSiteCoode() {
+		final String path = baseUrl + port + locationServiceUri + "details?sapSiteCode=6444" ;
+		when(mockLocationService.getLocationBySapSiteCode(anyString())).thenReturn(LocationFactory.getLocation());
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+		verify(mockLocationService, times(1)).getLocationBySapSiteCode(anyString());
+	}
+
 	private JsonNode getJsonObjectFromFile(final String fileName) {
 		final JsonNode jsonNode;
 		try {

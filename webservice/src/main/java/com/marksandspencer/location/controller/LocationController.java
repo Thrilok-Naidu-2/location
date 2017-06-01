@@ -120,6 +120,24 @@ public class LocationController {
 		}
 	}
 
+	/**
+	 * Returns a list of locations.
+	 *
+	 * @param sapSiteCode 4 digit code.
+	 * @return {@link MessageResponse} containing locations detail for the given location.
+	 */
+
+	@RequestMapping(value = "/v1/details", method = RequestMethod.GET , consumes = {"application/json", "application/xml"})
+	public ResponseEntity getSapCodeLocations( @RequestParam(value = "sapSiteCode", required = true) final String sapSiteCode) {
+	    if (sapSiteCode.length() != 4) {
+            return new ResponseEntity<>(locationService.getLocationBySapSiteCode(sapSiteCode), HttpStatus.OK);
+        } else {
+            final MessageResponse msg = new MessageResponse();
+            msg.setMessage("sapSiteCode must be only 4 digits");
+            return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+        }
+	}
+
 	private ProcessingReport getJsonValidationReport(final Object location, final URL schemaUrl) throws IOException {
 		final ObjectMapper mapper = new ObjectMapper();
 		final JsonNode schema = JsonLoader.fromURL(schemaUrl);

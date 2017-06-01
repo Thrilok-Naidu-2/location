@@ -29,6 +29,10 @@ public class LocationServiceMockImpl implements LocationService {
 	}
 
 	@Override
+	public Location getLocationBySapSiteCode(final String sapSiteCode) {
+		return LocationFactory.getLocation(); }
+
+	@Override
 	public Location addLocation(final Location location) {
 		return LocationFactory.getLocation();
 	}
