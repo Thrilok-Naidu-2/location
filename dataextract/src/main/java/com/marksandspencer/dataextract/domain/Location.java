@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -21,6 +20,7 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "locationId",
+        "sapSiteCode",
         "locationDescription",
         "locationName",
         "telephone",
@@ -41,6 +41,7 @@ import java.util.Map;
         })
 @XmlType(propOrder = {
         "locationId",
+        "sapSiteCode",
         "locationDescription",
         "locationName",
         "telephone",
@@ -65,76 +66,61 @@ import java.util.Map;
 public class Location {
 
     @JsonProperty
-    @XStreamAlias("LocationId")
     @Id
     private String locationId;
 
     @JsonProperty
-    @XStreamAlias("LocationOpeningDate")
+    private String sapSiteCode;
+
+    @JsonProperty
     private String locationOpeningDate;
 
     @JsonProperty
-    @XStreamAlias("LocationClosingDate")
     private String locationClosingDate;
 
     @JsonProperty
-    @XStreamAlias("TimeZoneOffset")
     private String timeZoneOffset;
 
     @JsonProperty
-    @XStreamAlias("CurrencyCode")
     private String currencyCode;
 
     @JsonProperty
-    @XStreamAlias("LocationOpenForDeliveriesDate")
     private String locationOpenForDeliveriesDate;
 
     @JsonProperty
-    @XStreamAlias("LocationManagerId")
     private String locationManagerId;
 
     @JsonProperty
-    @XStreamAlias("LocationStatus")
     private LocationStatus locationStatus;
 
     @JsonProperty
-    @XStreamAlias("LocationClass")
     private String locationClass;
 
     @JsonProperty
-    @XStreamAlias("LocationName")
     private String locationName;
 
     @JsonProperty
-    @XStreamAlias("Latitude")
     private String latitude;
 
     @JsonProperty
-    @XStreamAlias("Longitude")
     private String longitude;
 
     @JsonProperty
-    @XStreamAlias("LocationDescription")
     private String locationDescription;
 
     @JsonProperty
-    @XStreamAlias("telephone")
     private String telephone;
 
     @JsonProperty
-    @XStreamAlias("email")
     private String email;
 
     @JsonProperty
-    @XStreamAlias("address")
     private Address address;
 
     @JsonProperty
-    @XStreamAlias("locationProfile")
     private Location.LocationProfile locationProfile;
 
     @JsonProperty
-    @XStreamAlias("LocationCategory")
     private Location.LocationCategory locationCategory;
 
 
@@ -145,6 +131,12 @@ public class Location {
     public void setLocationId(final String locationId) {
         this.locationId = locationId;
     }
+
+    public String getSapSiteCode() {
+        return sapSiteCode; }
+
+    public void setSapSiteCode(final String sapSiteCode) {
+        this.sapSiteCode = sapSiteCode; }
 
     public String getLocationOpeningDate() {
         return locationOpeningDate;

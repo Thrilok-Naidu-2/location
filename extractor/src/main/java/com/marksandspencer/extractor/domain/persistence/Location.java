@@ -11,6 +11,8 @@ public class Location {
     @Id
     private String locationId;
 
+    private String sapSiteCode;
+    
     private String locationOpeningDate;
 
     private String locationClosingDate;
@@ -54,6 +56,12 @@ public class Location {
         this.locationId = locationId;
     }
 
+    public String getSapSiteCode() {
+        return  sapSiteCode; }
+
+    public void setSapSiteCode(final String sapSiteCode) {
+        this.sapSiteCode = sapSiteCode; }
+        
     public String getLocationOpeningDate() {
         return locationOpeningDate;
     }

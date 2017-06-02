@@ -64,6 +64,7 @@ public class LocationFactory {
 	public static Location getLocation() {
 		final Location location = new Location();
         location.setLocationId(DEFAULT_LOCATION_ID);
+        location.setSapSiteCode(DEFAULT_LOCATION_ID);
         location.setLocationName("Donnington");
         location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location.setLocationClass(DEPOT);

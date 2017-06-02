@@ -15,7 +15,8 @@ public class I005ParserTest {
     public void testParserWhenSiteCdfIsValidIsSuccessful() {
         final Location location = parser.parse(buildMockedSiteCdf());
         assertThat(location.getCurrencyCode(), is("EUR"));
-        assertThat(location.getLocationId(), is("12345670000678909") );
+        assertThat(location.getLocationId(), is("1234567012349") );
+        assertThat(location.getSapSiteCode(), is("1234"));
         assertThat(location.getLocationDescription(), is("SUPPLIER") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
@@ -53,7 +54,7 @@ public class I005ParserTest {
         final SiteCdf siteCdf = new SiteCdf();
         final SiteCdf.Site site = new SiteCdf.Site();
         site.setIntlLocNo1("1234567");
-        site.setIntLocNo2("000067890");
+        site.setIntLocNo2("01234");
         site.setIntLocNoInd("9");
 
         final SiteCdf.Site.Contacts contacts = new SiteCdf.Site.Contacts();
