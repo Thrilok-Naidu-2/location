@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
 
-import com.marksandspencer.extractor.kafka.LocationKafkaListener;
+import com.marksandspencer.extractor.kafka.LocationExtractor;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,9 +17,6 @@ import org.springframework.kafka.listener.ConcurrentMessageListenerContainer;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Created by b8966378 on 16/03/2017.
- */
 @Configuration
 @EnableKafka
 public class KafkaConfig {
@@ -54,7 +51,7 @@ public class KafkaConfig {
     }
 
     @Bean
-    public LocationKafkaListener listener() {
-        return new LocationKafkaListener();
+    public LocationExtractor listener() {
+        return new LocationExtractor();
     }
 }

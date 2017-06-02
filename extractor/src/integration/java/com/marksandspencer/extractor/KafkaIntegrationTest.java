@@ -2,7 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
-import com.marksandspencer.extractor.kafka.LocationKafkaListener;
+import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
 import org.junit.After;
@@ -39,7 +39,7 @@ public class KafkaIntegrationTest {
     private LocationRepository locationRepository;
 
     @Autowired
-    private LocationKafkaListener listener;
+    private LocationExtractor listener;
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
