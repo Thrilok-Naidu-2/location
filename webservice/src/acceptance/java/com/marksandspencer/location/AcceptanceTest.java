@@ -128,7 +128,7 @@ public class AcceptanceTest {
 		when(mockLocationService.getLocationBySapSiteCode(anyString())).thenReturn(LocationFactory.getLocation());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("locationId", equalTo(mockLocationId));
 		verify(mockLocationService, times(1)).getLocationBySapSiteCode(anyString());
 	}
 
