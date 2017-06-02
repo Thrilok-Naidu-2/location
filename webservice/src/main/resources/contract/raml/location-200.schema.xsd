@@ -3,6 +3,7 @@
         <xs:complexType>
             <xs:sequence>
                 <xs:element type="xs:string" name="locationId"/>
+                <xs:element type="xs:string" name="sapSiteCode"/>
                 <xs:element type="xs:string" name="locationDescription"/>
                 <xs:element type="xs:string" name="locationName"/>
                 <xs:element type="xs:string" name="telephone"/>
