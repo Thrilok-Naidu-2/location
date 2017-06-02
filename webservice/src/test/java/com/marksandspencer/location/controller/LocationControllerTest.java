@@ -177,7 +177,6 @@ public class LocationControllerTest {
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(MockMvcBuilders.standaloneSetup(new LocationController(locationService)))
 				.when().get(LOCATION_PATH + "details?sapSiteCode=64")
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST)
-				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/location-200.schema.json"));
+				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
 	}
 }

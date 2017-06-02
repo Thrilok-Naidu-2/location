@@ -129,7 +129,7 @@ public class LocationController {
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
 	public ResponseEntity getSapCodeLocations( @RequestParam(value = "sapSiteCode", required = true) final String sapSiteCode) {
-	    if (sapSiteCode.length() != 3) {
+	    if (sapSiteCode.length() == 4) {
             return new ResponseEntity<>(locationService.getLocationBySapSiteCode(sapSiteCode), HttpStatus.OK);
         } else {
             final MessageResponse msg = new MessageResponse();
