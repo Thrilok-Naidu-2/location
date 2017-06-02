@@ -127,9 +127,9 @@ public class LocationController {
 	 * @return {@link MessageResponse} containing locations detail for the given location.
 	 */
 
-	@RequestMapping(value = "/v1/details", method = RequestMethod.GET , consumes = {"application/json", "application/xml"})
+	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
 	public ResponseEntity getSapCodeLocations( @RequestParam(value = "sapSiteCode", required = true) final String sapSiteCode) {
-	    if (sapSiteCode.length() != 4) {
+	    if (sapSiteCode.length() != 3) {
             return new ResponseEntity<>(locationService.getLocationBySapSiteCode(sapSiteCode), HttpStatus.OK);
         } else {
             final MessageResponse msg = new MessageResponse();
