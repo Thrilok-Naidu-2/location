@@ -1,12 +1,13 @@
 package com.marksandspencer.location.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.thoughtworks.xstream.annotations.XStreamAlias;
 
+/**
+ * Part of the Location object.
+ */
 public class LocationHierarchies {
 
     @JsonProperty
-    @XStreamAlias("LocationHierarchy")
     private LocationHierarchy locationHierarchy;
 
     public LocationHierarchy getLocationHierarchy() {

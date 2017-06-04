@@ -1,4 +1,4 @@
-package com.marksandspencer.location.domain;
+package com.marksandspencer.location.domain.wrappers.response;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -6,11 +6,15 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import com.marksandspencer.location.domain.LocationListing;
 import org.springframework.data.domain.PageImpl;
 
 import javax.xml.bind.annotation.XmlRootElement;
 
-
+/**
+ * This is a class to create a list of LocationListing objects.
+ * Wrappers are used to be able to return XML.
+ */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
 		"listing"
@@ -20,15 +24,15 @@ import javax.xml.bind.annotation.XmlRootElement;
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
 @JsonTypeName("locations")
 @XmlRootElement(name = "locations")
-public class LocationList {
+public class LocationListingListWrapper {
 
 	@JsonProperty("listing")
 	private PageImpl<LocationListing> listing;
 
-	public LocationList() {
+	public LocationListingListWrapper() {
 	}
 
-	public LocationList(final PageImpl<LocationListing> listing) {
+	public LocationListingListWrapper(final PageImpl<LocationListing> listing) {
 		this.listing = listing;
 	}
 
@@ -42,7 +46,7 @@ public class LocationList {
 
 	@Override
 	public String toString() {
-		return "LocationList{"
+		return "LocationListingListWrapper{"
 				+ "listing="
 				+ listing
 				+ '}';

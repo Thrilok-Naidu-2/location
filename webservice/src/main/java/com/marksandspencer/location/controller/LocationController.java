@@ -7,10 +7,10 @@ import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import com.github.fge.jsonschema.main.JsonValidator;
 import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.domain.LocationIds;
-import com.marksandspencer.location.domain.LocationList;
+import com.marksandspencer.location.domain.wrappers.request.LocationIds;
+import com.marksandspencer.location.domain.wrappers.response.LocationListWrapper;
+import com.marksandspencer.location.domain.wrappers.response.LocationListingListWrapper;
 import com.marksandspencer.location.domain.LocationListing;
-import com.marksandspencer.location.domain.LocationsList;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
@@ -46,9 +46,9 @@ public class LocationController {
     }
 
     /**
-     * Get {@link LocationList} with optional sorting.
+     * Get {@link LocationListingListWrapper} with optional sorting.
      * @param pageable what to sort by and order in which to sort .i.e asc or dsc.
-     * @return {@link LocationList}
+     * @return {@link LocationListingListWrapper}
      */
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
@@ -60,13 +60,13 @@ public class LocationController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<LocationList> getAllLocations(final Pageable pageable) {
-        return new ResponseEntity<>(new LocationList((PageImpl<LocationListing>) locationService.getLocationListing(pageable)), HttpStatus.OK);
+	public ResponseEntity<LocationListingListWrapper> getAllLocations(final Pageable pageable) {
+        return new ResponseEntity<>(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.getLocationListing(pageable)), HttpStatus.OK);
 	}
 
 	/**
 	 * Search Location.
-	 * @return {@link LocationList}
+	 * @return {@link LocationListingListWrapper}
 	 */
 	@RequestMapping(value = "/v1/search", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams({
@@ -79,8 +79,8 @@ public class LocationController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")
 					})
-	public ResponseEntity<LocationList> searchLocations(final Pageable pageable , @RequestParam(value = "locationId", required = false) final String idRegex, @RequestParam(value = "locationName", required = false) final String nameRegex) {
-		return new ResponseEntity(new LocationList((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, pageable)), HttpStatus.OK);
+	public ResponseEntity<LocationListingListWrapper> searchLocations(final Pageable pageable , @RequestParam(value = "locationId", required = false) final String idRegex, @RequestParam(value = "locationName", required = false) final String nameRegex) {
+		return new ResponseEntity(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, pageable)), HttpStatus.OK);
 	}
 
     /**
@@ -108,7 +108,7 @@ public class LocationController {
 
 			final ProcessingReport report = getJsonValidationReport(locationIds);
 			if (report.isSuccess()) {
-				return new ResponseEntity<>(new LocationsList(locationService.getLocationById(locationIds.getLocationId())), HttpStatus.OK);
+				return new ResponseEntity<>(new LocationListWrapper(locationService.getLocationById(locationIds.getLocationId())), HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
 				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);

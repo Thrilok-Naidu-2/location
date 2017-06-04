@@ -3,7 +3,7 @@ package com.marksandspencer.location.factory;
 
 import com.marksandspencer.location.domain.Address;
 import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.domain.LocationForm;
+import com.marksandspencer.location.domain.ui.LocationForm;
 import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.LocationStatus;
 import org.apache.commons.lang3.StringUtils;
