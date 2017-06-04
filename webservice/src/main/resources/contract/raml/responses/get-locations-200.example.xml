@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <locations>
-	<listing>
+	<location>
 		<locationId>0438</locationId>
 		<locationDescription>LIVERPOOL</locationDescription>
 		<locationName>LIVERPOOL</locationName>
@@ -22,8 +22,8 @@
 			<blockFromDate>19880101</blockFromDate>
 			<blockToDate>99991231</blockToDate>
 		</locationStatus>
-	</listing>
-	<listing>
+	</location>
+	<location>
 		<locationId>2</locationId>
 		<locationDescription>Manchester</locationDescription>
 		<locationName>Manchester</locationName>
@@ -45,5 +45,5 @@
 			<blockFromDate>19880101</blockFromDate>
 			<blockToDate>99991231</blockToDate>
 		</locationStatus>
-	</listing>
+	</location>
 </locations>

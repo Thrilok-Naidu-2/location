@@ -1,6 +1,6 @@
 package com.marksandspencer.location.controller;
 
-import com.marksandspencer.location.domain.LocationForm;
+import com.marksandspencer.location.domain.ui.LocationForm;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import org.springframework.data.domain.Pageable;

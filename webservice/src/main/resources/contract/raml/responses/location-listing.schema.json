@@ -5,16 +5,16 @@
     "locationId": {
       "type": "string"
     },
-    "locationName": {
+    "name": {
       "type": "string"
     },
-    "locationCategory": {
+    "category": {
       "type": "string"
     }
   },
   "required": [
     "locationId",
-    "locationName",
-    "locationCategory"
+    "name",
+    "description"
   ]
 }
