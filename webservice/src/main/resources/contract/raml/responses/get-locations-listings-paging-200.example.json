@@ -12,7 +12,15 @@
           "name": "Bradford NDC",
           "description": "Depot"
         }
-      ]
+      ],
+      "totalElements": 2,
+      "totalPages": 1,
+      "last": true,
+      "sort": null,
+      "first": true,
+      "numberOfElements": 2,
+      "size": 7,
+      "number": 0
     }
   }
 }

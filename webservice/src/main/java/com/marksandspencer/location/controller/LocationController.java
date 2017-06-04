@@ -39,7 +39,7 @@ public class LocationController {
 
 	private final LocationService locationService;
 
-	private final String schemaUrl = "/contract/raml/details-locations-locationIds.schema.json";
+	private final String schemaUrl = "/contract/raml/requests/details-locations-locationIds.schema.json";
 
     public LocationController(final LocationService locationService) {
         this.locationService = locationService;
@@ -99,8 +99,7 @@ public class LocationController {
 	 * @param locationIds the location ids.
 	 * @return {@link MessageResponse} containing locations detail for the given location.
 	 */
-
-	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
+	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json"})
 	public ResponseEntity getLocations(@Valid @RequestBody final LocationIds locationIds) {
 		final MessageResponse msg = new MessageResponse();
 

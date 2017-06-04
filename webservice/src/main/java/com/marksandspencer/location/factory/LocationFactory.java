@@ -131,14 +131,24 @@ public class LocationFactory {
     public static List<Location> getLocationsList() {
         final ArrayList<Location> locations = new ArrayList<>();
 
+        final Address address = new Address();
+        address.setAddressLine("12 Road Street");
+        address.setPostcode("M2 3FG");
+        address.setCountry("UK");
+        address.setCity("Manchester");
+        final LocationStatus locationStatus = new LocationStatus();
+        locationStatus.setBlockingReason("01");
+
         final Location location = new Location();
         location.setLocationName("Oxford Street");
         location.setLocationId("378945");
         location.setLocationDescription(LONDON);
-        location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location.setCurrencyCode("EUR");
         location.setLocationClass(DEPOT);
-        location.setLocationStatus(new LocationStatus());
+        location.setLocationStatus(locationStatus);
+        location.setAddress(address);
+        location.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
+        location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         locations.add(location);
 
         final Location location_1 = new Location();
@@ -148,7 +158,9 @@ public class LocationFactory {
         location_1.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location_1.setCurrencyCode("Sterling");
         location_1.setLocationClass(DEPOT);
-        location_1.setLocationStatus(new LocationStatus());
+        location_1.setLocationStatus(locationStatus);
+        location_1.setAddress(address);
+        location_1.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
         locations.add(location_1);
 
         final Location location_2 = new Location();
@@ -158,7 +170,9 @@ public class LocationFactory {
         location_2.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location_2.setCurrencyCode("Rupee");
         location_2.setLocationClass(DEPOT);
-        location_2.setLocationStatus(new LocationStatus());
+        location_2.setLocationStatus(locationStatus);
+        location_2.setAddress(address);
+        location_2.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
         locations.add(location_2);
 
         final Location location_3 = new Location();
@@ -168,7 +182,9 @@ public class LocationFactory {
         location_3.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location_3.setCurrencyCode("Dollar");
         location_3.setLocationClass(DEPOT);
-        location_3.setLocationStatus(new LocationStatus());
+        location_3.setLocationStatus(locationStatus);
+        location_3.setAddress(address);
+        location_3.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
         locations.add(location_3);
 
         return locations;

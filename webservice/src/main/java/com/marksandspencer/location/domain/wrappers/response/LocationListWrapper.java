@@ -4,11 +4,11 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.marksandspencer.location.domain.Location;
 
+import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
 import java.util.List;
 
 /**
@@ -17,38 +17,42 @@ import java.util.List;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
-        "listing"
+        "locations"
         })
 @JsonRootName(value = "locations")
+@XmlType(propOrder = {
+		"locations"
+		})
 // the below two lines put a wrapper around the json
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
-@JsonTypeName("locations")
+//@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
+//@JsonTypeName("locations")
 @XmlRootElement(name = "locations")
 public class LocationListWrapper {
 
-    @JsonProperty("listing")
-    private List<Location> listing;
+    @JsonProperty("locations")
+    private List<Location> locations;
 
     public LocationListWrapper() {
     }
 
-    public LocationListWrapper(final List<Location> listing) {
-        this.listing = listing;
+    public LocationListWrapper(final List<Location> locations) {
+        this.locations = locations;
     }
 
-    public List<Location> getListing() {
-        return listing;
+	@XmlElement(name = "location")
+    public List<Location> getLocations() {
+        return locations;
     }
 
-    public void setListing(final List<Location> listing) {
-        this.listing = listing;
+    public void setLocations(final List<Location> locations) {
+        this.locations = locations;
     }
 
     @Override
     public String toString() {
         return "LocationListWrapper{"
-                + "listing="
-                + listing
+                + "locations="
+                + locations.toString()
                 + '}';
     }
 }

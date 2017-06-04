@@ -48,7 +48,7 @@ public class LocationListingListWrapper {
 	public String toString() {
 		return "LocationListingListWrapper{"
 				+ "listing="
-				+ listing
+				+ listing.toString()
 				+ '}';
 	}
 }
