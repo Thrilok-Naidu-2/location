@@ -7,6 +7,10 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 
 import javax.xml.bind.annotation.XmlType;
 
+/**
+ * This LocationListing object contains a few key attributes from the main Location object.
+ * It is used for quick reference or summaries by the users.
+ */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
 		"locationId",

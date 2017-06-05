@@ -1,5 +1,8 @@
-package com.marksandspencer.location.domain;
+package com.marksandspencer.location.domain.ui;
 
+/**
+ * This is used for the basic ui that can be found at the root of the project.
+ */
 public class LocationForm {
 
     private String locationId;

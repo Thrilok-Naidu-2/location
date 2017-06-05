@@ -17,6 +17,10 @@ import javax.xml.bind.annotation.XmlType;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * This is the main Location object.
+ * It interacts with the MongoDB in the collection named in the @Document attribute.
+ */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "locationId",

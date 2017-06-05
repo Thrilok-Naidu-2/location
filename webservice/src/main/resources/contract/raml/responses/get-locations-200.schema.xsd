@@ -2,10 +2,10 @@
 	<xs:element name="locations">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element name="listing" maxOccurs="unbounded" minOccurs="0">
+				<xs:element name="location" maxOccurs="unbounded" minOccurs="0">
 					<xs:complexType>
 						<xs:sequence>
-							<xs:element type="xs:short" name="locationId"/>
+							<xs:element type="xs:string" name="locationId"/>
 							<xs:element type="xs:string" name="locationDescription"/>
 							<xs:element type="xs:string" name="locationName"/>
 							<xs:element type="xs:string" name="telephone" minOccurs="0"/>

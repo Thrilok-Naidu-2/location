@@ -18,6 +18,8 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.io.IOException;
@@ -35,6 +37,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
+@ActiveProfiles(profiles = "prod")
 public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
@@ -99,12 +102,12 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void getsLocations() {
 		given()
-				.config(relaxedValidationConfig)
+				.accept(MediaType.APPLICATION_JSON_VALUE).config(relaxedValidationConfig)
 		.when()
 				.get(path + V1 + "listing")
 		.then()
 				.statusCode(200)
-				.body("locations.listing.content.size()", equalTo(initialData + 1));
+				.body("locations.listing.totalElements", equalTo(initialData + 1));
 	}
 
 	@Test
@@ -115,7 +118,7 @@ public class DownstreamIntegrationTest {
 				.get(path + V1 + getLocationPath + testService.getLocationId())
 		.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/location-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
 	}
 
 	@Test
@@ -128,8 +131,8 @@ public class DownstreamIntegrationTest {
 				.post(path + V1 + "details")
 		.then()
 				.statusCode(200)
-				.body("locations.listing.size()", equalTo(1))
-				.body("locations.listing[0].locationId", equalTo(DEFAULT_LOCATION_ID));
+				.body("locations.size()", equalTo(1))
+				.body("locations[0].locationId", equalTo(DEFAULT_LOCATION_ID));
 	}
 
 	@Test

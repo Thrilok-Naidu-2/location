@@ -40,8 +40,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 public class AcceptanceTest {
 
-	private static final String POST_LOCATIONS_LOCATIONID_200_EXAMPLE_JSON = "contract/raml/post-locations-locationId-200.example.json";
-
 	@LocalServerPort
 	private int port;
 
@@ -108,7 +106,7 @@ public class AcceptanceTest {
 				+ mockLocationId4
 				+ "\"]"
 				+ "\n}")
-				.post(path).then().statusCode(HttpStatus.SC_OK).body("locations.listing.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+				.post(path).then().statusCode(HttpStatus.SC_OK).body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
 		verify(mockLocationService, times(1)).getLocationById(anyList());
 	}
 
