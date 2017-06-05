@@ -120,14 +120,14 @@ public class LocationController {
 	}
 
 	/**
-	 * Returns a list of locations.
+	 * Returns a location matching SapSiteCode.
 	 *
 	 * @param sapSiteCode 4 digit code.
 	 * @return {@link MessageResponse} containing locations detail for the given location.
 	 */
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
-	public ResponseEntity getSapCodeLocations( @RequestParam(value = "sapSiteCode", required = true) final String sapSiteCode) {
+	public ResponseEntity getSapCodeLocation(@RequestParam(value = "sapSiteCode", required = true) final String sapSiteCode) {
 	    if (sapSiteCode.length() == 4) {
             return new ResponseEntity<>(locationService.getLocationBySapSiteCode(sapSiteCode), HttpStatus.OK);
         } else {
