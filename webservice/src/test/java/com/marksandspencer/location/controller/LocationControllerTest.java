@@ -184,7 +184,7 @@ public class LocationControllerTest {
 				.standaloneSetup(MockMvcBuilders.standaloneSetup(new LocationController(locationService)))
 				.when().get(LOCATION_PATH + "details?sapSiteCode=6444")
 				.then().statusCode(HttpStatus.SC_OK)
-				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/location-200.schema.json"));
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
 	}
 
 	@Test
