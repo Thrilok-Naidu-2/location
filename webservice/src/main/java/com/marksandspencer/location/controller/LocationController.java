@@ -8,6 +8,7 @@ import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import com.github.fge.jsonschema.main.JsonValidator;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.wrappers.request.LocationIds;
+import com.marksandspencer.location.domain.wrappers.request.SapSiteCodes;
 import com.marksandspencer.location.domain.wrappers.response.LocationListWrapper;
 import com.marksandspencer.location.domain.wrappers.response.LocationListingListWrapper;
 import com.marksandspencer.location.domain.LocationListing;
@@ -39,7 +40,9 @@ public class LocationController {
 
 	private final LocationService locationService;
 
-	private final String schemaUrl = "/contract/raml/requests/details-locations-locationIds.schema.json";
+	private final String locationsSchemaUrl = "/contract/raml/requests/details-locations-locationIds.schema.json";
+
+	private final String sapSchemaUrl = "/contract/raml/requests/details-locations-sapSiteCodes.schema.json";
 
     public LocationController(final LocationService locationService) {
         this.locationService = locationService;
@@ -105,7 +108,7 @@ public class LocationController {
 
 		try {
 
-			final ProcessingReport report = getJsonValidationReport(locationIds);
+			final ProcessingReport report = getJsonValidationReport(locationIds, LocationIds.class.getResource(this.locationsSchemaUrl));
 			if (report.isSuccess()) {
 				return new ResponseEntity<>(new LocationListWrapper(locationService.getLocationById(locationIds.getLocationId())), HttpStatus.OK);
 			} else {
@@ -137,19 +140,36 @@ public class LocationController {
         }
 	}
 
+	/**
+	 * Returns a list of the given SapSiteCodes.
+	 *
+	 * @param sapSiteCodes the sapSiteCode ids.
+	 * @return {@link MessageResponse} containing locations detail for the given location.
+	 */
+	@RequestMapping(value = "/v1/details/sapSiteCode", method = RequestMethod.POST , consumes = {"application/json"})
+	public ResponseEntity getSapCodeLocations(@Valid @RequestBody final SapSiteCodes sapSiteCodes) {
+		final MessageResponse msg = new MessageResponse();
+
+		try {
+
+			final ProcessingReport report = getJsonValidationReport(sapSiteCodes, SapSiteCodes.class.getResource(this.sapSchemaUrl));
+			if (report.isSuccess()) {
+				return new ResponseEntity<>(new LocationListWrapper(locationService.getLocationsBySapSiteCode(sapSiteCodes.getSapSiteCode())), HttpStatus.OK);
+			} else {
+				msg.setMessage(report.toString());
+				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+			}
+
+		} catch (IOException e) {
+			msg.setMessage("Unable to load json schema");
+			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+		}
+	}
+
 	private ProcessingReport getJsonValidationReport(final Object location, final URL schemaUrl) throws IOException {
 		final ObjectMapper mapper = new ObjectMapper();
 		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
 		final JsonNode node = mapper.valueToTree(location);
-		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
-		return validator.validateUnchecked(schema, node, true);
-	}
-
-	private ProcessingReport getJsonValidationReport(final Object locationIds) throws IOException {
-		final URL schemaUrl =  LocationIds.class.getResource(this.schemaUrl);
-		final ObjectMapper mapper = new ObjectMapper();
-		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
-		final JsonNode node = mapper.valueToTree(locationIds);
 		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
 		return validator.validateUnchecked(schema, node, true);
 	}
