@@ -132,3 +132,24 @@ traits: !include common/common-traits.yaml
               application/xml:
                 schema: !include responses/get-locations-200.schema.xsd
                 example: !include responses/get-locations-200.example.xml
+
+    get:
+        description: This will return a detailed location
+        securedBy: basic
+        is: [with-common-error-responses-json,with-common-error-responses-xml]
+        queryParameters:
+                sapSiteCode:
+                   displayName: sapSiteCode
+                   description: 4 digit sapSiteCode
+                   example: "1234"
+                   required: true
+        responses:
+          200:
+            description: Successfully returns a detailed list of the locations submitted
+            body:
+              application/json:
+                schema: !include responses/get-location-200.schema.json
+                example: !include responses/get-location-200.example.json
+              application/xml:
+                schema: !include responses/get-location-200.schema.xsd
+                example: !include responses/get-location-200.example.xml
