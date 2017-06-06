@@ -8,7 +8,7 @@
       "maxItems": 50
     }
   },
-  "sapSiteCode": [
-    "locationId"
+  "required": [
+    "sapSiteCode"
   ]
 }

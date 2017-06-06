@@ -108,7 +108,7 @@ public class LocationController {
 
 		try {
 
-			final ProcessingReport report = getJsonLocationsValidationReport(locationIds);
+			final ProcessingReport report = getJsonValidationReport(locationIds, LocationIds.class.getResource(this.locationsSchemaUrl));
 			if (report.isSuccess()) {
 				return new ResponseEntity<>(new LocationListWrapper(locationService.getLocationById(locationIds.getLocationId())), HttpStatus.OK);
 			} else {
@@ -152,7 +152,7 @@ public class LocationController {
 
 		try {
 
-			final ProcessingReport report = getJsonSapValidationReport(sapSiteCodes);
+			final ProcessingReport report = getJsonValidationReport(sapSiteCodes, SapSiteCodes.class.getResource(this.sapSchemaUrl));
 			if (report.isSuccess()) {
 				return new ResponseEntity<>(new LocationListWrapper(locationService.getLocationsBySapSiteCode(sapSiteCodes.getSapSiteCode())), HttpStatus.OK);
 			} else {
@@ -166,28 +166,10 @@ public class LocationController {
 		}
 	}
 
-	private ProcessingReport getJsonLocationsValidationReport(final Object location, final URL schemaUrl) throws IOException {
+	private ProcessingReport getJsonValidationReport(final Object location, final URL schemaUrl) throws IOException {
 		final ObjectMapper mapper = new ObjectMapper();
 		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
 		final JsonNode node = mapper.valueToTree(location);
-		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
-		return validator.validateUnchecked(schema, node, true);
-	}
-
-	private ProcessingReport getJsonLocationsValidationReport(final Object locationIds) throws IOException {
-		final URL schemaUrl =  LocationIds.class.getResource(this.locationsSchemaUrl);
-		final ObjectMapper mapper = new ObjectMapper();
-		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
-		final JsonNode node = mapper.valueToTree(locationIds);
-		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
-		return validator.validateUnchecked(schema, node, true);
-	}
-
-	private ProcessingReport getJsonSapValidationReport(final Object sapSiteCodes) throws IOException {
-		final URL schemaUrl =  SapSiteCodes.class.getResource(this.sapSchemaUrl);
-		final ObjectMapper mapper = new ObjectMapper();
-		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
-		final JsonNode node = mapper.valueToTree(sapSiteCodes);
 		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
 		return validator.validateUnchecked(schema, node, true);
 	}
