@@ -13,9 +13,6 @@ import java.io.File;
 import java.io.OutputStreamWriter;
 import java.util.List;
 
-/**
- * Created by b8569616_Sachin_Shetty on 07/05/2017.
- */
 public class CsvExtractUtility {
 
     public static String createCsv(final List<Location> location) throws IOException {
