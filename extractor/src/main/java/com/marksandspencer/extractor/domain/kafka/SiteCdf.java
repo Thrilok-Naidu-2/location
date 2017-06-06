@@ -1,6 +1,9 @@
 package com.marksandspencer.extractor.domain.kafka;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
+import com.thoughtworks.xstream.annotations.XStreamImplicit;
+
+import java.util.List;
 
 /**
  * Created by c2072347 on 26/04/2017.
@@ -28,14 +31,15 @@ public class SiteCdf {
     }
 
     public static class Payload {
-        @XStreamAlias("Site")
-        private Site site;
 
-        public Site getSite() {
+        @XStreamImplicit(itemFieldName = "Site")
+        private List<Site> site;
+
+        public List<Site> getSite() {
             return site;
         }
 
-        public void setSite(final Site site) {
+        public void setSite(final List<Site> site) {
             this.site = site;
         }
     }

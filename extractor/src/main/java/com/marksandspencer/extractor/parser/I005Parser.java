@@ -4,42 +4,50 @@ import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.Address;
 import com.marksandspencer.extractor.domain.persistence.Location;
-import org.apache.commons.lang.StringUtils;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 @Component
 public class I005Parser {
 
-    private Location location;
-
-    public Location parse(final SiteCdf siteCdf) {
-        location = new Location();
-        validate(siteCdf);
+    public List<Location> parse(final SiteCdf siteCdf) {
+        final List<Location> locationList = new ArrayList<Location>();
+        validatePayloadExists(siteCdf);
         if (siteCdf.getPayload() != null && siteCdf.getPayload().getSite() != null) {
-            final SiteCdf.Site site = siteCdf.getPayload().getSite();
-            location.setLocationId(retrieveLocationId(site));
-            location.setSapSiteCode(StringUtils.right(site.getIntLocNo2(), 4));
-            location.setLocationClosingDate(site.getClosingDate());
-            location.setLocationOpeningDate(site.getOpeningDate());
-            location.setLocationName(retrieveLocationName(site));
-            //Location Description and locationName are same
-            location.setLocationDescription(retrieveLocationName(site));
-            location.setLocationClass(site.getStoreClass());
-            location.setLatitude(site.getSiteLatitude());
-            location.setLongitude(site.getSiteLongitude());
-            location.setLocationCategory(retrieveCategory(site));
-            location.setTelephone(retrieveTelephone(site));
-            location.setEmail(retrieveEmail(site));
-            location.setAddress(retrieveAddress(site));
-            location.setLocationProfile(retrieveProfile(site));
-            location.setLocationStatus(retrieveLocationStatus(site));
-            location.setCurrencyCode(
-                    site.getPos() != null && site.getPos().getPosCurrency() != null
-                            ? site.getPos().getPosCurrency() : null);
+            for (SiteCdf.Site site : siteCdf.getPayload().getSite()) {
+                validateSiteIdsExists(site);
+                final Location location = new Location();
+
+                location.setLocationId(retrieveLocationId(site));
+                location.setSapSiteCode(StringUtils.right(site.getIntLocNo2(), 4));
+                location.setLocationClosingDate(site.getClosingDate());
+                location.setLocationOpeningDate(site.getOpeningDate());
+                location.setLocationName(retrieveLocationName(site));
+                //Location Description and locationName are same
+                location.setLocationDescription(retrieveLocationName(site));
+                location.setLocationClass(site.getStoreClass());
+                location.setLatitude(site.getSiteLatitude());
+                location.setLongitude(site.getSiteLongitude());
+
+                location.setLocationCategory(retrieveCategory(site));
+                location.setTelephone(retrieveTelephone(site));
+                location.setEmail(retrieveEmail(site));
+                location.setAddress(retrieveAddress(site));
+                location.setLocationProfile(retrieveProfile(site));
+                location.setLocationStatus(retrieveLocationStatus(site));
+                location.setCurrencyCode(
+                        site.getPos() != null && site.getPos().getPosCurrency() != null
+                                ? site.getPos().getPosCurrency() : null);
+
+                locationList.add(location);
+            }
         }
-        return location;
+        return locationList;
     }
 
     private String retrieveLocationId(final SiteCdf.Site site) {
@@ -134,22 +142,22 @@ public class I005Parser {
         return  null;
     }
 
-    private void validate(final SiteCdf siteCdf) {
+    private void validatePayloadExists(final SiteCdf siteCdf) {
 
         if (siteCdf.getPayload() == null) {
             throw new RuntimeException("Payload is null for I005 message with header timestamp "
                     + (siteCdf.getHeader() != null ? siteCdf.getHeader().getCreatedAt() : null));
         }
+    }
 
-        final SiteCdf.Site site = siteCdf.getPayload().getSite();
+    private void validateSiteIdsExists(final SiteCdf.Site site) {
 
         if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null ) {
             throw new RuntimeException(
                     "One or more mandatory parameters is missing in I005 Message. "
                             + "intlLocNo1 is " + site.getIntlLocNo1()
                             + "intlLocNo2 is " + site.getIntLocNo2()
-                            + "intLocNoInd is " + site.getIntLocNoInd()
-                            + " Header Timestamp " + (siteCdf.getHeader() != null ? siteCdf.getHeader().getCreatedAt() : null));
+                            + "intLocNoInd is " + site.getIntLocNoInd());
         }
     }
 

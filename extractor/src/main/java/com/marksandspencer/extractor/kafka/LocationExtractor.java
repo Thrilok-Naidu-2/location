@@ -10,6 +10,7 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 
+import java.util.List;
 import java.util.concurrent.CountDownLatch;
 
 public class LocationExtractor {
@@ -35,12 +36,14 @@ public class LocationExtractor {
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
         final SiteCdf siteCdf = (SiteCdf) FileUtils.convertXmlStringToObject((String) record.value(), SiteCdf.class);
-        final Location location = i005Parser.parse(siteCdf);
-        final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
-        if (existingLocation != null) {
-            locationUpdateHandler.processMessage(location , existingLocation);
-        } else {
-            locationRepository.save(location);
+        final List<Location> locationList = i005Parser.parse(siteCdf);
+        for (Location location : locationList) {
+            final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
+            if (existingLocation != null) {
+                locationUpdateHandler.processMessage(location, existingLocation);
+            } else {
+                locationRepository.save(location);
+            }
         }
         latch.countDown();
     }
