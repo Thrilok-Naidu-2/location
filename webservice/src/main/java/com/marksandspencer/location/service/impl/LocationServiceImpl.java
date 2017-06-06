@@ -53,6 +53,16 @@ public class LocationServiceImpl implements LocationService {
 	}
 
 	@Override
+	public Location getLocationBySapSiteCode(final String sapSiteCode) {
+        return locationRepository.findBySapSiteCode(sapSiteCode);
+	}
+
+	@Override
+	public List<Location> getLocationsBySapSiteCode(final List<String> sapSiteCodes) {
+		return locationRepository.findBySapSiteCodeIn(sapSiteCodes);
+	}
+
+	@Override
 	public Location addLocation(final Location location) {
 		if (this.existsByLocationId(location.getLocationId())) {
 			throw new LocationAlreadyExistsException("The given location already exists");

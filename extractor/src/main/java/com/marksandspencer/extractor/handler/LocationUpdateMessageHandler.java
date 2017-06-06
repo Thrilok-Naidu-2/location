@@ -79,7 +79,7 @@ public class LocationUpdateMessageHandler {
             final ObjectNode objectNode = mapper.createObjectNode();
             objectNode.set("event" , new POJONode(event));
             final String eventString = mapper.writeValueAsString(objectNode);
-            eventHubService.sendEvent(eventString);
+//            eventHubService.sendEvent(eventString);
         } catch (Exception e) {
             e.printStackTrace();
         }

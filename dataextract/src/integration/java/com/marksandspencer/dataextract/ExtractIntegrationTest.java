@@ -32,6 +32,9 @@ import java.util.List;
 
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
+
+
+
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
@@ -55,12 +58,13 @@ public class ExtractIntegrationTest {
     @Autowired
     private LocationRepository locationRepository;
 
-    final Location location = new Location();
+    private final Location location = new Location();
 
     @Before
     public void setup() {
         location.setLocationId("L001");
-        location.setLocationCategory("Depot");
+        location.setSapSiteCode("L001");
+        location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location.setLocationManagerId("M001");
         location.setCurrencyCode("GBP");
         location.setLatitude("1001");

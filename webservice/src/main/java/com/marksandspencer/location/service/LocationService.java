@@ -15,6 +15,10 @@ public interface LocationService {
 
 	List<Location> getLocationById(List<String> locationId);
 
+	Location getLocationBySapSiteCode(final String sapSiteCode);
+
+	List<Location> getLocationsBySapSiteCode(final List<String> sapSiteCode);
+
 	Location addLocation(final Location location);
 
 	Location updateLocation(final Location location);

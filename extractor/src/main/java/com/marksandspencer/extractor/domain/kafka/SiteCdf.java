@@ -1,6 +1,9 @@
 package com.marksandspencer.extractor.domain.kafka;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
+import com.thoughtworks.xstream.annotations.XStreamImplicit;
+
+import java.util.List;
 
 /**
  * Created by c2072347 on 26/04/2017.
@@ -28,14 +31,15 @@ public class SiteCdf {
     }
 
     public static class Payload {
-        @XStreamAlias("Site")
-        private Site site;
 
-        public Site getSite() {
+        @XStreamImplicit(itemFieldName = "Site")
+        private List<Site> site;
+
+        public List<Site> getSite() {
             return site;
         }
 
-        public void setSite(final Site site) {
+        public void setSite(final List<Site> site) {
             this.site = site;
         }
     }
@@ -59,6 +63,18 @@ public class SiteCdf {
 
         @XStreamAlias("OpeningDate")
         private String openingDate;
+
+        @XStreamAlias("StoreClass")
+        private String storeClass;
+
+        @XStreamAlias("SiteProfile")
+        private String siteProfile;
+
+        @XStreamAlias("SiteLatitude")
+        private String siteLatitude;
+
+        @XStreamAlias("SiteLongitude")
+        private String siteLongitude;
 
         @XStreamAlias("POS")
         private  Pos pos;
@@ -86,6 +102,24 @@ public class SiteCdf {
             @XStreamAlias("SupplierName")
             protected String supplierName;
 
+            @XStreamAlias("PartnerName2")
+            protected String partnerName2;
+
+            @XStreamAlias("SupplierAliasName")
+            protected String supplierAliasName;
+
+            @XStreamAlias("TelephoneNo")
+            protected String telephoneNo;
+
+            @XStreamAlias("Emailid")
+            protected String emailId;
+
+            @XStreamAlias("CompanyPostalCode")
+            protected String companyPostalCode;
+
+            @XStreamAlias("PostalAddress")
+            protected PostalAddress postalAddress;
+
             public String getSupplierName() {
                 return supplierName;
             }
@@ -93,12 +127,100 @@ public class SiteCdf {
             public void setSupplierName(final String supplierName) {
                 this.supplierName = supplierName;
             }
-        }
 
+            public String getTelephoneNo() {
+                return telephoneNo;
+            }
+
+            public void setTelephoneNo(final String telephoneNo) {
+                this.telephoneNo = telephoneNo;
+            }
+
+            public String getEmailId() {
+                return emailId;
+            }
+
+            public void setEmailId(final String emailId) {
+                this.emailId = emailId;
+            }
+
+            public String getCompanyPostalCode() {
+                return companyPostalCode;
+            }
+
+            public void setCompanyPostalCode(final String companyPostalCode) {
+                this.companyPostalCode = companyPostalCode;
+            }
+
+            public PostalAddress getPostalAddress() {
+                return postalAddress;
+            }
+
+            public void setPostalAddress(final PostalAddress postalAddress) {
+                this.postalAddress = postalAddress;
+            }
+
+            public String getPartnerName2() {
+                return partnerName2;
+            }
+
+            public void setPartnerName2(final String partnerName2) {
+                this.partnerName2 = partnerName2;
+            }
+
+            public String getSupplierAliasName() {
+                return supplierAliasName;
+            }
+
+            public void setSupplierAliasName(final String supplierAliasName) {
+                this.supplierAliasName = supplierAliasName;
+            }
+
+            public static class PostalAddress {
+                @XStreamAlias("City")
+                protected String city;
+
+                @XStreamAlias("CtryName")
+                protected String ctryName;
+
+                @XStreamAlias("Street")
+                protected String street;
+
+                public String getCity() {
+                    return city;
+                }
+
+                public void setCity(final String city) {
+                    this.city = city;
+                }
+
+                public String getCtryName() {
+                    return ctryName;
+                }
+
+                public void setCtryName(final String ctryName) {
+                    this.ctryName = ctryName;
+                }
+
+                public String getStreet() {
+                    return street;
+                }
+
+                public void setStreet(final String street) {
+                    this.street = street;
+                }
+            }
+        }
 
         public static class Layout {
             @XStreamAlias("BlockingReason")
             private String blockingReason;
+
+            @XStreamAlias("BlockFromDate")
+            private String blockFromDate;
+
+            @XStreamAlias("BlockToDate")
+            private String blockToDate;
 
             public String getBlockingReason() {
                 return blockingReason;
@@ -106,6 +228,22 @@ public class SiteCdf {
 
             public void setBlockingReason(final String blockingReason) {
                 this.blockingReason = blockingReason;
+            }
+
+            public String getBlockFromDate() {
+                return blockFromDate;
+            }
+
+            public void setBlockFromDate(final String blockFromDate) {
+                this.blockFromDate = blockFromDate;
+            }
+
+            public String getBlockToDate() {
+                return blockToDate;
+            }
+
+            public void setBlockToDate(final String blockToDate) {
+                this.blockToDate = blockToDate;
             }
         }
 
@@ -180,6 +318,38 @@ public class SiteCdf {
 
         public void setLayout(final Layout layout) {
             this.layout = layout;
+        }
+
+        public String getSiteProfile() {
+            return siteProfile;
+        }
+
+        public void setSiteProfile(final String siteProfile) {
+            this.siteProfile = siteProfile;
+        }
+
+        public String getStoreClass() {
+            return storeClass;
+        }
+
+        public void setStoreClass(final String storeClass) {
+            this.storeClass = storeClass;
+        }
+
+        public String getSiteLatitude() {
+            return siteLatitude;
+        }
+
+        public void setSiteLatitude(final String siteLatitude) {
+            this.siteLatitude = siteLatitude;
+        }
+
+        public String getSiteLongitude() {
+            return siteLongitude;
+        }
+
+        public void setSiteLongitude(final String siteLongitude) {
+            this.siteLongitude = siteLongitude;
         }
     }
 

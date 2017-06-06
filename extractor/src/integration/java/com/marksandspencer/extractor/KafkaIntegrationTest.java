@@ -2,10 +2,9 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
-import com.marksandspencer.extractor.kafka.LocationKafkaListener;
+import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
@@ -35,11 +34,12 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class KafkaIntegrationTest {
+
     @Resource
     private LocationRepository locationRepository;
 
     @Autowired
-    private LocationKafkaListener listener;
+    private LocationExtractor listener;
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -54,15 +54,28 @@ public class KafkaIntegrationTest {
 
     private final String updatedLocationFileName = "sample-location-updated.xml";
 
+    private final String multipleLocationsFileName = "sample-multiple-locations.xml";
+
     private final SiteCdf siteCdf = (SiteCdf) FileUtils.convertXmlFileToObject(locationFileName, SiteCdf.class);
+
+    private final SiteCdf multiSiteCdf = (SiteCdf) FileUtils.convertXmlFileToObject(multipleLocationsFileName, SiteCdf.class);
 
     private final String locationMessage = FileUtils.readFile(locationFileName);
 
     private final String updatedLocationMessage = FileUtils.readFile(updatedLocationFileName);
 
+    private final String multipleLocationsMessage = FileUtils.readFile(multipleLocationsFileName);
+
     private static KafkaTemplate<Location, String> template;
 
     private static String locationId;
+
+    // These locationIds are for the multiple sites xml
+    private static String locationIdOne;
+
+    private static String locationIdTwo;
+
+    private static String locationIdThree;
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -74,7 +87,10 @@ public class KafkaIntegrationTest {
 
     @Before
     public void before() {
-        locationId = retrieveLocationId();
+        locationId = retrieveLocationId(siteCdf.getPayload().getSite().get(0));
+        locationIdOne = retrieveLocationId(multiSiteCdf.getPayload().getSite().get(0));
+        locationIdTwo = retrieveLocationId(multiSiteCdf.getPayload().getSite().get(1));
+        locationIdThree = retrieveLocationId(multiSiteCdf.getPayload().getSite().get(2));
     }
 
     @Test
@@ -101,10 +117,36 @@ public class KafkaIntegrationTest {
         assertThat(addedLocation.getLocationName()).isNotEqualTo(existingLocation.getLocationName());
     }
 
+    @Test
+    public void putMultipleSitesOnKafkaSuccess() throws Exception {
+        putMessageOnKafka(topic, multipleLocationsMessage);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        listener.resetLatch();
+        Thread.sleep(600);
+
+        final Location locationOne = findByLocationId(locationIdOne);
+        final Location locationTwo = findByLocationId(locationIdTwo);
+        final Location locationThree = findByLocationId(locationIdThree);
+
+        assertThat( locationOne).isNotNull();
+        assertThat(locationTwo).isNotNull();
+        assertThat(locationThree).isNotNull();
+
+//        assertThat(locationOne.getLocationName())
+
+    }
+
     @After
     public void tearDown() {
         listener.resetLatch();
-        locationRepository.delete(findByLocationId(locationId));
+        try {
+            locationRepository.delete(findByLocationId(locationId));
+            locationRepository.delete(findByLocationId(locationIdOne));
+            locationRepository.delete(findByLocationId(locationIdTwo));
+            locationRepository.delete(findByLocationId(locationIdThree));
+        } catch (IllegalArgumentException ex) {
+            System.out.println("location not exist");
+        }
     }
 
     @AfterClass
@@ -121,8 +163,15 @@ public class KafkaIntegrationTest {
         template.send(topic, message);
     }
 
-    private String retrieveLocationId() {
-        final String intlLocNo2 = siteCdf.getPayload().getSite().getIntLocNo2();
-        return  (intlLocNo2 != null ? StringUtils.right(intlLocNo2, 4) : "");
+    private String retrieveLocationId(final SiteCdf.Site site) {
+//        final SiteCdf.Site site = siteCdf.getPayload().getSite().get(0);
+        final String intlLocNo2 = site.getIntLocNo2();
+        final String intlLocNo1 = site.getIntlLocNo1();
+        final String intLocNoInd = site.getIntLocNoInd();
+        if (intlLocNo1 != null && intlLocNo2 != null && intLocNoInd != null) {
+            return intlLocNo1 + intlLocNo2 + intLocNoInd;
+        } else {
+            return "";
+        }
     }
 }

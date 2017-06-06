@@ -17,51 +17,76 @@ securitySchemes:
     type: Basic Authentication
 securedBy: [basic]
 schemas: 
-  common-error-response-json: !include common-error-response.schema.json
-  common-error-response-xml: !include common-error-response.schema.xsd
+  common-error-response-json: !include common/common-error-response.schema.json
+  common-error-response-xml: !include common/common-error-response.schema.xsd
 documentation:
   - title: Home
     content: This is the **location service Frontend RESTful web service API**.
 resourceTypes: 
-  general-types: !include header-resourcetypes-trait.yaml
-traits: !include common-traits.yaml
+  general-types: !include common/header-resourcetypes-trait.yaml
+traits: !include common/common-traits.yaml
 /listing:
   description: listing of locations
   type: general-types
   get:
-    description: This will return a collection list of all the locations and the hypermedia
+    description: This will return a summarised paging list of all the locations and the hypermedia
     securedBy: basic
     is: [with-common-error-responses-json,with-common-error-responses-xml]
+    queryParameters:
+      page:
+        displayName: Page number
+        description: Page to be retrieved
+        type: number
+        required: false
+        example: 0
+      size:
+        displayName: Page size
+        description: Page size of page to be retrieved
+        type: number
+        required: false
+        example: 7
     responses:
       200:
         body:
           application/json:
-            schema: !include get-locations-schema.json
-            example: !include get-locations-200.example.json
+            schema: !include responses/get-locations-listings-paging-200.schema.json
+            example: !include responses/get-locations-listings-paging-200.example.json
 /search:
   description: search locations with either locationId and locationName
   type: general-types
-  uriParameters:
+  get:
+    description: This will return a summarised paging list of all the locations and the hypermedia
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    queryParameters:
       locationId:
         displayName: locationId
         description: unique ID of the location
         example: "1234"
         required: false
       locationName:
-              displayName: locationName
-              description: Name of the location
-              example: "Marble"
-              required: false
-  get:
-    description: This will return a collection list of all the locations and the hypermedia
-    securedBy: basic
-    is: [with-common-error-responses-json,with-common-error-responses-xml]
+        displayName: locationName
+        description: Name of the location
+        example: "Marble Arch"
+        required: false
+      page:
+        displayName: Page number
+        description: Page to be retrieved
+        type: number
+        required: false
+        example: 0
+      size:
+        displayName: Page size
+        description: Page size of page to be retrieved
+        type: number
+        required: false
+        example: 7
     responses:
       200:
         body:
           application/json:
-            schema: !include get-locations-schema.json
-            example: !include get-locations-200.example.json
+            schema: !include responses/get-locations-listings-paging-200.schema.json
+            example: !include responses/get-locations-listings-paging-200.example.json
 /id/{locationId}:
   description: Interact with a specific location
   type: general-types
@@ -81,11 +106,11 @@ traits: !include common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include get-locations-locationId.schema.json
-            example: !include get-locations-locationId-200.example.json
+            schema: !include responses/get-location-200.schema.json
+            example: !include responses/get-location-200.example.json
           application/xml:
-            schema: !include get-locations-locationId.schema.xsd
-            example: !include get-locations-locationId-200.example.xml
+            schema: !include responses/get-location-200.schema.xsd
+            example: !include responses/get-location-200.example.xml
 /details:
     description: returns detailed locations for the given locationIds
     type: general-types
@@ -95,15 +120,57 @@ traits: !include common-traits.yaml
         is: [with-common-error-responses-json,with-common-error-responses-xml]
         body:
           application/json:
-            schema: !include details-locations-locationIds.schema.json
-            example: !include details-locations-locationIds.example.json
+            schema: !include requests/details-locations-locationIds.schema.json
+            example: !include requests/details-locations-locationIds.example.json
         responses:
           200:
             description: Successfully returns a detailed list of the locations submitted
             body:
               application/json:
-                schema: !include get-locations-locationIds-200.schema.json
-                example: !include get-locations-locationIds-200.example.json
+                schema: !include responses/get-locations-200.schema.json
+                example: !include responses/get-locations-200.example.json
               application/xml:
-                schema: !include get-locations-locationIds-200.schema.xsd
-                example: !include get-locations-locationIds-200.example.xml
+                schema: !include responses/get-locations-200.schema.xsd
+                example: !include responses/get-locations-200.example.xml
+
+    get:
+        description: This will return a detailed location
+        securedBy: basic
+        is: [with-common-error-responses-json,with-common-error-responses-xml]
+        queryParameters:
+                sapSiteCode:
+                   displayName: sapSiteCode
+                   description: 4 digit sapSiteCode
+                   example: "1234"
+                   required: true
+        responses:
+          200:
+            description: Successfully returns a detailed list of the locations submitted
+            body:
+              application/json:
+                schema: !include responses/get-location-200.schema.json
+                example: !include responses/get-location-200.example.json
+              application/xml:
+                schema: !include responses/get-location-200.schema.xsd
+                example: !include responses/get-location-200.example.xml
+/details/sapSiteCode:
+    description: returns detailed locations for the given sapSiteCodes
+    type: general-types
+    post:
+        description: This will return a detailed list of locations for each sapSitecode submitted
+        securedBy: basic
+        is: [with-common-error-responses-json,with-common-error-responses-xml]
+        body:
+          application/json:
+            schema: !include requests/details-locations-sapSiteCodes.schema.json
+            example: !include requests/details-locations-sapSiteCodes.example.json
+        responses:
+          200:
+            description: Successfully returns a detailed list of the locations submitted
+            body:
+              application/json:
+                schema: !include responses/get-locations-200.schema.json
+                example: !include responses/get-locations-200.example.json
+              application/xml:
+                schema: !include responses/get-locations-200.schema.xsd
+                example: !include responses/get-locations-200.example.xml

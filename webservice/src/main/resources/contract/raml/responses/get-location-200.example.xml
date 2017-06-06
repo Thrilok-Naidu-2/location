@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<location>
+    <locationId>5012068004386</locationId>
+    <sapSiteCode>0438</sapSiteCode>
+    <locationDescription>LIVERPOOL</locationDescription>
+    <locationName>LIVERPOOL</locationName>
+    <telephone>0151 708 8383</telephone>
+    <address>
+        <city>Liverpool</city>
+        <postcode>L1 1DF</postcode>
+        <country>United Kingdom</country>
+        <addressLine>35 Church Street</addressLine>
+    </address>
+    <locationProfile>M_S_STORES</locationProfile>
+    <locationCategory>STORE</locationCategory>
+    <locationClass>ZCCL18</locationClass>
+    <currencyCode>GBP</currencyCode>
+    <locationOpeningDate>19281128</locationOpeningDate>
+    <locationClosingDate>99991231</locationClosingDate>
+    <locationStatus>
+        <blockingReason>Open for Delivery</blockingReason>
+        <blockFromDate>19880101</blockFromDate>
+        <blockToDate>99991231</blockToDate>
+    </locationStatus>
+</location>

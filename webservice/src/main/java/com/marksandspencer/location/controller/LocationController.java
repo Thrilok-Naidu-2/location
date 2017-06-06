@@ -7,10 +7,11 @@ import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import com.github.fge.jsonschema.main.JsonValidator;
 import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.domain.LocationIds;
-import com.marksandspencer.location.domain.LocationList;
+import com.marksandspencer.location.domain.wrappers.request.LocationIds;
+import com.marksandspencer.location.domain.wrappers.request.SapSiteCodes;
+import com.marksandspencer.location.domain.wrappers.response.LocationListWrapper;
+import com.marksandspencer.location.domain.wrappers.response.LocationListingListWrapper;
 import com.marksandspencer.location.domain.LocationListing;
-import com.marksandspencer.location.domain.LocationsList;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
@@ -39,16 +40,18 @@ public class LocationController {
 
 	private final LocationService locationService;
 
-	private final String schemaUrl = "/contract/raml/details-locations-locationIds.schema.json";
+	private final String locationsSchemaUrl = "/contract/raml/requests/details-locations-locationIds.schema.json";
+
+	private final String sapSchemaUrl = "/contract/raml/requests/details-locations-sapSiteCodes.schema.json";
 
     public LocationController(final LocationService locationService) {
         this.locationService = locationService;
     }
 
     /**
-     * Get {@link LocationList} with optional sorting.
+     * Get {@link LocationListingListWrapper} with optional sorting.
      * @param pageable what to sort by and order in which to sort .i.e asc or dsc.
-     * @return {@link LocationList}
+     * @return {@link LocationListingListWrapper}
      */
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
@@ -60,13 +63,13 @@ public class LocationController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<LocationList> getAllLocations(final Pageable pageable) {
-        return new ResponseEntity<>(new LocationList((PageImpl<LocationListing>) locationService.getLocationListing(pageable)), HttpStatus.OK);
+	public ResponseEntity<LocationListingListWrapper> getAllLocations(final Pageable pageable) {
+        return new ResponseEntity<>(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.getLocationListing(pageable)), HttpStatus.OK);
 	}
 
 	/**
 	 * Search Location.
-	 * @return {@link LocationList}
+	 * @return {@link LocationListingListWrapper}
 	 */
 	@RequestMapping(value = "/v1/search", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams({
@@ -79,8 +82,8 @@ public class LocationController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")
 					})
-	public ResponseEntity<LocationList> searchLocations(final Pageable pageable , @RequestParam(value = "locationId", required = false) final String idRegex, @RequestParam(value = "locationName", required = false) final String nameRegex) {
-		return new ResponseEntity(new LocationList((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, pageable)), HttpStatus.OK);
+	public ResponseEntity<LocationListingListWrapper> searchLocations(final Pageable pageable , @RequestParam(value = "locationId", required = false) final String idRegex, @RequestParam(value = "locationName", required = false) final String nameRegex) {
+		return new ResponseEntity(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, pageable)), HttpStatus.OK);
 	}
 
     /**
@@ -99,15 +102,59 @@ public class LocationController {
 	 * @param locationIds the location ids.
 	 * @return {@link MessageResponse} containing locations detail for the given location.
 	 */
-
-	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
+	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json"})
 	public ResponseEntity getLocations(@Valid @RequestBody final LocationIds locationIds) {
 		final MessageResponse msg = new MessageResponse();
 
 		try {
-			final ProcessingReport report = getJsonValidationReport(locationIds);
+
+			final ProcessingReport report = getJsonValidationReport(locationIds, LocationIds.class.getResource(this.locationsSchemaUrl));
 			if (report.isSuccess()) {
-				return new ResponseEntity<>(new LocationsList(locationService.getLocationById(locationIds.getLocationId())), HttpStatus.OK);
+				return new ResponseEntity<>(new LocationListWrapper(locationService.getLocationById(locationIds.getLocationId())), HttpStatus.OK);
+			} else {
+				msg.setMessage(report.toString());
+				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+			}
+
+		} catch (IOException e) {
+			msg.setMessage("Unable to load json schema");
+			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+		}
+	}
+
+	/**
+	 * Returns a location matching SapSiteCode.
+	 *
+	 * @param sapSiteCode 4 digit code.
+	 * @return {@link MessageResponse} containing locations detail for the given location.
+	 */
+
+	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
+	public ResponseEntity getSapCodeLocation(@RequestParam(value = "sapSiteCode", required = true) final String sapSiteCode) {
+	    if (sapSiteCode.length() == 4) {
+            return new ResponseEntity<>(locationService.getLocationBySapSiteCode(sapSiteCode), HttpStatus.OK);
+        } else {
+            final MessageResponse msg = new MessageResponse();
+            msg.setMessage("sapSiteCode must be only 4 digits");
+            return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+        }
+	}
+
+	/**
+	 * Returns a list of the given SapSiteCodes.
+	 *
+	 * @param sapSiteCodes the sapSiteCode ids.
+	 * @return {@link MessageResponse} containing locations detail for the given location.
+	 */
+	@RequestMapping(value = "/v1/details/sapSiteCode", method = RequestMethod.POST , consumes = {"application/json"})
+	public ResponseEntity getSapCodeLocations(@Valid @RequestBody final SapSiteCodes sapSiteCodes) {
+		final MessageResponse msg = new MessageResponse();
+
+		try {
+
+			final ProcessingReport report = getJsonValidationReport(sapSiteCodes, SapSiteCodes.class.getResource(this.sapSchemaUrl));
+			if (report.isSuccess()) {
+				return new ResponseEntity<>(new LocationListWrapper(locationService.getLocationsBySapSiteCode(sapSiteCodes.getSapSiteCode())), HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
 				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
@@ -123,15 +170,6 @@ public class LocationController {
 		final ObjectMapper mapper = new ObjectMapper();
 		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
 		final JsonNode node = mapper.valueToTree(location);
-		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
-		return validator.validateUnchecked(schema, node, true);
-	}
-
-	private ProcessingReport getJsonValidationReport(final Object locationIds) throws IOException {
-		final URL schemaUrl =  LocationIds.class.getResource(this.schemaUrl);
-		final ObjectMapper mapper = new ObjectMapper();
-		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
-		final JsonNode node = mapper.valueToTree(locationIds);
 		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
 		return validator.validateUnchecked(schema, node, true);
 	}
