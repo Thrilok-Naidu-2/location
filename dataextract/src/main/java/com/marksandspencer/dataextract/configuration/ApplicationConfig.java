@@ -5,7 +5,6 @@ import com.mongodb.MongoClientOptions;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 
 /**
  * Created by b8569616_Sachin_Shetty on 04/05/2017.
@@ -25,10 +24,13 @@ public class ApplicationConfig {
 
         return new CloudBlobService(defaultEndPoint, accountName, accountKey, endPointSuffix, blobName, storageAccessPolicyName, containerName);
     }
-    
+
     @Bean
-    @Profile( {"prod"})
-    public MongoClientOptions mongoClientOptions() {
-        return MongoClientOptions.builder().sslEnabled(true).build();
+    public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
+        if (securityConfig.getAzureConn()) {
+            return MongoClientOptions.builder().sslEnabled(true).build();
+        } else {
+            return MongoClientOptions.builder().sslEnabled(false).build();
+        }
     }
 }
