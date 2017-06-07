@@ -99,10 +99,21 @@ resources:
 #      paths:
 #        - build.gradle
 
-  - name: slack-alert
+  - name: slack-perfops-alert
     type: slack-notification
     source:
-      url: {{SLACK_HOOK}}
+      url: {{SLACK_HOOK_PERFOPS}}
+
+
+  - name: slack-dev-alert
+    type: slack-notification
+    source:
+      url: {{SLACK_HOOK_DEV}}
+
+  - name: slack-pipeline-alert
+    type: slack-notification
+    source:
+      url: {{SLACK_HOOK_PIPELINE}}
 
   - name: teams-alert
     type: teams-notification
@@ -206,7 +217,7 @@ jobs:
             params:
               path: git-repo
               status: failure
-          - put: slack-alert
+          - put: slack-dev-alert
             params:
               silent: true
               text: The Pull Request failed the tests  - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
@@ -238,7 +249,7 @@ jobs:
             commit_msg: merge-pull-requests/pr.md
         on_failure:
           do:
-          - put: slack-alert
+          - put: slack-dev-alert
             params:
               silent: true
               text: Unable to Merge the Pull Request - Will need to be done Manually - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
@@ -290,7 +301,7 @@ jobs:
             - name: git-repo-prepared-reports
         on_failure:
           do:
-          - put: slack-alert
+          - put: slack-pipeline-alert
             params:
               silent: true
               text: Unit and Acceptance Test Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
@@ -401,7 +412,7 @@ jobs:
             - name: git-repo-prepared-reports
         on_failure:
           do:
-          - put: slack-alert
+          - put: slack-pipeline-alert
             params:
               silent: true
               text: Integration Failed post the merge - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
@@ -492,7 +503,7 @@ jobs:
         timeout: 5m
         on_failure:
           do:
-          - put: slack-alert
+          - put: slack-pipeline-alert
             params:
               silent: true
               text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/orion/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
@@ -545,7 +556,7 @@ jobs:
         timeout: 5m
         on_failure:
           do:
-          - put: slack-alert
+          - put: slack-pipeline-alert
             params:
               silent: true
               text: Deployment to the Kubernetes DEV Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
@@ -618,7 +629,7 @@ jobs:
         on_failure:
           try:
             do:
-            - put: slack-alert
+            - put: slack-pipeline-alert
               params:
                 silent: true
                 text: Test API on the Dev Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
@@ -724,7 +735,7 @@ jobs:
         on_failure:
           try:
             do:
-            - put: slack-alert
+            - put: slack-pipeline-alert
               params:
                 silent: true
                 text: Deployment to the Kubernetes Test Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
@@ -823,7 +834,7 @@ jobs:
         on_failure:
           try:
             do:
-            - put: slack-alert
+            - put: slack-pipeline-alert
               params:
                 silent: true
                 text: Test API on the Test Environment Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
@@ -928,7 +939,7 @@ jobs:
             - name: git-repo-prepared-jmeter-raw
         on_failure:
           do:
-          - put: slack-alert
+          - put: slack-perfops-alert
             params:
               silent: true
               text: Benchmark Test Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
