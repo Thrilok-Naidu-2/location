@@ -15,6 +15,8 @@ public interface LocationRepository extends PagingAndSortingRepository<Location,
 
 	Location findBySapSiteCode(String sapSiteCode);
 
+    List<Location> findBySapSiteCodeIn(List<String> locationId);
+
     List<Location> findByLocationIdIn(List<String> locationId);
 
     Page<Location> findByLocationNameMatchesRegex(final Pageable pageable, String regex);

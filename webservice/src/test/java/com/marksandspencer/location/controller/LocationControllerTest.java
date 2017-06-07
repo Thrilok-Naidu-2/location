@@ -196,4 +196,18 @@ public class LocationControllerTest {
 				.when().get(LOCATION_PATH + "details?sapSiteCode=64")
 				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
 	}
+
+	@Test
+	public void shouldFindLocationsWithSapSiteCodesForJson() {
+		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
+		when(locationService.getLocationsBySapSiteCode(anyList())).thenReturn(LocationFactory.getLocationsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE).contentType(ContentType.JSON)
+				.standaloneSetup(MockMvcBuilders.standaloneSetup(new LocationController(locationService)))
+				.body("{\"sapSiteCode\":[\"1\",\"2\"]"
+						+ "\n}")
+				.when().post(LOCATION_PATH + "details/sapSiteCode")
+				.then().statusCode(HttpStatus.SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-locations-200.schema.json"));
+	}
 }

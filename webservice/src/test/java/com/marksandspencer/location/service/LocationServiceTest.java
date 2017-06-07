@@ -48,6 +48,8 @@ public class LocationServiceTest {
 
 	private final String mockSapSiteCode = "1234";
 
+	private final List<String> mockSapSiteCodes =  Arrays.asList(mockSapSiteCode, mockSapSiteCode, mockSapSiteCode, mockSapSiteCode);
+
 	private final List<String> mockLocationIds =  Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4);
 
 	@Test
@@ -200,6 +202,16 @@ public class LocationServiceTest {
 		assertThat(location.getLocationId(), is(LOCATION_ID));
 		assertThat(location.getLocationName(), is(NAME));
 		assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
+	}
+
+	@Test
+	public void shouldGetLocationsBySapSiteCode() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findBySapSiteCodeIn(mockSapSiteCodes)).thenReturn(LocationFactory.getLocationsList());
+
+		final List<Location> locationListings = locationService.getLocationsBySapSiteCode(mockSapSiteCodes);
+		assertEquals(4, locationListings.size());
 	}
 
 	@Test

@@ -80,6 +80,8 @@ public class AcceptanceTest {
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
+	private final String jsonFiller = "\",\"";
+
 
 	@Test
 	public void shouldGetLocation() {
@@ -98,11 +100,11 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"locationId\":[\""
 				+ mockLocationId1
-				+ "\",\""
+				+ jsonFiller
 				+ mockLocationId2
-				+ "\",\""
+				+ jsonFiller
 				+ mockLocationId3
-				+ "\",\""
+				+ jsonFiller
 				+ mockLocationId4
 				+ "\"]"
 				+ "\n}")
@@ -121,13 +123,32 @@ public class AcceptanceTest {
 	}
 
 	@Test
-	public void shouldGetLocationsFromSapSiteCoode() {
+	public void shouldGetLocationFromSapSiteCode() {
 		final String path = baseUrl + port + locationServiceUri + "details?sapSiteCode=6444" ;
 		when(mockLocationService.getLocationBySapSiteCode(anyString())).thenReturn(LocationFactory.getLocation());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("locationId", equalTo(mockLocationId));
 		verify(mockLocationService, times(1)).getLocationBySapSiteCode(anyString());
+	}
+
+	@Test
+	public void shouldGetLocationsFromSapSiteCode() {
+		final String path = baseUrl + port + locationServiceUri + "details/sapSiteCode" ;
+		when(mockLocationService.getLocationsBySapSiteCode(mockLocationIds)).thenReturn(LocationFactory.getLocationsList());
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"sapSiteCode\":[\""
+				+ mockLocationId1
+				+ jsonFiller
+				+ mockLocationId2
+				+ jsonFiller
+				+ mockLocationId3
+				+ jsonFiller
+				+ mockLocationId4
+				+ "\"]"
+				+ "\n}")
+				.post(path).then().statusCode(HttpStatus.SC_OK).body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+		verify(mockLocationService, times(1)).getLocationsBySapSiteCode(anyList());
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {
