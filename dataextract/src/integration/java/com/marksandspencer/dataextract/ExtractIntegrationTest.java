@@ -46,7 +46,7 @@ public class ExtractIntegrationTest {
 
     private String baseUrl = "http://localhost:";
 
-    private String extractServiceUri = "/api/location/v1/extractdata";
+    private String extractServiceUri = "/api/locations/v1/extractdata";
 
     @Autowired
     private DataExtractService dataExtractService;

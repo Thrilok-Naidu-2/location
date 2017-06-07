@@ -24,7 +24,7 @@ import static org.mockito.Mockito.verify;
  */
 public class DataExtractControllerTest {
 
-    private static final String LOCATION_PATH = "/api/location/v1/extractdata";
+    private static final String LOCATION_PATH = "/api/locations/v1/extractdata";
 
     private MockMvc mockMvc;
 
