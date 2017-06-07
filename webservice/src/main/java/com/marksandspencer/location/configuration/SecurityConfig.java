@@ -8,6 +8,11 @@ import javax.validation.constraints.NotNull;
 @Configuration("SecurityConfig")
 @ConfigurationProperties(prefix = "security")
 public class SecurityConfig {
+
+	// If the connection is to the Azure Database we need to add SSL security
+	@NotNull
+	private Boolean azureConn;
+
 	private User user = new User();
 
 	public class User {
@@ -40,5 +45,13 @@ public class SecurityConfig {
 
 	public void setUser(final User user) {
 		this.user = user;
+	}
+
+	public Boolean getAzureConn() {
+		return azureConn;
+	}
+
+	public void setAzureConn(final Boolean azureConn) {
+		this.azureConn = azureConn;
 	}
 }
