@@ -553,7 +553,7 @@ jobs:
               icon_emoji: ":fire:"
           - put: teams-alert
             params:
-                title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
               text: Deployment to the Kubernetes DEV Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
         on_success:
           try:
