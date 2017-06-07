@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.fasterxml.jackson.annotation.JsonValue;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -91,6 +92,7 @@ public class Location {
     private String locationManagerId;
 
     @JsonProperty
+    @JsonUnwrapped
     private LocationStatus locationStatus;
 
     @JsonProperty
@@ -115,6 +117,7 @@ public class Location {
     private String email;
 
     @JsonProperty
+    @JsonUnwrapped
     private Address address;
 
     @JsonProperty
