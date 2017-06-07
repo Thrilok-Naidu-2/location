@@ -506,13 +506,13 @@ jobs:
           - put: slack-pipeline-alert
             params:
               silent: true
-              text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/orion/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+              text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
               username: mfs
               icon_emoji: ":facepalm:"
           - put: teams-alert
             params:
               title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-              text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/orion/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+              text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
 ## Deploy to Kube Cluster
   - name: deploy-to-kube-dev
