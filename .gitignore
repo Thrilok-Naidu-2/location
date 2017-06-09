@@ -42,3 +42,7 @@ build
 /dataextract/src/main/resources/application.yml
 /dataextract/gradle.properties
 /dataextract/locations.csv
+/stackTest/src/stackTest/resources/application.yml
+classes
+stackTest/.gradle
+stackTest/build
