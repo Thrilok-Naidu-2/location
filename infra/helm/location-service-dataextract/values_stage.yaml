@@ -1,0 +1,14 @@
+dockerImage: registry.pulp.devops.mnscorp.net/services/location-service-dataextract
+replicas: 0
+ingress:
+  name: location-service
+  domain: dev.platform.mnscorp.net
+  ssl: true
+  access_policy: 'public'
+namespace: centralservices
+pullsecret: servicesimagepullsecret
+svcPort: http
+resources:
+  requests:
+    memory: 1Gi
+    cpu: 1

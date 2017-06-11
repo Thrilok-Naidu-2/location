@@ -12,3 +12,5 @@ resources:
   requests:
     memory: 1Gi
     cpu: 1
+envparams:
+  profiles: prod
