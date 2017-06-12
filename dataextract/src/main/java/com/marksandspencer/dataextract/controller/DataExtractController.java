@@ -9,12 +9,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-
-
-/**
- * Created by b8569616_Sachin_Shetty on 20/04/2017.
- */
-
 @RestController
 public class DataExtractController {
 
