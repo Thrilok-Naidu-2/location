@@ -1,5 +1,7 @@
 include 'extractor'
 include 'webservice'
 include 'dataextract'
+include 'stackTest'
+
 // We need this for the helm deployment
 rootProject.name = 'location-service'
