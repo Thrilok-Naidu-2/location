@@ -2,6 +2,7 @@ package com.marksandspencer.location;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.github.fge.jackson.JsonLoader;
+import com.marksandspencer.location.configuration.SecurityConfig;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import io.restassured.RestAssured;
@@ -9,8 +10,10 @@ import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
@@ -21,6 +24,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
+import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.mockito.Matchers.anyList;
@@ -82,6 +86,18 @@ public class AcceptanceTest {
 
 	private final String jsonFiller = "\",\"";
 
+	@Autowired
+	private SecurityConfig securityConfig;
+
+
+	/**
+	 * Pre-test method to prepare the database for the tests.
+	 */
+	@Before
+	public void setup() {
+		final SecurityConfig.User user = securityConfig.getUser();
+		RestAssured.authentication = basic(user.getName(), user.getPassword());
+	}
 
 	@Test
 	public void shouldGetLocation() {
