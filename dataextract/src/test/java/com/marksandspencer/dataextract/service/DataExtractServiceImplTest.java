@@ -4,7 +4,7 @@ import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.configuration.Constant;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Location;
-import com.marksandspencer.dataextract.helper.CsvExtractUtility;
+import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.LocationRepository;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
@@ -47,7 +47,7 @@ public class DataExtractServiceImplTest {
 
 
     @Mock
-    private CsvExtractUtility mockCsvExtractCreationService;
+    private ExtractUtility mockCsvExtractCreationService;
 
     @Mock
     private CloudBlobService mockCloudBlobService;
