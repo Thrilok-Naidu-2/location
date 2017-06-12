@@ -771,7 +771,7 @@ jobs:
               - -r location-service-webservice-stage
               - -c location-service-webservice
               - -v values_stage.yaml
-              - -e dev
+              - -e staging
         timeout: 5m
         on_failure:
           try:
