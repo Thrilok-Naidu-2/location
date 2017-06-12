@@ -739,7 +739,7 @@ jobs:
   - name: deploy-to-kube-stage
     plan:
       - get: git-repo
-        passed: [StackTest-dev]
+        passed: [deploy-to-kube-dev]
         trigger: true
       - get: version
       - get: metadata

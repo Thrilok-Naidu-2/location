@@ -144,7 +144,7 @@ jobs:
   - name: deploy-to-kube-stage
     plan:
       - get: git-repo
-        passed: [deploy-to-kube-dev]
+        passed: [build-and-push-docker-image]
         trigger: true
       - get: version
       - get: docker-java-builder
@@ -175,7 +175,7 @@ jobs:
               - -r location-jmsbridge-stage
               - -c location-jmsbridge
               - -v values_stage.yaml
-              - -e stage
+              - -e staging
         timeout: 5m
         on_failure:
           do:
