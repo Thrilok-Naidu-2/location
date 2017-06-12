@@ -4,7 +4,7 @@ ingress:
   name: location-service
   domain: dev.platform.mnscorp.net
   ssl: true
-namespace: centralservices
+namespace: centralservices-staging
 pullsecret: servicesimagepullsecret
 svcPort: http
 resources:
