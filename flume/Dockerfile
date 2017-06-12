@@ -1,6 +1,6 @@
 FROM registry.pulp.devops.mnscorp.net/infrastructure/flume:1.7.0
 
-ADD flume-config.conf /opt/flume/flume-config.conf
+COPY config/*.conf /opt/flume/
 ADD int.bindings /opt/flume/bindings/.bindings
 ADD libs /opt/flume/lib
 
