@@ -11,3 +11,4 @@ infra/k8s/staging-kubeconfig.yaml
 infra/k8s/test-kubeconfig.yaml
 webservice/gradle.properties
 webservice/src/main/resources/application.yml
+stackTest/src/stackTest/resources/application.yml
