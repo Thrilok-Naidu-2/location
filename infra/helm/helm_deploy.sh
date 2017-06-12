@@ -82,7 +82,7 @@ export KUBECONFIG=$SCRIPT_PATH/../k8s/${tkubenv}-kubeconfig.yaml
 
 echo "Starting deployment..."
 (
-
+    helm init --upgrade
 	helm upgrade ${releaseName} --install $SCRIPT_PATH/${chart// } --values=${SCRIPT_PATH}/${chart// }/${valuesFile// } --set dockerTag=${eVersion}  --debug
 
 )
