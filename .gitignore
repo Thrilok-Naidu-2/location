@@ -46,3 +46,4 @@ build
 classes
 stackTest/.gradle
 stackTest/build
+/infra/concourse/halla/node_modules/

@@ -1,0 +1,197 @@
+resources:
+  - name: docker-java-builder
+    type: docker-image
+    source:
+      password: !<tag:yaml.org,2002:js/undefined> ''
+      repository: registry.pulp.devops.mnscorp.netbuild-infra/build-using-java-docker
+      tag: 1.0.37
+      username: admin
+  - name: git-repo
+    type: git
+    source:
+      branch: master
+      paths:
+        - flume/**
+        - pr.md
+      private_key: !<tag:yaml.org,2002:js/undefined> ''
+      uri: 'git@github.com:DigitalInnovation/location-service.git'
+  - name: slack-pipeline-alert
+    type: slack-notification
+    source:
+      url: >-
+        https://hooks.slack.com/services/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
+  - name: teams-alert
+    type: teams-notification
+    source:
+      url: >-
+        https://outlook.office.com/webhook/0a2d2b5b-b674-4c36-ac86-d52282efdc2a@bd5c6713-7399-4b31-be79-78f2d078e543/IncomingWebhook/55085f11d72b44488b1947103add5a37/b7ed8980-defd-4d20-9817-dc4cb544f3c5
+  - name: version
+    type: semver
+    source:
+      branch: version-flume
+      driver: git
+      file: version
+      initial_version: 1.0.0
+      private_key: !<tag:yaml.org,2002:js/undefined> ''
+      uri: 'git@github.com:DigitalInnovation/location-service.git'
+  - name: docker-image
+    type: docker-image
+    source:
+      password: !<tag:yaml.org,2002:js/undefined> ''
+      repository: registry.pulp.devops.mnscorp.net/services/location-flume
+      username: admin
+resource_types:
+  - name: slack-notification
+    type: docker-image
+    source:
+      repository: cfcommunity/slack-notification-resource
+      tag: v1.0.1
+  - name: teams-notification
+    type: docker-image
+    source:
+      repository: navicore/teams-notification-resource
+      tag: latest
+jobs:
+  - name: build-and-push-docker-image
+    plan:
+      - get: git-repo
+        trigger: true
+      - get: version
+      - put: version
+        params:
+          bump: patch
+      - put: docker-image
+        params:
+          build: git-repo/flume
+          tag: version/version
+        on_failure:
+          do:
+            - put: slack-pipeline-alert
+              params:
+                icon_emoji: ':loading:'
+                silent: true
+                text: >-
+                  $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job.
+                  <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click
+                  here> for details!
+                username: mf
+            - put: teams-alert
+              params:
+                text: >-
+                  $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click
+                  here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME)
+                  for details!
+                title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+  - name: deploy-to-kube-dev
+    plan:
+      - get: git-repo
+        passed:
+          - build-and-push-docker-image
+        trigger: true
+      - get: version
+      - get: docker-java-builder
+      - task: decrypt-files
+        file: git-repo/infra/concourse/decrypt-files.yml
+        params: &ref_0
+          GPG_PRIVATE_KEY: !<tag:yaml.org,2002:js/undefined> ''
+        image: docker-java-builder
+      - task: deploy-to-cluster
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              password: !<tag:yaml.org,2002:js/undefined> ''
+              repository: registry.pulp.devops.mnscorp.net/build-infra/helm-bash
+              tag: latest
+              username: admin
+          run:
+            path: bash
+            args:
+              - git-repo-prepared/infra/helm/helm_deploy.sh
+              - '-i version/number'
+              - '-r location-jmsbridge'
+              - '-c location-jmsbridge'
+              - '-v values_dev.yaml'
+              - '-e dev'
+            dir: ''
+          inputs:
+            - name: git-repo-prepared
+              path: ''
+            - name: version
+              path: ''
+        on_failure:
+          do:
+            - put: slack-pipeline-alert
+              params:
+                icon_emoji: ':loading:'
+                silent: true
+                text: >-
+                  $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job.
+                  <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click
+                  here> for details!
+                username: mf
+            - put: teams-alert
+              params:
+                text: >-
+                  $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click
+                  here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME)
+                  for details!
+                title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+        timeout: 5m
+  - name: deploy-to-kube-stage
+    plan:
+      - get: git-repo
+        passed:
+          - build-and-push-docker-image
+        trigger: true
+      - get: version
+      - get: docker-java-builder
+      - task: decrypt-files
+        file: git-repo/infra/concourse/decrypt-files.yml
+        params: *ref_0
+        image: docker-java-builder
+      - task: deploy-to-cluster
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source:
+              password: !<tag:yaml.org,2002:js/undefined> ''
+              repository: registry.pulp.devops.mnscorp.net/build-infra/helm-bash
+              tag: latest
+              username: admin
+          run:
+            path: bash
+            args:
+              - git-repo-prepared/infra/helm/helm_deploy.sh
+              - '-i version/number'
+              - '-r location-jmsbridge-stage'
+              - '-c location-jmsbridge'
+              - '-v values_stage.yaml'
+              - '-e staging'
+            dir: ''
+          inputs:
+            - name: git-repo-prepared
+              path: ''
+            - name: version
+              path: ''
+        on_failure:
+          do:
+            - put: slack-pipeline-alert
+              params:
+                icon_emoji: ':loading:'
+                silent: true
+                text: >-
+                  $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job.
+                  <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click
+                  here> for details!
+                username: mf
+            - put: teams-alert
+              params:
+                text: >-
+                  $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click
+                  here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME)
+                  for details!
+                title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+        timeout: 5m
