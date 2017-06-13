@@ -542,6 +542,7 @@ jobs:
               - -c location-service-dataextract
               - -v values_dev.yaml
               - -e dev
+              - -n centralservices
         timeout: 5m
         on_failure:
           do:
@@ -684,7 +685,7 @@ jobs:
                   JIRA_URL: {{JIRA_URL}}
                   ID_PATH: JIRA_ID.txt
 
-  - name: deploy-to-kube-test
+  - name: deploy-to-kube-stage
     plan:
       - get: git-repo
         passed: [build-and-push-docker-image]
@@ -716,10 +717,11 @@ jobs:
             args:
               - git-repo-prepared/infra/helm/helm_deploy.sh
               - -i version/number
-              - -r location-service-dataextract
+              - -r location-service-dataextract-stage
               - -c location-service-dataextract
-              - -v values_dev.yaml
-              - -e dev
+              - -v values_stage.yaml
+              - -e staging
+              - -n centralservices-staging
         timeout: 5m
         on_failure:
           try:
@@ -793,7 +795,7 @@ jobs:
   - name: test-api-test
     plan:
       - get: git-repo
-        passed: [deploy-to-kube-test]
+        passed: [deploy-to-kube-stage]
         trigger: true
 #      - get: soapui-dependencies-cache
       - get: metadata
