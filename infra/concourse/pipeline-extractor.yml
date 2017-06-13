@@ -542,6 +542,7 @@ jobs:
               - -c location-service-extractor
               - -v values_dev.yaml
               - -e dev
+              - -n centralservices
         timeout: 5m
         on_failure:
           do:
@@ -623,6 +624,7 @@ jobs:
               - -c location-service-extractor
               - -v values_stage.yaml
               - -e staging
+              - -n centralservices-staging
         timeout: 5m
         on_failure:
           do:
