@@ -2,3 +2,4 @@
 
 * trigger for redeployment on infra changes.
 * trigger for helm changes
+* trigger after changing the flume CPU size to 500m
