@@ -6,5 +6,7 @@ ADD libs /opt/flume/lib
 
 WORKDIR /opt/flume
 
+ENV JAVA_OPTS="-Xms1000m -Xmx3000m -Dcom.sun.management.jmxremote"
+
 ENTRYPOINT ["bin/flume-ng", "agent"]
 CMD ["-n", "a1", "--conf", "conf", "-conf-file", "/opt/flume/flume-config.conf", "-Dflume.root.logger=INFO,console"]
