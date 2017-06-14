@@ -8,6 +8,7 @@ infra/concourse/gpg_private.keycd
 infra/concourse/halla/config/credentials.properties
 infra/concourse/halla/config/keys/docker_remote.key
 infra/concourse/halla/config/keys/docker_support.ca
+infra/concourse/halla/config/keys/docker_support.cert
 infra/k8s/dev-kubeconfig.yaml
 infra/k8s/platform-kubeconfig.yaml
 infra/k8s/test-kubeconfig.yaml
