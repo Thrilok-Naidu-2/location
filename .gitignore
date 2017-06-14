@@ -55,4 +55,4 @@ stackTest/build
 /infra/concourse/halla/config/keys/docker_support.key
 /infra/concourse/halla/config/keys/docker_remote.key
 /infra/concourse/halla/config/credentials.properties
-/infra/concourse/halla/pipelines
+/infra/concourse/halla/yml
