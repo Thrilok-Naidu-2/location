@@ -2,3 +2,4 @@
 
 * trigger redeployment to new cluster
 * trigger redeployment to staging environment - 02
+* trigger redeployment to staging and dev environment
