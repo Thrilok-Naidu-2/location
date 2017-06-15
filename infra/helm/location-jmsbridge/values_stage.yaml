@@ -6,6 +6,6 @@ svcPort: http
 resources:
   requests:
     memory: 2Gi
-    cpu: 500m
+    cpu: 300m
 flumeconf: /opt/flume/flume-config-stage.conf
 flumejvm: -Xmx1600m
