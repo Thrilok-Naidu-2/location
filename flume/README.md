@@ -62,4 +62,4 @@ same mounted drive and we could commit directly. !
 
 #### running flume
 
-docker run  -e FLUME_CONF_FILE=flume-config-stage.conf -d stevengonsalvez/flume:2.x.0 -n a1 --conf conf -conf-file /opt/flume/flume-config-stage.conf -Xmx1600m -Dflume.root.logger=INFO,console
+docker run  -e FLUME_CONF_FILE=flume-config-stage.conf -d stevengonsalvez/flume:2.x.0 -n a1 --conf conf -conf-file /opt/flume/flume-config-stage.conf -Xmx2000m -Dflume.root.logger=TRACE,console
