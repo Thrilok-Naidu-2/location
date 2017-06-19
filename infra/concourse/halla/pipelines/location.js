@@ -15,13 +15,13 @@ pipelines[""+config.RELEASE_NAME+"-webservice"] = {
     "resources": common.commonResource(true,subSet).concat([
         {"name": "my-timer", "type": "time", "source": {"interval": "1440m"}}]),
     "resource_types": common.commonResourceTypes,
-    "jobs": common.CommonJobs(subSet).concat([common.stackTest,common.jmeter])
+    "jobs": common.CommonJobs(subSet).concat([common.jobs.stackTestJob,common.jobs.jmeterJob])
 };
 subSet = "extractor";
 pipelines[""+config.RELEASE_NAME+"-extractor"] = {
     "resources": common.commonResource(false,subSet),
     "resource_types": common.commonResourceTypes,
-    "jobs": common.CommonJobs(subSet).concat([common.stackTest])
+    "jobs": common.CommonJobs(subSet).concat([common.jobs.stackTestJob])
 };
 subSet = "dataextract";
 pipelines[""+config.RELEASE_NAME+"-dataextract"] = {

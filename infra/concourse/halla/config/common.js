@@ -118,11 +118,10 @@ module.exports = (localConfig) => {
                 jobs.testPrsJob(subSet),
                 jobs.testPrMergeJob,
                 jobs.unitAcceptTestJob(subSet),
-                jobs.intergrationTestJob(subSet),
+                jobs.integrationTestJob(subSet),
                 jobs.buildDockerJob(subSet),
                 jobs.deployKubeDevJob(subSet),
                 jobs.devAPITestJob,
-                //jobs.testAPITestJob,
                 jobs.deployStageJob(subSet),
                 jobs.stageAPITestJob
             ]

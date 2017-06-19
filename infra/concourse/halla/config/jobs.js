@@ -1,6 +1,7 @@
 /**
- * Created by c2444781 on 19/06/2017.
+ All jobs should be placed here
  */
+//TODO: Decide on refactor out common Plan items
 let config = require('./config');
 let paramsDocker = {
             "DOCKER_HOST": config.DOCKER_HOST,
@@ -14,50 +15,6 @@ let params = {"GPG_PRIVATE_KEY": config.GPG_PRIVATE_KEY};
 module.exports = (localConfig) => {
     let components = require('./component')(localConfig)
     return {
-        testAPITestJob: {
-            "name": "test-api-test",
-            "plan": [
-                {
-                    "get": "git-repo",
-                    "passed": ["deploy-to-kube-test"],
-                    "trigger": true
-                },
-                {"get": "metadata"},
-                {"get": "docker-java-builder"},
-                {
-                    "task": "decrypt-files",
-                    "file": "git-repo/infra/concourse/decrypt-files.yml",
-                    "params": params,
-                    "image": "docker-java-builder"
-                },
-                {
-                    "task": "SoapUI-test",
-                    "config": {
-                        "platform": "linux",
-                        "image_resource": {
-                            "type": "docker-image",
-                            "source": {"repository": "java", "tag": "8u111-jdk"}
-                        },
-                        "params": {"GRADLE_USER_HOME": "../git-repo-prepared/.gradle"},
-                        "run": {
-                            "path": "../gradlew",
-                            "args": ["soaptest", "-Phost=" + localConfig.RELEASE_NAME + ".testk8s.mnsdigital.io"],
-                            "dir": "git-repo-prepared/soapui"
-                        },
-                        "inputs": [{"name": "git-repo-prepared", "path": ""}]
-                    },
-                    "on_failure": {
-                        "try": {
-                            "do": components.Alert("pipeline").concat(components.AddJIRAComment("Test API on the Test Environment Failed "))
-                        }
-                    },
-                    "on_success": {
-                        "try": {
-                            "do": components.AddJIRAComment("Test environment API test successful")
-                        }
-                    }
-                }]
-        },
         stageAPITestJob: {
             "name": "stage-api-test",
             "plan": [
@@ -439,7 +396,7 @@ module.exports = (localConfig) => {
                     }]
             };
         },
-        intergrationTestJob: function(subSet) {
+        integrationTestJob: function(subSet) {
             return {
                 "name": "Integration-test",
                 "plan": [
@@ -673,5 +630,4 @@ module.exports = (localConfig) => {
             };
         },
     };
-
 }
