@@ -15,13 +15,13 @@ pipelines[""+config.RELEASE_NAME+"-webservice"] = {
     "resources": common.commonResource(true,subSet).concat([
         {"name": "my-timer", "type": "time", "source": {"interval": "1440m"}}]),
     "resource_types": common.commonResourceTypes,
-    "jobs": [common.CommonJobs(subSet),common.stackTest, common.jmeter]
+    "jobs": common.CommonJobs(subSet).concat([common.stackTest,common.jmeter])
 };
 subSet = "extractor";
 pipelines[""+config.RELEASE_NAME+"-extractor"] = {
     "resources": common.commonResource(false,subSet),
     "resource_types": common.commonResourceTypes,
-    "jobs": [common.CommonJobs(subSet) , common.stackTest]
+    "jobs": common.CommonJobs(subSet).concat([common.stackTest])
 };
 subSet = "dataextract";
 pipelines[""+config.RELEASE_NAME+"-dataextract"] = {
@@ -30,6 +30,7 @@ pipelines[""+config.RELEASE_NAME+"-dataextract"] = {
     "jobs": common.CommonJobs(subSet)
 };
 
+//TODO: NEED TO REFACTOR
 pipelines[""+config.RELEASE_NAME+"-flume"] = {
     "resources": [{
         "name": "docker-java-builder",
@@ -96,7 +97,7 @@ pipelines[""+config.RELEASE_NAME+"-flume"] = {
             "put": "docker-image",
             "params": {"build": "git-repo/flume", "tag": "version/version"},
             "on_failure": {
-                "do": common.Alert("pipeline")
+                "do": common.components.Alert("pipeline")
             }
         }]
     }, {
@@ -136,7 +137,7 @@ pipelines[""+config.RELEASE_NAME+"-flume"] = {
                 "inputs": [{"name": "git-repo-prepared", "path": ""}, {"name": "version", "path": ""}]
             },
             "on_failure": {
-                "do": common.Alert("pipeline")
+                "do": common.components.Alert("pipeline")
             },
             "timeout": "5m"
         }]
@@ -177,7 +178,7 @@ pipelines[""+config.RELEASE_NAME+"-flume"] = {
                 "inputs": [{"name": "git-repo-prepared", "path": ""}, {"name": "version", "path": ""}]
             },
             "on_failure": {
-                "do": common.Alert("pipeline")
+                "do": common.components.Alert("pipeline")
             },
             "timeout": "5m"
         }]
