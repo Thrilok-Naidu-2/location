@@ -26,4 +26,4 @@ if(matching_pipeline === 'all') {
     create_yaml_for_pipeline(matching_pipeline);
 
 }
-console.log("DONE!")
+console.log("DONE!");

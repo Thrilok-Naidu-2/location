@@ -471,7 +471,7 @@ module.exports = (localConfig) => {
                                 "username": "admin"
                             }
                         },
-                        "params": config.paramsDocker,
+                        "params": paramsDocker,
                         "run": {
                             "path": "bash",
                             "args": ["-ec", "./gradlew -PprojVersion=$(cat ../../version/number) dockerPushImage\n"],

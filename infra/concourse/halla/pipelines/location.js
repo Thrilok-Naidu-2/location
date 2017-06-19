@@ -14,19 +14,19 @@ let subSet = "webservice";
 pipelines[""+config.RELEASE_NAME+"-webservice"] = {
     "resources": common.commonResource(true,subSet).concat([
         {"name": "my-timer", "type": "time", "source": {"interval": "1440m"}}]),
-    "resource_types": common.config.commonResourceTypes,
+    "resource_types": common.commonResourceTypes,
     "jobs": [common.CommonJobs(subSet),common.stackTest, common.jmeter]
 };
 subSet = "extractor";
 pipelines[""+config.RELEASE_NAME+"-extractor"] = {
     "resources": common.commonResource(false,subSet),
-    "resource_types": common.config.commonResourceTypes,
+    "resource_types": common.commonResourceTypes,
     "jobs": [common.CommonJobs(subSet) , common.stackTest]
 };
 subSet = "dataextract";
 pipelines[""+config.RELEASE_NAME+"-dataextract"] = {
     "resources":common.commonResource(false,subSet),
-    "resource_types": common.config.commonResourceTypes,
+    "resource_types": common.commonResourceTypes,
     "jobs": common.CommonJobs(subSet)
 };
 
