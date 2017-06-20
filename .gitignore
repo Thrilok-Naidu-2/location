@@ -47,3 +47,13 @@ build
 classes
 stackTest/.gradle
 stackTest/build
+/infra/concourse/halla/node_modules/
+/infra/concourse/halla/config/keys/gpg.key
+/infra/concourse/halla/config/keys/reports.key
+/infra/concourse/halla/config/keys/git.key
+/infra/concourse/halla/config/keys/docker_support.ca
+/infra/concourse/halla/config/keys/docker_support.cert
+/infra/concourse/halla/config/keys/docker_support.key
+/infra/concourse/halla/config/keys/docker_remote.key
+/infra/concourse/halla/config/credentials.properties
+/infra/concourse/halla/yml

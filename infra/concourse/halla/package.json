@@ -1,0 +1,12 @@
+{
+  "name": "Mainframe-services-pipelines",
+  "version": "1.0.0",
+  "description": "Contains the MS build pipelines",
+  "scripts": {
+    "start": "node generate-pipelines.js"
+  },
+  "dependencies": {
+    "halla": "1.0.1",
+    "node-blackbox": "^1.0.0"
+  }
+}
