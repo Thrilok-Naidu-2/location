@@ -5,19 +5,26 @@ import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.Address;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
+import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import java.time.LocalDateTime;
 
 @Component
 public class I005Parser {
 
+    Location location;
+
+    private final LocalDateTimeConverter localDateTimeConverter = new LocalDateTimeConverter();
+
+
     public List<Location> parse(final SiteCdf siteCdf) {
         final List<Location> locationList = new ArrayList<Location>();
         validatePayloadExists(siteCdf);
+
         if (siteCdf.getPayload() != null && siteCdf.getPayload().getSite() != null) {
             for (SiteCdf.Site site : siteCdf.getPayload().getSite()) {
                 validateSiteIdsExists(site);
@@ -43,11 +50,21 @@ public class I005Parser {
                 location.setCurrencyCode(
                         site.getPos() != null && site.getPos().getPosCurrency() != null
                                 ? site.getPos().getPosCurrency() : null);
-
+                location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
                 locationList.add(location);
             }
         }
         return locationList;
+    }
+
+    private LocalDateTime retrieveLastUpdatedTimestamp(final SiteCdf.Header header) {
+        if (header != null) {
+            final String createdAt = header.getCreatedAt();
+            if (createdAt != null) {
+                return (LocalDateTime) localDateTimeConverter.fromString(createdAt);
+            }
+        }
+        return null;
     }
 
     private String retrieveLocationId(final SiteCdf.Site site) {

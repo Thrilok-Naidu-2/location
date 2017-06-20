@@ -40,7 +40,7 @@ public class LocationExtractor {
         for (Location location : locationList) {
             final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
             if (existingLocation != null) {
-                locationUpdateHandler.processMessage(location, existingLocation);
+                locationUpdateHandler.processMessageIfMoreRecentThanExisting(location, existingLocation);
             } else {
                 locationRepository.save(location);
             }

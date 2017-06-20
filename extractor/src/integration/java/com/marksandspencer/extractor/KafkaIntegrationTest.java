@@ -56,6 +56,10 @@ public class KafkaIntegrationTest {
 
     private final String multipleLocationsFileName = "sample-multiple-locations.xml";
 
+    private final String outdatedLocationFileName = "sample-location-outdated.xml";
+
+    private final String duplicateLocationFileName = "sample-location-duplicate.xml";
+
     private final SiteCdf siteCdf = (SiteCdf) FileUtils.convertXmlFileToObject(locationFileName, SiteCdf.class);
 
     private final SiteCdf multiSiteCdf = (SiteCdf) FileUtils.convertXmlFileToObject(multipleLocationsFileName, SiteCdf.class);
@@ -65,6 +69,10 @@ public class KafkaIntegrationTest {
     private final String updatedLocationMessage = FileUtils.readFile(updatedLocationFileName);
 
     private final String multipleLocationsMessage = FileUtils.readFile(multipleLocationsFileName);
+
+    private final String outdatedLocationMessage = FileUtils.readFile(outdatedLocationFileName);
+
+    private final String duplicateLocationMessage = FileUtils.readFile(duplicateLocationFileName);
 
     private static KafkaTemplate<Location, String> template;
 
@@ -94,24 +102,17 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void addKafkaMessageSuccess() throws Exception {
-        putMessageOnKafka(topic, locationMessage);
-        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(400);
+    public void shouldAddLocationFromKafkaMessage() throws Exception {
+        putBaseMessageOnKafka();
         assertThat(findByLocationId(locationId)).isNotNull();
     }
 
     @Test
-    public void updateKafkaMessageSuccess() throws Exception {
-        putMessageOnKafka(topic, locationMessage);
-        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        listener.resetLatch();
-        Thread.sleep(300);
+    public void shouldUpdateLocationFromKafkaMessage() throws Exception {
+        putBaseMessageOnKafka();
 
         final Location existingLocation = findByLocationId(locationId);
         putMessageOnKafka(topic, updatedLocationMessage);
-        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(400);
         final Location addedLocation = findByLocationId(locationId);
         assertThat(addedLocation).isNotNull();
         assertThat(addedLocation.getLocationName()).isNotEqualTo(existingLocation.getLocationName());
@@ -120,20 +121,37 @@ public class KafkaIntegrationTest {
     @Test
     public void putMultipleSitesOnKafkaSuccess() throws Exception {
         putMessageOnKafka(topic, multipleLocationsMessage);
-        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         listener.resetLatch();
-        Thread.sleep(600);
 
         final Location locationOne = findByLocationId(locationIdOne);
         final Location locationTwo = findByLocationId(locationIdTwo);
         final Location locationThree = findByLocationId(locationIdThree);
 
-        assertThat( locationOne).isNotNull();
+        assertThat(locationOne).isNotNull();
         assertThat(locationTwo).isNotNull();
         assertThat(locationThree).isNotNull();
 
 //        assertThat(locationOne.getLocationName())
+    }
 
+    @Test
+    public void shouldNotUpdateOutdatedLocationFromKafkaMessage() throws Exception {
+        putBaseMessageOnKafka();
+        final Location existingLocation = findByLocationId(locationId);
+        putMessageOnKafka(topic, outdatedLocationMessage);
+        final Location addedLocation = findByLocationId(locationId);
+        assertThat(addedLocation).isNotNull();
+        assertThat(addedLocation.getLocationName()).isEqualTo(existingLocation.getLocationName());
+    }
+
+    @Test
+    public void shouldNotUpdateDuplicateLocationFromKafkaMessage() throws Exception {
+        putBaseMessageOnKafka();
+        final Location existingLocation = findByLocationId(locationId);
+        putMessageOnKafka(topic, duplicateLocationMessage);
+        final Location addedLocation = findByLocationId(locationId);
+        assertThat(addedLocation).isNotNull();
+        assertThat(addedLocation.getLocationName()).isEqualTo(existingLocation.getLocationName());
     }
 
     @After
@@ -154,6 +172,11 @@ public class KafkaIntegrationTest {
         Thread.sleep(10000);
     }
 
+    private void putBaseMessageOnKafka() throws Exception {
+        putMessageOnKafka(topic, locationMessage);
+        listener.resetLatch();
+    }
+
     private Location findByLocationId(final String locationId) {
         return locationRepository.findByLocationId(locationId);
     }
@@ -161,6 +184,8 @@ public class KafkaIntegrationTest {
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
         Thread.sleep(5000);
         template.send(topic, message);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(400);
     }
 
     private String retrieveLocationId(final SiteCdf.Site site) {

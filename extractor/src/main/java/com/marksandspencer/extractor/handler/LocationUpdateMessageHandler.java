@@ -46,8 +46,13 @@ public class LocationUpdateMessageHandler {
     @Value("${kafka.handler.baseProductUrl}")
     private String baseUrl;
 
+    public void processMessageIfMoreRecentThanExisting(final Location location, final Location existingLocation) {
+        if (location.isMoreRecentThanLocation(existingLocation)) {
+            processMessage(location, existingLocation);
+        }
+    }
 
-    public void processMessage(final Location location, final Location existingLocation) {
+    private void processMessage(final Location location, final Location existingLocation) {
         locationRepository.save(location);
         final LocationUpdateEvent event = buildUpdateEvent(location, existingLocation);
         if (event.getEventMetaData() != null
@@ -105,7 +110,6 @@ public class LocationUpdateMessageHandler {
 
     private String generateEventHash(final Map changedAttributes) {
         return Integer.toHexString(changedAttributes.hashCode() % Integer.MAX_VALUE);
-
     }
 
     private Diff findDelta(final Location location, final Location existingLocation) {
@@ -114,13 +118,10 @@ public class LocationUpdateMessageHandler {
         return diff;
     }
 
-
-
     private String generateUri(final Location location) {
         final String apiKey = baseUrl + pathToResource + version + location.getLocationId();
         return apiKey;
     }
-
 
     public LocationRepository getLocationRepository() {
         return locationRepository;

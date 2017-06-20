@@ -5,6 +5,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.time.LocalDateTime;
 
 @Document(collection = "Location")
 public class Location {
@@ -47,6 +48,7 @@ public class Location {
 
     private Location.LocationCategory locationCategory;
 
+    private LocalDateTime lastUpdatedTimestamp;
 
     public String getLocationId() {
         return locationId;
@@ -198,6 +200,19 @@ public class Location {
         this.locationProfile = locationProfile;
     }
 
+    public LocalDateTime getLastUpdatedTimestamp() {
+        return lastUpdatedTimestamp;
+    }
+
+    public void setLastUpdatedTimestamp(final LocalDateTime lastUpdatedTimestamp) {
+        this.lastUpdatedTimestamp = lastUpdatedTimestamp;
+    }
+
+    public boolean isMoreRecentThanLocation(final Location location) {
+        return lastUpdatedTimestamp.isAfter(location.getLastUpdatedTimestamp());
+    }
+
+
     @Override
     public String toString() {
         return "Location{"
@@ -251,6 +266,8 @@ public class Location {
                 + address
                 + ", locationProfile="
                 + locationProfile
+                + ", lastUpdatedTimestamp="
+                + lastUpdatedTimestamp
                 + '}';
     }
 
