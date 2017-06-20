@@ -18,7 +18,7 @@ module.exports = {
      DOCKER_REGISTRY_URL : "registry.pulp.devops.mnscorp.net",
      DOCKER_REGISTRY_USERNAME : "admin",
      DOCKER_HOST : "tcp://concourse-docker-support.ci.apis.devops.mnscorp.net:2376",
-     CONCOURSE_JAVA_DOCKER_IMAGE_NAME : "build-infra/build-using-java-docker",
+     CONCOURSE_JAVA_DOCKER_IMAGE_NAME : "/build-infra/build-using-java-docker",
      JIRA_PWD : blackbox.loadEncryptedProperty(credfile, "JIRA_PWD"),
      JIRA_URL : "https://jira.devops.mnscorp.net/rest/api/2/issue",
      JIRA_USER : "atf.bdd",
