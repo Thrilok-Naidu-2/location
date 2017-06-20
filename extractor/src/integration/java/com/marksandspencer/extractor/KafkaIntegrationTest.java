@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -167,11 +166,6 @@ public class KafkaIntegrationTest {
         }
     }
 
-    @AfterClass
-    public static void tearDownAfterClass() throws Exception {
-        Thread.sleep(10000);
-    }
-
     private void putBaseMessageOnKafka() throws Exception {
         putMessageOnKafka(topic, locationMessage);
         listener.resetLatch();
@@ -182,10 +176,8 @@ public class KafkaIntegrationTest {
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
-        Thread.sleep(5000);
         template.send(topic, message);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(400);
     }
 
     private String retrieveLocationId(final SiteCdf.Site site) {
