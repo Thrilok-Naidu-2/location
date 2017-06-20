@@ -20,9 +20,9 @@ public class I005Parser {
 
     private final LocalDateTimeConverter localDateTimeConverter = new LocalDateTimeConverter();
 
-
     public List<Location> parse(final SiteCdf siteCdf) {
         final List<Location> locationList = new ArrayList<Location>();
+        validateMessage(siteCdf);
         validatePayloadExists(siteCdf);
 
         if (siteCdf.getPayload() != null && siteCdf.getPayload().getSite() != null) {
@@ -157,6 +157,17 @@ public class I005Parser {
             return address;
         }
         return  null;
+    }
+
+    private void validateMessage(final SiteCdf siteCdf) {
+        validateHeaderExists(siteCdf);
+        validatePayloadExists(siteCdf);
+    }
+
+    private void validateHeaderExists(final SiteCdf siteCdf) {
+        if (siteCdf.getHeader() == null) {
+            throw new RuntimeException("Header is null for I005 message.");
+        }
     }
 
     private void validatePayloadExists(final SiteCdf siteCdf) {

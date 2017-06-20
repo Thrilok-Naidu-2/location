@@ -209,7 +209,8 @@ public class Location {
     }
 
     public boolean isMoreRecentThanLocation(final Location location) {
-        return lastUpdatedTimestamp.isAfter(location.getLastUpdatedTimestamp());
+        LocalDateTime locationLastUpdatedTimestamp = location.getLastUpdatedTimestamp();
+        return locationLastUpdatedTimestamp == null || lastUpdatedTimestamp.isAfter(location.getLastUpdatedTimestamp());
     }
 
 
