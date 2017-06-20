@@ -21,8 +21,15 @@ import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -49,40 +56,24 @@ public class KafkaIntegrationTest {
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
-    private final String locationFileName = "sample-location.xml";
+    private final static String FILE_NAME_SINGLE_LOCATION = "sample-location.xml";
 
-    private final String updatedLocationFileName = "sample-location-updated.xml";
+    private final static String FILE_NAME_SINGLE_LOCATION_UPDATED = "sample-location-updated.xml";
 
-    private final String multipleLocationsFileName = "sample-multiple-locations.xml";
+    private final static String FILE_NAME_SINGLE_LOCATION_OUTDATED = "sample-location-outdated.xml";
 
-    private final String outdatedLocationFileName = "sample-location-outdated.xml";
+    private final static String FILE_NAME_SINGLE_LOCATION_DUPLICATE_TIMESTAMP = "sample-location-duplicate.xml";
 
-    private final String duplicateLocationFileName = "sample-location-duplicate.xml";
+    private final static String FILE_NAME_MULTIPLE_LOCATIONS = "sample-multiple-locations.xml";
 
-    private final SiteCdf siteCdf = (SiteCdf) FileUtils.convertXmlFileToObject(locationFileName, SiteCdf.class);
+    private final static String[] FILE_NAMES = { FILE_NAME_SINGLE_LOCATION, FILE_NAME_SINGLE_LOCATION_UPDATED, FILE_NAME_SINGLE_LOCATION_OUTDATED,
+            FILE_NAME_SINGLE_LOCATION_DUPLICATE_TIMESTAMP, FILE_NAME_MULTIPLE_LOCATIONS };
 
-    private final SiteCdf multiSiteCdf = (SiteCdf) FileUtils.convertXmlFileToObject(multipleLocationsFileName, SiteCdf.class);
-
-    private final String locationMessage = FileUtils.readFile(locationFileName);
-
-    private final String updatedLocationMessage = FileUtils.readFile(updatedLocationFileName);
-
-    private final String multipleLocationsMessage = FileUtils.readFile(multipleLocationsFileName);
-
-    private final String outdatedLocationMessage = FileUtils.readFile(outdatedLocationFileName);
-
-    private final String duplicateLocationMessage = FileUtils.readFile(duplicateLocationFileName);
+    private final static HashMap<String, LocationMessage> FILE_CONTENTS = new HashMap<>();
 
     private static KafkaTemplate<Location, String> template;
 
-    private static String locationId;
-
-    // These locationIds are for the multiple sites xml
-    private static String locationIdOne;
-
-    private static String locationIdTwo;
-
-    private static String locationIdThree;
+    private final List<LocationMessage> messages = new ArrayList<>();
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -94,101 +85,138 @@ public class KafkaIntegrationTest {
 
     @Before
     public void before() {
-        locationId = retrieveLocationId(siteCdf.getPayload().getSite().get(0));
-        locationIdOne = retrieveLocationId(multiSiteCdf.getPayload().getSite().get(0));
-        locationIdTwo = retrieveLocationId(multiSiteCdf.getPayload().getSite().get(1));
-        locationIdThree = retrieveLocationId(multiSiteCdf.getPayload().getSite().get(2));
+        for (final String fileName : FILE_NAMES) {
+            final String message = FileUtils.readFile(fileName);
+            final SiteCdf siteCdf = getSiteCdfFromMessage(message);
+            final List<String> locationIds = siteCdf.getPayload().getSite().stream().map(site -> retrieveLocationId(site)).collect(Collectors.toList());
+            final LocationMessage locationMessage = new LocationMessage(locationIds, message);
+            FILE_CONTENTS.put(fileName, locationMessage);
+        }
+    }
+
+    private SiteCdf getSiteCdfFromMessage(final String message) {
+        return (SiteCdf) FileUtils.convertXmlStringToObject(message, SiteCdf.class);
     }
 
     @Test
     public void shouldAddLocationFromKafkaMessage() throws Exception {
-        putBaseMessageOnKafka();
-        assertThat(findByLocationId(locationId)).isNotNull();
+        addMessage(FILE_CONTENTS.get(FILE_NAME_SINGLE_LOCATION));
+        assertProcessedMessagesIsUpdate();
     }
 
     @Test
     public void shouldUpdateLocationFromKafkaMessage() throws Exception {
-        putBaseMessageOnKafka();
+        addMessage(FILE_CONTENTS.get(FILE_NAME_SINGLE_LOCATION));
+        addMessage(FILE_CONTENTS.get(FILE_NAME_SINGLE_LOCATION_UPDATED));
 
-        final Location existingLocation = findByLocationId(locationId);
-        putMessageOnKafka(topic, updatedLocationMessage);
-        final Location addedLocation = findByLocationId(locationId);
-        assertThat(addedLocation).isNotNull();
-        assertThat(addedLocation.getLocationName()).isNotEqualTo(existingLocation.getLocationName());
+        assertProcessedMessagesIsUpdate();
     }
 
     @Test
     public void putMultipleSitesOnKafkaSuccess() throws Exception {
-        putMessageOnKafka(topic, multipleLocationsMessage);
-        listener.resetLatch();
+        addMessage(FILE_CONTENTS.get(FILE_NAME_MULTIPLE_LOCATIONS));
 
-        final Location locationOne = findByLocationId(locationIdOne);
-        final Location locationTwo = findByLocationId(locationIdTwo);
-        final Location locationThree = findByLocationId(locationIdThree);
-
-        assertThat(locationOne).isNotNull();
-        assertThat(locationTwo).isNotNull();
-        assertThat(locationThree).isNotNull();
-
-//        assertThat(locationOne.getLocationName())
+        assertProcessedMessagesIsUpdate();
     }
 
     @Test
     public void shouldNotUpdateOutdatedLocationFromKafkaMessage() throws Exception {
-        putBaseMessageOnKafka();
-        final Location existingLocation = findByLocationId(locationId);
-        putMessageOnKafka(topic, outdatedLocationMessage);
-        final Location addedLocation = findByLocationId(locationId);
-        assertThat(addedLocation).isNotNull();
-        assertThat(addedLocation.getLocationName()).isEqualTo(existingLocation.getLocationName());
+        addMessage(FILE_CONTENTS.get(FILE_NAME_SINGLE_LOCATION));
+        addMessage(FILE_CONTENTS.get(FILE_NAME_SINGLE_LOCATION_OUTDATED));
+
+        assertProcessedMessagesDoNotUpdate();
     }
 
     @Test
     public void shouldNotUpdateDuplicateLocationFromKafkaMessage() throws Exception {
-        putBaseMessageOnKafka();
-        final Location existingLocation = findByLocationId(locationId);
-        putMessageOnKafka(topic, duplicateLocationMessage);
-        final Location addedLocation = findByLocationId(locationId);
-        assertThat(addedLocation).isNotNull();
-        assertThat(addedLocation.getLocationName()).isEqualTo(existingLocation.getLocationName());
+        addMessage(FILE_CONTENTS.get(FILE_NAME_SINGLE_LOCATION));
+        addMessage(FILE_CONTENTS.get(FILE_NAME_SINGLE_LOCATION_DUPLICATE_TIMESTAMP));
+
+        assertProcessedMessagesDoNotUpdate();
     }
 
     @After
     public void tearDown() {
         listener.resetLatch();
-        try {
-            locationRepository.delete(findByLocationId(locationId));
-            locationRepository.delete(findByLocationId(locationIdOne));
-            locationRepository.delete(findByLocationId(locationIdTwo));
-            locationRepository.delete(findByLocationId(locationIdThree));
-        } catch (IllegalArgumentException ex) {
-            System.out.println("location not exist");
+        Set<String> ids = new HashSet<>();
+        for (LocationMessage message : messages) {
+            ids.addAll(message.getLocationIds());
+        }
+        for (String id : ids) {
+            locationRepository.delete(findByLocationId(id));
         }
     }
 
-    private void putBaseMessageOnKafka() throws Exception {
-        putMessageOnKafka(topic, locationMessage);
-        listener.resetLatch();
+
+    private List<Location> processMessagesIntoLocations() throws InterruptedException {
+        final List<Location> locations = new ArrayList<>();
+        for (final LocationMessage message : messages) {
+            putMessageOnKafka(message.getMessage());
+            locations.addAll(message.getLocationIds().stream().map(locationId -> findByLocationId(locationId)).collect(Collectors.toList()));
+        }
+        return locations;
+    }
+
+    private void assertProcessedMessagesIsUpdate() throws InterruptedException {
+        final List<Location> locations = processMessagesIntoLocations();
+        final Set<String> uniqueLocationNames = getUniqueLocationNames(locations);
+        assertThat(uniqueLocationNames.size()).isEqualTo(locations.size());
+    }
+
+    private void assertProcessedMessagesDoNotUpdate() throws InterruptedException {
+        final List<Location> locations = processMessagesIntoLocations();
+        final Set<String> uniqueLocationNames = getUniqueLocationNames(locations);
+        assertThat(uniqueLocationNames.size()).isEqualTo(1);
+    }
+
+    private Set<String> getUniqueLocationNames(final List<Location> locations) {
+        return locations.stream().map(location -> location.getLocationName()).collect(Collectors.toSet());
     }
 
     private Location findByLocationId(final String locationId) {
         return locationRepository.findByLocationId(locationId);
     }
 
-    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+    private void addMessage(final LocationMessage message) throws Exception {
+        messages.add(message);
+    }
+
+    private void putMessageOnKafka(final String message) throws InterruptedException {
         template.send(topic, message);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        listener.resetLatch();
     }
 
     private String retrieveLocationId(final SiteCdf.Site site) {
-//        final SiteCdf.Site site = siteCdf.getPayload().getSite().get(0);
-        final String intlLocNo2 = site.getIntLocNo2();
-        final String intlLocNo1 = site.getIntlLocNo1();
-        final String intLocNoInd = site.getIntLocNoInd();
-        if (intlLocNo1 != null && intlLocNo2 != null && intLocNoInd != null) {
-            return intlLocNo1 + intlLocNo2 + intLocNoInd;
-        } else {
-            return "";
+        return concatenateStrings(site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
+    }
+
+    private String concatenateStrings(String... strings) {
+        return streamHasNullElements(Stream.of(strings)) ? "" : Stream.of(strings).collect(Collectors.joining());
+    }
+
+    private boolean streamHasNullElements(Stream<?> stream) {
+        return stream.anyMatch(element -> element == null);
+    }
+
+    private class LocationMessage {
+
+        private final List<String> locationIds;
+
+        private final String message;
+
+        public LocationMessage(final List<String> locationIds, final String message) {
+            this.locationIds = locationIds;
+            this.message = message;
         }
+
+        public List<String> getLocationIds() {
+            return locationIds;
+        }
+
+        public String getMessage() {
+            return message;
+        }
+
     }
 }
