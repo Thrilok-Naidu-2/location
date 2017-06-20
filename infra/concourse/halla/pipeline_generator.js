@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('fs');
 const halla = require('halla');
-const pipeline_definitions = require('./pipeline_definitions');
+const pipeline_definitions = require("./pipelines");
 
 let matching_pipeline = process.argv[2];
 
