@@ -29,7 +29,7 @@ If you want to see what Helm is going to deploy, before committing to actually a
 
 ###### To run a deployment to a specific environment
 
-`helm upgrade location-service-dataextract --install ./infra/helm/location-service-dataextract --values=./infra/helm/location-service-dataextract/values_dev.yaml --set dockerTag=2.0.48 --debug`
+`helm upgrade location-service-dataextract --install ./infra/helm/location-service-dataextract --values=./infra/helm/location-service-dataextract/values_dev.yaml --set dockerTag=2.0.48 --debug --tiller-namespace centralservices-staging`
 
 
 ###### To delete and purge

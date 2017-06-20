@@ -15,6 +15,7 @@ infra/concourse/halla/config/keys/gpg.key
 infra/concourse/halla/config/keys/reports.key
 infra/k8s/dev-kubeconfig.yaml
 infra/k8s/platform-kubeconfig.yaml
+infra/k8s/staging-kubeconfig.yaml
 infra/k8s/test-kubeconfig.yaml
 stackTest/src/stackTest/resources/application.yml
 webservice/gradle.properties

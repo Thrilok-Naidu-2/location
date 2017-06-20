@@ -42,6 +42,7 @@ build
 /dataextract/src/main/resources/application.yml
 /dataextract/gradle.properties
 /dataextract/locations.csv
+/infra/k8s/staging-kubeconfig.yaml
 /stackTest/src/stackTest/resources/application.yml
 classes
 stackTest/.gradle

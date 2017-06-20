@@ -19,7 +19,7 @@ If you want to see what Helm is going to deploy, before committing to actually a
 
 >For Test
 
-`export KUBECONFIG=./infra/k8s/test-kubeconfig.yaml;kubectl config set-context test --namespace=mf-services-test`
+`export KUBECONFIG=./infra/k8s/staging-kubeconfig.yaml;kubectl config set-context stage --namespace=centralservices-staging`
 
 >For Dev
 
@@ -29,12 +29,12 @@ If you want to see what Helm is going to deploy, before committing to actually a
 
 ###### To run a deployment to a specific environment
 
-`helm upgrade location-jmsbridge --install ./infra/helm/location-jmsbridge --values=./infra/helm/location-jmsbridge/values_dev.yaml --set dockerTag=0.0.1 --debug`
+    `helm upgrade location-jmsbridge --install ./infra/helm/location-jmsbridge --values=./infra/helm/location-jmsbridge/values_dev.yaml --set dockerTag=1.0.11 --debug --tiller-namespace centralservices-staging`
 
 
 ###### To delete and purge
 
-`helm delete location-jmsbridge purge`
+`helm delete location-jmsbridge purge --tiller-namespace centralservices-staging`
 
 
 ### To run the deploy script. 

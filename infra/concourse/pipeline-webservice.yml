@@ -553,6 +553,7 @@ jobs:
               - -c location-service-webservice
               - -v values_dev.yaml
               - -e dev
+              - -n centralservices
         timeout: 5m
         on_failure:
           do:
@@ -625,7 +626,7 @@ jobs:
             path: ../gradlew
             args:
               - soaptest
-              - -Phost=location-service.devk8s.mnsdigital.io
+              - -Phost=location-service.dev.platform.mnscorp.net
         on_failure:
           try:
             do:
@@ -736,10 +737,10 @@ jobs:
               text: StackTest Failed post the deploy - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
 
-  - name: deploy-to-kube-test
+  - name: deploy-to-kube-stage
     plan:
       - get: git-repo
-        passed: [build-and-push-docker-image]
+        passed: [deploy-to-kube-dev]
         trigger: true
       - get: version
       - get: metadata
@@ -768,10 +769,11 @@ jobs:
             args:
               - git-repo-prepared/infra/helm/helm_deploy.sh
               - -i version/number
-              - -r location-service-webservice
+              - -r location-service-webservice-stage
               - -c location-service-webservice
-              - -v values_dev.yaml
-              - -e dev
+              - -v values_stage.yaml
+              - -e staging
+              - -n centralservices-staging
         timeout: 5m
         on_failure:
           try:
@@ -779,13 +781,13 @@ jobs:
             - put: slack-pipeline-alert
               params:
                 silent: true
-                text: Deployment to the Kubernetes Test Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+                text: Deployment to the Kubernetes stage Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
                 username: mfs
                 icon_emoji: ":fire:"
             - put: teams-alert
               params:
                 title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-                text: Deployment to the Kubernetes Test Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
+                text: Deployment to the Kubernetes Stage Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
             - task: add-jira-comment
               config:
                 platform: linux
@@ -806,7 +808,7 @@ jobs:
                   args:
                     - -c
                     - |
-                      sh scripts/jira-add-comment.sh "Deployment to the Kubernetes Test Cluster Failed - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+                      sh scripts/jira-add-comment.sh "Deployment to the Kubernetes Stage Cluster Failed - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
                 params:
                   JIRA_USER: {{JIRA_USER}}
                   JIRA_PWD: {{JIRA_PWD}}
@@ -842,10 +844,10 @@ jobs:
                   JIRA_URL: {{JIRA_URL}}
                   ID_PATH: JIRA_ID.txt
 
-  - name: test-api-test
+  - name: stage-api-test
     plan:
       - get: git-repo
-        passed: [deploy-to-kube-test]
+        passed: [deploy-to-kube-stage]
         trigger: true
 #      - get: soapui-dependencies-cache
       - get: metadata
@@ -871,7 +873,7 @@ jobs:
             path: ../gradlew
             args:
               - soaptest
-              - -Phost=location-service.testk8s.mnsdigital.io
+              - -Phost=location-service-stage.dev.platform.mnscorp.net
         on_failure:
           try:
             do:
