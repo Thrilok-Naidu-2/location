@@ -4,18 +4,19 @@
 let config = require('./config');
 module.exports = (localConfig) => {
     let Alert = function (type) {
+    const message = "Job $BUILD_JOB_NAME Failed on pipeline $BUILD_PIPELINE_NAME."
         return [{
             "put": "slack-" + type + "-alert",
             "params": {
                 "icon_emoji": ":loading:",
                 "silent": true,
-                "text": "$BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!",
+                "text": message +" <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!",
                 "username": "mf"
             }
         }, {
-            "put": "teams-alert",
+            "put": "teams-"+ type +"-alert",
             "params": {
-                "text": "$BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!",
+                "text": message+" [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!",
                 "title": "$BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL"
             }
         }];

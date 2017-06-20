@@ -84,9 +84,13 @@ module.exports = (localConfig) => {
                     "type": "slack-notification",
                     "source": {"url": "https://hooks.slack.com/services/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"}
                 }, {
-                    "name": "teams-alert",
+                    "name": "teams-dev-alert",
                     "type": "teams-notification",
-                    "source": {"url": "https://outlook.office.com/webhook/0a2d2b5b-b674-4c36-ac86-d52282efdc2a@bd5c6713-7399-4b31-be79-78f2d078e543/IncomingWebhook/55085f11d72b44488b1947103add5a37/b7ed8980-defd-4d20-9817-dc4cb544f3c5"}
+                    "source": {"url": "https://outlook.office.com/webhook/0a2d2b5b-b674-4c36-ac86-d52282efdc2a@bd5c6713-7399-4b31-be79-78f2d078e543/IncomingWebhook/a0aa4e4ecfdf44fcb51e886ed800b964/05909f7d-f749-4bd9-bc13-b0cc3537d0d7"}
+                }, {
+                    "name": "teams-pipeline-alert",
+                    "type": "teams-notification",
+                    "source": {"url": "https://outlook.office.com/webhook/0a2d2b5b-b674-4c36-ac86-d52282efdc2a@bd5c6713-7399-4b31-be79-78f2d078e543/IncomingWebhook/3c17406d204c406ea1a252546a8d495e/05909f7d-f749-4bd9-bc13-b0cc3537d0d7"}
                 }, {
                     "name": "version",
                     "type": "semver",
@@ -109,6 +113,10 @@ module.exports = (localConfig) => {
                     "name": "slack-perfops-alert",
                     "type": "slack-notification",
                     "source": {"url": "https://hooks.slack.com/services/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"}
+                }, {
+                    "name": "teams-perfops-alert",
+                    "type": "teams-notification",
+                    "source": {"url": "https://outlook.office.com/webhook/0a2d2b5b-b674-4c36-ac86-d52282efdc2a@bd5c6713-7399-4b31-be79-78f2d078e543/IncomingWebhook/0f1acff5f241477f81b2c856d9c1b0a4/05909f7d-f749-4bd9-bc13-b0cc3537d0d7"}
                 }]);
             }
             return common;
