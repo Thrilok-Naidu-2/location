@@ -62,7 +62,7 @@ public class LocationController {
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = {"application/json"})
 	public ResponseEntity<LocationListingListWrapper> getAllLocations(final Pageable pageable) {
         return new ResponseEntity<>(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.getLocationListing(pageable)), HttpStatus.OK);
 	}
