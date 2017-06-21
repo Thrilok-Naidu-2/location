@@ -23,7 +23,6 @@ public class I005Parser {
     public List<Location> parse(final SiteCdf siteCdf) {
         final List<Location> locationList = new ArrayList<Location>();
         validateMessage(siteCdf);
-        validatePayloadExists(siteCdf);
 
         if (siteCdf.getPayload() != null && siteCdf.getPayload().getSite() != null) {
             for (SiteCdf.Site site : siteCdf.getPayload().getSite()) {

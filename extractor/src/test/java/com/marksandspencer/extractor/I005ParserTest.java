@@ -57,7 +57,7 @@ public class I005ParserTest {
     }
 
     @Test(expected = RuntimeException.class)
-    public void shouldThroughExceptionWhenHeaderIsMissing() {
+    public void shouldThrowExceptionWhenHeaderIsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.setHeader(null);
         parser.parse(siteCdf);
