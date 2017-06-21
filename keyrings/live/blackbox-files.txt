@@ -4,7 +4,7 @@ extractor/gradle.properties
 extractor/src/main/resources/application.yml
 infra/concourse/credentials.yml
 infra/concourse/gpg-public.key
-infra/concourse/gpg_private.keycd
+infra/concourse/gpg_private.key
 infra/concourse/halla/config/credentials.properties
 infra/concourse/halla/config/keys/docker_remote.key
 infra/concourse/halla/config/keys/docker_support.ca
