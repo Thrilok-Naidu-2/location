@@ -47,7 +47,9 @@ public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_SINGLE_LOCATION_DUPLICATE_TIMESTAMP = "sample-location-duplicate.xml";
 
-    private static final String FILE_NAME_MULTIPLE_LOCATIONS = "sample-multiple-locations.xml";
+    private static final String FILE_NAME_THREE_LOCATIONS = "sample-multiple-locations.xml";
+
+    private static final String FILE_NAME_THREE_LOCATIONS_UPDATED = "sample-multiple-locations-updated.xml";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -85,56 +87,59 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldAddLocationFromKafkaMessage() throws Exception {
+    public void shouldAddLocationFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
 
-        assertAllProcessedLocationsUpdatesRepository();
+        assertNumberOfRepositoryUpdates(1);
     }
 
     @Test
-    public void shouldUpdateLocationFromKafkaMessage() throws Exception {
+    public void shouldUpdateLocationFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_UPDATED);
 
-        assertAllProcessedLocationsUpdatesRepository();
+        assertNumberOfRepositoryUpdates(2);
     }
 
     @Test
-    public void putMultipleSitesOnKafkaSuccess() throws Exception {
-        addMessageFromFile(FILE_NAME_MULTIPLE_LOCATIONS);
+    public void putMultipleSitesOnKafkaSuccess() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_THREE_LOCATIONS);
 
-        assertAllProcessedLocationsUpdatesRepository();
+        assertNumberOfRepositoryUpdates(3);
     }
 
     @Test
-    public void shouldNotUpdateOutdatedLocationFromKafkaMessage() throws Exception {
+    public void shouldOnlyUpdateLocationsWithOldTimestampFromKafkaMessage() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_THREE_LOCATIONS);
+        addMessageFromFile(FILE_NAME_SINGLE_LOCATION_UPDATED);
+        addMessageFromFile(FILE_NAME_THREE_LOCATIONS_UPDATED);
+
+        assertNumberOfRepositoryUpdates(6);
+    }
+
+    @Test
+    public void shouldNotUpdateOutdatedLocationFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_OUTDATED);
 
-        assertOnlyFirstProcessedLocationUpdatesRepository();
+        assertNumberOfRepositoryUpdates(1);
     }
 
     @Test
-    public void shouldNotUpdateDuplicateLocationFromKafkaMessage() throws Exception {
+    public void shouldNotUpdateDuplicateLocationFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_DUPLICATE_TIMESTAMP);
 
-        assertOnlyFirstProcessedLocationUpdatesRepository();
+        assertNumberOfRepositoryUpdates(1);
     }
 
-    private void assertAllProcessedLocationsUpdatesRepository() throws InterruptedException {
+    private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
         final List<Location> locations = processMessagesIntoLocations();
         final Set<String> uniqueLocationNames = getUniqueLocationNames(locations);
-        assertThat(uniqueLocationNames.size()).isEqualTo(locations.size());
+        assertThat(uniqueLocationNames.size()).isEqualTo(expectedUpdates);
     }
 
-    private void assertOnlyFirstProcessedLocationUpdatesRepository() throws InterruptedException {
-        final List<Location> locations = processMessagesIntoLocations();
-        final Set<String> uniqueLocationNames = getUniqueLocationNames(locations);
-        assertThat(uniqueLocationNames.size()).isEqualTo(1);
-    }
-
-    private void addMessageFromFile(final String fileName) throws Exception {
+    private void addMessageFromFile(final String fileName) {
         final LocationMessage message = buildLocationMessageFromFile(fileName);
         messages.add(message);
     }
