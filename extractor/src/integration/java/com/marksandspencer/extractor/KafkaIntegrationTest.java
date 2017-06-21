@@ -135,7 +135,7 @@ public class KafkaIntegrationTest {
     }
 
     private void addMessageFromFile(final String fileName) throws Exception {
-        LocationMessage message = buildLocationMessageFromFile(fileName);
+        final LocationMessage message = buildLocationMessageFromFile(fileName);
         messages.add(message);
     }
 
@@ -150,7 +150,7 @@ public class KafkaIntegrationTest {
         return (SiteCdf) FileUtils.convertXmlStringToObject(message, SiteCdf.class);
     }
 
-    private List<String> getLocationIdsFromSites(List<SiteCdf.Site> sites) {
+    private List<String> getLocationIdsFromSites(final List<SiteCdf.Site> sites) {
         return sites.stream().map(site -> getLocationIdFromSite(site)).collect(Collectors.toList());
     }
 
@@ -190,7 +190,7 @@ public class KafkaIntegrationTest {
     }
 
     private Set<String> getUniqueLocationIdsFromMessages() {
-        Set<String> ids = new HashSet<>();
+        final Set<String> ids = new HashSet<>();
         for (LocationMessage message : messages) {
             ids.addAll(message.getLocationIds());
         }
