@@ -208,12 +208,6 @@ public class Location {
         this.lastUpdatedTimestamp = lastUpdatedTimestamp;
     }
 
-    public boolean isMoreRecentThanLocation(final Location location) {
-        LocalDateTime locationLastUpdatedTimestamp = location.getLastUpdatedTimestamp();
-        return locationLastUpdatedTimestamp == null || lastUpdatedTimestamp.isAfter(location.getLastUpdatedTimestamp());
-    }
-
-
     @Override
     public String toString() {
         return "Location{"

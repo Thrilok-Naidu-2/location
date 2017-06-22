@@ -164,11 +164,11 @@ public class KafkaIntegrationTest {
     }
 
     private String concatenateStrings(final String... strings) {
-        return streamHasNullElements(Stream.of(strings)) ? "" : Stream.of(strings).collect(Collectors.joining());
+        return stringsHaveNullElements(strings) ? "" : Stream.of(strings).collect(Collectors.joining());
     }
 
-    private boolean streamHasNullElements(final Stream<?> stream) {
-        return stream.anyMatch(element -> element == null);
+    private boolean stringsHaveNullElements(final String... strings) {
+        return Stream.of(strings).anyMatch(element -> element == null);
     }
 
     private List<Location> processMessagesIntoLocations() throws InterruptedException {

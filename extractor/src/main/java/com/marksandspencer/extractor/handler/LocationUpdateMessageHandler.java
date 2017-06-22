@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -47,9 +48,15 @@ public class LocationUpdateMessageHandler {
     private String baseUrl;
 
     public void processMessageIfMoreRecentThanExisting(final Location location, final Location existingLocation) {
-        if (location.isMoreRecentThanLocation(existingLocation)) {
+        if (locationIsMoreRecentThanLocation(location, existingLocation)) {
             processMessage(location, existingLocation);
         }
+    }
+
+    private boolean locationIsMoreRecentThanLocation(final Location location, final Location comparisonLocation) {
+        final LocalDateTime locationLastUpdatedTimestamp = location.getLastUpdatedTimestamp();
+        final LocalDateTime comparisonLocationLastUpdatedTimestamp = comparisonLocation.getLastUpdatedTimestamp();
+        return comparisonLocationLastUpdatedTimestamp == null || (locationLastUpdatedTimestamp != null && locationLastUpdatedTimestamp.isAfter(comparisonLocationLastUpdatedTimestamp));
     }
 
     private void processMessage(final Location location, final Location existingLocation) {
