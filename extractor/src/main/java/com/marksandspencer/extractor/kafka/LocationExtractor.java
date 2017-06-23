@@ -79,9 +79,9 @@ public class LocationExtractor {
             logger.debug("Storing location " + index + " of " + locationSize + " locations. The current location's locationID is: " + location.getLocationId());
             final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
             if (existingLocation != null) {
-                logger.debug("Location with location ID: " + location.getLocationId() + "already exists");
+                logger.debug("Location with location ID: " + location.getLocationId() + " already exists");
                 locationUpdateHandler.processMessage(location, existingLocation);
-                logger.debug("Location with location ID: " + location.getLocationId() + "updated successfully");
+                logger.debug("Location with location ID: " + location.getLocationId() + " updated successfully");
             } else {
                 locationRepository.save(location);
                 logger.debug("Location with location ID: " + location.getLocationId() + "saved successfully");
