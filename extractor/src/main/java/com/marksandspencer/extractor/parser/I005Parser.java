@@ -5,19 +5,25 @@ import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.Address;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
+import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import java.time.LocalDateTime;
 
 @Component
 public class I005Parser {
 
+    Location location;
+
+    private final LocalDateTimeConverter localDateTimeConverter = new LocalDateTimeConverter();
+
     public List<Location> parse(final SiteCdf siteCdf) {
         final List<Location> locationList = new ArrayList<Location>();
-        validatePayloadExists(siteCdf);
+        validateMessage(siteCdf);
+
         if (siteCdf.getPayload() != null && siteCdf.getPayload().getSite() != null) {
             for (SiteCdf.Site site : siteCdf.getPayload().getSite()) {
                 validateSiteIdsExists(site);
@@ -43,11 +49,21 @@ public class I005Parser {
                 location.setCurrencyCode(
                         site.getPos() != null && site.getPos().getPosCurrency() != null
                                 ? site.getPos().getPosCurrency() : null);
-
+                location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
                 locationList.add(location);
             }
         }
         return locationList;
+    }
+
+    private LocalDateTime retrieveLastUpdatedTimestamp(final SiteCdf.Header header) {
+        if (header != null) {
+            final String createdAt = header.getCreatedAt();
+            if (createdAt != null) {
+                return (LocalDateTime) localDateTimeConverter.fromString(createdAt);
+            }
+        }
+        return null;
     }
 
     private String retrieveLocationId(final SiteCdf.Site site) {
@@ -142,10 +158,21 @@ public class I005Parser {
         return  null;
     }
 
+    private void validateMessage(final SiteCdf siteCdf) {
+        validateHeaderExists(siteCdf);
+        validatePayloadExists(siteCdf);
+    }
+
+    private void validateHeaderExists(final SiteCdf siteCdf) {
+        if (siteCdf.getHeader() == null) {
+            throw new IllegalArgumentException("Header is null for I005 message.");
+        }
+    }
+
     private void validatePayloadExists(final SiteCdf siteCdf) {
 
         if (siteCdf.getPayload() == null) {
-            throw new RuntimeException("Payload is null for I005 message with header timestamp "
+            throw new IllegalArgumentException("Payload is null for I005 message with header timestamp "
                     + (siteCdf.getHeader() != null ? siteCdf.getHeader().getCreatedAt() : null));
         }
     }
@@ -153,7 +180,7 @@ public class I005Parser {
     private void validateSiteIdsExists(final SiteCdf.Site site) {
 
         if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null ) {
-            throw new RuntimeException(
+            throw new IllegalArgumentException(
                     "One or more mandatory parameters is missing in I005 Message. "
                             + "intlLocNo1 is " + site.getIntlLocNo1()
                             + "intlLocNo2 is " + site.getIntLocNo2()

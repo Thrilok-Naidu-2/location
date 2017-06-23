@@ -54,7 +54,7 @@ public class LocationUpdateHandlerTest {
     public void testHandlerIfProductIsUpdatedInDb() throws Exception {
         final Location existingLocation = LocationFactory.getLocation_001();
         final Location newLocation = LocationFactory.getLocation_001_Changed();
-        locationUpdateMessageHandler.processMessage(newLocation, existingLocation);
+        locationUpdateMessageHandler.processMessageIfMoreRecentThanExisting(newLocation, existingLocation);
         verify(locationRepository , times(1)).save(newLocation );
     }
 
@@ -62,14 +62,22 @@ public class LocationUpdateHandlerTest {
     public void testHandlerIfEventIsEmitted() throws Exception {
         final Location existingLocation = LocationFactory.getLocation_001();
         final Location newLocation = LocationFactory.getLocation_001_Changed();
-        locationUpdateMessageHandler.processMessage(newLocation , existingLocation);
+        locationUpdateMessageHandler.processMessageIfMoreRecentThanExisting(newLocation , existingLocation);
 //        verify(eventHubService , times(1)).sendEvent(anyString());
     }
 
     @Test
     public void testHandlerIfNoEventIsEmittedWhenValuesAreNotChanged() throws Exception {
         final Location existingLocation = LocationFactory.getLocation_001();
-        locationUpdateMessageHandler.processMessage(existingLocation, existingLocation);
+        locationUpdateMessageHandler.processMessageIfMoreRecentThanExisting(existingLocation, existingLocation);
+        verify(eventHubService, never()).sendEvent(anyString());
+    }
+
+    @Test
+    public void testHandlerIfNoEventIsEmittedWhenValuesAreOld() throws Exception {
+        final Location existingLocation = LocationFactory.getLocation_001();
+        final Location oldLocation = LocationFactory.getLocation_001_Old();
+        locationUpdateMessageHandler.processMessageIfMoreRecentThanExisting(oldLocation, existingLocation);
         verify(eventHubService, never()).sendEvent(anyString());
     }
 
