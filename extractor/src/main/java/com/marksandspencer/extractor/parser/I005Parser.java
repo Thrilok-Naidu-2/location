@@ -165,14 +165,14 @@ public class I005Parser {
 
     private void validateHeaderExists(final SiteCdf siteCdf) {
         if (siteCdf.getHeader() == null) {
-            throw new RuntimeException("Header is null for I005 message.");
+            throw new IllegalArgumentException("Header is null for I005 message.");
         }
     }
 
     private void validatePayloadExists(final SiteCdf siteCdf) {
 
         if (siteCdf.getPayload() == null) {
-            throw new RuntimeException("Payload is null for I005 message with header timestamp "
+            throw new IllegalArgumentException("Payload is null for I005 message with header timestamp "
                     + (siteCdf.getHeader() != null ? siteCdf.getHeader().getCreatedAt() : null));
         }
     }
@@ -180,7 +180,7 @@ public class I005Parser {
     private void validateSiteIdsExists(final SiteCdf.Site site) {
 
         if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null ) {
-            throw new RuntimeException(
+            throw new IllegalArgumentException(
                     "One or more mandatory parameters is missing in I005 Message. "
                             + "intlLocNo1 is " + site.getIntlLocNo1()
                             + "intlLocNo2 is " + site.getIntLocNo2()

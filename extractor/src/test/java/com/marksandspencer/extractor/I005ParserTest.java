@@ -56,35 +56,35 @@ public class I005ParserTest {
         assertThat(locationList.get(1).getLocationId(), is("7654321043219") );
     }
 
-    @Test(expected = RuntimeException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void shouldThrowExceptionWhenHeaderIsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.setHeader(null);
         parser.parse(siteCdf);
     }
 
-    @Test(expected = RuntimeException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenPayloadIsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.setPayload(null);
         parser.parse(siteCdf);
     }
 
-    @Test(expected = RuntimeException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntlLocNo1IsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).setIntlLocNo1(null);
         parser.parse(siteCdf);
     }
 
-    @Test(expected = RuntimeException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNo2IsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).setIntLocNo2(null);
         parser.parse(siteCdf);
     }
 
-    @Test(expected = RuntimeException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNoIndIsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).setIntLocNoInd(null);

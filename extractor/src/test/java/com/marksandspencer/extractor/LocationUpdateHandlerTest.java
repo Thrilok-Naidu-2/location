@@ -74,6 +74,14 @@ public class LocationUpdateHandlerTest {
     }
 
     @Test
+    public void testHandlerIfNoEventIsEmittedWhenValuesAreOld() throws Exception {
+        final Location existingLocation = LocationFactory.getLocation_001();
+        final Location oldLocation = LocationFactory.getLocation_001_Old();
+        locationUpdateMessageHandler.processMessageIfMoreRecentThanExisting(oldLocation, existingLocation);
+        verify(eventHubService, never()).sendEvent(anyString());
+    }
+
+    @Test
     public void testHandlerIfEventObjectHasMandatoryAttributesWhenTheProductIsChanged() throws Exception {
         final Location existingLocation = LocationFactory.getLocation_001();
         final Location newLocation = LocationFactory.getLocation_001_Changed();
