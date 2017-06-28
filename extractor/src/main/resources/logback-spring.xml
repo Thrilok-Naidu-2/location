@@ -1,0 +1,25 @@
+<configuration>
+    <conversionRule conversionWord="extractor" converterClass="com.marksandspencer.extractor.logging.ExtractorLoggerConverter" />
+    <!-- These logstash encoders transform the output into JSON -->
+    <appender name="logstashConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+        <!--<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">-->
+           <!-- <pattern>{"date" : %date, "level" : %level, "user" : [%user], "logger" : %logger{10}, "file" : [%file:%line], "message" : %msg}%n</pattern> -->
+        <!--</encoder>-->
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+            <providers>
+                <timestamp/>
+                <message/>
+                <pattern>
+                    <pattern>{ "extractor" : "%extractor"}</pattern>
+                </pattern>
+            </providers>
+        </encoder>
+    </appender>
+    <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
+    <logger name="extractor-service-aop" additivity="false" level="TRACE">
+        <appender-ref ref="logstashConsoleAppender"/>
+    </logger>
+    <root level="INFO">
+        <appender-ref ref="logstashConsoleAppender"/>
+    </root>
+</configuration>
