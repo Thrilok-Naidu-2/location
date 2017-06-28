@@ -109,9 +109,6 @@ public class LocationExtractor {
     }
 
     public void testTester( final String id ) {
-        id += id;
-        id.toUpperCase();
-        id.toLowerCase();
         logger.info("Location with location ID: blaaaaaah saved successfully" + id);
     }
 }
