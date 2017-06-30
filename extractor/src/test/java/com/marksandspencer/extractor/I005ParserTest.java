@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.parser.I005Parser;
 import org.junit.Test;
 
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,6 +14,8 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThat;
 
 public class I005ParserTest {
+    private static final String LAST_UPDATED_TIMESTAMP = "2017-02-17T14:24:13";
+
     private I005Parser parser = new I005Parser();
 
     @Test
@@ -25,6 +28,7 @@ public class I005ParserTest {
         assertThat(location.getLocationDescription(), is("SUPPLIER") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
+        assertThat(location.getLastUpdatedTimestamp().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME), is(LAST_UPDATED_TIMESTAMP));
     }
 
     @Test
@@ -52,28 +56,35 @@ public class I005ParserTest {
         assertThat(locationList.get(1).getLocationId(), is("7654321043219") );
     }
 
-    @Test(expected = RuntimeException.class)
+    @Test(expected = IllegalArgumentException.class)
+    public void shouldThrowExceptionWhenHeaderIsMissing() {
+        final SiteCdf siteCdf = buildMockedSiteCdf();
+        siteCdf.setHeader(null);
+        parser.parse(siteCdf);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenPayloadIsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.setPayload(null);
         parser.parse(siteCdf);
     }
 
-    @Test(expected = RuntimeException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntlLocNo1IsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).setIntlLocNo1(null);
         parser.parse(siteCdf);
     }
 
-    @Test(expected = RuntimeException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNo2IsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).setIntLocNo2(null);
         parser.parse(siteCdf);
     }
 
-    @Test(expected = RuntimeException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNoIndIsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).setIntLocNoInd(null);
@@ -83,6 +94,9 @@ public class I005ParserTest {
     private SiteCdf buildMockedSiteCdf() {
         final SiteCdf siteCdf = new SiteCdf();
         final List<SiteCdf.Site> siteList = new ArrayList<>();
+        final SiteCdf.Header header = buildMockedHeader();
+        siteCdf.setHeader(header);
+
         final SiteCdf.Payload payload = new SiteCdf.Payload();
 
         siteList.add(buildMockedSite());
@@ -90,6 +104,12 @@ public class I005ParserTest {
         payload.setSite(siteList);
         siteCdf.setPayload(payload);
         return siteCdf;
+    }
+
+    private SiteCdf.Header buildMockedHeader() {
+        final SiteCdf.Header header = new SiteCdf.Header();
+        header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+        return header;
     }
 
     private SiteCdf.Site buildMockedSite() {

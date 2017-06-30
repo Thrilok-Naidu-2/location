@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ns0:MnSDocument xmlns:ns0="marksspencer.com/is/2009/schemas/envelope/">
+	<ns0:Header>
+		<MessageId>58A21E99F2840C30E10080000A9020E8</MessageId>
+		<CreatedTimestamp>2017-02-17T14:24:13</CreatedTimestamp>
+	</ns0:Header>
 	<ns0:Payload>
 		<ns0:Site>
 			<IntlLocNo1>5012068</IntlLocNo1>
