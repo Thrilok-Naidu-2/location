@@ -3,22 +3,18 @@ package com.marksandspencer.extractor.kafka;
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.handler.LocationUpdateMessageHandler;
-import com.marksandspencer.extractor.logging.ExtractorLoggerConverter;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.EnableAspectJAutoProxy;
 import org.springframework.kafka.annotation.KafkaListener;
 
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 
-@EnableAspectJAutoProxy(proxyTargetClass = true)
 public class LocationExtractor {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -31,9 +27,6 @@ public class LocationExtractor {
 
     @Autowired
     private I005Parser i005Parser;
-
-    @Autowired
-    private ExtractorLoggerConverter userConverter;
 
     public CountDownLatch getLatch() {
         return latch;
@@ -48,18 +41,12 @@ public class LocationExtractor {
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
         SiteCdf siteCdf = null;
-        userConverter.setStuff(String.valueOf(record.offset()));
-        testTester("id");
         try {
-            //pojo.setREadingFromKafkaMessage(record.offset());
-            MDC.put("offset", String.valueOf(record.offset()));
-            logger.info("Reading message from Kafka at offset");
-
+            logger.info("Reading message from Kafka at offset " + record.offset());
             siteCdf = (SiteCdf) FileUtils.convertXmlStringToObject((String) record.value(), SiteCdf.class);
-            //pojo.setKafkaMessageReadSuccessfully(record.offset());
-            logger.info("Message successfully read from Kafka at offset ");
+            logger.info("Message successfully read from Kafka at offset " + record.offset());
         } catch (Exception e) {
-            logger.info("Message unsuccessfully read from Kafka at offset ");
+            logger.info("Message unsuccessfully read from Kafka at offset " + record.offset());
             logger.info(e.getMessage());
         }
 
@@ -67,21 +54,18 @@ public class LocationExtractor {
 
         if (siteCdf != null && siteCdf.getHeader() != null) {
             messageId = siteCdf.getHeader().getMessageId();
-            userConverter.setStuff(messageId);
-            MDC.put("Message ID", messageId);
-            //pojo.parsingMessage(messageId);
-            logger.info("Parsing message at given Kafka offset with given The Message ID");
+            logger.info("Parsing message with Kafka offset " + record.offset() + " The Message ID: " + messageId);
         } else {
-            logger.info("Parsing message at given Kafka offset with no Message ID found");
+            logger.info("Parsing message with Kafka offset " + record.offset() + " No Message ID found");
         }
 
         List<Location> locationList = null;
 
         try {
             locationList = i005Parser.parse(siteCdf);
-            logger.info("Successfully parsed record with given Message ID");
+            logger.info("Successfully parsed record with Message ID: " + ( messageId != null ? messageId : "" ));
         } catch (Exception e) {
-            logger.info("Unsuccessfully parsed record with given Message ID");
+            logger.info("Unsuccessfully parsed record with Message ID: " + ( messageId != null ? messageId : "" ));
             logger.info(e.getMessage());
         }
 
@@ -106,9 +90,5 @@ public class LocationExtractor {
             index++;
         }
         latch.countDown();
-    }
-
-    public void testTester( final String id ) {
-        logger.info("Location with location ID: blaaaaaah saved successfully" + id);
     }
 }
