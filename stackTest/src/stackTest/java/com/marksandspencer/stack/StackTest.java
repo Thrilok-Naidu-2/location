@@ -143,15 +143,15 @@ public class StackTest {
 
         final JsonNode addressActual = actual.get("address");
         final JsonNode addressExpected = expected.get("address");
-        assertField(addressActual, addressExpected, "address.city");
-        assertField(addressActual, addressExpected, "address.postcode");
-        assertField(addressActual, addressExpected, "address.country");
-        assertField(addressActual, addressExpected, "address.addressLine");
+        assertField(addressActual, addressExpected, "city");
+        assertField(addressActual, addressExpected, "postcode");
+        assertField(addressActual, addressExpected, "country");
+        assertField(addressActual, addressExpected, "addressLine");
         final JsonNode locationStatusActual = actual.get("locationStatus");
         final JsonNode locationStatusExpected = expected.get("locationStatus");
-        assertField(locationStatusActual, locationStatusExpected, "locationStatus.blockingReason");
-        assertField(locationStatusActual, locationStatusExpected, "locationStatus.blockFromDate");
-        assertField(locationStatusActual, locationStatusExpected, "locationStatus.blockToDate");
+        assertField(locationStatusActual, locationStatusExpected, "blockingReason");
+        assertField(locationStatusActual, locationStatusExpected, "blockFromDate");
+        assertField(locationStatusActual, locationStatusExpected, "blockToDate");
     }
 
     private String getModifiedXmlFile() {
@@ -192,6 +192,7 @@ public class StackTest {
     }
 
     private void assertField(final JsonNode actual, final JsonNode expected, final String field) {
+        assertNotNull(field + " should not be null" , getJsonField(actual, field));
         assertThat(field + " should match", getJsonField(actual, field), equalTo(getJsonField(expected, field)));
     }
 

@@ -26,7 +26,9 @@ public class JsonUtil {
     }
 
     public static String getJsonField(final JsonNode nodeTree , final String fieldName) {
-        return nodeTree.get(fieldName).asText();
+        final JsonNode jsonNode = nodeTree.get(fieldName);
+        final String jsontext = (jsonNode != null) ? nodeTree.get(fieldName).asText() :  null ;
+        return jsontext;
     }
 
     public static JsonNode getJsonNodeFromString(final String jsonString) {
