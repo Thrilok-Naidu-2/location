@@ -1,0 +1,24 @@
+{
+  "locationId": "5012068099996",
+  "sapSiteCode": "9999",
+  "locationDescription": "LIVERPOOL",
+  "locationStatus": {
+    "blockingReason": "Open for Delivery",
+    "blockFromDate": "19880101",
+    "blockToDate": "99991231"
+  },
+  "locationName": "LIVERPOOL",
+  "telephone": "0151 708 8383",
+  "locationProfile": "M_S_Stores",
+  "locationCategory": "Store",
+  "locationClass": "ZCCL18",
+  "currencyCode": "GBP",
+  "locationOpeningDate": "19281128",
+  "locationClosingDate": "2017-06-12T12:52:47.212Z",
+  "address": {
+    "city": "Liverpool",
+    "postcode": "L1 1DF",
+    "country": "United Kingdom",
+    "addressLine": "35 Church Street"
+  }
+}
