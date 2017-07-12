@@ -5,5 +5,5 @@
 * trigger after changing the flume CPU size to 500m
 * triggering after including tiller namespace
 * triggering deployment into dev
-* triggering redeployment after changing CPU
+* triggering redeployment after changing CPU 
 
