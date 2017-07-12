@@ -65,7 +65,7 @@ resources:
       uri: {{GIT_REPO}}
       base: {{GIT_BRANCH}}
       paths:
-        - {extractor/**,stackTest/**}
+        - extractor/**
 
   - name: merge-pull-requests
     type: pull-request-test
@@ -90,8 +90,7 @@ resources:
       branch: {{GIT_BRANCH}}
       private_key: {{GIT_PRIVATE_KEY}}
       paths:
-        - {extractor/**,stackTest/**}
-
+        - extractor/**
 
 #  - name: git-repo-cache
 #    type: gradle-cache
