@@ -137,7 +137,6 @@ public class StackTest {
         assertField(actual, expected, "locationClosingDate");
         assertField(actual, expected, "currencyCode");
         assertField(actual, expected, "locationOpeningDate");
-
         assertNotNull("locationstatus should not be null", actual.get("locationStatus"));
         assertNotNull("Address should not be null ", actual.get("address"));
 
