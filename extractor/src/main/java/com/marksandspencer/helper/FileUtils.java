@@ -20,7 +20,7 @@ public class FileUtils {
     public static File getFile(final String fileName) {
         final URL resource = FileUtils.class.getClassLoader().getResource(fileName);
         if (resource == null) {
-            throw new RuntimeException("File \"" + fileName + "\" not found");
+            throw  new RuntimeException("File \"" + fileName + "\" not found");
         }
         return new File(resource.getFile());
     }
