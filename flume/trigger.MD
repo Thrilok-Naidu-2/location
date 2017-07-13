@@ -6,4 +6,5 @@
 * triggering after including tiller namespace
 * triggering deployment into dev
 * triggering redeployment after changing CPU 
+* trigger deploy to new cluster
 
