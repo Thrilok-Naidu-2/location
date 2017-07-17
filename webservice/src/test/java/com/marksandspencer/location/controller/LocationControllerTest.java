@@ -42,7 +42,7 @@ public class LocationControllerTest {
 	private final String getLocationsListingsPaging200SchemaJson = "contract/raml/responses/get-locations-listings-paging-200.schema.json";
 
 	private LocationService locationService;
-	
+
 	private StandaloneMockMvcBuilder mockMvcBuilder;
 
 	@Before

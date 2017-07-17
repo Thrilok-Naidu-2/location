@@ -17,7 +17,6 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
-import static io.restassured.matcher.RestAssuredMatchers.matchesXsdInClasspath;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -59,14 +58,16 @@ public class ExceptionControllerTest {
                 .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
     }
 
+
+    // new test xml not allowed as xml not supported for endpoints that implement paging
     @Test()
-    public void throwsUnauthorisedXml() {
-		RestAssured.authentication = basic("wrong", "wrong");
+    public void throwsXmlNotAcceptable() {
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).get(path + "/locations/v1/listing")
                 .then()
-                .statusCode(HttpStatus.UNAUTHORIZED.value())
-                .body(matchesXsdInClasspath("contract/raml/common/common-error-response.schema.xsd"));
+                .statusCode(HttpStatus.NOT_ACCEPTABLE.value());
     }
+
+
 
     @Test()
     public void testNoResourceFoundJson() {
@@ -76,30 +77,14 @@ public class ExceptionControllerTest {
                 .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
     }
 
-    @Test()
-    public void testNoResourceFoundXml() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).get(path + "/wrong")
-                .then()
-                .statusCode(HttpStatus.NOT_FOUND.value())
-                .body(matchesXsdInClasspath("contract/raml/common/common-error-response.schema.xsd"));
-    }
 
     @Test
     public void testNoMethodTypeJson() {
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).patch(path + "/locations/v1/id/locId")
                 .then()
                 .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
-                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"))
                 .header("Allow", containsString("GET"));
     }
 
-    @Test
-    public void testNoMethodTypeXml() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).patch(path + "/locations/v1/id/locId")
-                .then()
-                .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
-                .body(matchesXsdInClasspath("contract/raml/common/common-error-response.schema.xsd"))
-                .header("Allow", containsString("GET"));
-    }
 
 }
