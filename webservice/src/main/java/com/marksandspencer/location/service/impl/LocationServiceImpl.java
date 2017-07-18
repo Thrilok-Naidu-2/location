@@ -54,7 +54,11 @@ public class LocationServiceImpl implements LocationService {
 
 	@Override
 	public Location getLocationBySapSiteCode(final String sapSiteCode) {
-        return locationRepository.findBySapSiteCode(sapSiteCode);
+		final Location location = locationRepository.findBySapSiteCode(sapSiteCode);
+		if (location == null) {
+			throw new NoLocationFoundException("Location with sapSiteCode " + sapSiteCode + " could not be found.");
+		}
+		return location;
 	}
 
 	@Override
