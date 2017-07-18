@@ -5,7 +5,6 @@ package com.marksandspencer.location.handler.exception;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
-import com.mongodb.MongoException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -20,6 +19,13 @@ import java.util.UUID;
 public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<MessageResponse> handleException(final Exception ex) {
+		String errorRef = "Error Reference: " + UUID.randomUUID();
+		logger.error(errorRef, ex);
+		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + "  :  " + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+
 	@ExceptionHandler(LocationAlreadyExistsException.class)
 	public ResponseEntity<MessageResponse> locationAlreadyExistsExceptionHandler(final LocationAlreadyExistsException ex) {
 		String errorRef = "Error Reference: " + UUID.randomUUID();
@@ -32,13 +38,6 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		String errorRef = "Error Reference: " + UUID.randomUUID();
 		logger.error(errorRef, ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + "  :  " + errorRef), HttpStatus.NOT_FOUND);
-	}
-
-	@ExceptionHandler(value = { MongoException.class })
-	protected ResponseEntity<MessageResponse> handleDatabaseExceptions(MongoException ex) {
-		String errorRef = "Error Reference: " + UUID.randomUUID();
-		logger.error(errorRef, ex);
-		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + "  :  " + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
 

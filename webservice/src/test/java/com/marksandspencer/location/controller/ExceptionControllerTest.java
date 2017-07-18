@@ -2,6 +2,7 @@ package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.configuration.LocationConfig;
 import com.marksandspencer.location.configuration.SecurityConfig;
+import com.marksandspencer.location.service.LocationService;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -14,6 +15,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.web.servlet.setup.StandaloneMockMvcBuilder;
+
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
@@ -36,8 +39,11 @@ public class ExceptionControllerTest {
 
     private String path;
 
-    private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+    private LocationService locationService;
 
+    private StandaloneMockMvcBuilder mockMvcBuilder;
+
+    private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
     /**
      * Pre-test method to prepare the database for the tests.
@@ -66,8 +72,6 @@ public class ExceptionControllerTest {
                 .then()
                 .statusCode(HttpStatus.NOT_ACCEPTABLE.value());
     }
-
-
 
     @Test()
     public void testNoResourceFoundJson() {
