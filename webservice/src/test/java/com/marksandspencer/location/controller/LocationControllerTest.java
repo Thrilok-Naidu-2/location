@@ -78,7 +78,7 @@ public class LocationControllerTest {
 	}
 
 	@Test
-	public void shouldGet404ForUnavailableProductByProductId() {
+	public void shouldGet404ForUnavailableLocationByLocationId() {
 		final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
 		when(locationService.getLocationById(mockedLocationId)).thenThrow(new NoLocationFoundException("No location with location ID " + mockedLocationId + " found."));
 
