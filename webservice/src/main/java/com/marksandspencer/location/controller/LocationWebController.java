@@ -1,12 +1,9 @@
 package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.domain.ui.LocationForm;
-import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.servlet.ModelAndView;
@@ -28,15 +25,4 @@ public class LocationWebController {
 		return mv;
 	}
 
-	@RequestMapping(value = "/save", method = RequestMethod.POST)
-	public String addLocation(@ModelAttribute(value = "location") final LocationForm locationForm) {
-		locationService.addLocation(LocationFactory.createLocation(locationForm));
-		return "redirect:/";
-	}
-
-	@RequestMapping(value = "/delete/{locationId}", method = RequestMethod.POST)
-	public String deleteLocation(@PathVariable final String locationId) {
-		locationService.deleteByLocationId(locationId);
-		return "redirect:/";
-	}
 }

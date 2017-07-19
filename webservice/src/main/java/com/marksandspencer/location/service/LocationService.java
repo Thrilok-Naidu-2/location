@@ -19,10 +19,6 @@ public interface LocationService {
 
 	List<Location> getLocationsBySapSiteCode(final List<String> sapSiteCode);
 
-	Location addLocation(final Location location);
-
-	Location updateLocation(final Location location);
-
 	boolean existsByLocationId(final String locationId);
 
 	void deleteByLocationId(final String locationId);
