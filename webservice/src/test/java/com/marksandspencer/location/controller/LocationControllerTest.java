@@ -202,8 +202,6 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldGiveBadRequestforSapSiteCodeNotLength4() {
-		//final LocationServiceImpl locationService = mock(LocationServiceImpl.class);
-
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(mockMvcBuilder)
 				.when().get(LOCATION_PATH + "details?sapSiteCode=64")
