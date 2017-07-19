@@ -100,9 +100,9 @@ public class LocationServiceImpl implements LocationService {
 	public Page<LocationListing> searchLocations(final String idRegex, final String nameRegex, final Pageable pageable) {
 		Page<Location> pageLocation = null;
 		if (StringUtils.isNotEmpty(idRegex) && StringUtils.isNotEmpty(nameRegex)) {
-			pageLocation = locationRepository.findByLocationNameMatchesRegexAndLocationIdMatchesRegex(pageable, nameRegex, idRegex);
+			pageLocation = locationRepository.findByLocationNameAndLocationId(pageable, nameRegex, idRegex);
 		} else if (StringUtils.isNotEmpty(nameRegex)) {
-			pageLocation = locationRepository.findByLocationNameMatchesRegex(pageable, nameRegex);
+			pageLocation = locationRepository.findByLocationName(pageable, nameRegex);
 		} else if (StringUtils.isNotEmpty(idRegex)) {
 			pageLocation = locationRepository.findByLocationIdMatchesRegex(pageable, idRegex);
 		} else {
