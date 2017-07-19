@@ -2,7 +2,6 @@ package com.marksandspencer.location.service.impl;
 
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationListing;
-import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.repository.LocationRepository;
 import com.marksandspencer.location.service.LocationService;
@@ -60,26 +59,6 @@ public class LocationServiceImpl implements LocationService {
 	@Override
 	public List<Location> getLocationsBySapSiteCode(final List<String> sapSiteCodes) {
 		return locationRepository.findBySapSiteCodeIn(sapSiteCodes);
-	}
-
-	@Override
-	public Location addLocation(final Location location) {
-		if (this.existsByLocationId(location.getLocationId())) {
-			throw new LocationAlreadyExistsException("The given location already exists");
-		}
-		save(location);
-		return location;
-	}
-
-	@Override
-	public Location updateLocation(final Location location) {
-		if (this.existsByLocationId(location.getLocationId())) {
-			location.setLocationId(this.getLocationById(location.getLocationId()).getLocationId());
-			save(location);
-		} else {
-			throw new NoLocationFoundException("Unable to find the given Location:" + location.getLocationId());
-		}
-		return location;
 	}
 
 	@Override

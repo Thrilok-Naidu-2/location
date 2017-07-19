@@ -21,23 +21,26 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<MessageResponse> handleException(final Exception ex) {
-		String errorRef = "Error Reference: " + UUID.randomUUID();
-		logger.error(errorRef, ex);
+		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + "  :  " + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
 	@ExceptionHandler(LocationAlreadyExistsException.class)
 	public ResponseEntity<MessageResponse> locationAlreadyExistsExceptionHandler(final LocationAlreadyExistsException ex) {
-		String errorRef = "Error Reference: " + UUID.randomUUID();
-		logger.error(errorRef, ex);
+		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + "  :  " + errorRef), HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(NoLocationFoundException.class)
 	public ResponseEntity<MessageResponse> noLocationFoundExceptionHandler(final NoLocationFoundException ex) {
+		String errorRef = logError(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + "  :  " + errorRef), HttpStatus.NOT_FOUND);
+	}
+
+	private String logError(Exception ex) {
 		String errorRef = "Error Reference: " + UUID.randomUUID();
 		logger.error(errorRef, ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + "  :  " + errorRef), HttpStatus.NOT_FOUND);
+		return errorRef;
 	}
 
 
