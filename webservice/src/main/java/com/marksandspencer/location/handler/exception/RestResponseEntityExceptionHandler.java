@@ -53,7 +53,8 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
 			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, WebRequest.SCOPE_REQUEST);
 		}
-		return new ResponseEntity<Object>(new MessageResponse(status.getReasonPhrase()), headers, status);
+		String errorRef = logError(ex);
+		return new ResponseEntity<Object>(new MessageResponse(status.getReasonPhrase() + "  :  " + errorRef), headers, status);
 	}
 
 
