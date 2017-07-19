@@ -150,6 +150,20 @@ public class LocationServiceTest {
 	}
 
 	@Test
+	public void shouldGetLocationBySapSiteCodeNoLocationFoundException() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findBySapSiteCode(mockSapSiteCode)).thenReturn(null);
+
+		try {
+			locationService.getLocationBySapSiteCode(mockSapSiteCode);
+			fail("Expected an exception to be thrown as the location does not exist" );
+		} catch (NoLocationFoundException e) {
+			assertTrue(e.getMessage().equalsIgnoreCase("Location with sapSiteCode " + mockSapSiteCode + " could not be found."));
+		}
+	}
+
+	@Test
 	public void shouldGetLocationsBySapSiteCode() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
