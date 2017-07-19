@@ -46,6 +46,8 @@ public class LocationControllerTest {
 
 	private final String listing = "listing";
 
+	private final String message = "message";
+
 	private final String getLocationsListingsPaging200SchemaJson = "contract/raml/responses/get-locations-listings-paging-200.schema.json";
 
 	private LocationService locationService;
@@ -231,8 +233,8 @@ public class LocationControllerTest {
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
 				.when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR).assertThat()
 				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"))
-				.and().body("message", containsString(org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase()))
-				.and().body("message", not( containsString(errorMessage)));
+				.and().body(message, containsString(org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase()))
+				.and().body(message, not( containsString(errorMessage)));
 	}
 
 	@Test
@@ -240,7 +242,10 @@ public class LocationControllerTest {
 		when(locationService.getLocationListing(anyObject() )).thenThrow(new AsyncRequestTimeoutException());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
-				.when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE);
+				.when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
+				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"))
+				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()))
+		;
 	}
 
 	@Test
@@ -251,8 +256,8 @@ public class LocationControllerTest {
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
 				.when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
 				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"))
-				.assertThat().body("message", containsString("Error Reference"))
-				.and().body("message", containsString(errorMessage));
+				.assertThat().body(message, containsString("Error Reference"))
+				.and().body(message, containsString(errorMessage));
 	}
 
 
