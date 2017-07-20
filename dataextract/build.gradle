@@ -23,7 +23,7 @@ mongo {
 }
 
 dependencies {
-    compile "com.marksandspencer:blob-framework:0.1"
+    compile "com.marksandspencer:blob-framework:0.3"
     compile "com.fasterxml.jackson.dataformat:jackson-dataformat-csv:2.8.6"
-    compile "com.microsoft.azure:azure-storage:5.0.0"
+    compile "com.microsoft.azure:azure-storage:5.3.1"
 }
