@@ -22,7 +22,7 @@ public class DataExtractController {
         this.cloudBlobService = cloudBlobService;
     }
 
-    @RequestMapping(value = "/api/locations/v1/extractdata", method = RequestMethod.GET)
+    @RequestMapping(value = "/api/locations/v1/dataextract", method = RequestMethod.GET)
     public ResponseEntity<String> extractData() {
         String message = Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE;
         if (!dataExtractService.isDataExtractionRunning()) {
