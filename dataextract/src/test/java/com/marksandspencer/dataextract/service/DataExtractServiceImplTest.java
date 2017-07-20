@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.Constant;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Location;
@@ -27,9 +27,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.anyString;
 
 
-/**
- * Created by b8569616_Sachin_Shetty on 01/05/2017.
- */
 public class DataExtractServiceImplTest {
 
     @Mock
@@ -50,7 +47,7 @@ public class DataExtractServiceImplTest {
     private ExtractUtility mockCsvExtractCreationService;
 
     @Mock
-    private CloudBlobService mockCloudBlobService;
+    private BlobManager blobManager;
 
     private List<Location> locationList = new ArrayList<>();
 
@@ -68,7 +65,7 @@ public class DataExtractServiceImplTest {
         verify(mockDataExtractStatus, times(1)).setExtractStatus(Constant.STARTED);
         verify(mockDataExtractStatus, times(1)).setExtractStatus(Constant.COMPLETED);
         verify(mockDataExtractRepository, times(2)).save(mockDataExtractStatus);
-        verify(mockCloudBlobService, times(1)).uploadDataExtract(anyString());
+        verify(blobManager, times(1)).uploadFile(anyString());
     }
 
     @Test
