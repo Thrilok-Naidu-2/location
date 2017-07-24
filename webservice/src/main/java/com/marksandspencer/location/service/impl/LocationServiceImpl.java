@@ -2,7 +2,6 @@ package com.marksandspencer.location.service.impl;
 
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationListing;
-import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.repository.LocationRepository;
 import com.marksandspencer.location.service.LocationService;
@@ -54,32 +53,16 @@ public class LocationServiceImpl implements LocationService {
 
 	@Override
 	public Location getLocationBySapSiteCode(final String sapSiteCode) {
-        return locationRepository.findBySapSiteCode(sapSiteCode);
+		final Location location = locationRepository.findBySapSiteCode(sapSiteCode);
+		if (location == null) {
+			throw new NoLocationFoundException("Location with sapSiteCode " + sapSiteCode + " could not be found.");
+		}
+		return location;
 	}
 
 	@Override
 	public List<Location> getLocationsBySapSiteCode(final List<String> sapSiteCodes) {
 		return locationRepository.findBySapSiteCodeIn(sapSiteCodes);
-	}
-
-	@Override
-	public Location addLocation(final Location location) {
-		if (this.existsByLocationId(location.getLocationId())) {
-			throw new LocationAlreadyExistsException("The given location already exists");
-		}
-		save(location);
-		return location;
-	}
-
-	@Override
-	public Location updateLocation(final Location location) {
-		if (this.existsByLocationId(location.getLocationId())) {
-			location.setLocationId(this.getLocationById(location.getLocationId()).getLocationId());
-			save(location);
-		} else {
-			throw new NoLocationFoundException("Unable to find the given Location:" + location.getLocationId());
-		}
-		return location;
 	}
 
 	@Override
@@ -96,9 +79,9 @@ public class LocationServiceImpl implements LocationService {
 	public Page<LocationListing> searchLocations(final String idRegex, final String nameRegex, final Pageable pageable) {
 		Page<Location> pageLocation = null;
 		if (StringUtils.isNotEmpty(idRegex) && StringUtils.isNotEmpty(nameRegex)) {
-			pageLocation = locationRepository.findByLocationNameMatchesRegexAndLocationIdMatchesRegex(pageable, nameRegex, idRegex);
+			pageLocation = locationRepository.findByLocationNameAndLocationId(pageable, nameRegex, idRegex);
 		} else if (StringUtils.isNotEmpty(nameRegex)) {
-			pageLocation = locationRepository.findByLocationNameMatchesRegex(pageable, nameRegex);
+			pageLocation = locationRepository.findByLocationName(pageable, nameRegex);
 		} else if (StringUtils.isNotEmpty(idRegex)) {
 			pageLocation = locationRepository.findByLocationIdMatchesRegex(pageable, idRegex);
 		} else {

@@ -38,16 +38,6 @@ public class LocationServiceMockImpl implements LocationService {
 	}
 
 	@Override
-	public Location addLocation(final Location location) {
-		return LocationFactory.getLocation();
-	}
-
-	@Override
-	public Location updateLocation(final Location location) {
-		return LocationFactory.getLocation();
-	}
-
-	@Override
 	public boolean existsByLocationId(final String locationId) {
 		return true;
 	}

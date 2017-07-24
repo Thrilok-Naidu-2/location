@@ -3,3 +3,4 @@
 - triggering dataextract after changing values staging
 - triggering after changing the CPU
 * trigger deploy to new cluster
+- SSL disabled for dataextract stage ingress

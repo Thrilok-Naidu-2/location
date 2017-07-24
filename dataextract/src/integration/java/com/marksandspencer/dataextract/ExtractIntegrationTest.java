@@ -46,7 +46,7 @@ public class ExtractIntegrationTest {
 
     private String baseUrl = "http://localhost:";
 
-    private String extractServiceUri = "/api/locations/v1/extractdata";
+    private String extractServiceUri = "/api/locations/v1/dataextract";
 
     @Autowired
     private DataExtractService dataExtractService;
@@ -91,7 +91,7 @@ public class ExtractIntegrationTest {
         given().when().get(path).then().body(CoreMatchers.containsString(Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE)).statusCode(201);
     }
 
-    @Test
+    @Test //TODO: reported as flaky by MFS-415 but worth doing the required refactoring first: MFS-402
     public void downloadExtract() throws UnsupportedEncodingException, InterruptedException {
 
         final String path = baseUrl + port + extractServiceUri;

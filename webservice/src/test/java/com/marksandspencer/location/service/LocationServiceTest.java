@@ -2,7 +2,6 @@ package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationListing;
-import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.repository.LocationRepository;
@@ -81,30 +80,6 @@ public class LocationServiceTest {
 		}
 	}
 
-	@Test
-	public void shouldAddLocationToRepository() {
-        final LocationRepository locationRepository = mock(LocationRepository.class);
-        final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        when(locationRepository.save(LocationFactory.getLocation())).thenReturn(LocationFactory.getLocation());
-
-        final Location location = locationService.addLocation(LocationFactory.getLocation());
-
-        assertNotNull(location);
-        assertThat(location.getLocationId(), is(LOCATION_ID));
-        assertThat(location.getLocationName(), is(NAME));
-        assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
-	}
-
-	@Test
-	public void shouldUpdateLocation() {
-        final LocationRepository locationRepository = mock(LocationRepository.class);
-        final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        final Location location = LocationFactory.getLocation();
-        when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(location);
-
-        locationService.updateLocation(location);
-		verify(locationRepository, times(1)).save(location);
-    }
 
 	@Test
 	public void shouldDeleteLocationByLocationId() {
@@ -138,36 +113,6 @@ public class LocationServiceTest {
 
         assertThat(exists, is(false));
     }
-
-	@Test
-	public void shouldThrowLocationAlreadyExistsException() {
-		final LocationRepository locationRepository = mock(LocationRepository.class);
-		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		final Location location = new Location();
-		location.setLocationId(LOCATION_ID);
-		when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(location);
-		try {
-			locationService.addLocation(location);
-			fail("Expected an exception to be thrown as the service already exists" );
-		} catch (LocationAlreadyExistsException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("The given location already exists"));
-		}
-	}
-
-	@Test
-	public void shouldThrowLocationNotFoundException() {
-		final LocationRepository locationRepository = mock(LocationRepository.class);
-		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		final Location location = new Location();
-		location.setLocationId(LOCATION_ID);
-		when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(null);
-		try {
-			locationService.updateLocation(location);
-			fail("Expected an exception to be thrown as unable to find the service" );
-		} catch (NoLocationFoundException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Location:178945"));
-		}
-	}
 
     @Test
 	public void shouldGetLocationListing() {
@@ -205,6 +150,20 @@ public class LocationServiceTest {
 	}
 
 	@Test
+	public void shouldGetLocationBySapSiteCodeNoLocationFoundException() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findBySapSiteCode(mockSapSiteCode)).thenReturn(null);
+
+		try {
+			locationService.getLocationBySapSiteCode(mockSapSiteCode);
+			fail("Expected an exception to be thrown as the location does not exist" );
+		} catch (NoLocationFoundException e) {
+			assertTrue(e.getMessage().equalsIgnoreCase("Location with sapSiteCode " + mockSapSiteCode + " could not be found."));
+		}
+	}
+
+	@Test
 	public void shouldGetLocationsBySapSiteCode() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
@@ -230,9 +189,9 @@ public class LocationServiceTest {
 		final String regex = "oxford circus";
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findByLocationNameMatchesRegex(null, regex)).thenReturn(LocationFactory.getLocations());
+		when(locationRepository.findByLocationName(null, regex)).thenReturn(LocationFactory.getLocations());
 		final Page<LocationListing> locationListings = locationService.searchLocations(null, regex, null);
-		Mockito.verify(locationRepository, times(1)).findByLocationNameMatchesRegex(null, regex);
+		Mockito.verify(locationRepository, times(1)).findByLocationName(null, regex);
 		assertEquals(4, locationListings.getNumberOfElements());
 	}
 
@@ -252,9 +211,9 @@ public class LocationServiceTest {
 		final String regexId = "1234";
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findByLocationNameMatchesRegexAndLocationIdMatchesRegex(null, regexName, regexId)).thenReturn(LocationFactory.getLocations());
+		when(locationRepository.findByLocationNameAndLocationId(null, regexName, regexId)).thenReturn(LocationFactory.getLocations());
 		final Page<LocationListing> locationListings = locationService.searchLocations(regexId, regexName, null);
-		Mockito.verify(locationRepository, times(1)).findByLocationNameMatchesRegexAndLocationIdMatchesRegex(null, regexName, regexId);
+		Mockito.verify(locationRepository, times(1)).findByLocationNameAndLocationId(null, regexName, regexId);
 		assertEquals(4, locationListings.getNumberOfElements());
 	}
 }

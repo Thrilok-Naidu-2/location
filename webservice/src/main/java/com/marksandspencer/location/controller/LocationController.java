@@ -13,8 +13,6 @@ import com.marksandspencer.location.domain.wrappers.response.LocationListWrapper
 import com.marksandspencer.location.domain.wrappers.response.LocationListingListWrapper;
 import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.response.MessageResponse;
-import com.marksandspencer.location.exception.LocationAlreadyExistsException;
-import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.service.LocationService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -28,7 +26,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import javax.validation.Valid;
 import java.io.IOException;
@@ -174,13 +171,4 @@ public class LocationController {
 		return validator.validateUnchecked(schema, node, true);
 	}
 
-	@ExceptionHandler(LocationAlreadyExistsException.class)
-	public ResponseEntity<MessageResponse> locationAlreadyExistsExceptionHandler(final LocationAlreadyExistsException ex) {
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
-	}
-
-	@ExceptionHandler(NoLocationFoundException.class)
-	public ResponseEntity<MessageResponse> noLocationFoundExceptionHandler(final NoLocationFoundException ex) {
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
-	}
 }

@@ -1,7 +1,7 @@
 package com.marksandspencer.dataextract.service.impl;
 
 
-import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Location;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
@@ -28,16 +28,16 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     private DataExtractStatusRepository dataExtractStatusRepository;
 
-    private CloudBlobService cloudBlobService;
+    private BlobManager blobManager;
 
     @Value("${blob.extractInterval}")
     private int extractInterval;
 
     public DataExtractServiceImpl(final LocationRepository locationRepository, final DataExtractStatusRepository dataExtractStatusRepository,
-                                  final CloudBlobService cloudBlobService) {
+                                  final BlobManager blobManager) {
         this.locationRepository = locationRepository;
         this.dataExtractStatusRepository = dataExtractStatusRepository;
-        this.cloudBlobService = cloudBlobService;
+        this.blobManager = blobManager;
     }
 
 
@@ -53,7 +53,7 @@ public class DataExtractServiceImpl implements DataExtractService {
             final List<Location> location = getLocationListing();
             final String extractName = ExtractUtility.createJsonFile(location);
             setExtractionStatus("completed");
-            cloudBlobService.uploadDataExtract(extractName);
+            blobManager.uploadFile(extractName);
 
         } catch (IOException e) {
             throw new NoExtractCreatedException(e.getMessage());
