@@ -1,5 +1,9 @@
-dockerImage: registry.pulp.devops.mnscorp.net/services/location-flume
+dockerImage: registry.pulp.devops.mnscorp.net/services/location-service-jmsbridge
 replicas: 0
+ingress:
+  name: location-jmsbridge
+  domain: dev.platform.mnscorp.net
+  ssl: true
 namespace: centralservices
 pullsecret: servicesimagepullsecret
 svcPort: http
@@ -7,5 +11,5 @@ resources:
   requests:
     memory: 3Gi
     cpu: 300m
-flumeconf: /opt/flume/flume-config.conf
-flumejvm: -Xmx2432m
+jvm: 2400m
+profile: prod
