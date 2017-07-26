@@ -120,7 +120,7 @@ public class StackTest {
         // When
         final HttpResponse httpResponse = HttpClientBuilder.create().setSSLSocketFactory(getSslConnectionSocketFactory()).build().execute(request);
         // Then
-        assertThat(
+        assertThat("Statuscode is not as expected. returned" + httpResponse.getStatusLine().getStatusCode(),
                 httpResponse.getStatusLine().getStatusCode(),
                 equalTo(HttpStatus.OK.value()));
 
