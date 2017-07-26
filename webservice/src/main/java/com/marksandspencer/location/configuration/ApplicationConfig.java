@@ -1,6 +1,7 @@
 package com.marksandspencer.location.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.location.logging.LoggingFilter;
 import com.marksandspencer.location.repository.LocationRepository;
 import com.marksandspencer.location.service.EventHubService;
 import com.marksandspencer.location.service.LocationService;
@@ -10,6 +11,7 @@ import com.mongodb.MongoClientOptions;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
 import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -104,6 +106,16 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		logbackValve.setFilename("logback-access.xml");
 		tomcat.addContextValves(logbackValve);
 		return tomcat;
+	}
+
+	@Bean
+	public FilterRegistrationBean filterBean() {
+		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
+		filterRegBean.setFilter(new LoggingFilter());
+		filterRegBean.addUrlPatterns("/api/locations/v1/*");
+		filterRegBean.setEnabled(Boolean.TRUE);
+		filterRegBean.setName("Requestloggingfilter");
+		return filterRegBean;
 	}
 
 	@Bean
