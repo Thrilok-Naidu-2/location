@@ -2,3 +2,4 @@
 - triggering manual deployment for location jmsbridge
 - triggering manual deployment for location jmsbridge
 - triggering manual deployment for location jmsbridge to connect to stage
+- triggering manual deployment for location jmsbridge to check en variable
