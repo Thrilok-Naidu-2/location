@@ -51,8 +51,7 @@ public class LocationExtractor {
                 siteCdf = (SiteCdf) FileUtils.convertXmlStringToObject((String) record.value(), SiteCdf.class);
                 logger.info("Message successfully read from Kafka ");
             } catch (Exception e) {
-                logger.info("Message unsuccessfully read from Kafka ");
-                logger.info(e.getMessage());
+                logger.error("Message unsuccessfully read from Kafka ", e);
             }
 
             String messageId = "";
@@ -61,7 +60,7 @@ public class LocationExtractor {
                 MDC.put("messageId", messageId);
                 logger.info("Parsing message ");
             } else {
-                logger.info("Parsing message. No messageId found");
+                logger.warn("Parsing message. No messageId found");
             }
 
             List<Location> locationList = null;
@@ -69,25 +68,29 @@ public class LocationExtractor {
                 locationList = i005Parser.parse(siteCdf);
                 logger.info("Successfully parsed record ");
             } catch (Exception e) {
-                logger.info("Unsuccessfully parsed record ");
-                logger.info(e.getMessage());
+                logger.error("Unsuccessfully parsed record ", e);
             }
 
-            final int locationSize = (locationList != null ? locationList.size() : 0);
-            logger.info(locationSize + " locations found ");
-            for (Location location : locationList) {
-                MDC.put("locationId", location.getLocationId());
-                final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
-                if (existingLocation != null) {
-                    logger.info("Location already exists");
-                    locationUpdateHandler.processMessageIfMoreRecentThanExisting(location, existingLocation);
-                    logger.info("Location updated successfully");
-                } else {
-                    locationRepository.save(location);
-                    logger.info("Location saved successfully");
+            try {
+                final int locationSize = (locationList != null ? locationList.size() : 0);
+                logger.info(locationSize + " locations found ");
+                for (Location location : locationList) {
+                    MDC.put("locationId", location.getLocationId());
+                    final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
+                    if (existingLocation != null) {
+                        logger.info("Location already exists");
+                        locationUpdateHandler.processMessageIfMoreRecentThanExisting(location, existingLocation);
+                        logger.info("Location updated successfully");
+                    } else {
+                        locationRepository.save(location);
+                        logger.info("Location saved successfully");
+                    }
+
                 }
-
+            } catch (Exception e) {
+                logger.error("Error occurred whilst trying to save/update record.", e);
             }
+
             latch.countDown();
         } finally {
             MDC.clear();
