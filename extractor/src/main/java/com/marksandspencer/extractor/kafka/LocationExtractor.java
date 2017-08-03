@@ -52,6 +52,7 @@ public class LocationExtractor {
                 logger.info("Message successfully read from Kafka ");
             } catch (Exception e) {
                 logger.error("Message unsuccessfully read from Kafka ", e);
+                throw e;
             }
 
             String messageId = "";
@@ -69,6 +70,7 @@ public class LocationExtractor {
                 logger.info("Successfully parsed record ");
             } catch (Exception e) {
                 logger.error("Unsuccessfully parsed record ", e);
+                throw e;
             }
 
             try {
@@ -89,10 +91,11 @@ public class LocationExtractor {
                 }
             } catch (Exception e) {
                 logger.error("Error occurred whilst trying to save/update record.", e);
+                throw e;
             }
 
-            latch.countDown();
         } finally {
+            latch.countDown();
             MDC.clear();
         }
 
