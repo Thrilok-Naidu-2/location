@@ -93,9 +93,9 @@ public class LocationExtractor {
                 logger.error("Error occurred whilst trying to save/update record.", e);
                 throw e;
             }
+            latch.countDown();
 
         } finally {
-            latch.countDown();
             MDC.clear();
         }
 
