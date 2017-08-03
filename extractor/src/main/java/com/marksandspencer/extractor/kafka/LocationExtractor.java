@@ -7,7 +7,7 @@ import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.jboss.logging.MDC;
+import org.slf4j.MDC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,7 +46,7 @@ public class LocationExtractor {
             SiteCdf siteCdf = null;
             try {
                 MDC.put("transactionId", UUID.randomUUID().toString());
-                MDC.put("offset", record.offset());
+                MDC.put("offset", String.valueOf(record.offset()));
                 logger.info("Reading message from Kafka ");
                 siteCdf = (SiteCdf) FileUtils.convertXmlStringToObject((String) record.value(), SiteCdf.class);
                 logger.info("Message successfully read from Kafka ");
