@@ -49,3 +49,4 @@ stackTest/.gradle
 stackTest/build
 
 /stackTest/src/stackTest/resources/locationservice_keystore.jks
+/infra/k8s/prod-kubeconfig.yaml
