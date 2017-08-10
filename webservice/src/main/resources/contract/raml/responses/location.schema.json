@@ -76,13 +76,19 @@
       "type": "string"
     },
     "locationOpeningDate": {
-      "type": "string"
+      "type": "string",
+      "description" : "Date in ISO 8601 format. Example: 2017-08-31",
+      "format": "full-date"
     },
     "locationOpenForDeliveriesDate": {
-      "type": "string"
+      "type": "string",
+      "description" : "Date in ISO 8601 format. Example: 2017-08-31",
+      "format": "full-date"
     },
     "locationClosingDate": {
-      "type": "string"
+      "type": "string",
+      "description" : "Date in ISO 8601 format. Example: 2017-08-31",
+      "format": "full-date"
     },
     "timeZoneOffset": {
       "type": "string"
@@ -94,10 +100,14 @@
           "type": "string"
         },
         "blockFromDate": {
-          "type": "string"
+          "type": "string",
+          "description" : "Date in ISO 8601 format. Example: 2017-08-31",
+          "format": "full-date"
         },
         "blockToDate": {
-          "type": "string"
+          "type": "string",
+          "description" : "Date in ISO 8601 format. Example: 2017-08-31",
+          "format": "full-date"
         }
       },
       "required": [

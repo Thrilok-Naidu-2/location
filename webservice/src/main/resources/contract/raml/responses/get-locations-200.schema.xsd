@@ -42,14 +42,14 @@
 							</xs:element>
 							<xs:element type="xs:string" name="locationClass"/>
 							<xs:element type="xs:string" name="currencyCode"/>
-							<xs:element type="xs:int" name="locationOpeningDate" minOccurs="0"/>
-							<xs:element type="xs:int" name="locationClosingDate" minOccurs="0"/>
+							<xs:element type="xs:date" name="locationOpeningDate" minOccurs="0"/>
+							<xs:element type="xs:date" name="locationClosingDate" minOccurs="0"/>
 							<xs:element name="locationStatus">
 								<xs:complexType mixed="true">
 									<xs:sequence>
 										<xs:element type="xs:string" name="blockingReason" minOccurs="0"/>
-										<xs:element type="xs:int" name="blockFromDate" minOccurs="0"/>
-										<xs:element type="xs:int" name="blockToDate" minOccurs="0"/>
+										<xs:element type="xs:date" name="blockFromDate" minOccurs="0"/>
+										<xs:element type="xs:date" name="blockToDate" minOccurs="0"/>
 									</xs:sequence>
 								</xs:complexType>
 							</xs:element>
