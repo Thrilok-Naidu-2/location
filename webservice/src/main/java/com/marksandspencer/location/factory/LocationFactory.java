@@ -71,9 +71,9 @@ public class LocationFactory {
         location.setLocationClass(DEPOT);
         location.setTelephone("01304 234 234");
         location.setLocationClosingDate(
-                DateParserUtils.formatDate("199990424"));
+                DateParserUtils.formatDate("19990424"));
         location.setLocationOpeningDate(
-                DateParserUtils.formatDate("199990312"));
+                DateParserUtils.formatDate("19990312"));
         location.setCurrencyCode("£");
         location.setLocationDescription("Manchester");
         location.setLocationProfile(Location.LocationProfile.DO_NOT_USE);

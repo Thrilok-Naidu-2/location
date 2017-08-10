@@ -6,6 +6,7 @@ import com.marksandspencer.dataextract.configuration.Constant;
 
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Location;
+import com.marksandspencer.dataextract.helper.DateParserUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.LocationRepository;
 import com.marksandspencer.dataextract.service.DataExtractService;
@@ -69,11 +70,11 @@ public class ExtractIntegrationTest {
         location.setCurrencyCode("GBP");
         location.setLatitude("1001");
         location.setLocationClass("Class");
-        location.setLocationClosingDate("99991231");
+        location.setLocationClosingDate(DateParserUtils.formatDate("99991231"));
         location.setLocationDescription("Outlet");
         location.setLocationName("Hemel");
-        location.setLocationOpenForDeliveriesDate("yes");
-        location.setLocationOpeningDate("20151231");
+       // location.setLocationOpenForDeliveriesDate("yes");
+        location.setLocationOpeningDate(DateParserUtils.formatDate("20151231"));
         location.setLongitude("1001");
 
         locationRepository.save(location);

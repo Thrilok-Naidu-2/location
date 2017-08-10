@@ -3,6 +3,7 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.parser.I005Parser;
+import com.marksandspencer.helper.location.DateParserUtils;
 import org.junit.Test;
 
 import java.time.format.DateTimeFormatter;
@@ -28,7 +29,7 @@ public class I005ParserTest {
         assertThat(location.getLocationDescription(), is("SUPPLIER") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
-        assertThat(location.getLastUpdatedTimestamp().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME), is(LAST_UPDATED_TIMESTAMP));
+        assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(LAST_UPDATED_TIMESTAMP).toString()));
     }
 
     @Test
