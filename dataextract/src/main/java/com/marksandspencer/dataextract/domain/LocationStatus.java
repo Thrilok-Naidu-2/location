@@ -3,12 +3,16 @@ package com.marksandspencer.dataextract.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.time.LocalDate;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -30,10 +34,12 @@ public class LocationStatus {
     private String blockingReason;
 
     @JsonProperty
-    private String blockFromDate;
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate blockFromDate;
 
     @JsonProperty
-    private String blockToDate;
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate blockToDate;
 
     public String getBlockingReason() {
         return blockingReason;
@@ -43,19 +49,19 @@ public class LocationStatus {
         this.blockingReason = blockingReason;
     }
 
-    public String getBlockFromDate() {
+    public LocalDate getBlockFromDate() {
         return blockFromDate;
     }
 
-    public void setBlockFromDate(final String blockFromDate) {
+    public void setBlockFromDate(final LocalDate blockFromDate) {
         this.blockFromDate = blockFromDate;
     }
 
-    public String getBlockToDate() {
+    public LocalDate getBlockToDate() {
         return blockToDate;
     }
 
-    public void setBlockToDate(final String blockToDate) {
+    public void setBlockToDate(final LocalDate blockToDate) {
         this.blockToDate = blockToDate;
     }
 
@@ -85,10 +91,10 @@ public class LocationStatus {
 
     @Override
     public String toString() {
-        return "LocationStatus{"
-                + "blockingReason='" + blockingReason + '\''
-                + ", blockFromDate='" + blockFromDate + '\''
-                + ", blockToDate='" + blockToDate + '\''
-                + '}';
+        return new ToStringBuilder(this)
+                .append("blockingReason", blockingReason)
+                .append("blockFromDate", blockFromDate)
+                .append("blockToDate", blockToDate)
+                .toString();
     }
 }
