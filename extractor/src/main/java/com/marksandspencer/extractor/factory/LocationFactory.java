@@ -2,17 +2,19 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
+import com.marksandspencer.helper.location.DateParserUtils;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
+
 
 public class LocationFactory {
     private static LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
 
-    private static final LocalDateTime LAST_UPDATED_TIMESTAMP = convertStringToLocalDateTime("2017-02-17T14:24:13");
+    private static final Instant LAST_UPDATED_TIMESTAMP = convertStringToInstant("2017-02-17T14:24:13");
 
-    private static final LocalDateTime LAST_UPDATED_TIMESTAMP_NEW = convertStringToLocalDateTime("2018-02-17T14:24:13");
+    private static final Instant LAST_UPDATED_TIMESTAMP_NEW = convertStringToInstant("2018-02-17T14:24:13");
 
-    private static final LocalDateTime LAST_UPDATED_TIMESTAMP_OLD = convertStringToLocalDateTime("2016-02-17T14:24:13");
+    private static final Instant LAST_UPDATED_TIMESTAMP_OLD = convertStringToInstant("2016-02-17T14:24:13");
 
     /**
 	 * The fields of Location with mock data added.
@@ -49,8 +51,8 @@ public class LocationFactory {
         return location;
     }
 
-    private static LocalDateTime convertStringToLocalDateTime(final String timestamp) {
-        return (LocalDateTime) dateTimeConverter.fromString(timestamp);
+    private static Instant convertStringToInstant(final String timestamp) {
+        return (Instant) DateParserUtils.formatDateTime(timestamp);
     }
 
 

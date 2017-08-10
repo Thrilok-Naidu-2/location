@@ -1,11 +1,12 @@
 package com.marksandspencer.location.factory;
 
 
+import com.marksandspencer.helper.date.DateParserUtils;
 import com.marksandspencer.location.domain.Address;
 import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.domain.ui.LocationForm;
 import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.LocationStatus;
+import com.marksandspencer.location.domain.ui.LocationForm;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -69,8 +70,10 @@ public class LocationFactory {
         location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location.setLocationClass(DEPOT);
         location.setTelephone("01304 234 234");
-        location.setLocationClosingDate("24041999");
-        location.setLocationOpeningDate("12031999");
+        location.setLocationClosingDate(
+                DateParserUtils.formatDate("199990424"));
+        location.setLocationOpeningDate(
+                DateParserUtils.formatDate("199990312"));
         location.setCurrencyCode("£");
         location.setLocationDescription("Manchester");
         location.setLocationProfile(Location.LocationProfile.DO_NOT_USE);
@@ -82,8 +85,10 @@ public class LocationFactory {
         location.setAddress(address);
         final LocationStatus locationStatus = new LocationStatus();
         locationStatus.setBlockingReason("Blocked");
-        locationStatus.setBlockToDate("12031999");
-        locationStatus.setBlockFromDate("13021999");
+        locationStatus.setBlockToDate(
+                DateParserUtils.formatDate("19990312"));
+        locationStatus.setBlockFromDate(
+                DateParserUtils.formatDate("19990213"));
         location.setLocationStatus(locationStatus);
 		return location;
 	}

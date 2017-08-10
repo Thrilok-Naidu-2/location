@@ -1,11 +1,14 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import org.apache.commons.lang.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.time.Instant;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
-import java.time.LocalDateTime;
+
 
 @Document(collection = "Location")
 public class Location {
@@ -14,15 +17,15 @@ public class Location {
 
     private String sapSiteCode;
     
-    private String locationOpeningDate;
+    private LocalDate locationOpeningDate;
 
-    private String locationClosingDate;
+    private LocalDate locationClosingDate;
 
     private String timeZoneOffset;
 
     private String currencyCode;
 
-    private String locationOpenForDeliveriesDate;
+    private LocalDate locationOpenForDeliveriesDate;
 
     private String locationManagerId;
 
@@ -48,7 +51,7 @@ public class Location {
 
     private Location.LocationCategory locationCategory;
 
-    private LocalDateTime lastUpdatedTimestamp;
+    private Instant lastUpdatedTimestamp;
 
     public String getLocationId() {
         return locationId;
@@ -64,19 +67,19 @@ public class Location {
     public void setSapSiteCode(final String sapSiteCode) {
         this.sapSiteCode = sapSiteCode; }
         
-    public String getLocationOpeningDate() {
+    public LocalDate getLocationOpeningDate() {
         return locationOpeningDate;
     }
 
-    public void setLocationOpeningDate(final String locationOpeningDate) {
+    public void setLocationOpeningDate(final LocalDate locationOpeningDate) {
         this.locationOpeningDate = locationOpeningDate;
     }
 
-    public String getLocationClosingDate() {
+    public LocalDate getLocationClosingDate() {
         return locationClosingDate;
     }
 
-    public void setLocationClosingDate(final String locationClosingDate) {
+    public void setLocationClosingDate(final LocalDate locationClosingDate) {
         this.locationClosingDate = locationClosingDate;
     }
 
@@ -96,11 +99,11 @@ public class Location {
         this.currencyCode = currencyCode;
     }
 
-    public String getLocationOpenForDeliveriesDate() {
+    public LocalDate getLocationOpenForDeliveriesDate() {
         return locationOpenForDeliveriesDate;
     }
 
-    public void setLocationOpenForDeliveriesDate(final String locationOpenForDeliveriesDate) {
+    public void setLocationOpenForDeliveriesDate(final LocalDate locationOpenForDeliveriesDate) {
         this.locationOpenForDeliveriesDate = locationOpenForDeliveriesDate;
     }
 
@@ -200,70 +203,38 @@ public class Location {
         this.locationProfile = locationProfile;
     }
 
-    public LocalDateTime getLastUpdatedTimestamp() {
+    public Instant getLastUpdatedTimestamp() {
         return lastUpdatedTimestamp;
     }
 
-    public void setLastUpdatedTimestamp(final LocalDateTime lastUpdatedTimestamp) {
+    public void setLastUpdatedTimestamp(final Instant lastUpdatedTimestamp) {
         this.lastUpdatedTimestamp = lastUpdatedTimestamp;
     }
 
     @Override
     public String toString() {
-        return "Location{"
-                + "locationId='" + locationId
-                + '\''
-                + ", locationOpeningDate='"
-                + locationOpeningDate
-                + '\''
-                + ", locationClosingDate='"
-                + locationClosingDate
-                + '\''
-                + ", timeZoneOffset='"
-                + timeZoneOffset
-                + '\''
-                + ", currencyCode='"
-                + currencyCode
-                + '\''
-                + ", locationOpenForDeliveriesDate='"
-                + locationOpenForDeliveriesDate
-                + '\''
-                + ", locationManagerId='"
-                + locationManagerId
-                + '\''
-                + ", locationStatus="
-                + locationStatus
-                + ", locationClass='"
-                + locationClass
-                + '\''
-                + ", locationName='"
-                + locationName
-                + '\''
-                + ", latitude='"
-                + latitude
-                + '\''
-                + ", longitude='"
-                + longitude
-                + '\''
-                + ", locationDescription='"
-                + locationDescription
-                + '\''
-                + ", locationCategory='"
-                + locationCategory
-                + '\''
-                + ", telephone='"
-                + telephone
-                + '\''
-                + ", email='"
-                + email
-                + '\''
-                + ", address="
-                + address
-                + ", locationProfile="
-                + locationProfile
-                + ", lastUpdatedTimestamp="
-                + lastUpdatedTimestamp
-                + '}';
+        return new ToStringBuilder(this)
+                .append("locationId", locationId)
+                .append("sapSiteCode", sapSiteCode)
+                .append("locationOpeningDate", locationOpeningDate)
+                .append("locationClosingDate", locationClosingDate)
+                .append("timeZoneOffset", timeZoneOffset)
+                .append("currencyCode", currencyCode)
+                .append("locationOpenForDeliveriesDate", locationOpenForDeliveriesDate)
+                .append("locationManagerId", locationManagerId)
+                .append("locationStatus", locationStatus)
+                .append("locationClass", locationClass)
+                .append("locationName", locationName)
+                .append("latitude", latitude)
+                .append("longitude", longitude)
+                .append("locationDescription", locationDescription)
+                .append("telephone", telephone)
+                .append("email", email)
+                .append("address", address)
+                .append("locationProfile", locationProfile)
+                .append("locationCategory", locationCategory)
+                .append("lastUpdatedTimestamp", lastUpdatedTimestamp)
+                .toString();
     }
 
     public enum LocationCategory {

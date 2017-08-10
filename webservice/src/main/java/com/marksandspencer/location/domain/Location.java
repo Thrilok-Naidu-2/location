@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -14,6 +16,7 @@ import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -77,10 +80,12 @@ public class Location {
     private String sapSiteCode;
 
     @JsonProperty
-    private String locationOpeningDate;
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate locationOpeningDate;
 
     @JsonProperty
-    private String locationClosingDate;
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate locationClosingDate;
 
     @JsonProperty
     private String timeZoneOffset;
@@ -89,7 +94,8 @@ public class Location {
     private String currencyCode;
 
     @JsonProperty
-    private String locationOpenForDeliveriesDate;
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate locationOpenForDeliveriesDate;
 
     @JsonProperty
     private String locationManagerId;
@@ -142,19 +148,19 @@ public class Location {
     public void setSapSiteCode(final String sapSiteCode) {
         this.sapSiteCode = sapSiteCode; }
 
-    public String getLocationOpeningDate() {
+    public LocalDate getLocationOpeningDate() {
         return locationOpeningDate;
     }
 
-    public void setLocationOpeningDate(final String locationOpeningDate) {
+    public void setLocationOpeningDate(final LocalDate locationOpeningDate) {
         this.locationOpeningDate = locationOpeningDate;
     }
 
-    public String getLocationClosingDate() {
+    public LocalDate getLocationClosingDate() {
         return locationClosingDate;
     }
 
-    public void setLocationClosingDate(final String locationClosingDate) {
+    public void setLocationClosingDate(final LocalDate locationClosingDate) {
         this.locationClosingDate = locationClosingDate;
     }
 
@@ -174,11 +180,11 @@ public class Location {
         this.currencyCode = currencyCode;
     }
 
-    public String getLocationOpenForDeliveriesDate() {
+    public LocalDate getLocationOpenForDeliveriesDate() {
         return locationOpenForDeliveriesDate;
     }
 
-    public void setLocationOpenForDeliveriesDate(final String locationOpenForDeliveriesDate) {
+    public void setLocationOpenForDeliveriesDate(final LocalDate locationOpenForDeliveriesDate) {
         this.locationOpenForDeliveriesDate = locationOpenForDeliveriesDate;
     }
 

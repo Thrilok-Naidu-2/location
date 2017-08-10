@@ -6,12 +6,14 @@ import com.marksandspencer.extractor.domain.persistence.Address;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
+import com.marksandspencer.helper.location.DateParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.time.LocalDateTime;
 
 @Component
 public class I005Parser {
@@ -31,8 +33,10 @@ public class I005Parser {
 
                 location.setLocationId(retrieveLocationId(site));
                 location.setSapSiteCode(StringUtils.right(site.getIntLocNo2(), 4));
-                location.setLocationClosingDate(site.getClosingDate());
-                location.setLocationOpeningDate(site.getOpeningDate());
+                final LocalDate closingDate = DateParserUtils.formatDate(site.getClosingDate());
+                final LocalDate openingDate = DateParserUtils.formatDate(site.getOpeningDate());
+                location.setLocationClosingDate(closingDate);
+                location.setLocationOpeningDate(openingDate);
                 location.setLocationName(retrieveLocationName(site));
                 //Location Description and locationName are same
                 location.setLocationDescription(retrieveLocationName(site));
@@ -56,11 +60,11 @@ public class I005Parser {
         return locationList;
     }
 
-    private LocalDateTime retrieveLastUpdatedTimestamp(final SiteCdf.Header header) {
+    private Instant retrieveLastUpdatedTimestamp(final SiteCdf.Header header) {
         if (header != null) {
             final String createdAt = header.getCreatedAt();
             if (createdAt != null) {
-                return (LocalDateTime) localDateTimeConverter.fromString(createdAt);
+                return DateParserUtils.formatDateTime(createdAt);
             }
         }
         return null;
@@ -77,8 +81,10 @@ public class I005Parser {
         final LocationStatus locationStatus = new LocationStatus();
         if (site.getLayout() != null && site.getLayout().getBlockingReason() != null) {
             locationStatus.setBlockingReason(SiteConstants.blockingReasonMap.get(site.getLayout().getBlockingReason()));
-            locationStatus.setBlockFromDate(site.getLayout().getBlockFromDate());
-            locationStatus.setBlockToDate(site.getLayout().getBlockToDate());
+            locationStatus.setBlockFromDate(
+                    DateParserUtils.formatDate(site.getLayout().getBlockFromDate()));
+            locationStatus.setBlockToDate(
+                    DateParserUtils.formatDate(site.getLayout().getBlockToDate()));
             return locationStatus;
         }
         return null;
