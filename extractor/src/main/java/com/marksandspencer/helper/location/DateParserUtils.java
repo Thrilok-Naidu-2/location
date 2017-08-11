@@ -1,13 +1,12 @@
 package com.marksandspencer.helper.location;
 
+import com.marksandspencer.utils.time.InstantUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
@@ -43,8 +42,7 @@ public class DateParserUtils {
             return null;
         } else {
             try {
-                final LocalDateTime localDateTime = LocalDateTime.parse(dateTimeString, DateTimeFormatter.ISO_LOCAL_DATE_TIME);
-                return localDateTime.toInstant(ZoneOffset.UTC);
+                return InstantUtils.fromIsoDateTime(dateTimeString);
             } catch (DateTimeParseException parseException) {
                 logger.error("Exception :" + parseException.getMessage());
                 return null;
