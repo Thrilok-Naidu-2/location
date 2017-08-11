@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.helper.location.DateParserUtils;
 import org.junit.Test;
 
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
