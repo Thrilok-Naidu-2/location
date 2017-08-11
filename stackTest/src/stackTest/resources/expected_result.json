@@ -4,8 +4,8 @@
   "locationDescription": "LIVERPOOL",
   "locationStatus": {
     "blockingReason": "Open for Delivery",
-    "blockFromDate": "19880101",
-    "blockToDate": "99991231"
+    "blockFromDate": "1988-01-01",
+    "blockToDate": "9999-12-31"
   },
   "locationName": "LIVERPOOL",
   "telephone": "0151 708 8383",
@@ -13,8 +13,8 @@
   "locationCategory": "Store",
   "locationClass": "ZCCL18",
   "currencyCode": "GBP",
-  "locationOpeningDate": "19281128",
-  "locationClosingDate": "2017-06-12T12:52:47.212Z",
+  "locationOpeningDate": "1928-11-28",
+  "locationClosingDate": "2017-06-12",
   "address": {
     "city": "Liverpool",
     "postcode": "L1 1DF",

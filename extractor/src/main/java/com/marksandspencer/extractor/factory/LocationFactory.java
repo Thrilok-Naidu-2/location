@@ -52,7 +52,7 @@ public class LocationFactory {
     }
 
     private static Instant convertStringToInstant(final String timestamp) {
-        return (Instant) DateParserUtils.formatDateTime(timestamp);
+        return DateParserUtils.formatDateTime(timestamp);
     }
 
 
