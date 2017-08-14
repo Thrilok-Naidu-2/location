@@ -1,4 +1,4 @@
 ###
 - Triggering redeployment of environment.
 - triggering redeployment after changing CPU
-* trigger deploy to new cluster
+* trigger deploy to new cluster 2
