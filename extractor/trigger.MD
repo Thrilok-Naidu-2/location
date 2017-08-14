@@ -5,4 +5,4 @@
 * trigger redeployment to staging and dev environment
 * trigger redeployment after changing the CPU  
 * trigger deploy to new cluster
- 
+* trigger deploy to new dev cluster
