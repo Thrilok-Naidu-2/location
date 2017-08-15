@@ -3,7 +3,7 @@ replicas: 0
 ingress:
   name: location-service
   domain: prod.services.mnscorp.net
-  ssl: true
+  ssl: false
   access_policy: 'mns-only'
 namespace: centralservices
 pullsecret: servicesimagepullsecret
