@@ -2,7 +2,7 @@ dockerImage: registry.pulp.devops.mnscorp.net/services/location-service-extracto
 replicas: 0
 ingress:
   name: location-service
-  domain: dev.platform.mnscorp.net
+  domain: prod.services.mnscorp.net
   ssl: true
 namespace: centralservices
 pullsecret: servicesimagepullsecret
