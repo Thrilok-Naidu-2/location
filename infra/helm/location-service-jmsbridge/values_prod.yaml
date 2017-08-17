@@ -11,5 +11,5 @@ resources:
   requests:
     memory: 1G
     cpu: 300m
-jvm: 2400m
+jvm: 1G
 profile: prod
