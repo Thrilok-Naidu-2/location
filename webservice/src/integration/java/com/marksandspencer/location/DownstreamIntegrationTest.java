@@ -37,7 +37,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles(profiles = "prod")
+@ActiveProfiles(profiles = "dev")
 public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
