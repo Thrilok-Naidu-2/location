@@ -15,12 +15,12 @@
 		<locationCategory>STORE</locationCategory>
 		<locationClass>ZCCL18</locationClass>
 		<currencyCode>GBP</currencyCode>
-		<locationOpeningDate>19281128</locationOpeningDate>
-		<locationClosingDate>99991231</locationClosingDate>
+		<locationOpeningDate>1928-11-28</locationOpeningDate>
+		<locationClosingDate>9999-12-31</locationClosingDate>
 		<locationStatus>
 			<blockingReason>Open for Delivery</blockingReason>
-			<blockFromDate>19880101</blockFromDate>
-			<blockToDate>99991231</blockToDate>
+			<blockFromDate>1988-01-01</blockFromDate>
+			<blockToDate>9999-12-31</blockToDate>
 		</locationStatus>
 	</location>
 	<location>
@@ -38,12 +38,12 @@
 		<locationCategory>STORE</locationCategory>
 		<locationClass>ZCCL18</locationClass>
 		<currencyCode>GBP</currencyCode>
-		<locationOpeningDate>19281128</locationOpeningDate>
-		<locationClosingDate>99991231</locationClosingDate>
+		<locationOpeningDate>1928-11-28</locationOpeningDate>
+		<locationClosingDate>9999-12-31</locationClosingDate>
 		<locationStatus>
 			<blockingReason>Open for Delivery</blockingReason>
-			<blockFromDate>19880101</blockFromDate>
-			<blockToDate>99991231</blockToDate>
+			<blockFromDate>1988-01-01</blockFromDate>
+			<blockToDate>9999-12-31</blockToDate>
 		</locationStatus>
 	</location>
 </locations>

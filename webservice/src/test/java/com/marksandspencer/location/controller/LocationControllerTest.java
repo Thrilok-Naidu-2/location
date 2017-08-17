@@ -11,6 +11,7 @@ import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.apache.http.HttpStatus;
 import org.junit.Before;
 
+import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
@@ -89,6 +90,8 @@ public class LocationControllerTest {
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
 	}
 
+	// need to be added back once we are supporting xml response. right now xml reponse are not supported
+	@Ignore
 	@Test
 	public void shouldGetLocationByIdForXml() {
 		when(locationService.getLocationById(mockedLocationId)).thenReturn(LocationFactory.getLocation());

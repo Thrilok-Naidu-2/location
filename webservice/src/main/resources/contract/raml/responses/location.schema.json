@@ -76,13 +76,19 @@
       "type": "string"
     },
     "locationOpeningDate": {
-      "type": "string"
+      "type": "string",
+      "description" : "Date in ISO 8601 format. Example: 2017-08-31",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
     },
     "locationOpenForDeliveriesDate": {
-      "type": "string"
+      "type": "string",
+      "description" : "Date in ISO 8601 format. Example: 2017-08-31",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
     },
     "locationClosingDate": {
-      "type": "string"
+      "type": "string",
+      "description" : "Date in ISO 8601 format. Example: 2017-08-31",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
     },
     "timeZoneOffset": {
       "type": "string"
@@ -94,10 +100,14 @@
           "type": "string"
         },
         "blockFromDate": {
-          "type": "string"
+          "type": "string",
+          "description" : "Date in ISO 8601 format. Example: 2017-08-31",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
         },
         "blockToDate": {
-          "type": "string"
+          "type": "string",
+          "description" : "Date in ISO 8601 format. Example: 2017-08-31",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
         }
       },
       "required": [

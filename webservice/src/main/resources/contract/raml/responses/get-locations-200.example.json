@@ -15,12 +15,12 @@
       "locationCategory": "Store",
       "locationClass": "ZCCL18",
       "currencyCode": "GBP",
-      "locationOpeningDate": "19281128",
-      "locationClosingDate": "99991231",
+      "locationOpeningDate": "1928-11-28",
+      "locationClosingDate": "9999-12-31",
       "locationStatus": {
         "blockingReason": "Open for Delivery",
-        "blockFromDate": "19880101",
-        "blockToDate": "99991231"
+        "blockFromDate": "1988-01-01",
+        "blockToDate": "9999-12-31"
       }
     },
     {
@@ -38,12 +38,12 @@
       "locationCategory": "Store",
       "locationClass": "ZCCL18",
       "currencyCode": "GBP",
-      "locationOpeningDate": "19281128",
-      "locationClosingDate": "99991231",
+      "locationOpeningDate": "1928-11-28",
+      "locationClosingDate": "9999-12-31",
       "locationStatus": {
         "blockingReason": "Open for Delivery",
-        "blockFromDate": "19880101",
-        "blockToDate": "99991231"
+        "blockFromDate": "1988-01-01",
+        "blockToDate": "9999-12-31"
       }
     }
   ]
