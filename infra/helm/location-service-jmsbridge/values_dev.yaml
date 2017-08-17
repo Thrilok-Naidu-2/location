@@ -12,4 +12,4 @@ resources:
     memory: 3Gi
     cpu: 300m
 jvm: 2400m
-profile: prod
+profile: dev
