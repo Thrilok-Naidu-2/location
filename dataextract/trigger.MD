@@ -4,4 +4,5 @@
 - triggering after changing the CPU
 * trigger deploy to new cluster
 - SSL disabled for dataextract stage ingress
-- trigger deploy to new dev cluster
+- trigger deploy to new dev cluster x2
+    
