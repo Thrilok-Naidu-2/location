@@ -1,9 +1,6 @@
 package com.marksandspencer.dataextract;
 
-import static io.restassured.RestAssured.given;
-
 import com.marksandspencer.dataextract.configuration.Constant;
-
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Location;
 import com.marksandspencer.dataextract.helper.DateParserUtils;
@@ -12,12 +9,11 @@ import com.marksandspencer.dataextract.repository.LocationRepository;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.hamcrest.CoreMatchers;
 import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
 import org.junit.Assert;
-
+import org.junit.Before;
+import org.junit.Ignore;
+import org.junit.Test;
 import org.junit.runner.RunWith;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -31,12 +27,14 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
+import static io.restassured.RestAssured.given;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("test")
+@Ignore
 public class ExtractIntegrationTest {
 
     @LocalServerPort
