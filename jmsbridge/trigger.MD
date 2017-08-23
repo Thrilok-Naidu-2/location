@@ -3,4 +3,5 @@
 - triggering manual deployment for location jmsbridge
 - triggering manual deployment for location jmsbridge to connect to stage
 - triggering manual deployment for location jmsbridge to check en variable
+- SON triggering manual build 23rd august 
 - updated dev kubeconfig
