@@ -13,3 +13,5 @@ resources:
     cpu: 300m
 jvm: 1000m
 profile: prod
+queue:  MS_AZ.SITE_CDF_I0005.ERQ
+kafkatopic: I0005
