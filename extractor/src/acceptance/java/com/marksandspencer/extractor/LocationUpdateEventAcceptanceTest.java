@@ -25,9 +25,6 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import static org.mockito.Mockito.anyString;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
