@@ -40,9 +40,6 @@ public class LocationUpdateEventAcceptanceTest {
     @Autowired
     private I005Parser i005Parser;
 
-    @MockBean(name = "eventHubService")
-     private EventHubService eventHubService;
-
     @MockBean(name = "locationRepository")
     private LocationRepository locationRepository;
 
@@ -80,7 +77,6 @@ public class LocationUpdateEventAcceptanceTest {
         putMessageOnKafka(topic, locationMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(300);
-        verify(eventHubService, never()).sendEvent(anyString());
     }
 
 
@@ -92,7 +88,6 @@ public class LocationUpdateEventAcceptanceTest {
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
-//        verify(eventHubService).sendEvent(anyString());
     }
 
     @AfterClass
