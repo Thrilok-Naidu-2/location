@@ -19,11 +19,11 @@ import java.net.URI;
 @ConfigurationProperties(prefix = "location")
 public class ApplicationConfig {
 
-	private static final String DEFAULT_BROKER_URL = "51.140.103.40";
+	private static final String DEFAULT_BROKER_URL = "dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com";
 
 	private static final String MQ_QUEUE = "MS_AZ.SITE_CDF_I0005.ERQ";
 
-	private static final String MQ_QUEUE_MGR = "AZMQGW01";
+	private static final String MQ_QUEUE_MGR = "AZMQES01";
 
 	private static final String MQ_CHANNEL = "CONNECT.SVRCONN";
 
