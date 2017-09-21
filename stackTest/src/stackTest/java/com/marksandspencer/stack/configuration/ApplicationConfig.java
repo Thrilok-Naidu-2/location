@@ -1,4 +1,4 @@
-package com.marksandspencer.stack;
+package com.marksandspencer.stack.configuration;
 
 import com.ibm.mq.jms.MQConnectionFactory;
 import com.ibm.msg.client.wmq.WMQConstants;

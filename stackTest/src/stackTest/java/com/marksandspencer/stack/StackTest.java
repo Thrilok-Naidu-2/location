@@ -1,7 +1,12 @@
 package com.marksandspencer.stack;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.marksandspencer.stack.configuration.ApplicationConfig;
+import com.marksandspencer.stack.configuration.MongoConfig;
+import com.marksandspencer.stack.configuration.SecurityConfig;
+import com.marksandspencer.stack.repository.LocationRepository;
 import junit.framework.TestCase;
+import org.apache.commons.lang.StringUtils;
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
@@ -14,8 +19,7 @@ import org.apache.http.conn.ssl.TrustSelfSignedStrategy;
 import org.apache.http.impl.auth.BasicScheme;
 import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.protocol.BasicHttpContext;
-import org.joda.time.DateTime;
-import org.joda.time.DateTimeZone;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -27,6 +31,7 @@ import org.springframework.jms.core.JmsTemplate;
 import org.springframework.jms.core.MessageCreator;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.w3c.dom.Document;
+import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
 
@@ -41,14 +46,13 @@ import javax.xml.transform.TransformerException;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
-
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.StringWriter;
-import java.io.FileInputStream;
-import java.io.BufferedReader;
 import java.io.InputStreamReader;
-import java.io.File;
+import java.io.StringWriter;
 import java.net.URL;
 import java.security.KeyStore;
 
@@ -64,7 +68,7 @@ import static org.junit.Assert.assertThat;
  * Tests for the MQ -> Webservice API connection.
  */
 @RunWith(SpringRunner.class)
-@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class})
 public class StackTest {
 
     @Autowired
@@ -75,6 +79,9 @@ public class StackTest {
 
     @Autowired
     private JmsTemplate jmsTemplate;
+
+    @Autowired
+    private LocationRepository locationRepository;
 
     @Value("${keystore.password}")
     private String keystorePasswd;
@@ -87,7 +94,7 @@ public class StackTest {
 
     private String sapSiteCode;
 
-    private String dynamicAttributeValue;
+    private String productId;
 
     private SecurityConfig.User user;
 
@@ -101,9 +108,12 @@ public class StackTest {
         user = securityConfig.getUser();
         sampleResourceUri = StackTest.class.getClassLoader().getResource("sample-location.xml");
         expectedJsonUri = StackTest.class.getClassLoader().getResource("expected_result.json");
-        dynamicAttributeValue = DateTime.now(DateTimeZone.UTC).toString();
     }
 
+    @After
+    public void tearDown() {
+        locationRepository.delete(productId);
+    }
 
     @Test
     public void testPushMessageGetLocation() throws JMSException, IOException, AuthenticationException {
@@ -158,11 +168,14 @@ public class StackTest {
             final DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
             final DocumentBuilder db = dbf.newDocumentBuilder();
             final Document doc = db.parse(sampleResourceUri.getPath());
-            sapSiteCode = doc.getElementsByTagName("Site").item(0).getTextContent();
-            final NodeList list = doc.getElementsByTagName("ClosingDate");
-            for (int i = 0; i < list.getLength(); i++) {
-                list.item(i).setTextContent(dynamicAttributeValue);
-            }
+            final NodeList nl1 = doc.getElementsByTagName("IntlLocNo1");
+            final NodeList nl2 = doc.getElementsByTagName("IntLocNo2");
+            final NodeList nl3 = doc.getElementsByTagName("IntLocNoInd");
+            final Node intLocNo1 = nl1.item(0);
+            final Node intLocNo2 = nl2.item(0);
+            final Node intLocNoInd = nl3.item(0);
+            sapSiteCode = StringUtils.right(intLocNo2.getTextContent(), 4);
+            productId = intLocNo1.getTextContent() + intLocNo2.getTextContent() + intLocNoInd.getTextContent();
             final StringWriter writer = new StringWriter();
             TransformerFactory.newInstance().newTransformer().transform(new DOMSource(doc), new StreamResult(writer));
             return writer.getBuffer().toString();
