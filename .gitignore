@@ -43,10 +43,10 @@ build
 /dataextract/gradle.properties
 /dataextract/locations.csv
 /infra/k8s/staging-kubeconfig.yaml
-/stackTest/src/stackTest/resources/application.yml
 classes
 stackTest/.gradle
 stackTest/build
 
 /stackTest/src/stackTest/resources/locationservice_keystore.jks
 /infra/k8s/prod-kubeconfig.yaml
+/stackTest/src/stackTest/resources/application-credentials.yml
