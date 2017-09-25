@@ -25,7 +25,7 @@ public class LocationAcceptanceTest extends BaseExtractAcceptanceTests {
 
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
-    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/blob/location.schema.json";
+    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/blob/locations.schema.json";
 
     @Autowired
     private LocationConfig locationConfig;
@@ -95,12 +95,12 @@ public class LocationAcceptanceTest extends BaseExtractAcceptanceTests {
 
     @Override
     protected void assertContentValues(ValidatableResponse blobContent) {
-        Location[] nodes =
+        Location[] locations =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
                         .extract().as(Location[].class);
 
-        assertThat(nodes.length, greaterThanOrEqualTo(1));
-        assertTrue((asList(nodes).contains(testEntity)));
+        assertThat(locations.length, greaterThanOrEqualTo(1));
+        assertTrue((asList(locations).contains(testEntity)));
     }
 }

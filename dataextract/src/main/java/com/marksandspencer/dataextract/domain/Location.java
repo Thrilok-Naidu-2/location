@@ -293,6 +293,7 @@ public class Location {
 
         return new EqualsBuilder()
                 .append(locationId, location.locationId)
+                .append(sapSiteCode, location.sapSiteCode)
                 .append(locationOpeningDate, location.locationOpeningDate)
                 .append(locationClosingDate, location.locationClosingDate)
                 .append(timeZoneOffset, location.timeZoneOffset)

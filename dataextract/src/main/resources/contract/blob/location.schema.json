@@ -1,7 +1,5 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "array",
-  "items": {
     "type": "object",
     "properties": {
       "locationId": {
@@ -22,28 +20,17 @@
       "email": {
         "type": "string"
       },
-      "address": {
-        "type": "object",
-        "properties": {
-          "city": {
-            "type": "string"
-          },
-          "postcode": {
-            "type": "string"
-          },
-          "country": {
-            "type": "string"
-          },
-          "addressLine": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "city",
-          "postcode",
-          "country",
-          "addressLine"
-        ]
+      "city": {
+        "type": "string"
+      },
+      "postcode": {
+        "type": "string"
+      },
+      "country": {
+        "type": "string"
+      },
+      "addressLine": {
+        "type": "string"
       },
       "locationProfile": {
         "enum": [
@@ -95,37 +82,21 @@
       "timeZoneOffset": {
         "type": "string"
       },
-      "locationStatus": {
-        "type": "object",
-        "properties": {
-          "blockingReason": {
-            "type": "string"
-          },
-          "blockFromDate": {
-            "type": "string",
-            "description": "Date in ISO 8601 format. Example: 2017-08-31",
-            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
-          },
-          "blockToDate": {
-            "type": "string",
-            "description": "Date in ISO 8601 format. Example: 2017-08-31",
-            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
-          }
-        },
-        "required": [
-          "blockingReason"
-        ]
+      "blockingReason": {
+        "type": "string"
+      },
+      "blockFromDate": {
+        "type": "string",
+        "description": "Date in ISO 8601 format. Example: 2017-08-31",
+        "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+      },
+      "blockToDate": {
+        "type": "string",
+        "description": "Date in ISO 8601 format. Example: 2017-08-31",
+        "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
       }
     },
-    "required": [
-      "locationId",
-      "locationDescription",
-      "address",
-      "locationProfile",
-      "locationCategory",
-      "locationClass",
-      "currencyCode",
-      "locationStatus"
-    ]
+      "required": [
+        "locationId"
+      ]
   }
-}
