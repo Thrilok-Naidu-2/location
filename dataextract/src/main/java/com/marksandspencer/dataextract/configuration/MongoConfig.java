@@ -1,11 +1,12 @@
 package com.marksandspencer.dataextract.configuration;
 
+
 import com.mongodb.MongoClientOptions;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class ApplicationConfig {
+public class MongoConfig {
 
     @Bean
     public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
@@ -15,4 +16,5 @@ public class ApplicationConfig {
             return MongoClientOptions.builder().sslEnabled(false).build();
         }
     }
+
 }
