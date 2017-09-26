@@ -7,3 +7,4 @@
 - trigger deploy to new dev cluster x2
 - trigger to run cleanly through pipeline      
 - wrong units for memory
+ 
