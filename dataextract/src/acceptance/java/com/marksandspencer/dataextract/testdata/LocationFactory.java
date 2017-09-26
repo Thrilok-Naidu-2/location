@@ -4,6 +4,8 @@ import com.marksandspencer.dataextract.domain.Address;
 import com.marksandspencer.dataextract.domain.Location;
 import com.marksandspencer.dataextract.domain.LocationStatus;
 
+import java.time.LocalDate;
+
 
 public class LocationFactory {
 
@@ -25,7 +27,16 @@ public class LocationFactory {
         location.setLocationName(LOCATION_NAME);
         location.setSapSiteCode(SAP_SITE_CODE);
         location.setLocationDescription(LOCATION_DESCRIPTION);
-        location.setAddress(new Address());
+        Address address = new Address();
+        address.setAddressLine("test address line");
+        address.setCity("Test City");
+        address.setCountry("Test Country");
+        address.setPostcode("T110TT");
+        location.setAddress(address);
+        LocationStatus locationStatus = new LocationStatus();
+        locationStatus.setBlockingReason("Test Reason");
+        locationStatus.setBlockFromDate(LocalDate.now());
+        locationStatus.setBlockToDate(LocalDate.now());
         location.setLocationStatus(new LocationStatus());
         location.setTelephone("123456789");
         location.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);

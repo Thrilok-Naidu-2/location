@@ -20,17 +20,19 @@
       "email": {
         "type": "string"
       },
-      "city": {
-        "type": "string"
-      },
-      "postcode": {
-        "type": "string"
-      },
-      "country": {
-        "type": "string"
-      },
-      "addressLine": {
-        "type": "string"
+      "address": {
+        "city": {
+          "type": "string"
+        },
+        "postcode": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "addressLine": {
+          "type": "string"
+        }
       },
       "locationProfile": {
         "enum": [
@@ -82,21 +84,26 @@
       "timeZoneOffset": {
         "type": "string"
       },
-      "blockingReason": {
-        "type": "string"
-      },
-      "blockFromDate": {
-        "type": "string",
-        "description": "Date in ISO 8601 format. Example: 2017-08-31",
-        "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
-      },
-      "blockToDate": {
-        "type": "string",
-        "description": "Date in ISO 8601 format. Example: 2017-08-31",
-        "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+      "locationStatus": {
+        "blockingReason": {
+          "type": "string"
+        },
+        "blockFromDate": {
+          "type": "string",
+          "description": "Date in ISO 8601 format. Example: 2017-08-31",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+        },
+        "blockToDate": {
+          "type": "string",
+          "description": "Date in ISO 8601 format. Example: 2017-08-31",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+        }
       }
     },
       "required": [
-        "locationId"
-      ]
+        "locationId",
+        "locationName",
+        "sapSiteCode"
+      ],
+      "additionalProperties" : false
   }
