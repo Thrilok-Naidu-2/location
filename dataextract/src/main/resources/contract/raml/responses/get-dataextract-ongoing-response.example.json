@@ -1,6 +1,6 @@
 {
   "status": "STARTED",
-  "resourceUrl": "https://devdataextractblob.blob.core.windows.net/producthierarchyextractcontainer/producthierarchy.json?sig=8M9dEG%2BDDXOusbxu4WHmTfg1TRvQjQp%2B%2F2%2B5lp0msEQ%3D&sv=2016-05-31&si=productHierarchyExtractSasPolicy&sr=b",
-  "started": "2017-06-20T08:25:32.917Z",
-  "expected": "2017-06-20T16:25:32.917Z"
+  "resourceUrl": "https://devdataextractblob.blob.core.windows.net/locationextracts/location.json?sig=OaXqNvgArpm%2BMllO%2Fpr4yuQzat06JQPkuyrRGf9h3XE%3D&sv=2016-05-31&si=locationExtractSasPolicy&sr=b",
+  "started": "2017-09-26T10:21:12.974Z",
+  "expected": "2017-09-26T10:21:22.974Z"
 }

@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
@@ -98,7 +97,6 @@ public class Location {
     private String locationManagerId;
 
     @JsonProperty
-    @JsonUnwrapped
     private LocationStatus locationStatus;
 
     @JsonProperty
@@ -123,7 +121,6 @@ public class Location {
     private String email;
 
     @JsonProperty
-    @JsonUnwrapped
     private Address address;
 
     @JsonProperty
