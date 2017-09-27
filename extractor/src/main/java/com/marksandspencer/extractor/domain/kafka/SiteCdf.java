@@ -96,7 +96,7 @@ public class SiteCdf {
         @XStreamAlias("Layout")
         private Layout layout;
 
-        @XStreamAlias("SupplySite")
+        @XStreamImplicit(itemFieldName = "SupplySite")
         private List<SupplySite> supplySite;
 
         public static class Pos {
