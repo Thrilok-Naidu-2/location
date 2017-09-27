@@ -13,6 +13,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
@@ -31,8 +32,8 @@ import java.io.IOException;
 import static com.marksandspencer.stack.helper.FileUtils.convertDocumentToString;
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
-import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonField;
+import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
@@ -66,6 +67,9 @@ public class StackTest {
 
     @Autowired
     private HttpUtils httpUtils;
+
+    @Value("${wait.time}")
+    private int waitTime;
 
     private String baseApiPath;
 
@@ -122,7 +126,7 @@ public class StackTest {
 
     private void waitForMessageToPassThroughStack() throws InterruptedException {
         System.out.println("Sleeping");
-        Thread.sleep(15000);
+        Thread.sleep(waitTime);
         System.out.println("Awake");
     }
 
