@@ -39,7 +39,7 @@ public class FileUtils {
         return db.parse(url.getPath());
     }
 
-    public static String convertDocumentToString(final Document document) throws TransformerException {
+    public static String serialize(final Document document) throws TransformerException {
         final StringWriter writer = new StringWriter();
         TransformerFactory.newInstance().newTransformer().transform(new DOMSource(document), new StreamResult(writer));
         return writer.getBuffer().toString();

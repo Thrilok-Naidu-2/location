@@ -100,12 +100,12 @@
     </ns0:Header>
     <ns0:Payload>
         <ns0:Site>
-            <SiteNo>TEST</SiteNo>
+            <SiteNo></SiteNo>
             <SiteNo1>00000099999</SiteNo1>
             <Site>9999</Site>
             <AutoDASInd>2</AutoDASInd>
             <Owner>P1190726</Owner>
-            <IntlLocNo1>5012068</IntlLocNo1>
+            <IntlLocNo1>12345012068</IntlLocNo1>
             <IntLocNo2>00438</IntLocNo2>
             <IntLocNoInd>6</IntLocNoInd>
             <CustOrderCollectionType>1</CustOrderCollectionType>

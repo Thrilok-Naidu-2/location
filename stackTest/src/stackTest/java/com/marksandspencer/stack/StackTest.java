@@ -29,7 +29,7 @@ import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
 import java.io.IOException;
 
-import static com.marksandspencer.stack.helper.FileUtils.convertDocumentToString;
+import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonField;
@@ -112,7 +112,7 @@ public class StackTest {
     }
 
     private void sendToMQ() throws TransformerException {
-        final String message = convertDocumentToString(document);
+        final String message = serialize(document);
         sendToMQ(message);
     }
 
