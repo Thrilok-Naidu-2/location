@@ -30,14 +30,6 @@ import java.security.KeyStore;
 @ConfigurationProperties(prefix = "location")
 public class ApplicationConfig {
 
-	private static final String DEFAULT_BROKER_URL = "dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com";
-
-	private static final String MQ_QUEUE = "MS_AZ.SITE_CDF_I0005.ERQ";
-
-	private static final String MQ_QUEUE_MGR = "AZMQES01";
-
-	private static final String MQ_CHANNEL = "CONNECT.SVRCONN";
-
 	private static final String FILENAME_KEYSTORE = "locationservice_keystore.jks";
 
 	@Value("${keystore.password}")
@@ -45,6 +37,18 @@ public class ApplicationConfig {
 
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
+
+	@Value("${mq.broker}")
+	private String DEFAULT_BROKER_URL;
+
+	@Value("${mq.queue}")
+	private String MQ_QUEUE;
+
+	@Value("${mq.queueManager}")
+	private String MQ_QUEUE_MGR;
+
+	@Value("${mq.channel}")
+	private String MQ_CHANNEL;
 
 	@NotNull
 	private String endpoint;
