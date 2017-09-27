@@ -65,6 +65,20 @@ public class LocationServiceTest {
         assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
     }
 
+    @Test
+	public void shouldGetLocationByLocationName() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findLocationByLocationName(NAME)).thenReturn(LocationFactory.getLocation());
+
+		final Location location = locationService.getLocationByName(NAME);
+
+		assertNotNull(location);
+		assertThat(location.getLocationId(), is(LOCATION_ID));
+		assertThat(location.getLocationName(), is(NAME));
+		assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
+	}
+
 	@Test
 	public void shouldThrowNoLocationFoundException() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);

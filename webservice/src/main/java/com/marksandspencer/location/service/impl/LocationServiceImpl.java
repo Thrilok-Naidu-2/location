@@ -47,6 +47,15 @@ public class LocationServiceImpl implements LocationService {
 	}
 
 	@Override
+	public Location getLocationByName(final String locationName) {
+		final Location location = locationRepository.findLocationByLocationName(locationName);
+		if (location == null) {
+			throw new NoLocationFoundException("Location with name " + locationName + " could not be found.");
+		}
+		return location;
+	}
+
+	@Override
 	public List<Location> getLocationById(final List<String> locationId) {
 		return locationRepository.findByLocationIdIn(locationId);
 	}
