@@ -1,112 +1,63 @@
 package com.marksandspencer.dataextract.service.impl;
 
-
-import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.domain.DataExtractStatus;
-import com.marksandspencer.dataextract.domain.Location;
-import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
-import com.marksandspencer.dataextract.helper.ExtractUtility;
-import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.repository.LocationRepository;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.DataExtractService;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.AsyncResult;
-import org.springframework.stereotype.Service;
+import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import com.marksandspencer.dataextract.service.DataExtractorAsync;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import java.io.IOException;
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
-import java.util.concurrent.Future;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
-
-@Service
 public class DataExtractServiceImpl implements DataExtractService {
 
-    private LocationRepository locationRepository;
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private DataExtractStatusRepository dataExtractStatusRepository;
+    private final DataExtractStatusHelper statusHelper;
 
-    private BlobManager blobManager;
+    private final DataExtractorAsync asyncExtractor;
 
-    @Value("${blob.extractInterval}")
-    private int extractInterval;
-
-    public DataExtractServiceImpl(final LocationRepository locationRepository, final DataExtractStatusRepository dataExtractStatusRepository,
-                                  final BlobManager blobManager) {
-        this.locationRepository = locationRepository;
-        this.dataExtractStatusRepository = dataExtractStatusRepository;
-        this.blobManager = blobManager;
+    public DataExtractServiceImpl(
+            final DataExtractStatusHelper statusHelper,
+            final DataExtractorAsync asyncExtractor) {
+        this.statusHelper = statusHelper;
+        this.asyncExtractor = asyncExtractor;
     }
 
+    @Override
+    public DataExtractStatus extractData() {
 
-    public List<Location> getLocationListing() {
-        final List<Location> locationList = locationRepository.findAll();
-        return locationList;
-    }
+        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
+        logger.debug("Extract status at the current data extract request: " + dataExtractStatus);
 
-    @Async
-    public Future<String> extractData() {
-        try {
-            setExtractionStatus("started");
-            final List<Location> location = getLocationListing();
-            final String extractName = ExtractUtility.createJsonFile(location);
-            setExtractionStatus("completed");
-            blobManager.uploadFile(extractName);
-
-        } catch (IOException e) {
-            throw new NoExtractCreatedException(e.getMessage());
-        }
-        return new AsyncResult<>("");
-    }
-
-
-    public boolean isDataExtractionRunning() {
-        final DataExtractStatus dataExtractStatus = getDataExtractStatus();
-        if (dataExtractStatus != null && dataExtractStatus.getExtractStatus().equalsIgnoreCase("started")) {
-            return true;
+        if (statusHelper.needNewExtract(dataExtractStatus)) {
+            logger.debug("Need new extract");
+            dataExtractStatus = startDataExtract();
         } else {
-            return false;
-        }
-    }
-
-    private DataExtractStatus getDataExtractStatus() {
-        return dataExtractStatusRepository.findByExtractName("location");
-    }
-
-
-    private void setExtractionStatus(final String status) {
-        if (status.equalsIgnoreCase("started")) {
-            DataExtractStatus dataExtractStatus = getDataExtractStatus();
-            if (dataExtractStatus != null) {
-                dataExtractStatus.setExtractStatus(status);
-                dataExtractStatus.setExtractTime(Instant.now());
-                dataExtractStatusRepository.save(dataExtractStatus);
-            } else {
-                dataExtractStatus = new DataExtractStatus("location", Instant.now(), status);
-                dataExtractStatusRepository.save(dataExtractStatus);
-            }
-        } else if (status.equalsIgnoreCase("completed")) {
-            final DataExtractStatus extractStatus = getDataExtractStatus();
-            extractStatus.setExtractStatus(status);
-            extractStatus.setExtractTime(Instant.now());
-            dataExtractStatusRepository.save(extractStatus);
-        }
-    }
-
-    public boolean getLatestExtract() {
-        boolean status = true;
-        final DataExtractStatus dataExtractStatus = getDataExtractStatus();
-        if (dataExtractStatus != null) {
-            final Instant lastExtractDateTime = dataExtractStatus.getExtractTime();
-            final Instant currentDate = Instant.now();
-
-            if (ChronoUnit.HOURS.between(lastExtractDateTime, currentDate) < 8) {
-                status = false;
+            if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
+                //We dont set IN_PROGRESS status in the db but want to indicate it to the client
+                //therefore translating the state in this case
+                logger.debug("Setting extract status to " + IN_PROGRESS);
+                dataExtractStatus.setExtractStatus(IN_PROGRESS);
             }
         }
-        return status;
+
+        return dataExtractStatus;
+    }
+
+    private DataExtractStatus startDataExtract() {
+        //The STARTED status is set here and not in the async extractor because we need to return the
+        //status that was already set at the status check or what is set as a result of the check. That is needed
+        //to be able to return the right status and timing information in the response.
+        //While encapsulating it in the async method would be a primary choice it would not make possible (easily) to
+        //return the right status on time dues to the async nature.
+        logger.debug("Setting extract status to " + STARTED);
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED);
+
+        asyncExtractor.startFullDataExtractAsync();
+
+        return dataExtractStatus;
     }
 
 }
