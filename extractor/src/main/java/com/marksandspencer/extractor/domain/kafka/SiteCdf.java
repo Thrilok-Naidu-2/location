@@ -97,7 +97,7 @@ public class SiteCdf {
         private Layout layout;
 
         @XStreamAlias("SupplySite")
-        private SupplySite supplySite;
+        private List<SupplySite> supplySite;
 
         public static class Pos {
             @XStreamAlias("POSCurrency")
@@ -350,6 +350,10 @@ public class SiteCdf {
             this.layout = layout;
         }
 
+        public List<SupplySite> getSupplySite() { return supplySite; }
+
+        public void setSupplySite(List<SupplySite> supplySite) { this.supplySite = supplySite; }
+
         public String getSiteProfile() {
             return siteProfile;
         }
@@ -398,4 +402,6 @@ public class SiteCdf {
     public void setPayload(final Payload payload) {
         this.payload = payload;
     }
+
+
 }
