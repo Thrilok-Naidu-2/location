@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
 import com.marksandspencer.stack.configuration.MongoConfig;
 import com.marksandspencer.stack.configuration.SecurityConfig;
+import com.marksandspencer.stack.domain.LocationPlaceholder;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.LocationRepository;
 import org.apache.http.HttpResponse;
@@ -17,26 +18,23 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
-import org.springframework.jms.core.MessageCreator;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
-import javax.jms.JMSException;
-import javax.jms.Message;
-import javax.jms.Session;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
 import java.io.IOException;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
-import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
-import static com.marksandspencer.stack.helper.JsonUtil.getJsonField;
+import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
-import static org.hamcrest.core.IsEqual.equalTo;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 
 /**
@@ -55,6 +53,8 @@ public class StackTest {
     private final static String PATH_BASE = "/api/locations/v1/";
 
     private final static String PATH_ID = "id/";
+
+    private final static int POLLING_INTERVAL_MS = 1000;
 
     @Autowired
     private ApplicationConfig applicationConfig;
@@ -75,6 +75,8 @@ public class StackTest {
 
     private JsonNode expected;
 
+    private String expectedId;
+
     private Document document;
 
     private HttpResponse response;
@@ -86,8 +88,7 @@ public class StackTest {
 
     @After
     public void tearDown() {
-        final String id = getLocationId();
-        locationRepository.delete(id);
+        locationRepository.delete(expectedId);
     }
 
     @Test
@@ -95,16 +96,17 @@ public class StackTest {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
 
-        sendToMQ();
-        waitForMessageToPassThroughStack();
+        assertExpectedNotInDatabase();
 
-        sendRequest(PATH_ID + getLocationId());
+        sendToMQ();
+        pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();
     }
 
     private void expectFromFile(final String fileName) {
         expected = getJsonFromFile(fileName);
+        expectedId = getLocationId();
     }
 
     private void useXmlFromFile(final String fileName) throws ParserConfigurationException, SAXException, IOException {
@@ -113,21 +115,27 @@ public class StackTest {
 
     private void sendToMQ() throws TransformerException {
         final String message = serialize(document);
-        sendToMQ(message);
+        jmsTemplate.send(session -> session.createTextMessage(message));
     }
 
-    private void sendToMQ(final String message) {
-        jmsTemplate.send(new MessageCreator() {
-            public Message createMessage(final Session session) throws JMSException {
-                return session.createTextMessage(message);
-            }
-        });
-    }
+    private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
+        Instant start = getCurrentTime();
+        Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
 
-    private void waitForMessageToPassThroughStack() throws InterruptedException {
-        System.out.println("Sleeping");
-        Thread.sleep(waitTime);
+        System.out.println("Asleep");
+        while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
+            sendRequest(path);
+            Thread.sleep(POLLING_INTERVAL_MS);
+        }
         System.out.println("Awake");
+    }
+
+    private Instant getCurrentTime() {
+        return Instant.now();
+    }
+
+    private boolean isSuccessfulResponse() {
+        return response != null && isResponseStatusSuccess();
     }
 
     private String getLocationId() {
@@ -138,26 +146,27 @@ public class StackTest {
         response = httpUtils.sendRequest(baseApiPath + path);
     }
 
+    private void assertExpectedNotInDatabase() {
+        final LocationPlaceholder location = locationRepository.findOne(expectedId);
+        assertNull(location);
+    }
+
     private void assertResponseAsExpected() throws IOException {
         assertResponseStatusIsSuccess();
         assertResponseFieldsAsExpected();
     }
 
     private void assertResponseStatusIsSuccess() {
-        int actualValue = response.getStatusLine().getStatusCode();
-        assertThat("Status code is not as expected. Actual status was " + actualValue,
-                actualValue,
-                equalTo(HttpStatus.OK.value()));
+        assertTrue(isResponseStatusSuccess());
     }
 
     private void assertResponseFieldsAsExpected() throws IOException {
         final JsonNode json = getJsonFromHttpResponse(response);
-        assertResponseFieldAsExpected(json, FIELD_ID);
+        assertEquals(json, expected);
     }
 
-    private void assertResponseFieldAsExpected(final JsonNode json, final String field) {
-        assertNotNull(field + " should not be null" , getJsonField(json, field));
-        assertThat(field + " should match", getJsonField(json, field), equalTo(getJsonField(expected, field)));
+    private boolean isResponseStatusSuccess() {
+        return response.getStatusLine().getStatusCode() == HttpStatus.OK.value();
     }
 
 }
