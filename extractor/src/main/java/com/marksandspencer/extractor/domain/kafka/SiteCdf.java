@@ -87,6 +87,9 @@ public class SiteCdf {
         @XStreamAlias("SiteLongitude")
         private String siteLongitude;
 
+        @XStreamAlias("DeptNo")
+        private String deptNo;
+
         @XStreamAlias("POS")
         private  Pos pos;
 
@@ -130,6 +133,9 @@ public class SiteCdf {
 
             @XStreamAlias("PostalAddress")
             protected PostalAddress postalAddress;
+
+            @XStreamAlias("Role")
+            protected String role;
 
             public String getSupplierName() {
                 return supplierName;
@@ -186,6 +192,10 @@ public class SiteCdf {
             public void setSupplierAliasName(final String supplierAliasName) {
                 this.supplierAliasName = supplierAliasName;
             }
+            
+            public String getRole() { return role; }
+
+            public void setRole(final String role) { this.role = role; }
 
             public static class PostalAddress {
                 @XStreamAlias("City")
@@ -362,6 +372,10 @@ public class SiteCdf {
         public void setSiteLongitude(final String siteLongitude) {
             this.siteLongitude = siteLongitude;
         }
+
+        public String getDeptNo() { return deptNo; }
+
+        public void setDeptNo(final String deptNo) { this.deptNo = deptNo; }
     }
 
     public Header getHeader() {
