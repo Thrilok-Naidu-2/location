@@ -2,7 +2,12 @@ package com.marksandspencer.stack.configuration;
 
 import com.ibm.mq.jms.MQConnectionFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import com.marksandspencer.stack.helper.HttpUtils;
+import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
+import org.apache.http.conn.ssl.SSLContexts;
+import org.apache.http.conn.ssl.TrustSelfSignedStrategy;
 import org.hibernate.validator.constraints.NotBlank;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -11,8 +16,14 @@ import org.springframework.jms.core.JmsTemplate;
 
 import javax.jms.ConnectionFactory;
 import javax.jms.JMSException;
+import javax.net.ssl.SSLContext;
 import javax.validation.constraints.NotNull;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
 import java.net.URI;
+import java.net.URL;
+import java.security.KeyStore;
 
 @Configuration
 @EnableConfigurationProperties
@@ -26,6 +37,14 @@ public class ApplicationConfig {
 	private static final String MQ_QUEUE_MGR = "AZMQES01";
 
 	private static final String MQ_CHANNEL = "CONNECT.SVRCONN";
+
+	private static final String FILENAME_KEYSTORE = "locationservice_keystore.jks";
+
+	@Value("${keystore.password}")
+	private String keystorePasswd;
+
+	@Value("${spring.data.mongodb.collectionName}")
+	private String collectionName;
 
 	@NotNull
 	private String endpoint;
@@ -49,6 +68,14 @@ public class ApplicationConfig {
 		return apiKey;
 	}
 
+	public String getCollectionName() {
+		return collectionName;
+	}
+
+	public void setCollectionName(final String collectionName) {
+		this.collectionName = collectionName;
+	}
+
 	@Bean
 	public ConnectionFactory connectionFactory() throws JMSException {
 		final MQConnectionFactory connectionFactory = new MQConnectionFactory();
@@ -66,5 +93,34 @@ public class ApplicationConfig {
 		template.setConnectionFactory(connectionFactory());
 		template.setDefaultDestinationName(MQ_QUEUE);
 		return template;
+	}
+
+	@Bean
+	public HttpUtils httpUtils() {
+		return new HttpUtils();
+	}
+
+	@Bean
+	public SSLConnectionSocketFactory sslConnectionSocketFactory() {
+		SSLConnectionSocketFactory sslsf = null;
+		try {
+			final KeyStore keyStore = KeyStore.getInstance(KeyStore.getDefaultType());
+			final URL keyStoreUrl = ApplicationConfig.class.getClassLoader().getResource(FILENAME_KEYSTORE);
+			final InputStream keyStoreInput = new FileInputStream(new File(keyStoreUrl.getFile()));
+			keyStore.load(keyStoreInput, keystorePasswd.toCharArray());
+			// Trust own CA and all self-signed certs
+			final SSLContext sslcontext = SSLContexts.custom()
+					.loadTrustMaterial(keyStore,
+							new TrustSelfSignedStrategy())
+					.build();
+			sslsf = new SSLConnectionSocketFactory(
+					sslcontext,
+					null,
+					null,
+					SSLConnectionSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return sslsf;
 	}
 }
