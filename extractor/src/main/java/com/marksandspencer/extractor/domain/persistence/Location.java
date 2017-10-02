@@ -59,6 +59,10 @@ public class Location {
 
     private String lastName;
 
+    private String siteCat;
+
+    private String legacyShortDesc;
+
     public String getLocationId() {
         return locationId;
     }
@@ -228,6 +232,14 @@ public class Location {
     public String getLastName() { return lastName; }
 
     public void setLastName(final String lastName) { this.lastName = lastName; }
+
+    public String getSiteCat() { return siteCat; }
+
+    public void setSiteCat(final String siteCat) { this.siteCat = siteCat; }
+
+    public String getLegacyShortDesc() { return legacyShortDesc; }
+
+    public void setLegacyShortDesc(final String legacyShortDesc) { this.legacyShortDesc = legacyShortDesc; }
 
     @Override
     public String toString() {
