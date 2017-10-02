@@ -53,6 +53,12 @@ public class Location {
 
     private Instant lastUpdatedTimestamp;
 
+    private String role;
+
+    private String deptNo;
+
+    private String lastName;
+
     public String getLocationId() {
         return locationId;
     }
@@ -210,6 +216,18 @@ public class Location {
     public void setLastUpdatedTimestamp(final Instant lastUpdatedTimestamp) {
         this.lastUpdatedTimestamp = lastUpdatedTimestamp;
     }
+
+    public String getRole() { return role; }
+
+    public void setRole(final String role) { this.role = role; }
+
+    public String getDeptNo() { return deptNo; }
+
+    public void setDeptNo(final String deptNo) { this.deptNo = deptNo; }
+
+    public String getLastName() { return lastName; }
+
+    public void setLastName(final String lastName) { this.lastName = lastName; }
 
     @Override
     public String toString() {

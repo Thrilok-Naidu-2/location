@@ -53,6 +53,10 @@ public class I005Parser {
                 location.setCurrencyCode(
                         site.getPos() != null && site.getPos().getPosCurrency() != null
                                 ? site.getPos().getPosCurrency() : null);
+                location.setRole(site.getCustomer().getRole());
+                location.setDeptNo(site.getCustomer().getDeptNo());
+                location.setLastName(site.getCustomer().getLastName());
+                location.setRole(retrieveRole(site));
                 location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
                 locationList.add(location);
             }
