@@ -53,10 +53,10 @@ public class I005Parser {
                 location.setCurrencyCode(
                         site.getPos() != null && site.getPos().getPosCurrency() != null
                                 ? site.getPos().getPosCurrency() : null);
-                location.setRole(site.getCustomer().get(0).getRole());
-                location.setDeptNo(site.getCustomer().get(0).getDeptNo());
-                location.setLastName(site.getCustomer().get(0).getLastName());
-                location.setSiteCat(site.getSiteCat());
+//                location.setRole(site.getCustomer().get(0).getRole());
+//                location.setDeptNo(site.getCustomer().get(0).getDeptNo());
+//                location.setLastName(site.getCustomer().get(0).getLastName());
+//                location.setSiteCat(site.getSiteCat());
                 location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
                 location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
                 locationList.add(location);
@@ -170,13 +170,22 @@ public class I005Parser {
     }
 
     private String retrieveLegacyShortDesc(final SiteCdf.Site site) {
-        if (site.getCustomer().get(0).getDeptNo().equals("ZSIT")
-                && site.getCustomer().get(0).getRole().equals("Z2")
-                && site.getSiteCat().equals("B")) {
-            return site.getCustomer().get(0).getLastName();
-        } else {
-            return null;
+        for (SiteCdf.Site.Customer customer : site.getCustomer()) {
+            if (customer.getRole() != null &&
+                customer.getLastName() != null &&
+                customer.getDeptNo() != null) {
+                if (isCustomersWithLastNameToStore(site, customer)) {
+                    return customer.getLastName();
+                }
+            }         
         }
+        return "";
+    }
+
+    private boolean isCustomersWithLastNameToStore(final SiteCdf.Site site, final SiteCdf.Site.Customer customer) {
+        return (customer.getDeptNo().equals("ZSIT") &&
+                customer.getRole().equals("Z2") &&
+                site.getSiteCat().equals("B"));
     }
 
     private void validateMessage(final SiteCdf siteCdf) {

@@ -86,10 +86,6 @@ public class SiteCdf {
 
         @XStreamAlias("SiteLongitude")
         private String siteLongitude;
-
-        @XStreamAlias("LegacyShortDesc")
-        private String legacyShortDesc;
-
         @XStreamAlias("POS")
         private Pos pos;
 
@@ -397,10 +393,6 @@ public class SiteCdf {
         public void setSiteLongitude(final String siteLongitude) {
             this.siteLongitude = siteLongitude;
         }
-
-        public String getLegacyShortDesc() { return legacyShortDesc; }
-
-        public void setLegacyShortDesc(final String legacyShortDesc) { this.legacyShortDesc = legacyShortDesc; }
     }
 
     public Header getHeader() {
