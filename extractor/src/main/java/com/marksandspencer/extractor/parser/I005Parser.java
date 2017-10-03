@@ -167,22 +167,24 @@ public class I005Parser {
             return address;
         }
         return  null;
-    }
+    }                    
 
     private String retrieveLegacyShortDesc(final SiteCdf.Site site) {
-        for (SiteCdf.Site.Customer customer : site.getCustomer()) {
-            if (customer.getRole() != null &&
-                customer.getLastName() != null &&
-                customer.getDeptNo() != null) {
-                if (isCustomersWithLastNameToStore(site, customer)) {
-                    return customer.getLastName();
+        if (site.getCustomer() != null) {
+            for (SiteCdf.Site.Customer customer : site.getCustomer()) {
+                if (customer.getRole() != null &&
+                        customer.getLastName() != null &&
+                        customer.getDeptNo() != null) {
+                    if (isCustomerWithLastNameToStore(site, customer)) {
+                        return customer.getLastName();
+                    }
                 }
-            }         
+            }
         }
-        return "";
+        return null;
     }
 
-    private boolean isCustomersWithLastNameToStore(final SiteCdf.Site site, final SiteCdf.Site.Customer customer) {
+    private boolean isCustomerWithLastNameToStore(final SiteCdf.Site site, final SiteCdf.Site.Customer customer) {
         return (customer.getDeptNo().equals("ZSIT") &&
                 customer.getRole().equals("Z2") &&
                 site.getSiteCat().equals("B"));
