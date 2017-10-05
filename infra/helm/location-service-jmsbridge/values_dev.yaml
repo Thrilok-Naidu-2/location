@@ -15,6 +15,6 @@ resources:
 jvm: 2400m
 profile: dev
 queue:  MS_AZ.SITE_CDF_I0005.ERQ
-blobqueue:  MS_AZ.FLUME_BLOB_TEST.ERQ
+blobqueue: MS_AZ.FLUME_LOC_BLOB_TEST.ERQ
 kafkatopic: I0005
 containername: I0005
