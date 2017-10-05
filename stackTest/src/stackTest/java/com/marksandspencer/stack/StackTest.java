@@ -44,17 +44,17 @@ import static org.junit.Assert.assertTrue;
 @SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class})
 public class StackTest {
 
-    private final static String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
+    private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
-    private final static String MESSAGE_XML_FILENAME = "sample-location.xml";
+    private static final String MESSAGE_XML_FILENAME = "sample-location.xml";
 
-    private final static String FIELD_ID = "locationId";
+    private static final String FIELD_ID = "locationId";
 
-    private final static String PATH_BASE = "/api/locations/v1/";
+    private static final String PATH_BASE = "/api/locations/v1/";
 
-    private final static String PATH_ID = "id/";
+    private static final String PATH_ID = "id/";
 
-    private final static int POLLING_INTERVAL_MS = 1000;
+    private static final int POLLING_INTERVAL_MS = 1000;
 
     @Value("${wait.time}")
     private int WAIT_TIME;
