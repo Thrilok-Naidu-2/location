@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -54,12 +55,6 @@ public class Location {
     private Location.LocationCategory locationCategory;
 
     private Instant lastUpdatedTimestamp;
-
-    private List<String> roles;
-
-    private List<String> deptNos;
-
-    private List<String> lastNames;
 
     private String siteCat;
 
@@ -223,41 +218,6 @@ public class Location {
         this.lastUpdatedTimestamp = lastUpdatedTimestamp;
     }
 
-    public String getRole(final int index) { return roles.get(index); }
-
-    //Instantiates roles if null
-    public void addRole(final String role) {
-        if (roles == null) {
-            roles = new ArrayList<>();
-        }
-        roles.add(role);
-    }
-
-    public void setRole(final int index, final String role) { roles.set(index, role); }
-
-    public String getDeptNo(final int index) { return deptNos.get(index); }
-
-    //Instantiates deptNos if null
-    public void addDeptNo(final String deptNo) {
-        if (deptNos == null) {
-            deptNos = new ArrayList<>();
-        }
-        deptNos.add(deptNo);
-    }
-
-    public void setDeptNo(final int index, final String deptNo) { deptNos.set(index, deptNo); }
-
-    public String getLastName(final int index) { return lastNames.get(index); }
-
-    //Instantiates lastNames if null
-    public void addLastName(final String lastName) {
-        if (lastNames == null) {
-            lastNames = new ArrayList<>();
-        }
-        lastNames.add(lastName);
-    }
-
-    public void setLastName(final int index, final String lastName) { deptNos.set(index, lastName); }
 
     public String getSiteCat() { return siteCat; }
 

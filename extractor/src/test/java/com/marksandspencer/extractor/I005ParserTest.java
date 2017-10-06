@@ -29,9 +29,7 @@ public class I005ParserTest {
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
         assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(LAST_UPDATED_TIMESTAMP).toString()));
-        assertThat(location.getRole(0), is("Z1"));
-        assertThat(location.getDeptNo(0), is("ZCAT"));
-        assertThat(location.getLastName(0), is("CYP2"));
+        assertThat(location.getLegacyShortDesc(), is("CYP2"));
     }
 
     @Test
@@ -57,23 +55,6 @@ public class I005ParserTest {
         assertEquals(2, locationList.size());
         assertThat(locationList.get(0).getLocationId(), is("1234567012349") );
         assertThat(locationList.get(1).getLocationId(), is("7654321043219") );
-    }
-
-    @Test
-    public void testParseLegacyShortDescConditions() {
-        final List<Location> locationList = parser.parse(buildMockedSiteCdfLegacyConditions());
-        final Location location = locationList.get(0);
-        assertThat(location.getCurrencyCode(), is("EUR"));
-        assertThat(location.getLocationId(), is("1234567012349") );
-        assertThat(location.getSapSiteCode(), is("1234"));
-        assertThat(location.getLocationDescription(), is("SUPPLIER") );
-        assertThat(location.getLocationName(), is("SUPPLIER"));
-        assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
-        assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(LAST_UPDATED_TIMESTAMP).toString()));
-        assertThat(location.getRole(0), is("Z2"));
-        assertThat(location.getDeptNo(0), is("ZSIT"));
-        assertThat(location.getLastName(0), is("CYP2"));
-        assertThat(location.getLegacyShortDesc(), is(location.getLastName(0)));
     }
 
     @Test(expected = IllegalArgumentException.class)
@@ -126,21 +107,6 @@ public class I005ParserTest {
         return siteCdf;
     }
 
-    private SiteCdf buildMockedSiteCdfLegacyConditions() {
-        final SiteCdf siteCdf = new SiteCdf();
-        final List<SiteCdf.Site> siteList = new ArrayList<>();
-        final SiteCdf.Header header = buildMockedHeader();
-        siteCdf.setHeader(header);
-
-        final SiteCdf.Payload payload = new SiteCdf.Payload();
-
-        siteList.add(buildMockedSiteWithLegacyConditions());
-
-        payload.setSite(siteList);
-        siteCdf.setPayload(payload);
-        return siteCdf;
-    }
-
     private SiteCdf.Header buildMockedHeader() {
         final SiteCdf.Header header = new SiteCdf.Header();
         header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
@@ -148,35 +114,6 @@ public class I005ParserTest {
     }
 
     private SiteCdf.Site buildMockedSite() {
-        final SiteCdf.Site site = new SiteCdf.Site();
-        site.setIntlLocNo1("1234567");
-        site.setIntLocNo2("01234");
-        site.setIntLocNoInd("9");
-
-        final SiteCdf.Site.Contacts contacts = new SiteCdf.Site.Contacts();
-        contacts.setSupplierName("SUPPLIER");
-        final SiteCdf.Site.Layout layout = new SiteCdf.Site.Layout();
-        layout.setBlockingReason("02");
-        final SiteCdf.Site.Pos pos = new SiteCdf.Site.Pos();
-        pos.setPosCurrency("EUR");
-
-        final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
-        customer.setRole("Z1");
-        customer.setDeptNo("ZCAT");
-        customer.setLastName("CYP2");
-        final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
-        customers.add(customer);
-
-        site.setSiteCat("B");
-        site.setContacts(contacts);
-        site.setLayout(layout);
-        site.setPos(pos);
-        site.setCustomer(customers);
-
-        return site;
-    }
-
-    private SiteCdf.Site buildMockedSiteWithLegacyConditions() {
         final SiteCdf.Site site = new SiteCdf.Site();
         site.setIntlLocNo1("1234567");
         site.setIntLocNo2("01234");
@@ -201,6 +138,7 @@ public class I005ParserTest {
         site.setLayout(layout);
         site.setPos(pos);
         site.setCustomer(customers);
+
         return site;
     }
 }

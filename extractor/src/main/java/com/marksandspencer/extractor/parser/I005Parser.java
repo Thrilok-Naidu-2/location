@@ -53,11 +53,7 @@ public class I005Parser {
                 location.setCurrencyCode(
                         site.getPos() != null && site.getPos().getPosCurrency() != null
                                 ? site.getPos().getPosCurrency() : null);
-                for (int x = 0; x < site.getCustomer().size(); x++) {
-                    location.addRole(site.getCustomer().get(x).getRole());
-                    location.addDeptNo(site.getCustomer().get(x).getDeptNo());
-                    location.addLastName(site.getCustomer().get(x).getLastName());
-                }
+//                location.setCustomers(retrieveCustomer(site));
                 location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
                 location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
                 locationList.add(location);
@@ -168,7 +164,7 @@ public class I005Parser {
             return address;
         }
         return  null;
-    }                    
+    }
 
     private String retrieveLegacyShortDesc(final SiteCdf.Site site) {
         if (site.getCustomer() != null) {
