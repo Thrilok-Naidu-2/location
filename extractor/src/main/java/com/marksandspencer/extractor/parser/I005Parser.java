@@ -53,10 +53,11 @@ public class I005Parser {
                 location.setCurrencyCode(
                         site.getPos() != null && site.getPos().getPosCurrency() != null
                                 ? site.getPos().getPosCurrency() : null);
-//                location.setRole(site.getCustomer().get(0).getRole());
-//                location.setDeptNo(site.getCustomer().get(0).getDeptNo());
-//                location.setLastName(site.getCustomer().get(0).getLastName());
-//                location.setSiteCat(site.getSiteCat());
+                for (int x = 0; x < site.getCustomer().size(); x++) {
+                    location.addRole(site.getCustomer().get(x).getRole());
+                    location.addDeptNo(site.getCustomer().get(x).getDeptNo());
+                    location.addLastName(site.getCustomer().get(x).getLastName());
+                }
                 location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
                 location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
                 locationList.add(location);
@@ -187,7 +188,7 @@ public class I005Parser {
     private boolean isCustomerWithLastNameToStore(final SiteCdf.Site site, final SiteCdf.Site.Customer customer) {
         return (customer.getDeptNo().equals("ZSIT") &&
                 customer.getRole().equals("Z2") &&
-                site.getSiteCat().equals("B"));
+                site.getSiteCat().equals("A"));
     }
 
     private void validateMessage(final SiteCdf siteCdf) {
@@ -219,6 +220,4 @@ public class I005Parser {
                             + "intLocNoInd is " + site.getIntLocNoInd());
         }
     }
-
-
 }

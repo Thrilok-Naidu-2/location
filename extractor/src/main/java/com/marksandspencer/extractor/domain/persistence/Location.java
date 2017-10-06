@@ -8,6 +8,8 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
 
 
 @Document(collection = "Location")
@@ -53,11 +55,11 @@ public class Location {
 
     private Instant lastUpdatedTimestamp;
 
-    private String role;
+    private List<String> roles;
 
-    private String deptNo;
+    private List<String> deptNos;
 
-    private String lastName;
+    private List<String> lastNames;
 
     private String siteCat;
 
@@ -221,17 +223,41 @@ public class Location {
         this.lastUpdatedTimestamp = lastUpdatedTimestamp;
     }
 
-    public String getRole() { return role; }
+    public String getRole(final int index) { return roles.get(index); }
 
-    public void setRole(final String role) { this.role = role; }
+    //Instantiates roles if null
+    public void addRole(final String role) {
+        if (roles == null) {
+            roles = new ArrayList<>();
+        }
+        roles.add(role);
+    }
 
-    public String getDeptNo() { return deptNo; }
+    public void setRole(final int index, final String role) { roles.set(index, role); }
 
-    public void setDeptNo(final String deptNo) { this.deptNo = deptNo; }
+    public String getDeptNo(final int index) { return deptNos.get(index); }
 
-    public String getLastName() { return lastName; }
+    //Instantiates deptNos if null
+    public void addDeptNo(final String deptNo) {
+        if (deptNos == null) {
+            deptNos = new ArrayList<>();
+        }
+        deptNos.add(deptNo);
+    }
 
-    public void setLastName(final String lastName) { this.lastName = lastName; }
+    public void setDeptNo(final int index, final String deptNo) { deptNos.set(index, deptNo); }
+
+    public String getLastName(final int index) { return lastNames.get(index); }
+
+    //Instantiates lastNames if null
+    public void addLastName(final String lastName) {
+        if (lastNames == null) {
+            lastNames = new ArrayList<>();
+        }
+        lastNames.add(lastName);
+    }
+
+    public void setLastName(final int index, final String lastName) { deptNos.set(index, lastName); }
 
     public String getSiteCat() { return siteCat; }
 
