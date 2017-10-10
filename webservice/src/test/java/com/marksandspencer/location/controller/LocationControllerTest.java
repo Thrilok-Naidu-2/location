@@ -5,12 +5,12 @@ import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.handler.exception.RestResponseEntityExceptionHandler;
 import com.marksandspencer.location.service.LocationService;
 import com.marksandspencer.location.service.impl.LocationServiceImpl;
+import com.marksandspencer.location.utils.CommonUtils;
 import com.mongodb.MongoException;
 import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.apache.http.HttpStatus;
 import org.junit.Before;
-
 import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.domain.PageRequest;
@@ -38,6 +38,8 @@ public class LocationControllerTest {
 	private static final String LOCATION_PATH = "/api/locations/v1/";
 
 	private static final String getLocationPath = "id/";
+
+	private static final int MAXIMUM_POST_ELEMENTS = 100;
 
 	private final String mockedLocationId = "1234";
 
@@ -141,6 +143,19 @@ public class LocationControllerTest {
 	}
 
 	@Test
+	public void shouldGetBadRequestForPostingTooManyLocationIds() {
+		final String locationIds = CommonUtils.generateJsonList(getInvalidNumberOfPostElements());
+		given()
+				.standaloneSetup(mockMvcBuilder)
+				.contentType(ContentType.JSON)
+				.body("{\"locationId\":" + locationIds + "}")
+		.when()
+				.post(LOCATION_PATH + urlGetByIds)
+		.then()
+				.statusCode(HttpStatus.SC_BAD_REQUEST);
+	}
+
+	@Test
 	public void shouldFindByLocationNameMatchesRegexAndLocationIdMatchesRegexForJson() {
 		final PageRequest pageRequest = new PageRequest(0, 2);
 		when(locationService.searchLocations(any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
@@ -224,6 +239,19 @@ public class LocationControllerTest {
 				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-locations-200.schema.json"));
 	}
 
+	@Test
+	public void shouldGiveBadRequestForPostingTooManySapSiteCodes() {
+		final String sapSiteCodes = CommonUtils.generateJsonList(getInvalidNumberOfPostElements());
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE).contentType(ContentType.JSON)
+				.standaloneSetup(mockMvcBuilder)
+				.body("{\"sapSiteCode\":" + sapSiteCodes + "}")
+		.when()
+				.post(LOCATION_PATH + "details/sapSiteCode")
+		.then()
+				.statusCode(HttpStatus.SC_BAD_REQUEST);
+
+	}
 
 	@Test
 	public void shouldGetGenericInternalServerErrorFromCustomExceptionHandler() {
@@ -261,6 +289,8 @@ public class LocationControllerTest {
 				.and().body(message, containsString(errorMessage));
 	}
 
-
+	private int getInvalidNumberOfPostElements() {
+		return MAXIMUM_POST_ELEMENTS + 1;
+	}
 
 }
