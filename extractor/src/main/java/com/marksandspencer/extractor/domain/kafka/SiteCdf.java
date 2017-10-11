@@ -86,6 +86,7 @@ public class SiteCdf {
 
         @XStreamAlias("SiteLongitude")
         private String siteLongitude;
+
         @XStreamAlias("POS")
         private Pos pos;
 
@@ -121,17 +122,29 @@ public class SiteCdf {
             @XStreamAlias("LastName")
             private String lastName;
 
-            public String getRole() { return role; }
+            public String getRole() {
+                return role;
+            }
 
-            public void setRole(final String role) { this.role = role; }
+            public void setRole(final String role) {
+                this.role = role;
+            }
 
-            public String getDeptNo() { return deptNo; }
+            public String getDeptNo() {
+                return deptNo;
+            }
 
-            public void setDeptNo(final String deptNo) { this.deptNo = deptNo; }
+            public void setDeptNo(final String deptNo) {
+                this.deptNo = deptNo;
+            }
 
-            public String getLastName() { return lastName; }
+            public String getLastName() {
+                return lastName;
+            }
 
-            public void setLastName(final String lastName) { this.lastName = lastName; }
+            public void setLastName(final String lastName) {
+                this.lastName = lastName;
+            }
         }
 
         public static class Contacts {
@@ -249,7 +262,6 @@ public class SiteCdf {
         }
 
 
-
         public static class Layout {
             @XStreamAlias("BlockingReason")
             private String blockingReason;
@@ -358,9 +370,13 @@ public class SiteCdf {
             this.layout = layout;
         }
 
-        public List<Customer> getCustomer() { return customer; }
+        public List<Customer> getCustomer() {
+            return customer;
+        }
 
-        public void setCustomer(List<Customer> customer) { this.customer = customer; }
+        public void setCustomer(List<Customer> customer) {
+            this.customer = customer;
+        }
 
         public String getSiteProfile() {
             return siteProfile;

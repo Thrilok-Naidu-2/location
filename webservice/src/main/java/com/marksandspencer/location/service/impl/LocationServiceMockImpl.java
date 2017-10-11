@@ -24,7 +24,9 @@ public class LocationServiceMockImpl implements LocationService {
 	}
 
 	@Override
-	public Location getLocationByName(final String locationName) { return LocationFactory.getLocation(); }
+	public Location getLocationByName(final String locationName) {
+		return LocationFactory.getLocation();
+	}
 
 	@Override
 	public List<Location> getLocationById(final List<String> locationId) {

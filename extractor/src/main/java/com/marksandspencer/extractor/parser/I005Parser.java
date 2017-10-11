@@ -8,6 +8,9 @@ import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.marksandspencer.helper.location.DateParserUtils;
 import org.apache.commons.lang.StringUtils;
+import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -17,6 +20,8 @@ import java.util.List;
 
 @Component
 public class I005Parser {
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     Location location;
 
@@ -169,11 +174,15 @@ public class I005Parser {
     private String retrieveLegacyShortDesc(final SiteCdf.Site site) {
         if (site.getCustomer() != null) {
             for (SiteCdf.Site.Customer customer : site.getCustomer()) {
-                if (customer.getRole() != null &&
-                        customer.getLastName() != null &&
-                        customer.getDeptNo() != null) {
-                    if (isCustomerWithLastNameToStore(site, customer)) {
+                if (customer.getRole() != null
+                        && customer.getLastName() != null
+                        && customer.getDeptNo() != null) {
+                    if (isCustomerWithLastNameToStore(site, customer)
+                            && isValidLegacyShortDescLength(customer.getLastName())) {
                         return customer.getLastName();
+                    } else if (!isValidLegacyShortDescLength(customer.getLastName())) {
+                        logger.info("Incompatible length for legacyShortDesc: " + customer.getLastName()
+                                + ". Should be 2 | 3 chars, ignoring.");
                     }
                 }
             }
@@ -181,10 +190,13 @@ public class I005Parser {
         return null;
     }
 
+    private boolean isValidLegacyShortDescLength(final String legacyShortDesc) {
+        return (legacyShortDesc.length() == 2 || legacyShortDesc.length() == 3);
+    }
+
     private boolean isCustomerWithLastNameToStore(final SiteCdf.Site site, final SiteCdf.Site.Customer customer) {
-        return (customer.getDeptNo().equals("ZSIT") &&
-                customer.getRole().equals("Z2") &&
-                site.getSiteCat().equals("A"));
+        return (customer.getDeptNo().equals("ZSIT")
+                && customer.getRole().equals("Z2"));
     }
 
     private void validateMessage(final SiteCdf siteCdf) {

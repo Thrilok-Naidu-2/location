@@ -29,7 +29,7 @@ public class I005ParserTest {
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
         assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(LAST_UPDATED_TIMESTAMP).toString()));
-        assertThat(location.getLegacyShortDesc(), is("CYP2"));
+        assertThat(location.getLegacyShortDesc(), is("042"));
     }
 
     @Test
@@ -129,11 +129,10 @@ public class I005ParserTest {
         final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
         customer.setRole("Z2");
         customer.setDeptNo("ZSIT");
-        customer.setLastName("CYP2");
+        customer.setLastName("042");
         final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
         customers.add(customer);
 
-        site.setSiteCat("A");
         site.setContacts(contacts);
         site.setLayout(layout);
         site.setPos(pos);
