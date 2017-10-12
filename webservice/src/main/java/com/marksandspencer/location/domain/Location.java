@@ -119,7 +119,7 @@ public class Location {
     private String locationDescription;
 
     @JsonProperty
-    private String telephone;
+    private Telephone telephone;
 
     @JsonProperty
     private String email;
@@ -252,11 +252,11 @@ public class Location {
         this.locationStatus = locationStatus;
     }
 
-    public String getTelephone() {
+    public Telephone getTelephone() {
         return telephone;
     }
 
-    public void setTelephone(final String telephone) {
+    public void setTelephone(final Telephone telephone) {
         this.telephone = telephone;
     }
 

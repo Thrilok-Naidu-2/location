@@ -1,49 +1,123 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
+  "description": "Basic view of the Location",
   "type": "object",
   "properties": {
     "locationId": {
-      "type": "string"
+      "description": "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)",
+      "type": "string",
+      "minLength": 13,
+      "maxLength": 13
     },
-    "sapSiteCode":{
-      "type":"string"
+    "sapSiteCode": {
+      "description": "legacy site ID from SAP for applications not able to build GLN. Mapping of I005/Site/Site",
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 4
     },
     "locationDescription": {
-      "type": "string"
+      "description": "Optional description. Mapping I005/Site/Contacts/SupplierAliasName",
+      "type": "string",
+      "maxLength": 500
     },
     "locationName": {
-      "type": "string"
+      "description": "Recognised name of Location. Mapping I005/Site/Contacts/SupplierName",
+      "type": "string",
+      "maxLength": 20
+    },
+    "legacyShortDesc": {
+      "description": "Three char legacy depot location code - ONLY to be used by legacy. Mapping I005/Site/Customer/LastName where I005/Site/Customer/DeptNo = ZSIT and I005/Site/Customer/Role = Z2 and I005/Site/sitecategory = A.",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
     },
     "telephone": {
-      "type": "string"
+      "type": "object",
+      "properties": {
+        "phoneNumber": {
+          "description": "Mapping I005/Site/Contacts/TelephoneNo",
+          "type": "string",
+          "maxLength": 30
+        },
+        "phoneType": {
+          "description": "Type of phone,office, home",
+          "type": "string",
+          "enum": [
+            "Office1",
+            "Office2",
+            "RegionalOffice",
+            "HeadOffice"
+          ],
+          "default": "Office1"
+        }
+      },
+      "required": [
+        "phoneNumber",
+        "phoneType"
+      ],
+      "additionalProperties": false
     },
     "email": {
-      "type": "string"
+      "type": "object",
+      "properties": {
+        "emailAddress": {
+          "description": "Mapping I005/Site/Contacts/EmailID",
+          "type": "string",
+          "maxLength": 241
+        },
+        "emailType": {
+          "description": "Type of phone,office, home",
+          "type": "string",
+          "enum": [
+            "Office1",
+            "Office2",
+            "RegionalOffice",
+            "HeadOffice"
+          ],
+          "default": "Office1"
+        }
+      },
+      "required": [
+        "emailAddress",
+        "emailType"
+      ],
+      "additionalProperties": false
     },
     "address": {
       "type": "object",
       "properties": {
+        "addressLine": {
+          "description": "house name, number and road. Mapping I005/Site/Contacts/PostalAddress/Street",
+          "type": "string",
+          "maxLength": 40
+        },
         "city": {
-          "type": "string"
+          "description": "Mapping I005/Site/Contacts/PostalAddress/City",
+          "type": "string",
+          "maxLength": 40
         },
         "postcode": {
-          "type": "string"
+          "description": "Mapping I005/Site/Contacts/CompanyPostalCode",
+          "type": "string",
+          "maxLength": 12
         },
         "country": {
-          "type": "string"
-        },
-        "addressLine": {
-          "type": "string"
+          "description": "Definition of country where characteristics apply ISO 2 digit. Mapping I005/Site/Contacts/PostalAddress/CtryCode",
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
         }
       },
       "required": [
+        "addressLine",
         "city",
         "postcode",
-        "country",
-        "addressLine"
+        "country"
       ]
     },
     "locationProfile": {
+      "description": "Defines whether the location is Franchise or MnS. Mapping of I005/Site/SiteProfile and mapping to enum types",
+      "type": "string",
       "enum": [
         "M_S_Stores",
         "M_S_Distribution_Centres",
@@ -55,64 +129,90 @@
       ]
     },
     "locationCategory": {
+      "description": "DistributionCentre or Store. Mapping of I005/Site/SiteCategory and mapping to enum types. A=Store, B=DistributionCentre",
+      "type": "string",
       "enum": [
         "Store",
         "Distribution_Center"
       ]
     },
-    "locationClass": {
-      "type": "string"
-    },
     "currencyCode": {
-      "type": "string"
+      "description": "ISO currency definition 3 digits. Mapping I005/Site/POS/POSCurrency",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
     },
     "longitude": {
-      "type": "string"
+      "description": "Longitude location reference of a site or position. Longitude field is DDD.MM.SS.X, Where DDD is Degrees and can have values 00 to 180. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59.Where X is direction and can have values. E, W to represent east, and west. Mapping I005/Site/SiteLongitude",
+      "type": "string",
+      "minLength": 11,
+      "maxLength": 18,
+      "pattern": "\"^([0-9]{3}.[0-9]{2}.[0-9]{2})[0-9]?.[EW]$\""
     },
     "latitude": {
-      "type": "string"
+      "description": "latitude location of the defined building. Latitude field is DD.MM.SS.X Where DD is Degrees and can have values 00 to 90. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59. Where X is direction and can have values N or S. to represent north and south. Mapping I005/Site/SiteLatitude",
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 18,
+      "pattern": "\"^([0-9]{2}.[0-9]{2}.[0-9]{2})[0-9]?.[NS]$\""
     },
     "locationManagerId": {
-      "type": "string"
+      "description": "ID of Location manager to reference against employee data. Future not provided today",
+      "type": "string",
+      "maxLength": 40
     },
     "locationOpeningDate": {
+      "description": "When the location is operational. Mapping of I005/Site/OpeningDate",
       "type": "string",
-      "description" : "Date in ISO 8601 format. Example: 2017-08-31",
-      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+      "format": "date-time"
     },
     "locationOpenForDeliveriesDate": {
+      "description": "When the location can start to receive stock. . Future not provided today",
       "type": "string",
-      "description" : "Date in ISO 8601 format. Example: 2017-08-31",
-      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+      "format": "date-time"
     },
     "locationClosingDate": {
+      "description": "Closing Date. Mapping of I005/Site/ClosingDate",
       "type": "string",
-      "description" : "Date in ISO 8601 format. Example: 2017-08-31",
-      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+      "format": "date-time"
     },
     "timeZoneOffset": {
-      "type": "string"
+      "description": "A zone offset is the difference in hours and minutes between a particular time zone and UTC (ISO 8601, format +08:00). Could be inferred from the location hierarchy - and this would override any hierarchy zone offset. Future not provided today",
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 6,
+      "pattern": "\"^[+-][0-1][0-9]:[03]0\""
     },
     "locationStatus": {
+      "description": "The status of the site (BlockingReason in SAP)",
       "type": "object",
       "properties": {
         "blockingReason": {
-          "type": "string"
+          "description": "Mapping I005/Site/Layout/BlockingReason map to enum list",
+          "type": "string",
+          "enum": [
+            "Creation_in_Progress",
+            "Open_for_Delivery",
+            "Stock_Management_Application_ Live",
+            "Temporary_Closure",
+            "Site_Closing"
+          ]
         },
         "blockFromDate": {
+          "description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockFromDate",
           "type": "string",
-          "description" : "Date in ISO 8601 format. Example: 2017-08-31",
-          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+          "format": "date-time"
         },
         "blockToDate": {
+          "description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockToDate",
           "type": "string",
-          "description" : "Date in ISO 8601 format. Example: 2017-08-31",
-          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+          "format": "date-time"
         }
       },
       "required": [
         "blockingReason"
-      ]
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -121,7 +221,6 @@
     "address",
     "locationProfile",
     "locationCategory",
-    "locationClass",
     "currencyCode",
     "locationStatus"
   ]

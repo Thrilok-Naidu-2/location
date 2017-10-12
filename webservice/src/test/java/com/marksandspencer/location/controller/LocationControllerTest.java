@@ -101,7 +101,7 @@ public class LocationControllerTest {
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
 	}
 
-	// need to be added back once we are supporting xml response. right now xml reponse are not supported
+	// need to be added back once we are supporting xml response. right now xml response are not supported
 	@Ignore
 	@Test
 	public void shouldGetLocationByIdForXml() {
