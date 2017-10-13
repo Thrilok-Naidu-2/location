@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 
-@Document(collection = "Location")
+@Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Location {
     @Id
     private String locationId;
