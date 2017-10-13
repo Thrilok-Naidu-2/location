@@ -52,5 +52,5 @@ stackTest/build
 /infra/k8s/prod-kubeconfig.yaml
 /stackTest/src/stackTest/resources/application-credentials.yml
 /webservice/src/main/resources/application-credentials.yml
-/dataextract/src/main/resources/application-credentials.yml
 /extractor/src/main/resources/application-credentials.yml
+/dataextract/src/main/resources/application-credentials.yml
