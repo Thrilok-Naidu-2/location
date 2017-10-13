@@ -13,4 +13,5 @@ infra/k8s/test-kubeconfig.yaml
 stackTest/src/stackTest/resources/application-credentials.yml
 stackTest/src/stackTest/resources/locationservice_keystore.jks
 webservice/gradle.properties
+webservice/src/main/resources/application-credentials.yml
 webservice/src/main/resources/application.yml
