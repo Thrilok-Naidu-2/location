@@ -11,6 +11,7 @@ import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
 
 public class I005ParserTest {
@@ -55,6 +56,33 @@ public class I005ParserTest {
         assertEquals(2, locationList.size());
         assertThat(locationList.get(0).getLocationId(), is("1234567012349") );
         assertThat(locationList.get(1).getLocationId(), is("7654321043219") );
+    }
+
+    @Test
+    public void testTelephoneIsNotSaved() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
+        final SiteCdf.Site.Contacts contact = new SiteCdf.Site.Contacts();
+        contact.setTelephoneNo(null);
+        site.setContacts(contact);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertNull(locationList.get(1).getTelephone());
+    }
+
+
+    @Test
+    public void testTelephoneIsSaved() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
+        final SiteCdf.Site.Contacts contact = new SiteCdf.Site.Contacts();
+        contact.setTelephoneNo("0151 472 1200");
+        site.setContacts(contact);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertThat(locationList.get(1).getTelephone().getPhoneNumber(), is("0151 472 1200"));
     }
 
     @Test(expected = IllegalArgumentException.class)

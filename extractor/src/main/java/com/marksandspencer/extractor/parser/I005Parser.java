@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.Address;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
+import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.marksandspencer.helper.location.DateParserUtils;
 import org.apache.commons.lang.StringUtils;
@@ -50,7 +51,9 @@ public class I005Parser {
                 location.setLongitude(site.getSiteLongitude());
 
                 location.setLocationCategory(retrieveCategory(site));
+
                 location.setTelephone(retrieveTelephone(site));
+
                 location.setEmail(retrieveEmail(site));
                 location.setAddress(retrieveAddress(site));
                 location.setLocationProfile(retrieveProfile(site));
@@ -110,9 +113,14 @@ public class I005Parser {
         return null;
     }
 
-    private String retrieveTelephone(final SiteCdf.Site site) {
+    private Telephone retrieveTelephone(final SiteCdf.Site site) {
         if (site.getContacts() != null) {
-            return site.getContacts().getTelephoneNo();
+            if (site.getContacts().getTelephoneNo() != null) {
+                Telephone telephone = new Telephone();
+                telephone.setPhoneNumber(site.getContacts().getTelephoneNo());
+                telephone.setPhoneType("Office1");
+                return telephone;
+            }
         }
         return  null;
     }

@@ -23,7 +23,6 @@ import org.apache.commons.lang.builder.EqualsBuilder;
         "phoneType"
 })
 @XmlRootElement(name = "telephone")
-@Document(collection = "Telephone")
 public class Telephone {
     @JsonProperty
     private String phoneNumber;
