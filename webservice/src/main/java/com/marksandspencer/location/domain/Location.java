@@ -69,7 +69,7 @@ import java.util.Map;
         })
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlRootElement(name = "location")
-@Document(collection = "Location")
+@Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Location {
 
     @JsonProperty

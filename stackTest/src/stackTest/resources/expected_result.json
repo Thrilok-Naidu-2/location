@@ -1,6 +1,6 @@
 {
-  "locationId": "5012068099996",
-  "sapSiteCode": "9999",
+  "locationId": "12345012068004386",
+  "sapSiteCode": "0438",
   "locationDescription": "LIVERPOOL",
   "locationStatus": {
     "blockingReason": "Open for Delivery",
@@ -14,7 +14,7 @@
   "locationClass": "ZCCL18",
   "currencyCode": "GBP",
   "locationOpeningDate": "1928-11-28",
-  "locationClosingDate": "2017-06-12",
+  "locationClosingDate": "9999-12-31",
   "address": {
     "city": "Liverpool",
     "postcode": "L1 1DF",

@@ -1,9 +1,11 @@
 dockerImage: registry.pulp.devops.mnscorp.net/services/location-service-jmsbridge
+blobSinkApp: location-service-jmsbridge-blobsink
 replicas: 0
 ingress:
   name: location-service
   domain: prod.services.mnscorp.net
   ssl: false
+  access_policy: 'public'
 namespace: centralservices
 pullsecret: servicesimagepullsecret
 svcPort: http
@@ -14,4 +16,6 @@ resources:
 jvm: 1000m
 profile: prod
 queue:  MS_AZ.SITE_CDF_I0005.ERQ
+blobqueue:  MS_AZ.FLUME_LOC_BLOB_TEST.ERQ
 kafkatopic: I0005
+containername: I0005

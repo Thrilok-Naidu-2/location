@@ -9,13 +9,14 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
-@Document(collection = "Location")
+
+@Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Location {
     @Id
     private String locationId;
 
     private String sapSiteCode;
-
+    
     private LocalDate locationOpeningDate;
 
     private LocalDate locationClosingDate;
@@ -30,7 +31,7 @@ public class Location {
 
     private LocationStatus locationStatus;
 
-//    private String locationClass;
+    private String locationClass;
 
     private String locationName;
 
@@ -40,7 +41,7 @@ public class Location {
 
     private String locationDescription;
 
-    private Telephone telephone;
+    private String telephone;
 
     private String email;
 
@@ -52,10 +53,6 @@ public class Location {
 
     private Instant lastUpdatedTimestamp;
 
-    private String siteCat;
-
-    private String legacyShortDesc;
-
     public String getLocationId() {
         return locationId;
     }
@@ -65,13 +62,11 @@ public class Location {
     }
 
     public String getSapSiteCode() {
-        return sapSiteCode;
-    }
+        return  sapSiteCode; }
 
     public void setSapSiteCode(final String sapSiteCode) {
-        this.sapSiteCode = sapSiteCode;
-    }
-
+        this.sapSiteCode = sapSiteCode; }
+        
     public LocalDate getLocationOpeningDate() {
         return locationOpeningDate;
     }
@@ -120,13 +115,13 @@ public class Location {
         this.locationManagerId = locationManagerId;
     }
 
-//    public String getLocationClass() {
-//        return locationClass;
-//    }
-//
-//    public void setLocationClass(final String locationClass) {
-//        this.locationClass = locationClass;
-//    }
+    public String getLocationClass() {
+        return locationClass;
+    }
+
+    public void setLocationClass(final String locationClass) {
+        this.locationClass = locationClass;
+    }
 
     public String getLocationName() {
         return locationName;
@@ -176,11 +171,11 @@ public class Location {
         this.locationStatus = locationStatus;
     }
 
-    public Telephone getTelephone() {
+    public String getTelephone() {
         return telephone;
     }
 
-    public void setTelephone(final Telephone telephone) {
+    public void setTelephone(final String telephone) {
         this.telephone = telephone;
     }
 
@@ -216,23 +211,6 @@ public class Location {
         this.lastUpdatedTimestamp = lastUpdatedTimestamp;
     }
 
-
-    public String getSiteCat() {
-        return siteCat;
-    }
-
-    public void setSiteCat(final String siteCat) {
-        this.siteCat = siteCat;
-    }
-
-    public String getLegacyShortDesc() {
-        return legacyShortDesc;
-    }
-
-    public void setLegacyShortDesc(final String legacyShortDesc) {
-        this.legacyShortDesc = legacyShortDesc;
-    }
-
     @Override
     public String toString() {
         return new ToStringBuilder(this)
@@ -245,7 +223,7 @@ public class Location {
                 .append("locationOpenForDeliveriesDate", locationOpenForDeliveriesDate)
                 .append("locationManagerId", locationManagerId)
                 .append("locationStatus", locationStatus)
-//                .append("locationClass", locationClass)
+                .append("locationClass", locationClass)
                 .append("locationName", locationName)
                 .append("latitude", latitude)
                 .append("longitude", longitude)
@@ -265,11 +243,10 @@ public class Location {
         DISTRIBUTION_CENTER("Distribution_Center");
 
         private final String value;
-
         private static final Map<String, Location.LocationCategory> CONSTANTS = new HashMap<String, Location.LocationCategory>();
 
         static {
-            for (Location.LocationCategory c : values()) {
+            for (Location.LocationCategory c: values()) {
                 CONSTANTS.put(c.value, c);
             }
         }
@@ -314,7 +291,7 @@ public class Location {
 
 
         static {
-            for (Location.LocationProfile c : values()) {
+            for (Location.LocationProfile c: values()) {
                 CONSTANTS.put(c.value, c);
             }
         }

@@ -8,3 +8,4 @@
 * trigger deploy to new dev cluster x2
 * wrong units for memory
 * updated jmsbridge
+* updated gradle stack test
