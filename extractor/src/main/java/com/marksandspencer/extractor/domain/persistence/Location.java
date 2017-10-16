@@ -30,7 +30,7 @@ public class Location {
 
     private LocationStatus locationStatus;
 
-    private String locationClass;
+//    private String locationClass;
 
     private String locationName;
 
@@ -120,13 +120,13 @@ public class Location {
         this.locationManagerId = locationManagerId;
     }
 
-    public String getLocationClass() {
-        return locationClass;
-    }
-
-    public void setLocationClass(final String locationClass) {
-        this.locationClass = locationClass;
-    }
+//    public String getLocationClass() {
+//        return locationClass;
+//    }
+//
+//    public void setLocationClass(final String locationClass) {
+//        this.locationClass = locationClass;
+//    }
 
     public String getLocationName() {
         return locationName;
@@ -245,7 +245,7 @@ public class Location {
                 .append("locationOpenForDeliveriesDate", locationOpenForDeliveriesDate)
                 .append("locationManagerId", locationManagerId)
                 .append("locationStatus", locationStatus)
-                .append("locationClass", locationClass)
+//                .append("locationClass", locationClass)
                 .append("locationName", locationName)
                 .append("latitude", latitude)
                 .append("longitude", longitude)

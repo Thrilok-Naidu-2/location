@@ -46,7 +46,7 @@ public class I005Parser {
                 location.setLocationName(retrieveLocationName(site));
                 //Location Description and locationName are same
                 location.setLocationDescription(retrieveLocationName(site));
-                location.setLocationClass(site.getStoreClass());
+//                location.setLocationClass(site.getStoreClass());
                 location.setLatitude(site.getSiteLatitude());
                 location.setLongitude(site.getSiteLongitude());
 

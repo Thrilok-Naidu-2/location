@@ -69,7 +69,6 @@ public class LocationFactory {
         location.setSapSiteCode("0123");
         location.setLocationName("Donnington");
         location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
-        location.setLocationClass(DEPOT);
 
         final Telephone telephone = new Telephone();
         telephone.setPhoneNumber("01304234234");
@@ -108,7 +107,6 @@ public class LocationFactory {
         service.setLocationId(DEFAULT_LOCATION_ID);
         service.setLocationName("Donnington");
         service.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
-        service.setLocationClass(DEPOT);
         service.setLocationStatus(new LocationStatus());
         service.setLocationDescription(LONDON);
         return service;
@@ -130,7 +128,6 @@ public class LocationFactory {
         location.setLocationDescription(locationForm.getDescription());
 		location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
 		location.setCurrencyCode("EUR");
-		location.setLocationClass(DEPOT);
 		location.setLocationStatus(new LocationStatus());
 		return location;
 	}
@@ -158,7 +155,6 @@ public class LocationFactory {
         location.setLocationId("0000000378945");
         location.setLocationDescription(LONDON);
         location.setCurrencyCode("EUR");
-        location.setLocationClass(DEPOT);
         location.setLocationStatus(locationStatus);
         location.setAddress(address);
         location.setTelephone(telephone);
@@ -172,7 +168,6 @@ public class LocationFactory {
         location_1.setLocationDescription(LONDON);
         location_1.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location_1.setCurrencyCode("GBP");
-        location_1.setLocationClass(DEPOT);
         location_1.setLocationStatus(locationStatus);
         location_1.setAddress(address);
         location.setTelephone(telephone);
@@ -185,7 +180,6 @@ public class LocationFactory {
         location_2.setLocationDescription(LONDON);
         location_2.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location_2.setCurrencyCode("INR");
-        location_2.setLocationClass(DEPOT);
         location_2.setLocationStatus(locationStatus);
         location_2.setAddress(address);
         location.setTelephone(telephone);
@@ -198,7 +192,6 @@ public class LocationFactory {
         location_3.setLocationDescription(LONDON);
         location_3.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
         location_3.setCurrencyCode("USD");
-        location_3.setLocationClass(DEPOT);
         location_3.setLocationStatus(locationStatus);
         location_3.setAddress(address);
         location.setTelephone(telephone);
