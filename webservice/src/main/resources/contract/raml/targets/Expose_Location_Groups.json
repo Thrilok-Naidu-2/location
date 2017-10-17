@@ -1,0 +1,71 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "Location Groups",
+	"type": "object",
+	"properties": {
+		"locationGroups": {
+			"type": "object",
+			"properties": {
+				"groupID": {
+					"description": "Defines the group node ID. Mapped from I0006/E1OCLFM-E1KSSKM-CLASS",
+					"type": "string",
+					"maxLength": 18
+				},
+				"locations": {
+					"description": "List of locations attached to the store group. From SAP each location / group link is published individually",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"ID": {
+								"description": "GLN of the asscociated loactions. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM-OBJEK",
+								"type": "string",
+								"minLength": 13,
+								"maxLength": 13
+							}
+						},
+						"required": [
+							"ID"
+						]
+					}
+				}
+			},
+			"required": [
+				"groupID"
+			]
+		},
+		"groupRelationships": {
+			"type": "object",
+			"properties": {
+				"parentGroup": {
+					"description": "The main group, that all child groups relate to. Mapped from E1KLAHM-KLAGR",
+					"type": "string"
+				},
+				"groups": {
+					"description": "List of loactions attached to the store group. From SAP each location / group link is published individually",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"ID": {
+								"description": "Group ID related to the parent group. I0006/E1KLAHM-CLASS",
+								"type": "string",
+								"maxLength": 18
+							},
+							"name": {
+								"description": "Where <E1KLAHM-E1SWORM-SPRAS_ISO> = \"EN\" and <E1KLAHM-E1SWORM-KLPOS> = \"01\"",
+								"type": "string"
+							}
+						},
+						"required": [
+							"ID"
+						]
+					}
+				}
+			},
+			"required": [
+				"parentGroup"
+			]
+		}
+	}
+}
