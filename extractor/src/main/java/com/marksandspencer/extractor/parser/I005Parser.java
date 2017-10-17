@@ -46,7 +46,6 @@ public class I005Parser {
                 location.setLocationName(retrieveLocationName(site));
                 //Location Description and locationName are same
                 location.setLocationDescription(retrieveLocationName(site));
-//                location.setLocationClass(site.getStoreClass());
                 location.setLatitude(site.getSiteLatitude());
                 location.setLongitude(site.getSiteLongitude());
 
@@ -61,7 +60,6 @@ public class I005Parser {
                 location.setCurrencyCode(
                         site.getPos() != null && site.getPos().getPosCurrency() != null
                                 ? site.getPos().getPosCurrency() : null);
-//                location.setCustomers(retrieveCustomer(site));
                 location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
                 location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
                 locationList.add(location);
@@ -113,14 +111,16 @@ public class I005Parser {
         return null;
     }
 
+    private boolean isContactsWithTelephoneNumber(final SiteCdf.Site site) {
+        return (site.getContacts() != null && site.getContacts().getTelephoneNo() != null);
+    }
+
     private Telephone retrieveTelephone(final SiteCdf.Site site) {
-        if (site.getContacts() != null) {
-            if (site.getContacts().getTelephoneNo() != null) {
-                Telephone telephone = new Telephone();
-                telephone.setPhoneNumber(site.getContacts().getTelephoneNo());
-                telephone.setPhoneType("Office1");
-                return telephone;
-            }
+        if (isContactsWithTelephoneNumber(site)) {
+            Telephone telephone = new Telephone();
+            telephone.setPhoneNumber(site.getContacts().getTelephoneNo());
+            telephone.setPhoneType(Location.LocationPhone.OFFICE_PHONE_1.toString());
+            return telephone;
         }
         return  null;
     }
@@ -181,17 +181,13 @@ public class I005Parser {
 
     private String retrieveLegacyShortDesc(final SiteCdf.Site site) {
         if (site.getCustomer() != null) {
-            for (SiteCdf.Site.Customer customer : site.getCustomer()) {
-                if (customer.getRole() != null
-                        && customer.getLastName() != null
-                        && customer.getDeptNo() != null) {
-                    if (isCustomerWithLastNameToStore(site, customer)
-                            && isValidLegacyShortDescLength(customer.getLastName())) {
-                        return customer.getLastName();
-                    } else if (!isValidLegacyShortDescLength(customer.getLastName())) {
-                        logger.info("Incompatible length for legacyShortDesc: " + customer.getLastName()
-                                + ". Should be 2 | 3 chars, ignoring.");
-                    }
+            SiteCdf.Site.Customer customer = site.getCustomer().stream().filter(this::isCustomerWithLastNameToStore).findFirst().orElseGet(null);
+            if (customer != null) {
+                if (isValidLegacyShortDescLength(customer.getLastName())) {
+                    return customer.getLastName();
+                } else if (!isValidLegacyShortDescLength(customer.getLastName())) {
+                    logger.info("Incompatible length for legacyShortDesc: " + customer.getLastName()
+                            + ". Should be 2 | 3 chars, ignoring.");
                 }
             }
         }
@@ -202,9 +198,9 @@ public class I005Parser {
         return (legacyShortDesc.length() == 2 || legacyShortDesc.length() == 3);
     }
 
-    private boolean isCustomerWithLastNameToStore(final SiteCdf.Site site, final SiteCdf.Site.Customer customer) {
-        return (customer.getDeptNo().equals("ZSIT")
-                && customer.getRole().equals("Z2"));
+    private boolean isCustomerWithLastNameToStore(final SiteCdf.Site.Customer customer) {
+        return (customer.getDeptNo().equals(Location.LegacyValues.LEGACY_DEPT_NO.toString())
+                && customer.getRole().equals(Location.LegacyValues.LEGACY_ROLE.toString()));
     }
 
     private void validateMessage(final SiteCdf siteCdf) {

@@ -30,8 +30,6 @@ public class Location {
 
     private LocationStatus locationStatus;
 
-//    private String locationClass;
-
     private String locationName;
 
     private String latitude;
@@ -119,14 +117,6 @@ public class Location {
     public void setLocationManagerId(final String locationManagerId) {
         this.locationManagerId = locationManagerId;
     }
-
-//    public String getLocationClass() {
-//        return locationClass;
-//    }
-//
-//    public void setLocationClass(final String locationClass) {
-//        this.locationClass = locationClass;
-//    }
 
     public String getLocationName() {
         return locationName;
@@ -245,7 +235,6 @@ public class Location {
                 .append("locationOpenForDeliveriesDate", locationOpenForDeliveriesDate)
                 .append("locationManagerId", locationManagerId)
                 .append("locationStatus", locationStatus)
-//                .append("locationClass", locationClass)
                 .append("locationName", locationName)
                 .append("latitude", latitude)
                 .append("longitude", longitude)
@@ -341,5 +330,121 @@ public class Location {
             }
         }
 
+    }
+
+    public enum LocationPhone {
+        OFFICE_PHONE_1("Office1"),
+        OFFICE_PHONE_2("Office2"),
+        REGIONAL_OFFICE("RegionalOffice"),
+        HEAD_OFFICE("HeadOffice");
+
+        private static final Map<String, LocationPhone> CONSTANTS = new HashMap<String, LocationPhone>();
+
+        private final String value;
+
+        static {
+            for (Location.LocationPhone c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        private LocationPhone(final String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        public String value() {
+            return this.value;
+        }
+
+        public static Location.LocationPhone fromValue(final String value) {
+            final Location.LocationPhone constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+    }
+
+    public enum LegacyValues {
+        LEGACY_DEPT_NO("ZSIT"),
+        LEGACY_ROLE("Z2");
+
+        private static final Map<String, LegacyValues> CONSTANTS = new HashMap<String, LegacyValues>();
+
+        private final String value;
+
+        static {
+            for (Location.LegacyValues c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        private LegacyValues(final String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        public String value() {
+            return this.value;
+        }
+
+        public static Location.LegacyValues fromValue(final String value) {
+            final Location.LegacyValues constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+    }
+
+    public enum LocationStatuses {
+        IN_PROGRESS("Creation_in_Progress"),
+        OPEN("Open_for_delivery"),
+        STOCK_MANAGEMENT_APP_LIVE("Stock_Management_Application_Live"),
+        TEMPORARY_CLOSURE("Temporary_Closure"),
+        SITE_CLOSING("Site_Closing");
+
+        private static final Map<String, LocationStatuses> CONSTANTS = new HashMap<String, LocationStatuses>();
+
+        private final String value;
+
+        static {
+            for (Location.LocationStatuses c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        private LocationStatuses(final String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        public String value() {
+            return this.value;
+        }
+
+        public static Location.LocationStatuses fromValue(final String value) {
+            final Location.LocationStatuses constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
     }
 }
