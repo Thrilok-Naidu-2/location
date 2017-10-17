@@ -8,10 +8,15 @@ import com.marksandspencer.location.service.LocationService;
 import com.marksandspencer.location.service.impl.LocationServiceImpl;
 import com.marksandspencer.location.service.impl.LocationServiceMockImpl;
 import com.mongodb.MongoClientOptions;
+import io.prometheus.client.exporter.MetricsServlet;
+import io.prometheus.client.hotspot.DefaultExports;
+import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.actuate.endpoint.PublicMetrics;
 import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
 import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -28,6 +33,7 @@ import org.thymeleaf.spring4.SpringTemplateEngine;
 import org.thymeleaf.spring4.view.ThymeleafViewResolver;
 import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
+import java.util.Collection;
 import java.util.List;
 
 @Configuration
@@ -36,6 +42,12 @@ import java.util.List;
 @PropertySource(value = {"classpath:/location.properties"}, ignoreResourceNotFound = true)
 @Order(0)
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
+
+	/**
+	 * This is used in the Location persistence class when setting the name of the collection in the database.
+	 */
+	@Value("${spring.data.mongodb.collectionName}")
+	private String collectionName;
 
 	@Override
 	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
@@ -60,6 +72,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		} else {
 			return MongoClientOptions.builder().sslEnabled(false).build();
 		}
+	}
+
+	public String getCollectionName() {
+		return collectionName;
+	}
+
+	public void setCollectionName(final String collectionName) {
+		this.collectionName = collectionName;
 	}
 
 	/**
@@ -136,4 +156,24 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 														   @Value("${eventhub.eventHubName}") final String eventHubName) {
 		return new EventHubService(sasKey, sasKeyName, storageAccountName, storageAccountKey, nameSpaceName, eventHubName);
 	}
+
+	@Bean
+	SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
+		final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
+		springBootMetricsCollector.register();
+		return springBootMetricsCollector;
+	}
+
+
+	/**
+	 * Servlet registration bean.
+	 *
+	 * @return the servlet registration bean
+	 */
+	@Bean
+	ServletRegistrationBean servletRegistrationBean() {
+		DefaultExports.initialize();
+		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
+	}
+
 }
