@@ -133,7 +133,6 @@ public class Location {
     @JsonProperty
     private String legacyShortDesc;
 
-
     public String getLocationId() {
         return locationId;
     }
@@ -283,6 +282,7 @@ public class Location {
     public void setLegacyShortDesc(final String legacyShortDesc) {
         this.legacyShortDesc = legacyShortDesc;
     }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
