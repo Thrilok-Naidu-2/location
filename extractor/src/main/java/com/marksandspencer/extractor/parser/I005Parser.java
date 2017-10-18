@@ -185,7 +185,7 @@ public class I005Parser {
             if (customer != null) {
                 if (isValidLegacyShortDescLength(customer.getLastName())) {
                     return customer.getLastName();
-                } else if (!isValidLegacyShortDescLength(customer.getLastName())) {
+                } else {
                     logger.info("Incompatible length for legacyShortDesc: " + customer.getLastName()
                             + ". Should be 2 | 3 chars, ignoring.");
                 }
