@@ -5,9 +5,13 @@ import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.Address;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
+import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.marksandspencer.helper.location.DateParserUtils;
 import org.apache.commons.lang.StringUtils;
+import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -17,6 +21,8 @@ import java.util.List;
 
 @Component
 public class I005Parser {
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     Location location;
 
@@ -40,12 +46,13 @@ public class I005Parser {
                 location.setLocationName(retrieveLocationName(site));
                 //Location Description and locationName are same
                 location.setLocationDescription(retrieveLocationName(site));
-                location.setLocationClass(site.getStoreClass());
                 location.setLatitude(site.getSiteLatitude());
                 location.setLongitude(site.getSiteLongitude());
 
                 location.setLocationCategory(retrieveCategory(site));
+
                 location.setTelephone(retrieveTelephone(site));
+
                 location.setEmail(retrieveEmail(site));
                 location.setAddress(retrieveAddress(site));
                 location.setLocationProfile(retrieveProfile(site));
@@ -53,6 +60,7 @@ public class I005Parser {
                 location.setCurrencyCode(
                         site.getPos() != null && site.getPos().getPosCurrency() != null
                                 ? site.getPos().getPosCurrency() : null);
+                location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
                 location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
                 locationList.add(location);
             }
@@ -103,9 +111,16 @@ public class I005Parser {
         return null;
     }
 
-    private String retrieveTelephone(final SiteCdf.Site site) {
-        if (site.getContacts() != null) {
-            return site.getContacts().getTelephoneNo();
+    private boolean isContactsWithTelephoneNumber(final SiteCdf.Site site) {
+        return (site.getContacts() != null && site.getContacts().getTelephoneNo() != null);
+    }
+
+    private Telephone retrieveTelephone(final SiteCdf.Site site) {
+        if (isContactsWithTelephoneNumber(site)) {
+            Telephone telephone = new Telephone();
+            telephone.setPhoneNumber(site.getContacts().getTelephoneNo());
+            telephone.setPhoneType(Location.LocationPhone.OFFICE_PHONE_1.toString());
+            return telephone;
         }
         return  null;
     }
@@ -164,6 +179,30 @@ public class I005Parser {
         return  null;
     }
 
+    private String retrieveLegacyShortDesc(final SiteCdf.Site site) {
+        if (site.getCustomer() != null) {
+            SiteCdf.Site.Customer customer = site.getCustomer().stream().filter(this::isCustomerWithLastNameToStore).findFirst().orElseGet(null);
+            if (customer != null) {
+                if (isValidLegacyShortDescLength(customer.getLastName())) {
+                    return customer.getLastName();
+                } else {
+                    logger.info("Incompatible length for legacyShortDesc: " + customer.getLastName()
+                            + ". Should be 2 | 3 chars, ignoring.");
+                }
+            }
+        }
+        return null;
+    }
+
+    private boolean isValidLegacyShortDescLength(final String legacyShortDesc) {
+        return (legacyShortDesc.length() == 2 || legacyShortDesc.length() == 3);
+    }
+
+    private boolean isCustomerWithLastNameToStore(final SiteCdf.Site.Customer customer) {
+        return (customer.getDeptNo().equals(Location.LegacyValues.LEGACY_DEPT_NO.toString())
+                && customer.getRole().equals(Location.LegacyValues.LEGACY_ROLE.toString()));
+    }
+
     private void validateMessage(final SiteCdf siteCdf) {
         validateHeaderExists(siteCdf);
         validatePayloadExists(siteCdf);
@@ -193,6 +232,4 @@ public class I005Parser {
                             + "intLocNoInd is " + site.getIntLocNoInd());
         }
     }
-
-
 }

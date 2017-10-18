@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.kafka;
 
+import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
@@ -88,13 +89,16 @@ public class SiteCdf {
         private String siteLongitude;
 
         @XStreamAlias("POS")
-        private  Pos pos;
+        private Pos pos;
 
         @XStreamAlias("Contacts")
         private Contacts contacts;
 
         @XStreamAlias("Layout")
         private Layout layout;
+
+        @XStreamImplicit(itemFieldName = "Customer")
+        private List<Customer> customer;
 
         public static class Pos {
             @XStreamAlias("POSCurrency")
@@ -106,6 +110,41 @@ public class SiteCdf {
 
             public void setPosCurrency(final String posCurrency) {
                 this.posCurrency = posCurrency;
+            }
+        }
+
+        public static class Customer {
+            @XStreamAlias("Role")
+            protected String role;
+
+            @XStreamAlias("DeptNo")
+            private String deptNo;
+
+            @XStreamAlias("LastName")
+            private String lastName;
+
+            public String getRole() {
+                return role;
+            }
+
+            public void setRole(final String role) {
+                this.role = role;
+            }
+
+            public String getDeptNo() {
+                return deptNo;
+            }
+
+            public void setDeptNo(final String deptNo) {
+                this.deptNo = deptNo;
+            }
+
+            public String getLastName() {
+                return lastName;
+            }
+
+            public void setLastName(final String lastName) {
+                this.lastName = lastName;
             }
         }
 
@@ -223,6 +262,7 @@ public class SiteCdf {
             }
         }
 
+
         public static class Layout {
             @XStreamAlias("BlockingReason")
             private String blockingReason;
@@ -331,6 +371,14 @@ public class SiteCdf {
             this.layout = layout;
         }
 
+        public List<Customer> getCustomer() {
+            return customer;
+        }
+
+        public void setCustomer(List<Customer> customer) {
+            this.customer = customer;
+        }
+
         public String getSiteProfile() {
             return siteProfile;
         }
@@ -379,4 +427,6 @@ public class SiteCdf {
     public void setPayload(final Payload payload) {
         this.payload = payload;
     }
+
+
 }

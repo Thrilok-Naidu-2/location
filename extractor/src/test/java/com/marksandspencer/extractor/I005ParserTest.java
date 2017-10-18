@@ -11,12 +11,16 @@ import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
 
 public class I005ParserTest {
     private static final String LAST_UPDATED_TIMESTAMP = "2017-02-17T14:24:13";
 
     private I005Parser parser = new I005Parser();
+
+    private SiteCdf siteMessage = buildMockedSiteCdf();
+    private SiteCdf.Site site = buildMockedSite();
 
     @Test
     public void testParserWhenSiteCdfIsValidIsSuccessful() {
@@ -27,24 +31,22 @@ public class I005ParserTest {
         assertThat(location.getSapSiteCode(), is("1234"));
         assertThat(location.getLocationDescription(), is("SUPPLIER") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
-        assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
+        assertThat(location.getLocationStatus().getBlockingReason(), is(Location.LocationStatuses.OPEN));
         assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(LAST_UPDATED_TIMESTAMP).toString()));
+        assertThat(location.getLegacyShortDesc(), is("042"));
     }
 
     @Test
     public void testParserMultipleSitesSuccess() {
-        final SiteCdf siteMessage = buildMockedSiteCdf();
-        siteMessage.getPayload().getSite().add(buildMockedSite());
-        siteMessage.getPayload().getSite().add(buildMockedSite());
-        siteMessage.getPayload().getSite().add(buildMockedSite());
+        siteMessage.getPayload().getSite().add(site);
+        siteMessage.getPayload().getSite().add(site);
+        siteMessage.getPayload().getSite().add(site);
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(4, locationList.size());
     }
 
     @Test
     public void testParserTwoSitesParamsSuccess() {
-        final SiteCdf siteMessage = buildMockedSiteCdf();
-        final SiteCdf.Site site = buildMockedSite();
         site.setIntlLocNo1("7654321");
         site.setIntLocNo2("04321");
         site.setIntLocNoInd("9");
@@ -56,39 +58,57 @@ public class I005ParserTest {
         assertThat(locationList.get(1).getLocationId(), is("7654321043219") );
     }
 
+    @Test
+    public void testTelephoneIsNotSaved() {
+        final SiteCdf.Site.Contacts contact = new SiteCdf.Site.Contacts();
+        contact.setTelephoneNo(null);
+        site.setContacts(contact);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertNull(locationList.get(1).getTelephone());
+    }
+
+
+    @Test
+    public void testTelephoneIsSaved() {
+        final SiteCdf.Site.Contacts contact = new SiteCdf.Site.Contacts();
+        contact.setTelephoneNo("0151 472 1200");
+        site.setContacts(contact);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertThat(locationList.get(1).getTelephone().getPhoneNumber(), is("0151 472 1200"));
+    }
+
     @Test(expected = IllegalArgumentException.class)
     public void shouldThrowExceptionWhenHeaderIsMissing() {
-        final SiteCdf siteCdf = buildMockedSiteCdf();
-        siteCdf.setHeader(null);
-        parser.parse(siteCdf);
+        siteMessage.setHeader(null);
+        parser.parse(siteMessage);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenPayloadIsMissing() {
-        final SiteCdf siteCdf = buildMockedSiteCdf();
-        siteCdf.setPayload(null);
-        parser.parse(siteCdf);
+        siteMessage.setPayload(null);
+        parser.parse(siteMessage);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntlLocNo1IsMissing() {
-        final SiteCdf siteCdf = buildMockedSiteCdf();
-        siteCdf.getPayload().getSite().get(0).setIntlLocNo1(null);
-        parser.parse(siteCdf);
+        siteMessage.getPayload().getSite().get(0).setIntlLocNo1(null);
+        parser.parse(siteMessage);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNo2IsMissing() {
-        final SiteCdf siteCdf = buildMockedSiteCdf();
-        siteCdf.getPayload().getSite().get(0).setIntLocNo2(null);
-        parser.parse(siteCdf);
+        siteMessage.getPayload().getSite().get(0).setIntLocNo2(null);
+        parser.parse(siteMessage);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNoIndIsMissing() {
-        final SiteCdf siteCdf = buildMockedSiteCdf();
-        siteCdf.getPayload().getSite().get(0).setIntLocNoInd(null);
-        parser.parse(siteCdf);
+        siteMessage.getPayload().getSite().get(0).setIntLocNoInd(null);
+        parser.parse(siteMessage);
     }
 
     private SiteCdf buildMockedSiteCdf() {
@@ -99,7 +119,7 @@ public class I005ParserTest {
 
         final SiteCdf.Payload payload = new SiteCdf.Payload();
 
-        siteList.add(buildMockedSite());
+        siteList.add(site);
 
         payload.setSite(siteList);
         siteCdf.setPayload(payload);
@@ -124,10 +144,18 @@ public class I005ParserTest {
         layout.setBlockingReason("02");
         final SiteCdf.Site.Pos pos = new SiteCdf.Site.Pos();
         pos.setPosCurrency("EUR");
-        site.setSiteCat("B");
+
+        final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
+        customer.setRole(Location.LegacyValues.LEGACY_ROLE.toString());
+        customer.setDeptNo(Location.LegacyValues.LEGACY_DEPT_NO.toString());
+        customer.setLastName("042");
+        final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
+        customers.add(customer);
+
         site.setContacts(contacts);
         site.setLayout(layout);
         site.setPos(pos);
+        site.setCustomer(customers);
 
         return site;
     }

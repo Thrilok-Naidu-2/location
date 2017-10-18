@@ -6,7 +6,14 @@
                 <xs:element type="xs:string" name="sapSiteCode"/>
                 <xs:element type="xs:string" name="locationDescription"/>
                 <xs:element type="xs:string" name="locationName"/>
-                <xs:element type="xs:string" name="telephone"/>
+                <xs:element name="telephone">
+                        <xs:complexType>
+                            <xs:sequence>
+                                <xs:element type="xs:string" name="phoneNumber"/>
+                                <xs:element type="xs:string" name="phoneType"/>
+                            </xs:sequence>
+                        </xs:complexType>
+                </xs:element>
                 <xs:element name="address">
                     <xs:complexType>
                         <xs:sequence>
