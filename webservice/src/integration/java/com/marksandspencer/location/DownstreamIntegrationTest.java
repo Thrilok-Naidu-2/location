@@ -13,6 +13,7 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,7 @@ import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.core.IsEqual.equalTo;
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.DEFINED_PORT;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
@@ -68,7 +70,7 @@ public class DownstreamIntegrationTest {
 
 	private Location testService = buildTestService();
 
-	private String mockLocationId = "1";
+	private String mockLocationId = "0000000000001";
 
 	private String mockLocationName = "Do";
 
@@ -101,6 +103,7 @@ public class DownstreamIntegrationTest {
 		}
 	}
 
+	@Ignore
 	@Test
 	public void getsLocations() {
 		given()
