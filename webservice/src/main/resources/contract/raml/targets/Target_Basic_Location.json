@@ -220,32 +220,31 @@
 		},
 		"groups": {
 			"description": "Defines the link to any site groups. Map DivisionCode to type Finance Division, DivisionID to Division, AreaID to Area, StoreClass to store class",
-			"type": "array",
-			"items": {
-				"description": "defines the type of group (main group) and the direct group that the location is place",
-				"type": "object",
-				"properties": {
-					"type": {
-						"description": "ZDIV is Division, ZFDV is Finance Division, ZCCL is store class, ZARE is Area",
-						"type": "string",
-						"enum": [
-							"Division",
-							"Store Class",
-							"Finance Division",
-							"Shape of Chain",
-							"Area"
-						]
-					},
-					"group": {
-						"description": "The group the store is associated with. Map I005/Site/DivisionCode for type Finance Division, I005/Site/DivisionID or type Division, I005/Site/AreaID for type Area, I005/Site/StoreClass for type store class",
-						"type": "string"
-					}
+			"type": "object",
+			"properties": {
+				"financeDivision": {
+					"description": "The group the store is associated with. Map I005/Site/DivisionCode for type Finance Division",
+					"type": "string"
 				},
-				"required": [
-					"type",
-					"group"
-				]
-			}
+				"division": {
+					"description": "The group the store is associated with. Map I005/Site/DivisionID or type Division",
+					"type": "string"
+				},
+				"area": {
+					"description": "The group the store is associated with. Map  I005/Site/AreaID for type Area",
+					"type": "string"
+				},
+				"storeClass": {
+					"description": "The group the store is associated with. Map I005/Site/StoreClass for type store class",
+					"type": "string"
+				}
+			},
+			"required": [
+				"financeDivision",
+				"division",
+				"area",
+				"storeClass"
+			]
 		},
 		"salesOrganisation": {
 			"description": "Defines the company code that the site is assigned to for accounting. Map from I0005/Site/SalesOrg",
