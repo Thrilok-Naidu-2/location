@@ -43,7 +43,7 @@ public class LocationControllerTest {
 
 	private static final int MAXIMUM_POST_ELEMENTS = 100;
 
-	private final String mockedLocationId = "1234";
+	private final String mockedLocationId = "000000001234";
 
 	private final String locationName = "Donnington";
 

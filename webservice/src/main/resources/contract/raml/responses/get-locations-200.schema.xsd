@@ -47,7 +47,7 @@
 									</xs:restriction>
 								</xs:simpleType>
 							</xs:element>
-							<xs:element type="xs:string" name="locationClass"/>
+							<xs:element type="xs:string" name="locationClass" minOccurs="0"/>
 							<xs:element type="xs:string" name="currencyCode"/>
 							<xs:element type="xs:date" name="locationOpeningDate" minOccurs="0"/>
 							<xs:element type="xs:date" name="locationClosingDate" minOccurs="0"/>
