@@ -29,7 +29,7 @@ import static org.mockito.Mockito.when;
 
 public class LocationServiceTest {
 	
-    private static final String LOCATION_ID = "178945";
+    private static final String LOCATION_ID = "0000000178945";
 
     private static final String NAME = "Donnington";
 

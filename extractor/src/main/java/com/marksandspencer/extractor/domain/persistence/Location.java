@@ -410,7 +410,7 @@ public class Location {
 
     public enum LocationStatuses {
         IN_PROGRESS("Creation_in_Progress"),
-        OPEN("Open_for_delivery"),
+        OPEN("Open_for_Delivery"),
         STOCK_MANAGEMENT_APP_LIVE("Stock_Management_Application_Live"),
         TEMPORARY_CLOSURE("Temporary_Closure"),
         SITE_CLOSING("Site_Closing");
