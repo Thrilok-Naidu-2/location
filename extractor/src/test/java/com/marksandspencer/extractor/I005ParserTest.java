@@ -26,7 +26,7 @@ public class I005ParserTest {
         assertThat(location.getCurrencyCode(), is("EUR"));
         assertThat(location.getLocationId(), is("1234567012349") );
         assertThat(location.getSapSiteCode(), is("1234"));
-        assertThat(location.getLocationDescription(), is("SUPPLIER") );
+        assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
         assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(LAST_UPDATED_TIMESTAMP).toString()));
@@ -149,6 +149,7 @@ public class I005ParserTest {
 
         final SiteCdf.Site.Contacts contacts = new SiteCdf.Site.Contacts();
         contacts.setSupplierName("SUPPLIER");
+        contacts.setSupplierAliasName("SUPPLIER LONG DESC");
         final SiteCdf.Site.Layout layout = new SiteCdf.Site.Layout();
         layout.setBlockingReason("02");
         final SiteCdf.Site.Pos pos = new SiteCdf.Site.Pos();

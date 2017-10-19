@@ -40,7 +40,7 @@ public class Location {
 
     private Telephone telephone;
 
-    private String email;
+    private Location.Email email;
 
     private Address address;
 
@@ -174,11 +174,11 @@ public class Location {
         this.telephone = telephone;
     }
 
-    public String getEmail() {
+    public Email getEmail() {
         return email;
     }
 
-    public void setEmail(final String email) {
+    public void setEmail(final Email email) {
         this.email = email;
     }
 
@@ -332,23 +332,23 @@ public class Location {
 
     }
 
-    public enum LocationPhone {
+    public enum ContactLocationType {
         OFFICE_PHONE_1("Office1"),
         OFFICE_PHONE_2("Office2"),
         REGIONAL_OFFICE("RegionalOffice"),
         HEAD_OFFICE("HeadOffice");
 
-        private static final Map<String, LocationPhone> CONSTANTS = new HashMap<String, LocationPhone>();
+        private static final Map<String, ContactLocationType> CONSTANTS = new HashMap<String, ContactLocationType>();
 
         private final String value;
 
         static {
-            for (Location.LocationPhone c : values()) {
+            for (ContactLocationType c : values()) {
                 CONSTANTS.put(c.value, c);
             }
         }
 
-        private LocationPhone(final String value) {
+        private ContactLocationType(final String value) {
             this.value = value;
         }
 
@@ -361,8 +361,8 @@ public class Location {
             return this.value;
         }
 
-        public static Location.LocationPhone fromValue(final String value) {
-            final Location.LocationPhone constant = CONSTANTS.get(value);
+        public static ContactLocationType fromValue(final String value) {
+            final ContactLocationType constant = CONSTANTS.get(value);
             if (constant == null) {
                 throw new IllegalArgumentException(value);
             } else {
@@ -408,43 +408,35 @@ public class Location {
         }
     }
 
-    public enum LocationStatuses {
-        IN_PROGRESS("Creation_in_Progress"),
-        OPEN("Open_for_Delivery"),
-        STOCK_MANAGEMENT_APP_LIVE("Stock_Management_Application_Live"),
-        TEMPORARY_CLOSURE("Temporary_Closure"),
-        SITE_CLOSING("Site_Closing");
 
-        private static final Map<String, LocationStatuses> CONSTANTS = new HashMap<String, LocationStatuses>();
+    public static class Email {
 
-        private final String value;
+        private String emailAddress;
 
-        static {
-            for (Location.LocationStatuses c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
+        private ContactLocationType emailType;
+
+        public String getEmailAddress() {
+            return emailAddress;
         }
 
-        private LocationStatuses(final String value) {
-            this.value = value;
+        public void setEmailAddress(final String emailAddress) {
+            this.emailAddress = emailAddress;
+        }
+
+        public ContactLocationType getEmailType() {
+            return emailType;
+        }
+
+        public void setEmailType(final ContactLocationType emailType) {
+            this.emailType = emailType;
         }
 
         @Override
         public String toString() {
-            return this.value;
-        }
-
-        public String value() {
-            return this.value;
-        }
-
-        public static Location.LocationStatuses fromValue(final String value) {
-            final Location.LocationStatuses constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
+            return "Email{"
+                    + "emailAddress='" + emailAddress
+                    + '\'' + ", emailType=" + emailType
+                    + '}';
         }
     }
 }

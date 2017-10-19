@@ -1,30 +1,29 @@
 {
-  "locationId": "1234567012340",
-  "sapSiteCode":"1234",
-  "locationDescription": "Marble Arch",
-  "locationName": "Marble Arch",
-  "telephone": "01607 234 234",
-  "email": "store@marks-and-spencer.com",
+  "locationId": "5012068007704",
+  "sapSiteCode": "0770",
+  "locationDescription": "MARBLE ARCH",
+  "locationName": "MARBLE ARCH",
+  "telephone": {
+    "phoneNumber": "020 7935 7954",
+    "phoneType": "Office1"
+  },
   "address": {
     "city": "London",
-    "postcode": "WC1 2JF",
-    "country": "UK",
-    "addressLine": "12 Marble Arch"
+    "postcode": "W1C 1AP",
+    "country": "GB",
+    "addressLine": "458 Oxford Street"
   },
   "locationProfile": "M_S_Stores",
-  "locationCategory": "Distribution_Center",
-  "locationClass": "location class",
-  "currencyCode": "currency Code",
-  "longitude": "123",
-  "latitude": "234",
-  "locationManagerId": "manager Id",
-  "locationOpeningDate": "2017-05-24",
-  "locationOpenForDeliveriesDate": "2017-05-24",
-  "locationClosingDate": "2017-05-24",
-  "timeZoneOffset": "time offset",
+  "locationCategory": "Store",
+  "currencyCode": "GBP",
+  "longitude": "000.09.10.W",
+  "latitude": "51.30.50.N",
+  "locationOpeningDate": "2008-10-27",
+  "locationClosingDate": "9999-12-31",
   "locationStatus": {
-    "blockingReason": "01",
-    "blockFromDate": "2017-05-24",
-    "blockToDate": "2017-05-24"
-  }
+    "blockingReason": "Open for Delivery",
+    "blockFromDate": "2013-10-06T23:00:00Z",
+    "blockToDate": "9999-12-31T00:00:00Z"
+  },
+  "legacyShortDesc": "077"
 }

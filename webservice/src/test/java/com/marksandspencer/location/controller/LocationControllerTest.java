@@ -139,6 +139,8 @@ public class LocationControllerTest {
 	}
 
 	@Test
+	@Ignore
+	// Remove XML from location
 	public void shouldGetLocationsByLocationIdForXmlResponse() {
 		when(locationService.getLocationById(anyList())).thenReturn(LocationFactory.getLocationsList());
 
