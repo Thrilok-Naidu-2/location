@@ -39,7 +39,8 @@ import java.util.Map;
         "locationOpenForDeliveriesDate",
         "locationClosingDate",
         "timeZoneOffset",
-        "locationStatus"
+        "locationStatus",
+        "legacyShortDesc"
         })
 @XmlType(propOrder = {
         "locationId",
@@ -59,7 +60,8 @@ import java.util.Map;
         "locationOpenForDeliveriesDate",
         "locationClosingDate",
         "timeZoneOffset",
-        "locationStatus"
+        "locationStatus",
+        "legacyShortDesc"
         })
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlRootElement(name = "location")
@@ -124,6 +126,8 @@ public class Location {
     @JsonProperty
     private Location.LocationCategory locationCategory;
 
+    @JsonProperty
+    private String legacyShortDesc;
 
     public String getLocationId() {
         return locationId;
@@ -267,6 +271,14 @@ public class Location {
         this.locationProfile = locationProfile;
     }
 
+    public String getLegacyShortDesc() {
+        return legacyShortDesc;
+    }
+
+    public void setLegacyShortDesc(final String legacyShortDesc) {
+        this.legacyShortDesc = legacyShortDesc;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -294,6 +306,7 @@ public class Location {
                 .append(email, location.email)
                 .append(address, location.address)
                 .append(locationProfile, location.locationProfile)
+                .append(legacyShortDesc, location.legacyShortDesc)
                 .isEquals();
     }
 
@@ -317,6 +330,7 @@ public class Location {
                 .append(email)
                 .append(address)
                 .append(locationProfile)
+                .append(legacyShortDesc)
                 .toHashCode();
     }
 
@@ -371,6 +385,8 @@ public class Location {
                 + address
                 + ", locationProfile="
                 + locationProfile
+                +", legacyShortDesc"
+                +legacyShortDesc
                 + '}';
     }
 
