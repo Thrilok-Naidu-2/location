@@ -1,12 +1,11 @@
 package com.marksandspencer.location.factory;
 
 
-import com.marksandspencer.helper.date.DateParserUtils;
 import com.marksandspencer.location.domain.Address;
-import com.marksandspencer.location.domain.Telephone;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.LocationStatus;
+import com.marksandspencer.location.domain.Telephone;
 import com.marksandspencer.location.domain.ui.LocationForm;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
@@ -75,10 +74,10 @@ public class LocationFactory {
         telephone.setPhoneType("Office1");
         location.setTelephone(telephone);
 
-        location.setLocationClosingDate(
-                DateParserUtils.formatDate("19990424000000"));
-        location.setLocationOpeningDate(
-                DateParserUtils.formatDate("19990312000000"));
+//        location.setLocationClosingDate(
+//                DateParserUtils.formatDate("19990424000000"));
+//        location.setLocationOpeningDate(
+//                DateParserUtils.formatDate("19990312000000"));
         location.setCurrencyCode("GBP");
         location.setLocationDescription("Manchester");
         location.setLocationProfile(Location.LocationProfile.DO_NOT_USE);
@@ -89,11 +88,11 @@ public class LocationFactory {
         address.setCity("Manchester");
         location.setAddress(address);
         final LocationStatus locationStatus = new LocationStatus();
-        locationStatus.setBlockingReason("Temporary_Closure");
-        locationStatus.setBlockToDate(
-                DateParserUtils.formatDate("19990312000000"));
-        locationStatus.setBlockFromDate(
-                DateParserUtils.formatDate("19990213000000"));
+        locationStatus.setBlockingReason("Temporary Closure");
+//        locationStatus.setBlockToDate(
+//                DateParserUtils.formatDate("19990312000000"));
+//        locationStatus.setBlockFromDate(
+//                DateParserUtils.formatDate("19990213000000"));
         location.setLocationStatus(locationStatus);
 		return location;
 	}
@@ -148,7 +147,7 @@ public class LocationFactory {
         telephone.setPhoneNumber("01304234234");
         telephone.setPhoneType("Office1");
         final LocationStatus locationStatus = new LocationStatus();
-        locationStatus.setBlockingReason("Site_Closing");
+        locationStatus.setBlockingReason("Site Closing");
 
         final Location location = new Location();
         location.setLocationName("Oxford Street");

@@ -23,7 +23,7 @@
     "locationName": {
       "description": "Recognised name of Location. Mapping I005/Site/Contacts/SupplierName",
       "type": "string",
-      "maxLength": 20
+      "maxLength": 35
     },
     "legacyShortDesc": {
       "description": "Three char legacy depot location code - ONLY to be used by legacy. Mapping I005/Site/Customer/LastName where I005/Site/Customer/DeptNo = ZSIT and I005/Site/Customer/Role = Z2 and I005/Site/sitecategory = A.",
@@ -143,45 +143,26 @@
       "maxLength": 3
     },
     "longitude": {
-      "description": "Longitude location reference of a site or position. Longitude field is DDD.MM.SS.X, Where DDD is Degrees and can have values 00 to 180. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59.Where X is direction and can have values. E, W to represent east, and west. Mapping I005/Site/SiteLongitude",
+      "description": "Longitude location reference of a site or position. Longitude field is DDD.MM.SS.X, Where DDD is Degrees and can have values 00 to 180. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59.Where X is direction and can have values E, W to represent east, and west. Mapping I005/Site/SiteLongitude",
       "type": "string",
       "minLength": 11,
       "maxLength": 18,
-      "pattern": "\"^([0-9]{3}.[0-9]{2}.[0-9]{2})[0-9]?.[EW]$\""
+      "pattern": "^([0-9]{3}.[0-9]{2}.[0-9]{2})[0-9]?.[EW]$"
     },
     "latitude": {
-      "description": "latitude location of the defined building. Latitude field is DD.MM.SS.X Where DD is Degrees and can have values 00 to 90. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59. Where X is direction and can have values N or S. to represent north and south. Mapping I005/Site/SiteLatitude",
+      "description": "latitude location of the defined building. Latitude field is DD.MM.SS.X Where DD is Degrees and can have values 00 to 90. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59. Where X is direction and can have values N or S to represent north and south. Mapping I005/Site/SiteLatitude",
       "type": "string",
       "minLength": 10,
       "maxLength": 18,
-      "pattern": "\"^([0-9]{2}.[0-9]{2}.[0-9]{2})[0-9]?.[NS]$\""
-    },
-    "locationManagerId": {
-      "description": "ID of Location manager to reference against employee data. Future not provided today",
-      "type": "string",
-      "maxLength": 40
+      "pattern": "^([0-9]{2}.[0-9]{2}.[0-9]{2})[0-9]?.[NS]$"
     },
     "locationOpeningDate": {
       "description": "When the location is operational. Mapping of I005/Site/OpeningDate",
-      "type": "string",
-      "format": "date-time"
-    },
-    "locationOpenForDeliveriesDate": {
-      "description": "When the location can start to receive stock. . Future not provided today",
-      "type": "string",
-      "format": "date-time"
+      "type": "string"
     },
     "locationClosingDate": {
       "description": "Closing Date. Mapping of I005/Site/ClosingDate",
-      "type": "string",
-      "format": "date-time"
-    },
-    "timeZoneOffset": {
-      "description": "A zone offset is the difference in hours and minutes between a particular time zone and UTC (ISO 8601, format +08:00). Could be inferred from the location hierarchy - and this would override any hierarchy zone offset. Future not provided today",
-      "type": "string",
-      "minLength": 6,
-      "maxLength": 6,
-      "pattern": "\"^[+-][0-1][0-9]:[03]0\""
+      "type": "string"
     },
     "locationStatus": {
       "description": "The status of the site (BlockingReason in SAP)",
@@ -191,22 +172,20 @@
           "description": "Mapping I005/Site/Layout/BlockingReason map to enum list",
           "type": "string",
           "enum": [
-            "Creation_in_Progress",
-            "Open_for_Delivery",
-            "Stock_Management_Application_ Live",
-            "Temporary_Closure",
-            "Site_Closing"
+            "Creation in Progress",
+            "Open for Delivery",
+            "Stock Management Application Live",
+            "Temporary Closure",
+            "Site Closing"
           ]
         },
         "blockFromDate": {
           "description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockFromDate",
-          "type": "string",
-          "format": "date-time"
+          "type": "string"
         },
         "blockToDate": {
           "description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockToDate",
-          "type": "string",
-          "format": "date-time"
+          "type": "string"
         }
       },
       "required": [

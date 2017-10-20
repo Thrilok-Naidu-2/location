@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.domain.kafka;
 
-import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
@@ -230,8 +229,8 @@ public class SiteCdf {
                 @XStreamAlias("City")
                 protected String city;
 
-                @XStreamAlias("CtryName")
-                protected String ctryName;
+                @XStreamAlias("CtryCode")
+                protected String ctryCode;
 
                 @XStreamAlias("Street")
                 protected String street;
@@ -244,12 +243,12 @@ public class SiteCdf {
                     this.city = city;
                 }
 
-                public String getCtryName() {
-                    return ctryName;
+                public String getCtryCode() {
+                    return ctryCode;
                 }
 
-                public void setCtryName(final String ctryName) {
-                    this.ctryName = ctryName;
+                public void setCtryCode(final String ctryCode) {
+                    this.ctryCode = ctryCode;
                 }
 
                 public String getStreet() {

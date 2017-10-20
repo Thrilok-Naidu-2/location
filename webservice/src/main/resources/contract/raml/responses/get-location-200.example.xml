@@ -1,25 +1,29 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <location>
-    <locationId>5012068004386</locationId>
-    <sapSiteCode>0438</sapSiteCode>
-    <locationDescription>LIVERPOOL</locationDescription>
-    <locationName>LIVERPOOL</locationName>
-    <telephone>0151 708 8383</telephone>
+    <locationId>5012068007704</locationId>
+    <sapSiteCode>0770</sapSiteCode>
+    <locationDescription>MARBLE ARCH</locationDescription>
+    <locationName>MARBLE ARCH</locationName>
+    <telephone>
+        <phoneNumber>020 7935 7954</phoneNumber>
+        <phoneType>Office1</phoneType>
+    </telephone>
     <address>
-        <city>Liverpool</city>
-        <postcode>L1 1DF</postcode>
-        <country>United Kingdom</country>
-        <addressLine>35 Church Street</addressLine>
+        <city>London</city>
+        <postcode>W1C 1AP</postcode>
+        <country>GB</country>
+        <addressLine>458 Oxford Street</addressLine>
     </address>
     <locationProfile>M_S_STORES</locationProfile>
     <locationCategory>STORE</locationCategory>
-    <locationClass>ZCCL18</locationClass>
     <currencyCode>GBP</currencyCode>
-    <locationOpeningDate>1928-11-28</locationOpeningDate>
-    <locationClosingDate>9999-12-31</locationClosingDate>
+    <longitude>000.09.10.W</longitude>
+    <latitude>51.30.50.N</latitude>
+    <locationOpeningDate/>
+    <locationClosingDate/>
     <locationStatus>
         <blockingReason>Open for Delivery</blockingReason>
-        <blockFromDate>1988-01-01</blockFromDate>
-        <blockToDate>9999-12-31</blockToDate>
+        <blockFromDate/>
+        <blockToDate/>
     </locationStatus>
+    <legacyShortDesc>077</legacyShortDesc>
 </location>

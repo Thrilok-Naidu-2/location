@@ -119,7 +119,7 @@ public class Location {
     private Telephone telephone;
 
     @JsonProperty
-    private String email;
+    private Email email;
 
     @JsonProperty
     private Address address;
@@ -251,11 +251,11 @@ public class Location {
         this.telephone = telephone;
     }
 
-    public String getEmail() {
+    public Email getEmail() {
         return email;
     }
 
-    public void setEmail(final String email) {
+    public void setEmail(final Email email) {
         this.email = email;
     }
 
@@ -478,6 +478,38 @@ public class Location {
                 return constant;
             }
         }
+    }
 
+    public static class Email {
+
+        @JsonProperty
+        private String emailAddress;
+
+        @JsonProperty
+        private String emailType;
+
+        public String getEmailAddress() {
+            return emailAddress;
+        }
+
+        public void setEmailAddress(final String emailAddress) {
+            this.emailAddress = emailAddress;
+        }
+
+        public String getEmailType() {
+            return emailType;
+        }
+
+        public void setEmailType(final String emailType) {
+            this.emailType = emailType;
+        }
+
+        @Override
+        public String toString() {
+            return "Email{"
+                    + "emailAddress='" + emailAddress
+                    + '\'' + ", emailType=" + emailType
+                    + '}';
+        }
     }
 }

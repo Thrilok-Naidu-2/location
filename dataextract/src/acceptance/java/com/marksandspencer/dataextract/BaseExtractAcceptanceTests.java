@@ -149,17 +149,6 @@ public abstract class BaseExtractAcceptanceTests {
     }
 
     @Test
-    public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
-        givenFirstExtract();
-
-        startExtraction();
-
-        waitForCompletion();
-
-        sendExtractRequestAndAssertCompletedResponse();
-    }
-
-    @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         givenFirstExtract();
 
@@ -179,6 +168,17 @@ public abstract class BaseExtractAcceptanceTests {
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getExtractContentSchemaJson()));
 
         assertContentValues(blobContent);
+    }
+
+    @Test
+    public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
+        givenFirstExtract();
+
+        startExtraction();
+
+        waitForCompletion();
+
+        sendExtractRequestAndAssertCompletedResponse();
     }
 
     protected ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {

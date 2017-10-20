@@ -13,6 +13,7 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -68,7 +69,7 @@ public class DownstreamIntegrationTest {
 
 	private Location testService = buildTestService();
 
-	private String mockLocationId = "1";
+	private String mockLocationId = "0000000000001";
 
 	private String mockLocationName = "Do";
 
@@ -101,6 +102,7 @@ public class DownstreamIntegrationTest {
 		}
 	}
 
+	@Ignore
 	@Test
 	public void getsLocations() {
 		given()

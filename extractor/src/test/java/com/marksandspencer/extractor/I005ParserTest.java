@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.exception.ParserException;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.helper.location.DateParserUtils;
 import org.junit.Test;
@@ -19,9 +20,6 @@ public class I005ParserTest {
 
     private I005Parser parser = new I005Parser();
 
-    private SiteCdf siteMessage = buildMockedSiteCdf();
-    private SiteCdf.Site site = buildMockedSite();
-
     @Test
     public void testParserWhenSiteCdfIsValidIsSuccessful() {
         final List<Location> locationList = parser.parse(buildMockedSiteCdf());
@@ -29,24 +27,27 @@ public class I005ParserTest {
         assertThat(location.getCurrencyCode(), is("EUR"));
         assertThat(location.getLocationId(), is("1234567012349") );
         assertThat(location.getSapSiteCode(), is("1234"));
-        assertThat(location.getLocationDescription(), is("SUPPLIER") );
+        assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
-        assertThat(location.getLocationStatus().getBlockingReason(), is(Location.LocationStatuses.OPEN));
+        assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
         assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(LAST_UPDATED_TIMESTAMP).toString()));
         assertThat(location.getLegacyShortDesc(), is("042"));
     }
 
     @Test
     public void testParserMultipleSitesSuccess() {
-        siteMessage.getPayload().getSite().add(site);
-        siteMessage.getPayload().getSite().add(site);
-        siteMessage.getPayload().getSite().add(site);
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        siteMessage.getPayload().getSite().add(buildMockedSite());
+        siteMessage.getPayload().getSite().add(buildMockedSite());
+        siteMessage.getPayload().getSite().add(buildMockedSite());
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(4, locationList.size());
     }
 
     @Test
     public void testParserTwoSitesParamsSuccess() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
         site.setIntlLocNo1("7654321");
         site.setIntLocNo2("04321");
         site.setIntLocNoInd("9");
@@ -60,6 +61,8 @@ public class I005ParserTest {
 
     @Test
     public void testTelephoneIsNotSaved() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
         final SiteCdf.Site.Contacts contact = new SiteCdf.Site.Contacts();
         contact.setTelephoneNo(null);
         site.setContacts(contact);
@@ -72,6 +75,8 @@ public class I005ParserTest {
 
     @Test
     public void testTelephoneIsSaved() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
         final SiteCdf.Site.Contacts contact = new SiteCdf.Site.Contacts();
         contact.setTelephoneNo("0151 472 1200");
         site.setContacts(contact);
@@ -81,34 +86,85 @@ public class I005ParserTest {
         assertThat(locationList.get(1).getTelephone().getPhoneNumber(), is("0151 472 1200"));
     }
 
+    @Test
+    public void testLatitudeIsConverted() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
+        final String latitude = "003723N";
+        site.setSiteLatitude(latitude);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertThat(locationList.get(1).getLatitude(), is("00.37.23.N"));
+    }
+
+    @Test
+    public void testLongitudeIsConverted() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
+        final String longitude = "0003723W";
+        site.setSiteLongitude(longitude);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertThat(locationList.get(1).getLongitude(), is("000.37.23.W"));
+    }
+
+    @Test(expected = ParserException.class)
+    public void shouldThrowExceptionWhenLatitudeIsInvalid() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
+        final String longitude = "000372W";
+        site.setSiteLongitude(longitude);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+    }
+
+    @Test(expected = ParserException.class)
+    public void shouldThrowExceptionWhenLongitudeIsInvalid() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
+        final String latitude = "003723W";
+        site.setSiteLatitude(latitude);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+    }
+
     @Test(expected = IllegalArgumentException.class)
     public void shouldThrowExceptionWhenHeaderIsMissing() {
-        siteMessage.setHeader(null);
-        parser.parse(siteMessage);
+        final SiteCdf siteCdf = buildMockedSiteCdf();
+        siteCdf.setHeader(null);
+        parser.parse(siteCdf);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenPayloadIsMissing() {
-        siteMessage.setPayload(null);
-        parser.parse(siteMessage);
+        final SiteCdf siteCdf = buildMockedSiteCdf();
+        siteCdf.setPayload(null);
+        parser.parse(siteCdf);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntlLocNo1IsMissing() {
-        siteMessage.getPayload().getSite().get(0).setIntlLocNo1(null);
-        parser.parse(siteMessage);
+        final SiteCdf siteCdf = buildMockedSiteCdf();
+        siteCdf.getPayload().getSite().get(0).setIntlLocNo1(null);
+        parser.parse(siteCdf);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNo2IsMissing() {
-        siteMessage.getPayload().getSite().get(0).setIntLocNo2(null);
-        parser.parse(siteMessage);
+        final SiteCdf siteCdf = buildMockedSiteCdf();
+        siteCdf.getPayload().getSite().get(0).setIntLocNo2(null);
+        parser.parse(siteCdf);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNoIndIsMissing() {
-        siteMessage.getPayload().getSite().get(0).setIntLocNoInd(null);
-        parser.parse(siteMessage);
+        final SiteCdf siteCdf = buildMockedSiteCdf();
+        siteCdf.getPayload().getSite().get(0).setIntLocNoInd(null);
+        parser.parse(siteCdf);
     }
 
     private SiteCdf buildMockedSiteCdf() {
@@ -119,7 +175,7 @@ public class I005ParserTest {
 
         final SiteCdf.Payload payload = new SiteCdf.Payload();
 
-        siteList.add(site);
+        siteList.add(buildMockedSite());
 
         payload.setSite(siteList);
         siteCdf.setPayload(payload);
@@ -140,6 +196,7 @@ public class I005ParserTest {
 
         final SiteCdf.Site.Contacts contacts = new SiteCdf.Site.Contacts();
         contacts.setSupplierName("SUPPLIER");
+        contacts.setSupplierAliasName("SUPPLIER LONG DESC");
         final SiteCdf.Site.Layout layout = new SiteCdf.Site.Layout();
         layout.setBlockingReason("02");
         final SiteCdf.Site.Pos pos = new SiteCdf.Site.Pos();
