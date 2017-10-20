@@ -31,7 +31,6 @@ import java.util.Map;
         "address",
         "locationProfile",
         "locationCategory",
-        "locationClass",
         "currencyCode",
         "longitude",
         "latitude",
@@ -52,7 +51,6 @@ import java.util.Map;
         "address",
         "locationProfile",
         "locationCategory",
-        "locationClass",
         "currencyCode",
         "longitude",
         "latitude",
@@ -98,9 +96,6 @@ public class Location {
 
     @JsonProperty
     private LocationStatus locationStatus;
-
-    @JsonProperty
-    private String locationClass;
 
     @JsonProperty
     private String locationName;
@@ -190,14 +185,6 @@ public class Location {
 
     public void setLocationManagerId(final String locationManagerId) {
         this.locationManagerId = locationManagerId;
-    }
-
-    public String getLocationClass() {
-        return locationClass;
-    }
-
-    public void setLocationClass(final String locationClass) {
-        this.locationClass = locationClass;
     }
 
     public String getLocationName() {
@@ -298,7 +285,6 @@ public class Location {
                 .append(locationOpenForDeliveriesDate, location.locationOpenForDeliveriesDate)
                 .append(locationManagerId, location.locationManagerId)
                 .append(locationStatus, location.locationStatus)
-                .append(locationClass, location.locationClass)
                 .append(locationName, location.locationName)
                 .append(latitude, location.latitude)
                 .append(longitude, location.longitude)
@@ -322,7 +308,6 @@ public class Location {
                 .append(locationOpenForDeliveriesDate)
                 .append(locationManagerId)
                 .append(locationStatus)
-                .append(locationClass)
                 .append(locationName)
                 .append(latitude)
                 .append(longitude)
@@ -360,8 +345,6 @@ public class Location {
                 + '\''
                 + ", locationStatus="
                 + locationStatus
-                + ", locationClass='"
-                + locationClass
                 + '\''
                 + ", locationName='"
                 + locationName

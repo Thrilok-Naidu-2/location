@@ -41,11 +41,9 @@ public class LocationFactory {
         location.setTelephone("123456789");
         location.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
         location.setLocationCategory(Location.LocationCategory.STORE);
-        location.setLocationClass("kkkk");
         location.setCurrencyCode("GBP");
         location.setLocationOpeningDate(null);
         location.setLocationClosingDate(null);
-
 
         return location;
     }
