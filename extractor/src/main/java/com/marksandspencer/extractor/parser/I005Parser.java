@@ -192,16 +192,7 @@ public class I005Parser {
 		return null;
 	}
 
-	private boolean atLeastOneCustomerNotNull(final SiteCdf.Site site) {
-		for (SiteCdf.Site.Customer customer: site.getCustomer()) {
-			if (customerIsNotNull(customer)) {
-				return true;
-			}
-		}
-		return false;
-	}
-
-	private boolean customerIsNotNull(final SiteCdf.Site.Customer customer) {
+	private boolean isNotNullCustomer(final SiteCdf.Site.Customer customer) {
 		return (customer != null
 				&& customer.getRole() != null
 				&& customer.getLastName() != null
@@ -209,16 +200,14 @@ public class I005Parser {
 	}
 
 	private String retrieveLegacyShortDesc(final SiteCdf.Site site) {
-		if (site.getCustomer() != null && atLeastOneCustomerNotNull(site)) {
-			//Very clumsy attempt to prevent null pointer exception in filtered statement
-			SiteCdf.Site.Customer invalidCustomer = new SiteCdf.Site.Customer();
-			invalidCustomer.setLastName("");
-
-			SiteCdf.Site.Customer customer = site.getCustomer().stream().filter(this::customerIsNotNull).filter(this::isCustomerWithLastNameToStore).findFirst().orElse(invalidCustomer);
-			if (isValidLegacyShortDescLength(customer.getLastName())) {
-				return customer.getLastName();
-			} else {
-				logger.info("Incompatible length for legacyShortDesc: " + customer.getLastName() + ". Should be 2 | 3 chars, ignoring.");
+		if (site.getCustomer() != null) {
+			SiteCdf.Site.Customer customer = site.getCustomer().stream().filter(this::isNotNullCustomer).filter(this::isCustomerWithLastNameToStore).findFirst().orElse(null);
+			if (customer != null) {
+				if (isValidLegacyShortDescLength(customer.getLastName())) {
+					return customer.getLastName();
+				} else {
+					logger.info("Incompatible length for legacyShortDesc: " + customer.getLastName() + ". Should be 2 | 3 chars, ignoring.");
+				}
 			}
 		}
 		return null;
