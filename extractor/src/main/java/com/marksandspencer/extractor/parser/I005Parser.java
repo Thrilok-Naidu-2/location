@@ -6,6 +6,8 @@ import com.marksandspencer.extractor.domain.persistence.Address;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.extractor.domain.persistence.Telephone;
+import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
+import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.marksandspencer.helper.location.DateParserUtils;
 import org.apache.commons.lang.StringUtils;
@@ -51,8 +53,8 @@ public class I005Parser {
 				location.setLocationOpeningDate(openingDate);
 				location.setLocationName(retrieveLocationName(site));
 				location.setLocationDescription(retrieveLocationDesc(site));
-				location.setLatitude(convertLatitude(site.getSiteLatitude()));
-				location.setLongitude(convertLongitude(site.getSiteLongitude()));
+				location.setLatitude(LatitudeUtils.format(site.getSiteLatitude()));
+				location.setLongitude(LongitudeUtils.format(site.getSiteLongitude()));
 
 				location.setLocationCategory(retrieveCategory(site));
 
@@ -115,36 +117,6 @@ public class I005Parser {
 			return site.getContacts().getSupplierAliasName();
 		}
 		return null;
-	}
-
-	private String convertLatitude(final String latitude) {
-		// example value=003723W, we want to store as DD.MM.SS.X
-		if (latitude == null) {
-			return null;
-		}
-		final int length = latitude.length();
-		String processed = "";
-		final String dd = latitude.substring(0, 2);
-		final String mm = latitude.substring(2, 4);
-		final String ss = latitude.substring(4, length - 1);
-		final String ns = latitude.substring(length - 1, length);
-		processed = dd + DECIMAL_POINT + mm + DECIMAL_POINT + ss + DECIMAL_POINT + ns;
-		return processed;
-	}
-
-	private String convertLongitude(final String longitude) {
-		// example value=0003723W, we want to store as DDD.MM.SS.X
-		if (longitude == null) {
-			return null;
-		}
-		final int length = longitude.length();
-		String processed = "";
-		final String ddd = longitude.substring(0, 3);
-		final String mm = longitude.substring(3, 5);
-		final String ss = longitude.substring(5, length - 1);
-		final String ew = longitude.substring(length - 1, length);
-		processed = ddd + DECIMAL_POINT + mm + DECIMAL_POINT + ss + DECIMAL_POINT + ew;
-		return processed;
 	}
 
 	private boolean isContactsWithTelephoneNumber(final SiteCdf.Site site) {
