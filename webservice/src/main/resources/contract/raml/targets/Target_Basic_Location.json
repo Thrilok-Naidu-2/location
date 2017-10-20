@@ -23,7 +23,7 @@
 		"locationName": {
 			"description": "Recognised name of Location. Mapping I005/Site/Contacts/SupplierName",
 			"type": "string",
-			"maxLength": 20
+			"maxLength": 35
 		},
 		"legacyShortDesc": {
 			"description": "Three char legacy store location code - ONLY to be used by legacy. Mapping I005/Site/Customer/LastName where I005/Site/Customer/DeptNo = ZSIT and I005/Site/Customer/Role = Z2. 2 digits for depots, 3 for stores",
@@ -217,34 +217,6 @@
 				"blockingReason"
 			],
 			"additionalProperties": false
-		},
-		"groups": {
-			"description": "Defines the link to any site groups. Map DivisionCode to type Finance Division, DivisionID to Division, AreaID to Area, StoreClass to store class",
-			"type": "object",
-			"properties": {
-				"financeDivision": {
-					"description": "The group the store is associated with. Map I005/Site/DivisionCode for type Finance Division",
-					"type": "string"
-				},
-				"division": {
-					"description": "The group the store is associated with. Map I005/Site/DivisionID or type Division",
-					"type": "string"
-				},
-				"area": {
-					"description": "The group the store is associated with. Map  I005/Site/AreaID for type Area",
-					"type": "string"
-				},
-				"storeClass": {
-					"description": "The group the store is associated with. Map I005/Site/StoreClass for type store class",
-					"type": "string"
-				}
-			},
-			"required": [
-				"financeDivision",
-				"division",
-				"area",
-				"storeClass"
-			]
 		},
 		"salesOrganisation": {
 			"description": "Defines the company code that the site is assigned to for accounting. Map from I0005/Site/SalesOrg",

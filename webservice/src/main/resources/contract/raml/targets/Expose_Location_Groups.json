@@ -4,6 +4,7 @@
 	"type": "object",
 	"properties": {
 		"locationGroups": {
+			"description": "only for groups that belong to the defined parent groups",
 			"type": "object",
 			"properties": {
 				"groupID": {
@@ -35,11 +36,24 @@
 			]
 		},
 		"groupRelationships": {
+			"description": "map only defined groups",
 			"type": "object",
 			"properties": {
 				"parentGroup": {
-					"description": "The main group, that all child groups relate to. Mapped from E1KLAHM-KLAGR",
+					"description": "Defines the link to any site groups. Map only following groups FFIDIV to type Finance Division, ZGDIV to Division, ZGARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGCCL to store class",
 					"type": "string"
+				},
+				"name": {
+					"description": "name of above group",
+					"type": "string",
+					"enum": [
+						"Finance Division",
+						"Division",
+						"Area",
+						"Store Class",
+						"Shape of Chain",
+						"Promotion Ends"
+					]
 				},
 				"groups": {
 					"description": "List of loactions attached to the store group. From SAP each location / group link is published individually",
@@ -58,13 +72,15 @@
 							}
 						},
 						"required": [
-							"ID"
+							"ID",
+							"name"
 						]
 					}
 				}
 			},
 			"required": [
-				"parentGroup"
+				"parentGroup",
+				"name"
 			]
 		}
 	}
