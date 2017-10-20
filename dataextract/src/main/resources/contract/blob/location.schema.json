@@ -158,13 +158,11 @@
     },
     "locationOpeningDate": {
       "description": "When the location is operational. Mapping of I005/Site/OpeningDate",
-      "type": "string",
-      "format": "date"
+      "type": "string"
     },
     "locationClosingDate": {
       "description": "Closing Date. Mapping of I005/Site/ClosingDate",
-      "type": "string",
-      "format": "date"
+      "type": "string"
     },
     "locationStatus": {
       "description": "The status of the site (BlockingReason in SAP)",
@@ -183,13 +181,11 @@
         },
         "blockFromDate": {
           "description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockFromDate",
-          "type": "string",
-          "format": "date-time"
+          "type": "string"
         },
         "blockToDate": {
           "description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockToDate",
-          "type": "string",
-          "format": "date-time"
+          "type": "string"
         }
       },
       "required": [

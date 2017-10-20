@@ -112,10 +112,10 @@ public class Location {
     private String locationDescription;
 
     @JsonProperty
-    private String telephone;
+    private Telephone telephone;
 
     @JsonProperty
-    private String email;
+    private Location.Email email;
 
     @JsonProperty
     private Address address;
@@ -239,19 +239,19 @@ public class Location {
         this.locationStatus = locationStatus;
     }
 
-    public String getTelephone() {
+    public Telephone getTelephone() {
         return telephone;
     }
 
-    public void setTelephone(final String telephone) {
+    public void setTelephone(final Telephone telephone) {
         this.telephone = telephone;
     }
 
-    public String getEmail() {
+    public Email getEmail() {
         return email;
     }
 
-    public void setEmail(final String email) {
+    public void setEmail(final Email email) {
         this.email = email;
     }
 
@@ -475,5 +475,91 @@ public class Location {
             }
         }
 
+    }
+
+    public enum ContactLocationType {
+        OFFICE_PHONE_1("Office1"),
+        OFFICE_PHONE_2("Office2"),
+        REGIONAL_OFFICE("RegionalOffice"),
+        HEAD_OFFICE("HeadOffice");
+
+        private static final Map<String, ContactLocationType> CONSTANTS = new HashMap<String, ContactLocationType>();
+
+        private final String value;
+
+        static {
+            for (ContactLocationType c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        private ContactLocationType(final String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        public String value() {
+            return this.value;
+        }
+
+        public static ContactLocationType fromValue(final String value) {
+            final ContactLocationType constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+    }
+
+    public static class Email {
+
+        @JsonProperty
+        private String emailAddress;
+
+        @JsonProperty
+        private ContactLocationType emailType;
+
+        public String getEmailAddress() {
+            return emailAddress;
+        }
+
+        public void setEmailAddress(final String emailAddress) {
+            this.emailAddress = emailAddress;
+        }
+
+        public ContactLocationType getEmailType() {
+            return emailType;
+        }
+
+        public void setEmailType(final ContactLocationType emailType) {
+            this.emailType = emailType;
+        }
+
+        @Override
+        public String toString() {
+            return "Email{"
+                    + "emailAddress='" + emailAddress
+                    + '\'' + ", emailType=" + emailType
+                    + '}';
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final Email email = (Email) o;
+
+            return new EqualsBuilder()
+                    .append(emailAddress, email.emailAddress)
+                    .append(emailType, email.emailType)
+                    .isEquals();
+        }
     }
 }
