@@ -15,12 +15,12 @@
 			"minLength": 4,
 			"maxLength": 4
 		},
-		"locationDescription": {
+		"description": {
 			"description": "Optional description. Mapping I005/Site/Contacts/SupplierAliasName",
 			"type": "string",
 			"maxLength": 500
 		},
-		"locationName": {
+		"name": {
 			"description": "Recognised name of Location. Mapping I005/Site/Contacts/SupplierName",
 			"type": "string",
 			"maxLength": 35
@@ -119,7 +119,7 @@
 				"country"
 			]
 		},
-		"locationProfile": {
+		"profile": {
 			"description": "Defines whether the location is Franchise or MnS. Mapping of I005/Site/SiteProfile and mapping to enum types",
 			"type": "string",
 			"enum": [
@@ -132,7 +132,7 @@
 				"FSV_Locations"
 			]
 		},
-		"locationCategory": {
+		"category": {
 			"description": "DistributionCentre or Store. Mapping of I005/Site/SiteCategory and mapping to enum types. A=Store, B=DistributionCentre",
 			"type": "string",
 			"enum": [
@@ -140,7 +140,7 @@
 				"Distribution_Center"
 			]
 		},
-		"currencyCode": {
+		"currency": {
 			"description": "ISO currency definition 3 digits. Mapping I005/Site/POS/POSCurrency",
 			"type": "string",
 			"minLength": 3,
@@ -160,22 +160,22 @@
 			"maxLength": 18,
 			"pattern": "^([0-9]{2}.[0-9]{2}.[0-9]{2})[0-9]?.[NS]$"
 		},
-		"locationManagerId": {
+		"managerId": {
 			"description": "ID of Location manager to reference against employee data. Future not provided today",
 			"type": "string",
 			"maxLength": 40
 		},
-		"locationOpeningDate": {
+		"ppeningDate": {
 			"description": "When the location is operational. Mapping of I005/Site/OpeningDate",
 			"type": "string",
 			"format": "date-time"
 		},
-		"locationOpenForDeliveriesDate": {
+		"openForDeliveriesDate": {
 			"description": "When the location can start to receive stock. . Future not provided today",
 			"type": "string",
 			"format": "date-time"
 		},
-		"locationClosingDate": {
+		"closingDate": {
 			"description": "Closing Date. Mapping of I005/Site/ClosingDate",
 			"type": "string",
 			"format": "date-time"
@@ -187,7 +187,7 @@
 			"maxLength": 6,
 			"pattern": "^[+-][0-1][0-9]:[03]0"
 		},
-		"locationStatus": {
+		"status": {
 			"description": "The status of the site (BlockingReason in SAP)",
 			"type": "object",
 			"properties": {
@@ -238,36 +238,36 @@
 			"type": "string",
 			"enum": [
 				"3rd party warehouse locations",
-"FSV Location",
-"Con store",
-"Direct Supplier",
-"EComm Store",
-"ECom Distribution Centre",
-"Holding Centre",
-"International Centrally Managed Store",
-"International Distribution Centre",
-"International Whoelsale Store",
-"National Distribution Centre",
-"Outlet DC",
-"Outlet Store",
-"Regional Distribution Centre",
-"Mainchain Store",
-"International Wholesale Account",
-"International Cross-Dock",
-"Port",
-"Foods Site",
-"International Hub"
+				"FSV Location",
+				"Con store",
+				"Direct Supplier",
+				"EComm Store",
+				"ECom Distribution Centre",
+				"Holding Centre",
+				"International Centrally Managed Store",
+				"International Distribution Centre",
+				"International Whoelsale Store",
+				"National Distribution Centre",
+				"Outlet DC",
+				"Outlet Store",
+				"Regional Distribution Centre",
+				"Mainchain Store",
+				"International Wholesale Account",
+				"International Cross-Dock",
+				"Port",
+				"Foods Site",
+				"International Hub"
 			]
 		}
 	},
 	"required": [
 		"locationId",
-		"locationName",
+		"name",
 		"address",
-		"locationProfile",
-		"locationCategory",
-		"currencyCode",
-		"locationStatus",
+		"profile",
+		"category",
+		"currency",
+		"status",
 		"salesOrganisation",
 		"distributionChannel",
 		"type"
