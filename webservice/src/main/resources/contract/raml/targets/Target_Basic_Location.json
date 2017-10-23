@@ -232,6 +232,32 @@
 			"description": "Defines the price list the location is associated with. Map from first I0005/Site/ArticleGroup/ItemPriceListType in xml",
 			"type": "string",
 			"maxLength": 3
+		},
+		"type": {
+			"description": "Defines the type of location. Map from I0005/Site/LocationType in xml. Enumerated list 01  party warehouse locations 02 FSV Location 03 Con store 04 Direct Supplier 05 EComm Store 06 ECom Distribution Centre 07 Holding Centre 08 International Centrally Managed Store 09 International Distribution Centre 10 International Whoelsale Store 11 National Distribution Centre 12 Outlet DC 13 Outlet Store 14 Regional Distribution Centre 15 Mainchain Store 16 International Wholesale Account 17 International Cross-Dock 18 Port 19 Foods Site 20 International Hub",
+			"type": "string",
+			"enum": [
+				"3rd party warehouse locations",
+"FSV Location",
+"Con store",
+"Direct Supplier",
+"EComm Store",
+"ECom Distribution Centre",
+"Holding Centre",
+"International Centrally Managed Store",
+"International Distribution Centre",
+"International Whoelsale Store",
+"National Distribution Centre",
+"Outlet DC",
+"Outlet Store",
+"Regional Distribution Centre",
+"Mainchain Store",
+"International Wholesale Account",
+"International Cross-Dock",
+"Port",
+"Foods Site",
+"International Hub"
+			]
 		}
 	},
 	"required": [
@@ -243,6 +269,7 @@
 		"currencyCode",
 		"locationStatus",
 		"salesOrganisation",
-		"distributionChannel"
+		"distributionChannel",
+		"type"
 	]
 }
