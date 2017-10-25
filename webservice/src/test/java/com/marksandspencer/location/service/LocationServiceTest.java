@@ -29,7 +29,7 @@ import static org.mockito.Mockito.when;
 
 public class LocationServiceTest {
 	
-    private static final String LOCATION_ID = "178945";
+    private static final String LOCATION_ID = "0000000178945";
 
     private static final String NAME = "Donnington";
 
@@ -64,6 +64,20 @@ public class LocationServiceTest {
         assertThat(location.getLocationName(), is(NAME));
         assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
     }
+
+    @Test
+	public void shouldGetLocationByLocationName() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findLocationByLocationName(NAME)).thenReturn(LocationFactory.getLocation());
+
+		final Location location = locationService.getLocationByName(NAME);
+
+		assertNotNull(location);
+		assertThat(location.getLocationId(), is(LOCATION_ID));
+		assertThat(location.getLocationName(), is(NAME));
+		assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
+	}
 
 	@Test
 	public void shouldThrowNoLocationFoundException() {

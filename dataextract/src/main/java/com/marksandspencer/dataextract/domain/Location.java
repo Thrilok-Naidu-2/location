@@ -31,7 +31,6 @@ import java.util.Map;
         "address",
         "locationProfile",
         "locationCategory",
-        "locationClass",
         "currencyCode",
         "longitude",
         "latitude",
@@ -40,7 +39,8 @@ import java.util.Map;
         "locationOpenForDeliveriesDate",
         "locationClosingDate",
         "timeZoneOffset",
-        "locationStatus"
+        "locationStatus",
+        "legacyShortDesc"
         })
 @XmlType(propOrder = {
         "locationId",
@@ -52,7 +52,6 @@ import java.util.Map;
         "address",
         "locationProfile",
         "locationCategory",
-        "locationClass",
         "currencyCode",
         "longitude",
         "latitude",
@@ -61,7 +60,8 @@ import java.util.Map;
         "locationOpenForDeliveriesDate",
         "locationClosingDate",
         "timeZoneOffset",
-        "locationStatus"
+        "locationStatus",
+        "legacyShortDesc"
         })
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlRootElement(name = "location")
@@ -100,9 +100,6 @@ public class Location {
     private LocationStatus locationStatus;
 
     @JsonProperty
-    private String locationClass;
-
-    @JsonProperty
     private String locationName;
 
     @JsonProperty
@@ -115,10 +112,10 @@ public class Location {
     private String locationDescription;
 
     @JsonProperty
-    private String telephone;
+    private Telephone telephone;
 
     @JsonProperty
-    private String email;
+    private Location.Email email;
 
     @JsonProperty
     private Address address;
@@ -129,6 +126,8 @@ public class Location {
     @JsonProperty
     private Location.LocationCategory locationCategory;
 
+    @JsonProperty
+    private String legacyShortDesc;
 
     public String getLocationId() {
         return locationId;
@@ -192,14 +191,6 @@ public class Location {
         this.locationManagerId = locationManagerId;
     }
 
-    public String getLocationClass() {
-        return locationClass;
-    }
-
-    public void setLocationClass(final String locationClass) {
-        this.locationClass = locationClass;
-    }
-
     public String getLocationName() {
         return locationName;
     }
@@ -248,19 +239,19 @@ public class Location {
         this.locationStatus = locationStatus;
     }
 
-    public String getTelephone() {
+    public Telephone getTelephone() {
         return telephone;
     }
 
-    public void setTelephone(final String telephone) {
+    public void setTelephone(final Telephone telephone) {
         this.telephone = telephone;
     }
 
-    public String getEmail() {
+    public Email getEmail() {
         return email;
     }
 
-    public void setEmail(final String email) {
+    public void setEmail(final Email email) {
         this.email = email;
     }
 
@@ -278,6 +269,14 @@ public class Location {
 
     public void setLocationProfile(final LocationProfile locationProfile) {
         this.locationProfile = locationProfile;
+    }
+
+    public String getLegacyShortDesc() {
+        return legacyShortDesc;
+    }
+
+    public void setLegacyShortDesc(final String legacyShortDesc) {
+        this.legacyShortDesc = legacyShortDesc;
     }
 
     @Override
@@ -298,7 +297,6 @@ public class Location {
                 .append(locationOpenForDeliveriesDate, location.locationOpenForDeliveriesDate)
                 .append(locationManagerId, location.locationManagerId)
                 .append(locationStatus, location.locationStatus)
-                .append(locationClass, location.locationClass)
                 .append(locationName, location.locationName)
                 .append(latitude, location.latitude)
                 .append(longitude, location.longitude)
@@ -308,6 +306,7 @@ public class Location {
                 .append(email, location.email)
                 .append(address, location.address)
                 .append(locationProfile, location.locationProfile)
+                .append(legacyShortDesc, location.legacyShortDesc)
                 .isEquals();
     }
 
@@ -322,7 +321,6 @@ public class Location {
                 .append(locationOpenForDeliveriesDate)
                 .append(locationManagerId)
                 .append(locationStatus)
-                .append(locationClass)
                 .append(locationName)
                 .append(latitude)
                 .append(longitude)
@@ -332,6 +330,7 @@ public class Location {
                 .append(email)
                 .append(address)
                 .append(locationProfile)
+                .append(legacyShortDesc)
                 .toHashCode();
     }
 
@@ -360,8 +359,6 @@ public class Location {
                 + '\''
                 + ", locationStatus="
                 + locationStatus
-                + ", locationClass='"
-                + locationClass
                 + '\''
                 + ", locationName='"
                 + locationName
@@ -388,6 +385,8 @@ public class Location {
                 + address
                 + ", locationProfile="
                 + locationProfile
+                +", legacyShortDesc"
+                +legacyShortDesc
                 + '}';
     }
 
@@ -476,5 +475,91 @@ public class Location {
             }
         }
 
+    }
+
+    public enum ContactLocationType {
+        OFFICE_PHONE_1("Office1"),
+        OFFICE_PHONE_2("Office2"),
+        REGIONAL_OFFICE("RegionalOffice"),
+        HEAD_OFFICE("HeadOffice");
+
+        private static final Map<String, ContactLocationType> CONSTANTS = new HashMap<String, ContactLocationType>();
+
+        private final String value;
+
+        static {
+            for (ContactLocationType c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        private ContactLocationType(final String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        public String value() {
+            return this.value;
+        }
+
+        public static ContactLocationType fromValue(final String value) {
+            final ContactLocationType constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+    }
+
+    public static class Email {
+
+        @JsonProperty
+        private String emailAddress;
+
+        @JsonProperty
+        private ContactLocationType emailType;
+
+        public String getEmailAddress() {
+            return emailAddress;
+        }
+
+        public void setEmailAddress(final String emailAddress) {
+            this.emailAddress = emailAddress;
+        }
+
+        public ContactLocationType getEmailType() {
+            return emailType;
+        }
+
+        public void setEmailType(final ContactLocationType emailType) {
+            this.emailType = emailType;
+        }
+
+        @Override
+        public String toString() {
+            return "Email{"
+                    + "emailAddress='" + emailAddress
+                    + '\'' + ", emailType=" + emailType
+                    + '}';
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final Email email = (Email) o;
+
+            return new EqualsBuilder()
+                    .append(emailAddress, email.emailAddress)
+                    .append(emailType, email.emailType)
+                    .isEquals();
+        }
     }
 }

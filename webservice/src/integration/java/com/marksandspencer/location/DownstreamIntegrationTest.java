@@ -13,6 +13,7 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,7 +59,9 @@ public class DownstreamIntegrationTest {
 
 	private String path;
 
-	private final String getLocationPath = "id/";
+	private final String getLocationPathId = "id/";
+
+	private final String getLocationPathName = "name/";
 
 	private int initialData;
 
@@ -66,7 +69,7 @@ public class DownstreamIntegrationTest {
 
 	private Location testService = buildTestService();
 
-	private String mockLocationId = "1";
+	private String mockLocationId = "0000000000001";
 
 	private String mockLocationName = "Do";
 
@@ -99,6 +102,7 @@ public class DownstreamIntegrationTest {
 		}
 	}
 
+	@Ignore
 	@Test
 	public void getsLocations() {
 		given()
@@ -115,7 +119,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 		.when()
-				.get(path + V1 + getLocationPath + testService.getLocationId())
+				.get(path + V1 + getLocationPathId + testService.getLocationId())
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
@@ -133,6 +137,17 @@ public class DownstreamIntegrationTest {
 				.statusCode(200)
 				.body("locations.size()", equalTo(1))
 				.body("locations[0].locationId", equalTo(DEFAULT_LOCATION_ID));
+	}
+
+	@Test
+	public void getsLocationByName() {
+		given()
+				.config(relaxedValidationConfig)
+				.when()
+				.get(path + V1 + getLocationPathName + testService.getLocationName())
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
 	}
 
 	@Test

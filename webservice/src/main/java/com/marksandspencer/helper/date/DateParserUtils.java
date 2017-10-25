@@ -16,11 +16,11 @@ public class DateParserUtils {
     public static LocalDate formatDate(final String dateString) {
         if ( dateString == null) {
             return  null;
-        } else if (StringUtils.equals(dateString, "00000000")) {
+        } else if (StringUtils.equals(dateString, "00000000000000")) {
             return null;
         } else {
             try {
-                return LocalDate.parse(dateString, DateTimeFormatter.BASIC_ISO_DATE);
+                return LocalDate.parse(dateString, DateTimeFormatter.ISO_LOCAL_DATE_TIME);
             } catch (DateTimeParseException parseException) {
                 logger.error("Exception :" + parseException.getMessage());
                 return null;

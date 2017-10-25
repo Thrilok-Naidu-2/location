@@ -62,23 +62,23 @@ public class AcceptanceTest {
 	@MockBean(name = "locationService")
 	private LocationService mockLocationService;
 
-	private final String mockLocationId = "178945";
+	private final String mockLocationId = "0000000178945";
 
-	private final String mockedLocationIdForPost = "222222";
+	private final String mockedLocationIdForPost = "0000000222222";
 
-	private final String mockedLocationIdForDelete = "333333";
+	private final String mockedLocationIdForDelete = "0000000333333";
 
-	private final String mockLocationId1 = "378945";
+	private final String mockLocationId1 = "0000000378945";
 
-	private final String mockLocationId2 = "17281945";
+	private final String mockLocationId2 = "0000017281945";
 
-	private final String mockLocationId3 = "198099";
+	private final String mockLocationId3 = "0000000198099";
 
-	private final String mockLocationId4 = "1980999989";
+	private final String mockLocationId4 = "0198099998900";
 
-	private final String mockLocationId5 = "1234";
+	private final String mockLocationId5 = "0000000001234";
 
-	private final String mockLocationId6 = "7845";
+	private final String mockLocationId6 = "0000000007845";
 
 	private final List<String> mockLocationIds =  Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4);
 

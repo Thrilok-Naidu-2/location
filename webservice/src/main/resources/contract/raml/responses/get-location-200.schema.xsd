@@ -6,7 +6,14 @@
                 <xs:element type="xs:string" name="sapSiteCode"/>
                 <xs:element type="xs:string" name="locationDescription"/>
                 <xs:element type="xs:string" name="locationName"/>
-                <xs:element type="xs:string" name="telephone"/>
+                <xs:element name="telephone">
+                        <xs:complexType>
+                            <xs:sequence>
+                                <xs:element type="xs:string" name="phoneNumber"/>
+                                <xs:element type="xs:string" name="phoneType"/>
+                            </xs:sequence>
+                        </xs:complexType>
+                </xs:element>
                 <xs:element name="address">
                     <xs:complexType>
                         <xs:sequence>
@@ -38,19 +45,21 @@
                         </xs:restriction>
                     </xs:simpleType>
                 </xs:element>
-                <xs:element type="xs:string" name="locationClass"/>
                 <xs:element type="xs:string" name="currencyCode"/>
-                <xs:element type="xs:date" name="locationOpeningDate"/>
-                <xs:element type="xs:date" name="locationClosingDate" />
+                <xs:element type="xs:string" name="longitude"/>
+                <xs:element type="xs:string" name="latitude"/>
+                <xs:element type="xs:string" name="locationOpeningDate"/>
+                <xs:element type="xs:string" name="locationClosingDate" />
                 <xs:element name="locationStatus">
                     <xs:complexType>
                         <xs:sequence>
                             <xs:element type="xs:string" name="blockingReason"/>
-                            <xs:element type="xs:date" name="blockFromDate"/>
-                            <xs:element type="xs:date" name="blockToDate"/>
+                            <xs:element type="xs:string" name="blockFromDate"/>
+                            <xs:element type="xs:string" name="blockToDate"/>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
+                <xs:element type="xs:string" name="legacyShortDesc"/>
             </xs:sequence>
         </xs:complexType>
     </xs:element>

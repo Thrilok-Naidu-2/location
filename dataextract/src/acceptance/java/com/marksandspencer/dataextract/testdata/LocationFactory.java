@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.testdata;
 import com.marksandspencer.dataextract.domain.Address;
 import com.marksandspencer.dataextract.domain.Location;
 import com.marksandspencer.dataextract.domain.LocationStatus;
+import com.marksandspencer.dataextract.domain.Telephone;
 
 import java.time.LocalDate;
 
@@ -11,7 +12,7 @@ public class LocationFactory {
 
 
 
-    private static final String LOCATION_ID = "12340";
+    private static final String LOCATION_ID = "0000000012340";
 
     private static final String LOCATION_NAME = "TEST RETAIL PARK";
 
@@ -30,22 +31,23 @@ public class LocationFactory {
         Address address = new Address();
         address.setAddressLine("test address line");
         address.setCity("Test City");
-        address.setCountry("Test Country");
+        address.setCountry("GB");
         address.setPostcode("T110TT");
         location.setAddress(address);
         LocationStatus locationStatus = new LocationStatus();
-        locationStatus.setBlockingReason("Test Reason");
+        locationStatus.setBlockingReason("Creation in Progress");
         locationStatus.setBlockFromDate(LocalDate.now());
         locationStatus.setBlockToDate(LocalDate.now());
-        location.setLocationStatus(new LocationStatus());
-        location.setTelephone("123456789");
+        location.setLocationStatus(locationStatus);
+        Telephone telephone = new Telephone();
+        telephone.setPhoneNumber("123456789");
+        telephone.setPhoneType("Office1");
+        location.setTelephone(telephone);
         location.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
         location.setLocationCategory(Location.LocationCategory.STORE);
-        location.setLocationClass("kkkk");
         location.setCurrencyCode("GBP");
         location.setLocationOpeningDate(null);
         location.setLocationClosingDate(null);
-
 
         return location;
     }

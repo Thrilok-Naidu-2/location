@@ -9,14 +9,13 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
-
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Location {
     @Id
     private String locationId;
 
     private String sapSiteCode;
-    
+
     private LocalDate locationOpeningDate;
 
     private LocalDate locationClosingDate;
@@ -31,8 +30,6 @@ public class Location {
 
     private LocationStatus locationStatus;
 
-    private String locationClass;
-
     private String locationName;
 
     private String latitude;
@@ -41,9 +38,9 @@ public class Location {
 
     private String locationDescription;
 
-    private String telephone;
+    private Telephone telephone;
 
-    private String email;
+    private Location.Email email;
 
     private Address address;
 
@@ -52,6 +49,10 @@ public class Location {
     private Location.LocationCategory locationCategory;
 
     private Instant lastUpdatedTimestamp;
+
+    private String siteCat;
+
+    private String legacyShortDesc;
 
     public String getLocationId() {
         return locationId;
@@ -62,11 +63,13 @@ public class Location {
     }
 
     public String getSapSiteCode() {
-        return  sapSiteCode; }
+        return sapSiteCode;
+    }
 
     public void setSapSiteCode(final String sapSiteCode) {
-        this.sapSiteCode = sapSiteCode; }
-        
+        this.sapSiteCode = sapSiteCode;
+    }
+
     public LocalDate getLocationOpeningDate() {
         return locationOpeningDate;
     }
@@ -113,14 +116,6 @@ public class Location {
 
     public void setLocationManagerId(final String locationManagerId) {
         this.locationManagerId = locationManagerId;
-    }
-
-    public String getLocationClass() {
-        return locationClass;
-    }
-
-    public void setLocationClass(final String locationClass) {
-        this.locationClass = locationClass;
     }
 
     public String getLocationName() {
@@ -171,19 +166,19 @@ public class Location {
         this.locationStatus = locationStatus;
     }
 
-    public String getTelephone() {
+    public Telephone getTelephone() {
         return telephone;
     }
 
-    public void setTelephone(final String telephone) {
+    public void setTelephone(final Telephone telephone) {
         this.telephone = telephone;
     }
 
-    public String getEmail() {
+    public Email getEmail() {
         return email;
     }
 
-    public void setEmail(final String email) {
+    public void setEmail(final Email email) {
         this.email = email;
     }
 
@@ -211,6 +206,23 @@ public class Location {
         this.lastUpdatedTimestamp = lastUpdatedTimestamp;
     }
 
+
+    public String getSiteCat() {
+        return siteCat;
+    }
+
+    public void setSiteCat(final String siteCat) {
+        this.siteCat = siteCat;
+    }
+
+    public String getLegacyShortDesc() {
+        return legacyShortDesc;
+    }
+
+    public void setLegacyShortDesc(final String legacyShortDesc) {
+        this.legacyShortDesc = legacyShortDesc;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this)
@@ -223,7 +235,6 @@ public class Location {
                 .append("locationOpenForDeliveriesDate", locationOpenForDeliveriesDate)
                 .append("locationManagerId", locationManagerId)
                 .append("locationStatus", locationStatus)
-                .append("locationClass", locationClass)
                 .append("locationName", locationName)
                 .append("latitude", latitude)
                 .append("longitude", longitude)
@@ -243,10 +254,11 @@ public class Location {
         DISTRIBUTION_CENTER("Distribution_Center");
 
         private final String value;
+
         private static final Map<String, Location.LocationCategory> CONSTANTS = new HashMap<String, Location.LocationCategory>();
 
         static {
-            for (Location.LocationCategory c: values()) {
+            for (Location.LocationCategory c : values()) {
                 CONSTANTS.put(c.value, c);
             }
         }
@@ -291,7 +303,7 @@ public class Location {
 
 
         static {
-            for (Location.LocationProfile c: values()) {
+            for (Location.LocationProfile c : values()) {
                 CONSTANTS.put(c.value, c);
             }
         }
@@ -318,5 +330,113 @@ public class Location {
             }
         }
 
+    }
+
+    public enum ContactLocationType {
+        OFFICE_PHONE_1("Office1"),
+        OFFICE_PHONE_2("Office2"),
+        REGIONAL_OFFICE("RegionalOffice"),
+        HEAD_OFFICE("HeadOffice");
+
+        private static final Map<String, ContactLocationType> CONSTANTS = new HashMap<String, ContactLocationType>();
+
+        private final String value;
+
+        static {
+            for (ContactLocationType c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        private ContactLocationType(final String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        public String value() {
+            return this.value;
+        }
+
+        public static ContactLocationType fromValue(final String value) {
+            final ContactLocationType constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+    }
+
+    public enum LegacyValues {
+        LEGACY_DEPT_NO("ZSIT"),
+        LEGACY_ROLE("Z2");
+
+        private static final Map<String, LegacyValues> CONSTANTS = new HashMap<String, LegacyValues>();
+
+        private final String value;
+
+        static {
+            for (Location.LegacyValues c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        private LegacyValues(final String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        public String value() {
+            return this.value;
+        }
+
+        public static Location.LegacyValues fromValue(final String value) {
+            final Location.LegacyValues constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+    }
+
+
+    public static class Email {
+
+        private String emailAddress;
+
+        private ContactLocationType emailType;
+
+        public String getEmailAddress() {
+            return emailAddress;
+        }
+
+        public void setEmailAddress(final String emailAddress) {
+            this.emailAddress = emailAddress;
+        }
+
+        public ContactLocationType getEmailType() {
+            return emailType;
+        }
+
+        public void setEmailType(final ContactLocationType emailType) {
+            this.emailType = emailType;
+        }
+
+        @Override
+        public String toString() {
+            return "Email{"
+                    + "emailAddress='" + emailAddress
+                    + '\'' + ", emailType=" + emailType
+                    + '}';
+        }
     }
 }

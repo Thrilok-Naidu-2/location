@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.exception.ParserException;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.helper.location.DateParserUtils;
 import org.junit.Test;
@@ -11,6 +12,7 @@ import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
 
 public class I005ParserTest {
@@ -25,10 +27,11 @@ public class I005ParserTest {
         assertThat(location.getCurrencyCode(), is("EUR"));
         assertThat(location.getLocationId(), is("1234567012349") );
         assertThat(location.getSapSiteCode(), is("1234"));
-        assertThat(location.getLocationDescription(), is("SUPPLIER") );
+        assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
         assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(LAST_UPDATED_TIMESTAMP).toString()));
+        assertThat(location.getLegacyShortDesc(), is("042"));
     }
 
     @Test
@@ -54,6 +57,79 @@ public class I005ParserTest {
         assertEquals(2, locationList.size());
         assertThat(locationList.get(0).getLocationId(), is("1234567012349") );
         assertThat(locationList.get(1).getLocationId(), is("7654321043219") );
+    }
+
+    @Test
+    public void testTelephoneIsNotSaved() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
+        final SiteCdf.Site.Contacts contact = new SiteCdf.Site.Contacts();
+        contact.setTelephoneNo(null);
+        site.setContacts(contact);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertNull(locationList.get(1).getTelephone());
+    }
+
+
+    @Test
+    public void testTelephoneIsSaved() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
+        final SiteCdf.Site.Contacts contact = new SiteCdf.Site.Contacts();
+        contact.setTelephoneNo("0151 472 1200");
+        site.setContacts(contact);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertThat(locationList.get(1).getTelephone().getPhoneNumber(), is("0151 472 1200"));
+    }
+
+    @Test
+    public void testLatitudeIsConverted() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
+        final String latitude = "003723N";
+        site.setSiteLatitude(latitude);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertThat(locationList.get(1).getLatitude(), is("00.37.23.N"));
+    }
+
+    @Test
+    public void testLongitudeIsConverted() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
+        final String longitude = "0003723W";
+        site.setSiteLongitude(longitude);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertThat(locationList.get(1).getLongitude(), is("000.37.23.W"));
+    }
+
+    @Test(expected = ParserException.class)
+    public void shouldThrowExceptionWhenLatitudeIsInvalid() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
+        final String longitude = "000372W";
+        site.setSiteLongitude(longitude);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+    }
+
+    @Test(expected = ParserException.class)
+    public void shouldThrowExceptionWhenLongitudeIsInvalid() {
+        final SiteCdf siteMessage = buildMockedSiteCdf();
+        final SiteCdf.Site site = buildMockedSite();
+        final String latitude = "003723W";
+        site.setSiteLatitude(latitude);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
     }
 
     @Test(expected = IllegalArgumentException.class)
@@ -120,14 +196,23 @@ public class I005ParserTest {
 
         final SiteCdf.Site.Contacts contacts = new SiteCdf.Site.Contacts();
         contacts.setSupplierName("SUPPLIER");
+        contacts.setSupplierAliasName("SUPPLIER LONG DESC");
         final SiteCdf.Site.Layout layout = new SiteCdf.Site.Layout();
         layout.setBlockingReason("02");
         final SiteCdf.Site.Pos pos = new SiteCdf.Site.Pos();
         pos.setPosCurrency("EUR");
-        site.setSiteCat("B");
+
+        final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
+        customer.setRole(Location.LegacyValues.LEGACY_ROLE.toString());
+        customer.setDeptNo(Location.LegacyValues.LEGACY_DEPT_NO.toString());
+        customer.setLastName("042");
+        final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
+        customers.add(customer);
+
         site.setContacts(contacts);
         site.setLayout(layout);
         site.setPos(pos);
+        site.setCustomer(customers);
 
         return site;
     }
