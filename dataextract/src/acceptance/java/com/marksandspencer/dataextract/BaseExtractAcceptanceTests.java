@@ -153,7 +153,7 @@ public abstract class BaseExtractAcceptanceTests {
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         givenFirstExtract();
 
-        //startExtraction();
+        startExtraction();
 
         //waitForCompletion();
 
