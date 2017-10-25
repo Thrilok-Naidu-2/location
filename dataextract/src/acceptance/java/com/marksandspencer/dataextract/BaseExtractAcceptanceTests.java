@@ -157,7 +157,7 @@ public abstract class BaseExtractAcceptanceTests {
 
         waitForCompletion();
 
-        //ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
+        ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
 
         //final String sasUri = getSasUri(completedMessage);
 
