@@ -155,7 +155,7 @@ public abstract class BaseExtractAcceptanceTests {
 
         startExtraction();
 
-        //waitForCompletion();
+        waitForCompletion();
 
         //ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
 
