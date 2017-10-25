@@ -161,15 +161,15 @@ public abstract class BaseExtractAcceptanceTests {
 
         final String sasUri = getSasUri(completedMessage);
 
-        //ValidatableResponse blobContent =
-        //        when()
-        //                .get(sasUri)
-        //        .then()
-        //                .statusCode(HTTP_CODE_OK)
+        ValidatableResponse blobContent =
+                when()
+                        .get(sasUri)
+                .then()
+                        .statusCode(HTTP_CODE_OK);
         //                .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getExtractContentSchemaJson()));
 
-        assertTrue(true);
         //assertContentValues(blobContent);
+        assertTrue(true); //***********************remove
     }
 
     @Test
