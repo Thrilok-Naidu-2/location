@@ -385,8 +385,8 @@ public class Location {
                 + address
                 + ", locationProfile="
                 + locationProfile
-                +", legacyShortDesc"
-                +legacyShortDesc
+                + ", legacyShortDesc"
+                + legacyShortDesc
                 + '}';
     }
 

@@ -12,11 +12,11 @@ import javax.xml.bind.annotation.XmlType;
 @JsonPropertyOrder({
         "phoneNumber",
         "phoneType"
-})
+        })
 @XmlType(propOrder = {
         "phoneNumber",
         "phoneType"
-})
+        })
 @XmlRootElement(name = "telephone")
 public class Telephone {
 
