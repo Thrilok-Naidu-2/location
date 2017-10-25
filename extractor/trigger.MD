@@ -9,3 +9,4 @@
 * wrong units for memory
 * updated jmsbridge
 * updated gradle stack test
+* triggering concourse build
