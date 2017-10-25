@@ -159,7 +159,7 @@ public abstract class BaseExtractAcceptanceTests {
 
         ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
 
-        //final String sasUri = getSasUri(completedMessage);
+        final String sasUri = getSasUri(completedMessage);
 
         //ValidatableResponse blobContent =
         //        when()
