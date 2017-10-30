@@ -234,8 +234,46 @@
 			"maxLength": 3
 		},
 		"type": {
-			"description": "tbd",
+			"description": "tbd - would be taken from store type, location type & site type in SAP",
 			"type": "string"
+		},
+		"facilities": {
+			"description": "Defines facilities on the location such has car park, toilets, bakery etc",
+			"type": "object",
+			"properties": {
+				"bakery": {
+					"description": "If true then the location has a bakery. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF01",
+					"type": "boolean"
+				},
+				"deli": {
+					"description": "If true then the location has a Deli. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF02",
+					"type": "boolean"
+				},
+				"patisserie": {
+					"description": "If true then the location has a Patisserie. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF03",
+					"type": "boolean"
+				},
+				"coffeeShop": {
+					"description": "If true then the location has a Coffee Shop. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF04",
+					"type": "boolean"
+				},
+				"newSellingChannel": {
+					"description": "If true then the location has a Coffee Shop. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF05",
+					"type": "boolean"
+				},
+				"customerOrdering": {
+					"description": "If true then the location has a Customer Ordering. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF06",
+					"type": "boolean"
+				},
+				"hotFoodSeating": {
+					"description": "If true then the location has a Hot Food Seating. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF07",
+					"type": "boolean"
+				},
+				"tillPointScales": {
+					"description": "If true then the location has a Till Point Scales. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF08",
+					"type": "boolean"
+				}
+			}
 		}
 	},
 	"required": [
@@ -247,7 +285,6 @@
 		"currency",
 		"status",
 		"salesOrganisation",
-		"distributionChannel",
-		"type"
+		"distributionChannel"
 	]
 }
