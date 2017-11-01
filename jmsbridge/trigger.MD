@@ -5,5 +5,5 @@
 - triggering manual deployment for location jmsbridge to check en variable
 - SON triggering manual build 23rd august
  - SON triggering manual build 23rd august - again
-- updated dev kubeconfig 2
+- updated dev kubeconfig 2 
   
