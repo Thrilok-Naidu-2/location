@@ -7,3 +7,5 @@
  - SON triggering manual build 23rd august - again
 - updated dev kubeconfig 2 
   
+  ========================================
+  * triggering a build onto new azzure concourse pipeline
