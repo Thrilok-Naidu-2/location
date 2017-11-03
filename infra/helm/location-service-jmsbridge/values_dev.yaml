@@ -15,7 +15,7 @@ resources:
     cpu: 300m
 jvm: 2400m
 profile: dev
-queue:  MS_AZ.SITE_CDF_I0005.ERQ
+queue: MS_AZ.SITE_CDF_I0005.ERQ
 blobqueue: MS_AZ.SITE_CDF_I0005.BLOB
 kafkatopic: I0005
 containername: I0005
