@@ -126,11 +126,11 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldNotUpdateDuplicateLocationFromKafkaMessage() throws InterruptedException {
+    public void shouldUpdateDuplicateLocationFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_DUPLICATE_TIMESTAMP);
 
-        assertNumberOfRepositoryUpdates(1);
+        assertNumberOfRepositoryUpdates(2);
     }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
