@@ -10,7 +10,7 @@
 			"maxLength": 13
 		},
 		"operationalTimes": {
-			"description": "site operationa times by functionality / schedule - e.g. deliveries, opening times, labour schedule",
+			"description": "location operationa times by functionality / schedule - e.g. deliveries, opening times, labour schedule",
 			"type": "array",
 			"items": {
 				"type": "object",
