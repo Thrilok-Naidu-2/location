@@ -9,17 +9,18 @@
 			"minLength": 13,
 			"maxLength": 13
 		},
-		"openingTimes": {
-			"description": "Store opening times by functionality / schedule",
+		"operationalTimes": {
+			"description": "site operationa times by functionality / schedule - e.g. deliveries, opening times, labour schedule",
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
 					"deliveries": {
+						"description": "based on I0005/Site/GoodsReceipt",
 						"type": "object",
 						"properties": {
 							"base": {
-								"description": "base times",
+								"description": "base times - based on I0005/Site/GoodsReceipt/validity",
 								"type": "object",
 								"properties": {
 									"sunday": {
@@ -153,6 +154,7 @@
 								]
 							},
 							"exceptions": {
+								"description": "exception times - based on I0005/Site/GoodsReceipt/TradingHoursException",
 								"type": "array",
 								"items": {
 									"type": "object",
