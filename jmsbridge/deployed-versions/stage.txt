@@ -1,0 +1,7 @@
+# *** WARNING ***
+# Modifying this file will trigger a redeployment of the app in stage. Proceed with caution.
+#
+# Deploy tag:
+# 1.0.23
+# Previous tag:
+1.0.25
