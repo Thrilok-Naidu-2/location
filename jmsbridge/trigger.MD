@@ -5,7 +5,9 @@
 - triggering manual deployment for location jmsbridge to check en variable
 - SON triggering manual build 23rd august 
  - SON triggering manual build 23rd august - again
-- updated dev kubeconfig 2 
-  
-  ========================================
-  * triggering a build onto new azzure concourse pipeline
+- updated dev kubeconfig 2
+- triggering build
+- triggering another build.
+- triggering another build.
+- triggering a build.
+- triggering a build..
