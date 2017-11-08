@@ -1,0 +1,34 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "answer to location ID lookup",
+	"type": "object",
+	"properties": {
+		"locationId": {
+			"description": "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)",
+			"type": "string",
+			"minLength": 13,
+			"maxLength": 13
+		},
+		"sapSiteCode": {
+			"description": "legacy site ID from SAP for applications not able to build GLN. Mapping of I005/Site/Site",
+			"type": "string",
+			"minLength": 4,
+			"maxLength": 4
+		},
+		"name": {
+			"description": "Recognised name of Location. Mapping I005/Site/Contacts/SupplierName",
+			"type": "string",
+			"maxLength": 35
+		},
+		"legacyShortDesc": {
+			"description": "Three char legacy store location code - ONLY to be used by legacy. Mapping I005/Site/Customer/LastName where I005/Site/Customer/DeptNo = ZSIT and I005/Site/Customer/Role = Z2. 2 digits for depots, 3 for stores",
+			"type": "string",
+			"minLength": 3,
+			"maxLength": 3
+		}
+	},
+	"required": [
+		"locationId",
+		"name"
+	]
+}
