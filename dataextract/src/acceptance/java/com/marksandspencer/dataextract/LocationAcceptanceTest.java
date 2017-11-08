@@ -99,7 +99,6 @@ public class LocationAcceptanceTest extends BaseExtractAcceptanceTests {
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
                         .extract().as(Location[].class);
-
         assertThat(locations.length, greaterThanOrEqualTo(1));
         assertTrue((asList(locations).contains(testEntity)));
     }

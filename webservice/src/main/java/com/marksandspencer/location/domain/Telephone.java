@@ -3,9 +3,7 @@ package com.marksandspencer.location.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.google.common.hash.HashCode;
 import org.apache.commons.lang.builder.HashCodeBuilder;
-import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
@@ -17,11 +15,11 @@ import org.apache.commons.lang.builder.EqualsBuilder;
 @JsonPropertyOrder({
         "phoneNumber",
         "phoneType"
-})
+        })
 @XmlType(propOrder = {
         "phoneNumber",
         "phoneType"
-})
+        })
 @XmlRootElement(name = "telephone")
 public class Telephone {
     @JsonProperty
