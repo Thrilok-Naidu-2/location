@@ -154,6 +154,13 @@ public class I005ParserTest {
     }
 
     @Test(expected = IllegalArgumentException.class)
+    public void testParserShouldThrowExceptionWhenMandatoryParameterIntlLocNo1IsAllZero() {
+        final SiteCdf siteCdf = buildMockedSiteCdf();
+        siteCdf.getPayload().getSite().get(0).setIntlLocNo1("00000000");
+        parser.parse(siteCdf);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
     public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNo2IsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).setIntLocNo2(null);
