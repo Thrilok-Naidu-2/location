@@ -1,7 +1,7 @@
 apiVersion: extensions/v1beta1
 kind: Deployment
 metadata:
-  name: {{ template "fullname" . }}
+  locationName: {{ template "fullname" . }}
   namespace: {{ .Values.namespace }}
   labels:
     app: {{ template "fullname" . }}
@@ -12,7 +12,7 @@ spec:
   replicas: {{default 1 .Values.replicas }}
   template:
     metadata:
-      name: {{ template "fullname" . }}-app
+      locationName: {{ template "fullname" . }}-app
       namespace: {{ .Values.namespace }}
       labels:
         app: {{ template "fullname" . }}
@@ -21,7 +21,7 @@ spec:
         chart: {{.Chart.Name}}-{{.Chart.Version}}
     spec:
       containers:
-      - name: {{ template "fullname" . }}
+      - locationName: {{ template "fullname" . }}
         image: {{ template "docker-image" . }}
         imagePullPolicy: IfNotPresent
         ports:
@@ -29,6 +29,6 @@ spec:
         resources:
 {{ toYaml .Values.resources | indent 10 }}
       imagePullSecrets:
-          - name: {{.Release.Name}}-pullsecret
+          - locationName: {{.Release.Name}}-pullsecret
       restartPolicy: Always
 status: {}

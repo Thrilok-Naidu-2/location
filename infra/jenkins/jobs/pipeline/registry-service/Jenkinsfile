@@ -25,7 +25,7 @@ node ('HostNode') {
       
       checkout([
                 $class: 'GitSCM',
-                branches: [[name: 'master']],
+                branches: [[locationName: 'master']],
                 extensions: [[
                     $class: 'RelativeTargetDirectory',
                     relativeTargetDir: 'scripts']], 

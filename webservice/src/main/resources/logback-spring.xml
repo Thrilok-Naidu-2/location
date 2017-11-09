@@ -1,6 +1,6 @@
 <configuration>
     <!-- These logstash encoders transform the output into JSON -->
-    <appender name="logstashConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+    <appender locationName="logstashConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
         <encoder class="net.logstash.logback.encoder.LogstashEncoder">
             <timeZone>UTC</timeZone>
             <fieldNames>
@@ -14,7 +14,7 @@
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-    <logger name="location-service-aop" additivity="false" level="TRACE">
+    <logger locationName="location-service-aop" additivity="false" level="TRACE">
         <appender-ref ref="logstashConsoleAppender"/>
     </logger>
     <root level="INFO">

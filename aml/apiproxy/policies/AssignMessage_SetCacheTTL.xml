@@ -1,4 +1,4 @@
-<AssignMessage async="false" continueOnError="false" enabled="true" name="AssignMessage_SetCacheTTL">
+<AssignMessage async="false" continueOnError="false" enabled="true" locationName="AssignMessage_SetCacheTTL">
     <DisplayName>AssignMessage_SetCacheTTL</DisplayName>
     <FaultRules/>
     <Properties/>

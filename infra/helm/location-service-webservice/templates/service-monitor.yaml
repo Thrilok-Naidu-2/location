@@ -1,7 +1,7 @@
 apiVersion: monitoring.coreos.com/v1alpha1
 kind: ServiceMonitor
 metadata:
-  name: {{ template "fullname" . }}-{{ .Values.profile }}-manager
+  locationName: {{ template "fullname" . }}-{{ .Values.profile }}-manager
   namespace: monitoring
   labels:
     app: {{ template "fullname" . }}-{{ .Values.profile }}-manager

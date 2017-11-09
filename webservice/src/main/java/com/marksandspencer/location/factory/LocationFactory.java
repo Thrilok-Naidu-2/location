@@ -37,14 +37,14 @@ public class LocationFactory {
 
         final LocationListing list_one = new LocationListing();
         list_one.setLocationId("0000000001234");
-        list_one.setName("Marble Arch");
-        list_one.setDescription("Store");
+        list_one.setLocationName("Marble Arch");
+        list_one.setLocationDescription("Store");
         listing.add(list_one);
 
         final LocationListing list_two = new LocationListing();
         list_two.setLocationId("0000000007845");
-        list_two.setName("Bradford NDC");
-        list_two.setDescription("Depot");
+        list_two.setLocationName("Bradford NDC");
+        list_two.setLocationDescription("Depot");
         listing.add(list_two);
 
         return listing;

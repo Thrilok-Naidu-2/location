@@ -51,7 +51,7 @@ needs to be present - This is to emulate the concourse pipeline of fetching the 
  
 ### To run the install instead of upgrade
 
-``helm install ./infra/helm/location-service-api-console --name=location-service-api-console --values=./infra/helm/location-service-api-console/values_dev.yaml --set dockerTag=1.0.73 --debug --tiller-namespace centralservices``
+``helm install ./infra/helm/location-service-api-console --locationName=location-service-api-console --values=./infra/helm/location-service-api-console/values_dev.yaml --set dockerTag=1.0.73 --debug --tiller-namespace centralservices``
 
 > sometimes the helm deploy fails with the error , for which there is no inference
 

@@ -1,7 +1,7 @@
 apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
-  name: {{ template "fullname" . }}
+  locationName: {{ template "fullname" . }}
   namespace: {{ .Values.namespace }}
   labels:
     app: {{ template "fullname" . }}
@@ -22,11 +22,11 @@ spec:
   {{- if .Values.ingress.ssl }}
   tls:
   - hosts:
-    - {{ .Values.ingress.name }}.{{ .Values.ingress.domain }}
-    secretName: {{ template "name" . }}-tls
+    - {{ .Values.ingress.locationName }}.{{ .Values.ingress.domain }}
+    secretName: {{ template "locationName" . }}-tls
   {{- end }}
   rules:
-  - host: {{ .Values.ingress.name }}.{{ .Values.ingress.domain }}
+  - host: {{ .Values.ingress.locationName }}.{{ .Values.ingress.domain }}
     http:
       paths:
       - path: /

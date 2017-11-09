@@ -1,12 +1,12 @@
 resource_types:
 
-  - name: slack-notification
+  - locationName: slack-notification
     type: docker-image
     source:
       repository: cfcommunity/slack-notification-resource
       tag: 'v1.0.1'
 
-  - name: teams-notification
+  - locationName: teams-notification
     type: docker-image
     source:
       repository: navicore/teams-notification-resource
@@ -14,7 +14,7 @@ resource_types:
 
 resources:
 
-  - name: docker-java-builder
+  - locationName: docker-java-builder
     type: docker-image
     source:
       repository: >-
@@ -23,7 +23,7 @@ resources:
       password: {{DOCKER_REGISTRY_PASSWORD}}
       tag: 1.0.37
 
-  - name: git-repo
+  - locationName: git-repo
     type: git
     source: &spring-repo-source # apply a YAML anchor so we can refer to this in the cache resource
       uri: {{GIT_REPO}}
@@ -33,17 +33,17 @@ resources:
         - flume/**
         - pr.md
 
-  - name: slack-pipeline-alert
+  - locationName: slack-pipeline-alert
     type: slack-notification
     source:
       url: {{SLACK_HOOK_PIPELINE}}
 
-  - name: teams-alert
+  - locationName: teams-alert
     type: teams-notification
     source:
       url: {{TEAMS_HOOK}}
 
-  - name: version
+  - locationName: version
     type: semver
     source:
       driver: git
@@ -54,7 +54,7 @@ resources:
       initial_version: 1.0.0
       private_key: {{GIT_PRIVATE_KEY}}
 
-  - name: docker-image
+  - locationName: docker-image
     type: docker-image
     source:
       repository: >-
@@ -65,7 +65,7 @@ resources:
 jobs:
 
 ## Job to Run Integration test post the merge
-  - name: build-and-push-docker-image
+  - locationName: build-and-push-docker-image
     plan:
       - get: git-repo
         trigger: true
@@ -90,7 +90,7 @@ jobs:
               text: building image failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
 # Deploy to Kube Cluster
-  - name: deploy-to-kube-dev
+  - locationName: deploy-to-kube-dev
     plan:
       - get: git-repo
         passed: [build-and-push-docker-image]
@@ -114,8 +114,8 @@ jobs:
               username: {{DOCKER_REGISTRY_USERNAME}}
               password: {{DOCKER_REGISTRY_PASSWORD}}
           inputs:
-            - name: git-repo-prepared
-            - name: version
+            - locationName: git-repo-prepared
+            - locationName: version
           run:
             path: bash
             args:
@@ -142,7 +142,7 @@ jobs:
 
 
 # Deploy to Kube Cluster
-  - name: deploy-to-kube-stage
+  - locationName: deploy-to-kube-stage
     plan:
       - get: git-repo
         passed: [build-and-push-docker-image]
@@ -166,8 +166,8 @@ jobs:
               username: {{DOCKER_REGISTRY_USERNAME}}
               password: {{DOCKER_REGISTRY_PASSWORD}}
           inputs:
-            - name: git-repo-prepared
-            - name: version
+            - locationName: git-repo-prepared
+            - locationName: version
           run:
             path: bash
             args:

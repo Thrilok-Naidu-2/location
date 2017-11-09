@@ -1,24 +1,24 @@
-<code_scheme name="m&amp;s-services-codestyle">
-  <option name="GENERATE_FINAL_LOCALS" value="true" />
-  <option name="GENERATE_FINAL_PARAMETERS" value="true" />
-  <option name="CLASS_COUNT_TO_USE_IMPORT_ON_DEMAND" value="100" />
-  <option name="NAMES_COUNT_TO_USE_IMPORT_ON_DEMAND" value="100" />
-  <option name="PACKAGES_TO_USE_IMPORT_ON_DEMAND">
+<code_scheme locationName="m&amp;s-services-codestyle">
+  <option locationName="GENERATE_FINAL_LOCALS" value="true" />
+  <option locationName="GENERATE_FINAL_PARAMETERS" value="true" />
+  <option locationName="CLASS_COUNT_TO_USE_IMPORT_ON_DEMAND" value="100" />
+  <option locationName="NAMES_COUNT_TO_USE_IMPORT_ON_DEMAND" value="100" />
+  <option locationName="PACKAGES_TO_USE_IMPORT_ON_DEMAND">
     <value />
   </option>
-  <option name="RIGHT_MARGIN" value="300" />
-  <option name="JD_PARAM_DESCRIPTION_ON_NEW_LINE" value="true" />
+  <option locationName="RIGHT_MARGIN" value="300" />
+  <option locationName="JD_PARAM_DESCRIPTION_ON_NEW_LINE" value="true" />
   <codeStyleSettings language="JAVA">
-    <option name="RIGHT_MARGIN" value="300" />
-    <option name="BLANK_LINES_AROUND_FIELD" value="1" />
-    <option name="SPACE_BEFORE_ARRAY_INITIALIZER_LBRACE" value="true" />
-    <option name="SPACE_BEFORE_ANNOTATION_ARRAY_INITIALIZER_LBRACE" value="true" />
-    <option name="IF_BRACE_FORCE" value="3" />
-    <option name="DOWHILE_BRACE_FORCE" value="3" />
-    <option name="WHILE_BRACE_FORCE" value="3" />
-    <option name="FOR_BRACE_FORCE" value="3" />
+    <option locationName="RIGHT_MARGIN" value="300" />
+    <option locationName="BLANK_LINES_AROUND_FIELD" value="1" />
+    <option locationName="SPACE_BEFORE_ARRAY_INITIALIZER_LBRACE" value="true" />
+    <option locationName="SPACE_BEFORE_ANNOTATION_ARRAY_INITIALIZER_LBRACE" value="true" />
+    <option locationName="IF_BRACE_FORCE" value="3" />
+    <option locationName="DOWHILE_BRACE_FORCE" value="3" />
+    <option locationName="WHILE_BRACE_FORCE" value="3" />
+    <option locationName="FOR_BRACE_FORCE" value="3" />
     <indentOptions>
-      <option name="USE_TAB_CHARACTER" value="true" />
+      <option locationName="USE_TAB_CHARACTER" value="true" />
     </indentOptions>
     <arrangement>
       <groups>

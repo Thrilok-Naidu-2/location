@@ -1,53 +1,53 @@
 resource_types:
 
   # the gradle-cache resource type
-  - name: gradle-cache
+  - locationName: gradle-cache
     type: docker-image
     source: {repository: projectfalcon/gradle-cache-resource, tag: latest}
 
-  - name: old-cache
+  - locationName: old-cache
     type: docker-image
     source:
       repository: marksandspencer/gradle-cache-resource
       tag: '1.0.2'
 
-  - name: slack-notification
+  - locationName: slack-notification
     type: docker-image
     source:
       repository: cfcommunity/slack-notification-resource
       tag: 'v1.0.1'
 
-  - name: teams-notification
+  - locationName: teams-notification
     type: docker-image
     source:
       repository: navicore/teams-notification-resource
       tag: latest
 
-  - name: pull-request
+  - locationName: pull-request
     type: docker-image
     source:
       repository: jtarchie/pr
       tag: 'v20'
 
-  - name: pull-request-test
+  - locationName: pull-request-test
     type: docker-image
     source:
       repository: jtarchie/pr
       tag: test
 
-  - name: http-api
+  - locationName: http-api
     type: docker-image
     source:
       repository: aequitas/http-api-resource
       tag: latest
 
-  - name: build-metadata
+  - locationName: build-metadata
     type: docker-image
     source:
       repository: mastertinner/build-metadata-resource
 
 resources:
-  - name: docker-java-builder
+  - locationName: docker-java-builder
     type: docker-image
     source:
       repository: >-
@@ -56,7 +56,7 @@ resources:
       password: {{DOCKER_REGISTRY_PASSWORD}}
       tag: 1.0.37
 
-  - name: pull-request
+  - locationName: pull-request
     type: pull-request
     source: &git-repo-source
       access_token: {{GIT_ACCESS_TOKEN}}
@@ -67,7 +67,7 @@ resources:
       paths:
         - webservice/**
 
-  - name: merge-pull-requests
+  - locationName: merge-pull-requests
     type: pull-request-test
     source:
       access_token: {{GIT_ACCESS_TOKEN}}
@@ -76,14 +76,14 @@ resources:
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
 
-#  - name: gradle-dependencies-cache
+#  - locationName: gradle-dependencies-cache
 #    type: gradle-cache
 #    source:
 #      <<: *git-repo-source
 #      paths:
 #        - build.gradle
 
-  - name: git-repo
+  - locationName: git-repo
     type: git
     source: &spring-repo-source # apply a YAML anchor so we can refer to this in the cache resource
       uri: {{GIT_REPO}}
@@ -92,35 +92,35 @@ resources:
       paths:
         - webservice/**
 
-#  - name: git-repo-cache
+#  - locationName: git-repo-cache
 #    type: gradle-cache
 #    source:
 #      <<: *spring-repo-source
 #      paths:
 #        - build.gradle
 
-  - name: slack-perfops-alert
+  - locationName: slack-perfops-alert
     type: slack-notification
     source:
       url: {{SLACK_HOOK_PERFOPS}}
 
 
-  - name: slack-dev-alert
+  - locationName: slack-dev-alert
     type: slack-notification
     source:
       url: {{SLACK_HOOK_DEV}}
 
-  - name: slack-pipeline-alert
+  - locationName: slack-pipeline-alert
     type: slack-notification
     source:
       url: {{SLACK_HOOK_PIPELINE}}
 
-  - name: teams-alert
+  - locationName: teams-alert
     type: teams-notification
     source:
       url: {{TEAMS_HOOK}}
 
-  - name: version
+  - locationName: version
     type: semver
     source:
       driver: git
@@ -130,31 +130,31 @@ resources:
       initial_version: 1.0.0
       private_key: {{GIT_PRIVATE_KEY}}
 
-#  - name: soapui-dependencies-cache
+#  - locationName: soapui-dependencies-cache
 #    type: gradle-cache
 #    source:
 #      <<: *spring-repo-source
 #      paths:
 #        - soapui/build.gradle
 
-#  - name: jmeter-dependencies-cache
+#  - locationName: jmeter-dependencies-cache
 #    type: gradle-cache
 #    source:
 #      <<: *spring-repo-source
 #      paths:
 #        - jmeter/build.gradle
 
-  - name: my-timer
+  - locationName: my-timer
     type: time
     source:
       interval: 1440m
 
-  - name: metadata
+  - locationName: metadata
     type: build-metadata
 
 jobs:
 ### Job to Test Pull Request and set the status of the Pull Request
-  - name: test-prs
+  - locationName: test-prs
     plan:
       - get: git-repo
         resource: pull-request
@@ -180,8 +180,8 @@ jobs:
               type: docker-image
               source: {repository: java, tag: '8u111-jdk'}
             inputs:
-             - name: git-repo-prepared
-#             - name: gradle-dependencies-cache
+             - locationName: git-repo-prepared
+#             - locationName: gradle-dependencies-cache
             params:
               GRADLE_OPTS: -Dorg.gradle.native=false
               GRADLE_USER_HOME: ../git-repo-prepared/.gradle
@@ -199,8 +199,8 @@ jobs:
               type: docker-image
               source: {repository: java, tag: '8u111-jdk'}
             inputs:
-             - name: git-repo-prepared
-#             - name: gradle-dependencies-cache
+             - locationName: git-repo-prepared
+#             - locationName: gradle-dependencies-cache
             params:
               GRADLE_OPTS: -Dorg.gradle.native=false
               GRADLE_USER_HOME: ../git-repo-prepared/.gradle
@@ -235,7 +235,7 @@ jobs:
               status: success
 
 ### Job to Merge the Pull Request
-  - name: test-pr-merge
+  - locationName: test-pr-merge
     plan:
       - get: pull-request
         passed: [test-prs]
@@ -262,7 +262,7 @@ jobs:
 
 
 ### Job to run the unit and Acceptance Test post the merge
-  - name: unit-and-acceptance-test
+  - locationName: unit-and-acceptance-test
     plan:
       - get: git-repo
         trigger: true
@@ -282,8 +282,8 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo-prepared
-#            - name: git-repo-cache
+            - locationName: git-repo-prepared
+#            - locationName: git-repo-cache
           params:
             GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
@@ -298,7 +298,7 @@ jobs:
               cp -a git-repo-prepared/webservice/build/. git-repo-prepared-reports/build/
               exit $exitStatus
           outputs:
-            - name: git-repo-prepared-reports
+            - locationName: git-repo-prepared-reports
         on_failure:
           do:
           - put: slack-pipeline-alert
@@ -326,9 +326,9 @@ jobs:
                     password: {{DOCKER_REGISTRY_PASSWORD}}
                     tag: 1.0.37
                 inputs:
-                  - name: git-repo-prepared
-                  - name: git-repo-prepared-reports
-                  - name: version
+                  - locationName: git-repo-prepared
+                  - locationName: git-repo-prepared-reports
+                  - locationName: version
                 params:
                   REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
                   TEST_NAME_IN: test
@@ -355,9 +355,9 @@ jobs:
                     password: {{DOCKER_REGISTRY_PASSWORD}}
                     tag: 1.0.37
                 inputs:
-                  - name: git-repo-prepared
-                  - name: git-repo-prepared-reports
-                  - name: version
+                  - locationName: git-repo-prepared
+                  - locationName: git-repo-prepared-reports
+                  - locationName: version
                 params:
                   REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
                   TEST_NAME_IN: acceptanceTest
@@ -372,7 +372,7 @@ jobs:
                     - ../version/number
 
 ## Job to Run Integration test post the merge
-  - name: Integration-test
+  - locationName: Integration-test
     plan:
       - get: git-repo
         passed: [unit-and-acceptance-test]
@@ -393,8 +393,8 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo-prepared
-#            - name: git-repo-cache
+            - locationName: git-repo-prepared
+#            - locationName: git-repo-cache
           params:
             GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
@@ -409,7 +409,7 @@ jobs:
               cp -a git-repo-prepared/webservice/build/. git-repo-prepared-reports/build/
               exit $exitStatus
           outputs:
-            - name: git-repo-prepared-reports
+            - locationName: git-repo-prepared-reports
         on_failure:
           do:
           - put: slack-pipeline-alert
@@ -438,9 +438,9 @@ jobs:
                     password: {{DOCKER_REGISTRY_PASSWORD}}
                     tag: 1.0.37
                 inputs:
-                  - name: git-repo-prepared
-                  - name: git-repo-prepared-reports
-                  - name: version
+                  - locationName: git-repo-prepared
+                  - locationName: git-repo-prepared-reports
+                  - locationName: version
                 params:
                   REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
                   TEST_NAME_IN: integrationTest
@@ -454,7 +454,7 @@ jobs:
                     - ../git-repo-prepared/scripts/upload-report-files.sh
                     - ../version/number
 
-  - name: build-and-push-docker-image
+  - locationName: build-and-push-docker-image
     serial_groups: [version]
     serial: true
     plan:
@@ -484,8 +484,8 @@ jobs:
               password: {{DOCKER_REGISTRY_PASSWORD}}
               tag: 1.0.37
           inputs:
-            - name: git-repo-prepared
-            - name: version
+            - locationName: git-repo-prepared
+            - locationName: version
           params:
             DOCKER_HOST: {{DOCKER_HOST}}
             DOCKER_SUPPORT_KEY: {{DOCKER_SUPPORT_KEY}}
@@ -515,7 +515,7 @@ jobs:
               text: Build failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
 ## Deploy to Kube Cluster
-  - name: deploy-to-kube-dev
+  - locationName: deploy-to-kube-dev
     plan:
       - get: git-repo
         passed: [build-and-push-docker-image]
@@ -542,8 +542,8 @@ jobs:
               username: {{DOCKER_REGISTRY_USERNAME}}
               password: {{DOCKER_REGISTRY_PASSWORD}}
           inputs:
-            - name: git-repo-prepared
-            - name: version
+            - locationName: git-repo-prepared
+            - locationName: version
           run:
             path: bash
             args:
@@ -582,22 +582,22 @@ jobs:
                     password: {{DOCKER_REGISTRY_PASSWORD}}
                     tag: 1.0.37
                 inputs:
-                - name: git-repo-prepared
-                - name: metadata
+                - locationName: git-repo-prepared
+                - locationName: metadata
                 run:
                   dir: git-repo-prepared
                   path: sh
                   args:
                     - -c
                     - |
-                      sh scripts/jira-add-comment.sh "Success in deploying to kubernetes DEV cluster - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+                      sh scripts/jira-add-comment.sh "Success in deploying to kubernetes DEV cluster - `(cat ../metadata/build-pipeline-locationName)` on `(cat ../metadata/build-job-locationName)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-locationName)`/jobs/`(cat ../metadata/build-job-locationName)`/builds/`(cat ../metadata/build-locationName)` for details!"
                 params:
                   JIRA_USER: {{JIRA_USER}}
                   JIRA_PWD: {{JIRA_PWD}}
                   JIRA_URL: {{JIRA_URL}}
                   ID_PATH: JIRA_ID.txt
 
-  - name: dev-api-test
+  - locationName: dev-api-test
     plan:
       - get: git-repo
         passed: [deploy-to-kube-dev]
@@ -617,8 +617,8 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo-prepared
-#            - name: soapui-dependencies-cache
+            - locationName: git-repo-prepared
+#            - locationName: soapui-dependencies-cache
           params:
             GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
@@ -652,15 +652,15 @@ jobs:
                     password: {{DOCKER_REGISTRY_PASSWORD}}
                     tag: 1.0.37
                 inputs:
-                - name: git-repo-prepared
-                - name: metadata
+                - locationName: git-repo-prepared
+                - locationName: metadata
                 run:
                   dir: git-repo-prepared
                   path: sh
                   args:
                     - -c
                     - |
-                      sh scripts/jira-add-comment.sh "Test API on the Dev Environment Failed - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+                      sh scripts/jira-add-comment.sh "Test API on the Dev Environment Failed - `(cat ../metadata/build-pipeline-locationName)` on `(cat ../metadata/build-job-locationName)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-locationName)`/jobs/`(cat ../metadata/build-job-locationName)`/builds/`(cat ../metadata/build-locationName)` for details!"
                 params:
                   JIRA_USER: {{JIRA_USER}}
                   JIRA_PWD: {{JIRA_PWD}}
@@ -681,15 +681,15 @@ jobs:
                     password: {{DOCKER_REGISTRY_PASSWORD}}
                     tag: 1.0.37
                 inputs:
-                - name: git-repo-prepared
-                - name: metadata
+                - locationName: git-repo-prepared
+                - locationName: metadata
                 run:
                   dir: git-repo-prepared
                   path: sh
                   args:
                     - -c
                     - |
-                      sh scripts/jira-add-comment.sh "Environment DEV API test successful - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+                      sh scripts/jira-add-comment.sh "Environment DEV API test successful - `(cat ../metadata/build-pipeline-locationName)` on `(cat ../metadata/build-job-locationName)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-locationName)`/jobs/`(cat ../metadata/build-job-locationName)`/builds/`(cat ../metadata/build-locationName)` for details!"
                 params:
                   JIRA_USER: {{JIRA_USER}}
                   JIRA_PWD: {{JIRA_PWD}}
@@ -697,7 +697,7 @@ jobs:
                   ID_PATH: JIRA_ID.txt
 
 ## Job to Run Stack test post the deploy
-  - name: StackTest-dev
+  - locationName: StackTest-dev
     plan:
       - get: git-repo
         passed: [deploy-to-kube-dev]
@@ -715,7 +715,7 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo-prepared
+            - locationName: git-repo-prepared
           params:
             GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
@@ -737,7 +737,7 @@ jobs:
               text: StackTest Failed post the deploy - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
 
-  - name: deploy-to-kube-stage
+  - locationName: deploy-to-kube-stage
     plan:
       - get: git-repo
         passed: [deploy-to-kube-dev]
@@ -762,8 +762,8 @@ jobs:
               username: {{DOCKER_REGISTRY_USERNAME}}
               password: {{DOCKER_REGISTRY_PASSWORD}}
           inputs:
-            - name: git-repo-prepared
-            - name: version
+            - locationName: git-repo-prepared
+            - locationName: version
           run:
             path: bash
             args:
@@ -800,15 +800,15 @@ jobs:
                     password: {{DOCKER_REGISTRY_PASSWORD}}
                     tag: 1.0.37
                 inputs:
-                - name: git-repo-prepared
-                - name: metadata
+                - locationName: git-repo-prepared
+                - locationName: metadata
                 run:
                   dir: git-repo-prepared
                   path: sh
                   args:
                     - -c
                     - |
-                      sh scripts/jira-add-comment.sh "Deployment to the Kubernetes Stage Cluster Failed - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+                      sh scripts/jira-add-comment.sh "Deployment to the Kubernetes Stage Cluster Failed - `(cat ../metadata/build-pipeline-locationName)` on `(cat ../metadata/build-job-locationName)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-locationName)`/jobs/`(cat ../metadata/build-job-locationName)`/builds/`(cat ../metadata/build-locationName)` for details!"
                 params:
                   JIRA_USER: {{JIRA_USER}}
                   JIRA_PWD: {{JIRA_PWD}}
@@ -829,22 +829,22 @@ jobs:
                     password: {{DOCKER_REGISTRY_PASSWORD}}
                     tag: 1.0.37
                 inputs:
-                - name: git-repo-prepared
-                - name: metadata
+                - locationName: git-repo-prepared
+                - locationName: metadata
                 run:
                   dir: git-repo-prepared
                   path: sh
                   args:
                     - -c
                     - |
-                      sh scripts/jira-add-comment.sh "Success in deploying to kubernetes Test cluster - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+                      sh scripts/jira-add-comment.sh "Success in deploying to kubernetes Test cluster - `(cat ../metadata/build-pipeline-locationName)` on `(cat ../metadata/build-job-locationName)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-locationName)`/jobs/`(cat ../metadata/build-job-locationName)`/builds/`(cat ../metadata/build-locationName)` for details!"
                 params:
                   JIRA_USER: {{JIRA_USER}}
                   JIRA_PWD: {{JIRA_PWD}}
                   JIRA_URL: {{JIRA_URL}}
                   ID_PATH: JIRA_ID.txt
 
-  - name: stage-api-test
+  - locationName: stage-api-test
     plan:
       - get: git-repo
         passed: [deploy-to-kube-stage]
@@ -864,8 +864,8 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo-prepared
-#            - name: soapui-dependencies-cache
+            - locationName: git-repo-prepared
+#            - locationName: soapui-dependencies-cache
           params:
             GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
@@ -899,15 +899,15 @@ jobs:
                     password: {{DOCKER_REGISTRY_PASSWORD}}
                     tag: 1.0.37
                 inputs:
-                - name: git-repo-prepared
-                - name: metadata
+                - locationName: git-repo-prepared
+                - locationName: metadata
                 run:
                   dir: git-repo-prepared
                   path: sh
                   args:
                     - -c
                     - |
-                      sh scripts/jira-add-comment.sh "Test API on the Test Environment Failed - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+                      sh scripts/jira-add-comment.sh "Test API on the Test Environment Failed - `(cat ../metadata/build-pipeline-locationName)` on `(cat ../metadata/build-job-locationName)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-locationName)`/jobs/`(cat ../metadata/build-job-locationName)`/builds/`(cat ../metadata/build-locationName)` for details!"
                 params:
                   JIRA_USER: {{JIRA_USER}}
                   JIRA_PWD: {{JIRA_PWD}}
@@ -928,15 +928,15 @@ jobs:
                     password: {{DOCKER_REGISTRY_PASSWORD}}
                     tag: 1.0.37
                 inputs:
-                - name: git-repo-prepared
-                - name: metadata
+                - locationName: git-repo-prepared
+                - locationName: metadata
                 run:
                   dir: git-repo-prepared
                   path: sh
                   args:
                     - -c
                     - |
-                      sh scripts/jira-add-comment.sh "Test environment API test successful - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
+                      sh scripts/jira-add-comment.sh "Test environment API test successful - `(cat ../metadata/build-pipeline-locationName)` on `(cat ../metadata/build-job-locationName)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-locationName)`/jobs/`(cat ../metadata/build-job-locationName)`/builds/`(cat ../metadata/build-locationName)` for details!"
                 params:
                   JIRA_USER: {{JIRA_USER}}
                   JIRA_PWD: {{JIRA_PWD}}
@@ -944,7 +944,7 @@ jobs:
                   ID_PATH: JIRA_ID.txt
 
 # jmeter tests
-  - name: jmeter-benchmark
+  - locationName: jmeter-benchmark
     plan:
       - get: my-timer
         trigger: true
@@ -963,8 +963,8 @@ jobs:
             type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
-            - name: git-repo-prepared
-#            - name: jmeter-dependencies-cache
+            - locationName: git-repo-prepared
+#            - locationName: jmeter-dependencies-cache
           params:
             GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
@@ -979,7 +979,7 @@ jobs:
               cp -a git-repo-prepared/jmeter/. git-repo-prepared-jmeter-raw/jmeter/
               exit $exitStatus
           outputs:
-            - name: git-repo-prepared-jmeter-raw
+            - locationName: git-repo-prepared-jmeter-raw
         on_failure:
           do:
           - put: slack-perfops-alert
@@ -1007,8 +1007,8 @@ jobs:
                     password: {{DOCKER_REGISTRY_PASSWORD}}
                     tag: 1.0.37
                 inputs:
-                  - name: git-repo-prepared
-                  - name: git-repo-prepared-jmeter-raw
+                  - locationName: git-repo-prepared
+                  - locationName: git-repo-prepared-jmeter-raw
                 params:
                   REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
                   TEST_NAME_OUT: jt

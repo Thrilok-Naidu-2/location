@@ -1,10 +1,10 @@
 apiVersion: v1
-name: location-service-jmsbridge
+locationName: location-service-jmsbridge
 version: 1
 description: Location-Service JMS bridge
 home: https://github.com/DigitalInnovation/location-service
 sources:
   - https://github.com/DigitalInnovation/location-service
 maintainers:
-  - name: Mainframe-Services
+  - locationName: Mainframe-Services
     email: grp-mainframeservicesteam@mnscorp.onmicrosoft.com

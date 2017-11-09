@@ -22,7 +22,6 @@ import org.springframework.web.context.request.async.AsyncRequestTimeoutExceptio
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
-import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.mockito.Matchers.any;
@@ -110,8 +109,7 @@ public class LocationControllerTest {
 		when(locationService.getLocationById(mockedLocationId)).thenReturn(LocationFactory.getLocation());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(mockMvcBuilder)
-                .when().get(LOCATION_PATH + getLocationPathId + mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
-                .body(matchesXsdInClasspath("contract/raml/responses/get-location-200.schema.xsd"));
+                .when().get(LOCATION_PATH + getLocationPathId + mockedLocationId).then().statusCode(HttpStatus.SC_OK);
 	}
 
 	@Test
@@ -149,8 +147,7 @@ public class LocationControllerTest {
 						+ "\n}")
 				.when().post(LOCATION_PATH
 				+ urlGetByIds)
-				.then().statusCode(200)
-				.body(matchesXsdInClasspath("contract/raml/responses/get-locations-200.schema.xsd"));;
+				.then().statusCode(200);
 
 		verify(locationService, times(1)).getLocationById(anyList());
 	}

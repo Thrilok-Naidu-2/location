@@ -2,118 +2,118 @@
 <jmeterTestPlan version="1.2" properties="3.1" jmeter="3.1 r1770033">
   <hashTree>
     <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="location-service" enabled="true">
-      <stringProp name="TestPlan.comments"></stringProp>
-      <boolProp name="TestPlan.functional_mode">false</boolProp>
-      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
-      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
-        <collectionProp name="Arguments.arguments">
-          <elementProp name="host" elementType="Argument">
-            <stringProp name="Argument.name">host</stringProp>
-            <stringProp name="Argument.value">${__P(hostn,api-dev.marksandspencer.com)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
+      <stringProp locationName="TestPlan.comments"></stringProp>
+      <boolProp locationName="TestPlan.functional_mode">false</boolProp>
+      <boolProp locationName="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp locationName="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+        <collectionProp locationName="Arguments.arguments">
+          <elementProp locationName="host" elementType="Argument">
+            <stringProp locationName="Argument.locationName">host</stringProp>
+            <stringProp locationName="Argument.value">${__P(hostn,api-dev.marksandspencer.com)}</stringProp>
+            <stringProp locationName="Argument.metadata">=</stringProp>
           </elementProp>
-          <elementProp name="port" elementType="Argument">
-            <stringProp name="Argument.name">port</stringProp>
-            <stringProp name="Argument.value">443</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
+          <elementProp locationName="port" elementType="Argument">
+            <stringProp locationName="Argument.locationName">port</stringProp>
+            <stringProp locationName="Argument.value">443</stringProp>
+            <stringProp locationName="Argument.metadata">=</stringProp>
           </elementProp>
-          <elementProp name="threshold" elementType="Argument">
-            <stringProp name="Argument.name">threshold</stringProp>
-            <stringProp name="Argument.value">500</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
+          <elementProp locationName="threshold" elementType="Argument">
+            <stringProp locationName="Argument.locationName">threshold</stringProp>
+            <stringProp locationName="Argument.value">500</stringProp>
+            <stringProp locationName="Argument.metadata">=</stringProp>
           </elementProp>
-          <elementProp name="maxErrors" elementType="Argument">
-            <stringProp name="Argument.name">maxErrors</stringProp>
-            <stringProp name="Argument.value">40</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
+          <elementProp locationName="maxErrors" elementType="Argument">
+            <stringProp locationName="Argument.locationName">maxErrors</stringProp>
+            <stringProp locationName="Argument.value">40</stringProp>
+            <stringProp locationName="Argument.metadata">=</stringProp>
           </elementProp>
-          <elementProp name="failures" elementType="Argument">
-            <stringProp name="Argument.name">failures</stringProp>
-            <stringProp name="Argument.value">0</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
+          <elementProp locationName="failures" elementType="Argument">
+            <stringProp locationName="Argument.locationName">failures</stringProp>
+            <stringProp locationName="Argument.value">0</stringProp>
+            <stringProp locationName="Argument.metadata">=</stringProp>
           </elementProp>
         </collectionProp>
       </elementProp>
-      <stringProp name="TestPlan.user_define_classpath"></stringProp>
+      <stringProp locationName="TestPlan.user_define_classpath"></stringProp>
     </TestPlan>
     <hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Listing GET JSON" enabled="true">
-        <stringProp name="ThreadGroup.on_sample_error">stopthread</stringProp>
-        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
-          <boolProp name="LoopController.continue_forever">false</boolProp>
-          <stringProp name="LoopController.loops">200</stringProp>
+        <stringProp locationName="ThreadGroup.on_sample_error">stopthread</stringProp>
+        <elementProp locationName="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp locationName="LoopController.continue_forever">false</boolProp>
+          <stringProp locationName="LoopController.loops">200</stringProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">2</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">2</stringProp>
-        <longProp name="ThreadGroup.start_time">1418122346000</longProp>
-        <longProp name="ThreadGroup.end_time">1418122346000</longProp>
-        <boolProp name="ThreadGroup.scheduler">false</boolProp>
-        <stringProp name="ThreadGroup.duration"></stringProp>
-        <stringProp name="ThreadGroup.delay"></stringProp>
+        <stringProp locationName="ThreadGroup.num_threads">2</stringProp>
+        <stringProp locationName="ThreadGroup.ramp_time">2</stringProp>
+        <longProp locationName="ThreadGroup.start_time">1418122346000</longProp>
+        <longProp locationName="ThreadGroup.end_time">1418122346000</longProp>
+        <boolProp locationName="ThreadGroup.scheduler">false</boolProp>
+        <stringProp locationName="ThreadGroup.duration"></stringProp>
+        <stringProp locationName="ThreadGroup.delay"></stringProp>
       </ThreadGroup>
       <hashTree>
         <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
-          <collectionProp name="HeaderManager.headers">
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Accept</stringProp>
-              <stringProp name="Header.value">application/json</stringProp>
+          <collectionProp locationName="HeaderManager.headers">
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Accept</stringProp>
+              <stringProp locationName="Header.value">application/json</stringProp>
             </elementProp>
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Authorization</stringProp>
-              <stringProp name="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Authorization</stringProp>
+              <stringProp locationName="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
             </elementProp>
           </collectionProp>
         </HeaderManager>
         <hashTree/>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="get-listing" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
-            <collectionProp name="Arguments.arguments"/>
+          <elementProp locationName="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp locationName="Arguments.arguments"/>
           </elementProp>
-          <stringProp name="HTTPSampler.domain">${host}</stringProp>
-          <stringProp name="HTTPSampler.port"></stringProp>
-          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
-          <stringProp name="HTTPSampler.response_timeout"></stringProp>
-          <stringProp name="HTTPSampler.protocol">https</stringProp>
-          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-          <stringProp name="HTTPSampler.path">/v1/locations/listing</stringProp>
-          <stringProp name="HTTPSampler.method">GET</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
-          <boolProp name="HTTPSampler.monitor">false</boolProp>
-          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp locationName="HTTPSampler.domain">${host}</stringProp>
+          <stringProp locationName="HTTPSampler.port"></stringProp>
+          <stringProp locationName="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.response_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.protocol">https</stringProp>
+          <stringProp locationName="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp locationName="HTTPSampler.path">/v1/locations/listing</stringProp>
+          <stringProp locationName="HTTPSampler.method">GET</stringProp>
+          <boolProp locationName="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp locationName="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <boolProp locationName="HTTPSampler.monitor">false</boolProp>
+          <stringProp locationName="HTTPSampler.embedded_url_re"></stringProp>
         </HTTPSamplerProxy>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert status 200" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="49586">200</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="49586">200</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">8</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_code</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">8</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert content-type" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="-43840953">application/json</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="-43840953">application/json</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_headers</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">16</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_headers</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">16</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert body" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="-1197189282">locations</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="-1197189282">locations</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">16</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_data</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">16</intProp>
         </ResponseAssertion>
         <hashTree/>
         <BeanShellAssertion guiclass="BeanShellAssertionGui" testclass="BeanShellAssertion" testname="BeanShell Assertion" enabled="false">
-          <stringProp name="BeanShellAssertion.query">long elapsed = SampleResult.getTime();
+          <stringProp locationName="BeanShellAssertion.query">long elapsed = SampleResult.getTime();
 
 long threshold = Long.parseLong(vars.get(&quot;threshold&quot;));
 
@@ -132,15 +132,15 @@ if (elapsed &gt; threshold) {
         vars.put(&quot;failures&quot;, String.valueOf(failureCount));
     }
 }</stringProp>
-          <stringProp name="BeanShellAssertion.filename"></stringProp>
-          <stringProp name="BeanShellAssertion.parameters"></stringProp>
-          <boolProp name="BeanShellAssertion.resetInterpreter">false</boolProp>
+          <stringProp locationName="BeanShellAssertion.filename"></stringProp>
+          <stringProp locationName="BeanShellAssertion.parameters"></stringProp>
+          <boolProp locationName="BeanShellAssertion.resetInterpreter">false</boolProp>
         </BeanShellAssertion>
         <hashTree/>
         <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -167,13 +167,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -200,13 +200,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="AssertionVisualizer" testclass="ResultCollector" testname="Assertion Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -233,114 +233,114 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <AuthManager guiclass="AuthPanel" testclass="AuthManager" testname="HTTP Authorization Manager" enabled="true">
-          <collectionProp name="AuthManager.auth_list">
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">http://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+          <collectionProp locationName="AuthManager.auth_list">
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">http://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">https://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">https://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
           </collectionProp>
         </AuthManager>
         <hashTree/>
         <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Duration Assertion" enabled="true">
-          <stringProp name="DurationAssertion.duration">500</stringProp>
+          <stringProp locationName="DurationAssertion.duration">500</stringProp>
         </DurationAssertion>
         <hashTree/>
       </hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Listing GET XML" enabled="true">
-        <stringProp name="ThreadGroup.on_sample_error">stopthread</stringProp>
-        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
-          <boolProp name="LoopController.continue_forever">false</boolProp>
-          <stringProp name="LoopController.loops">200</stringProp>
+        <stringProp locationName="ThreadGroup.on_sample_error">stopthread</stringProp>
+        <elementProp locationName="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp locationName="LoopController.continue_forever">false</boolProp>
+          <stringProp locationName="LoopController.loops">200</stringProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">2</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">2</stringProp>
-        <longProp name="ThreadGroup.start_time">1418122346000</longProp>
-        <longProp name="ThreadGroup.end_time">1418122346000</longProp>
-        <boolProp name="ThreadGroup.scheduler">false</boolProp>
-        <stringProp name="ThreadGroup.duration"></stringProp>
-        <stringProp name="ThreadGroup.delay"></stringProp>
+        <stringProp locationName="ThreadGroup.num_threads">2</stringProp>
+        <stringProp locationName="ThreadGroup.ramp_time">2</stringProp>
+        <longProp locationName="ThreadGroup.start_time">1418122346000</longProp>
+        <longProp locationName="ThreadGroup.end_time">1418122346000</longProp>
+        <boolProp locationName="ThreadGroup.scheduler">false</boolProp>
+        <stringProp locationName="ThreadGroup.duration"></stringProp>
+        <stringProp locationName="ThreadGroup.delay"></stringProp>
       </ThreadGroup>
       <hashTree>
         <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
-          <collectionProp name="HeaderManager.headers">
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Accept</stringProp>
-              <stringProp name="Header.value">application/xml</stringProp>
+          <collectionProp locationName="HeaderManager.headers">
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Accept</stringProp>
+              <stringProp locationName="Header.value">application/xml</stringProp>
             </elementProp>
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Authorization</stringProp>
-              <stringProp name="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Authorization</stringProp>
+              <stringProp locationName="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
             </elementProp>
           </collectionProp>
         </HeaderManager>
         <hashTree/>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="get-listing" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
-            <collectionProp name="Arguments.arguments"/>
+          <elementProp locationName="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp locationName="Arguments.arguments"/>
           </elementProp>
-          <stringProp name="HTTPSampler.domain">${host}</stringProp>
-          <stringProp name="HTTPSampler.port"></stringProp>
-          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
-          <stringProp name="HTTPSampler.response_timeout"></stringProp>
-          <stringProp name="HTTPSampler.protocol">https</stringProp>
-          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-          <stringProp name="HTTPSampler.path">/v1/locations/listing</stringProp>
-          <stringProp name="HTTPSampler.method">GET</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
-          <boolProp name="HTTPSampler.monitor">false</boolProp>
-          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp locationName="HTTPSampler.domain">${host}</stringProp>
+          <stringProp locationName="HTTPSampler.port"></stringProp>
+          <stringProp locationName="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.response_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.protocol">https</stringProp>
+          <stringProp locationName="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp locationName="HTTPSampler.path">/v1/locations/listing</stringProp>
+          <stringProp locationName="HTTPSampler.method">GET</stringProp>
+          <boolProp locationName="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp locationName="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <boolProp locationName="HTTPSampler.monitor">false</boolProp>
+          <stringProp locationName="HTTPSampler.embedded_url_re"></stringProp>
         </HTTPSamplerProxy>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert status 200" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="49586">200</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="49586">200</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">8</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_code</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">8</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert content-type" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="-1248326952">application/xml</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="-1248326952">application/xml</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_headers</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">16</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_headers</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">16</intProp>
         </ResponseAssertion>
         <hashTree/>
         <XMLAssertion guiclass="XMLAssertionGui" testclass="XMLAssertion" testname="XML Assertion" enabled="true"/>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert body" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="-1991452642">(?s)&lt;locations&gt;.*&lt;/locations&gt;</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="-1991452642">(?s)&lt;locations&gt;.*&lt;/locations&gt;</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">2</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_data</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">2</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -367,13 +367,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -400,13 +400,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="AssertionVisualizer" testclass="ResultCollector" testname="Assertion Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -433,113 +433,113 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <AuthManager guiclass="AuthPanel" testclass="AuthManager" testname="HTTP Authorization Manager" enabled="true">
-          <collectionProp name="AuthManager.auth_list">
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">http://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+          <collectionProp locationName="AuthManager.auth_list">
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">http://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">https://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">https://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
           </collectionProp>
         </AuthManager>
         <hashTree/>
         <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Duration Assertion" enabled="true">
-          <stringProp name="DurationAssertion.duration">500</stringProp>
+          <stringProp locationName="DurationAssertion.duration">500</stringProp>
         </DurationAssertion>
         <hashTree/>
       </hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="LOCATION GET JSON" enabled="true">
-        <stringProp name="ThreadGroup.on_sample_error">stopthread</stringProp>
-        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
-          <boolProp name="LoopController.continue_forever">false</boolProp>
-          <stringProp name="LoopController.loops">200</stringProp>
+        <stringProp locationName="ThreadGroup.on_sample_error">stopthread</stringProp>
+        <elementProp locationName="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp locationName="LoopController.continue_forever">false</boolProp>
+          <stringProp locationName="LoopController.loops">200</stringProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">2</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">2</stringProp>
-        <longProp name="ThreadGroup.start_time">1418122346000</longProp>
-        <longProp name="ThreadGroup.end_time">1418122346000</longProp>
-        <boolProp name="ThreadGroup.scheduler">false</boolProp>
-        <stringProp name="ThreadGroup.duration"></stringProp>
-        <stringProp name="ThreadGroup.delay"></stringProp>
+        <stringProp locationName="ThreadGroup.num_threads">2</stringProp>
+        <stringProp locationName="ThreadGroup.ramp_time">2</stringProp>
+        <longProp locationName="ThreadGroup.start_time">1418122346000</longProp>
+        <longProp locationName="ThreadGroup.end_time">1418122346000</longProp>
+        <boolProp locationName="ThreadGroup.scheduler">false</boolProp>
+        <stringProp locationName="ThreadGroup.duration"></stringProp>
+        <stringProp locationName="ThreadGroup.delay"></stringProp>
       </ThreadGroup>
       <hashTree>
         <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
-          <collectionProp name="HeaderManager.headers">
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Accept</stringProp>
-              <stringProp name="Header.value">application/json</stringProp>
+          <collectionProp locationName="HeaderManager.headers">
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Accept</stringProp>
+              <stringProp locationName="Header.value">application/json</stringProp>
             </elementProp>
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Authorization</stringProp>
-              <stringProp name="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Authorization</stringProp>
+              <stringProp locationName="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
             </elementProp>
           </collectionProp>
         </HeaderManager>
         <hashTree/>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="get-location" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
-            <collectionProp name="Arguments.arguments"/>
+          <elementProp locationName="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp locationName="Arguments.arguments"/>
           </elementProp>
-          <stringProp name="HTTPSampler.domain">${host}</stringProp>
-          <stringProp name="HTTPSampler.port"></stringProp>
-          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
-          <stringProp name="HTTPSampler.response_timeout"></stringProp>
-          <stringProp name="HTTPSampler.protocol">https</stringProp>
-          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-          <stringProp name="HTTPSampler.path">/v1/locations/id/7845</stringProp>
-          <stringProp name="HTTPSampler.method">GET</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
-          <boolProp name="HTTPSampler.monitor">false</boolProp>
-          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
-          <stringProp name="TestPlan.comments">Will use 7845</stringProp>
+          <stringProp locationName="HTTPSampler.domain">${host}</stringProp>
+          <stringProp locationName="HTTPSampler.port"></stringProp>
+          <stringProp locationName="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.response_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.protocol">https</stringProp>
+          <stringProp locationName="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp locationName="HTTPSampler.path">/v1/locations/id/7845</stringProp>
+          <stringProp locationName="HTTPSampler.method">GET</stringProp>
+          <boolProp locationName="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp locationName="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <boolProp locationName="HTTPSampler.monitor">false</boolProp>
+          <stringProp locationName="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp locationName="TestPlan.comments">Will use 7845</stringProp>
         </HTTPSamplerProxy>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert status 200" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="49586">200</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="49586">200</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">8</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_code</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">8</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert content-type" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="-43840953">application/json</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="-43840953">application/json</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_headers</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">16</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_headers</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">16</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert body" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="646143248">&quot;locationId&quot;</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="646143248">&quot;locationId&quot;</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">16</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_data</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">16</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -566,13 +566,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -599,13 +599,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="AssertionVisualizer" testclass="ResultCollector" testname="Assertion Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -632,106 +632,106 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <AuthManager guiclass="AuthPanel" testclass="AuthManager" testname="HTTP Authorization Manager" enabled="true">
-          <collectionProp name="AuthManager.auth_list">
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">http://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+          <collectionProp locationName="AuthManager.auth_list">
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">http://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">https://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">https://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
           </collectionProp>
         </AuthManager>
         <hashTree/>
         <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Duration Assertion" enabled="true">
-          <stringProp name="DurationAssertion.duration">500</stringProp>
+          <stringProp locationName="DurationAssertion.duration">500</stringProp>
         </DurationAssertion>
         <hashTree/>
       </hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="LOCATION GET XML" enabled="true">
-        <stringProp name="ThreadGroup.on_sample_error">stopthread</stringProp>
-        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
-          <boolProp name="LoopController.continue_forever">false</boolProp>
-          <stringProp name="LoopController.loops">200</stringProp>
+        <stringProp locationName="ThreadGroup.on_sample_error">stopthread</stringProp>
+        <elementProp locationName="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp locationName="LoopController.continue_forever">false</boolProp>
+          <stringProp locationName="LoopController.loops">200</stringProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">2</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">2</stringProp>
-        <longProp name="ThreadGroup.start_time">1418122346000</longProp>
-        <longProp name="ThreadGroup.end_time">1418122346000</longProp>
-        <boolProp name="ThreadGroup.scheduler">false</boolProp>
-        <stringProp name="ThreadGroup.duration"></stringProp>
-        <stringProp name="ThreadGroup.delay"></stringProp>
+        <stringProp locationName="ThreadGroup.num_threads">2</stringProp>
+        <stringProp locationName="ThreadGroup.ramp_time">2</stringProp>
+        <longProp locationName="ThreadGroup.start_time">1418122346000</longProp>
+        <longProp locationName="ThreadGroup.end_time">1418122346000</longProp>
+        <boolProp locationName="ThreadGroup.scheduler">false</boolProp>
+        <stringProp locationName="ThreadGroup.duration"></stringProp>
+        <stringProp locationName="ThreadGroup.delay"></stringProp>
       </ThreadGroup>
       <hashTree>
         <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
-          <collectionProp name="HeaderManager.headers">
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Accept</stringProp>
-              <stringProp name="Header.value">application/xml</stringProp>
+          <collectionProp locationName="HeaderManager.headers">
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Accept</stringProp>
+              <stringProp locationName="Header.value">application/xml</stringProp>
             </elementProp>
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Authorization</stringProp>
-              <stringProp name="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Authorization</stringProp>
+              <stringProp locationName="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
             </elementProp>
           </collectionProp>
         </HeaderManager>
         <hashTree/>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="get-location" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
-            <collectionProp name="Arguments.arguments"/>
+          <elementProp locationName="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp locationName="Arguments.arguments"/>
           </elementProp>
-          <stringProp name="HTTPSampler.domain">${host}</stringProp>
-          <stringProp name="HTTPSampler.port"></stringProp>
-          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
-          <stringProp name="HTTPSampler.response_timeout"></stringProp>
-          <stringProp name="HTTPSampler.protocol">https</stringProp>
-          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-          <stringProp name="HTTPSampler.path">/v1/locations/id/7845</stringProp>
-          <stringProp name="HTTPSampler.method">GET</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
-          <boolProp name="HTTPSampler.monitor">false</boolProp>
-          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
-          <stringProp name="TestPlan.comments">Will use 7845</stringProp>
+          <stringProp locationName="HTTPSampler.domain">${host}</stringProp>
+          <stringProp locationName="HTTPSampler.port"></stringProp>
+          <stringProp locationName="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.response_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.protocol">https</stringProp>
+          <stringProp locationName="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp locationName="HTTPSampler.path">/v1/locations/id/7845</stringProp>
+          <stringProp locationName="HTTPSampler.method">GET</stringProp>
+          <boolProp locationName="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp locationName="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <boolProp locationName="HTTPSampler.monitor">false</boolProp>
+          <stringProp locationName="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp locationName="TestPlan.comments">Will use 7845</stringProp>
         </HTTPSamplerProxy>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert status 200" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="49586">200</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="49586">200</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">8</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_code</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">8</intProp>
         </ResponseAssertion>
         <hashTree/>
         <XMLAssertion guiclass="XMLAssertionGui" testclass="XMLAssertion" testname="XML Assertion" enabled="true"/>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert body" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="1991295582">(?s).*&lt;locations&gt;.*&lt;/locations&gt;.*</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="1991295582">(?s).*&lt;locations&gt;.*&lt;/locations&gt;.*</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">2</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_data</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">2</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -758,13 +758,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -791,13 +791,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="AssertionVisualizer" testclass="ResultCollector" testname="Assertion Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -824,113 +824,113 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <AuthManager guiclass="AuthPanel" testclass="AuthManager" testname="HTTP Authorization Manager" enabled="true">
-          <collectionProp name="AuthManager.auth_list">
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">http://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+          <collectionProp locationName="AuthManager.auth_list">
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">http://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">https://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">https://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
           </collectionProp>
         </AuthManager>
         <hashTree/>
         <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Duration Assertion" enabled="true">
-          <stringProp name="DurationAssertion.duration">500</stringProp>
+          <stringProp locationName="DurationAssertion.duration">500</stringProp>
         </DurationAssertion>
         <hashTree/>
       </hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="LOCATION id &amp; site GET JSON" enabled="true">
-        <stringProp name="ThreadGroup.on_sample_error">stopthread</stringProp>
-        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
-          <boolProp name="LoopController.continue_forever">false</boolProp>
-          <stringProp name="LoopController.loops">200</stringProp>
+        <stringProp locationName="ThreadGroup.on_sample_error">stopthread</stringProp>
+        <elementProp locationName="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp locationName="LoopController.continue_forever">false</boolProp>
+          <stringProp locationName="LoopController.loops">200</stringProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">2</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">2</stringProp>
-        <longProp name="ThreadGroup.start_time">1418122346000</longProp>
-        <longProp name="ThreadGroup.end_time">1418122346000</longProp>
-        <boolProp name="ThreadGroup.scheduler">false</boolProp>
-        <stringProp name="ThreadGroup.duration"></stringProp>
-        <stringProp name="ThreadGroup.delay"></stringProp>
+        <stringProp locationName="ThreadGroup.num_threads">2</stringProp>
+        <stringProp locationName="ThreadGroup.ramp_time">2</stringProp>
+        <longProp locationName="ThreadGroup.start_time">1418122346000</longProp>
+        <longProp locationName="ThreadGroup.end_time">1418122346000</longProp>
+        <boolProp locationName="ThreadGroup.scheduler">false</boolProp>
+        <stringProp locationName="ThreadGroup.duration"></stringProp>
+        <stringProp locationName="ThreadGroup.delay"></stringProp>
       </ThreadGroup>
       <hashTree>
         <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
-          <collectionProp name="HeaderManager.headers">
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Accept</stringProp>
-              <stringProp name="Header.value">application/json</stringProp>
+          <collectionProp locationName="HeaderManager.headers">
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Accept</stringProp>
+              <stringProp locationName="Header.value">application/json</stringProp>
             </elementProp>
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Authorization</stringProp>
-              <stringProp name="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Authorization</stringProp>
+              <stringProp locationName="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
             </elementProp>
           </collectionProp>
         </HeaderManager>
         <hashTree/>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="get-location-id-and-site" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
-            <collectionProp name="Arguments.arguments"/>
+          <elementProp locationName="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp locationName="Arguments.arguments"/>
           </elementProp>
-          <stringProp name="HTTPSampler.domain">${host}</stringProp>
-          <stringProp name="HTTPSampler.port"></stringProp>
-          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
-          <stringProp name="HTTPSampler.response_timeout"></stringProp>
-          <stringProp name="HTTPSampler.protocol">https</stringProp>
-          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-          <stringProp name="HTTPSampler.path">/v1/locations/idAndSite/7845/Marble Arch</stringProp>
-          <stringProp name="HTTPSampler.method">GET</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
-          <boolProp name="HTTPSampler.monitor">false</boolProp>
-          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
-          <stringProp name="TestPlan.comments">Will use 7845 and Marble Arch</stringProp>
+          <stringProp locationName="HTTPSampler.domain">${host}</stringProp>
+          <stringProp locationName="HTTPSampler.port"></stringProp>
+          <stringProp locationName="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.response_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.protocol">https</stringProp>
+          <stringProp locationName="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp locationName="HTTPSampler.path">/v1/locations/idAndSite/7845/Marble Arch</stringProp>
+          <stringProp locationName="HTTPSampler.method">GET</stringProp>
+          <boolProp locationName="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp locationName="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <boolProp locationName="HTTPSampler.monitor">false</boolProp>
+          <stringProp locationName="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp locationName="TestPlan.comments">Will use 7845 and Marble Arch</stringProp>
         </HTTPSamplerProxy>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert status 200" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="49586">200</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="49586">200</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">8</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_code</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">8</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert content-type" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="-43840953">application/json</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="-43840953">application/json</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_headers</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">16</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_headers</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">16</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert body" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="-531997963">(?s).*&quot;locationId&quot;.*</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="-531997963">(?s).*&quot;locationId&quot;.*</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">2</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_data</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">2</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -957,13 +957,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -990,13 +990,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="AssertionVisualizer" testclass="ResultCollector" testname="Assertion Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -1023,106 +1023,106 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <AuthManager guiclass="AuthPanel" testclass="AuthManager" testname="HTTP Authorization Manager" enabled="true">
-          <collectionProp name="AuthManager.auth_list">
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">http://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+          <collectionProp locationName="AuthManager.auth_list">
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">http://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">https://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">https://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
           </collectionProp>
         </AuthManager>
         <hashTree/>
         <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Duration Assertion" enabled="true">
-          <stringProp name="DurationAssertion.duration">500</stringProp>
+          <stringProp locationName="DurationAssertion.duration">500</stringProp>
         </DurationAssertion>
         <hashTree/>
       </hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="LOCATION id &amp; site GET XML" enabled="true">
-        <stringProp name="ThreadGroup.on_sample_error">stopthread</stringProp>
-        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
-          <boolProp name="LoopController.continue_forever">false</boolProp>
-          <stringProp name="LoopController.loops">200</stringProp>
+        <stringProp locationName="ThreadGroup.on_sample_error">stopthread</stringProp>
+        <elementProp locationName="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp locationName="LoopController.continue_forever">false</boolProp>
+          <stringProp locationName="LoopController.loops">200</stringProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">2</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">2</stringProp>
-        <longProp name="ThreadGroup.start_time">1418122346000</longProp>
-        <longProp name="ThreadGroup.end_time">1418122346000</longProp>
-        <boolProp name="ThreadGroup.scheduler">false</boolProp>
-        <stringProp name="ThreadGroup.duration"></stringProp>
-        <stringProp name="ThreadGroup.delay"></stringProp>
+        <stringProp locationName="ThreadGroup.num_threads">2</stringProp>
+        <stringProp locationName="ThreadGroup.ramp_time">2</stringProp>
+        <longProp locationName="ThreadGroup.start_time">1418122346000</longProp>
+        <longProp locationName="ThreadGroup.end_time">1418122346000</longProp>
+        <boolProp locationName="ThreadGroup.scheduler">false</boolProp>
+        <stringProp locationName="ThreadGroup.duration"></stringProp>
+        <stringProp locationName="ThreadGroup.delay"></stringProp>
       </ThreadGroup>
       <hashTree>
         <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
-          <collectionProp name="HeaderManager.headers">
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Accept</stringProp>
-              <stringProp name="Header.value">application/xml</stringProp>
+          <collectionProp locationName="HeaderManager.headers">
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Accept</stringProp>
+              <stringProp locationName="Header.value">application/xml</stringProp>
             </elementProp>
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Authorization</stringProp>
-              <stringProp name="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Authorization</stringProp>
+              <stringProp locationName="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
             </elementProp>
           </collectionProp>
         </HeaderManager>
         <hashTree/>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="get-service-name-and-description" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
-            <collectionProp name="Arguments.arguments"/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="get-service-locationName-and-description" enabled="true">
+          <elementProp locationName="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp locationName="Arguments.arguments"/>
           </elementProp>
-          <stringProp name="HTTPSampler.domain">${host}</stringProp>
-          <stringProp name="HTTPSampler.port"></stringProp>
-          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
-          <stringProp name="HTTPSampler.response_timeout"></stringProp>
-          <stringProp name="HTTPSampler.protocol">https</stringProp>
-          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-          <stringProp name="HTTPSampler.path">/v1/locations/idAndSite/7845/Marble Arch</stringProp>
-          <stringProp name="HTTPSampler.method">GET</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
-          <boolProp name="HTTPSampler.monitor">false</boolProp>
-          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
-          <stringProp name="TestPlan.comments">Will use 7845 and Marble Arch</stringProp>
+          <stringProp locationName="HTTPSampler.domain">${host}</stringProp>
+          <stringProp locationName="HTTPSampler.port"></stringProp>
+          <stringProp locationName="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.response_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.protocol">https</stringProp>
+          <stringProp locationName="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp locationName="HTTPSampler.path">/v1/locations/idAndSite/7845/Marble Arch</stringProp>
+          <stringProp locationName="HTTPSampler.method">GET</stringProp>
+          <boolProp locationName="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp locationName="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <boolProp locationName="HTTPSampler.monitor">false</boolProp>
+          <stringProp locationName="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp locationName="TestPlan.comments">Will use 7845 and Marble Arch</stringProp>
         </HTTPSamplerProxy>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert status 200" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="49586">200</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="49586">200</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">8</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_code</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">8</intProp>
         </ResponseAssertion>
         <hashTree/>
         <XMLAssertion guiclass="XMLAssertionGui" testclass="XMLAssertion" testname="XML Assertion" enabled="true"/>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert body" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="1695623680">(?s).*&lt;Site&gt;.*&lt;/Site&gt;.*</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="1695623680">(?s).*&lt;Site&gt;.*&lt;/Site&gt;.*</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">2</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_data</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">2</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -1149,13 +1149,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -1182,13 +1182,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="AssertionVisualizer" testclass="ResultCollector" testname="Assertion Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -1215,113 +1215,113 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <AuthManager guiclass="AuthPanel" testclass="AuthManager" testname="HTTP Authorization Manager" enabled="true">
-          <collectionProp name="AuthManager.auth_list">
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">http://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+          <collectionProp locationName="AuthManager.auth_list">
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">http://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">https://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">https://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
           </collectionProp>
         </AuthManager>
         <hashTree/>
         <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Duration Assertion" enabled="true">
-          <stringProp name="DurationAssertion.duration">500</stringProp>
+          <stringProp locationName="DurationAssertion.duration">500</stringProp>
         </DurationAssertion>
         <hashTree/>
       </hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="LOCATION id/site GET JSON" enabled="true">
-        <stringProp name="ThreadGroup.on_sample_error">stopthread</stringProp>
-        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
-          <boolProp name="LoopController.continue_forever">false</boolProp>
-          <stringProp name="LoopController.loops">200</stringProp>
+        <stringProp locationName="ThreadGroup.on_sample_error">stopthread</stringProp>
+        <elementProp locationName="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp locationName="LoopController.continue_forever">false</boolProp>
+          <stringProp locationName="LoopController.loops">200</stringProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">2</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">2</stringProp>
-        <longProp name="ThreadGroup.start_time">1418122346000</longProp>
-        <longProp name="ThreadGroup.end_time">1418122346000</longProp>
-        <boolProp name="ThreadGroup.scheduler">false</boolProp>
-        <stringProp name="ThreadGroup.duration"></stringProp>
-        <stringProp name="ThreadGroup.delay"></stringProp>
+        <stringProp locationName="ThreadGroup.num_threads">2</stringProp>
+        <stringProp locationName="ThreadGroup.ramp_time">2</stringProp>
+        <longProp locationName="ThreadGroup.start_time">1418122346000</longProp>
+        <longProp locationName="ThreadGroup.end_time">1418122346000</longProp>
+        <boolProp locationName="ThreadGroup.scheduler">false</boolProp>
+        <stringProp locationName="ThreadGroup.duration"></stringProp>
+        <stringProp locationName="ThreadGroup.delay"></stringProp>
       </ThreadGroup>
       <hashTree>
         <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
-          <collectionProp name="HeaderManager.headers">
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Accept</stringProp>
-              <stringProp name="Header.value">application/json</stringProp>
+          <collectionProp locationName="HeaderManager.headers">
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Accept</stringProp>
+              <stringProp locationName="Header.value">application/json</stringProp>
             </elementProp>
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Authorization</stringProp>
-              <stringProp name="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Authorization</stringProp>
+              <stringProp locationName="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
             </elementProp>
           </collectionProp>
         </HeaderManager>
         <hashTree/>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="get-location-id-or-site" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
-            <collectionProp name="Arguments.arguments"/>
+          <elementProp locationName="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp locationName="Arguments.arguments"/>
           </elementProp>
-          <stringProp name="HTTPSampler.domain">${host}</stringProp>
-          <stringProp name="HTTPSampler.port"></stringProp>
-          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
-          <stringProp name="HTTPSampler.response_timeout"></stringProp>
-          <stringProp name="HTTPSampler.protocol">https</stringProp>
-          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-          <stringProp name="HTTPSampler.path">/v1/locations/idOrSite/7845/Marble Arch</stringProp>
-          <stringProp name="HTTPSampler.method">GET</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
-          <boolProp name="HTTPSampler.monitor">false</boolProp>
-          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
-          <stringProp name="TestPlan.comments">Will use 7845 and Marble Arch</stringProp>
+          <stringProp locationName="HTTPSampler.domain">${host}</stringProp>
+          <stringProp locationName="HTTPSampler.port"></stringProp>
+          <stringProp locationName="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.response_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.protocol">https</stringProp>
+          <stringProp locationName="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp locationName="HTTPSampler.path">/v1/locations/idOrSite/7845/Marble Arch</stringProp>
+          <stringProp locationName="HTTPSampler.method">GET</stringProp>
+          <boolProp locationName="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp locationName="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <boolProp locationName="HTTPSampler.monitor">false</boolProp>
+          <stringProp locationName="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp locationName="TestPlan.comments">Will use 7845 and Marble Arch</stringProp>
         </HTTPSamplerProxy>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert status 200" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="49586">200</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="49586">200</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">8</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_code</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">8</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert content-type" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="-43840953">application/json</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="-43840953">application/json</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_headers</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">16</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_headers</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">16</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert body" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="-531997963">(?s).*&quot;locationId&quot;.*</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="-531997963">(?s).*&quot;locationId&quot;.*</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">2</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_data</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">2</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -1348,13 +1348,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -1381,13 +1381,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="AssertionVisualizer" testclass="ResultCollector" testname="Assertion Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -1414,106 +1414,106 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <AuthManager guiclass="AuthPanel" testclass="AuthManager" testname="HTTP Authorization Manager" enabled="true">
-          <collectionProp name="AuthManager.auth_list">
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">http://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+          <collectionProp locationName="AuthManager.auth_list">
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">http://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">https://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">https://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
           </collectionProp>
         </AuthManager>
         <hashTree/>
         <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Duration Assertion" enabled="true">
-          <stringProp name="DurationAssertion.duration">500</stringProp>
+          <stringProp locationName="DurationAssertion.duration">500</stringProp>
         </DurationAssertion>
         <hashTree/>
       </hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="LOCATION id/site GET XML" enabled="true">
-        <stringProp name="ThreadGroup.on_sample_error">stopthread</stringProp>
-        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
-          <boolProp name="LoopController.continue_forever">false</boolProp>
-          <stringProp name="LoopController.loops">200</stringProp>
+        <stringProp locationName="ThreadGroup.on_sample_error">stopthread</stringProp>
+        <elementProp locationName="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp locationName="LoopController.continue_forever">false</boolProp>
+          <stringProp locationName="LoopController.loops">200</stringProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">2</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">2</stringProp>
-        <longProp name="ThreadGroup.start_time">1418122346000</longProp>
-        <longProp name="ThreadGroup.end_time">1418122346000</longProp>
-        <boolProp name="ThreadGroup.scheduler">false</boolProp>
-        <stringProp name="ThreadGroup.duration"></stringProp>
-        <stringProp name="ThreadGroup.delay"></stringProp>
+        <stringProp locationName="ThreadGroup.num_threads">2</stringProp>
+        <stringProp locationName="ThreadGroup.ramp_time">2</stringProp>
+        <longProp locationName="ThreadGroup.start_time">1418122346000</longProp>
+        <longProp locationName="ThreadGroup.end_time">1418122346000</longProp>
+        <boolProp locationName="ThreadGroup.scheduler">false</boolProp>
+        <stringProp locationName="ThreadGroup.duration"></stringProp>
+        <stringProp locationName="ThreadGroup.delay"></stringProp>
       </ThreadGroup>
       <hashTree>
         <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
-          <collectionProp name="HeaderManager.headers">
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Accept</stringProp>
-              <stringProp name="Header.value">application/xml</stringProp>
+          <collectionProp locationName="HeaderManager.headers">
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Accept</stringProp>
+              <stringProp locationName="Header.value">application/xml</stringProp>
             </elementProp>
-            <elementProp name="" elementType="Header">
-              <stringProp name="Header.name">Authorization</stringProp>
-              <stringProp name="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
+            <elementProp locationName="" elementType="Header">
+              <stringProp locationName="Header.locationName">Authorization</stringProp>
+              <stringProp locationName="Header.value">MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym , secretkey=GMjDDOsBbc3FebSO</stringProp>
             </elementProp>
           </collectionProp>
         </HeaderManager>
         <hashTree/>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="get-service-name-or-description" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
-            <collectionProp name="Arguments.arguments"/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="get-service-locationName-or-description" enabled="true">
+          <elementProp locationName="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp locationName="Arguments.arguments"/>
           </elementProp>
-          <stringProp name="HTTPSampler.domain">${host}</stringProp>
-          <stringProp name="HTTPSampler.port"></stringProp>
-          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
-          <stringProp name="HTTPSampler.response_timeout"></stringProp>
-          <stringProp name="HTTPSampler.protocol">https</stringProp>
-          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-          <stringProp name="HTTPSampler.path">/v1/locations/idOrSite/7845/Marble Arch</stringProp>
-          <stringProp name="HTTPSampler.method">GET</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
-          <boolProp name="HTTPSampler.monitor">false</boolProp>
-          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
-          <stringProp name="TestPlan.comments">Will use 7845 and Marble Arch</stringProp>
+          <stringProp locationName="HTTPSampler.domain">${host}</stringProp>
+          <stringProp locationName="HTTPSampler.port"></stringProp>
+          <stringProp locationName="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.response_timeout"></stringProp>
+          <stringProp locationName="HTTPSampler.protocol">https</stringProp>
+          <stringProp locationName="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp locationName="HTTPSampler.path">/v1/locations/idOrSite/7845/Marble Arch</stringProp>
+          <stringProp locationName="HTTPSampler.method">GET</stringProp>
+          <boolProp locationName="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp locationName="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp locationName="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <boolProp locationName="HTTPSampler.monitor">false</boolProp>
+          <stringProp locationName="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp locationName="TestPlan.comments">Will use 7845 and Marble Arch</stringProp>
         </HTTPSamplerProxy>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert status 200" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="49586">200</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="49586">200</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">8</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_code</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">8</intProp>
         </ResponseAssertion>
         <hashTree/>
         <XMLAssertion guiclass="XMLAssertionGui" testclass="XMLAssertion" testname="XML Assertion" enabled="true"/>
         <hashTree/>
         <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert body" enabled="true">
-          <collectionProp name="Asserion.test_strings">
-            <stringProp name="1695623680">(?s).*&lt;Site&gt;.*&lt;/Site&gt;.*</stringProp>
+          <collectionProp locationName="Asserion.test_strings">
+            <stringProp locationName="1695623680">(?s).*&lt;Site&gt;.*&lt;/Site&gt;.*</stringProp>
           </collectionProp>
-          <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
-          <boolProp name="Assertion.assume_success">false</boolProp>
-          <intProp name="Assertion.test_type">2</intProp>
+          <stringProp locationName="Assertion.test_field">Assertion.response_data</stringProp>
+          <boolProp locationName="Assertion.assume_success">false</boolProp>
+          <intProp locationName="Assertion.test_type">2</intProp>
         </ResponseAssertion>
         <hashTree/>
         <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -1540,13 +1540,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -1573,13 +1573,13 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="AssertionVisualizer" testclass="ResultCollector" testname="Assertion Results" enabled="true">
-          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <boolProp locationName="ResultCollector.error_logging">false</boolProp>
           <objProp>
-            <name>saveConfig</name>
+            <locationName>saveConfig</locationName>
             <value class="SampleSaveConfiguration">
               <time>true</time>
               <latency>true</latency>
@@ -1606,30 +1606,30 @@ if (elapsed &gt; threshold) {
               <threadCounts>true</threadCounts>
             </value>
           </objProp>
-          <stringProp name="filename"></stringProp>
+          <stringProp locationName="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
         <AuthManager guiclass="AuthPanel" testclass="AuthManager" testname="HTTP Authorization Manager" enabled="true">
-          <collectionProp name="AuthManager.auth_list">
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">http://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+          <collectionProp locationName="AuthManager.auth_list">
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">http://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
-            <elementProp name="" elementType="Authorization">
-              <stringProp name="Authorization.url">https://${host}</stringProp>
-              <stringProp name="Authorization.username">mfs</stringProp>
-              <stringProp name="Authorization.password">demo</stringProp>
-              <stringProp name="Authorization.domain"></stringProp>
-              <stringProp name="Authorization.realm"></stringProp>
+            <elementProp locationName="" elementType="Authorization">
+              <stringProp locationName="Authorization.url">https://${host}</stringProp>
+              <stringProp locationName="Authorization.username">mfs</stringProp>
+              <stringProp locationName="Authorization.password">demo</stringProp>
+              <stringProp locationName="Authorization.domain"></stringProp>
+              <stringProp locationName="Authorization.realm"></stringProp>
             </elementProp>
           </collectionProp>
         </AuthManager>
         <hashTree/>
         <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Duration Assertion" enabled="true">
-          <stringProp name="DurationAssertion.duration">500</stringProp>
+          <stringProp locationName="DurationAssertion.duration">500</stringProp>
         </DurationAssertion>
         <hashTree/>
       </hashTree>
