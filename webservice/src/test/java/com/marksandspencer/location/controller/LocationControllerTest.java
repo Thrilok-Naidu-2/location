@@ -11,7 +11,6 @@ import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.apache.http.HttpStatus;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
@@ -102,14 +101,10 @@ public class LocationControllerTest {
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
 	}
 
-	// need to be added back once we are supporting xml response. right now xml response are not supported
-	@Ignore
 	@Test
-	public void shouldGetLocationByIdForXml() {
-		when(locationService.getLocationById(mockedLocationId)).thenReturn(LocationFactory.getLocation());
-
+	public void shouldGetNotAcceptableForGetLocationByIdForXml() {
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(mockMvcBuilder)
-                .when().get(LOCATION_PATH + getLocationPathId + mockedLocationId).then().statusCode(HttpStatus.SC_OK);
+                .when().get(LOCATION_PATH + getLocationPathId + mockedLocationId).then().statusCode(HttpStatus.SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -137,19 +132,14 @@ public class LocationControllerTest {
 	}
 
 	@Test
-	@Ignore
-	// Remove XML from location
-	public void shouldGetLocationsByLocationIdForXmlResponse() {
-		when(locationService.getLocationById(anyList())).thenReturn(LocationFactory.getLocationsList());
-
+	public void shouldGetNotAcceptableForGetLocationsByLocationIdForXmlResponse() {
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(mockMvcBuilder).contentType(ContentType.JSON)
 				.body("{\"locationId\":[\"1\",\"2\"]"
 						+ "\n}")
 				.when().post(LOCATION_PATH
 				+ urlGetByIds)
-				.then().statusCode(200);
+				.then().statusCode(HttpStatus.SC_NOT_ACCEPTABLE);
 
-		verify(locationService, times(1)).getLocationById(anyList());
 	}
 
 	@Test

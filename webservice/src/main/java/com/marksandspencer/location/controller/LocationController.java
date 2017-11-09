@@ -88,7 +88,7 @@ public class LocationController {
      * @param locationId LocationId of location.
      * @return {@link Location}
      */
-	@RequestMapping(value = "/v1/id/{locationId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/id/{locationId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<Location> getLocationByLocationId(@PathVariable final String locationId) {
 		return new ResponseEntity<>(locationService.getLocationById(locationId), HttpStatus.OK);
 	}
@@ -104,7 +104,7 @@ public class LocationController {
 	 * @param locationIds the location ids.
 	 * @return {@link MessageResponse} containing locations detail for the given location.
 	 */
-	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json"})
+	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json"},  produces = {"application/json"})
 	public ResponseEntity getLocations(@Valid @RequestBody final LocationIds locationIds) {
 		final MessageResponse msg = new MessageResponse();
 
