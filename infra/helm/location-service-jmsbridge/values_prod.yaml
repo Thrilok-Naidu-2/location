@@ -2,7 +2,7 @@ dockerImage: registry.pulp.devops.mnscorp.net/services/location-service-jmsbridg
 blobSinkApp: location-service-jmsbridge-blobsink
 replicas: 0
 ingress:
-  locationName: location-service
+  name: location-service
   domain: prod.services.mnscorp.net
   ssl: false
   access_policy: 'public'

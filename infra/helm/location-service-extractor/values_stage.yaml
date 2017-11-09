@@ -1,7 +1,7 @@
 dockerImage: registry.pulp.devops.mnscorp.net/services/location-service-extractor
 replicas: 0
 ingress:
-  locationName: location-service-stage
+  name: location-service-stage
   domain: dev.platform.mnscorp.net
   ssl: false
   access_policy: 'public'
