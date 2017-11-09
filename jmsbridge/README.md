@@ -2,7 +2,7 @@ steps to connect to mq
 
 1) ssh botman@ext.dev.mq.core.apps.mnscorp.net
 
-2) docker exec -it $(docker ps -aqf "locationName=AZMQGW01") bash
+2) docker exec -it $(docker ps -aqf "name=AZMQGW01") bash
 AZMQGW01 - Queue manager
 
 3) /opt/mqm/bin/dmpmqmsg -m AZMQGW01 -i MS_AZ.ARTICLE_DISTR_CDF_I0016.BACKOUT  -o MS_AZ.FLUME_TEST.ERQ -r#1
@@ -20,7 +20,7 @@ a) go to deployment.yaml in helm folder
 
 b) you can see the below line in deployment yaml
   env:
-    - locationName: JAVA_OPTS
+    - name: JAVA_OPTS
     value: -Dspring.profiles.active={{ .Values.profile }} -Dmq.queue=MS_AZ.SITE_CDF_I0005.ERQ -Dkafka.bootstrap-server=kafka-staging-server.uksouth.cloudapp.azure.com:9092 -Dkafka.topic=TESTI006 -Xmx{{ .Values.jvm }} -Xms{{ .Values.jvm }}
 
 change the environment variables in the above line

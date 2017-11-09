@@ -2,7 +2,7 @@
     <statusListener class="ch.qos.logback.core.status.OnConsoleStatusListener"/>
 
     <!-- These logstash encoders transform the output into JSON -->
-    <appender locationName="logstashAccessConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+    <appender name="logstashAccessConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
         <encoder class="net.logstash.logback.encoder.LogstashAccessEncoder">
             <timeZone>UTC</timeZone>
             <fieldNames>
