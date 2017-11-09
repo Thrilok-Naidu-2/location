@@ -243,7 +243,7 @@ public class I005Parser {
 
 	private void validateSiteIdsExists(final SiteCdf.Site site) {
 
-		if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null) {
+		if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
 			throw new IllegalArgumentException(
 					"One or more mandatory parameters is missing in I005 Message. "
 							+ "intlLocNo1 is " + site.getIntlLocNo1()
