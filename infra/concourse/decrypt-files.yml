@@ -2,10 +2,10 @@
 platform: linux
 
 inputs:
-  - locationName: git-repo
+  - name: git-repo
 
 outputs:
-  - locationName: git-repo-prepared
+  - name: git-repo-prepared
 
 params:
   GPG_PRIVATE_KEY:

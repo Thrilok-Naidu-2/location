@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<ProxyEndpoint locationName="default">
+<ProxyEndpoint name="default">
     <Description/>
-    <PreFlow locationName="PreFlow">
+    <PreFlow name="PreFlow">
         <Request>
             <Step>
                 <Name>AssignMessage_SetCacheTTL</Name>
@@ -44,7 +44,7 @@
     </PreFlow>
     <Flows>
     </Flows>
-    <PostFlow locationName="PostFlow">
+    <PostFlow name="PostFlow">
         <Response>
             <Step>
                 <Name>JavaScript_SetQuotaHeaders</Name>
@@ -63,22 +63,22 @@
     </HTTPProxyConnection>
     <FaultRules>
         <!-- Handle Verify API Key Errors -->
-        <FaultRule locationName="InvalidAPIKey">
+        <FaultRule name="InvalidAPIKey">
             <Condition>
-                fault.locationName = "InvalidApiKey" or \
-                fault.locationName = "ApiKeyNotAproved" or \
-                fault.locationName = "InvalidApiKeyForGivenResource" or \
-                fault.locationName = "invalid_client-app_not_approved" or \
-                fault.locationName = "DeveloperStatusNotActive" or \
-                fault.locationName = "CompanyStatusNotActive"
+                fault.name = "InvalidApiKey" or \
+                fault.name = "ApiKeyNotAproved" or \
+                fault.name = "InvalidApiKeyForGivenResource" or \
+                fault.name = "invalid_client-app_not_approved" or \
+                fault.name = "DeveloperStatusNotActive" or \
+                fault.name = "CompanyStatusNotActive"
             </Condition>
             <Step>
                 <Name>AssignMessage_FaultInvalidAPIKey</Name>
             </Step>
         </FaultRule>
-        <FaultRule locationName="MissingAPIKey">
+        <FaultRule name="MissingAPIKey">
             <Condition>
-                fault.locationName = "FailedToResolveAPIKey"
+                fault.name = "FailedToResolveAPIKey"
             </Condition>
             <Step>
                 <Name>AssignMessage_FaultMissingAPIKey</Name>
@@ -86,87 +86,87 @@
         </FaultRule>
 
         <!-- Handle Quota Errors -->
-        <FaultRule locationName="QuotaConfigurationError">
+        <FaultRule name="QuotaConfigurationError">
             <Condition>
-                fault.locationName = "InvalidMessageWeight" or \
-                fault.locationName = "ErrorLoadingProperties" or \
-                fault.locationName = "FailedToResolveQuotaIntervalReference" or \
-                fault.locationName = "InvalidQuotaInterval" or \
-                fault.locationName = "FailedToResolveQuotaIntervalTimeUnitReference" or \
-                fault.locationName = "InvalidQuotaTimeUnit" or \
-                fault.locationName = "InvalidTimeUnitForDistributedQuota" or \
-                fault.locationName = "InvalidSynchronizeIntervalForAsyncConfiguration" or \
-                fault.locationName = "InvalidSynchronizeMessageCountForAsyncConfiguration" or \
-                fault.locationName = "InvalidAsynchronizeConfigurationForSynchronousQuota" or \
-                fault.locationName = "InvalidQuotaType" or \
-                fault.locationName = "InvalidStartTime" or \
-                fault.locationName = "StartTimeNotSupported"
+                fault.name = "InvalidMessageWeight" or \
+                fault.name = "ErrorLoadingProperties" or \
+                fault.name = "FailedToResolveQuotaIntervalReference" or \
+                fault.name = "InvalidQuotaInterval" or \
+                fault.name = "FailedToResolveQuotaIntervalTimeUnitReference" or \
+                fault.name = "InvalidQuotaTimeUnit" or \
+                fault.name = "InvalidTimeUnitForDistributedQuota" or \
+                fault.name = "InvalidSynchronizeIntervalForAsyncConfiguration" or \
+                fault.name = "InvalidSynchronizeMessageCountForAsyncConfiguration" or \
+                fault.name = "InvalidAsynchronizeConfigurationForSynchronousQuota" or \
+                fault.name = "InvalidQuotaType" or \
+                fault.name = "InvalidStartTime" or \
+                fault.name = "StartTimeNotSupported"
             </Condition>
             <Step>
                 <Name>AssignMessage_FaultQuotaConfigurationError</Name>
             </Step>
         </FaultRule>
-        <FaultRule locationName="QuotaLimitReached">
+        <FaultRule name="QuotaLimitReached">
             <Condition>
-                fault.locationName = "QuotaViolation"
+                fault.name = "QuotaViolation"
             </Condition>
             <Step>
                 <Name>AssignMessage_FaultQuotaLimitReached</Name>
             </Step>
         </FaultRule>
         <!-- Handle LookupCache Errors -->
-        <FaultRule locationName="CacheConfigurationError">
+        <FaultRule name="CacheConfigurationError">
             <Condition>
-                fault.locationName = "CacheNotFound" or \
-                fault.locationName = "EntryCannotBeCached" or \
-                fault.locationName = "CannotDeleteStepDefinition" or \
-                fault.locationName = "InvalidTimeout"
+                fault.name = "CacheNotFound" or \
+                fault.name = "EntryCannotBeCached" or \
+                fault.name = "CannotDeleteStepDefinition" or \
+                fault.name = "InvalidTimeout"
             </Condition>
             <Step>
                 <Name>AssignMessage_FaultCacheConfigurationError</Name>
             </Step>
         </FaultRule>
         <!-- Handle KeyValueMapOperations Errors -->
-        <FaultRule locationName="KeyValueOperationFailed">
+        <FaultRule name="KeyValueOperationFailed">
             <Condition>
-                fault.locationName = "SetVariableFailed" or \
-                fault.locationName = "RemoveVariableFailed"
+                fault.name = "SetVariableFailed" or \
+                fault.name = "RemoveVariableFailed"
             </Condition>
             <Step>
                 <Name>AssignMessage_FaultKeyValueOperationFailed</Name>
             </Step>
         </FaultRule>
-        <FaultRule locationName="KeyValueUnavailable">
+        <FaultRule name="KeyValueUnavailable">
             <Condition>
-                fault.locationName = "KeyIsMissing" or \
-                fault.locationName = "ValueIsMissing"
+                fault.name = "KeyIsMissing" or \
+                fault.name = "ValueIsMissing"
             </Condition>
             <Step>
                 <Name>AssignMessage_FaultKeyValueUnavailable</Name>
             </Step>
         </FaultRule>
-        <FaultRule locationName="KeyValueConfigurationError">
+        <FaultRule name="KeyValueConfigurationError">
             <Condition>
-                fault.locationName = "InvalidIndex"
+                fault.name = "InvalidIndex"
             </Condition>
             <Step>
                 <Name>AssignMessage_FaultKeyValueConfigurationError</Name>
             </Step>
         </FaultRule>
         <!-- Handle JavaScript Errors -->
-        <FaultRule locationName="JavaScriptPolicyError">
+        <FaultRule name="JavaScriptPolicyError">
             <Condition>
-                fault.locationName = "ScriptExecutionFailed" or \
-                fault.locationName = "ScriptCompilationFailed" or \
-                fault.locationName = "NoResourceForURL" or \
-                fault.locationName = "WrongResourceType"
+                fault.name = "ScriptExecutionFailed" or \
+                fault.name = "ScriptCompilationFailed" or \
+                fault.name = "NoResourceForURL" or \
+                fault.name = "WrongResourceType"
             </Condition>
             <Step>
                 <Name>AssignMessage_FaultJavaScriptPolicyError</Name>
             </Step>
         </FaultRule>
     </FaultRules>
-    <DefaultFaultRule locationName="FaultHandler">
+    <DefaultFaultRule name="FaultHandler">
         <Step>
             <Name>AssignMessage_ResponseLengthToLog</Name>
         </Step>
@@ -178,11 +178,11 @@
         </Step>
         <AlwaysEnforce>true</AlwaysEnforce>
     </DefaultFaultRule>
-    <RouteRule locationName="mock">
+    <RouteRule name="mock">
         <Condition>(proxy.pathsuffix MatchesPath "/mock/*") or (proxy.pathsuffix MatchesPath "/mock")</Condition>
         <TargetEndpoint>node</TargetEndpoint>
     </RouteRule>
-    <RouteRule locationName="default">
+    <RouteRule name="default">
         <TargetEndpoint>default</TargetEndpoint>
     </RouteRule>
 

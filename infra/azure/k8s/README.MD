@@ -38,13 +38,13 @@ deploycluster.sh -u steven.gonsalvez@mnscorp.net -p <azure_password> -i <subscri
 [connect to k8s cluster in azure ](https://docs.microsoft.com/en-gb/azure/container-service/container-service-connect)
 
 
-#### to get the locationName of the cluster
+#### to get the name of the cluster
 
 ```bash
 
-rgName="mf_srv_cls_rg"; clsName=`az acs list | python -c "import sys, json; print json.load(sys.stdin)[0]['locationName']"`; az acs kubernetes get-credentials --resource-group=$rgName --locationName=$clsName
+rgName="mf_srv_cls_rg"; clsName=`az acs list | python -c "import sys, json; print json.load(sys.stdin)[0]['name']"`; az acs kubernetes get-credentials --resource-group=$rgName --name=$clsName
 
-az acs kubernetes get-credentials --resource-group="mf_srv_cls_rg" --locationName="containerservice-mf_srv_cls_rg"
+az acs kubernetes get-credentials --resource-group="mf_srv_cls_rg" --name="containerservice-mf_srv_cls_rg"
 
 
 ```

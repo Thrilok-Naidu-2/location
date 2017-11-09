@@ -19,7 +19,7 @@ git push origin master:version-flume
 ### setting the concourse context
 
 ```bash
-fly --target dachs login --team-locationName mainframe-services --concourse-url https://ci.dachs.dog
+fly --target dachs login --team-name mainframe-services --concourse-url https://ci.dachs.dog
 fly --target dachs sync
 ```
 
@@ -67,9 +67,9 @@ fly -t tutuorial watch --job location-service/check --build 1
 
 ```bash
 
-fly -t dachs login --team-locationName mainframe-services --concourse-url https://ci.dachs.dog
+fly -t dachs login --team-name mainframe-services --concourse-url https://ci.dachs.dog
 
-fly --target dachs login --team-locationName mainframe-services --concourse-url https://ci.dachs.dog/auth/github?team_name=mainframe-services&fly_local_port=54828
+fly --target dachs login --team-name mainframe-services --concourse-url https://ci.dachs.dog/auth/github?team_name=mainframe-services&fly_local_port=54828
 
 ```
 

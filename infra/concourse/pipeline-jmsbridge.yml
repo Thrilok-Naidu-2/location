@@ -1,12 +1,12 @@
 resource_types:
 
-  - locationName: slack-notification
+  - name: slack-notification
     type: docker-image
     source:
       repository: cfcommunity/slack-notification-resource
       tag: 'v1.0.1'
 
-  - locationName: teams-notification
+  - name: teams-notification
     type: docker-image
     source:
       repository: navicore/teams-notification-resource
@@ -14,7 +14,7 @@ resource_types:
 
 resources:
 
-  - locationName: docker-java-builder
+  - name: docker-java-builder
     type: docker-image
     source:
       repository: >-
@@ -23,7 +23,7 @@ resources:
       password: {{DOCKER_REGISTRY_PASSWORD}}
       tag: 1.0.37
 
-  - locationName: git-repo
+  - name: git-repo
     type: git
     source: &spring-repo-source # apply a YAML anchor so we can refer to this in the cache resource
       uri: {{GIT_REPO}}
@@ -33,17 +33,17 @@ resources:
         - jmsbridge/**
         - pr.md
 
-  - locationName: slack-pipeline-alert
+  - name: slack-pipeline-alert
     type: slack-notification
     source:
       url: {{SLACK_HOOK_PIPELINE}}
 
-  - locationName: teams-alert
+  - name: teams-alert
     type: teams-notification
     source:
       url: {{TEAMS_HOOK}}
 
-  - locationName: version
+  - name: version
     type: semver
     source:
       driver: git
@@ -54,7 +54,7 @@ resources:
       initial_version: 1.0.0
       private_key: {{GIT_PRIVATE_KEY}}
 
-  - locationName: docker-image
+  - name: docker-image
     type: docker-image
     source:
       repository: >-
@@ -65,7 +65,7 @@ resources:
 jobs:
 
 ## Job to Run Integration test post the merge
-  - locationName: build-and-push-docker-image
+  - name: build-and-push-docker-image
     plan:
       - get: git-repo
         trigger: true
@@ -90,7 +90,7 @@ jobs:
               text: building image failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
 # Deploy to Kube Cluster
-  - locationName: deploy-to-kube-dev
+  - name: deploy-to-kube-dev
     plan:
       - get: git-repo
         passed: [build-and-push-docker-image]
@@ -114,8 +114,8 @@ jobs:
               username: {{DOCKER_REGISTRY_USERNAME}}
               password: {{DOCKER_REGISTRY_PASSWORD}}
           inputs:
-            - locationName: git-repo-prepared
-            - locationName: version
+            - name: git-repo-prepared
+            - name: version
           run:
             path: bash
             args:
@@ -140,7 +140,7 @@ jobs:
               title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
               text: Deployment to the Kubernetes DEV Cluster Failed - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
-  - locationName: deploy-to-kube-stage
+  - name: deploy-to-kube-stage
     plan:
       - get: git-repo
         passed: [deploy-to-kube-dev]
@@ -164,8 +164,8 @@ jobs:
               username: {{DOCKER_REGISTRY_USERNAME}}
               password: {{DOCKER_REGISTRY_PASSWORD}}
           inputs:
-            - locationName: git-repo-prepared
-            - locationName: version
+            - name: git-repo-prepared
+            - name: version
           run:
             path: bash
             args:
