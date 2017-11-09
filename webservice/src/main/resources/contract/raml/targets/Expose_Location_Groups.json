@@ -47,12 +47,12 @@
 					"description": "name of above group",
 					"type": "string",
 					"enum": [
-						"Finance Division",
+						"FinanceDivision",
 						"Division",
 						"Area",
-						"Store Class",
-						"Shape of Chain",
-						"Promotion Ends"
+						"StoreClass",
+						"ShapeOfChain",
+						"PromotionEnds"
 					]
 				},
 				"groups": {
