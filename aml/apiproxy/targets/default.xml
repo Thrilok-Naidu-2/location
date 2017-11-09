@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<TargetEndpoint locationName="default">
+<TargetEndpoint name="default">
     <Description/>
-    <PreFlow locationName="PreFlow">
+    <PreFlow name="PreFlow">
         <Request>
         </Request>
         <Response/>
     </PreFlow>
     <Flows/>
-    <PostFlow locationName="PostFlow">
+    <PostFlow name="PostFlow">
         <Request/>
         <Response/>
     </PostFlow>
