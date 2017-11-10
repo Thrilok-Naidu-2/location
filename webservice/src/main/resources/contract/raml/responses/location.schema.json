@@ -196,7 +196,7 @@
   },
   "required": [
     "locationId",
-    "locationDescription",
+    "locationName",
     "address",
     "locationProfile",
     "locationCategory",
