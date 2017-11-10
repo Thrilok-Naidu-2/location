@@ -4,13 +4,13 @@
       "content": [
         {
           "locationId": "1234",
-          "name": "Marble Arch",
-          "description": "Store"
+          "locationName": "Marble Arch",
+          "locationDescription": "Store"
         },
         {
           "locationId": "7845",
-          "name": "Bradford NDC",
-          "description": "Depot"
+          "locationName": "Bradford NDC",
+          "locationDescription": "Depot"
         }
       ],
       "totalElements": 2,
