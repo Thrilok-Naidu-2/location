@@ -102,7 +102,7 @@ public class I005Parser {
 					DateParserUtils.formatDate(site.getLayout().getBlockToDate()));
 			return locationStatus;
 		}
-		return null;
+		return locationStatus;
 	}
 
 	private String retrieveLocationName(final SiteCdf.Site site) {
