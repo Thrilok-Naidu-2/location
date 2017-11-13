@@ -8,3 +8,4 @@
 - trigger to run cleanly through pipeline      
 - wrong units for memory
 - deployment trigger  
+- trigger to try test reports
