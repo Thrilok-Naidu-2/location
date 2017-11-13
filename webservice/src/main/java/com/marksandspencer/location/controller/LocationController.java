@@ -32,7 +32,7 @@ import java.io.IOException;
 import java.net.URL;
 
 @RestController
-@RequestMapping(value = "/api/locations", produces = {"application/json", "application/xml"})
+@RequestMapping(value = "/api/locations", produces = {"application/json"})
 public class LocationController {
 
 	private final LocationService locationService;
@@ -59,7 +59,7 @@ public class LocationController {
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = {"application/json"})
+	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET,  produces = {"application/json"})
 	public ResponseEntity<LocationListingListWrapper> getAllLocations(final Pageable pageable) {
         return new ResponseEntity<>(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.getLocationListing(pageable)), HttpStatus.OK);
 	}
@@ -131,7 +131,7 @@ public class LocationController {
 	 * @return {@link MessageResponse} containing locations detail for the given location.
 	 */
 
-	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/details", method = RequestMethod.GET, produces = {"application/json"})
 	public ResponseEntity getSapCodeLocation(@RequestParam(value = "sapSiteCode", required = true) final String sapSiteCode) {
 	    if (sapSiteCode.length() == 4) {
             return new ResponseEntity<>(locationService.getLocationBySapSiteCode(sapSiteCode), HttpStatus.OK);
@@ -148,7 +148,7 @@ public class LocationController {
 	 * @param sapSiteCodes the sapSiteCode ids.
 	 * @return {@link MessageResponse} containing locations detail for the given location.
 	 */
-	@RequestMapping(value = "/v1/details/sapSiteCode", method = RequestMethod.POST , consumes = {"application/json"})
+	@RequestMapping(value = "/v1/details/sapSiteCode", method = RequestMethod.POST , consumes = {"application/json"},  produces = {"application/json"})
 	public ResponseEntity getSapCodeLocations(@Valid @RequestBody final SapSiteCodes sapSiteCodes) {
 		final MessageResponse msg = new MessageResponse();
 
