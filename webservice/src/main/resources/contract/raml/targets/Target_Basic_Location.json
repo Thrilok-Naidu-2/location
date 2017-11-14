@@ -46,7 +46,8 @@
 						"Office1",
 						"Office2",
 						"RegionalOffice",
-						"HeadOffice"
+						"HeadOffice",
+				"NotDefined"
 					],
 					"default": "Office1"
 				}
@@ -72,7 +73,8 @@
 						"Office1",
 						"Office2",
 						"RegionalOffice",
-						"HeadOffice"
+						"HeadOffice",
+				"NotDefined"
 					],
 					"default": "Office1"
 				}
@@ -129,7 +131,8 @@
 				"Dummy_Stores_M_S",
 				"Do_Not_Use",
 				"Partner_DC",
-				"FSV_Locations"
+				"FSV_Locations",
+				"NotDefined"
 			]
 		},
 		"category": {
@@ -137,7 +140,8 @@
 			"type": "string",
 			"enum": [
 				"Store",
-				"Distribution_Center"
+				"Distribution_Center",
+				"NotDefined"
 			]
 		},
 		"currency": {
@@ -199,7 +203,8 @@
 						"Open_for_Delivery",
 						"Stock_Management_Application_ Live",
 						"Temporary_Closure",
-						"Site_Closing"
+						"Site_Closing",
+				"NotDefined"
 					]
 				},
 				"blockFromDate": {
