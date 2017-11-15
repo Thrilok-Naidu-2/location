@@ -147,11 +147,11 @@ public class I005ParserTest {
     }
 
     @Test
-    public void testParserShouldNotSaveLocationWhenMandatoryParameterIntlLocNo1IsMissing() {
+    public void testParserShouldNotSaveLocationWhenMandatoryParameterIsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).setIntlLocNo1(null);
         List<Location> locationList = parser.parse(siteCdf);
-        assertEquals("Location should not be added when payload is null" , 0 , locationList.size());
+        assertEquals("Location should not be added when mandatory parameter is missing" , 0 , locationList.size());
     }
 
 
