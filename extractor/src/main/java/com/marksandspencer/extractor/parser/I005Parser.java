@@ -42,34 +42,35 @@ public class I005Parser {
 
 		if (siteCdf.getPayload() != null && siteCdf.getPayload().getSite() != null) {
 			for (SiteCdf.Site site : siteCdf.getPayload().getSite()) {
-				isSiteValid(site);
-				final Location location = new Location();
+				if (isValidSite(site) ) {
+					final Location location = new Location();
 
-				location.setLocationId(retrieveLocationId(site));
-				location.setSapSiteCode(StringUtils.right(site.getIntLocNo2(), 4));
-				final LocalDate closingDate = DateParserUtils.formatDate(site.getClosingDate());
-				final LocalDate openingDate = DateParserUtils.formatDate(site.getOpeningDate());
-				location.setLocationClosingDate(closingDate);
-				location.setLocationOpeningDate(openingDate);
-				location.setLocationName(retrieveLocationName(site));
-				location.setLocationDescription(retrieveLocationDesc(site));
-				location.setLatitude(LatitudeUtils.format(site.getSiteLatitude()));
-				location.setLongitude(LongitudeUtils.format(site.getSiteLongitude()));
+					location.setLocationId(retrieveLocationId(site));
+					location.setSapSiteCode(StringUtils.right(site.getIntLocNo2(), 4));
+					final LocalDate closingDate = DateParserUtils.formatDate(site.getClosingDate());
+					final LocalDate openingDate = DateParserUtils.formatDate(site.getOpeningDate());
+					location.setLocationClosingDate(closingDate);
+					location.setLocationOpeningDate(openingDate);
+					location.setLocationName(retrieveLocationName(site));
+					location.setLocationDescription(retrieveLocationDesc(site));
+					location.setLatitude(LatitudeUtils.format(site.getSiteLatitude()));
+					location.setLongitude(LongitudeUtils.format(site.getSiteLongitude()));
 
-				location.setLocationCategory(retrieveCategory(site));
+					location.setLocationCategory(retrieveCategory(site));
 
-				location.setTelephone(retrieveTelephone(site));
+					location.setTelephone(retrieveTelephone(site));
 
-				location.setEmail(retrieveEmail(site));
-				location.setAddress(retrieveAddress(site));
-				location.setLocationProfile(retrieveProfile(site));
-				location.setLocationStatus(retrieveLocationStatus(site));
-				location.setCurrencyCode(
-						site.getPos() != null && site.getPos().getPosCurrency() != null
-								? site.getPos().getPosCurrency() : null);
-				location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
-				location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
-				locationList.add(location);
+					location.setEmail(retrieveEmail(site));
+					location.setAddress(retrieveAddress(site));
+					location.setLocationProfile(retrieveProfile(site));
+					location.setLocationStatus(retrieveLocationStatus(site));
+					location.setCurrencyCode(
+							site.getPos() != null && site.getPos().getPosCurrency() != null
+									? site.getPos().getPosCurrency() : null);
+					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
+					location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
+					locationList.add(location);
+				}
 			}
 		}
 		return locationList;
@@ -241,7 +242,7 @@ public class I005Parser {
 		}
 	}
 
-	private boolean isSiteValid(final SiteCdf.Site site) {
+	private boolean isValidSite(final SiteCdf.Site site) {
 
 		if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
 			logger.error(

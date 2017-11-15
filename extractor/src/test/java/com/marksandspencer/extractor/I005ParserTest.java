@@ -146,33 +146,14 @@ public class I005ParserTest {
         parser.parse(siteCdf);
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void testParserShouldThrowExceptionWhenMandatoryParameterIntlLocNo1IsMissing() {
+    @Test
+    public void testParserShouldNotSaveLocationWhenMandatoryParameterIntlLocNo1IsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).setIntlLocNo1(null);
-        parser.parse(siteCdf);
+        List<Location> locationList = parser.parse(siteCdf);
+        assertEquals("Location should not be added when payload is null" , 0 , locationList.size());
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void testParserShouldThrowExceptionWhenMandatoryParameterIntlLocNo1IsAllZero() {
-        final SiteCdf siteCdf = buildMockedSiteCdf();
-        siteCdf.getPayload().getSite().get(0).setIntlLocNo1("00000000");
-        parser.parse(siteCdf);
-    }
-
-    @Test(expected = IllegalArgumentException.class)
-    public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNo2IsMissing() {
-        final SiteCdf siteCdf = buildMockedSiteCdf();
-        siteCdf.getPayload().getSite().get(0).setIntLocNo2(null);
-        parser.parse(siteCdf);
-    }
-
-    @Test(expected = IllegalArgumentException.class)
-    public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNoIndIsMissing() {
-        final SiteCdf siteCdf = buildMockedSiteCdf();
-        siteCdf.getPayload().getSite().get(0).setIntLocNoInd(null);
-        parser.parse(siteCdf);
-    }
 
     private SiteCdf buildMockedSiteCdf() {
         final SiteCdf siteCdf = new SiteCdf();
