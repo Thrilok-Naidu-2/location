@@ -15,7 +15,7 @@
 			"items": {
 				"type": "object",
 				"properties": {
-					"deliveries": {
+					"tradingHours": {
 						"description": "based on I0005/Site/GoodsReceipt",
 						"type": "object",
 						"properties": {
