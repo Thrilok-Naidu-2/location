@@ -42,34 +42,35 @@ public class I005Parser {
 
 		if (siteCdf.getPayload() != null && siteCdf.getPayload().getSite() != null) {
 			for (SiteCdf.Site site : siteCdf.getPayload().getSite()) {
-				validateSiteIdsExists(site);
-				final Location location = new Location();
+				if (isValidSite(site) ) {
+					final Location location = new Location();
 
-				location.setLocationId(retrieveLocationId(site));
-				location.setSapSiteCode(StringUtils.right(site.getIntLocNo2(), 4));
-				final LocalDate closingDate = DateParserUtils.formatDate(site.getClosingDate());
-				final LocalDate openingDate = DateParserUtils.formatDate(site.getOpeningDate());
-				location.setLocationClosingDate(closingDate);
-				location.setLocationOpeningDate(openingDate);
-				location.setLocationName(retrieveLocationName(site));
-				location.setLocationDescription(retrieveLocationDesc(site));
-				location.setLatitude(LatitudeUtils.format(site.getSiteLatitude()));
-				location.setLongitude(LongitudeUtils.format(site.getSiteLongitude()));
+					location.setLocationId(retrieveLocationId(site));
+					location.setSapSiteCode(StringUtils.right(site.getIntLocNo2(), 4));
+					final LocalDate closingDate = DateParserUtils.formatDate(site.getClosingDate());
+					final LocalDate openingDate = DateParserUtils.formatDate(site.getOpeningDate());
+					location.setLocationClosingDate(closingDate);
+					location.setLocationOpeningDate(openingDate);
+					location.setLocationName(retrieveLocationName(site));
+					location.setLocationDescription(retrieveLocationDesc(site));
+					location.setLatitude(LatitudeUtils.format(site.getSiteLatitude()));
+					location.setLongitude(LongitudeUtils.format(site.getSiteLongitude()));
 
-				location.setLocationCategory(retrieveCategory(site));
+					location.setLocationCategory(retrieveCategory(site));
 
-				location.setTelephone(retrieveTelephone(site));
+					location.setTelephone(retrieveTelephone(site));
 
-				location.setEmail(retrieveEmail(site));
-				location.setAddress(retrieveAddress(site));
-				location.setLocationProfile(retrieveProfile(site));
-				location.setLocationStatus(retrieveLocationStatus(site));
-				location.setCurrencyCode(
-						site.getPos() != null && site.getPos().getPosCurrency() != null
-								? site.getPos().getPosCurrency() : null);
-				location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
-				location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
-				locationList.add(location);
+					location.setEmail(retrieveEmail(site));
+					location.setAddress(retrieveAddress(site));
+					location.setLocationProfile(retrieveProfile(site));
+					location.setLocationStatus(retrieveLocationStatus(site));
+					location.setCurrencyCode(
+							site.getPos() != null && site.getPos().getPosCurrency() != null
+									? site.getPos().getPosCurrency() : null);
+					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
+					location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
+					locationList.add(location);
+				}
 			}
 		}
 		return locationList;
@@ -125,7 +126,7 @@ public class I005Parser {
 
 	private Telephone retrieveTelephone(final SiteCdf.Site site) {
 		if (isContactsWithTelephoneNumber(site)) {
-			Telephone telephone = new Telephone();
+			final Telephone telephone = new Telephone();
 			telephone.setPhoneNumber(site.getContacts().getTelephoneNo());
 			// For now we default this phone type
 			telephone.setPhoneType(ContactLocationType.OFFICE_PHONE_1.toString());
@@ -168,7 +169,7 @@ public class I005Parser {
 
 	private Location.Email retrieveEmail(final SiteCdf.Site site) {
 		if (site.getContacts() != null && site.getContacts().getEmailId() != null) {
-			Location.Email email = new Location.Email();
+			final Location.Email email = new Location.Email();
 			email.setEmailAddress(site.getContacts().getEmailId());
 			// For now we are defaulting this type
 			email.setEmailType(ContactLocationType.OFFICE_PHONE_1);
@@ -201,7 +202,7 @@ public class I005Parser {
 
 	private String retrieveLegacyShortDesc(final SiteCdf.Site site) {
 		if (site.getCustomer() != null) {
-			SiteCdf.Site.Customer customer = site.getCustomer().stream().filter(this::isNotNullCustomer).filter(this::isCustomerWithLastNameToStore).findFirst().orElse(null);
+			final SiteCdf.Site.Customer customer = site.getCustomer().stream().filter(this::isNotNullCustomer).filter(this::isCustomerWithLastNameToStore).findFirst().orElse(null);
 			if (customer != null) {
 				if (isValidLegacyShortDescLength(customer.getLastName())) {
 					return customer.getLastName();
@@ -241,14 +242,16 @@ public class I005Parser {
 		}
 	}
 
-	private void validateSiteIdsExists(final SiteCdf.Site site) {
+	private boolean isValidSite(final SiteCdf.Site site) {
 
 		if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
-			throw new IllegalArgumentException(
-					"One or more mandatory parameters is missing in I005 Message. "
-							+ "intlLocNo1 is " + site.getIntlLocNo1()
-							+ "intlLocNo2 is " + site.getIntLocNo2()
-							+ "intLocNoInd is " + site.getIntLocNoInd());
+			logger.error(
+					"One or more mandatory parameters is missing/invalid in I005 Message. "
+							+ " intlLocNo1 is " + site.getIntlLocNo1()
+							+ " intlLocNo2 is " + site.getIntLocNo2()
+							+ " intLocNoInd is " + site.getIntLocNoInd());
+			return false;
 		}
+		return true;
 	}
 }

@@ -146,33 +146,24 @@ public class I005ParserTest {
         parser.parse(siteCdf);
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void testParserShouldThrowExceptionWhenMandatoryParameterIntlLocNo1IsMissing() {
+    @Test
+    public void testParserShouldNotSaveLocationWhenMandatoryParameterIsMissing() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).setIntlLocNo1(null);
-        parser.parse(siteCdf);
+        List<Location> locationList = parser.parse(siteCdf);
+        assertEquals("Location should not be added when mandatory parameter is missing" , 0 , locationList.size());
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void testParserShouldThrowExceptionWhenMandatoryParameterIntlLocNo1IsAllZero() {
+    @Test
+    public void testParserShouldNotSaveLocationWhenSiteNumberIsInvalid() {
         final SiteCdf siteCdf = buildMockedSiteCdf();
-        siteCdf.getPayload().getSite().get(0).setIntlLocNo1("00000000");
-        parser.parse(siteCdf);
+        siteCdf.getPayload().getSite().get(0).setIntlLocNo1("0000000");
+        siteCdf.getPayload().getSite().get(0).setIntLocNo2("00000");
+        siteCdf.getPayload().getSite().get(0).setIntLocNoInd("0");
+        List<Location> locationList = parser.parse(siteCdf);
+        assertEquals("Location should not be added when site number is invalid" , 0 , locationList.size());
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNo2IsMissing() {
-        final SiteCdf siteCdf = buildMockedSiteCdf();
-        siteCdf.getPayload().getSite().get(0).setIntLocNo2(null);
-        parser.parse(siteCdf);
-    }
-
-    @Test(expected = IllegalArgumentException.class)
-    public void testParserShouldThrowExceptionWhenMandatoryParameterIntLocNoIndIsMissing() {
-        final SiteCdf siteCdf = buildMockedSiteCdf();
-        siteCdf.getPayload().getSite().get(0).setIntLocNoInd(null);
-        parser.parse(siteCdf);
-    }
 
     private SiteCdf buildMockedSiteCdf() {
         final SiteCdf siteCdf = new SiteCdf();
