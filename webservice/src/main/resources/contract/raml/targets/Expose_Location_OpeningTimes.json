@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Basic view of the Location opening times. This is caculated from the standard opening times and any exceptions applied",
+	"description": "Basic view of the Location opening times TradingHours, Cafe, Food Hall etc. This is caculated from the standard opening times and any exceptions applied",
 	"type": "object",
 	"properties": {
 		"locationId": {
@@ -9,301 +9,295 @@
 			"minLength": 13,
 			"maxLength": 13
 		},
-		"operationalTimes": {
-			"description": "location operationa times by functionality / schedule - e.g. deliveries, opening times, labour schedule",
+		"tradingHours": {
+			"description": "based on I0005/Site/GoodsReceipt",
 			"type": "object",
 			"properties": {
-				"tradingHours": {
-					"description": "based on I0005/Site/GoodsReceipt",
+				"base": {
+					"description": "base times - based on I0005/Site/GoodsReceipt/validity",
 					"type": "object",
 					"properties": {
-						"base": {
-							"description": "base times - based on I0005/Site/GoodsReceipt/validity",
+						"sunday": {
 							"type": "object",
 							"properties": {
-								"sunday": {
-									"type": "object",
-									"properties": {
-										"openingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										},
-										"closingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										}
-									},
-									"required": [
-										"openingTime",
-										"closingTime"
-									]
+								"openingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
 								},
-								"monday": {
-									"type": "object",
-									"properties": {
-										"openingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										},
-										"closingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										}
-									},
-									"required": [
-										"openingTime",
-										"closingTime"
-									]
-								},
-								"tuesday": {
-									"type": "object",
-									"properties": {
-										"openingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										},
-										"closingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										}
-									},
-									"required": [
-										"openingTime",
-										"closingTime"
-									]
-								},
-								"wednesday": {
-									"type": "object",
-									"properties": {
-										"openingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										},
-										"closingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										}
-									},
-									"required": [
-										"openingTime",
-										"closingTime"
-									]
-								},
-								"thursday": {
-									"type": "object",
-									"properties": {
-										"openingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										},
-										"closingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										}
-									},
-									"required": [
-										"openingTime",
-										"closingTime"
-									]
-								},
-								"friday": {
-									"type": "object",
-									"properties": {
-										"openingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										},
-										"closingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										}
-									},
-									"required": [
-										"openingTime",
-										"closingTime"
-									]
-								},
-								"saturday": {
-									"type": "object",
-									"properties": {
-										"openingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										},
-										"closingTime": {
-											"type": "string",
-											"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-										}
-									},
-									"required": [
-										"openingTime",
-										"closingTime"
-									]
+								"closingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
 								}
 							},
 							"required": [
-								"sunday",
-								"monday",
-								"tuesday",
-								"wednesday",
-								"thursday",
-								"friday",
-								"saturday"
+								"openingTime",
+								"closingTime"
 							]
 						},
-						"exceptions": {
-							"description": "exception times - based on I0005/Site/TradingHoursException",
-							"type": "array",
-							"items": {
+						"monday": {
+							"type": "object",
+							"properties": {
+								"openingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"closingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"openingTime",
+								"closingTime"
+							]
+						},
+						"tuesday": {
+							"type": "object",
+							"properties": {
+								"openingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"closingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"openingTime",
+								"closingTime"
+							]
+						},
+						"wednesday": {
+							"type": "object",
+							"properties": {
+								"openingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"closingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"openingTime",
+								"closingTime"
+							]
+						},
+						"thursday": {
+							"type": "object",
+							"properties": {
+								"openingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"closingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"openingTime",
+								"closingTime"
+							]
+						},
+						"friday": {
+							"type": "object",
+							"properties": {
+								"openingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"closingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"openingTime",
+								"closingTime"
+							]
+						},
+						"saturday": {
+							"type": "object",
+							"properties": {
+								"openingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"closingTime": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"openingTime",
+								"closingTime"
+							]
+						}
+					},
+					"required": [
+						"sunday",
+						"monday",
+						"tuesday",
+						"wednesday",
+						"thursday",
+						"friday",
+						"saturday"
+					]
+				},
+				"exceptions": {
+					"description": "exception times - based on I0005/Site/TradingHoursException",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"validFrom": {
+								"type": "string"
+							},
+							"validTo": {
+								"type": "string"
+							},
+							"exception": {
+								"description": "exception times",
 								"type": "object",
 								"properties": {
-									"validFrom": {
-										"type": "string"
-									},
-									"validTo": {
-										"type": "string"
-									},
-									"exception": {
-										"description": "exception times",
+									"sunday": {
 										"type": "object",
 										"properties": {
-											"sunday": {
-												"type": "object",
-												"properties": {
-													"openingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													},
-													"closingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													}
-												},
-												"required": [
-													"openingTime",
-													"closingTime"
-												]
+											"openingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
 											},
-											"monday": {
-												"type": "object",
-												"properties": {
-													"openingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													},
-													"closingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													}
-												},
-												"required": [
-													"openingTime",
-													"closingTime"
-												]
-											},
-											"tuesday": {
-												"type": "object",
-												"properties": {
-													"openingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													},
-													"closingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													}
-												},
-												"required": [
-													"openingTime",
-													"closingTime"
-												]
-											},
-											"wednesday": {
-												"type": "object",
-												"properties": {
-													"openingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													},
-													"closingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													}
-												},
-												"required": [
-													"openingTime",
-													"closingTime"
-												]
-											},
-											"thursday": {
-												"type": "object",
-												"properties": {
-													"openingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													},
-													"closingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													}
-												},
-												"required": [
-													"openingTime",
-													"closingTime"
-												]
-											},
-											"friday": {
-												"type": "object",
-												"properties": {
-													"openingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													},
-													"closingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													}
-												},
-												"required": [
-													"openingTime",
-													"closingTime"
-												]
-											},
-											"saturday": {
-												"type": "object",
-												"properties": {
-													"openingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													},
-													"closingTime": {
-														"type": "string",
-														"pattern": "^[0-2][0-9]:[0-5][0-9]$"
-													}
-												},
-												"required": [
-													"openingTime",
-													"closingTime"
-												]
+											"closingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
 											}
 										},
 										"required": [
-											"sunday",
-											"monday",
-											"tuesday",
-											"wednesday",
-											"thursday",
-											"friday",
-											"saturday"
+											"openingTime",
+											"closingTime"
+										]
+									},
+									"monday": {
+										"type": "object",
+										"properties": {
+											"openingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+											},
+											"closingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+											}
+										},
+										"required": [
+											"openingTime",
+											"closingTime"
+										]
+									},
+									"tuesday": {
+										"type": "object",
+										"properties": {
+											"openingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+											},
+											"closingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+											}
+										},
+										"required": [
+											"openingTime",
+											"closingTime"
+										]
+									},
+									"wednesday": {
+										"type": "object",
+										"properties": {
+											"openingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+											},
+											"closingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+											}
+										},
+										"required": [
+											"openingTime",
+											"closingTime"
+										]
+									},
+									"thursday": {
+										"type": "object",
+										"properties": {
+											"openingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+											},
+											"closingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+											}
+										},
+										"required": [
+											"openingTime",
+											"closingTime"
+										]
+									},
+									"friday": {
+										"type": "object",
+										"properties": {
+											"openingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+											},
+											"closingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+											}
+										},
+										"required": [
+											"openingTime",
+											"closingTime"
+										]
+									},
+									"saturday": {
+										"type": "object",
+										"properties": {
+											"openingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+											},
+											"closingTime": {
+												"type": "string",
+												"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+											}
+										},
+										"required": [
+											"openingTime",
+											"closingTime"
 										]
 									}
 								},
 								"required": [
-									"validFrom",
-									"validTo"
+									"sunday",
+									"monday",
+									"tuesday",
+									"wednesday",
+									"thursday",
+									"friday",
+									"saturday"
 								]
 							}
-						}
+						},
+						"required": [
+							"validFrom",
+							"validTo"
+						]
 					}
 				}
 			}
