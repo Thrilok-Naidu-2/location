@@ -9,6 +9,7 @@ import com.marksandspencer.helper.FileUtils;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +30,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
+@Ignore
 public class LocationUpdateEventAcceptanceTest {
     @Autowired
     private LocationExtractor listener;
@@ -68,6 +70,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
+    @Ignore
     public void processKafkaMessageForNewLocationShouldNotEmitEvents() throws Exception {
         when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(null);
         putMessageOnKafka(topic, locationMessage);
@@ -78,6 +81,7 @@ public class LocationUpdateEventAcceptanceTest {
 
 
     @Test
+    @Ignore
     public void processKafkaMessageForExistingLocationShouldEmitEvents() throws Exception {
         final String messageForLocationUpdate = FileUtils.readFile(updatedLocationFileName);
         when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(getMockedLocation());

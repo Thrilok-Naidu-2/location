@@ -14,8 +14,7 @@ public class WeeklyScheduleException {
 
 	private WeeklySchedule exceptionSchedule;
 
-	public WeeklyScheduleException(final LocalDate validFrom) {
-		this.validFrom = validFrom;
+	public WeeklyScheduleException() {
 	}
 
 	public WeeklyScheduleException(final LocalDate validFrom, final LocalDate validTo, final WeeklySchedule exceptionSchedule) {

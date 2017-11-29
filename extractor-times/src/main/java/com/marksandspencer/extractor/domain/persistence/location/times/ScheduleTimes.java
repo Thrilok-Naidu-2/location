@@ -12,8 +12,7 @@ public class ScheduleTimes {
 
 	private LocalTime closingTime;
 
-	public ScheduleTimes(final LocalTime openingTime) {
-		this.openingTime = openingTime;
+	public ScheduleTimes() {
 	}
 
 	public ScheduleTimes(final LocalTime openingTime, final LocalTime closingTime) {

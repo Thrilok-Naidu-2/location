@@ -27,6 +27,43 @@
                 <BlockFromDate>19880101</BlockFromDate>
                 <BlockToDate>99991231</BlockToDate>
             </Layout>
+            <GoodsReceipt>
+                <Validity>
+                    <Sunday MorningFrom="020000" Noon="000000"/>
+                    <Monday MorningFrom="090000" Noon="193000"/>
+                    <Tuesday MorningFrom="090000" Noon="193000"/>
+                    <Wednesday MorningFrom="090000" Noon="193000"/>
+                    <Thursday MorningFrom="090000" Noon="193000"/>
+                    <Friday MorningFrom="090000" Noon="193000"/>
+                    <Saturday MorningFrom="090000" Noon="193000"/>
+                </Validity>
+            </GoodsReceipt>
+            <TradingHoursException>
+                <ValidFromDate>20171001</ValidFromDate>
+                <ValidToDate>20171001</ValidToDate>
+                <Validity>
+                    <Sunday MorningFrom="000000" Noon="000000"/>
+                    <Monday/>
+                    <Tuesday/>
+                    <Wednesday/>
+                    <Thursday/>
+                    <Friday/>
+                    <Saturday/>
+                </Validity>
+            </TradingHoursException>
+            <TradingHoursException>
+                <ValidFromDate>20171002</ValidFromDate>
+                <ValidToDate>20171002</ValidToDate>
+                <Validity>
+                    <Sunday/>
+                    <Monday MorningFrom="000000" Noon="000000"/>
+                    <Tuesday/>
+                    <Wednesday/>
+                    <Thursday/>
+                    <Friday/>
+                    <Saturday/>
+                </Validity>
+            </TradingHoursException>
         </ns0:Site>
     </ns0:Payload>
 </ns0:MnSDocument>

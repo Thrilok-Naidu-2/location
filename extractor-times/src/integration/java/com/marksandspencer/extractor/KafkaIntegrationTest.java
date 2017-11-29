@@ -2,8 +2,9 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.domain.persistence.location.times.LocationTimes;
 import com.marksandspencer.extractor.kafka.LocationExtractor;
-import com.marksandspencer.extractor.repository.LocationRepository;
+import com.marksandspencer.extractor.repository.LocationTimesRepository;
 import com.marksandspencer.helper.FileUtils;
 import org.junit.After;
 import org.junit.BeforeClass;
@@ -19,7 +20,6 @@ import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.junit4.SpringRunner;
 
-import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -51,8 +51,6 @@ public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_THREE_LOCATIONS_UPDATED = "sample-multiple-locations-updated.xml";
 
-    private static final String FILE_NAME_SINGLE_LOCATION_WITH_DELIVERY_TIME = "sample-location-with-deliverytime.xml";
-
 
     @Value("${kafka.topic}")
     private String topic;
@@ -60,8 +58,8 @@ public class KafkaIntegrationTest {
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
-    @Resource
-    private LocationRepository locationRepository;
+    @Autowired
+    private LocationTimesRepository locationRepository;
 
     @Autowired
     private LocationExtractor locationExtractor;
@@ -90,7 +88,7 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldAddLocationFromKafkaMessage() throws InterruptedException {
+    public void shouldAddLocationTimeFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
 
         assertNumberOfRepositoryUpdates(1);
@@ -136,19 +134,10 @@ public class KafkaIntegrationTest {
         assertNumberOfRepositoryUpdates(2);
     }
 
-    @Test
-    public void shouldSetDeliveryTimes() throws InterruptedException {
-        addMessageFromFile(FILE_NAME_SINGLE_LOCATION_WITH_DELIVERY_TIME);
-
-        assertNumberOfRepositoryUpdates(1);
-
-        //TODO: test that the values are correctly set
-    }
-
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
-        final List<Location> locations = processMessagesIntoLocations();
-        final Set<String> uniqueLocationNames = getUniqueLocationNames(locations);
-        assertThat(uniqueLocationNames.size()).isEqualTo(expectedUpdates);
+        final List<LocationTimes> locationTimes = processMessagesIntoLocationTimes();
+        final Set<String> uniqueOpeningTimes = getUniqueOpeningTimes(locationTimes);
+        assertThat(uniqueOpeningTimes.size()).isEqualTo(expectedUpdates);
     }
 
     private void addMessageFromFile(final String fileName) {
@@ -183,13 +172,13 @@ public class KafkaIntegrationTest {
         return Stream.of(strings).anyMatch(element -> element == null);
     }
 
-    private List<Location> processMessagesIntoLocations() throws InterruptedException {
-        final List<Location> locations = new ArrayList<>();
+    private List<LocationTimes> processMessagesIntoLocationTimes() throws InterruptedException {
+        final List<LocationTimes> locationTimes = new ArrayList<>();
         for (final LocationMessage message : messages) {
             putMessageOnKafka(message.getMessage());
-            locations.addAll(message.getLocationIds().stream().map(locationId -> findByLocationId(locationId)).collect(Collectors.toList()));
+            locationTimes.addAll(message.getLocationIds().stream().map(locationId -> findByLocationId(locationId)).collect(Collectors.toList()));
         }
-        return locations;
+        return locationTimes;
     }
 
     private void putMessageOnKafka(final String message) throws InterruptedException {
@@ -198,12 +187,12 @@ public class KafkaIntegrationTest {
         locationExtractor.resetLatch();
     }
 
-    private Location findByLocationId(final String locationId) {
-        return locationRepository.findByLocationId(locationId);
+    private LocationTimes findByLocationId(final String locationId) {
+        return locationRepository.findOne(locationId);
     }
 
-    private Set<String> getUniqueLocationNames(final List<Location> locations) {
-        return locations.stream().map(location -> location.getLocationName()).collect(Collectors.toSet());
+    private Set<String> getUniqueOpeningTimes(final List<LocationTimes> locationTimess) {
+        return locationTimess.stream().map(location -> location.getTradingHours().getBase().getSunday().getOpeningTime().toString()).collect(Collectors.toSet());
     }
 
     private Set<String> getUniqueLocationIdsFromMessages() {
