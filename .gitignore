@@ -41,6 +41,7 @@ build
 /dataextract/locations.csv
 /dataextract/out/*
 /extractor/out/*
+/extractor-times/out/*
 /stackTest/out/*
 /webservice/out/*
 /infra/k8s/staging-kubeconfig.yaml
