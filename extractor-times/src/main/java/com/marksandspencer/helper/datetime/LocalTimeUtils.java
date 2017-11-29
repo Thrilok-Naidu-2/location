@@ -1,4 +1,4 @@
-package com.marksandspencer.helper.location;
+package com.marksandspencer.helper.datetime;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;

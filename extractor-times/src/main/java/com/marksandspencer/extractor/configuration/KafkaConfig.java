@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
 
-import com.marksandspencer.extractor.kafka.LocationExtractor;
+import com.marksandspencer.extractor.kafka.LocationTimesExtractor;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -51,7 +51,7 @@ public class KafkaConfig {
     }
 
     @Bean
-    public LocationExtractor listener() {
-        return new LocationExtractor();
+    public LocationTimesExtractor listener() {
+        return new LocationTimesExtractor();
     }
 }

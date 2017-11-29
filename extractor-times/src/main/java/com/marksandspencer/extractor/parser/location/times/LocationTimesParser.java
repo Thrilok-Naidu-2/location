@@ -10,8 +10,8 @@ import com.marksandspencer.extractor.domain.persistence.location.times.Operation
 import com.marksandspencer.extractor.domain.persistence.location.times.ScheduleTimes;
 import com.marksandspencer.extractor.domain.persistence.location.times.WeeklySchedule;
 import com.marksandspencer.extractor.domain.persistence.location.times.WeeklyScheduleException;
-import com.marksandspencer.helper.location.DateParserUtils;
-import com.marksandspencer.helper.location.LocalTimeUtils;
+import com.marksandspencer.helper.datetime.DateParserUtils;
+import com.marksandspencer.helper.datetime.LocalTimeUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static com.marksandspencer.helper.location.DateParserUtils.formatDate;
+import static com.marksandspencer.helper.datetime.DateParserUtils.formatDate;
 import static java.util.Collections.emptyList;
 import static org.springframework.util.Assert.notNull;
 

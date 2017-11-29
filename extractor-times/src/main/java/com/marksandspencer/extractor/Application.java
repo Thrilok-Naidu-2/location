@@ -8,11 +8,11 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @SpringBootApplication
 @EnableConfigurationProperties
 @EnableMongoRepositories
-public class ExtractorApplication {
+public class Application {
 
 	public static void main(final String[] args) {
 
-		SpringApplication.run(ExtractorApplication.class, args);
+		SpringApplication.run(Application.class, args);
 	}
 
 

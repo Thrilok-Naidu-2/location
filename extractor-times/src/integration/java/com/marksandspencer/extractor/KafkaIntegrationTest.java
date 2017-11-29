@@ -1,9 +1,8 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
-import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.location.times.LocationTimes;
-import com.marksandspencer.extractor.kafka.LocationExtractor;
+import com.marksandspencer.extractor.kafka.LocationTimesExtractor;
 import com.marksandspencer.extractor.repository.LocationTimesRepository;
 import com.marksandspencer.helper.FileUtils;
 import org.junit.After;
@@ -59,15 +58,15 @@ public class KafkaIntegrationTest {
     private int kafkaTimeout;
 
     @Autowired
-    private LocationTimesRepository locationRepository;
+    private LocationTimesRepository locationTimesRepository;
 
     @Autowired
-    private LocationExtractor locationExtractor;
+    private LocationTimesExtractor locationTimesExtractor;
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-    private static KafkaTemplate<Location, String> template;
+    private static KafkaTemplate<LocationTimes, String> template;
 
     private final List<LocationMessage> messages = new ArrayList<>();
 
@@ -75,7 +74,7 @@ public class KafkaIntegrationTest {
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        final DefaultKafkaProducerFactory<Location, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        final DefaultKafkaProducerFactory<LocationTimes, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
     }
 
@@ -83,19 +82,19 @@ public class KafkaIntegrationTest {
     public void tearDown() {
         final Set<String> ids = getUniqueLocationIdsFromMessages();
         for (String id : ids) {
-            locationRepository.delete(id);
+            locationTimesRepository.delete(id);
         }
     }
 
     @Test
-    public void shouldAddLocationTimeFromKafkaMessage() throws InterruptedException {
+    public void shouldAddLocationTime() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
 
         assertNumberOfRepositoryUpdates(1);
     }
 
     @Test
-    public void shouldUpdateLocationFromKafkaMessage() throws InterruptedException {
+    public void shouldUpdateLocationTime() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_UPDATED);
 
@@ -103,14 +102,14 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void putMultipleSitesOnKafkaSuccess() throws InterruptedException {
+    public void shouldAddLocationTimeForMultipleSites() throws InterruptedException {
         addMessageFromFile(FILE_NAME_THREE_LOCATIONS);
 
         assertNumberOfRepositoryUpdates(3);
     }
 
     @Test
-    public void shouldOnlyUpdateLocationsWithOldTimestampFromKafkaMessage() throws InterruptedException {
+    public void shouldOnlyUpdateLocationTimesWithOldTimestamp() throws InterruptedException {
         addMessageFromFile(FILE_NAME_THREE_LOCATIONS);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_UPDATED);
         addMessageFromFile(FILE_NAME_THREE_LOCATIONS_UPDATED);
@@ -119,7 +118,7 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldNotUpdateOutdatedLocationFromKafkaMessage() throws InterruptedException {
+    public void shouldNotUpdateOutdatedLocationTimes() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_OUTDATED);
 
@@ -127,7 +126,7 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldUpdateDuplicateLocationFromKafkaMessage() throws InterruptedException {
+    public void shouldUpdateDuplicateLocationTimes() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_DUPLICATE_TIMESTAMP);
 
@@ -183,12 +182,12 @@ public class KafkaIntegrationTest {
 
     private void putMessageOnKafka(final String message) throws InterruptedException {
         template.send(topic, message);
-        locationExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        locationExtractor.resetLatch();
+        locationTimesExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        locationTimesExtractor.resetLatch();
     }
 
     private LocationTimes findByLocationId(final String locationId) {
-        return locationRepository.findOne(locationId);
+        return locationTimesRepository.findOne(locationId);
     }
 
     private Set<String> getUniqueOpeningTimes(final List<LocationTimes> locationTimess) {

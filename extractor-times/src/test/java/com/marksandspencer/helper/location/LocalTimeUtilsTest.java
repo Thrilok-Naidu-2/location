@@ -1,5 +1,6 @@
 package com.marksandspencer.helper.location;
 
+import com.marksandspencer.helper.datetime.LocalTimeUtils;
 import org.junit.Test;
 
 import java.time.LocalTime;

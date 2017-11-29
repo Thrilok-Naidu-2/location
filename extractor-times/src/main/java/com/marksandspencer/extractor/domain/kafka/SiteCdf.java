@@ -7,17 +7,30 @@ import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
 import java.util.List;
 
-/**
- * Created by c2072347 on 26/04/2017.
- */
-
 @XStreamAlias("MnSDocument")
 public class SiteCdf {
+
     @XStreamAlias("Header")
     private Header header;
 
     @XStreamAlias("Payload")
     private Payload payload;
+
+    public Header getHeader() {
+        return header;
+    }
+
+    public void setHeader(final Header header) {
+        this.header = header;
+    }
+
+    public Payload getPayload() {
+        return payload;
+    }
+
+    public void setPayload(final Payload payload) {
+        this.payload = payload;
+    }
 
     public static class Header {
         @XStreamAlias("CreatedTimestamp")
@@ -57,7 +70,6 @@ public class SiteCdf {
         }
     }
 
-
     public static class Site {
         @XStreamAlias("IntlLocNo1")
         private String intlLocNo1;
@@ -68,243 +80,11 @@ public class SiteCdf {
         @XStreamAlias("IntLocNoInd")
         private String intLocNoInd;
 
-        @XStreamAlias("SiteCat")
-        protected String siteCat;
-
-        @XStreamAlias("ClosingDate")
-        private String closingDate;
-
-        @XStreamAlias("OpeningDate")
-        private String openingDate;
-
-        @XStreamAlias("StoreClass")
-        private String storeClass;
-
-        @XStreamAlias("SiteProfile")
-        private String siteProfile;
-
-        @XStreamAlias("SiteLatitude")
-        private String siteLatitude;
-
-        @XStreamAlias("SiteLongitude")
-        private String siteLongitude;
-
-        @XStreamAlias("POS")
-        private Pos pos;
-
-        @XStreamAlias("Contacts")
-        private Contacts contacts;
-
-        @XStreamAlias("Layout")
-        private Layout layout;
-
-        @XStreamImplicit(itemFieldName = "Customer")
-        private List<Customer> customer;
-
         @XStreamAlias("GoodsReceipt")
         private GoodsReceipt goodsReceipt;
 
         @XStreamImplicit(itemFieldName = "TradingHoursException")
         private List<TradingHoursException> tradingHoursExceptions;
-
-        public static class Pos {
-            @XStreamAlias("POSCurrency")
-            protected String posCurrency;
-
-            public String getPosCurrency() {
-                return posCurrency;
-            }
-
-            public void setPosCurrency(final String posCurrency) {
-                this.posCurrency = posCurrency;
-            }
-        }
-
-        public static class Customer {
-            @XStreamAlias("Role")
-            protected String role;
-
-            @XStreamAlias("DeptNo")
-            private String deptNo;
-
-            @XStreamAlias("LastName")
-            private String lastName;
-
-            public String getRole() {
-                return role;
-            }
-
-            public void setRole(final String role) {
-                this.role = role;
-            }
-
-            public String getDeptNo() {
-                return deptNo;
-            }
-
-            public void setDeptNo(final String deptNo) {
-                this.deptNo = deptNo;
-            }
-
-            public String getLastName() {
-                return lastName;
-            }
-
-            public void setLastName(final String lastName) {
-                this.lastName = lastName;
-            }
-        }
-
-        public static class Contacts {
-            @XStreamAlias("SupplierName")
-            protected String supplierName;
-
-            @XStreamAlias("PartnerName2")
-            protected String partnerName2;
-
-            @XStreamAlias("SupplierAliasName")
-            protected String supplierAliasName;
-
-            @XStreamAlias("TelephoneNo")
-            protected String telephoneNo;
-
-            @XStreamAlias("Emailid")
-            protected String emailId;
-
-            @XStreamAlias("CompanyPostalCode")
-            protected String companyPostalCode;
-
-            @XStreamAlias("PostalAddress")
-            protected PostalAddress postalAddress;
-
-            public String getSupplierName() {
-                return supplierName;
-            }
-
-            public void setSupplierName(final String supplierName) {
-                this.supplierName = supplierName;
-            }
-
-            public String getTelephoneNo() {
-                return telephoneNo;
-            }
-
-            public void setTelephoneNo(final String telephoneNo) {
-                this.telephoneNo = telephoneNo;
-            }
-
-            public String getEmailId() {
-                return emailId;
-            }
-
-            public void setEmailId(final String emailId) {
-                this.emailId = emailId;
-            }
-
-            public String getCompanyPostalCode() {
-                return companyPostalCode;
-            }
-
-            public void setCompanyPostalCode(final String companyPostalCode) {
-                this.companyPostalCode = companyPostalCode;
-            }
-
-            public PostalAddress getPostalAddress() {
-                return postalAddress;
-            }
-
-            public void setPostalAddress(final PostalAddress postalAddress) {
-                this.postalAddress = postalAddress;
-            }
-
-            public String getPartnerName2() {
-                return partnerName2;
-            }
-
-            public void setPartnerName2(final String partnerName2) {
-                this.partnerName2 = partnerName2;
-            }
-
-            public String getSupplierAliasName() {
-                return supplierAliasName;
-            }
-
-            public void setSupplierAliasName(final String supplierAliasName) {
-                this.supplierAliasName = supplierAliasName;
-            }
-
-            public static class PostalAddress {
-                @XStreamAlias("City")
-                protected String city;
-
-                @XStreamAlias("CtryCode")
-                protected String ctryCode;
-
-                @XStreamAlias("Street")
-                protected String street;
-
-                public String getCity() {
-                    return city;
-                }
-
-                public void setCity(final String city) {
-                    this.city = city;
-                }
-
-                public String getCtryCode() {
-                    return ctryCode;
-                }
-
-                public void setCtryCode(final String ctryCode) {
-                    this.ctryCode = ctryCode;
-                }
-
-                public String getStreet() {
-                    return street;
-                }
-
-                public void setStreet(final String street) {
-                    this.street = street;
-                }
-            }
-        }
-
-
-        public static class Layout {
-            @XStreamAlias("BlockingReason")
-            private String blockingReason;
-
-            @XStreamAlias("BlockFromDate")
-            private String blockFromDate;
-
-            @XStreamAlias("BlockToDate")
-            private String blockToDate;
-
-            public String getBlockingReason() {
-                return blockingReason;
-            }
-
-            public void setBlockingReason(final String blockingReason) {
-                this.blockingReason = blockingReason;
-            }
-
-            public String getBlockFromDate() {
-                return blockFromDate;
-            }
-
-            public void setBlockFromDate(final String blockFromDate) {
-                this.blockFromDate = blockFromDate;
-            }
-
-            public String getBlockToDate() {
-                return blockToDate;
-            }
-
-            public void setBlockToDate(final String blockToDate) {
-                this.blockToDate = blockToDate;
-            }
-        }
-
 
         public String getIntlLocNo1() {
             return intlLocNo1;
@@ -330,94 +110,6 @@ public class SiteCdf {
             this.intLocNoInd = intLocNoInd;
         }
 
-        public String getSiteCat() {
-            return siteCat;
-        }
-
-        public void setSiteCat(final String siteCat) {
-            this.siteCat = siteCat;
-        }
-
-        public String getClosingDate() {
-            return closingDate;
-        }
-
-        public void setClosingDate(final String closingDate) {
-            this.closingDate = closingDate;
-        }
-
-        public String getOpeningDate() {
-            return openingDate;
-        }
-
-        public void setOpeningDate(final String openingDate) {
-            this.openingDate = openingDate;
-        }
-
-        public Pos getPos() {
-            return pos;
-        }
-
-        public void setPos(final Pos pos) {
-            this.pos = pos;
-        }
-
-        public Contacts getContacts() {
-            return contacts;
-        }
-
-        public void setContacts(final Contacts contacts) {
-            this.contacts = contacts;
-        }
-
-        public Layout getLayout() {
-            return layout;
-        }
-
-        public void setLayout(final Layout layout) {
-            this.layout = layout;
-        }
-
-        public List<Customer> getCustomer() {
-            return customer;
-        }
-
-        public void setCustomer(List<Customer> customer) {
-            this.customer = customer;
-        }
-
-        public String getSiteProfile() {
-            return siteProfile;
-        }
-
-        public void setSiteProfile(final String siteProfile) {
-            this.siteProfile = siteProfile;
-        }
-
-        public String getStoreClass() {
-            return storeClass;
-        }
-
-        public void setStoreClass(final String storeClass) {
-            this.storeClass = storeClass;
-        }
-
-        public String getSiteLatitude() {
-            return siteLatitude;
-        }
-
-        public void setSiteLatitude(final String siteLatitude) {
-            this.siteLatitude = siteLatitude;
-        }
-
-        public String getSiteLongitude() {
-            return siteLongitude;
-        }
-
-        public void setSiteLongitude(final String siteLongitude) {
-            this.siteLongitude = siteLongitude;
-        }
-
         public GoodsReceipt getGoodsReceipt() {
             return goodsReceipt;
         }
@@ -434,22 +126,4 @@ public class SiteCdf {
             this.tradingHoursExceptions = tradingHoursExceptions;
         }
     }
-
-    public Header getHeader() {
-        return header;
-    }
-
-    public void setHeader(final Header header) {
-        this.header = header;
-    }
-
-    public Payload getPayload() {
-        return payload;
-    }
-
-    public void setPayload(final Payload payload) {
-        this.payload = payload;
-    }
-
-
 }

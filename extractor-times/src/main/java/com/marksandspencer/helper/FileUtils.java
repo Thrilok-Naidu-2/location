@@ -1,7 +1,5 @@
 package com.marksandspencer.helper;
 
-import com.marksandspencer.helper.date.LocalDateConverter;
-import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 
@@ -12,9 +10,6 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
 
-/**
- * Created by b8966378 on 28/03/2017.
- */
 public class FileUtils {
 
     public static File getFile(final String fileName) {
@@ -47,10 +42,6 @@ public class FileUtils {
         if (isClassAliasNeeded) {
             xStream.alias(classAliasName, className);
         }
-        final LocalDateConverter dateConverter = new LocalDateConverter();
-        xStream.registerConverter(dateConverter);
-        final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
-        xStream.registerConverter(dateTimeConverter);
         return xStream.fromXML(xml);
     }
 

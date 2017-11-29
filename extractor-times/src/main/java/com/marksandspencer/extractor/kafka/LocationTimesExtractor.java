@@ -11,12 +11,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
+import org.springframework.kafka.annotation.KafkaListener;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
 
-@Component
 public class LocationTimesExtractor {
 
     private static final String MDC_KEY_TRANSACTION_ID = "transactionId";
@@ -33,7 +33,10 @@ public class LocationTimesExtractor {
     @Autowired
     private LocationTimesParser locationTimesParser;
 
-    public void extract(final ConsumerRecord<?, ?> record) {
+    private CountDownLatch latch = new CountDownLatch(1);
+
+    @KafkaListener(topics = "${kafka.topic}")
+    public void listen(final ConsumerRecord<?, ?> record) {
         try {
             MDC.put(MDC_KEY_TRANSACTION_ID, UUID.randomUUID().toString());
             MDC.put(MDC_KEY_OFFSET, String.valueOf(record.offset()));
@@ -52,6 +55,7 @@ public class LocationTimesExtractor {
 
         } finally {
             MDC.clear();
+            latch.countDown();
         }
     }
 
@@ -104,6 +108,14 @@ public class LocationTimesExtractor {
             logger.error("Error while processing location times.", e);
             throw e;
         }
+    }
+
+    public CountDownLatch getLatch() {
+        return latch;
+    }
+
+    public void resetLatch() {
+        latch = new CountDownLatch(1);
     }
 
 }

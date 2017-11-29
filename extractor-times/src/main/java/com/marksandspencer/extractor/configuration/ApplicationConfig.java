@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.marksandspencer.location.service.EventHubService;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -22,12 +21,6 @@ import java.util.Collection;
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
     /**
-     * This is used in the Location persistence class when setting the name of the collection in the database.
-     */
-    @Value("${spring.data.mongodb.collectionName}")
-    private String collectionName;
-
-    /**
      * This is used in the LocationTime persistence class when setting the name of the collection in the database.
      */
     @Value("${spring.data.mongodb.locationTimesCollection}")
@@ -36,30 +29,12 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
     @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
     private int maxConnectionIdleTimeInMs;
 
-    public String getCollectionName() {
-        return collectionName;
-    }
-
-    public void setCollectionName(final String collectionName) {
-        this.collectionName = collectionName;
-    }
-
     public String getLocationTimesCollection() {
         return locationTimesCollection;
     }
 
     public void setLocationTimesCollection(final String locationTimesCollection) {
         this.locationTimesCollection = locationTimesCollection;
-    }
-
-    @Bean
-    public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
-                                           @Value("${eventhub.sasKeyName}") final String sasKeyName,
-                                           @Value("${eventhub.storageAccountName}") final String storageAccountName,
-                                           @Value("${eventhub.storageAccountKey}") final String storageAccountKey,
-                                           @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
-                                           @Value("${eventhub.eventHubName}") final String eventHubName) {
-        return new EventHubService(sasKey, sasKeyName, storageAccountName, storageAccountKey, nameSpaceName, eventHubName);
     }
 
     @Bean
@@ -77,7 +52,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
         springBootMetricsCollector.register();
         return springBootMetricsCollector;
     }
-
 
     /**
      * Servlet registration bean.

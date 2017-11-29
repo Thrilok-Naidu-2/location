@@ -1,4 +1,4 @@
-package com.marksandspencer.helper.location;
+package com.marksandspencer.helper.datetime;
 
 import com.marksandspencer.utils.time.InstantUtils;
 import org.apache.commons.lang.StringUtils;
@@ -10,9 +10,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
-/**
- * Created by c2072347 on 09/08/2017.
- */
 public class DateParserUtils {
 
     private static final  Logger logger = LoggerFactory.getLogger(DateParserUtils.class);
