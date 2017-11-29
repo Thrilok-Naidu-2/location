@@ -20,6 +20,7 @@ dependencies {
     compile "org.springframework.kafka:spring-kafka:1.2.2.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:1.2.2.RELEASE"
 
+    compile "com.marksandspencer:eventhub-framework:0.1"
     compile "com.marksandspencer:common-utils:0.1"
 
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
