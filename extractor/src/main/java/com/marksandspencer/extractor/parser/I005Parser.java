@@ -6,6 +6,8 @@ import com.marksandspencer.extractor.domain.persistence.Address;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.extractor.domain.persistence.Telephone;
+import com.marksandspencer.extractor.domain.persistence.Facilities;
+
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
@@ -68,12 +70,153 @@ public class I005Parser {
 							site.getPos() != null && site.getPos().getPosCurrency() != null
 									? site.getPos().getPosCurrency() : null);
 					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
+					location.setFacilities(retrieveStoreFacilities(site));
 					location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
 					locationList.add(location);
 				}
 			}
 		}
 		return locationList;
+	}
+
+	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {
+		Facilities facilities = new Facilities();
+		facilities.setBakery(storeHasBakery(site));
+		facilities.setDeli(storeHasDeli(site));
+		facilities.setPatisserie(storeHasPatisserie(site));
+		facilities.setCoffeeShop(storeHasCoffeeShop(site));
+		facilities.setNewSellingChannel(storeHasNewSellingChannel(site));
+		facilities.setCustomerOrdering(storeHasCustomerOrdering(site));
+		facilities.setHotFoodSeating(storeHasHotFoodSeating(site));
+		facilities.setTillPointSales(storeHasTillPointScales(site));
+
+//		facilities.setBakery(storeHasFacility(site,"ZF01"));
+//		facilities.setDeli(storeHasFacility(site,"ZF02"));
+//		facilities.setPatisserie(storeHasFacility(site,"ZF03"));
+//		facilities.setCoffeeShop(storeHasFacility(site,"ZF04"));
+//		facilities.setNewSellingChannel(storeHasFacility(site,"ZF05"));
+//		facilities.setCustomerOrdering(storeHasFacility(site,"ZF06"));
+//		facilities.setHotFoodSeating(storeHasFacility(site,"ZF07"));
+//		facilities.setTillPointSales(storeHasFacility(site,"ZF08"));
+
+		return facilities;
+	}
+
+	/*Below needs refactoring so that the deptNo is passed through the methods not hard coded.
+	I saw this in a dream, had originally kept it like previous with stream and filters
+	Don't think they allow the passing of variables.*/
+
+//	private boolean storeHasFacility(final SiteCdf.Site site, final String deptNo) {
+//		if (site.getCustomer() != null) {
+//			for (SiteCdf.Site.Customer customer : site.getCustomer()) {
+//				return (customer != null && customer.getDeptNo().equals(deptNo));
+//			}
+//		}
+//		return false;
+//	}
+
+	private boolean storeHasBakery(final SiteCdf.Site site) {
+		if (site.getCustomer() != null) {
+			final SiteCdf.Site.Customer customer = site.getCustomer().stream().filter(this::isNotNullCustomer).filter(this::customerHasBakery).findFirst().orElse(null);
+			return customer != null;
+		} else {
+			return false;
+		}
+	}
+
+	private boolean customerHasBakery(final SiteCdf.Site.Customer customer) {
+		return customer.getDeptNo().equals("ZF01");
+	}
+
+	private boolean storeHasDeli(final SiteCdf.Site site) {
+		if (site.getCustomer() != null) {
+			final SiteCdf.Site.Customer customer =site.getCustomer().stream().filter(this::isNotNullCustomer).filter(this::customerHasDeli).findFirst().orElse(null);
+			return customer != null;
+		} else {
+			return false;
+		}
+	}
+
+	private boolean customerHasDeli(final SiteCdf.Site.Customer customer) {
+		return customer.getDeptNo().equals("ZF02");
+	}
+
+	private boolean storeHasPatisserie(final SiteCdf.Site site) {
+		if (site.getCustomer() != null) {
+			final SiteCdf.Site.Customer customer = site.getCustomer().stream().filter(this::isNotNullCustomer).filter(this::customerHasPatisserie).findFirst().orElse(null);
+			return customer != null;
+		} else {
+			return false;
+		}
+	}
+
+	private boolean customerHasPatisserie(final SiteCdf.Site.Customer customer) {
+		return customer.getDeptNo().equals("ZF03");
+	}
+
+	private boolean storeHasCoffeeShop(final SiteCdf.Site site) {
+		if (site.getCustomer() != null) {
+			final SiteCdf.Site.Customer customer =site.getCustomer().stream().filter(this::isNotNullCustomer).filter(this::customerHasCoffeeShop).findFirst().orElse(null);
+			return customer != null;
+		} else {
+			return false;
+		}
+	}
+
+	private boolean customerHasCoffeeShop(final SiteCdf.Site.Customer customer) {
+		return customer.getDeptNo().equals("ZF04");
+	}
+
+	private boolean storeHasNewSellingChannel(final SiteCdf.Site site) {
+		if (site.getCustomer() != null) {
+			final SiteCdf.Site.Customer customer =site.getCustomer().stream().filter(this::isNotNullCustomer).filter(this::customerHasNewSellingChannel).findFirst().orElse(null);
+			return customer != null;
+		} else {
+			return false;
+		}
+	}
+
+	private boolean customerHasNewSellingChannel(final SiteCdf.Site.Customer customer) {
+		return customer.getDeptNo().equals("ZF05");
+	}
+
+	private boolean storeHasCustomerOrdering(final SiteCdf.Site site) {
+		if (site.getCustomer() != null) {
+			final SiteCdf.Site.Customer customer =site.getCustomer().stream().filter(this::isNotNullCustomer).filter(this::customerHasCustomerOrdering).findFirst().orElse(null);
+			return customer != null;
+		} else {
+			return false;
+		}
+	}
+
+	private boolean customerHasCustomerOrdering(final SiteCdf.Site.Customer customer) {
+		return customer.getDeptNo().equals("ZF06");
+	}
+
+	private boolean storeHasHotFoodSeating(final SiteCdf.Site site) {
+		if (site.getCustomer() != null) {
+			final SiteCdf.Site.Customer customer =site.getCustomer().stream().filter(this::isNotNullCustomer).filter(this::customerHasHotFoodSeating).findFirst().orElse(null);
+			return customer != null;
+		} else {
+			return false;
+		}
+	}
+
+	private boolean customerHasHotFoodSeating(final SiteCdf.Site.Customer customer) {
+		return customer.getDeptNo().equals("ZF07");
+	}
+
+	private boolean storeHasTillPointScales(final SiteCdf.Site site) {
+		if (site.getCustomer() != null) {
+			final SiteCdf.Site.Customer customer =site.getCustomer().stream().filter(this::isNotNullCustomer).filter(this::customerHasTillPointScales).findFirst().orElse(null);
+			return customer != null;
+		} else {
+			return false;
+		}
+	}
+
+	private boolean customerHasTillPointScales(final SiteCdf.Site.Customer customer) {
+		return customer.getDeptNo().equals("ZF08");
 	}
 
 	private Instant retrieveLastUpdatedTimestamp(final SiteCdf.Header header) {
