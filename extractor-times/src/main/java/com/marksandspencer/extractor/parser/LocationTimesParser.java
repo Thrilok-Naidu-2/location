@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.domain.kafka.SiteCdf;
+import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.kafka.GoodsReceipt;
 import com.marksandspencer.extractor.domain.kafka.TimeRange;
 import com.marksandspencer.extractor.domain.kafka.TradingHoursException;
@@ -36,26 +36,26 @@ public class LocationTimesParser {
 
 	private static final String MDC_KEY_SITE_ID = "siteId";
 
-	public List<LocationTimes> parse(SiteCdf siteCdf) {
-		notNull(siteCdf);
+	public List<LocationTimes> parse(I005Message i005Message) {
+		notNull(i005Message);
 
-		validateMessage(siteCdf);
+		validateMessage(i005Message);
 
-		Instant lastUpdated = retrieveLastUpdatedTimestamp(siteCdf.getHeader());
+		Instant lastUpdated = retrieveLastUpdatedTimestamp(i005Message.getHeader());
 
-		List<SiteCdf.Site> sites = getSites(siteCdf);
+		List<I005Message.Site> sites = getSites(i005Message);
 
 		List<LocationTimes> locationTimesForAllLocations = sites.stream().filter(this::isValidSite).map(site -> parseLocationTimesForSite(site, lastUpdated)).filter(Objects::nonNull).collect(Collectors.toList());
 
 		return locationTimesForAllLocations;
 	}
 
-	private List<SiteCdf.Site> getSites(SiteCdf siteCdf) {
-		List<SiteCdf.Site> sites = siteCdf.getPayload().getSite();
+	private List<I005Message.Site> getSites(I005Message i005Message) {
+		List<I005Message.Site> sites = i005Message.getPayload().getSite();
 		return sites != null ? sites : emptyList();
 	}
 
-	private LocationTimes parseLocationTimesForSite(SiteCdf.Site site, Instant lastUpdated) {
+	private LocationTimes parseLocationTimesForSite(I005Message.Site site, Instant lastUpdated) {
 		try {
 			String locationId = retrieveLocationId(site);
 
@@ -77,7 +77,7 @@ public class LocationTimesParser {
 		}
 	}
 
-	private OperationalTimesSchedule retrieveTradingHours(SiteCdf.Site site) {
+	private OperationalTimesSchedule retrieveTradingHours(I005Message.Site site) {
 
 		WeeklySchedule baseSchedule = retrieveBaseSchedule(site.getGoodsReceipt());
 
@@ -164,7 +164,7 @@ public class LocationTimesParser {
 	}
 
 	//TODO common location parser functionality
-	private String retrieveLocationId(final SiteCdf.Site site) {
+	private String retrieveLocationId(final I005Message.Site site) {
 		final String intlLocNo2 = site.getIntLocNo2();
 		final String intLocNo1 = site.getIntlLocNo1();
 		final String intLocNoInd = site.getIntLocNoInd();
@@ -172,7 +172,7 @@ public class LocationTimesParser {
 	}
 
 	//TODO common location parser functionality
-	private Instant retrieveLastUpdatedTimestamp(final SiteCdf.Header header) {
+	private Instant retrieveLastUpdatedTimestamp(final I005Message.Header header) {
 		if (header != null) {
 			final String createdAt = header.getCreatedAt();
 			if (createdAt != null) {
@@ -184,29 +184,29 @@ public class LocationTimesParser {
 
 
 	//TODO common parser functionality
-	private void validateMessage(final SiteCdf siteCdf) {
-		validateHeaderExists(siteCdf);
-		validatePayloadExists(siteCdf);
+	private void validateMessage(final I005Message i005Message) {
+		validateHeaderExists(i005Message);
+		validatePayloadExists(i005Message);
 	}
 
 	//TODO common parser functionality
-	private void validateHeaderExists(final SiteCdf siteCdf) {
-		if (siteCdf.getHeader() == null) {
+	private void validateHeaderExists(final I005Message i005Message) {
+		if (i005Message.getHeader() == null) {
 			throw new IllegalArgumentException("Header is null for I005 message.");
 		}
 	}
 
 	//TODO common parser functionality
-	private void validatePayloadExists(final SiteCdf siteCdf) {
+	private void validatePayloadExists(final I005Message i005Message) {
 
-		if (siteCdf.getPayload() == null) {
+		if (i005Message.getPayload() == null) {
 			throw new IllegalArgumentException("Payload is null for I005 message with header timestamp "
-					+ (siteCdf.getHeader() != null ? siteCdf.getHeader().getCreatedAt() : null));
+					+ (i005Message.getHeader() != null ? i005Message.getHeader().getCreatedAt() : null));
 		}
 	}
 
 	//TODO common parser functionality
-	private boolean isValidSite(final SiteCdf.Site site) {
+	private boolean isValidSite(final I005Message.Site site) {
 
 		if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
 			logger.error(

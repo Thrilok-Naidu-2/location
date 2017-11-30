@@ -6,7 +6,7 @@ import com.thoughtworks.xstream.annotations.XStreamImplicit;
 import java.util.List;
 
 @XStreamAlias("MnSDocument")
-public class SiteCdf {
+public class I005Message {
 
     @XStreamAlias("Header")
     private Header header;

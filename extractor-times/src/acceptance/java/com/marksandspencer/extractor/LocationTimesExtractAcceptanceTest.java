@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.domain.kafka.SiteCdf;
+import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.kafka.LocationTimesExtractor;
 import com.marksandspencer.extractor.repository.LocationTimesRepository;
@@ -145,20 +145,20 @@ public class LocationTimesExtractAcceptanceTest {
 
     private LocationMessage buildLocationMessageFromFile(final String fileName) {
         final String fileContents = FileUtils.readFile(fileName);
-        final SiteCdf siteCdf = getSiteCdfFromMessage(fileContents);
-        final List<String> locationIds = getLocationIdsFromSites(siteCdf.getPayload().getSite());
+        final I005Message i005Message = getSiteCdfFromMessage(fileContents);
+        final List<String> locationIds = getLocationIdsFromSites(i005Message.getPayload().getSite());
         return new LocationMessage(locationIds, fileContents);
     }
 
-    private SiteCdf getSiteCdfFromMessage(final String message) {
-        return (SiteCdf) FileUtils.convertXmlStringToObject(message, SiteCdf.class);
+    private I005Message getSiteCdfFromMessage(final String message) {
+        return (I005Message) FileUtils.convertXmlStringToObject(message, I005Message.class);
     }
 
-    private List<String> getLocationIdsFromSites(final List<SiteCdf.Site> sites) {
+    private List<String> getLocationIdsFromSites(final List<I005Message.Site> sites) {
         return sites.stream().map(site -> getLocationIdFromSite(site)).collect(Collectors.toList());
     }
 
-    private String getLocationIdFromSite(final SiteCdf.Site site) {
+    private String getLocationIdFromSite(final I005Message.Site site) {
         return concatenateStrings(site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
     }
 

@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.kafka;
 
-import com.marksandspencer.extractor.domain.kafka.SiteCdf;
+import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.exception.MarshallingException;
 import com.marksandspencer.extractor.handler.LocationTimesUpdateMessageHandler;
@@ -43,11 +43,11 @@ public class LocationTimesExtractor {
 
             logger.info("STARTED: Message processing for location times.");
 
-            SiteCdf siteCdf = unmarshal(record);
+            I005Message i005Message = unmarshal(record);
 
-            extractMessageId(siteCdf);
+            extractMessageId(i005Message);
 
-            List<LocationTimes> allLocationTimes = getAllLocationTimes(siteCdf);
+            List<LocationTimes> allLocationTimes = getAllLocationTimes(i005Message);
 
             processLocationTimes(allLocationTimes);
 
@@ -59,17 +59,17 @@ public class LocationTimesExtractor {
         }
     }
 
-    private SiteCdf unmarshal(ConsumerRecord<?, ?> record) {
+    private I005Message unmarshal(ConsumerRecord<?, ?> record) {
         try {
             logger.info("Unmarshalling message.");
 
-            SiteCdf siteCdf = (SiteCdf) FileUtils.convertXmlStringToObject((String) record.value(), SiteCdf.class);
+            I005Message i005Message = (I005Message) FileUtils.convertXmlStringToObject((String) record.value(), I005Message.class);
 
-            if (siteCdf == null) {
+            if (i005Message == null) {
                 throw new MarshallingException("Unmarshalling returned null.");
             }
 
-            return siteCdf;
+            return i005Message;
 
         } catch (Exception e) {
             logger.error("Error while unmarshalling message.", e);
@@ -77,8 +77,8 @@ public class LocationTimesExtractor {
         }
     }
 
-    private void extractMessageId(SiteCdf siteCdf) {
-        SiteCdf.Header header = siteCdf.getHeader();
+    private void extractMessageId(I005Message i005Message) {
+        I005Message.Header header = i005Message.getHeader();
 
         if (header != null) {
             String messageId = header.getMessageId();
@@ -88,10 +88,10 @@ public class LocationTimesExtractor {
         }
     }
 
-    private List<LocationTimes> getAllLocationTimes(SiteCdf siteCdf) {
+    private List<LocationTimes> getAllLocationTimes(I005Message i005Message) {
         try {
             logger.info("Parsing message.");
-            return locationTimesParser.parse(siteCdf);
+            return locationTimesParser.parse(i005Message);
         } catch (Exception e) {
             logger.error("Error while parsing message.", e);
             throw e;
