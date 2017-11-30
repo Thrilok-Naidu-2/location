@@ -54,6 +54,8 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String MESSAGE_CONTENT_BASE_ONLY = "i005-for-content-base-only.xml";
 
+    private static final String MESSAGE_CONTENT_EMPTY_BASE_ONLY = "i005-for-content-empty-base-only.xml";
+
     private static final String MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION = "i005-for-content-with-single-exception.xml";
 
     private static final String MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS = "i005-for-content-with-multiple-exceptions.xml";
@@ -107,8 +109,17 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldProcessDeliveryTimeBaseOnly() throws InterruptedException {
+    public void shouldProcessDeliveryTimeWithBaseOnly() throws InterruptedException {
         addMessageFromFile(MESSAGE_CONTENT_BASE_ONLY);
+
+        sendMessages();
+
+        //TODO add content check
+    }
+
+    @Test
+    public void shouldProcessDeliveryTimeWithEmptyBaseOnly() throws InterruptedException {
+        addMessageFromFile(MESSAGE_CONTENT_EMPTY_BASE_ONLY);
 
         sendMessages();
 

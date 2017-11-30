@@ -20,6 +20,7 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
@@ -127,7 +128,11 @@ public class LocationTimesParser {
 
 		ScheduleTimes saturday = retrieveScheduleTimes(validity.getSaturday());
 
-		return new WeeklySchedule(sunday, monday, tuesday, wednesday, thursday, friday, saturday);
+		return isAnyScheduleSet(sunday, monday, tuesday, wednesday, thursday, friday, saturday) ? new WeeklySchedule(sunday, monday, tuesday, wednesday, thursday, friday, saturday) : null;
+	}
+
+	private boolean isAnyScheduleSet(ScheduleTimes... days) {
+		return Arrays.stream(days).anyMatch(Objects::nonNull);
 	}
 
 	private ScheduleTimes retrieveScheduleTimes(TimeRange timeRange) {
