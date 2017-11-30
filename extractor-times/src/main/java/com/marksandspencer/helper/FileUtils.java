@@ -10,6 +10,9 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
 
+/**
+ * Note: reused from other apps (almost same, removed unused datetime converter).
+ */
 public class FileUtils {
 
     public static File getFile(final String fileName) {

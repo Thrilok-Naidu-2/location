@@ -1,7 +1,5 @@
 package com.marksandspencer.extractor.domain.kafka;
 
-import com.marksandspencer.extractor.domain.kafka.location.times.GoodsReceipt;
-import com.marksandspencer.extractor.domain.kafka.location.times.TradingHoursException;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 

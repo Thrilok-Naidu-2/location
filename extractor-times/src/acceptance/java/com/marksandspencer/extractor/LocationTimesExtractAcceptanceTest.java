@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
-import com.marksandspencer.extractor.domain.persistence.location.times.LocationTimes;
+import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.kafka.LocationTimesExtractor;
 import com.marksandspencer.extractor.repository.LocationTimesRepository;
 import com.marksandspencer.helper.FileUtils;

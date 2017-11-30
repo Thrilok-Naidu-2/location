@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.domain.kafka.location.times;
+package com.marksandspencer.extractor.domain.kafka;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamAsAttribute;

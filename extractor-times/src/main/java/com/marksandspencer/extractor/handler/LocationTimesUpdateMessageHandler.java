@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.persistence.location.times.LocationTimes;
+import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.repository.LocationTimesRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

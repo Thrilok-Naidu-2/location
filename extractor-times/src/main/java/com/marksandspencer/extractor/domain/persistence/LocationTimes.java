@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.domain.persistence.location.times;
+package com.marksandspencer.extractor.domain.persistence;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;

@@ -10,6 +10,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
+/**
+ * Note: reused from other apps (same).
+ */
 public class DateParserUtils {
 
     private static final  Logger logger = LoggerFactory.getLogger(DateParserUtils.class);

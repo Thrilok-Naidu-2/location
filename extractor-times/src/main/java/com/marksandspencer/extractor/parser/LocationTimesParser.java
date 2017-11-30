@@ -1,15 +1,15 @@
-package com.marksandspencer.extractor.parser.location.times;
+package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
-import com.marksandspencer.extractor.domain.kafka.location.times.GoodsReceipt;
-import com.marksandspencer.extractor.domain.kafka.location.times.TimeRange;
-import com.marksandspencer.extractor.domain.kafka.location.times.TradingHoursException;
-import com.marksandspencer.extractor.domain.kafka.location.times.Validity;
-import com.marksandspencer.extractor.domain.persistence.location.times.LocationTimes;
-import com.marksandspencer.extractor.domain.persistence.location.times.OperationalTimesSchedule;
-import com.marksandspencer.extractor.domain.persistence.location.times.ScheduleTimes;
-import com.marksandspencer.extractor.domain.persistence.location.times.WeeklySchedule;
-import com.marksandspencer.extractor.domain.persistence.location.times.WeeklyScheduleException;
+import com.marksandspencer.extractor.domain.kafka.GoodsReceipt;
+import com.marksandspencer.extractor.domain.kafka.TimeRange;
+import com.marksandspencer.extractor.domain.kafka.TradingHoursException;
+import com.marksandspencer.extractor.domain.kafka.Validity;
+import com.marksandspencer.extractor.domain.persistence.LocationTimes;
+import com.marksandspencer.extractor.domain.persistence.OperationalTimesSchedule;
+import com.marksandspencer.extractor.domain.persistence.ScheduleTimes;
+import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
+import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleException;
 import com.marksandspencer.helper.datetime.DateParserUtils;
 import com.marksandspencer.helper.datetime.LocalTimeUtils;
 import org.slf4j.Logger;

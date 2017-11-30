@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.repository;
 
-import com.marksandspencer.extractor.domain.persistence.location.times.LocationTimes;
+import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 

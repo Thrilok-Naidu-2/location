@@ -1,10 +1,10 @@
 package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
-import com.marksandspencer.extractor.domain.persistence.location.times.LocationTimes;
+import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.exception.MarshallingException;
 import com.marksandspencer.extractor.handler.LocationTimesUpdateMessageHandler;
-import com.marksandspencer.extractor.parser.location.times.LocationTimesParser;
+import com.marksandspencer.extractor.parser.LocationTimesParser;
 import com.marksandspencer.helper.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
