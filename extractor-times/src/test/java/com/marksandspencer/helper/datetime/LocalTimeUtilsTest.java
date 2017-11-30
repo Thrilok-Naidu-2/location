@@ -1,6 +1,5 @@
-package com.marksandspencer.helper.location;
+package com.marksandspencer.helper.datetime;
 
-import com.marksandspencer.helper.datetime.LocalTimeUtils;
 import org.junit.Test;
 
 import java.time.LocalTime;
@@ -35,6 +34,13 @@ public class LocalTimeUtilsTest {
 	public void parseStandardTimeWithoutSeconds() {
 		LocalTime parsed = LocalTimeUtils.parseLocalTime("12:34");
 		LocalTime expected = LocalTime.of(12, 34);
+		assertEquals(expected, parsed);
+	}
+
+	@Test
+	public void parseZeroHour() {
+		LocalTime parsed = LocalTimeUtils.parseLocalTime("000000");
+		LocalTime expected = LocalTime.of(0, 0, 0);
 		assertEquals(expected, parsed);
 	}
 

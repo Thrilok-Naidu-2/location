@@ -38,17 +38,29 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class LocationTimesExtractAcceptanceTest {
 
-    private static final String FILE_NAME_SINGLE_LOCATION = "sample-location.xml";
+    private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL = "i005-for-sequence-single-location-initial.xml";
 
-    private static final String FILE_NAME_SINGLE_LOCATION_UPDATED = "sample-location-updated.xml";
+    private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_UPDATED = "i005-for-sequence-single-location-updated.xml";
 
-    private static final String FILE_NAME_SINGLE_LOCATION_OUTDATED = "sample-location-outdated.xml";
+    private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_OUTDATED = "i005-for-sequence-single-location-outdated.xml";
 
-    private static final String FILE_NAME_SINGLE_LOCATION_DUPLICATE_TIMESTAMP = "sample-location-duplicate.xml";
+    private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_DUPLICATE = "i005-for-sequence-single-location-duplicate.xml";
 
-    private static final String FILE_NAME_THREE_LOCATIONS = "sample-multiple-locations.xml";
+    private static final String MESSAGE_SEQUENCE_THREE_LOCATIONS_INITIAL = "i005-for-sequence-multiple-locations-initial.xml";
 
-    private static final String FILE_NAME_THREE_LOCATIONS_UPDATED = "sample-multiple-locations-updated.xml";
+    private static final String MESSAGE_SEQUENCE_THREE_LOCATIONS_UPDATED = "i005-for-sequence-multiple-locations-updated.xml";
+
+    private static final String MESSAGE_CONTENT_NO_DELIVERYTIME = "i005-for-content-no-deliverytime.xml";
+
+    private static final String MESSAGE_CONTENT_BASE_ONLY = "i005-for-content-base-only.xml";
+
+    private static final String MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION = "i005-for-content-with-single-exception.xml";
+
+    private static final String MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS = "i005-for-content-with-multiple-exceptions.xml";
+
+    private static final String MESSAGE_CONTENT_WITH_PARTIAL_WEEK_EXCEPTION = "i005-for-content-with-partial-week-exception.xml";
+
+    private static final String MESSAGE_CONTENT_ZERO_TIME = "i005-for-content-zero-time.xml";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -86,50 +98,104 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
+    public void shouldProcessNoDeliveryTime() throws InterruptedException {
+        addMessageFromFile(MESSAGE_CONTENT_NO_DELIVERYTIME);
+
+        sendMessages();
+
+        //TODO add content check
+    }
+
+    @Test
+    public void shouldProcessDeliveryTimeBaseOnly() throws InterruptedException {
+        addMessageFromFile(MESSAGE_CONTENT_BASE_ONLY);
+
+        sendMessages();
+
+        //TODO add content check
+    }
+
+    @Test
+    public void shouldProcessDeliveryTimeWithSingleException() throws InterruptedException {
+        addMessageFromFile(MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION);
+
+        sendMessages();
+
+        //TODO add content check
+    }
+
+    @Test
+    public void shouldProcessDeliveryTimeWithMultipleExceptions() throws InterruptedException {
+        addMessageFromFile(MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS);
+
+        sendMessages();
+
+        //TODO add content check
+    }
+
+    @Test
+    public void shouldProcessDeliveryTimeWithPartialWeekException() throws InterruptedException {
+        addMessageFromFile(MESSAGE_CONTENT_WITH_PARTIAL_WEEK_EXCEPTION);
+
+        sendMessages();
+
+        //TODO add content check
+    }
+
+    @Test
+    public void shouldProcessDeliveryTimeWithAllZeros() throws InterruptedException {
+        addMessageFromFile(MESSAGE_CONTENT_ZERO_TIME);
+
+        sendMessages();
+
+        //TODO add content check
+    }
+
+    @Test
     public void shouldAddLocationTime() throws InterruptedException {
-        addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
+        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
 
         assertNumberOfRepositoryUpdates(1);
     }
 
     @Test
     public void shouldUpdateLocationTime() throws InterruptedException {
-        addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
-        addMessageFromFile(FILE_NAME_SINGLE_LOCATION_UPDATED);
+        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
+        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_UPDATED);
 
         assertNumberOfRepositoryUpdates(2);
     }
 
     @Test
-    public void shouldAddLocationTimeForMultipleSites() throws InterruptedException {
-        addMessageFromFile(FILE_NAME_THREE_LOCATIONS);
-
-        assertNumberOfRepositoryUpdates(3);
-    }
-
-    @Test
-    public void shouldOnlyUpdateLocationTimesWithOldTimestamp() throws InterruptedException {
-        addMessageFromFile(FILE_NAME_THREE_LOCATIONS);
-        addMessageFromFile(FILE_NAME_SINGLE_LOCATION_UPDATED);
-        addMessageFromFile(FILE_NAME_THREE_LOCATIONS_UPDATED);
-
-        assertNumberOfRepositoryUpdates(6);
-    }
-
-    @Test
     public void shouldNotUpdateOutdatedLocationTimes() throws InterruptedException {
-        addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
-        addMessageFromFile(FILE_NAME_SINGLE_LOCATION_OUTDATED);
+        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
+        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_OUTDATED);
 
         assertNumberOfRepositoryUpdates(1);
     }
 
     @Test
     public void shouldUpdateDuplicateLocationTimes() throws InterruptedException {
-        addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
-        addMessageFromFile(FILE_NAME_SINGLE_LOCATION_DUPLICATE_TIMESTAMP);
+        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
+        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_DUPLICATE);
 
         assertNumberOfRepositoryUpdates(2);
+    }
+
+    @Test
+    public void shouldAddLocationTimeForMultipleSites() throws InterruptedException {
+        addMessageFromFile(MESSAGE_SEQUENCE_THREE_LOCATIONS_INITIAL);
+
+        assertNumberOfRepositoryUpdates(3);
+    }
+
+    @Test
+    public void shouldOnlyUpdateLocationTimesWithOldTimestamp() throws InterruptedException {
+        addMessageFromFile(MESSAGE_SEQUENCE_THREE_LOCATIONS_INITIAL);
+        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_UPDATED);
+        addMessageFromFile(MESSAGE_SEQUENCE_THREE_LOCATIONS_UPDATED);
+
+        assertNumberOfRepositoryUpdates(6);
     }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
@@ -144,13 +210,13 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     private LocationMessage buildLocationMessageFromFile(final String fileName) {
-        final String fileContents = FileUtils.readFile(fileName);
-        final I005Message i005Message = getSiteCdfFromMessage(fileContents);
+        final String fileContent = FileUtils.readFile(fileName);
+        final I005Message i005Message = unmarshalMessage(fileContent);
         final List<String> locationIds = getLocationIdsFromSites(i005Message.getPayload().getSite());
-        return new LocationMessage(locationIds, fileContents);
+        return new LocationMessage(locationIds, fileContent);
     }
 
-    private I005Message getSiteCdfFromMessage(final String message) {
+    private I005Message unmarshalMessage(final String message) {
         return (I005Message) FileUtils.convertXmlStringToObject(message, I005Message.class);
     }
 
@@ -177,6 +243,12 @@ public class LocationTimesExtractAcceptanceTest {
             locationTimes.addAll(message.getLocationIds().stream().map(locationId -> findByLocationId(locationId)).collect(Collectors.toList()));
         }
         return locationTimes;
+    }
+
+    private void sendMessages() throws InterruptedException {
+        for (LocationMessage message : messages) {
+            putMessageOnKafka(message.getMessage());
+        }
     }
 
     private void putMessageOnKafka(final String message) throws InterruptedException {

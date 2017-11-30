@@ -10,10 +10,10 @@
             <IntLocNo2>00439</IntLocNo2>
             <IntLocNoInd>6</IntLocNoInd>
             <ClosingDate>19991231</ClosingDate>
-            <OpeningDate>19281130</OpeningDate>
+            <OpeningDate>19281128</OpeningDate>
             <SiteCat>A</SiteCat>
             <ns0:Contacts>
-                <SupplierName>LIVERPOOL_DUPLICATE</SupplierName>
+                <SupplierName>LIVERPOOL</SupplierName>
             </ns0:Contacts>
             <POS>
                 <POSOutProfile>Z002</POSOutProfile>
@@ -29,7 +29,7 @@
             </Layout>
             <GoodsReceipt>
                 <Validity>
-                    <Sunday MorningFrom="020000" Noon="000000"/>
+                    <Sunday MorningFrom="010000" Noon="190000"/>
                     <Monday MorningFrom="090000" Noon="193000"/>
                     <Tuesday MorningFrom="090000" Noon="193000"/>
                     <Wednesday MorningFrom="090000" Noon="193000"/>
@@ -38,32 +38,6 @@
                     <Saturday MorningFrom="090000" Noon="193000"/>
                 </Validity>
             </GoodsReceipt>
-            <TradingHoursException>
-                <ValidFromDate>20171001</ValidFromDate>
-                <ValidToDate>20171001</ValidToDate>
-                <Validity>
-                    <Sunday MorningFrom="000000" Noon="000000"/>
-                    <Monday/>
-                    <Tuesday/>
-                    <Wednesday/>
-                    <Thursday/>
-                    <Friday/>
-                    <Saturday/>
-                </Validity>
-            </TradingHoursException>
-            <TradingHoursException>
-                <ValidFromDate>20171002</ValidFromDate>
-                <ValidToDate>20171002</ValidToDate>
-                <Validity>
-                    <Sunday/>
-                    <Monday MorningFrom="000000" Noon="000000"/>
-                    <Tuesday/>
-                    <Wednesday/>
-                    <Thursday/>
-                    <Friday/>
-                    <Saturday/>
-                </Validity>
-            </TradingHoursException>
         </ns0:Site>
     </ns0:Payload>
 </ns0:MnSDocument>

@@ -12,15 +12,15 @@ public class WeeklyScheduleException {
 
 	private LocalDate validTo;
 
-	private WeeklySchedule exceptionSchedule;
+	private WeeklySchedule exception;
 
 	public WeeklyScheduleException() {
 	}
 
-	public WeeklyScheduleException(final LocalDate validFrom, final LocalDate validTo, final WeeklySchedule exceptionSchedule) {
+	public WeeklyScheduleException(final LocalDate validFrom, final LocalDate validTo, final WeeklySchedule exception) {
 		this.validFrom = validFrom;
 		this.validTo = validTo;
-		this.exceptionSchedule = exceptionSchedule;
+		this.exception = exception;
 	}
 
 	public LocalDate getValidFrom() {
@@ -39,12 +39,12 @@ public class WeeklyScheduleException {
 		this.validTo = validTo;
 	}
 
-	public WeeklySchedule getExceptionSchedule() {
-		return exceptionSchedule;
+	public WeeklySchedule getException() {
+		return exception;
 	}
 
-	public void setExceptionSchedule(final WeeklySchedule exceptionSchedule) {
-		this.exceptionSchedule = exceptionSchedule;
+	public void setException(final WeeklySchedule exception) {
+		this.exception = exception;
 	}
 
 	@Override
@@ -62,7 +62,7 @@ public class WeeklyScheduleException {
 		return new EqualsBuilder()
 				.append(validFrom, that.validFrom)
 				.append(validTo, that.validTo)
-				.append(exceptionSchedule, that.exceptionSchedule)
+				.append(exception, that.exception)
 				.isEquals();
 	}
 
@@ -71,7 +71,7 @@ public class WeeklyScheduleException {
 		return new HashCodeBuilder(17, 37)
 				.append(validFrom)
 				.append(validTo)
-				.append(exceptionSchedule)
+				.append(exception)
 				.toHashCode();
 	}
 
@@ -80,7 +80,7 @@ public class WeeklyScheduleException {
 		return new ToStringBuilder(this)
 				.append("validFrom", validFrom)
 				.append("validTo", validTo)
-				.append("exceptionSchedule", exceptionSchedule)
+				.append("exception", exception)
 				.toString();
 	}
 }

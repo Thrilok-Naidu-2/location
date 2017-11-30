@@ -83,7 +83,7 @@ public class LocationTimesParser {
 
 		Collection<WeeklyScheduleException> scheduleExceptions = retrieveScheduleExceptions(site.getTradingHoursExceptions());
 
-		return new OperationalTimesSchedule(baseSchedule, scheduleExceptions);
+		return baseSchedule == null && scheduleExceptions == null ? null : new OperationalTimesSchedule(baseSchedule, scheduleExceptions);
 	}
 
 	private WeeklySchedule retrieveBaseSchedule(GoodsReceipt goodsReceipt) {
@@ -139,7 +139,7 @@ public class LocationTimesParser {
 
 		LocalTime to = parseLocalTime(timeRange.getNoon());
 
-		return new ScheduleTimes(from, to);
+		return from == null && to == null ? null : new ScheduleTimes(from, to);
 	}
 
 	private WeeklyScheduleException retrieveScheduleException(TradingHoursException tradingHoursException) {
