@@ -32,11 +32,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
- * Tests for the entire messaging pipeline, following a message from MQ to Kafka to MongoDB.
+ * Note: this test requires a Mongo instances running on the default port (on the machine where the test is run).
  */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-public class KafkaIntegrationTest {
+public class LocationTimesExtractAcceptanceTest {
 
     private static final String FILE_NAME_SINGLE_LOCATION = "sample-location.xml";
 
@@ -49,7 +49,6 @@ public class KafkaIntegrationTest {
     private static final String FILE_NAME_THREE_LOCATIONS = "sample-multiple-locations.xml";
 
     private static final String FILE_NAME_THREE_LOCATIONS_UPDATED = "sample-multiple-locations-updated.xml";
-
 
     @Value("${kafka.topic}")
     private String topic;

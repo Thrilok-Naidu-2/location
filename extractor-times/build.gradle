@@ -10,19 +10,15 @@ jar {
 }
 
 dependencies {
-    compile "org.springframework.boot:spring-boot-starter-thymeleaf"
-    compile "org.apache.commons:commons-lang3:3.5"
+    compile "org.apache.commons:commons-lang3:3.7"
     compile "com.github.fge:json-schema-validator:2.2.6"
-    compile "io.springfox:springfox-swagger2:2.5.0"
-    compile "io.springfox:springfox-swagger-ui:2.5.0"
     compile "org.apache.tomcat.embed:tomcat-embed-core"
-    compile "org.springframework:spring-oxm:4.3.6.RELEASE"
+    compile "org.springframework:spring-oxm:5.0.2.RELEASE"
     compile "org.springframework.kafka:spring-kafka:1.2.2.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:1.2.2.RELEASE"
 
     compile "com.marksandspencer:common-utils:0.1"
 
-    testCompile "io.rest-assured:json-schema-validator:3.0.2"
-    acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
-    integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
+    testCompile "io.rest-assured:json-schema-validator:3.0.6"
+    acceptanceTestCompile "io.rest-assured:rest-assured:3.0.6"
 }
