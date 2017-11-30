@@ -38,31 +38,31 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class LocationTimesExtractAcceptanceTest {
 
-    private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL = "i005-for-sequence-single-location-initial.xml";
+    private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL = "messages/i005-for-sequence-single-location-initial.xml";
 
-    private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_UPDATED = "i005-for-sequence-single-location-updated.xml";
+    private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_UPDATED = "messages/i005-for-sequence-single-location-updated.xml";
 
-    private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_OUTDATED = "i005-for-sequence-single-location-outdated.xml";
+    private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_OUTDATED = "messages/i005-for-sequence-single-location-outdated.xml";
 
-    private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_DUPLICATE = "i005-for-sequence-single-location-duplicate.xml";
+    private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_DUPLICATE = "messages/i005-for-sequence-single-location-duplicate.xml";
 
-    private static final String MESSAGE_SEQUENCE_THREE_LOCATIONS_INITIAL = "i005-for-sequence-multiple-locations-initial.xml";
+    private static final String MESSAGE_SEQUENCE_THREE_LOCATIONS_INITIAL = "messages/i005-for-sequence-multiple-locations-initial.xml";
 
-    private static final String MESSAGE_SEQUENCE_THREE_LOCATIONS_UPDATED = "i005-for-sequence-multiple-locations-updated.xml";
+    private static final String MESSAGE_SEQUENCE_THREE_LOCATIONS_UPDATED = "messages/i005-for-sequence-multiple-locations-updated.xml";
 
-    private static final String MESSAGE_CONTENT_NO_DELIVERYTIME = "i005-for-content-no-deliverytime.xml";
+    private static final String MESSAGE_CONTENT_NO_DELIVERYTIME = "messages/i005-for-content-no-deliverytime.xml";
 
-    private static final String MESSAGE_CONTENT_BASE_ONLY = "i005-for-content-base-only.xml";
+    private static final String MESSAGE_CONTENT_BASE_ONLY = "messages/i005-for-content-base-only.xml";
 
-    private static final String MESSAGE_CONTENT_EMPTY_BASE_ONLY = "i005-for-content-empty-base-only.xml";
+    private static final String MESSAGE_CONTENT_EMPTY_BASE_ONLY = "messages/i005-for-content-empty-base-only.xml";
 
-    private static final String MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION = "i005-for-content-with-single-exception.xml";
+    private static final String MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION = "messages/i005-for-content-with-single-exception.xml";
 
-    private static final String MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS = "i005-for-content-with-multiple-exceptions.xml";
+    private static final String MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS = "messages/i005-for-content-with-multiple-exceptions.xml";
 
-    private static final String MESSAGE_CONTENT_WITH_PARTIAL_WEEK_EXCEPTION = "i005-for-content-with-partial-week-exception.xml";
+    private static final String MESSAGE_CONTENT_WITH_PARTIAL_WEEK_EXCEPTION = "messages/i005-for-content-with-partial-week-exception.xml";
 
-    private static final String MESSAGE_CONTENT_ZERO_TIME = "i005-for-content-zero-time.xml";
+    private static final String MESSAGE_CONTENT_ZERO_TIME = "messages/i005-for-content-zero-time.xml";
 
     @Value("${kafka.topic}")
     private String topic;
