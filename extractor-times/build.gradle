@@ -1,4 +1,4 @@
-mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
+mainClassName = "com.marksandspencer.extractor.Application"
 
 jar {
     baseName = 'location-service-extractor-times'
@@ -20,5 +20,6 @@ dependencies {
     compile "com.marksandspencer:common-utils:0.1"
 
     testCompile "io.rest-assured:json-schema-validator:3.0.6"
+    acceptanceTestCompile group: 'org.skyscreamer', name: 'jsonassert', version: '1.5.0'
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.6"
 }
