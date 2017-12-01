@@ -19,11 +19,15 @@ import java.util.concurrent.CountDownLatch;
 
 public class LocationTimesExtractor {
 
+    private static final String MDC_KEY_MESSAGE_TYPE = "messageType";
+
     private static final String MDC_KEY_TRANSACTION_ID = "transactionId";
 
     private static final String MDC_KEY_OFFSET = "offset";
 
-    public static final String MDC_KEY_MESSAGE_ID = "messageId";
+    private static final String MDC_KEY_MESSAGE_ID = "messageId";
+
+    private static final String I005_MESSAGE_TYPE = "I005";
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
@@ -38,6 +42,7 @@ public class LocationTimesExtractor {
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
         try {
+            MDC.put(MDC_KEY_MESSAGE_TYPE, I005_MESSAGE_TYPE);
             MDC.put(MDC_KEY_TRANSACTION_ID, UUID.randomUUID().toString());
             MDC.put(MDC_KEY_OFFSET, String.valueOf(record.offset()));
 

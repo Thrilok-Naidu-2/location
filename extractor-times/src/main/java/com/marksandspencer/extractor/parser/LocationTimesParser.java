@@ -23,10 +23,10 @@ import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 import static com.marksandspencer.helper.datetime.DateParserUtils.formatDate;
 import static java.util.Collections.emptyList;
+import static java.util.stream.Collectors.toList;
 import static org.springframework.util.Assert.notNull;
 
 @Component
@@ -41,11 +41,11 @@ public class LocationTimesParser {
 
 		validateMessage(i005Message);
 
-		Instant lastUpdated = retrieveLastUpdatedTimestamp(i005Message.getHeader());
+		Instant lastUpdated = retrieveLastUpdatedTimestamp(i005Message);
 
 		List<I005Message.Site> sites = getSites(i005Message);
 
-		List<LocationTimes> locationTimesForAllLocations = sites.stream().filter(this::isValidSite).map(site -> parseLocationTimesForSite(site, lastUpdated)).filter(Objects::nonNull).collect(Collectors.toList());
+		List<LocationTimes> locationTimesForAllLocations = sites.stream().filter(this::isValidSite).map(site -> parseLocationTimesForSite(site, lastUpdated)).filter(Objects::nonNull).collect(toList());
 
 		return locationTimesForAllLocations;
 	}
@@ -103,7 +103,7 @@ public class LocationTimesParser {
 			return null;
 		}
 
-		List<WeeklyScheduleException> scheduleExceptions = tradingHoursExceptions.stream().map(this::retrieveScheduleException).collect(Collectors.toList());
+		List<WeeklyScheduleException> scheduleExceptions = tradingHoursExceptions.stream().map(this::retrieveScheduleException).collect(toList());
 
 		return scheduleExceptions;
 	}
@@ -163,6 +163,7 @@ public class LocationTimesParser {
 
 		} catch (Exception exception) {
 			logger.error("Could not parse string as local time: " + timeString, exception);
+			//Not to fail fast, but continue processing other times for the same site
 			return null;
 		}
 	}
@@ -176,7 +177,8 @@ public class LocationTimesParser {
 	}
 
 	//TODO common location parser functionality
-	private Instant retrieveLastUpdatedTimestamp(final I005Message.Header header) {
+	private Instant retrieveLastUpdatedTimestamp(final I005Message i005Message) {
+		I005Message.Header header = i005Message.getHeader();
 		if (header != null) {
 			final String createdAt = header.getCreatedAt();
 			if (createdAt != null) {
@@ -185,7 +187,6 @@ public class LocationTimesParser {
 		}
 		return null;
 	}
-
 
 	//TODO common parser functionality
 	private void validateMessage(final I005Message i005Message) {

@@ -21,7 +21,6 @@ public class LocationTimesUpdateMessageHandler {
     @Autowired
     private LocationTimesRepository locationTimesRepository;
 
-
     public void processLocationTimes(List<LocationTimes> allLocationTimes) {
         if (allLocationTimes == null) {
             return;
@@ -30,7 +29,7 @@ public class LocationTimesUpdateMessageHandler {
         allLocationTimes.forEach(this::processLocationTimes);
     }
 
-    public void processLocationTimes(LocationTimes locationTimes) {
+    private void processLocationTimes(LocationTimes locationTimes) {
         try {
             MDC.put(MDC_KEY_LOCATION_ID, locationTimes.getLocationId());
 
@@ -49,7 +48,7 @@ public class LocationTimesUpdateMessageHandler {
             }
         } catch (Exception e) {
             logger.error("Error while processing location.", e);
-            //Continue processing for other sites
+            //Continue processing for other locations
         } finally {
             MDC.remove(MDC_KEY_LOCATION_ID);
         }
