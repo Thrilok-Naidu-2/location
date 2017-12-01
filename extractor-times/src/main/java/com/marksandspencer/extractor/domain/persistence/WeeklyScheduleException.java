@@ -1,5 +1,10 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -8,10 +13,15 @@ import java.time.LocalDate;
 
 public class WeeklyScheduleException {
 
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate validFrom;
 
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate validTo;
 
+	@JsonInclude(JsonInclude.Include.NON_NULL)
 	private WeeklySchedule exception;
 
 	public WeeklyScheduleException() {

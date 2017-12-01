@@ -1,5 +1,9 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.helper.datetime.CustomLocalTimeIsoDeserializer;
+import com.marksandspencer.helper.datetime.CustomLocalTimeIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -8,8 +12,12 @@ import java.time.LocalTime;
 
 public class ScheduleTimes {
 
+	@JsonSerialize(using = CustomLocalTimeIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalTimeIsoDeserializer.class)
 	private LocalTime openingTime;
 
+	@JsonSerialize(using = CustomLocalTimeIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalTimeIsoDeserializer.class)
 	private LocalTime closingTime;
 
 	public ScheduleTimes() {

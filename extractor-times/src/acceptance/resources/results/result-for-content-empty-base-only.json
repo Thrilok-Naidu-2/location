@@ -1,0 +1,36 @@
+{
+  "locationId": "1000000004396",
+  "tradingHours": {
+    "base": {
+      "sunday": {
+        "openingTime": null,
+        "closingTime": null
+      },
+      "monday": {
+        "openingTime": null,
+        "closingTime": null
+      },
+      "tuesday": {
+        "openingTime": null,
+        "closingTime": null
+      },
+      "wednesday": {
+        "openingTime": null,
+        "closingTime": null
+      },
+      "thursday": {
+        "openingTime": null,
+        "closingTime": null
+      },
+      "friday": {
+        "openingTime": null,
+        "closingTime": null
+      },
+      "saturday": {
+        "openingTime": null,
+        "closingTime": null
+      }
+    }
+  },
+  "lastUpdated": "2017-02-17T14:24:13Z"
+}

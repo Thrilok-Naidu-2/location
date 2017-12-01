@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.kafka.GoodsReceipt;
+import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.kafka.TimeRange;
 import com.marksandspencer.extractor.domain.kafka.TradingHoursException;
 import com.marksandspencer.extractor.domain.kafka.Validity;
@@ -21,7 +21,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -82,7 +81,7 @@ public class LocationTimesParser {
 
 		WeeklySchedule baseSchedule = retrieveBaseSchedule(site.getGoodsReceipt());
 
-		Collection<WeeklyScheduleException> scheduleExceptions = retrieveScheduleExceptions(site.getTradingHoursExceptions());
+		List<WeeklyScheduleException> scheduleExceptions = retrieveScheduleExceptions(site.getTradingHoursExceptions());
 
 		return baseSchedule == null && scheduleExceptions == null ? null : new OperationalTimesSchedule(baseSchedule, scheduleExceptions);
 	}
@@ -99,12 +98,12 @@ public class LocationTimesParser {
 		return weeklySchedule;
 	}
 
-	private Collection<WeeklyScheduleException> retrieveScheduleExceptions(List<TradingHoursException> tradingHoursExceptions) {
+	private List<WeeklyScheduleException> retrieveScheduleExceptions(List<TradingHoursException> tradingHoursExceptions) {
 		if (tradingHoursExceptions == null) {
 			return null;
 		}
 
-		Collection<WeeklyScheduleException> scheduleExceptions = tradingHoursExceptions.stream().map(this::retrieveScheduleException).collect(Collectors.toList());
+		List<WeeklyScheduleException> scheduleExceptions = tradingHoursExceptions.stream().map(this::retrieveScheduleException).collect(Collectors.toList());
 
 		return scheduleExceptions;
 	}
@@ -144,7 +143,7 @@ public class LocationTimesParser {
 
 		LocalTime to = parseLocalTime(timeRange.getNoon());
 
-		return from == null && to == null ? null : new ScheduleTimes(from, to);
+		return new ScheduleTimes(from, to);
 	}
 
 	private WeeklyScheduleException retrieveScheduleException(TradingHoursException tradingHoursException) {

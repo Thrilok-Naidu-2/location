@@ -1,16 +1,18 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-import java.util.Collection;
+import java.util.List;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class OperationalTimesSchedule {
 
 	private WeeklySchedule base;
 
-	private Collection<WeeklyScheduleException> exceptions;
+	private List<WeeklyScheduleException> exceptions;
 
 	public WeeklySchedule getBase() {
 		return base;
@@ -19,7 +21,7 @@ public class OperationalTimesSchedule {
 	public OperationalTimesSchedule() {
 	}
 
-	public OperationalTimesSchedule(final WeeklySchedule base, final Collection<WeeklyScheduleException> exceptions) {
+	public OperationalTimesSchedule(final WeeklySchedule base, final List<WeeklyScheduleException> exceptions) {
 		this.base = base;
 		this.exceptions = exceptions;
 	}
@@ -28,11 +30,11 @@ public class OperationalTimesSchedule {
 		this.base = base;
 	}
 
-	public Collection<WeeklyScheduleException> getExceptions() {
+	public List<WeeklyScheduleException> getExceptions() {
 		return exceptions;
 	}
 
-	public void setExceptions(final Collection<WeeklyScheduleException> exceptions) {
+	public void setExceptions(final List<WeeklyScheduleException> exceptions) {
 		this.exceptions = exceptions;
 	}
 

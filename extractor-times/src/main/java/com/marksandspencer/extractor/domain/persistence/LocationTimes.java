@@ -1,5 +1,10 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -16,8 +21,11 @@ public class LocationTimes {
 	@Size(min = 13, max = 13)
 	private String locationId;
 
+	@JsonInclude(JsonInclude.Include.NON_NULL)
 	private OperationalTimesSchedule tradingHours;
 
+	@JsonSerialize(using = CustomInstantIsoSerializer.class)
+	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 	private Instant lastUpdated;
 
 	public LocationTimes() {

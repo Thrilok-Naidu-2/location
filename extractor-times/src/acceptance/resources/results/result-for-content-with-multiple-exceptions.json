@@ -1,0 +1,106 @@
+{
+  "locationId": "1000000004396",
+  "tradingHours": {
+    "base": {
+      "sunday": {
+        "openingTime": "08:00",
+        "closingTime": "20:00"
+      },
+      "monday": {
+        "openingTime": "09:00",
+        "closingTime": "19:30"
+      },
+      "tuesday": {
+        "openingTime": "09:00",
+        "closingTime": "19:30"
+      },
+      "wednesday": {
+        "openingTime": "09:00",
+        "closingTime": "19:30"
+      },
+      "thursday": {
+        "openingTime": "09:00",
+        "closingTime": "19:30"
+      },
+      "friday": {
+        "openingTime": "09:00",
+        "closingTime": "19:30"
+      },
+      "saturday": {
+        "openingTime": "09:00",
+        "closingTime": "19:30"
+      }
+    },
+    "exceptions": [
+      {
+        "validFrom": "2017-09-18",
+        "validTo": "2017-10-02",
+        "exception": {
+          "sunday": {
+            "openingTime": "07:00",
+            "closingTime": "21:00"
+          },
+          "monday": {
+            "openingTime": "08:00",
+            "closingTime": "18:30"
+          },
+          "tuesday": {
+            "openingTime": "08:00",
+            "closingTime": "18:30"
+          },
+          "wednesday": {
+            "openingTime": "08:00",
+            "closingTime": "18:30"
+          },
+          "thursday": {
+            "openingTime": "08:00",
+            "closingTime": "18:30"
+          },
+          "friday": {
+            "openingTime": "08:00",
+            "closingTime": "18:30"
+          },
+          "saturday": {
+            "openingTime": "08:00",
+            "closingTime": "18:30"
+          }
+        }
+      },
+      {
+        "validFrom": "2017-10-18",
+        "validTo": "2017-11-02",
+        "exception": {
+          "sunday": {
+            "openingTime": "06:00",
+            "closingTime": "22:00"
+          },
+          "monday": {
+            "openingTime": "07:00",
+            "closingTime": "17:30"
+          },
+          "tuesday": {
+            "openingTime": "07:00",
+            "closingTime": "17:30"
+          },
+          "wednesday": {
+            "openingTime": "07:00",
+            "closingTime": "17:30"
+          },
+          "thursday": {
+            "openingTime": "07:00",
+            "closingTime": "17:30"
+          },
+          "friday": {
+            "openingTime": "07:00",
+            "closingTime": "17:30"
+          },
+          "saturday": {
+            "openingTime": "07:00",
+            "closingTime": "17:30"
+          }
+        }
+      }
+    ]
+  },
+  "lastUpdated": "2017-02-17T14:24:13Z"
+}

@@ -1,0 +1,72 @@
+{
+  "locationId": "1000000004396",
+  "tradingHours": {
+    "base": {
+      "sunday": {
+        "openingTime": "00:00",
+        "closingTime": "00:00"
+      },
+      "monday": {
+        "openingTime": "00:00",
+        "closingTime": "00:00"
+      },
+      "tuesday": {
+        "openingTime": "00:00",
+        "closingTime": "00:00"
+      },
+      "wednesday": {
+        "openingTime": "00:00",
+        "closingTime": "00:00"
+      },
+      "thursday": {
+        "openingTime": "00:00",
+        "closingTime": "00:00"
+      },
+      "friday": {
+        "openingTime": "00:00",
+        "closingTime": "00:00"
+      },
+      "saturday": {
+        "openingTime": "00:00",
+        "closingTime": "00:00"
+      }
+    },
+    "exceptions": [
+      {
+        "validFrom": "2017-09-18",
+        "validTo": "2017-10-02",
+        "exception": {
+          "sunday": {
+            "openingTime": "00:00",
+            "closingTime": "00:00"
+          },
+          "monday": {
+            "openingTime": "00:00",
+            "closingTime": "00:00"
+          },
+          "tuesday": {
+            "openingTime": "00:00",
+            "closingTime": "00:00"
+          },
+          "wednesday": {
+            "openingTime": "00:00",
+            "closingTime": "00:00"
+          },
+          "thursday": {
+            "openingTime": "00:00",
+            "closingTime": "00:00"
+          },
+          "friday": {
+            "openingTime": "00:00",
+            "closingTime": "00:00"
+          },
+          "saturday": {
+            "openingTime": "00:00",
+            "closingTime": "00:00"
+          }
+        }
+      }
+    ]
+  },
+  "lastUpdated": "2017-02-17T14:24:13Z"
+}

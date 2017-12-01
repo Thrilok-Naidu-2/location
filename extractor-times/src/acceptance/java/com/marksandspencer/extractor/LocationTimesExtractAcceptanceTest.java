@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.kafka.LocationTimesExtractor;
@@ -19,8 +21,13 @@ import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.io.File;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -29,6 +36,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.Assert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
@@ -64,6 +72,21 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String MESSAGE_CONTENT_ZERO_TIME = "messages/i005-for-content-zero-time.xml";
 
+    private static final String RESULT_CONTENT_NO_DELIVERYTIME = "results/result-for-content-no-deliverytime.json";
+
+    private static final String RESULT_CONTENT_BASE_ONLY = "results/result-for-content-base-only.json";
+
+    private static final String RESULT_CONTENT_EMPTY_BASE_ONLY = "results/result-for-content-empty-base-only.json";
+
+    private static final String RESULT_CONTENT_WITH_SINGLE_EXCEPTION = "results/result-for-content-with-single-exception.json";
+
+    private static final String RESULT_CONTENT_WITH_MULTIPLE_EXCEPTIONS = "results/result-for-content-with-multiple-exceptions.json";
+
+    private static final String RESULT_CONTENT_WITH_PARTIAL_WEEK_EXCEPTION = "results/result-for-content-with-partial-week-exception.json";
+
+    private static final String RESULT_CONTENT_ZERO_TIME = "results/result-for-content-zero-time.json";
+
+
     @Value("${kafka.topic}")
     private String topic;
 
@@ -81,7 +104,9 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static KafkaTemplate<LocationTimes, String> template;
 
-    private final List<LocationMessage> messages = new ArrayList<>();
+    private List<LocationMessage> messages = new ArrayList<>();
+
+    private List<LocationTimes> processedLocationTimes = new ArrayList<>();
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -100,122 +125,112 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldProcessNoDeliveryTime() throws InterruptedException {
-        addMessageFromFile(MESSAGE_CONTENT_NO_DELIVERYTIME);
-
-        sendMessages();
-
-        //TODO add content check
+    public void shouldProcessNoDeliveryTime() throws Exception {
+        sendMessage(MESSAGE_CONTENT_NO_DELIVERYTIME);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_NO_DELIVERYTIME);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithBaseOnly() throws InterruptedException {
-        addMessageFromFile(MESSAGE_CONTENT_BASE_ONLY);
-
-        sendMessages();
-
-        //TODO add content check
+    public void shouldProcessDeliveryTimeWithBaseOnly() throws Exception {
+        sendMessage(MESSAGE_CONTENT_BASE_ONLY);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_BASE_ONLY);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithEmptyBaseOnly() throws InterruptedException {
-        addMessageFromFile(MESSAGE_CONTENT_EMPTY_BASE_ONLY);
-
-        sendMessages();
-
-        //TODO add content check
+    public void shouldProcessDeliveryTimeWithEmptyBaseOnly() throws Exception {
+        sendMessage(MESSAGE_CONTENT_EMPTY_BASE_ONLY);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_EMPTY_BASE_ONLY);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithSingleException() throws InterruptedException {
-        addMessageFromFile(MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION);
-
-        sendMessages();
-
-        //TODO add content check
+    public void shouldProcessDeliveryTimeWithSingleException() throws Exception {
+        sendMessage(MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_SINGLE_EXCEPTION);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithMultipleExceptions() throws InterruptedException {
-        addMessageFromFile(MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS);
-
-        sendMessages();
-
-        //TODO add content check
+    public void shouldProcessDeliveryTimeWithMultipleExceptions() throws Exception {
+        sendMessage(MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_MULTIPLE_EXCEPTIONS);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithPartialWeekException() throws InterruptedException {
-        addMessageFromFile(MESSAGE_CONTENT_WITH_PARTIAL_WEEK_EXCEPTION);
-
-        sendMessages();
-
-        //TODO add content check
+    public void shouldProcessDeliveryTimeWithPartialWeekException() throws Exception {
+        sendMessage(MESSAGE_CONTENT_WITH_PARTIAL_WEEK_EXCEPTION);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_PARTIAL_WEEK_EXCEPTION);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithAllZeros() throws InterruptedException {
-        addMessageFromFile(MESSAGE_CONTENT_ZERO_TIME);
-
-        sendMessages();
-
-        //TODO add content check
+    public void shouldProcessDeliveryTimeWithAllZeros() throws Exception {
+        sendMessage(MESSAGE_CONTENT_ZERO_TIME);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_ZERO_TIME);
     }
 
     @Test
     public void shouldAddLocationTime() throws InterruptedException {
-        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
+        addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
+
+        processMessagesInOrder();
 
         assertNumberOfRepositoryUpdates(1);
     }
 
     @Test
     public void shouldUpdateLocationTime() throws InterruptedException {
-        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
-        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_UPDATED);
+        addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
+        addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_UPDATED);
+
+        processMessagesInOrder();
 
         assertNumberOfRepositoryUpdates(2);
     }
 
     @Test
     public void shouldNotUpdateOutdatedLocationTimes() throws InterruptedException {
-        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
-        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_OUTDATED);
+        addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
+        addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_OUTDATED);
+
+        processMessagesInOrder();
 
         assertNumberOfRepositoryUpdates(1);
     }
 
     @Test
     public void shouldUpdateDuplicateLocationTimes() throws InterruptedException {
-        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
-        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_DUPLICATE);
+        addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
+        addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_DUPLICATE);
+
+        processMessagesInOrder();
 
         assertNumberOfRepositoryUpdates(2);
     }
 
     @Test
     public void shouldAddLocationTimeForMultipleSites() throws InterruptedException {
-        addMessageFromFile(MESSAGE_SEQUENCE_THREE_LOCATIONS_INITIAL);
+        addMessage(MESSAGE_SEQUENCE_THREE_LOCATIONS_INITIAL);
+
+        processMessagesInOrder();
 
         assertNumberOfRepositoryUpdates(3);
     }
 
     @Test
     public void shouldOnlyUpdateLocationTimesWithOldTimestamp() throws InterruptedException {
-        addMessageFromFile(MESSAGE_SEQUENCE_THREE_LOCATIONS_INITIAL);
-        addMessageFromFile(MESSAGE_SEQUENCE_SINGLE_LOCATION_UPDATED);
-        addMessageFromFile(MESSAGE_SEQUENCE_THREE_LOCATIONS_UPDATED);
+        addMessage(MESSAGE_SEQUENCE_THREE_LOCATIONS_INITIAL);
+        addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_UPDATED);
+        addMessage(MESSAGE_SEQUENCE_THREE_LOCATIONS_UPDATED);
+
+        processMessagesInOrder();
 
         assertNumberOfRepositoryUpdates(6);
     }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
-        final List<LocationTimes> locationTimes = processMessagesIntoLocationTimes();
-        final Set<String> uniqueOpeningTimes = getUniqueOpeningTimes(locationTimes);
+        Set<LocalTime> uniqueOpeningTimes = getUniqueOpeningTimes(processedLocationTimes);
         assertThat(uniqueOpeningTimes.size()).isEqualTo(expectedUpdates);
     }
 
-    private void addMessageFromFile(final String fileName) {
+    private void addMessage(final String fileName) {
         final LocationMessage message = buildLocationMessageFromFile(fileName);
         messages.add(message);
     }
@@ -232,7 +247,7 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     private List<String> getLocationIdsFromSites(final List<I005Message.Site> sites) {
-        return sites.stream().map(site -> getLocationIdFromSite(site)).collect(Collectors.toList());
+        return sites.stream().map(this::getLocationIdFromSite).collect(Collectors.toList());
     }
 
     private String getLocationIdFromSite(final I005Message.Site site) {
@@ -247,18 +262,10 @@ public class LocationTimesExtractAcceptanceTest {
         return Stream.of(strings).anyMatch(element -> element == null);
     }
 
-    private List<LocationTimes> processMessagesIntoLocationTimes() throws InterruptedException {
-        final List<LocationTimes> locationTimes = new ArrayList<>();
-        for (final LocationMessage message : messages) {
-            putMessageOnKafka(message.getMessage());
-            locationTimes.addAll(message.getLocationIds().stream().map(locationId -> findByLocationId(locationId)).collect(Collectors.toList()));
-        }
-        return locationTimes;
-    }
-
-    private void sendMessages() throws InterruptedException {
+    private void processMessagesInOrder() throws InterruptedException {
         for (LocationMessage message : messages) {
             putMessageOnKafka(message.getMessage());
+            processedLocationTimes.addAll(message.getLocationIds().stream().map(this::findByLocationId).collect(Collectors.toList()));
         }
     }
 
@@ -272,19 +279,15 @@ public class LocationTimesExtractAcceptanceTest {
         return locationTimesRepository.findOne(locationId);
     }
 
-    private Set<String> getUniqueOpeningTimes(final List<LocationTimes> locationTimess) {
-        return locationTimess.stream().map(location -> location.getTradingHours().getBase().getSunday().getOpeningTime().toString()).collect(Collectors.toSet());
+    private Set<LocalTime> getUniqueOpeningTimes(final List<LocationTimes> locationTimes) {
+        return locationTimes.stream().map(location -> location.getTradingHours().getBase().getSunday().getOpeningTime()).distinct().collect(Collectors.toSet());
     }
 
     private Set<String> getUniqueLocationIdsFromMessages() {
-        final Set<String> ids = new HashSet<>();
-        for (LocationMessage message : messages) {
-            ids.addAll(message.getLocationIds());
-        }
-        return ids;
+        return messages.stream().map(LocationMessage::getLocationIds).flatMap(Collection::stream).distinct().collect(Collectors.toSet());
     }
 
-    private class LocationMessage {
+    private static class LocationMessage {
 
         private final List<String> locationIds;
 
@@ -302,6 +305,36 @@ public class LocationTimesExtractAcceptanceTest {
         public String getMessage() {
             return message;
         }
+    }
 
+    private void sendMessage(String messageFileName) throws InterruptedException {
+        addMessage(messageFileName);
+        processMessagesInOrder();
+    }
+
+    private void assertStoredLocationTimeIsAs(String jsonFileName) throws URISyntaxException, IOException {
+        LocationTimes result = getSingleResult();
+
+        ObjectMapper mapper = new ObjectMapper();
+
+        URL resource = this.getClass().getClassLoader().getResource(jsonFileName);
+
+        LocationTimes expected = mapper.readValue(new File(resource.toURI()), LocationTimes.class);
+
+        assertEquals(expected, result);
+    }
+
+    private LocationTimes getSingleResult() {
+        assertEquals(1, processedLocationTimes.size());
+        return processedLocationTimes.get(0);
+    }
+
+    //Left here because very useful when adding new testcases
+    private String getSingleResultAsJson() throws JsonProcessingException {
+        return asJson(getSingleResult());
+    }
+
+    protected String asJson(LocationTimes response) throws JsonProcessingException {
+        return new ObjectMapper().writeValueAsString(response);
     }
 }

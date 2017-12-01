@@ -3,7 +3,7 @@ package com.marksandspencer.helper.datetime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
-//TODO would be good to move to common utils
+//TODO should be moved to common utils
 public class LocalTimeUtils {
 
     private static final String TIME_FORMAT_WITH_SECONDS = "HHmmss";
