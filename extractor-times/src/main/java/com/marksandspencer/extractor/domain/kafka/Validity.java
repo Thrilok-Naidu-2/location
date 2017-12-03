@@ -25,6 +25,19 @@ public class Validity {
 	@XStreamAlias("Saturday")
 	private TimeRange saturday;
 
+	public Validity() {
+	}
+
+	public Validity(final TimeRange sunday, final TimeRange monday, final TimeRange tuesday, final TimeRange wednesday, final TimeRange thursday, final TimeRange friday, final TimeRange saturday) {
+		this.sunday = sunday;
+		this.monday = monday;
+		this.tuesday = tuesday;
+		this.wednesday = wednesday;
+		this.thursday = thursday;
+		this.friday = friday;
+		this.saturday = saturday;
+	}
+
 	public TimeRange getSunday() {
 		return sunday;
 	}

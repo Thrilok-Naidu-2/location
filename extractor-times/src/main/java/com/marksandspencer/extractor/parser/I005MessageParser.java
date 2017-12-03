@@ -15,6 +15,7 @@ import com.marksandspencer.helper.datetime.LocalTimeUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -30,22 +31,29 @@ import static java.util.stream.Collectors.toList;
 import static org.springframework.util.Assert.notNull;
 
 @Component
-public class LocationTimesParser {
+public class I005MessageParser {
 
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 
 	private static final String MDC_KEY_SITE_ID = "siteId";
 
+	private final I005MessageValidator i005MessageValidator;
+
+	@Autowired
+	public I005MessageParser(final I005MessageValidator i005MessageValidator) {
+		this.i005MessageValidator = i005MessageValidator;
+	}
+
 	public List<LocationTimes> parse(I005Message i005Message) {
 		notNull(i005Message);
 
-		validateMessage(i005Message);
+		i005MessageValidator.validateMessage(i005Message);
 
 		Instant lastUpdated = retrieveLastUpdatedTimestamp(i005Message);
 
 		List<I005Message.Site> sites = getSites(i005Message);
 
-		List<LocationTimes> locationTimesForAllLocations = sites.stream().filter(this::isValidSite).map(site -> parseLocationTimesForSite(site, lastUpdated)).filter(Objects::nonNull).collect(toList());
+		List<LocationTimes> locationTimesForAllLocations = sites.stream().filter(i005MessageValidator::isValidSite).map(site -> parseLocationTimesForSite(site, lastUpdated)).filter(Objects::nonNull).collect(toList());
 
 		return locationTimesForAllLocations;
 	}
@@ -188,39 +196,4 @@ public class LocationTimesParser {
 		return null;
 	}
 
-	//TODO common parser functionality
-	private void validateMessage(final I005Message i005Message) {
-		validateHeaderExists(i005Message);
-		validatePayloadExists(i005Message);
-	}
-
-	//TODO common parser functionality
-	private void validateHeaderExists(final I005Message i005Message) {
-		if (i005Message.getHeader() == null) {
-			throw new IllegalArgumentException("Header is null for I005 message.");
-		}
-	}
-
-	//TODO common parser functionality
-	private void validatePayloadExists(final I005Message i005Message) {
-
-		if (i005Message.getPayload() == null) {
-			throw new IllegalArgumentException("Payload is null for I005 message with header timestamp "
-					+ (i005Message.getHeader() != null ? i005Message.getHeader().getCreatedAt() : null));
-		}
-	}
-
-	//TODO common parser functionality
-	private boolean isValidSite(final I005Message.Site site) {
-
-		if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
-			logger.error(
-					"One or more mandatory parameters is missing/invalid in I005 Message. "
-							+ " intlLocNo1 is " + site.getIntlLocNo1()
-							+ " intlLocNo2 is " + site.getIntLocNo2()
-							+ " intLocNoInd is " + site.getIntLocNoInd());
-			return false;
-		}
-		return true;
-	}
 }

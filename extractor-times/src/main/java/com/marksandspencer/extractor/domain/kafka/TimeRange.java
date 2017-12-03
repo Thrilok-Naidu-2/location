@@ -13,6 +13,14 @@ public class TimeRange {
 	@XStreamAsAttribute
 	private String noon;
 
+	public TimeRange() {
+	}
+
+	public TimeRange(final String morningFrom, final String noon) {
+		this.morningFrom = morningFrom;
+		this.noon = noon;
+	}
+
 	public String getMorningFrom() {
 		return morningFrom;
 	}

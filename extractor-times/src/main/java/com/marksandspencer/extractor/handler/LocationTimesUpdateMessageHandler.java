@@ -11,6 +11,10 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.util.List;
 
+/**
+ * Note: It manages location times an-bloc as if it has only trading hours since this is the current requirement only.
+ * It needs to be refactored to be able to manage the update of different kind of time information separately once those are received from different sources.
+ */
 @Component
 public class LocationTimesUpdateMessageHandler {
 
