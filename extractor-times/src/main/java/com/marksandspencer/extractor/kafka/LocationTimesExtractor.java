@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.kafka;
 import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.exception.MarshallingException;
-import com.marksandspencer.extractor.handler.LocationTimesUpdateMessageHandler;
+import com.marksandspencer.extractor.handler.LocationTimesUpdateHandler;
 import com.marksandspencer.extractor.parser.I005MessageParser;
 import com.marksandspencer.helper.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -35,7 +35,7 @@ public class LocationTimesExtractor {
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
     @Autowired
-    private LocationTimesUpdateMessageHandler locationTimesUpdateHandler;
+    private LocationTimesUpdateHandler locationTimesUpdateHandler;
 
     @Autowired
     private I005MessageParser i005MessageParser;

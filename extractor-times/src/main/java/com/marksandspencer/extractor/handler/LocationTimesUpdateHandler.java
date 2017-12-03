@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
+import com.marksandspencer.extractor.domain.persistence.OperationalTimesSchedule;
 import com.marksandspencer.extractor.repository.LocationTimesRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,7 +17,7 @@ import java.util.List;
  * It needs to be refactored to be able to manage the update of different kind of time information separately once those are received from different sources.
  */
 @Component
-public class LocationTimesUpdateMessageHandler {
+public class LocationTimesUpdateHandler {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
@@ -39,42 +40,58 @@ public class LocationTimesUpdateMessageHandler {
 
             logger.info("Processing location times for location.");
 
-            LocationTimes existingLocation = locationTimesRepository.findOne(locationTimes.getLocationId());
+            processTradingHours(locationTimes);
 
-            if (existingLocation != null) {
-                logger.info("Location already exists");
-
-                processMessageIfMoreRecentOrSameAsExisting(locationTimes, existingLocation);
-            } else {
-                logger.info("Location does not exist yet");
-
-                processMessage(locationTimes);
-            }
         } catch (Exception e) {
-            logger.error("Error while processing location.", e);
+            logger.error("Error while processing location times for location.", e);
             //Continue processing for other locations
         } finally {
             MDC.remove(MDC_KEY_LOCATION_ID);
         }
     }
 
-    private void processMessageIfMoreRecentOrSameAsExisting(LocationTimes newLocationTimes, LocationTimes existingLocationTimes) {
-        if (isMoreRecentOrSameAsExisting(newLocationTimes, existingLocationTimes)) {
-            processMessage(newLocationTimes);
+    /**
+     * Note: The current implementation can have race condition with other type of (future) time updates if they are processed in different threads.
+     * When that requirement comes this method (or the whole class) needs to be refactored accordingly.
+     */
+    private void processTradingHours(LocationTimes locationTimes) {
+
+        LocationTimes existingLocationTimes = locationTimesRepository.findOne(locationTimes.getLocationId());
+
+        if (existingLocationTimes == null) {
+            logger.info("Location times does not exist yet.");
+
+            saveLocationTimes(locationTimes);
         } else {
-            logger.info("Location times are not the most recent. Ignoring.");
+            logger.info("Location times already exists.");
+
+            OperationalTimesSchedule newTradingHours = locationTimes.getTradingHours();
+
+            Instant newTimestamp = newTradingHours != null ? newTradingHours.getLastUpdated() : null;
+
+            OperationalTimesSchedule existingTradingHours = existingLocationTimes.getTradingHours();
+
+            Instant existingTimestamp = existingTradingHours != null ? existingTradingHours.getLastUpdated() : null;
+
+            if (isMoreRecentOrSameAsExisting(newTimestamp, existingTimestamp)) {
+                logger.info("Updating trading hours for existing location times.");
+
+                //In the future, the existing location times can have already different type of times set, therefore we set and save the trading hours on that document.
+                existingLocationTimes.setTradingHours(newTradingHours);
+
+                saveLocationTimes(existingLocationTimes);
+            } else {
+                logger.info("Trading hours are not the most recent. Ignoring.");
+            }
         }
     }
 
-    private boolean isMoreRecentOrSameAsExisting(LocationTimes newLocationTimes, LocationTimes existingLocationTimes) {
-        Instant existingTimestamp = existingLocationTimes.getLastUpdated();
+    private boolean isMoreRecentOrSameAsExisting(Instant newTimestamp, Instant existingTimestamp) {
 
         if (existingTimestamp == null) {
             logger.warn("No last updated timestamp was found for existing location times.");
             return true;
         }
-
-        Instant newTimestamp = newLocationTimes.getLastUpdated();
 
         if (newTimestamp == null) {
             logger.warn("No last updated timestamp was found for new location times.");
@@ -90,7 +107,7 @@ public class LocationTimesUpdateMessageHandler {
         return cmp >= 0;
     }
 
-    private void processMessage(LocationTimes locationTimes) {
+    private void saveLocationTimes(LocationTimes locationTimes) {
         logger.info("Saving location times for location.");
 
         locationTimesRepository.save(locationTimes);

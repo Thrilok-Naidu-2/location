@@ -49,11 +49,11 @@ public class I005MessageParser {
 
 		i005MessageValidator.validateMessage(i005Message);
 
-		Instant lastUpdated = retrieveLastUpdatedTimestamp(i005Message);
+		Instant messageTimestamp = retrieveMessageTimestamp(i005Message);
 
 		List<I005Message.Site> sites = getSites(i005Message);
 
-		List<LocationTimes> locationTimesForAllLocations = sites.stream().filter(i005MessageValidator::isValidSite).map(site -> parseLocationTimesForSite(site, lastUpdated)).filter(Objects::nonNull).collect(toList());
+		List<LocationTimes> locationTimesForAllLocations = sites.stream().filter(i005MessageValidator::isValidSite).map(site -> parseLocationTimesForSite(site, messageTimestamp)).filter(Objects::nonNull).collect(toList());
 
 		return locationTimesForAllLocations;
 	}
@@ -63,7 +63,7 @@ public class I005MessageParser {
 		return sites != null ? sites : emptyList();
 	}
 
-	private LocationTimes parseLocationTimesForSite(I005Message.Site site, Instant lastUpdated) {
+	private LocationTimes parseLocationTimesForSite(I005Message.Site site, Instant messageTimestamp) {
 		try {
 			String locationId = retrieveLocationId(site);
 
@@ -71,9 +71,9 @@ public class I005MessageParser {
 
 			logger.info("Parsing location times for site.");
 
-			OperationalTimesSchedule tradingHours = retrieveTradingHours(site);
+			OperationalTimesSchedule tradingHours = retrieveTradingHours(site, messageTimestamp);
 
-			return new LocationTimes(locationId, tradingHours, lastUpdated);
+			return new LocationTimes(locationId, tradingHours);
 
 		} catch (Exception exception) {
 			logger.error("Could not parse location times for site.", exception);
@@ -85,13 +85,13 @@ public class I005MessageParser {
 		}
 	}
 
-	private OperationalTimesSchedule retrieveTradingHours(I005Message.Site site) {
+	private OperationalTimesSchedule retrieveTradingHours(I005Message.Site site, Instant messageTimestamp) {
 
 		WeeklySchedule baseSchedule = retrieveBaseSchedule(site.getGoodsReceipt());
 
 		List<WeeklyScheduleException> scheduleExceptions = retrieveScheduleExceptions(site.getTradingHoursExceptions());
 
-		return baseSchedule == null && scheduleExceptions == null ? null : new OperationalTimesSchedule(baseSchedule, scheduleExceptions);
+		return baseSchedule == null && scheduleExceptions == null ? null : new OperationalTimesSchedule(messageTimestamp, baseSchedule, scheduleExceptions);
 	}
 
 	private WeeklySchedule retrieveBaseSchedule(GoodsReceipt goodsReceipt) {
@@ -185,7 +185,7 @@ public class I005MessageParser {
 	}
 
 	//TODO common location parser functionality
-	private Instant retrieveLastUpdatedTimestamp(final I005Message i005Message) {
+	private Instant retrieveMessageTimestamp(final I005Message i005Message) {
 		I005Message.Header header = i005Message.getHeader();
 		if (header != null) {
 			final String createdAt = header.getCreatedAt();

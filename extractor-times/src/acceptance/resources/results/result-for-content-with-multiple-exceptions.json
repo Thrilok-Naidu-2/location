@@ -1,6 +1,7 @@
 {
   "locationId": "1000000004396",
   "tradingHours": {
+    "lastUpdated": "2017-02-17T14:24:13Z",
     "base": {
       "sunday": {
         "openingTime": "08:00",
@@ -101,6 +102,5 @@
         }
       }
     ]
-  },
-  "lastUpdated": "2017-02-17T14:24:13Z"
+  }
 }

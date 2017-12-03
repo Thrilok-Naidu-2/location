@@ -1,14 +1,23 @@
 package com.marksandspencer.extractor.domain.persistence;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
+import java.time.Instant;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class OperationalTimesSchedule {
+
+	@JsonSerialize(using = CustomInstantIsoSerializer.class)
+	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+	private Instant lastUpdated;
 
 	private WeeklySchedule base;
 
@@ -21,9 +30,18 @@ public class OperationalTimesSchedule {
 	public OperationalTimesSchedule() {
 	}
 
-	public OperationalTimesSchedule(final WeeklySchedule base, final List<WeeklyScheduleException> exceptions) {
+	public OperationalTimesSchedule(final Instant lastUpdated, final WeeklySchedule base, final List<WeeklyScheduleException> exceptions) {
+		this.lastUpdated = lastUpdated;
 		this.base = base;
 		this.exceptions = exceptions;
+	}
+
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
+
+	public void setLastUpdated(final Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
 	}
 
 	public void setBase(final WeeklySchedule base) {
@@ -51,6 +69,7 @@ public class OperationalTimesSchedule {
 		final OperationalTimesSchedule that = (OperationalTimesSchedule) o;
 
 		return new EqualsBuilder()
+				.append(lastUpdated, that.lastUpdated)
 				.append(base, that.base)
 				.append(exceptions, that.exceptions)
 				.isEquals();
@@ -59,6 +78,7 @@ public class OperationalTimesSchedule {
 	@Override
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
+				.append(lastUpdated)
 				.append(base)
 				.append(exceptions)
 				.toHashCode();
@@ -67,6 +87,7 @@ public class OperationalTimesSchedule {
 	@Override
 	public String toString() {
 		return new ToStringBuilder(this)
+				.append("lastUpdated", lastUpdated)
 				.append("base", base)
 				.append("exceptions", exceptions)
 				.toString();
