@@ -14,6 +14,14 @@ public class I005Message {
     @XStreamAlias("Payload")
     private Payload payload;
 
+    public I005Message() {
+    }
+
+    public I005Message(final Header header, final Payload payload) {
+        this.header = header;
+        this.payload = payload;
+    }
+
     public Header getHeader() {
         return header;
     }
@@ -37,6 +45,14 @@ public class I005Message {
         @XStreamAlias("MessageId")
         private String messageId;
 
+        public Header() {
+        }
+
+        public Header(final String createdAt, final String messageId) {
+            this.createdAt = createdAt;
+            this.messageId = messageId;
+        }
+
         public String getCreatedAt() {
             return createdAt;
         }
@@ -58,6 +74,13 @@ public class I005Message {
 
         @XStreamImplicit(itemFieldName = "Site")
         private List<Site> site;
+
+        public Payload() {
+        }
+
+        public Payload(final List<Site> site) {
+            this.site = site;
+        }
 
         public List<Site> getSite() {
             return site;
@@ -83,6 +106,17 @@ public class I005Message {
 
         @XStreamImplicit(itemFieldName = "TradingHoursException")
         private List<TradingHoursException> tradingHoursExceptions;
+
+        public Site() {
+        }
+
+        public Site(final String intlLocNo1, final String intLocNo2, final String intLocNoInd, final GoodsReceipt goodsReceipt, final List<TradingHoursException> tradingHoursExceptions) {
+            this.intlLocNo1 = intlLocNo1;
+            this.intLocNo2 = intLocNo2;
+            this.intLocNoInd = intLocNoInd;
+            this.goodsReceipt = goodsReceipt;
+            this.tradingHoursExceptions = tradingHoursExceptions;
+        }
 
         public String getIntlLocNo1() {
             return intlLocNo1;
