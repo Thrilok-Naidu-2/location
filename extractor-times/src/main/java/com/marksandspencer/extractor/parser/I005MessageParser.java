@@ -91,7 +91,7 @@ public class I005MessageParser {
 
 		List<WeeklyScheduleException> scheduleExceptions = retrieveScheduleExceptions(site.getTradingHoursExceptions());
 
-		return baseSchedule == null && scheduleExceptions == null ? null : new OperationalTimesSchedule(messageTimestamp, baseSchedule, scheduleExceptions);
+		return new OperationalTimesSchedule(messageTimestamp, baseSchedule, scheduleExceptions);
 	}
 
 	private WeeklySchedule retrieveBaseSchedule(GoodsReceipt goodsReceipt) {

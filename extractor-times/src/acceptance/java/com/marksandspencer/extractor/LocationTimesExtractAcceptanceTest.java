@@ -58,7 +58,7 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String MESSAGE_SEQUENCE_THREE_LOCATIONS_UPDATED = "messages/i005-for-sequence-multiple-locations-updated.xml";
 
-    private static final String MESSAGE_CONTENT_NO_DELIVERYTIME = "messages/i005-for-content-no-trading-hours.xml";
+    private static final String MESSAGE_CONTENT_NO_TRADING_HOURS = "messages/i005-for-content-no-trading-hours.xml";
 
     private static final String MESSAGE_CONTENT_BASE_ONLY = "messages/i005-for-content-base-only.xml";
 
@@ -72,7 +72,7 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String MESSAGE_CONTENT_ZERO_TIME = "messages/i005-for-content-zero-time.xml";
 
-    private static final String RESULT_CONTENT_NO_DELIVERYTIME = "results/result-for-content-no-trading-hours.json";
+    private static final String RESULT_CONTENT_NO_TRADING_HOURS = "results/result-for-content-no-trading-hours.json";
 
     private static final String RESULT_CONTENT_BASE_ONLY = "results/result-for-content-base-only.json";
 
@@ -125,9 +125,9 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldProcessNoDeliveryTime() throws Exception {
-        sendMessage(MESSAGE_CONTENT_NO_DELIVERYTIME);
-        assertStoredLocationTimeIsAs(RESULT_CONTENT_NO_DELIVERYTIME);
+    public void shouldProcessNoTradingHours() throws Exception {
+        sendMessage(MESSAGE_CONTENT_NO_TRADING_HOURS);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_NO_TRADING_HOURS);
     }
 
     @Test
