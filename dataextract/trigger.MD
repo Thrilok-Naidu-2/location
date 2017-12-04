@@ -9,3 +9,4 @@
 - wrong units for memory
 - deployment trigger  
 - trigger to try test reports
+- trigger for dev cluster v3
