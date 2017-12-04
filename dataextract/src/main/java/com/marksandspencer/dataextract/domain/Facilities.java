@@ -15,8 +15,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
         "customerOrdering",
         "hotFoodSeating",
         "tillPointSales"
-
-})
+        })
 public class Facilities {
 
     @JsonProperty
