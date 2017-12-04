@@ -23,5 +23,15 @@
     "blockFromDate": "1988-01-01T00:00:00Z",
     "blockToDate": "9999-12-31T00:00:00Z"
   },
-  "legacyShortDesc": "012"
+  "legacyShortDesc": "012",
+  "facilities": {
+    "bakery": true,
+    "deli": false,
+    "patisserie": false,
+    "coffeeShop": true,
+    "newSellingChannel": false,
+    "customerOrdering": true,
+    "hotFoodSeating": false,
+    "tillPointSales": true
+  }
 }

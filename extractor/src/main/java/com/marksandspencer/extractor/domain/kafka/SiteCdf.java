@@ -99,6 +99,9 @@ public class SiteCdf {
         @XStreamImplicit(itemFieldName = "Customer")
         private List<Customer> customer;
 
+        @XStreamImplicit(itemFieldName = "ArticleGroup")
+        private List<ArticleGroup> articleGroupList;
+
         public static class Pos {
             @XStreamAlias("POSCurrency")
             protected String posCurrency;
@@ -261,6 +264,19 @@ public class SiteCdf {
             }
         }
 
+        public static class ArticleGroup {
+
+            @XStreamAlias("DeptNo")
+            private String deptNo;
+
+            public String getDeptNo() {
+                return deptNo;
+            }
+
+            public void setDeptNo(final String deptNo) {
+                this.deptNo = deptNo;
+            }
+        }
 
         public static class Layout {
             @XStreamAlias("BlockingReason")
@@ -376,6 +392,14 @@ public class SiteCdf {
 
         public void setCustomer(List<Customer> customer) {
             this.customer = customer;
+        }
+
+        public List<ArticleGroup> getArticleGroupList() {
+            return articleGroupList;
+        }
+
+        public void setArticleGroupList(final List<ArticleGroup> articleGroupList) {
+            this.articleGroupList = articleGroupList;
         }
 
         public String getSiteProfile() {
