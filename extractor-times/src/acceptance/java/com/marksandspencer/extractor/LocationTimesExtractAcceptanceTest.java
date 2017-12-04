@@ -226,8 +226,8 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
-        Set<LocalTime> uniqueOpeningTimes = getUniqueOpeningTimes(processedLocationTimes);
-        assertThat(uniqueOpeningTimes.size()).isEqualTo(expectedUpdates);
+        Set<LocalTime> uniqueStartTimes = getUniqueStartTimes(processedLocationTimes);
+        assertThat(uniqueStartTimes.size()).isEqualTo(expectedUpdates);
     }
 
     private void addMessage(final String fileName) {
@@ -279,8 +279,8 @@ public class LocationTimesExtractAcceptanceTest {
         return locationTimesRepository.findOne(locationId);
     }
 
-    private Set<LocalTime> getUniqueOpeningTimes(final List<LocationTimes> locationTimes) {
-        return locationTimes.stream().map(location -> location.getTradingHours().getBase().getSunday().getOpeningTime()).distinct().collect(Collectors.toSet());
+    private Set<LocalTime> getUniqueStartTimes(final List<LocationTimes> locationTimes) {
+        return locationTimes.stream().map(location -> location.getTradingHours().getBase().getSunday().getStart()).distinct().collect(Collectors.toSet());
     }
 
     private Set<String> getUniqueLocationIdsFromMessages() {

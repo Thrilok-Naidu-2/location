@@ -4,32 +4,32 @@
     "lastUpdated": "2017-02-17T14:24:13Z",
     "base": {
       "sunday": {
-        "openingTime": "08:00",
-        "closingTime": "20:00"
+        "start": "08:00",
+        "end": "20:00"
       },
       "monday": {
-        "openingTime": "09:00",
-        "closingTime": "19:30"
+        "start": "09:00",
+        "end": "19:30"
       },
       "tuesday": {
-        "openingTime": "09:00",
-        "closingTime": "19:30"
+        "start": "09:00",
+        "end": "19:30"
       },
       "wednesday": {
-        "openingTime": "09:00",
-        "closingTime": "19:30"
+        "start": "09:00",
+        "end": "19:30"
       },
       "thursday": {
-        "openingTime": "09:00",
-        "closingTime": "19:30"
+        "start": "09:00",
+        "end": "19:30"
       },
       "friday": {
-        "openingTime": "09:00",
-        "closingTime": "19:30"
+        "start": "09:00",
+        "end": "19:30"
       },
       "saturday": {
-        "openingTime": "09:00",
-        "closingTime": "19:30"
+        "start": "09:00",
+        "end": "19:30"
       }
     }
   }

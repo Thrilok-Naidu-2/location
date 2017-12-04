@@ -4,32 +4,32 @@
     "lastUpdated": "2017-02-17T14:24:13Z",
     "base": {
       "sunday": {
-        "openingTime": null,
-        "closingTime": null
+        "start": null,
+        "end": null
       },
       "monday": {
-        "openingTime": null,
-        "closingTime": null
+        "start": null,
+        "end": null
       },
       "tuesday": {
-        "openingTime": null,
-        "closingTime": null
+        "start": null,
+        "end": null
       },
       "wednesday": {
-        "openingTime": null,
-        "closingTime": null
+        "start": null,
+        "end": null
       },
       "thursday": {
-        "openingTime": null,
-        "closingTime": null
+        "start": null,
+        "end": null
       },
       "friday": {
-        "openingTime": null,
-        "closingTime": null
+        "start": null,
+        "end": null
       },
       "saturday": {
-        "openingTime": null,
-        "closingTime": null
+        "start": null,
+        "end": null
       }
     }
   }

@@ -14,34 +14,34 @@ public class ScheduleTimes {
 
 	@JsonSerialize(using = CustomLocalTimeIsoSerializer.class)
 	@JsonDeserialize(using = CustomLocalTimeIsoDeserializer.class)
-	private LocalTime openingTime;
+	private LocalTime start;
 
 	@JsonSerialize(using = CustomLocalTimeIsoSerializer.class)
 	@JsonDeserialize(using = CustomLocalTimeIsoDeserializer.class)
-	private LocalTime closingTime;
+	private LocalTime end;
 
 	public ScheduleTimes() {
 	}
 
-	public ScheduleTimes(final LocalTime openingTime, final LocalTime closingTime) {
-		this.openingTime = openingTime;
-		this.closingTime = closingTime;
+	public ScheduleTimes(final LocalTime start, final LocalTime end) {
+		this.start = start;
+		this.end = end;
 	}
 
-	public LocalTime getOpeningTime() {
-		return openingTime;
+	public LocalTime getStart() {
+		return start;
 	}
 
-	public void setOpeningTime(final LocalTime openingTime) {
-		this.openingTime = openingTime;
+	public void setStart(final LocalTime start) {
+		this.start = start;
 	}
 
-	public LocalTime getClosingTime() {
-		return closingTime;
+	public LocalTime getEnd() {
+		return end;
 	}
 
-	public void setClosingTime(final LocalTime closingTime) {
-		this.closingTime = closingTime;
+	public void setEnd(final LocalTime end) {
+		this.end = end;
 	}
 
 	@Override
@@ -57,24 +57,24 @@ public class ScheduleTimes {
 		final ScheduleTimes that = (ScheduleTimes) o;
 
 		return new EqualsBuilder()
-				.append(openingTime, that.openingTime)
-				.append(closingTime, that.closingTime)
+				.append(start, that.start)
+				.append(end, that.end)
 				.isEquals();
 	}
 
 	@Override
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
-				.append(openingTime)
-				.append(closingTime)
+				.append(start)
+				.append(end)
 				.toHashCode();
 	}
 
 	@Override
 	public String toString() {
 		return new ToStringBuilder(this)
-				.append("openingTime", openingTime)
-				.append("closingTime", closingTime)
+				.append("start", start)
+				.append("end", end)
 				.toString();
 	}
 }

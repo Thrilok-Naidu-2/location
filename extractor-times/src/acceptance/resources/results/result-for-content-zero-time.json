@@ -4,32 +4,32 @@
     "lastUpdated": "2017-02-17T14:24:13Z",
     "base": {
       "sunday": {
-        "openingTime": "00:00",
-        "closingTime": "00:00"
+        "start": "00:00",
+        "end": "00:00"
       },
       "monday": {
-        "openingTime": "00:00",
-        "closingTime": "00:00"
+        "start": "00:00",
+        "end": "00:00"
       },
       "tuesday": {
-        "openingTime": "00:00",
-        "closingTime": "00:00"
+        "start": "00:00",
+        "end": "00:00"
       },
       "wednesday": {
-        "openingTime": "00:00",
-        "closingTime": "00:00"
+        "start": "00:00",
+        "end": "00:00"
       },
       "thursday": {
-        "openingTime": "00:00",
-        "closingTime": "00:00"
+        "start": "00:00",
+        "end": "00:00"
       },
       "friday": {
-        "openingTime": "00:00",
-        "closingTime": "00:00"
+        "start": "00:00",
+        "end": "00:00"
       },
       "saturday": {
-        "openingTime": "00:00",
-        "closingTime": "00:00"
+        "start": "00:00",
+        "end": "00:00"
       }
     },
     "exceptions": [
@@ -38,32 +38,32 @@
         "validTo": "2017-10-02",
         "exception": {
           "sunday": {
-            "openingTime": "00:00",
-            "closingTime": "00:00"
+            "start": "00:00",
+            "end": "00:00"
           },
           "monday": {
-            "openingTime": "00:00",
-            "closingTime": "00:00"
+            "start": "00:00",
+            "end": "00:00"
           },
           "tuesday": {
-            "openingTime": "00:00",
-            "closingTime": "00:00"
+            "start": "00:00",
+            "end": "00:00"
           },
           "wednesday": {
-            "openingTime": "00:00",
-            "closingTime": "00:00"
+            "start": "00:00",
+            "end": "00:00"
           },
           "thursday": {
-            "openingTime": "00:00",
-            "closingTime": "00:00"
+            "start": "00:00",
+            "end": "00:00"
           },
           "friday": {
-            "openingTime": "00:00",
-            "closingTime": "00:00"
+            "start": "00:00",
+            "end": "00:00"
           },
           "saturday": {
-            "openingTime": "00:00",
-            "closingTime": "00:00"
+            "start": "00:00",
+            "end": "00:00"
           }
         }
       }
