@@ -62,6 +62,8 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String MESSAGE_CONTENT_BASE_ONLY = "messages/i005-for-content-base-only.xml";
 
+    private static final String MESSAGE_CONTENT_BASE_ONLY_DAY_NOT_SET = "messages/i005-for-content-base-only-day-not-set.xml";
+
     private static final String MESSAGE_CONTENT_EMPTY_BASE_ONLY = "messages/i005-for-content-empty-base-only.xml";
 
     private static final String MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION = "messages/i005-for-content-with-single-exception.xml";
@@ -75,6 +77,8 @@ public class LocationTimesExtractAcceptanceTest {
     private static final String RESULT_CONTENT_NO_TRADING_HOURS = "results/result-for-content-no-trading-hours.json";
 
     private static final String RESULT_CONTENT_BASE_ONLY = "results/result-for-content-base-only.json";
+
+    private static final String RESULT_CONTENT_BASE_ONLY_DAY_NOT_SET = "results/result-for-content-base-only-day-not-set.json";
 
     private static final String RESULT_CONTENT_EMPTY_BASE_ONLY = "results/result-for-content-empty-base-only.json";
 
@@ -140,6 +144,12 @@ public class LocationTimesExtractAcceptanceTest {
     public void shouldProcessDeliveryTimeWithBaseOnly() throws Exception {
         sendMessage(MESSAGE_CONTENT_BASE_ONLY);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_BASE_ONLY);
+    }
+
+    @Test
+    public void shouldProcessDeliveryTimeWithBaseOnlyWhenADayNotSet() throws Exception {
+        sendMessage(MESSAGE_CONTENT_BASE_ONLY_DAY_NOT_SET);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_BASE_ONLY_DAY_NOT_SET);
     }
 
     @Test
