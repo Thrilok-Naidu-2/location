@@ -13,6 +13,140 @@
 			"description": "based on I0005/Site/GoodsReceipt",
 			"type": "object",
 			"properties": {
+				"base": {
+					"description": "base times for the trading hour object",
+					"type": "object",
+					"properties": {
+						"sunday": {
+							"type": "object",
+							"properties": {
+								"start": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"end": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"start",
+								"end"
+							]
+						},
+						"monday": {
+							"type": "object",
+							"properties": {
+								"start": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"end": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"start",
+								"end"
+							]
+						},
+						"tuesday": {
+							"type": "object",
+							"properties": {
+								"start": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"end": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"start",
+								"end"
+							]
+						},
+						"wednesday": {
+							"type": "object",
+							"properties": {
+								"start": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"end": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"start",
+								"end"
+							]
+						},
+						"thursday": {
+							"type": "object",
+							"properties": {
+								"start": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"end": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"start",
+								"end"
+							]
+						},
+						"friday": {
+							"type": "object",
+							"properties": {
+								"start": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"end": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"start",
+								"end"
+							]
+						},
+						"saturday": {
+							"type": "object",
+							"properties": {
+								"start": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								},
+								"end": {
+									"type": "string",
+									"pattern": "^[0-2][0-9]:[0-5][0-9]$"
+								}
+							},
+							"required": [
+								"start",
+								"end"
+							]
+						}
+					},
+					"required": [
+						"sunday",
+						"monday",
+						"tuesday",
+						"wednesday",
+						"thursday",
+						"friday",
+						"saturday"
+					]
+				},
 				"exceptions": {
 					"description": "exception times - based on I0005/Site/TradingHoursException",
 					"type": "array",
@@ -147,16 +281,7 @@
 											"end"
 										]
 									}
-								},
-								"required": [
-									"sunday",
-									"monday",
-									"tuesday",
-									"wednesday",
-									"thursday",
-									"friday",
-									"saturday"
-								]
+								}
 							}
 						},
 						"required": [
