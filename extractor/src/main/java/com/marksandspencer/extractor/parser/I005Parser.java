@@ -3,12 +3,12 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.Address;
+import com.marksandspencer.extractor.domain.persistence.Facilities;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
-import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.marksandspencer.helper.location.DateParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -19,6 +19,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static com.marksandspencer.extractor.domain.persistence.Location.ContactLocationType;
 import static com.marksandspencer.extractor.domain.persistence.Location.LegacyValues;
@@ -28,20 +29,14 @@ import static com.marksandspencer.extractor.domain.persistence.Location.Location
 @Component
 public class I005Parser {
 
-	public static final String DECIMAL_POINT = ".";
-
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-	Location location;
-
-	private final LocalDateTimeConverter localDateTimeConverter = new LocalDateTimeConverter();
 
 	public List<Location> parse(final SiteCdf siteCdf) {
 		final List<Location> locationList = new ArrayList<Location>();
 		validateMessage(siteCdf);
 
-		if (siteCdf.getPayload() != null && siteCdf.getPayload().getSite() != null) {
-			for (SiteCdf.Site site : siteCdf.getPayload().getSite()) {
+		if (siteCdf.getPayload().getSite() != null) {
+			for (final SiteCdf.Site site : siteCdf.getPayload().getSite()) {
 				if (isValidSite(site) ) {
 					final Location location = new Location();
 
@@ -68,12 +63,57 @@ public class I005Parser {
 							site.getPos() != null && site.getPos().getPosCurrency() != null
 									? site.getPos().getPosCurrency() : null);
 					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
+					location.setFacilities(retrieveStoreFacilities(site));
 					location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
 					locationList.add(location);
 				}
 			}
 		}
 		return locationList;
+	}
+
+	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {
+		final Facilities facilities = new Facilities();
+		if (site.getArticleGroupList() == null) {
+			return facilities;
+		}
+
+		// For each article group, filter out those that have a null deptNo.
+		// Otherwise map to the deptNo, get a distinct list of depts and return as array
+		final List<String> depts = site.getArticleGroupList().stream().filter(a -> a.getDeptNo() != null).map(SiteCdf.Site.ArticleGroup::getDeptNo).distinct().collect(Collectors.toList());
+
+		for (final String dept : depts) {
+			switch (dept.trim().toUpperCase()) {
+				case "ZF01":
+					facilities.setBakery(true);
+					break;
+				case "ZF02":
+					facilities.setDeli(true);
+					break;
+				case "ZF03":
+					facilities.setPatisserie(true);
+					break;
+				case "ZF04":
+					facilities.setCoffeeShop(true);
+					break;
+				case "ZF05":
+					facilities.setNewSellingChannel(true);
+					break;
+				case "ZF06":
+					facilities.setCustomerOrdering(true);
+					break;
+				case "ZF07":
+					facilities.setHotFoodSeating(true);
+					break;
+				case "ZF08":
+					facilities.setTillPointSales(true);
+					break;
+				default:
+					break;
+			}
+		}
+
+		return facilities;
 	}
 
 	private Instant retrieveLastUpdatedTimestamp(final SiteCdf.Header header) {

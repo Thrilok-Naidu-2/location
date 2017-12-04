@@ -54,6 +54,8 @@ public class Location {
 
     private String legacyShortDesc;
 
+    private Facilities facilities;
+
     public String getLocationId() {
         return locationId;
     }
@@ -206,7 +208,6 @@ public class Location {
         this.lastUpdatedTimestamp = lastUpdatedTimestamp;
     }
 
-
     public String getSiteCat() {
         return siteCat;
     }
@@ -221,6 +222,14 @@ public class Location {
 
     public void setLegacyShortDesc(final String legacyShortDesc) {
         this.legacyShortDesc = legacyShortDesc;
+    }
+
+    public Facilities getFacilities() {
+        return facilities;
+    }
+
+    public void setFacilities(final Facilities facilities) {
+        this.facilities = facilities;
     }
 
     @Override

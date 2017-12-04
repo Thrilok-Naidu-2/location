@@ -35,6 +35,22 @@ public class I005ParserTest {
     }
 
     @Test
+    public void testParserWhenSiteCdfFacilityIsValidIsSuccessful() {
+        final List<Location> locationList = parser.parse(buildMockedSiteCdfFacilityTest());
+        final Location location = locationList.get(0);
+        assertThat(location.getCurrencyCode(), is("EUR"));
+        assertThat(location.getLocationId(), is("1234567012349"));
+        assertThat(location.getSapSiteCode(), is("1234"));
+        assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC"));
+        assertThat(location.getLocationName(), is("SUPPLIER"));
+        assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
+        assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(LAST_UPDATED_TIMESTAMP).toString()));
+        assertThat(location.getFacilities().getTillPointSales(), is(true));
+        assertThat(location.getFacilities().getNewSellingChannel(), is(true));
+	    assertThat(location.getFacilities().getBakery(), is(false));
+    }
+
+    @Test
     public void testParserMultipleSitesSuccess() {
         final SiteCdf siteMessage = buildMockedSiteCdf();
         siteMessage.getPayload().getSite().add(buildMockedSite());
@@ -118,7 +134,7 @@ public class I005ParserTest {
         site.setSiteLongitude(longitude);
         siteMessage.getPayload().getSite().add(site);
 
-        final List<Location> locationList = parser.parse(siteMessage);
+        parser.parse(siteMessage);
     }
 
     @Test(expected = ParserException.class)
@@ -129,7 +145,7 @@ public class I005ParserTest {
         site.setSiteLatitude(latitude);
         siteMessage.getPayload().getSite().add(site);
 
-        final List<Location> locationList = parser.parse(siteMessage);
+        parser.parse(siteMessage);
     }
 
     @Test(expected = IllegalArgumentException.class)
@@ -164,6 +180,21 @@ public class I005ParserTest {
         assertEquals("Location should not be added when site number is invalid" , 0 , locationList.size());
     }
 
+    private SiteCdf buildMockedSiteCdfFacilityTest() {
+        final SiteCdf siteCdf = new SiteCdf();
+        final List<SiteCdf.Site> siteList = new ArrayList<>();
+        final SiteCdf.Header header = buildMockedHeader();
+        siteCdf.setHeader(header);
+
+        final SiteCdf.Payload payload = new SiteCdf.Payload();
+
+        siteList.add(buildMockedSiteFacilityTest());
+
+        payload.setSite(siteList);
+        siteCdf.setPayload(payload);
+        return siteCdf;
+    }
+
 
     private SiteCdf buildMockedSiteCdf() {
         final SiteCdf siteCdf = new SiteCdf();
@@ -184,6 +215,44 @@ public class I005ParserTest {
         final SiteCdf.Header header = new SiteCdf.Header();
         header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
         return header;
+    }
+
+    private SiteCdf.Site buildMockedSiteFacilityTest() {
+        final SiteCdf.Site site = new SiteCdf.Site();
+        site.setIntlLocNo1("1234567");
+        site.setIntLocNo2("01234");
+        site.setIntLocNoInd("9");
+
+        final SiteCdf.Site.Contacts contacts = new SiteCdf.Site.Contacts();
+        contacts.setSupplierName("SUPPLIER");
+        contacts.setSupplierAliasName("SUPPLIER LONG DESC");
+        final SiteCdf.Site.Layout layout = new SiteCdf.Site.Layout();
+        layout.setBlockingReason("02");
+        final SiteCdf.Site.Pos pos = new SiteCdf.Site.Pos();
+        pos.setPosCurrency("EUR");
+
+        final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
+        customer.setRole(Location.LegacyValues.LEGACY_ROLE.toString());
+        customer.setDeptNo("ZF08");
+        customer.setLastName("042");
+        final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
+        customers.add(customer);
+
+	    final SiteCdf.Site.ArticleGroup articleGroup = new SiteCdf.Site.ArticleGroup();
+	    final SiteCdf.Site.ArticleGroup articleGroup2 = new SiteCdf.Site.ArticleGroup();
+	    articleGroup.setDeptNo("ZF08");
+	    articleGroup2.setDeptNo("ZF05");
+	    final List<SiteCdf.Site.ArticleGroup> articleGroupList = new ArrayList<>(2);
+	    articleGroupList.add(articleGroup);
+	    articleGroupList.add(articleGroup2);
+
+	    site.setArticleGroupList(articleGroupList);
+        site.setContacts(contacts);
+        site.setLayout(layout);
+        site.setPos(pos);
+        site.setCustomer(customers);
+
+        return site;
     }
 
     private SiteCdf.Site buildMockedSite() {
