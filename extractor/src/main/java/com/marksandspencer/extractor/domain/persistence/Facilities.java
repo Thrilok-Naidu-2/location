@@ -1,5 +1,8 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class Facilities {
 
     private boolean bakery;

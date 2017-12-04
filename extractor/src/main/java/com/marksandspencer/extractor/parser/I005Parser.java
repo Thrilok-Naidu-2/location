@@ -3,14 +3,12 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.Address;
+import com.marksandspencer.extractor.domain.persistence.Facilities;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.extractor.domain.persistence.Telephone;
-import com.marksandspencer.extractor.domain.persistence.Facilities;
-
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
-import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.marksandspencer.helper.location.DateParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -31,20 +29,14 @@ import static com.marksandspencer.extractor.domain.persistence.Location.Location
 @Component
 public class I005Parser {
 
-	public static final String DECIMAL_POINT = ".";
-
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-	Location location;
-
-	private final LocalDateTimeConverter localDateTimeConverter = new LocalDateTimeConverter();
 
 	public List<Location> parse(final SiteCdf siteCdf) {
 		final List<Location> locationList = new ArrayList<Location>();
 		validateMessage(siteCdf);
 
-		if (siteCdf.getPayload() != null && siteCdf.getPayload().getSite() != null) {
-			for (SiteCdf.Site site : siteCdf.getPayload().getSite()) {
+		if (siteCdf.getPayload().getSite() != null) {
+			for (final SiteCdf.Site site : siteCdf.getPayload().getSite()) {
 				if (isValidSite(site) ) {
 					final Location location = new Location();
 
@@ -82,11 +74,16 @@ public class I005Parser {
 
 	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {
 		final Facilities facilities = new Facilities();
+		if (site.getArticleGroupList() == null) {
+			return facilities;
+		}
 
-		final List<String> depts = site.getArticleGroupList().stream().map(SiteCdf.Site.ArticleGroup::getDeptNo).distinct().collect(Collectors.toList());
+		// For each article group, filter out those that have a null deptNo.
+		// Otherwise map to the deptNo, get a distinct list of depts and return as array
+		final List<String> depts = site.getArticleGroupList().stream().filter(a -> a.getDeptNo() != null).map(SiteCdf.Site.ArticleGroup::getDeptNo).distinct().collect(Collectors.toList());
 
 		for (final String dept : depts) {
-			switch (dept) {
+			switch (dept.trim().toUpperCase()) {
 				case "ZF01":
 					facilities.setBakery(true);
 					break;
@@ -118,7 +115,7 @@ public class I005Parser {
 
 		return facilities;
 	}
-	
+
 	private Instant retrieveLastUpdatedTimestamp(final SiteCdf.Header header) {
 		if (header != null) {
 			final String createdAt = header.getCreatedAt();

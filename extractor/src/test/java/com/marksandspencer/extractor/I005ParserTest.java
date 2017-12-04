@@ -46,7 +46,8 @@ public class I005ParserTest {
         assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
         assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(LAST_UPDATED_TIMESTAMP).toString()));
         assertThat(location.getFacilities().getTillPointSales(), is(true));
-        assertThat(location.getFacilities().getBakery(), is(false));
+        assertThat(location.getFacilities().getNewSellingChannel(), is(true));
+	    assertThat(location.getFacilities().getBakery(), is(false));
     }
 
     @Test
@@ -133,7 +134,7 @@ public class I005ParserTest {
         site.setSiteLongitude(longitude);
         siteMessage.getPayload().getSite().add(site);
 
-        final List<Location> locationList = parser.parse(siteMessage);
+        parser.parse(siteMessage);
     }
 
     @Test(expected = ParserException.class)
@@ -144,7 +145,7 @@ public class I005ParserTest {
         site.setSiteLatitude(latitude);
         siteMessage.getPayload().getSite().add(site);
 
-        final List<Location> locationList = parser.parse(siteMessage);
+        parser.parse(siteMessage);
     }
 
     @Test(expected = IllegalArgumentException.class)
@@ -237,6 +238,15 @@ public class I005ParserTest {
         final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
         customers.add(customer);
 
+	    final SiteCdf.Site.ArticleGroup articleGroup = new SiteCdf.Site.ArticleGroup();
+	    final SiteCdf.Site.ArticleGroup articleGroup2 = new SiteCdf.Site.ArticleGroup();
+	    articleGroup.setDeptNo("ZF08");
+	    articleGroup2.setDeptNo("ZF05");
+	    final List<SiteCdf.Site.ArticleGroup> articleGroupList = new ArrayList<>(2);
+	    articleGroupList.add(articleGroup);
+	    articleGroupList.add(articleGroup2);
+
+	    site.setArticleGroupList(articleGroupList);
         site.setContacts(contacts);
         site.setLayout(layout);
         site.setPos(pos);

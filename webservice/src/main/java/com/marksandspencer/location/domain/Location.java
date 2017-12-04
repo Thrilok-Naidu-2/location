@@ -12,10 +12,6 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
@@ -44,31 +40,9 @@ import java.util.Map;
         "locationClosingDate",
         "timeZoneOffset",
         "locationStatus",
-        "legacyShortDesc"
+        "legacyShortDesc",
+        "facilities"
         })
-@XmlType(propOrder = {
-        "locationId",
-        "sapSiteCode",
-        "locationDescription",
-        "locationName",
-        "telephone",
-        "email",
-        "address",
-        "locationProfile",
-        "locationCategory",
-        "currencyCode",
-        "longitude",
-        "latitude",
-        "locationManagerId",
-        "locationOpeningDate",
-        "locationOpenForDeliveriesDate",
-        "locationClosingDate",
-        "timeZoneOffset",
-        "locationStatus",
-        "legacyShortDesc"
-        })
-@XmlAccessorType(XmlAccessType.FIELD)
-@XmlRootElement(name = "location")
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Location {
 
@@ -132,6 +106,9 @@ public class Location {
 
     @JsonProperty
     private String legacyShortDesc;
+
+    @JsonProperty
+    private Facilities facilities;
 
     public String getLocationId() {
         return locationId;
@@ -283,6 +260,14 @@ public class Location {
         this.legacyShortDesc = legacyShortDesc;
     }
 
+    public Facilities getFacilities() {
+        return facilities;
+    }
+
+    public void setFacilities(final Facilities facilities) {
+        this.facilities = facilities;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -310,6 +295,7 @@ public class Location {
                 .append(address, location.address)
                 .append(locationProfile, location.locationProfile)
                 .append(legacyShortDesc, location.legacyShortDesc)
+                .append(facilities, location.facilities)
                 .isEquals();
     }
 
@@ -334,6 +320,7 @@ public class Location {
                 .append(address)
                 .append(locationProfile)
                 .append(legacyShortDesc)
+                .append(facilities)
                 .toHashCode();
     }
 
@@ -391,6 +378,9 @@ public class Location {
                 + '\''
                 + ", legacyShortDesc="
                 + legacyShortDesc
+                + '\''
+                + ", facilities="
+                + facilities
                 + '}';
     }
 

@@ -5,9 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
-
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "bakery",
@@ -17,20 +14,9 @@ import javax.xml.bind.annotation.XmlType;
         "newSellingChannel",
         "customerOrdering",
         "hotFoodSeating",
-        "tillPointScales"
+        "tillPointSales"
 
 })
-@XmlType(propOrder = {
-        "bakery",
-        "deli",
-        "patisserie",
-        "coffeeShop",
-        "newSellingChannel",
-        "customerOrdering",
-        "hotFoodSeating",
-        "tillPointScales"
-})
-@XmlRootElement(name = "facilities")
 public class Facilities {
 
     @JsonProperty
@@ -139,5 +125,20 @@ public class Facilities {
                 .append(hotFoodSeating, facilities.hotFoodSeating)
                 .append(tillPointSales, facilities.tillPointSales)
                 .isEquals();
+    }
+
+    @Override
+    public String toString() {
+        final StringBuilder sb = new StringBuilder("Facilities{");
+        sb.append("bakery=").append(bakery);
+        sb.append(", deli=").append(deli);
+        sb.append(", patisserie=").append(patisserie);
+        sb.append(", coffeeShop=").append(coffeeShop);
+        sb.append(", newSellingChannel=").append(newSellingChannel);
+        sb.append(", customerOrdering=").append(customerOrdering);
+        sb.append(", hotFoodSeating=").append(hotFoodSeating);
+        sb.append(", tillPointSales=").append(tillPointSales);
+        sb.append('}');
+        return sb.toString();
     }
 }

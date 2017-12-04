@@ -12,11 +12,6 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
-import javax.xml.stream.FactoryConfigurationError;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
@@ -44,30 +39,6 @@ import java.util.Map;
         "legacyShortDesc",
         "facilities"
         })
-@XmlType(propOrder = {
-        "locationId",
-        "sapSiteCode",
-        "locationDescription",
-        "locationName",
-        "telephone",
-        "email",
-        "address",
-        "locationProfile",
-        "locationCategory",
-        "currencyCode",
-        "longitude",
-        "latitude",
-        "locationManagerId",
-        "locationOpeningDate",
-        "locationOpenForDeliveriesDate",
-        "locationClosingDate",
-        "timeZoneOffset",
-        "locationStatus",
-        "legacyShortDesc",
-        "facilities"
-        })
-@XmlAccessorType(XmlAccessType.FIELD)
-@XmlRootElement(name = "location")
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Location {
 
