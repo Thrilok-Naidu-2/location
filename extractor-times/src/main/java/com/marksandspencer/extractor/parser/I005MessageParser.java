@@ -138,6 +138,45 @@ public class I005MessageParser {
 		return isAnyScheduleSet(sunday, monday, tuesday, wednesday, thursday, friday, saturday) ? new WeeklySchedule(sunday, monday, tuesday, wednesday, thursday, friday, saturday) : null;
 	}
 
+	private WeeklySchedule retrieveWeeklyScheduleWithOptionalDays(final Validity validity) {
+		WeeklySchedule weeklySchedule = retrieveWeeklySchedule(validity);
+
+		if (isNotSet(weeklySchedule.getSunday())) {
+			weeklySchedule.setSunday(null);
+		}
+
+		if (isNotSet(weeklySchedule.getMonday())) {
+			weeklySchedule.setMonday(null);
+		}
+
+		if (isNotSet(weeklySchedule.getTuesday())) {
+			weeklySchedule.setTuesday(null);
+		}
+
+		if (isNotSet(weeklySchedule.getWednesday())) {
+			weeklySchedule.setWednesday(null);
+		}
+
+		if (isNotSet(weeklySchedule.getThursday())) {
+			weeklySchedule.setThursday(null);
+		}
+
+		if (isNotSet(weeklySchedule.getFriday())) {
+			weeklySchedule.setFriday(null);
+		}
+
+		if (isNotSet(weeklySchedule.getSaturday())) {
+			weeklySchedule.setSaturday(null);
+		}
+
+		return weeklySchedule;
+	}
+
+	private boolean isNotSet(ScheduleTimes scheduleTimes) {
+		return scheduleTimes == null || (scheduleTimes.getStart() == null && scheduleTimes.getEnd() == null);
+	}
+
+
 	private boolean isAnyScheduleSet(ScheduleTimes... days) {
 		return Arrays.stream(days).anyMatch(Objects::nonNull);
 	}
@@ -160,7 +199,7 @@ public class I005MessageParser {
 
 		LocalDate validTo = formatDate(tradingHoursException.getValidToDate());
 
-		WeeklySchedule exceptionSchedule = retrieveWeeklySchedule(tradingHoursException.getValidity());
+		WeeklySchedule exceptionSchedule = retrieveWeeklyScheduleWithOptionalDays(tradingHoursException.getValidity());
 
 		return new WeeklyScheduleException(validFrom, validTo, exceptionSchedule);
 	}

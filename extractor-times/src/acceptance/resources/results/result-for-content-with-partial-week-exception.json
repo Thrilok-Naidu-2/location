@@ -40,30 +40,6 @@
           "sunday": {
             "start": "06:00",
             "end": "23:00"
-          },
-          "monday": {
-            "start": null,
-            "end": null
-          },
-          "tuesday": {
-            "start": null,
-            "end": null
-          },
-          "wednesday": {
-            "start": null,
-            "end": null
-          },
-          "thursday": {
-            "start": null,
-            "end": null
-          },
-          "friday": {
-            "start": null,
-            "end": null
-          },
-          "saturday": {
-            "start": null,
-            "end": null
           }
         }
       }

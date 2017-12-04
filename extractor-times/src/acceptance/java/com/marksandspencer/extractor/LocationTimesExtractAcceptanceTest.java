@@ -58,7 +58,7 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String MESSAGE_SEQUENCE_THREE_LOCATIONS_UPDATED = "messages/i005-for-sequence-multiple-locations-updated.xml";
 
-    private static final String MESSAGE_CONTENT_NO_DELIVERYTIME = "messages/i005-for-content-no-deliverytime.xml";
+    private static final String MESSAGE_CONTENT_NO_DELIVERYTIME = "messages/i005-for-content-no-trading-hours.xml";
 
     private static final String MESSAGE_CONTENT_BASE_ONLY = "messages/i005-for-content-base-only.xml";
 
@@ -72,7 +72,7 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String MESSAGE_CONTENT_ZERO_TIME = "messages/i005-for-content-zero-time.xml";
 
-    private static final String RESULT_CONTENT_NO_DELIVERYTIME = "results/result-for-content-no-deliverytime.json";
+    private static final String RESULT_CONTENT_NO_DELIVERYTIME = "results/result-for-content-no-trading-hours.json";
 
     private static final String RESULT_CONTENT_BASE_ONLY = "results/result-for-content-base-only.json";
 
@@ -131,15 +131,15 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithBaseOnly() throws Exception {
-        sendMessage(MESSAGE_CONTENT_BASE_ONLY);
-        assertStoredLocationTimeIsAs(RESULT_CONTENT_BASE_ONLY);
-    }
-
-    @Test
     public void shouldProcessDeliveryTimeWithEmptyBaseOnly() throws Exception {
         sendMessage(MESSAGE_CONTENT_EMPTY_BASE_ONLY);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_EMPTY_BASE_ONLY);
+    }
+
+    @Test
+    public void shouldProcessDeliveryTimeWithBaseOnly() throws Exception {
+        sendMessage(MESSAGE_CONTENT_BASE_ONLY);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_BASE_ONLY);
     }
 
     @Test
