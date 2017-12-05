@@ -11,7 +11,7 @@ import com.marksandspencer.extractor.domain.persistence.ScheduleTimes;
 import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
 import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleException;
 import com.marksandspencer.helper.datetime.DateParserUtils;
-import com.marksandspencer.helper.datetime.LocalTimeUtils;
+import com.marksandspencer.utils.datetime.LocalTimeUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
