@@ -3,5 +3,7 @@
 #
 # Previous tag:
 # 1.0.66
+# Date    Name          Reason
+# 5-Dec   Steve         Redeploy previous tag
 # Deploy tag:
 1.0.76
