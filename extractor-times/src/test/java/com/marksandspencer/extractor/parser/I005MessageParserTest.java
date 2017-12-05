@@ -8,13 +8,14 @@ import com.marksandspencer.extractor.domain.kafka.TradingHoursException;
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
 import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleException;
+import com.marksandspencer.extractor.exception.MessageValidationException;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.runners.MockitoJUnitRunner;
 
+import java.time.Instant;
 import java.util.List;
 
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_base;
@@ -48,11 +49,17 @@ import static com.marksandspencer.extractor.domain.persistence.LocationTimesFact
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.wednesday;
 import static java.util.Arrays.asList;
 import static org.junit.Assert.assertEquals;
+import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
 public class I005MessageParserTest {
+
+	private static final String NO_CREATED_AT = null;
+
+	private static final Instant NO_LAST_UPDATED = null;
 
 	private static final String MESSAGE_CREATED_AT = "2017-09-18T15:00:41";
 
@@ -79,11 +86,13 @@ public class I005MessageParserTest {
 	private List<LocationTimes> result;
 
 	@Mock
+	private Site mockSite;
+
+	@Mock
 	private I005MessageValidator i005MessageValidator;
 
 	@InjectMocks
 	private I005MessageParser i005MessageParser;
-
 
 	@Test
 	public void oneSiteWithoutBase() {
@@ -207,13 +216,113 @@ public class I005MessageParserTest {
 		);
 	}
 
+	@Test(expected = MessageValidationException.class)
+	public void messageValidationException() {
+
+		givenDefaultSiteWith(
+				siteBase1(),
+				siteException1()
+		);
+
+		whenMessageValidationErrorDuringParsing();
+	}
+
+	@Test
+	public void messageCanHaveNoTimeStamp() {
+
+		given(
+				i005_message(
+						NO_CREATED_AT,
+						i005_site(
+								SITE_1_ID,
+								siteBase1(),
+								siteException1()
+						)
+				)
+		);
+
+		whenParseMessageSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								NO_LAST_UPDATED,
+								locationBase1(),
+								locationException1()
+						)
+				)
+		);
+	}
+
+	@Test
+	public void invalidSitesAreSkipped() {
+		givenTwoDefaultSitesWith(
+				siteBase1(),
+				siteException1(),
+				siteBase2(),
+				siteException2()
+		);
+
+		whenParsingButSite1IsInvalid();
+
+		expectedDefaultLocationAs(
+				SITE_2_ID_PARSED,
+				locationBase2(),
+				locationException2()
+		);
+	}
+
+	@Test
+	public void sitesWithParsingExceptionAreSkipped() {
+		givenTwoDefaultSitesWith(
+				siteBase1(),
+				siteException1(),
+				siteBase2(),
+				siteException2()
+		);
+
+		whenParsingButSite1HasParsingException();
+
+		expectedDefaultLocationAs(
+				SITE_2_ID_PARSED,
+				locationBase2(),
+				locationException2()
+		);
+	}
+
 	private void given(I005Message i005Message) {
 		message = i005Message;
 	}
 
 	private void whenParseMessageSuccessfully() {
 		doNothing().when(i005MessageValidator).validateMessage(message);
-		when(i005MessageValidator.isValidSite(Mockito.any(Site.class))).thenReturn(true);
+		when(i005MessageValidator.isValidSite(any(Site.class))).thenReturn(true);
+
+		result =  i005MessageParser.parse(message);
+	}
+
+	private void whenParsingButSite1IsInvalid() {
+		doNothing().when(i005MessageValidator).validateMessage(message);
+		when(i005MessageValidator.isValidSite(message.getPayload().getSite().get(0))).thenReturn(false);
+		when(i005MessageValidator.isValidSite(message.getPayload().getSite().get(1))).thenReturn(true);
+
+		result =  i005MessageParser.parse(message);
+	}
+
+	private void whenParsingButSite1HasParsingException() {
+		doNothing().when(i005MessageValidator).validateMessage(message);
+		when(i005MessageValidator.isValidSite(any(Site.class))).thenReturn(true);
+
+
+		message.getPayload().setSite(asList(mockSite, message.getPayload().getSite().get(1)));
+		when(mockSite.getGoodsReceipt()).thenThrow(new NullPointerException("test"));
+
+		result =  i005MessageParser.parse(message);
+	}
+
+	private void whenMessageValidationErrorDuringParsing() {
+		doThrow(new MessageValidationException("Test")).when(i005MessageValidator).validateMessage(message);
 
 		result =  i005MessageParser.parse(message);
 	}
@@ -254,9 +363,13 @@ public class I005MessageParserTest {
 	}
 
 	private void expectedDefaultLocationWith(WeeklySchedule base, WeeklyScheduleException... exceptions) {
+		expectedDefaultLocationAs(SITE_1_ID_PARSED, base, exceptions);
+	}
+
+	private void expectedDefaultLocationAs(String locationId, WeeklySchedule base, WeeklyScheduleException... exceptions) {
 		expected(
 				locationTimes(
-						SITE_1_ID_PARSED,
+						locationId,
 						tradingHours(
 								lastUpdated(MESSAGE_CREATED_AT_PARSED),
 								base,
