@@ -24,6 +24,7 @@ import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 import static com.marksandspencer.helper.datetime.DateParserUtils.formatDate;
 import static java.util.Collections.emptyList;
@@ -91,7 +92,7 @@ public class I005MessageParser {
 
 		List<WeeklyScheduleException> scheduleExceptions = retrieveScheduleExceptions(site.getTradingHoursExceptions());
 
-		return new OperationalTimesSchedule(messageTimestamp, baseSchedule, scheduleExceptions);
+		return new OperationalTimesSchedule(messageTimestamp, baseSchedule, asNoNullsList(scheduleExceptions));
 	}
 
 	private WeeklySchedule retrieveBaseSchedule(GoodsReceipt goodsReceipt) {
@@ -141,6 +142,10 @@ public class I005MessageParser {
 	private WeeklySchedule retrieveWeeklyScheduleWithOptionalDays(Validity validity) {
 		WeeklySchedule weeklySchedule = retrieveWeeklySchedule(validity);
 
+		if (weeklySchedule == null) {
+			return null;
+		}
+
 		if (isNotSet(weeklySchedule.getSunday())) {
 			weeklySchedule.setSunday(null);
 		}
@@ -176,7 +181,6 @@ public class I005MessageParser {
 		return scheduleTimes == null || (scheduleTimes.getStart() == null && scheduleTimes.getEnd() == null);
 	}
 
-
 	private boolean isAnyScheduleSet(ScheduleTimes... days) {
 		return Arrays.stream(days).anyMatch(Objects::nonNull);
 	}
@@ -201,7 +205,11 @@ public class I005MessageParser {
 
 		WeeklySchedule exceptionSchedule = retrieveWeeklyScheduleWithOptionalDays(tradingHoursException.getValidity());
 
-		return new WeeklyScheduleException(validFrom, validTo, exceptionSchedule);
+		return isAnyExceptionDataSet(validFrom, validTo, exceptionSchedule) ?  new WeeklyScheduleException(validFrom, validTo, exceptionSchedule) : null;
+	}
+
+	private boolean isAnyExceptionDataSet(LocalDate validFrom, LocalDate validTo, WeeklySchedule exceptionSchedule) {
+		return !(validFrom == null && validTo == null && exceptionSchedule == null);
 	}
 
 	private LocalTime parseLocalTime(String timeString) {
@@ -213,6 +221,16 @@ public class I005MessageParser {
 			//Not to fail fast, but continue processing other times for the same site
 			return null;
 		}
+	}
+
+	private static <T> List<T> asNoNullsList(List<T> elements) {
+		if (elements == null) {
+			return null;
+		}
+
+		List<T> list = elements.stream().filter(Objects::nonNull).collect(Collectors.toList());
+
+		return list.size() != 0 ? list : null;
 	}
 
 	/**

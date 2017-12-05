@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.GoodsReceipt;
 import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.kafka.I005Message.Site;
 import com.marksandspencer.extractor.domain.kafka.I005MessageFactory.SiteId;
+import com.marksandspencer.extractor.domain.kafka.TimeRange;
 import com.marksandspencer.extractor.domain.kafka.TradingHoursException;
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
@@ -57,7 +58,7 @@ import static org.mockito.Mockito.when;
 @RunWith(MockitoJUnitRunner.class)
 public class I005MessageParserTest {
 
-	private static final String NO_CREATED_AT = null;
+	private static final String NO_CREATED_AT_TIMESTAMP = null;
 
 	private static final Instant NO_LAST_UPDATED = null;
 
@@ -81,6 +82,8 @@ public class I005MessageParserTest {
 
 	private static final WeeklyScheduleException NO_LOCATION_EXCEPTION = null;
 
+	private static final TimeRange NO_DAILY_SCHEDULE = null;
+
 	private I005Message message;
 
 	private List<LocationTimes> result;
@@ -101,7 +104,7 @@ public class I005MessageParserTest {
 				NO_SITE_BASE
 		);
 
-		whenParseMessageSuccessfully();
+		whenMessageParsedSuccessfully();
 
 		expectedDefaultLocationWith(
 				NO_LOCATION_BASE
@@ -115,7 +118,7 @@ public class I005MessageParserTest {
 				siteBase1()
 		);
 
-		whenParseMessageSuccessfully();
+		whenMessageParsedSuccessfully();
 
 		expectedDefaultLocationWith(
 				locationBase1()
@@ -130,7 +133,7 @@ public class I005MessageParserTest {
 				siteException1()
 		);
 
-		whenParseMessageSuccessfully();
+		whenMessageParsedSuccessfully();
 
 		expectedDefaultLocationWith(
 				locationBase1(),
@@ -147,7 +150,7 @@ public class I005MessageParserTest {
 				siteException2()
 		);
 
-		whenParseMessageSuccessfully();
+		whenMessageParsedSuccessfully();
 
 		expectedDefaultLocationWith(
 				locationBase1(),
@@ -166,7 +169,7 @@ public class I005MessageParserTest {
 				NO_SITE_EXCEPTION
 		);
 
-		whenParseMessageSuccessfully();
+		whenMessageParsedSuccessfully();
 
 		expectedTwoDefaultLocationsWith(
 				NO_LOCATION_BASE,
@@ -186,7 +189,7 @@ public class I005MessageParserTest {
 				NO_SITE_EXCEPTION
 		);
 
-		whenParseMessageSuccessfully();
+		whenMessageParsedSuccessfully();
 
 		expectedTwoDefaultLocationsWith(
 				locationBase1(),
@@ -206,7 +209,7 @@ public class I005MessageParserTest {
 				siteException2()
 		);
 
-		whenParseMessageSuccessfully();
+		whenMessageParsedSuccessfully();
 
 		expectedTwoDefaultLocationsWith(
 				locationBase1(),
@@ -224,7 +227,7 @@ public class I005MessageParserTest {
 				siteException1()
 		);
 
-		whenMessageValidationErrorDuringParsing();
+		whenMessageValidationErrorOccursDuringParsing();
 	}
 
 	@Test
@@ -232,7 +235,7 @@ public class I005MessageParserTest {
 
 		given(
 				i005_message(
-						NO_CREATED_AT,
+						NO_CREATED_AT_TIMESTAMP,
 						i005_site(
 								SITE_1_ID,
 								siteBase1(),
@@ -241,7 +244,7 @@ public class I005MessageParserTest {
 				)
 		);
 
-		whenParseMessageSuccessfully();
+		whenMessageParsedSuccessfully();
 
 		expected(
 				locationTimes(
@@ -274,7 +277,7 @@ public class I005MessageParserTest {
 	}
 
 	@Test
-	public void sitesWithParsingExceptionAreSkipped() {
+	public void sitesWithParsingExceptionsAreSkipped() {
 		givenTwoDefaultSitesWith(
 				siteBase1(),
 				siteException1(),
@@ -291,11 +294,382 @@ public class I005MessageParserTest {
 		);
 	}
 
+	@Test
+	public void dateTimeFormatExceptionsAreNotPropagated() {
+
+		String incorrect = "incorrect";
+
+		given(
+				i005_message(
+						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_site(
+								SITE_1_ID,
+								i005_base(
+										i005_sunday("060100", incorrect),
+										i005_monday(incorrect, "163200"),
+										i005_tuesday("060300", incorrect),
+										i005_wednesday(incorrect, "163400"),
+										i005_thursday("060500", incorrect),
+										i005_friday(incorrect, "163600"),
+										i005_saturday("060700", incorrect)),
+								i005_exception(
+										i005_validFrom(incorrect),
+										i005_validTo(incorrect),
+										i005_sunday(incorrect, "183100"),
+										i005_monday("080200", incorrect),
+										i005_tuesday(incorrect, "183300"),
+										i005_wednesday("080400", incorrect),
+										i005_thursday(incorrect, "183500"),
+										i005_friday("080600", incorrect),
+										i005_saturday(incorrect, "183700"))
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								base(
+										sunday("06:01", null),
+										monday(null, "16:32"),
+										tuesday("06:03", null),
+										wednesday(null, "16:34"),
+										thursday("06:05", null),
+										friday(null, "16:36"),
+										saturday("06:07", null)),
+								exception(
+										validFrom(null),
+										validTo(null),
+										sunday(null, "18:31"),
+										monday("08:02", null),
+										tuesday(null, "18:33"),
+										wednesday("08:04", null),
+										thursday(null, "18:35"),
+										friday("08:06", null),
+										saturday(null, "18:37"))
+						)
+				)
+		);
+	}
+
+	@Test
+	public void whenDateTimeFieldsAreNotSetTheyAreParsedAsNull() {
+		String notSet = null;
+
+		given(
+				i005_message(
+						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_site(
+								SITE_1_ID,
+								i005_base(
+										i005_sunday("060100", notSet),
+										i005_monday(notSet, "163200"),
+										i005_tuesday("060300", notSet),
+										i005_wednesday(notSet, "163400"),
+										i005_thursday("060500", notSet),
+										i005_friday(notSet, "163600"),
+										i005_saturday("060700", notSet)),
+								i005_exception(
+										i005_validFrom(notSet),
+										i005_validTo(notSet),
+										i005_sunday(notSet, "183100"),
+										i005_monday("080200", notSet),
+										i005_tuesday(notSet, "183300"),
+										i005_wednesday("080400", notSet),
+										i005_thursday(notSet, "183500"),
+										i005_friday("080600", notSet),
+										i005_saturday(notSet, "183700"))
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								base(
+										sunday("06:01", null),
+										monday(null, "16:32"),
+										tuesday("06:03", null),
+										wednesday(null, "16:34"),
+										thursday("06:05", null),
+										friday(null, "16:36"),
+										saturday("06:07", null)),
+								exception(
+										validFrom(null),
+										validTo(null),
+										sunday(null, "18:31"),
+										monday("08:02", null),
+										tuesday(null, "18:33"),
+										wednesday("08:04", null),
+										thursday(null, "18:35"),
+										friday("08:06", null),
+										saturday(null, "18:37"))
+						)
+				)
+		);
+	}
+
+	@Test
+	public void whenNoneOfTheTimesAreSetForADayOfBaseTheDayIsPresentWithNullTimes() {
+		String notSet = null;
+
+		given(
+				i005_message(
+						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_site(
+								SITE_1_ID,
+								i005_base(
+										i005_sunday("060100", "163100"),
+										i005_monday(notSet, notSet),
+										i005_tuesday("060300", "163300"),
+										i005_wednesday(notSet, notSet),
+										i005_thursday("060500", "163500"),
+										i005_friday(notSet, notSet),
+										i005_saturday("060700", "163700")),
+								siteException1()
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								base(
+										sunday("06:01", "16:31"),
+										monday(null, null),
+										tuesday("06:03", "16:33"),
+										wednesday(null, null),
+										thursday("06:05", "16:35"),
+										friday(null, null),
+										saturday("06:07", "16:37")),
+								locationException1()
+						)
+				)
+		);
+	}
+
+
+	@Test
+	public void whenNoneOfTheTimesAreSetForADayOfAnExceptionsTheDayIsNotSet() {
+		String notSet = null;
+
+		given(
+				i005_message(
+						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_site(
+								SITE_1_ID,
+								siteBase1(),
+								i005_exception(
+										i005_validFrom("20171011"),
+										i005_validTo("20171112"),
+										i005_sunday(notSet, notSet),
+										i005_monday("080200", "183200"),
+										i005_tuesday(notSet, notSet),
+										i005_wednesday("080400", "183400"),
+										i005_thursday(notSet, notSet),
+										i005_friday("080600", "183600"),
+										i005_saturday(notSet, notSet))
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								locationBase1(),
+								exception(
+										validFrom("2017-10-11"),
+										validTo("2017-11-12"),
+										null,
+										monday("08:02", "18:32"),
+										null,
+										wednesday("08:04", "18:34"),
+										null,
+										friday("08:06", "18:36"),
+										null)
+						)
+				)
+		);
+	}
+
+	@Test
+	public void baseWithSomeMissingDailySchedules() {
+		given(
+				i005_message(
+						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_site(
+								SITE_1_ID,
+								i005_base(
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										i005_saturday("060700", "163700")),
+								NO_SITE_EXCEPTION
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								base(
+										null,
+										null,
+										null,
+										null,
+										null,
+										null,
+										saturday("06:07", "16:37")),
+								NO_LOCATION_EXCEPTION
+						)
+				)
+		);
+	}
+
+	@Test
+	public void baseWithAllMissingDailySchedules() {
+		given(
+				i005_message(
+						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_site(
+								SITE_1_ID,
+								i005_base(
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE),
+								NO_SITE_EXCEPTION
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								NO_LOCATION_BASE,
+								NO_LOCATION_EXCEPTION
+						)
+				)
+		);
+	}
+
+	@Test
+	public void tradingHoursExceptionWithSomeMissingData() {
+		given(
+				i005_message(
+						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_site(
+								SITE_1_ID,
+								siteBase1(),
+								i005_exception(
+										i005_validFrom(null),
+										i005_validTo("20171112"),
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										i005_friday("080600", "183600"),
+										NO_DAILY_SCHEDULE)
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								locationBase1(),
+								exception(
+										validFrom(null),
+										validTo("2017-11-12"),
+										null,
+										null,
+										null,
+										null,
+										null,
+										friday("08:06", "18:36"),
+										null)
+						)
+				)
+		);
+	}
+
+
+	@Test
+	public void tradingHoursExceptionWithAllMissingData() {
+		given(
+				i005_message(
+						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_site(
+								SITE_1_ID,
+								siteBase1(),
+								i005_exception(
+										null,
+										null,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE,
+										NO_DAILY_SCHEDULE)
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								locationBase1(),
+								NO_LOCATION_EXCEPTION
+						)
+				)
+		);
+	}
+
 	private void given(I005Message i005Message) {
 		message = i005Message;
 	}
 
-	private void whenParseMessageSuccessfully() {
+	private void whenMessageParsedSuccessfully() {
 		doNothing().when(i005MessageValidator).validateMessage(message);
 		when(i005MessageValidator.isValidSite(any(Site.class))).thenReturn(true);
 
@@ -321,7 +695,7 @@ public class I005MessageParserTest {
 		result =  i005MessageParser.parse(message);
 	}
 
-	private void whenMessageValidationErrorDuringParsing() {
+	private void whenMessageValidationErrorOccursDuringParsing() {
 		doThrow(new MessageValidationException("Test")).when(i005MessageValidator).validateMessage(message);
 
 		result =  i005MessageParser.parse(message);

@@ -32,11 +32,11 @@ public class LocationTimesFactory {
 	}
 
 	public static LocalDate validFrom(String validFrom) {
-		return LocalDate.parse(validFrom);
+		return nullOrParseDate(validFrom);
 	}
 
 	public static LocalDate validTo(String validTo) {
-		return LocalDate.parse(validTo);
+		return nullOrParseDate(validTo);
 	}
 
 	public static ScheduleTimes sunday(String from, String to) {
@@ -68,7 +68,7 @@ public class LocationTimesFactory {
 	}
 
 	private static ScheduleTimes scheduleTimes(String from, String to) {
-		return new ScheduleTimes(LocalTime.parse(from), LocalTime.parse(to));
+		return new ScheduleTimes(nullOrParseTime(from), nullOrParseTime(to));
 	}
 
 	private static <T> List<T> asNoNullsList(T... elements) {
@@ -79,6 +79,14 @@ public class LocationTimesFactory {
 		List<T> list = stream(elements).filter(Objects::nonNull).collect(Collectors.toList());
 
 		return list.size() != 0 ? list : null;
+	}
+
+	private static LocalTime nullOrParseTime(String localTime) {
+		return localTime != null ? LocalTime.parse(localTime) : null;
+	}
+
+	private static LocalDate nullOrParseDate(String localDate) {
+		return localDate != null ? LocalDate.parse(localDate) : null;
 	}
 
 }

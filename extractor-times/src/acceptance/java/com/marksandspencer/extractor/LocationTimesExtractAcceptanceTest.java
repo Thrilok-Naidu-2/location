@@ -64,9 +64,13 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String MESSAGE_CONTENT_BASE_ONLY_DAY_NOT_SET = "messages/i005-for-content-base-only-day-not-set.xml";
 
+    private static final String MESSAGE_CONTENT_BASE_ONLY_WITH_MISSING_DATA = "messages/i005-for-content-base-only-with-missing-data.xml";
+
     private static final String MESSAGE_CONTENT_EMPTY_BASE_ONLY = "messages/i005-for-content-empty-base-only.xml";
 
     private static final String MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION = "messages/i005-for-content-with-single-exception.xml";
+
+    private static final String MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION_WITH_MISSING_DATA = "messages/i005-for-content-with-single-exception-with-missing-data.xml";
 
     private static final String MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS = "messages/i005-for-content-with-multiple-exceptions.xml";
 
@@ -78,9 +82,13 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String RESULT_CONTENT_BASE_ONLY = "results/result-for-content-base-only.json";
 
+    private static final String RESULT_CONTENT_BASE_ONLY_WITH_MISSING_DATA = "results/result-for-content-base-only-with-missing-data.json";
+
     private static final String RESULT_CONTENT_BASE_ONLY_DAY_NOT_SET = "results/result-for-content-base-only-day-not-set.json";
 
     private static final String RESULT_CONTENT_EMPTY_BASE_ONLY = "results/result-for-content-empty-base-only.json";
+
+    private static final String RESULT_CONTENT_WITH_SINGLE_EXCEPTION_WITH_MISSING_DATA = "results/result-for-content-with-single-exception-with-missing-data.json";
 
     private static final String RESULT_CONTENT_WITH_SINGLE_EXCEPTION = "results/result-for-content-with-single-exception.json";
 
@@ -153,9 +161,21 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
+    public void shouldProcessDeliveryTimeWithBaseOnlyWithMissingData() throws Exception {
+        sendMessage(MESSAGE_CONTENT_BASE_ONLY_WITH_MISSING_DATA);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_BASE_ONLY_WITH_MISSING_DATA);
+    }
+
+    @Test
     public void shouldProcessDeliveryTimeWithSingleException() throws Exception {
         sendMessage(MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_SINGLE_EXCEPTION);
+    }
+
+    @Test
+    public void shouldProcessDeliveryTimeWithSingleExceptionWithMissingData() throws Exception {
+        sendMessage(MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION_WITH_MISSING_DATA);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_SINGLE_EXCEPTION_WITH_MISSING_DATA);
     }
 
     @Test
