@@ -3,5 +3,7 @@
 #
 # Previous tag:
 # 1.0.26
+# Date    Name          Reason
+# 5-Dec   Eliz         Redeploy previous tag
 # Deploy tag:
 1.0.30
