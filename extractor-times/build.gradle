@@ -1,0 +1,24 @@
+mainClassName = "com.marksandspencer.extractor.Application"
+
+jar {
+    baseName = 'location-service-extractor-times'
+    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes 'Implementation-Title': 'Location-Service-Extractor-Times',
+                'Implementation-Version': version
+    }
+}
+
+dependencies {
+    compile "org.apache.commons:commons-lang3:3.7"
+    compile "com.github.fge:json-schema-validator:2.2.6"
+    compile "org.apache.tomcat.embed:tomcat-embed-core"
+    compile "org.springframework:spring-oxm:5.0.2.RELEASE"
+    compile "org.springframework.kafka:spring-kafka:1.2.2.RELEASE"
+    compile "org.springframework.kafka:spring-kafka-test:1.2.2.RELEASE"
+
+    compile "com.marksandspencer:common-utils:0.1"
+
+    testCompile "io.rest-assured:json-schema-validator:3.0.6"
+    acceptanceTestCompile "io.rest-assured:rest-assured:3.0.6"
+}

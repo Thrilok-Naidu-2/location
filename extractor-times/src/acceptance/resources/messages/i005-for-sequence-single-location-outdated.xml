@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns0:MnSDocument xmlns:ns0="marksspencer.com/is/2009/schemas/envelope/">
+    <ns0:Header>
+        <MessageId>58A21E99F2840C30E10080000A9020E8</MessageId>
+        <CreatedTimestamp>2017-02-17T11:24:13</CreatedTimestamp>
+    </ns0:Header>
+    <ns0:Payload>
+        <ns0:Site>
+            <IntlLocNo1>1000000</IntlLocNo1>
+            <IntLocNo2>00439</IntLocNo2>
+            <IntLocNoInd>6</IntLocNoInd>
+            <ClosingDate>99991231</ClosingDate>
+            <OpeningDate>19281128</OpeningDate>
+            <SiteCat>B</SiteCat>
+            <ns0:Contacts>
+                <SupplierName>LIVERPOOL_STREET22_OUTDATED</SupplierName>
+            </ns0:Contacts>
+            <POS>
+                <POSOutProfile>Z002</POSOutProfile>
+                <POSInProfile>Z002</POSInProfile>
+                <POSCurrency>EUR</POSCurrency>
+                <AssortListProfile>Z002</AssortListProfile>
+            </POS>
+            <Layout>
+                <SalesArea>0</SalesArea>
+                <BlockingReason>01</BlockingReason>
+                <BlockFromDate>19880101</BlockFromDate>
+                <BlockToDate>99991231</BlockToDate>
+            </Layout>
+            <GoodsReceipt>
+                <Validity>
+                    <Sunday MorningFrom="030000" Noon="190000"/>
+                    <Monday MorningFrom="090000" Noon="193000"/>
+                    <Tuesday MorningFrom="090000" Noon="193000"/>
+                    <Wednesday MorningFrom="090000" Noon="193000"/>
+                    <Thursday MorningFrom="090000" Noon="193000"/>
+                    <Friday MorningFrom="090000" Noon="193000"/>
+                    <Saturday MorningFrom="090000" Noon="193000"/>
+                </Validity>
+            </GoodsReceipt>
+        </ns0:Site>
+    </ns0:Payload>
+</ns0:MnSDocument>
