@@ -5,3 +5,4 @@
 * New console version was missing dependencies
 * Changed format of options
 * Trigger after npm fix
+* Trigger for production cfg change

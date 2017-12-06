@@ -3,5 +3,9 @@
 #
 # Previous tag:
 # 1.0.66
+# Date    Name          Reason
+# 5-Dec   Steve         Redeploy previous tag
+# 5-Dec   Steve         Redeploy previous tag - retrigger
+# 5-Dec   Steve         Redeploy previous tag - retrigger again
 # Deploy tag:
 1.0.76
