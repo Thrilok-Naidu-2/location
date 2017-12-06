@@ -2,8 +2,8 @@ package com.marksandspencer.extractor.domain.persistence;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.helper.datetime.CustomLocalTimeIsoDeserializer;
-import com.marksandspencer.helper.datetime.CustomLocalTimeIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalTimeIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalTimeIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
