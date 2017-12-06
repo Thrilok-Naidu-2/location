@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
-import com.marksandspencer.extractor.exception.MarshallingException;
 import com.marksandspencer.extractor.handler.LocationTimesUpdateHandler;
 import com.marksandspencer.extractor.parser.I005MessageMarshaller;
 import com.marksandspencer.extractor.parser.I005MessageParser;
@@ -75,15 +74,7 @@ public class LocationTimesExtractor {
     private I005Message unmarshal(ConsumerRecord<?, ?> record) {
         try {
             logger.info("Unmarshalling message.");
-
-            I005Message i005Message = i005MessageMarshaller.unmarshal(record);
-
-            if (i005Message == null) {
-                throw new MarshallingException("Unmarshalling returned null.");
-            }
-
-            return i005Message;
-
+            return i005MessageMarshaller.unmarshal(record);
         } catch (Exception e) {
             logger.error("Error while unmarshalling message.", e);
             throw e;
