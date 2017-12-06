@@ -18,14 +18,14 @@ public class I005MessageFactory {
 	}
 
 	public static I005Message i005_message(String createdAt, Site... sites) {
-		return i005_message(header(createdAt), payload(sites));
+		return i005_message(i005_header(createdAt), i005_payload(sites));
 	}
 
-	public static Header header(String createdAt) {
+	public static Header i005_header(String createdAt) {
 		return new Header(createdAt, null);
 	}
 
-	public static Payload payload(Site... sites) {
+	public static Payload i005_payload(Site... sites) {
 		return new Payload(asList(sites));
 	}
 
