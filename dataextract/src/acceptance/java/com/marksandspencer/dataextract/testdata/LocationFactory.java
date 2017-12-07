@@ -24,30 +24,34 @@ public class LocationFactory {
     public static Location createDefaultTestLocation() {
 
         Location location = new Location();
+
         location.setLocationId(LOCATION_ID);
         location.setLocationName(LOCATION_NAME);
         location.setSapSiteCode(SAP_SITE_CODE);
         location.setLocationDescription(LOCATION_DESCRIPTION);
+        location.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
+        location.setLocationCategory(Location.LocationCategory.STORE);
+        location.setCurrencyCode("GBP");
+        location.setLocationOpeningDate(LocalDate.of(1999, 11, 7));
+        location.setLocationClosingDate(LocalDate.of(2018, 1, 2));
+
         Address address = new Address();
         address.setAddressLine("test address line");
         address.setCity("Test City");
         address.setCountry("GB");
         address.setPostcode("T110TT");
         location.setAddress(address);
+
         LocationStatus locationStatus = new LocationStatus();
         locationStatus.setBlockingReason("Creation in Progress");
         locationStatus.setBlockFromDate(LocalDate.now());
         locationStatus.setBlockToDate(LocalDate.now());
         location.setLocationStatus(locationStatus);
+
         Telephone telephone = new Telephone();
         telephone.setPhoneNumber("123456789");
         telephone.setPhoneType("Office1");
         location.setTelephone(telephone);
-        location.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
-        location.setLocationCategory(Location.LocationCategory.STORE);
-        location.setCurrencyCode("GBP");
-        location.setLocationOpeningDate(null);
-        location.setLocationClosingDate(null);
 
         return location;
     }

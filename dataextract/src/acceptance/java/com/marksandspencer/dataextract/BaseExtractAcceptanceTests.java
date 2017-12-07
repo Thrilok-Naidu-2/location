@@ -12,6 +12,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -35,6 +36,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
+@ActiveProfiles("test")
 public abstract class BaseExtractAcceptanceTests {
 
     protected static final int HTTP_CODE_OK = 200;
@@ -257,26 +259,24 @@ public abstract class BaseExtractAcceptanceTests {
     }
 
     protected void waitForCompletion() {
-        //TODO: timing is set to an experimental value, would be good to improve it as par tof MFS-437
-
         int estimatedTimeToCreateInSec = getEstimatedTimeToCreateInSec();
         Instant start = getCurrentTime();
         int waitingTimeInsSec = estimatedTimeToCreateInSec * 3;
         Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
-            try {
-                Thread.sleep(estimatedTimeToCreateInSec * 1000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-                fail("Waiting for extraction completion has been interrupted unexpectedly.");
-            }
-
             final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(getExtractName());
             if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
                 return;
             } else if (dataExtractStatus.getExtractStatus().equals(FAILED)) {
                 fail("Extract failed");
+            }
+
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+                fail("Waiting for extraction completion has been interrupted unexpectedly.");
             }
         }
 
