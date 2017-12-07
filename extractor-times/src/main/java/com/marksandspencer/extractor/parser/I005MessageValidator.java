@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I005Message;
+import com.marksandspencer.extractor.exception.MessageValidationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -10,29 +11,37 @@ public class I005MessageValidator {
 
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 
-	//TODO common parser functionality
+	/**
+	 * Note: Common logic between different extractors.
+	 */
 	public void validateMessage(final I005Message i005Message) {
 		validateHeaderExists(i005Message);
 		validatePayloadExists(i005Message);
 	}
 
-	//TODO common parser functionality
+	/**
+	 * Note: Common logic between different extractors.
+	 */
 	private void validateHeaderExists(final I005Message i005Message) {
 		if (i005Message.getHeader() == null) {
-			throw new IllegalArgumentException("Header is null for I005 message.");
+			throw new MessageValidationException("Header is null for I005 message.");
 		}
 	}
 
-	//TODO common parser functionality
+	/**
+	 * Note: Common logic between different extractors.
+	 */
 	private void validatePayloadExists(final I005Message i005Message) {
 
 		if (i005Message.getPayload() == null) {
-			throw new IllegalArgumentException("Payload is null for I005 message with header timestamp "
+			throw new MessageValidationException("Payload is null for I005 message with header timestamp "
 					+ (i005Message.getHeader() != null ? i005Message.getHeader().getCreatedAt() : null));
 		}
 	}
 
-	//TODO common parser functionality
+	/**
+	 * Note: Common logic between different extractors.
+	 */
 	public boolean isValidSite(final I005Message.Site site) {
 
 		if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {

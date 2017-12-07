@@ -62,9 +62,15 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String MESSAGE_CONTENT_BASE_ONLY = "messages/i005-for-content-base-only.xml";
 
+    private static final String MESSAGE_CONTENT_BASE_ONLY_DAY_NOT_SET = "messages/i005-for-content-base-only-day-not-set.xml";
+
+    private static final String MESSAGE_CONTENT_BASE_ONLY_WITH_MISSING_DATA = "messages/i005-for-content-base-only-with-missing-data.xml";
+
     private static final String MESSAGE_CONTENT_EMPTY_BASE_ONLY = "messages/i005-for-content-empty-base-only.xml";
 
     private static final String MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION = "messages/i005-for-content-with-single-exception.xml";
+
+    private static final String MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION_WITH_MISSING_DATA = "messages/i005-for-content-with-single-exception-with-missing-data.xml";
 
     private static final String MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS = "messages/i005-for-content-with-multiple-exceptions.xml";
 
@@ -76,7 +82,13 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String RESULT_CONTENT_BASE_ONLY = "results/result-for-content-base-only.json";
 
+    private static final String RESULT_CONTENT_BASE_ONLY_WITH_MISSING_DATA = "results/result-for-content-base-only-with-missing-data.json";
+
+    private static final String RESULT_CONTENT_BASE_ONLY_DAY_NOT_SET = "results/result-for-content-base-only-day-not-set.json";
+
     private static final String RESULT_CONTENT_EMPTY_BASE_ONLY = "results/result-for-content-empty-base-only.json";
+
+    private static final String RESULT_CONTENT_WITH_SINGLE_EXCEPTION_WITH_MISSING_DATA = "results/result-for-content-with-single-exception-with-missing-data.json";
 
     private static final String RESULT_CONTENT_WITH_SINGLE_EXCEPTION = "results/result-for-content-with-single-exception.json";
 
@@ -143,9 +155,27 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
+    public void shouldProcessDeliveryTimeWithBaseOnlyWhenADayNotSet() throws Exception {
+        sendMessage(MESSAGE_CONTENT_BASE_ONLY_DAY_NOT_SET);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_BASE_ONLY_DAY_NOT_SET);
+    }
+
+    @Test
+    public void shouldProcessDeliveryTimeWithBaseOnlyWithMissingData() throws Exception {
+        sendMessage(MESSAGE_CONTENT_BASE_ONLY_WITH_MISSING_DATA);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_BASE_ONLY_WITH_MISSING_DATA);
+    }
+
+    @Test
     public void shouldProcessDeliveryTimeWithSingleException() throws Exception {
         sendMessage(MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_SINGLE_EXCEPTION);
+    }
+
+    @Test
+    public void shouldProcessDeliveryTimeWithSingleExceptionWithMissingData() throws Exception {
+        sendMessage(MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION_WITH_MISSING_DATA);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_SINGLE_EXCEPTION_WITH_MISSING_DATA);
     }
 
     @Test
@@ -164,6 +194,48 @@ public class LocationTimesExtractAcceptanceTest {
     public void shouldProcessDeliveryTimeWithAllZeros() throws Exception {
         sendMessage(MESSAGE_CONTENT_ZERO_TIME);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_ZERO_TIME);
+    }
+
+    @Test
+    public void shouldBeAbleToAddTradingHours() throws Exception {
+        shouldProcessNoTradingHours();
+        reset();
+        shouldProcessDeliveryTimeWithSingleException();
+    }
+
+    @Test
+    public void shouldBeAbleToRemoveTradingHours() throws Exception {
+        shouldProcessDeliveryTimeWithSingleException();
+        reset();
+        shouldProcessNoTradingHours();
+    }
+
+    @Test
+    public void shouldBeAbleToAddExceptions() throws Exception {
+        shouldProcessDeliveryTimeWithBaseOnly();
+        reset();
+        shouldProcessDeliveryTimeWithMultipleExceptions();
+    }
+
+    @Test
+    public void shouldBeAbleToRemoveExceptions() throws Exception {
+        shouldProcessDeliveryTimeWithMultipleExceptions();
+        reset();
+        shouldProcessDeliveryTimeWithBaseOnly();
+    }
+
+    @Test
+    public void shouldBeAbleToChangeExceptionsToMore() throws Exception {
+        shouldProcessDeliveryTimeWithPartialWeekException();
+        reset();
+        shouldProcessDeliveryTimeWithMultipleExceptions();
+    }
+
+    @Test
+    public void shouldBeAbleToChangeExceptionsToLess() throws Exception {
+        shouldProcessDeliveryTimeWithMultipleExceptions();
+        reset();
+        shouldProcessDeliveryTimeWithPartialWeekException();
     }
 
     @Test
@@ -233,6 +305,11 @@ public class LocationTimesExtractAcceptanceTest {
     private void addMessage(final String fileName) {
         final LocationMessage message = buildLocationMessageFromFile(fileName);
         messages.add(message);
+    }
+
+    private void reset() {
+        messages.clear();
+        processedLocationTimes.clear();
     }
 
     private LocationMessage buildLocationMessageFromFile(final String fileName) {

@@ -13,6 +13,15 @@ public class TradingHoursException {
 	@XStreamAlias("Validity")
 	private Validity validity;
 
+	public TradingHoursException() {
+	}
+
+	public TradingHoursException(final String validFromDate, final String validToDate, final Validity validity) {
+		this.validFromDate = validFromDate;
+		this.validToDate = validToDate;
+		this.validity = validity;
+	}
+
 	public String getValidFromDate() {
 		return validFromDate;
 	}

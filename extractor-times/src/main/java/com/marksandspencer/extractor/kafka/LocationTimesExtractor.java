@@ -2,15 +2,13 @@ package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
-import com.marksandspencer.extractor.exception.MarshallingException;
 import com.marksandspencer.extractor.handler.LocationTimesUpdateHandler;
+import com.marksandspencer.extractor.parser.I005MessageMarshaller;
 import com.marksandspencer.extractor.parser.I005MessageParser;
-import com.marksandspencer.helper.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 
 import java.util.List;
@@ -34,13 +32,19 @@ public class LocationTimesExtractor {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
-    @Autowired
-    private LocationTimesUpdateHandler locationTimesUpdateHandler;
+    private final I005MessageMarshaller i005MessageMarshaller;
 
-    @Autowired
-    private I005MessageParser i005MessageParser;
+    private final I005MessageParser i005MessageParser;
+
+    private final LocationTimesUpdateHandler locationTimesUpdateHandler;
 
     private CountDownLatch latch = new CountDownLatch(1);
+
+    public LocationTimesExtractor(final I005MessageMarshaller i005MessageMarshaller, final I005MessageParser i005MessageParser, final LocationTimesUpdateHandler locationTimesUpdateHandler) {
+        this.i005MessageMarshaller = i005MessageMarshaller;
+        this.i005MessageParser = i005MessageParser;
+        this.locationTimesUpdateHandler = locationTimesUpdateHandler;
+    }
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
@@ -70,15 +74,7 @@ public class LocationTimesExtractor {
     private I005Message unmarshal(ConsumerRecord<?, ?> record) {
         try {
             logger.info("Unmarshalling message.");
-
-            I005Message i005Message = (I005Message) FileUtils.convertXmlStringToObject((String) record.value(), I005Message.class);
-
-            if (i005Message == null) {
-                throw new MarshallingException("Unmarshalling returned null.");
-            }
-
-            return i005Message;
-
+            return i005MessageMarshaller.unmarshal(record);
         } catch (Exception e) {
             logger.error("Error while unmarshalling message.", e);
             throw e;

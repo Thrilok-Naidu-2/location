@@ -24,6 +24,7 @@ import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 import static com.marksandspencer.helper.datetime.DateParserUtils.formatDate;
 import static java.util.Collections.emptyList;
@@ -40,7 +41,7 @@ public class I005MessageParser {
 	private final I005MessageValidator i005MessageValidator;
 
 	@Autowired
-	public I005MessageParser(final I005MessageValidator i005MessageValidator) {
+	public I005MessageParser(I005MessageValidator i005MessageValidator) {
 		this.i005MessageValidator = i005MessageValidator;
 	}
 
@@ -91,7 +92,7 @@ public class I005MessageParser {
 
 		List<WeeklyScheduleException> scheduleExceptions = retrieveScheduleExceptions(site.getTradingHoursExceptions());
 
-		return new OperationalTimesSchedule(messageTimestamp, baseSchedule, scheduleExceptions);
+		return new OperationalTimesSchedule(messageTimestamp, baseSchedule, asNoNullsList(scheduleExceptions));
 	}
 
 	private WeeklySchedule retrieveBaseSchedule(GoodsReceipt goodsReceipt) {
@@ -116,7 +117,7 @@ public class I005MessageParser {
 		return scheduleExceptions;
 	}
 
-	private WeeklySchedule retrieveWeeklySchedule(final Validity validity) {
+	private WeeklySchedule retrieveWeeklySchedule(Validity validity) {
 		if (validity == null) {
 			return null;
 		}
@@ -138,8 +139,12 @@ public class I005MessageParser {
 		return isAnyScheduleSet(sunday, monday, tuesday, wednesday, thursday, friday, saturday) ? new WeeklySchedule(sunday, monday, tuesday, wednesday, thursday, friday, saturday) : null;
 	}
 
-	private WeeklySchedule retrieveWeeklyScheduleWithOptionalDays(final Validity validity) {
+	private WeeklySchedule retrieveWeeklyScheduleWithOptionalDays(Validity validity) {
 		WeeklySchedule weeklySchedule = retrieveWeeklySchedule(validity);
+
+		if (weeklySchedule == null) {
+			return null;
+		}
 
 		if (isNotSet(weeklySchedule.getSunday())) {
 			weeklySchedule.setSunday(null);
@@ -176,7 +181,6 @@ public class I005MessageParser {
 		return scheduleTimes == null || (scheduleTimes.getStart() == null && scheduleTimes.getEnd() == null);
 	}
 
-
 	private boolean isAnyScheduleSet(ScheduleTimes... days) {
 		return Arrays.stream(days).anyMatch(Objects::nonNull);
 	}
@@ -201,7 +205,11 @@ public class I005MessageParser {
 
 		WeeklySchedule exceptionSchedule = retrieveWeeklyScheduleWithOptionalDays(tradingHoursException.getValidity());
 
-		return new WeeklyScheduleException(validFrom, validTo, exceptionSchedule);
+		return isAnyExceptionDataSet(validFrom, validTo, exceptionSchedule) ?  new WeeklyScheduleException(validFrom, validTo, exceptionSchedule) : null;
+	}
+
+	private boolean isAnyExceptionDataSet(LocalDate validFrom, LocalDate validTo, WeeklySchedule exceptionSchedule) {
+		return !(validFrom == null && validTo == null && exceptionSchedule == null);
 	}
 
 	private LocalTime parseLocalTime(String timeString) {
@@ -215,19 +223,33 @@ public class I005MessageParser {
 		}
 	}
 
-	//TODO common location parser functionality
-	private String retrieveLocationId(final I005Message.Site site) {
-		final String intlLocNo2 = site.getIntLocNo2();
-		final String intLocNo1 = site.getIntlLocNo1();
-		final String intLocNoInd = site.getIntLocNoInd();
+	private static <T> List<T> asNoNullsList(List<T> elements) {
+		if (elements == null) {
+			return null;
+		}
+
+		List<T> list = elements.stream().filter(Objects::nonNull).collect(Collectors.toList());
+
+		return list.size() != 0 ? list : null;
+	}
+
+	/**
+	 * Note: Common logic between different extractors.
+	 */
+	private String retrieveLocationId(I005Message.Site site) {
+		String intlLocNo2 = site.getIntLocNo2();
+		String intLocNo1 = site.getIntlLocNo1();
+		String intLocNoInd = site.getIntLocNoInd();
 		return intLocNo1 + intlLocNo2 + intLocNoInd;
 	}
 
-	//TODO common location parser functionality
-	private Instant retrieveMessageTimestamp(final I005Message i005Message) {
+	/**
+	 * Note: Common logic between different extractors.
+	 */
+	private Instant retrieveMessageTimestamp(I005Message i005Message) {
 		I005Message.Header header = i005Message.getHeader();
 		if (header != null) {
-			final String createdAt = header.getCreatedAt();
+			String createdAt = header.getCreatedAt();
 			if (createdAt != null) {
 				return DateParserUtils.formatDateTime(createdAt);
 			}
