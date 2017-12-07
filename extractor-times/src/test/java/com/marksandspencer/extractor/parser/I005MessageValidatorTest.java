@@ -74,7 +74,7 @@ public class I005MessageValidatorTest {
 	}
 
 	@Test
-	public void siteIsInvalidIfPart1IsMissing() {
+	public void siteIsInvalidIfIdPart1IsMissing() {
 
 		locationIds(null, INT_LOC_NO_2, INT_LOC_NO_IND);
 
@@ -84,7 +84,7 @@ public class I005MessageValidatorTest {
 	}
 
 	@Test
-	public void siteIsInvalidIfPart2IsMissing() {
+	public void siteIsInvalidIfIdPart2IsMissing() {
 
 		locationIds(INTL_LOC_NO_1, null, INT_LOC_NO_IND);
 
@@ -94,7 +94,7 @@ public class I005MessageValidatorTest {
 	}
 
 	@Test
-	public void siteIsInvalidIfPart3IsMissing() {
+	public void siteIsInvalidIfIdPart3IsMissing() {
 
 		locationIds(INTL_LOC_NO_1, INT_LOC_NO_2, null);
 
@@ -104,7 +104,7 @@ public class I005MessageValidatorTest {
 	}
 
 	@Test
-	public void siteIsInvalidIfPart1IsAllZeros() {
+	public void siteIsInvalidIfIdPart1IsAllZeros() {
 
 		locationIds("0", INT_LOC_NO_2, INT_LOC_NO_IND);
 		assertFalse(i005MessageValidator.isValidSite(site));
