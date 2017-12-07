@@ -23,8 +23,12 @@ public class LocationTimesUpdateHandler {
 
     private static final String MDC_KEY_LOCATION_ID = "locationId";
 
+    private final LocationTimesRepository locationTimesRepository;
+
     @Autowired
-    private LocationTimesRepository locationTimesRepository;
+    public LocationTimesUpdateHandler(final LocationTimesRepository locationTimesRepository) {
+        this.locationTimesRepository = locationTimesRepository;
+    }
 
     public void processLocationTimes(List<LocationTimes> allLocationTimes) {
         if (allLocationTimes == null) {
