@@ -197,6 +197,48 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
+    public void shouldBeAbleToAddTradingHours() throws Exception {
+        shouldProcessNoTradingHours();
+        reset();
+        shouldProcessDeliveryTimeWithSingleException();
+    }
+
+    @Test
+    public void shouldBeAbleToRemoveTradingHours() throws Exception {
+        shouldProcessDeliveryTimeWithSingleException();
+        reset();
+        shouldProcessNoTradingHours();
+    }
+
+    @Test
+    public void shouldBeAbleToAddExceptions() throws Exception {
+        shouldProcessDeliveryTimeWithBaseOnly();
+        reset();
+        shouldProcessDeliveryTimeWithMultipleExceptions();
+    }
+
+    @Test
+    public void shouldBeAbleToRemoveExceptions() throws Exception {
+        shouldProcessDeliveryTimeWithMultipleExceptions();
+        reset();
+        shouldProcessDeliveryTimeWithBaseOnly();
+    }
+
+    @Test
+    public void shouldBeAbleToChangeExceptionsToMore() throws Exception {
+        shouldProcessDeliveryTimeWithPartialWeekException();
+        reset();
+        shouldProcessDeliveryTimeWithMultipleExceptions();
+    }
+
+    @Test
+    public void shouldBeAbleToChangeExceptionsToLess() throws Exception {
+        shouldProcessDeliveryTimeWithMultipleExceptions();
+        reset();
+        shouldProcessDeliveryTimeWithPartialWeekException();
+    }
+
+    @Test
     public void shouldAddLocationTime() throws InterruptedException {
         addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
 
@@ -263,6 +305,11 @@ public class LocationTimesExtractAcceptanceTest {
     private void addMessage(final String fileName) {
         final LocationMessage message = buildLocationMessageFromFile(fileName);
         messages.add(message);
+    }
+
+    private void reset() {
+        messages.clear();
+        processedLocationTimes.clear();
     }
 
     private LocationMessage buildLocationMessageFromFile(final String fileName) {
