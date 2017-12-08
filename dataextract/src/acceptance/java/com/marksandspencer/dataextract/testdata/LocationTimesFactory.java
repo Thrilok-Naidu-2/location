@@ -5,6 +5,7 @@ import com.marksandspencer.dataextract.domain.location.times.OperationalTimesSch
 import com.marksandspencer.dataextract.domain.location.times.ScheduleTimes;
 import com.marksandspencer.dataextract.domain.location.times.WeeklySchedule;
 import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleException;
+import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleForException;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -34,7 +35,7 @@ public class LocationTimesFactory {
 	}
 
 	public static WeeklyScheduleException exception(LocalDate validFrom, LocalDate validTo, ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
-		return new WeeklyScheduleException(validFrom, validTo, new WeeklySchedule(sunday, monday, tuesday, wednesday, thursday, friday, saturday));
+		return new WeeklyScheduleException(validFrom, validTo, new WeeklyScheduleForException(sunday, monday, tuesday, wednesday, thursday, friday, saturday));
 	}
 
 	public static LocalDate validFrom(String validFrom) {

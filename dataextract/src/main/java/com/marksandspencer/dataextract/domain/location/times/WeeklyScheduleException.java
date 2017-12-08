@@ -22,15 +22,15 @@ public class WeeklyScheduleException {
 	private LocalDate validTo;
 
 	@JsonInclude(JsonInclude.Include.NON_NULL)
-	private WeeklySchedule exception;
+	private WeeklyScheduleForException exception;
 
 	public WeeklyScheduleException() {
 	}
 
-	public WeeklyScheduleException(final LocalDate validFrom, final LocalDate validTo, final WeeklySchedule exception) {
+	public WeeklyScheduleException(final LocalDate validFrom, final LocalDate validTo, final WeeklyScheduleForException exception) {
 		this.validFrom = validFrom;
 		this.validTo = validTo;
-		this.exception = exception;
+		setException(exception);
 	}
 
 	public LocalDate getValidFrom() {
@@ -49,12 +49,16 @@ public class WeeklyScheduleException {
 		this.validTo = validTo;
 	}
 
-	public WeeklySchedule getException() {
+	public WeeklyScheduleForException getException() {
 		return exception;
 	}
 
-	public void setException(final WeeklySchedule exception) {
-		this.exception = exception;
+	public void setException(final WeeklyScheduleForException exception) {
+		this.exception = isAnyDaySet(exception) ? exception : null;
+	}
+
+	private static boolean isAnyDaySet(final WeeklyScheduleForException exception) {
+		return exception != null && (exception.getSunday() != null || exception.getSunday() != null || exception.getMonday() != null || exception.getTuesday() != null || exception.getWednesday() != null || exception.getThursday() != null || exception.getFriday() != null);
 	}
 
 	@Override

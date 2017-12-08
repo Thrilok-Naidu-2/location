@@ -12,6 +12,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class OperationalTimesSchedule {
 
+	//lastUpdated is not needed to be sent to the client atm
 	@JsonIgnore
 	private Instant lastUpdated;
 

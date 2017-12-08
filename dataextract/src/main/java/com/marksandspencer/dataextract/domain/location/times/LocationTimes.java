@@ -24,7 +24,7 @@ public class LocationTimes {
 
 	public LocationTimes(final String locationId, final OperationalTimesSchedule tradingHours) {
 		this.locationId = locationId;
-		this.tradingHours = tradingHours;
+		setTradingHours(tradingHours);
 	}
 
 	public String getLocationId() {
@@ -40,7 +40,11 @@ public class LocationTimes {
 	}
 
 	public void setTradingHours(final OperationalTimesSchedule tradingHours) {
-		this.tradingHours = tradingHours;
+		this.tradingHours = isAnyTimeSet(tradingHours) ? tradingHours : null;
+	}
+
+	private static boolean isAnyTimeSet(final OperationalTimesSchedule tradingHours) {
+		return tradingHours != null && (tradingHours.getBase() != null || tradingHours.getExceptions() != null);
 	}
 
 	@Override

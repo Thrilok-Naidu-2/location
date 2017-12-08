@@ -25,6 +25,7 @@ import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.vali
 import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.wednesday;
 import static java.lang.String.valueOf;
 
+@SuppressWarnings({"MultipleStringLiterals"})
 public class LocationTimesTestDataFactory {
 
 	private static final long LOCATION_ID_BASE = 1000000004396L;
@@ -55,14 +56,7 @@ public class LocationTimesTestDataFactory {
 						locationId(2),
 						tradingHours(
 								lastUpdated(LAST_UPDATED),
-								base(
-										sunday("06:01", "16:31"),
-										monday("06:02", "16:32"),
-										tuesday("06:03", "16:33"),
-										wednesday("06:04", "16:34"),
-										thursday("06:05", "16:35"),
-										friday("06:06", "16:36"),
-										saturday("06:07", "16:37")),
+								NO_BASE,
 								NO_EXCEPTION
 
 						)
@@ -73,7 +67,7 @@ public class LocationTimesTestDataFactory {
 				locationTimes(
 						locationId(3),
 						tradingHours(
-								NO_LAST_UPDATED,
+								lastUpdated(LAST_UPDATED),
 								base(
 										sunday("06:01", "16:31"),
 										monday("06:02", "16:32"),
@@ -92,7 +86,7 @@ public class LocationTimesTestDataFactory {
 				locationTimes(
 						locationId(4),
 						tradingHours(
-								lastUpdated(LAST_UPDATED),
+								NO_LAST_UPDATED,
 								base(
 										sunday("06:01", "16:31"),
 										monday("06:02", "16:32"),
@@ -101,16 +95,8 @@ public class LocationTimesTestDataFactory {
 										thursday("06:05", "16:35"),
 										friday("06:06", "16:36"),
 										saturday("06:07", "16:37")),
-								exception(
-										validFrom("2017-10-11"),
-										validTo("2017-11-12"),
-										sunday("08:01", "18:31"),
-										monday("08:02", "18:32"),
-										tuesday("08:03", "18:33"),
-										wednesday("08:04", "18:34"),
-										thursday("08:05", "18:35"),
-										friday("08:06", "18:36"),
-										saturday("08:07", "18:37"))
+								NO_EXCEPTION
+
 						)
 				)
 		);
@@ -130,7 +116,34 @@ public class LocationTimesTestDataFactory {
 										saturday("06:07", "16:37")),
 								exception(
 										validFrom("2017-10-11"),
-										validTo("2017-11-12"),
+										validTo("2017-10-17"),
+										sunday("08:01", "18:31"),
+										monday("08:02", "18:32"),
+										tuesday("08:03", "18:33"),
+										wednesday("08:04", "18:34"),
+										thursday("08:05", "18:35"),
+										friday("08:06", "18:36"),
+										saturday("08:07", "18:37"))
+						)
+				)
+		);
+
+		result.add(
+				locationTimes(
+						locationId(6),
+						tradingHours(
+								lastUpdated(LAST_UPDATED),
+								base(
+										sunday("06:01", "16:31"),
+										monday("06:02", "16:32"),
+										tuesday("06:03", "16:33"),
+										wednesday("06:04", "16:34"),
+										thursday("06:05", "16:35"),
+										friday("06:06", "16:36"),
+										saturday("06:07", "16:37")),
+								exception(
+										validFrom("2017-10-11"),
+										validTo("2017-10-17"),
 										sunday("08:01", "18:31"),
 										monday("08:02", "18:32"),
 										tuesday("08:03", "18:33"),
@@ -139,8 +152,8 @@ public class LocationTimesTestDataFactory {
 										friday("08:06", "18:36"),
 										saturday("08:07", "18:37")),
 								exception(
-										validFrom("2017-10-12"),
-										validTo("2017-11-13"),
+										validFrom("2017-11-12"),
+										validTo("2017-11-18"),
 										sunday("09:01", "19:31"),
 										monday("09:02", "19:32"),
 										tuesday("09:03", "19:33"),
@@ -148,6 +161,187 @@ public class LocationTimesTestDataFactory {
 										thursday("09:05", "19:35"),
 										friday("09:06", "19:36"),
 										saturday("09:07", "19:37"))
+						)
+				)
+		);
+
+
+		result.add(
+				locationTimes(
+						locationId(7),
+						tradingHours(
+								lastUpdated(LAST_UPDATED),
+								base(
+										sunday(null, null),
+										monday(null, null),
+										tuesday(null, null),
+										wednesday(null, null),
+										thursday(null, null),
+										friday(null, null),
+										saturday(null, null)),
+								NO_EXCEPTION
+						)
+				)
+		);
+
+		result.add(
+				locationTimes(
+						locationId(8),
+						tradingHours(
+								lastUpdated(LAST_UPDATED),
+								base(
+										sunday("06:01", "16:31"),
+										monday("06:02", "16:32"),
+										tuesday("06:03", "16:33"),
+										wednesday("06:04", "16:34"),
+										thursday("06:05", "16:35"),
+										friday("06:06", "16:36"),
+										saturday("06:07", "16:37")),
+								exception(
+										validFrom(null),
+										validTo(null),
+										sunday("08:01", "18:31"),
+										monday("08:02", "18:32"),
+										tuesday("08:03", "18:33"),
+										wednesday("08:04", "18:34"),
+										thursday("08:05", "18:35"),
+										friday("08:06", "18:36"),
+										saturday("08:07", "18:37"))
+						)
+				)
+		);
+
+		result.add(
+				locationTimes(
+						locationId(9),
+						tradingHours(
+								lastUpdated(LAST_UPDATED),
+								base(
+										sunday("06:01", "16:31"),
+										monday("06:02", "16:32"),
+										tuesday("06:03", "16:33"),
+										wednesday("06:04", "16:34"),
+										thursday("06:05", "16:35"),
+										friday("06:06", "16:36"),
+										saturday("06:07", "16:37")),
+								exception(
+										validFrom("2017-10-11"),
+										validTo("2017-10-17"),
+										sunday(null, "18:31"),
+										monday("08:02", null),
+										tuesday(null, "18:33"),
+										wednesday("08:04", null),
+										thursday(null, "18:35"),
+										friday("08:06", null),
+										saturday(null, "18:37"))
+						)
+				)
+		);
+
+		result.add(
+				locationTimes(
+						locationId(10),
+						tradingHours(
+								lastUpdated(LAST_UPDATED),
+								base(
+										sunday("06:01", "16:31"),
+										monday("06:02", "16:32"),
+										tuesday("06:03", "16:33"),
+										wednesday("06:04", "16:34"),
+										thursday("06:05", "16:35"),
+										friday("06:06", "16:36"),
+										saturday("06:07", "16:37")),
+								exception(
+										validFrom("2017-10-11"),
+										validTo("2017-10-17"),
+										sunday("08:01", "18:31"),
+										null,
+										tuesday("08:03", "18:33"),
+										null,
+										thursday("08:05", "18:35"),
+										null,
+										saturday("08:07", "18:37"))
+						)
+				)
+		);
+
+		result.add(
+				locationTimes(
+						locationId(11),
+						tradingHours(
+								lastUpdated(LAST_UPDATED),
+								base(
+										sunday("06:01", "16:31"),
+										monday("06:02", "16:32"),
+										tuesday("06:03", "16:33"),
+										wednesday("06:04", "16:34"),
+										thursday("06:05", "16:35"),
+										friday("06:06", "16:36"),
+										saturday("06:07", "16:37")),
+								exception(
+										validFrom("2017-10-11"),
+										validTo("2017-10-17"),
+										sunday("08:01", "18:31"),
+										monday(null, null),
+										tuesday("08:03", "18:33"),
+										wednesday(null, null),
+										thursday("08:05", "18:35"),
+										friday(null, null),
+										saturday("08:07", "18:37"))
+						)
+				)
+		);
+
+		result.add(
+				locationTimes(
+						locationId(12),
+						tradingHours(
+								lastUpdated(LAST_UPDATED),
+								base(
+										sunday("06:01", "16:31"),
+										monday("06:02", "16:32"),
+										tuesday("06:03", "16:33"),
+										wednesday("06:04", "16:34"),
+										thursday("06:05", "16:35"),
+										friday("06:06", "16:36"),
+										saturday("06:07", "16:37")),
+								exception(
+										validFrom("2017-10-11"),
+										validTo("2017-10-17"),
+										sunday(null, null),
+										monday(null, null),
+										tuesday(null, null),
+										wednesday(null, null),
+										thursday(null, null),
+										friday(null, null),
+										saturday(null, null))
+						)
+				)
+		);
+
+		result.add(
+				locationTimes(
+						locationId(13),
+						tradingHours(
+								lastUpdated(LAST_UPDATED),
+								base(
+										sunday("06:01", "16:31"),
+										monday("06:02", "16:32"),
+										tuesday("06:03", "16:33"),
+										wednesday("06:04", "16:34"),
+										thursday("06:05", "16:35"),
+										friday("06:06", "16:36"),
+										saturday("06:07", "16:37")),
+								exception(
+										validFrom("2017-10-11"),
+										validTo("2017-10-17"),
+										null,
+										null,
+										null,
+										null,
+										null,
+										null,
+										null)
 						)
 				)
 		);
