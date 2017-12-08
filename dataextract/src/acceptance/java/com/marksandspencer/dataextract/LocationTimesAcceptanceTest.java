@@ -11,9 +11,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.net.URI;
+import java.util.List;
 
 import static java.util.Arrays.asList;
-import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+import static org.hamcrest.Matchers.equalTo;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 
@@ -45,7 +46,7 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
     @Value("${storage.blob.resourceContext.locationTimesExtract.blobName}")
     private String blobName;
 
-    private LocationTimes testEntity;
+    private List<LocationTimes> testEntities;
 
     @Override
     protected String getExtractName() {
@@ -83,14 +84,14 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
     }
 
     @Override
-    protected void createTestEntity() {
-        testEntity = LocationTimesTestDataFactory.createDefaultTestLocationTimes();
-        repository.save(testEntity);
+    protected void createTestEntities() {
+        testEntities = LocationTimesTestDataFactory.createDefaultTestLocationTimes();
+        repository.save(testEntities);
     }
 
     @Override
-    protected void deleteTestEntity() {
-        repository.delete(testEntity.getLocationId());
+    protected void deleteTestEntities() {
+        repository.delete(testEntities);
     }
 
     @Override
@@ -99,13 +100,23 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
                         .extract().as(LocationTimes[].class);
-        assertThat(allLocationTimes.length, greaterThanOrEqualTo(1));
 
+        assertThat(allLocationTimes.length, equalTo(testEntities.size()));
+
+        List<LocationTimes> locationTimesAsList = asList(allLocationTimes);
+
+        testEntities.forEach(testEntity -> assertTestEntities(locationTimesAsList, testEntity));
+    }
+
+    private void assertTestEntities(List<LocationTimes> allLocationTimes, LocationTimes testEntity) {
+        resetLastUpdated(testEntity);
+        assertTrue(allLocationTimes.contains(testEntity));
+    }
+
+    private void resetLastUpdated(LocationTimes testEntity) {
         //We need to ignore the last updated time stamp because we do not send it in the dataextract
         if (testEntity.getTradingHours() != null) {
             testEntity.getTradingHours().setLastUpdated(null);
         }
-
-        assertTrue((asList(allLocationTimes).contains(testEntity)));
     }
 }

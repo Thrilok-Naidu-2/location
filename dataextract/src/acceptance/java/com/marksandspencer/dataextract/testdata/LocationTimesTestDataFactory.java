@@ -1,6 +1,13 @@
 package com.marksandspencer.dataextract.testdata;
 
 import com.marksandspencer.dataextract.domain.location.times.LocationTimes;
+import com.marksandspencer.dataextract.domain.location.times.OperationalTimesSchedule;
+import com.marksandspencer.dataextract.domain.location.times.WeeklySchedule;
+import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleException;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.base;
 import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.exception;
@@ -16,18 +23,101 @@ import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.tues
 import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.validFrom;
 import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.validTo;
 import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.wednesday;
+import static java.lang.String.valueOf;
 
 public class LocationTimesTestDataFactory {
 
-	private static final String LOCATION_ID = "1000000004396";
+	private static final long LOCATION_ID_BASE = 1000000004396L;
+
+	private static final OperationalTimesSchedule NO_TRADING_HOURS = null;
+
+	private static final Instant NO_LAST_UPDATED = null;
+
+	private static final WeeklySchedule NO_BASE = null;
+
+	private static final WeeklyScheduleException NO_EXCEPTION = null;
 
 	private static final String LAST_UPDATED = "2017-09-18T15:00:41Z";
 
-	public static LocationTimes createDefaultTestLocationTimes() {
+	public static List<LocationTimes> createDefaultTestLocationTimes() {
 
-		return
+		List<LocationTimes> result = new ArrayList<>();
+
+		result.add(
 				locationTimes(
-						LOCATION_ID,
+						locationId(1),
+						NO_TRADING_HOURS
+				)
+		);
+
+		result.add(
+				locationTimes(
+						locationId(2),
+						tradingHours(
+								lastUpdated(LAST_UPDATED),
+								base(
+										sunday("06:01", "16:31"),
+										monday("06:02", "16:32"),
+										tuesday("06:03", "16:33"),
+										wednesday("06:04", "16:34"),
+										thursday("06:05", "16:35"),
+										friday("06:06", "16:36"),
+										saturday("06:07", "16:37")),
+								NO_EXCEPTION
+
+						)
+				)
+		);
+
+		result.add(
+				locationTimes(
+						locationId(3),
+						tradingHours(
+								NO_LAST_UPDATED,
+								base(
+										sunday("06:01", "16:31"),
+										monday("06:02", "16:32"),
+										tuesday("06:03", "16:33"),
+										wednesday("06:04", "16:34"),
+										thursday("06:05", "16:35"),
+										friday("06:06", "16:36"),
+										saturday("06:07", "16:37")),
+								NO_EXCEPTION
+
+						)
+				)
+		);
+
+		result.add(
+				locationTimes(
+						locationId(4),
+						tradingHours(
+								lastUpdated(LAST_UPDATED),
+								base(
+										sunday("06:01", "16:31"),
+										monday("06:02", "16:32"),
+										tuesday("06:03", "16:33"),
+										wednesday("06:04", "16:34"),
+										thursday("06:05", "16:35"),
+										friday("06:06", "16:36"),
+										saturday("06:07", "16:37")),
+								exception(
+										validFrom("2017-10-11"),
+										validTo("2017-11-12"),
+										sunday("08:01", "18:31"),
+										monday("08:02", "18:32"),
+										tuesday("08:03", "18:33"),
+										wednesday("08:04", "18:34"),
+										thursday("08:05", "18:35"),
+										friday("08:06", "18:36"),
+										saturday("08:07", "18:37"))
+						)
+				)
+		);
+
+		result.add(
+				locationTimes(
+						locationId(5),
 						tradingHours(
 								lastUpdated(LAST_UPDATED),
 								base(
@@ -59,6 +149,13 @@ public class LocationTimesTestDataFactory {
 										friday("09:06", "19:36"),
 										saturday("09:07", "19:37"))
 						)
-				);
+				)
+		);
+
+		return result;
+	}
+
+	private static String locationId(int orderNumber) {
+		return valueOf(LOCATION_ID_BASE + orderNumber);
 	}
 }
