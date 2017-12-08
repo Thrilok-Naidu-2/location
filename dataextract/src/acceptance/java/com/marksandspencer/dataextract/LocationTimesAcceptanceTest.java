@@ -13,10 +13,12 @@ import org.springframework.beans.factory.annotation.Value;
 import java.net.URI;
 import java.util.List;
 
+import static com.marksandspencer.utils.files.FileUtils.readFile;
 import static java.util.Arrays.asList;
 import static org.hamcrest.Matchers.equalTo;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
+import static org.skyscreamer.jsonassert.JSONAssert.assertEquals;
 
 public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
 
@@ -27,6 +29,8 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
     private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/blob/location.times.all.schema.json";
+
+    private static final String EXPECTED_FORMAT = "com/marksandspencer/dataextract/expectedLocationTimesDataExtract.json";
 
     @Autowired
     private LocationConfig locationConfig;
@@ -96,6 +100,11 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
 
     @Override
     protected void assertContentValues(ValidatableResponse blobContent) {
+        assertContent(blobContent);
+        assertFormat(blobContent);
+    }
+
+    private void assertContent(ValidatableResponse blobContent) {
         LocationTimes[] allLocationTimes =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
@@ -106,6 +115,22 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
         List<LocationTimes> locationTimesAsList = asList(allLocationTimes);
 
         testEntities.forEach(testEntity -> assertTestEntities(locationTimesAsList, testEntity));
+    }
+
+    /**
+     * This test is additional to #assertContent(). Its aim is to validate the fields and values sent back to the client
+     * because it can happen different ways even if all cases valid according to the schema.
+     * This test also validates the content but less flexible and more difficult to maintain than #assertContent(). Therefore #assertContent() is considered as the primary
+     * test for content. This test is considered a "nice to have" test and should be maintained as long as reasonable.
+     */
+    private void assertFormat(ValidatableResponse blobContent) {
+
+        String bodyJson = blobContent.extract().body().asString();
+
+        String expectedJson = readFile(EXPECTED_FORMAT);
+
+        //Only makes sense with strict. The order should not matter, why strict can be too strict, but the presence of fields does matter, therefore strict is needed.
+        assertEquals(expectedJson, bodyJson, true);
     }
 
     private void assertTestEntities(List<LocationTimes> allLocationTimes, LocationTimes testEntity) {

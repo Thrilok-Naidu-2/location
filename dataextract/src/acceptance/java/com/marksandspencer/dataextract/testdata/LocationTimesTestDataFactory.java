@@ -44,6 +44,7 @@ public class LocationTimesTestDataFactory {
 
 		List<LocationTimes> result = new ArrayList<>();
 
+		//No trading hours
 		result.add(
 				locationTimes(
 						locationId(1),
@@ -51,6 +52,7 @@ public class LocationTimesTestDataFactory {
 				)
 		);
 
+		//There is trading hours but neither base nor any exception is set
 		result.add(
 				locationTimes(
 						locationId(2),
@@ -63,6 +65,7 @@ public class LocationTimesTestDataFactory {
 				)
 		);
 
+		//With base, no exception
 		result.add(
 				locationTimes(
 						locationId(3),
@@ -82,6 +85,7 @@ public class LocationTimesTestDataFactory {
 				)
 		);
 
+		//No last updated timestamp is set, should not matter here cause we filter out from the result
 		result.add(
 				locationTimes(
 						locationId(4),
@@ -101,6 +105,7 @@ public class LocationTimesTestDataFactory {
 				)
 		);
 
+		//With one exception
 		result.add(
 				locationTimes(
 						locationId(5),
@@ -128,6 +133,7 @@ public class LocationTimesTestDataFactory {
 				)
 		);
 
+		//With more exceptions
 		result.add(
 				locationTimes(
 						locationId(6),
@@ -165,7 +171,7 @@ public class LocationTimesTestDataFactory {
 				)
 		);
 
-
+		//Base days should be present even if none of the times are set
 		result.add(
 				locationTimes(
 						locationId(7),
@@ -184,6 +190,7 @@ public class LocationTimesTestDataFactory {
 				)
 		);
 
+		//Presents as null value if validFrom or validTo is not set
 		result.add(
 				locationTimes(
 						locationId(8),
@@ -211,6 +218,7 @@ public class LocationTimesTestDataFactory {
 				)
 		);
 
+		//Exception should present null for unset time for a day, as long as not both times are null for a day
 		result.add(
 				locationTimes(
 						locationId(9),
@@ -238,6 +246,7 @@ public class LocationTimesTestDataFactory {
 				)
 		);
 
+		//Exception should not present days that are not set at all
 		result.add(
 				locationTimes(
 						locationId(10),
@@ -265,6 +274,7 @@ public class LocationTimesTestDataFactory {
 				)
 		);
 
+		//Exception should not present days for which none of the times are set
 		result.add(
 				locationTimes(
 						locationId(11),
@@ -292,6 +302,7 @@ public class LocationTimesTestDataFactory {
 				)
 		);
 
+		//If none of the days have any time set the "exception" field is ignored - days are stored with null values
 		result.add(
 				locationTimes(
 						locationId(12),
@@ -319,6 +330,7 @@ public class LocationTimesTestDataFactory {
 				)
 		);
 
+		//If none of the days have any time set the "exception" field is ignored - days are not stored
 		result.add(
 				locationTimes(
 						locationId(13),
