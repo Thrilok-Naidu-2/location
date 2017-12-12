@@ -3,10 +3,14 @@ package com.marksandspencer.location.configuration;
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.location.logging.LoggingFilter;
 import com.marksandspencer.location.repository.LocationRepository;
+import com.marksandspencer.location.repository.LocationTimesRepository;
 import com.marksandspencer.location.service.EventHubService;
 import com.marksandspencer.location.service.LocationService;
+import com.marksandspencer.location.service.LocationTimesService;
 import com.marksandspencer.location.service.impl.LocationServiceImpl;
 import com.marksandspencer.location.service.impl.LocationServiceMockImpl;
+import com.marksandspencer.location.service.impl.LocationTimesServiceImpl;
+import com.marksandspencer.location.service.impl.LocationTimesServiceMockImpl;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -49,6 +53,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+	@Value("${spring.data.mongodb.locationTimesCollection}")
+	private String locationTimesCollection;
+
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
@@ -83,6 +90,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
+	}
+
+	public String getLocationTimesCollection() {
+		return locationTimesCollection;
+	}
+
+	public void setLocationTimesCollection(final String locationTimesCollection) {
+		this.locationTimesCollection = locationTimesCollection;
 	}
 
 	/**
@@ -147,6 +162,15 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 			return new LocationServiceImpl(repo);
 		} else {
 			return new LocationServiceMockImpl();
+		}
+	}
+
+	@Bean
+	public LocationTimesService locationTimesService(final MockConfig mockConfig, final LocationTimesRepository repo) {
+		if (!mockConfig.getData()) {
+			return new LocationTimesServiceImpl(repo);
+		} else {
+			return new LocationTimesServiceMockImpl();
 		}
 	}
 

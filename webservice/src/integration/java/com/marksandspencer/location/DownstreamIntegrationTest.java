@@ -5,8 +5,11 @@ import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.location.configuration.LocationConfig;
 import com.marksandspencer.location.configuration.SecurityConfig;
 import com.marksandspencer.location.domain.Location;
+import com.marksandspencer.location.domain.location.times.LocationTimes;
 import com.marksandspencer.location.factory.LocationFactory;
+import com.marksandspencer.location.factory.LocationTimesFactory;
 import com.marksandspencer.location.repository.LocationRepository;
+import com.marksandspencer.location.repository.LocationTimesRepository;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -45,6 +48,11 @@ public class DownstreamIntegrationTest {
 
 	private static final String DEFAULT_LOCATION_ID = LocationFactory.DEFAULT_LOCATION_ID;
 
+	private static final String DEFAULT_LOCATION_TIMES_ID = LocationTimesFactory.DEFAULT_LOCATION_ID;
+
+	@Autowired
+	private LocationTimesRepository locationTimesRepository;
+
 	@Autowired
 	private LocationRepository locationRepository;
 
@@ -63,11 +71,17 @@ public class DownstreamIntegrationTest {
 
 	private final String getLocationPathName = "name/";
 
+	private final String getLocationTimesPath = "times/";
+
 	private int initialData;
 
 	private List<Location> newlyCreatedLocations;
 
 	private Location testService = buildTestService();
+
+	private List<LocationTimes> newlyCreatedLocationTimes;
+
+	private LocationTimes testLocationTimesService = buildLocationTimesTestService();
 
 	private String mockLocationId = "0000000000001";
 
@@ -76,6 +90,11 @@ public class DownstreamIntegrationTest {
 	private Location buildTestService() {
 		return LocationFactory.getLocation();
 	}
+
+	private LocationTimes buildLocationTimesTestService() {
+		return LocationTimesFactory.getLocationTimes();
+	}
+
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
@@ -93,12 +112,21 @@ public class DownstreamIntegrationTest {
 		initialData = (int) locationRepository.count();
 		locationRepository.save(testService);
 		newlyCreatedLocations.add(testService);
+
+		newlyCreatedLocationTimes = new ArrayList<LocationTimes>();
+
+		locationTimesRepository.save(testLocationTimesService);
+		newlyCreatedLocationTimes.add(testLocationTimesService);
 	}
 
 	@After
 	public void tearDown() {
 		if (newlyCreatedLocations != null && newlyCreatedLocations.size() > 0) {
 			locationRepository.delete(newlyCreatedLocations);
+		}
+
+		if (newlyCreatedLocationTimes != null && newlyCreatedLocationTimes.size() > 0) {
+			locationTimesRepository.delete(newlyCreatedLocationTimes);
 		}
 	}
 
@@ -159,6 +187,18 @@ public class DownstreamIntegrationTest {
 		.then()
 				.statusCode(200);
 	}
+
+	@Test
+	public void getLocationTimesById() {
+		given()
+				.config(relaxedValidationConfig)
+				.when()
+				.get(path + V1 + getLocationTimesPath + testLocationTimesService.getLocationId())
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-times-200.schema.json"));
+	}
+
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {
 		final JsonNode jsonNode;

@@ -19,6 +19,7 @@ dependencies {
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
     compile "com.marksandspencer:eventhub-framework:0.1"
     compile "com.marksandspencer:common-utils:0.1"
+    compile "com.marksandspencer:common-utils:0.3"
 
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
 
