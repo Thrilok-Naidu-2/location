@@ -7,7 +7,7 @@
 - trigger deploy to new dev cluster x2
 - trigger to run cleanly through pipeline      
 - wrong units for memory
-- deployment trigger  
+- deployment trigger   
 - trigger to try test reports
 - trigger for dev cluster v3 
 - a dummy trigger for git-repo
