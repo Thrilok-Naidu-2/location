@@ -7,13 +7,10 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import javax.validation.constraints.Size;
-
 @Document(collection = "#{applicationConfig.getLocationTimesCollection()}")
 public class LocationTimes {
 
 	@Id
-	@Size(min = 13, max = 13)
 	private String locationId;
 
 	@JsonInclude(JsonInclude.Include.NON_NULL)
