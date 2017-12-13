@@ -25,12 +25,33 @@ resourceTypes:
 traits: !include common/common-traits.yaml
 
 /dataextract:
-  displayName: Extract_full_product_hierarchy
-  description: Extracting the full product hierarchy
+  displayName: Extract_all_locations
+  description: Extracting all locations
   type: general-types
   get:
-    displayName: GET_full_product_hierarchy_extract
-    description: Getting the full product hierarchy extract
+    displayName: GET_all_locations_extract
+    description: Getting the all locations extract
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      201:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
+      202:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-ongoing-response.schema.json
+            example: !include responses/get-dataextract-ongoing-response.example.json
+
+/times/dataextract:
+  displayName: Extract_all_location_times
+  description: Extracting all location times
+  type: general-types
+  get:
+    displayName: GET_all_location_times_extract
+    description: Getting the all location times extract
     securedBy: basic
     is: [with-common-error-responses-json]
     responses:

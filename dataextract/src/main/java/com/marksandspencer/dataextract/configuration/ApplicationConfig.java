@@ -20,6 +20,12 @@ public class ApplicationConfig {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+	/**
+	 * This is used in the LocationTime persistence class when setting the name of the collection in the database.
+	 */
+	@Value("${spring.data.mongodb.locationTimesCollection}")
+	private String locationTimesCollection;
+
 	public String getCollectionName() {
 		return collectionName;
 	}
@@ -28,6 +34,13 @@ public class ApplicationConfig {
 		this.collectionName = collectionName;
 	}
 
+	public String getLocationTimesCollection() {
+		return locationTimesCollection;
+	}
+
+	public void setLocationTimesCollection(final String locationTimesCollection) {
+		this.locationTimesCollection = locationTimesCollection;
+	}
 
 	@Bean
 	SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
@@ -35,7 +48,6 @@ public class ApplicationConfig {
 		springBootMetricsCollector.register();
 		return springBootMetricsCollector;
 	}
-
 
 	/**
 	 * Servlet registration bean.

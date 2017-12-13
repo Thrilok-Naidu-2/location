@@ -23,11 +23,15 @@ mongo {
 }
 
 dependencies {
+    compile "com.microsoft.azure:azure-storage:6.1.0"
+    compile "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.9.2"
+
+    compile "com.marksandspencer:common-utils:0.3"
     compile "com.marksandspencer:blob-framework:0.3"
-    compile "com.microsoft.azure:azure-storage:5.3.1"
-    compile "com.marksandspencer:common-utils:0.1"
-    compile "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.8.8"
-    testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
-    testCompile "io.rest-assured:json-schema-validator:3.0.2"
+
+    testCompile "io.rest-assured:spring-mock-mvc:3.0.6"
+    testCompile "io.rest-assured:json-schema-validator:3.0.6"
+
+    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.0"
 
 }
