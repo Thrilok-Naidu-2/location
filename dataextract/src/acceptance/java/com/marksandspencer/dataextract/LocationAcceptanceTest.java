@@ -83,13 +83,13 @@ public class LocationAcceptanceTest extends BaseExtractAcceptanceTests {
     }
 
     @Override
-    protected void createTestEntity() {
+    protected void createTestEntities() {
         testEntity = LocationFactory.createDefaultTestLocation();
         locationRepository.save(testEntity);
     }
 
     @Override
-    protected void deleteTestEntity() {
+    protected void deleteTestEntities() {
         locationRepository.delete(testEntity.getLocationId());
     }
 
