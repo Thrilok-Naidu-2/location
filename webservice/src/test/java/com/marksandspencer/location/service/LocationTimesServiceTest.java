@@ -6,9 +6,7 @@ import com.marksandspencer.location.repository.LocationTimesRepository;
 import com.marksandspencer.location.service.impl.LocationTimesServiceImpl;
 import org.junit.Test;
 
-import java.time.LocalTime;
-import java.util.Arrays;
-import java.util.List;
+import java.time.LocalDateTime;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
@@ -20,21 +18,7 @@ public class LocationTimesServiceTest {
 	
     private static final String LOCATION_ID = "5012068013798";
 
-    private static final String START = "10:30:00.000";
-
-	private final String mockLocationId1 = "378945";
-
-	private final String mockLocationId2 = "17281945";
-
-	private final String mockLocationId3 = "198099";
-
-	private final String mockLocationId4 = "1980999989";
-
-	private final String mockSapSiteCode = "1234";
-
-	private final List<String> mockSapSiteCodes =  Arrays.asList(mockSapSiteCode, mockSapSiteCode, mockSapSiteCode, mockSapSiteCode);
-
-	private final List<String> mockLocationIds =  Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4);
+    private static final String START = "2017-12-07T10:30:00.000";
 
 	@Test
 	public void shouldGetLocationTimesByLocationId() {
@@ -46,8 +30,13 @@ public class LocationTimesServiceTest {
 
 		assertNotNull(locationTimes);
         assertThat(locationTimes.getLocationId(), is(LOCATION_ID));
-        assertThat(locationTimes.getTradingHours().getBase().getSunday().getStart(), is(LocalTime.parse(START)));
+		assertThat(locationTimes.getTradingHours().getBase().getSunday().getStart(), is(LocalDateTime.parse(START).toLocalTime()));
+
+
+
 
 	}
+
+
 
 }

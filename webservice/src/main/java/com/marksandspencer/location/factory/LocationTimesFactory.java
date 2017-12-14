@@ -15,7 +15,7 @@ import java.util.List;
 
 public class LocationTimesFactory {
 
-	public static final String DEFAULT_LOCATION_ID = "5012068013798";
+    public static final String DEFAULT_LOCATION_ID = "5012068013798";
 
 	/**
      * Create a mock list of locationTimes.

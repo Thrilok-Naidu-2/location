@@ -28,15 +28,9 @@ public class LocationTimesControllerTest {
 
 	private static final String LOCATION_PATH = "/api/locations/v1/times/";
 
-	private static final String getLocationPathId = "id/";
-
-	private static final String getLocationPathName = "name/";
-
 	private final String mockedLocationId = "5012068013798";
 
 	private final String message = "message";
-
-	private final String getLocationsListingsPaging200SchemaJson = "contract/raml/responses/get-locations-listings-paging-200.schema.json";
 
 	private LocationTimesService locationTimesService;
 

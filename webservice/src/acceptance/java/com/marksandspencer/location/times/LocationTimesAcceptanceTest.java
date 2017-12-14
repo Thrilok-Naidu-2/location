@@ -46,12 +46,6 @@ public class LocationTimesAcceptanceTest {
 
 	private String locationTimesServiceUri = "/api/locations/v1/times/";
 
-	private final String getLocationByLocationsId = "details";
-
-	private final String searchUrl = "search";
-
-	private final String mockLocationName = "Marble";
-
 	@MockBean(name = "locationTimesService")
 	private LocationTimesService mockLocationTimesService;
 

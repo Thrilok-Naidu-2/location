@@ -16,16 +16,12 @@ public class LocationTimesController {
 
 	private final LocationTimesService locationTimesService;
 
-	private final String locationsSchemaUrl = "/contract/raml/requests/details-locations-locationIds.schema.json";
-
-	private final String sapSchemaUrl = "/contract/raml/requests/details-locations-sapSiteCodes.schema.json";
-
     public LocationTimesController(final LocationTimesService locationTimesService) {
         this.locationTimesService = locationTimesService;
     }
 
 	/**
-	 * Returns a locationTimes for the given location id.
+	 * Returns  locationTimes for the given location id.
 	 *
 	 * @param locationId the location id.
 	 * @return {@link MessageResponse} containing locationTimes detail for the given location.
