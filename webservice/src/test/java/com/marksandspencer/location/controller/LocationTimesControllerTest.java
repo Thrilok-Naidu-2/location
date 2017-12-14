@@ -54,6 +54,15 @@ public class LocationTimesControllerTest {
 	}
 
 	@Test
+	public void shouldGetLocationIdForMissingTimeInformation() {
+		when(locationTimesService.getLocationTimesById(mockedLocationId)).thenReturn(LocationTimesFactory.getLocationTimesWithoutTimeInfo());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
+				.when().get(LOCATION_PATH +  mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-times-200.schema.json"));
+	}
+
+	@Test
 	public void shouldGetNotAcceptableForGetLocationTimesByIdForXml() {
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(mockMvcBuilder)
 				.when().get(LOCATION_PATH + mockedLocationId).then().statusCode(HttpStatus.SC_NOT_ACCEPTABLE);
