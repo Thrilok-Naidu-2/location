@@ -24,7 +24,7 @@ public class LocationTimesServiceTest {
 	public void shouldGetLocationTimesByLocationId() {
 		final LocationTimesRepository locationTimesRepository = mock(LocationTimesRepository.class);
 		final LocationTimesServiceImpl locationTimesService = new LocationTimesServiceImpl(locationTimesRepository);
-		when(locationTimesRepository.findByLocationId(LOCATION_ID)).thenReturn(LocationTimesFactory.getLocationTimes());
+		when(locationTimesRepository.findOne(LOCATION_ID)).thenReturn(LocationTimesFactory.getLocationTimes());
 
 		final LocationTimes locationTimes = locationTimesService.getLocationTimesById(LOCATION_ID);
 

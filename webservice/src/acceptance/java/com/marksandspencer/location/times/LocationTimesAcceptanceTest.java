@@ -1,5 +1,6 @@
 package com.marksandspencer.location.times;
 
+import com.marksandspencer.location.configuration.LocationConfig;
 import com.marksandspencer.location.configuration.SecurityConfig;
 import com.marksandspencer.location.factory.LocationTimesFactory;
 import com.marksandspencer.location.service.LocationTimesService;
@@ -8,6 +9,7 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
+import io.restassured.response.ValidatableResponse;
 import org.apache.http.HttpStatus;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -17,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -27,6 +30,7 @@ import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.skyscreamer.jsonassert.JSONAssert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
@@ -37,12 +41,14 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
+@ActiveProfiles("test")
 public class LocationTimesAcceptanceTest {
 
 	@LocalServerPort
 	private int port;
 
-	private String baseUrl = "http://localhost:";
+	@Autowired
+	private LocationConfig locationConfig;
 
 	private String locationTimesServiceUri = "/api/locations/v1/times/";
 
@@ -63,9 +69,6 @@ public class LocationTimesAcceptanceTest {
 		Hystrix.reset();
 	}
 
-	/**
-	 * Pre-test method to prepare the database for the tests.
-	 */
 	@Before
 	public void setup() {
 		final SecurityConfig.User user = securityConfig.getUser();
@@ -74,12 +77,39 @@ public class LocationTimesAcceptanceTest {
 
 	@Test
 	public void shouldGetLocationTimes() {
-		final String path = baseUrl + port + locationTimesServiceUri + mockLocationId;
+		final String path = locationConfig.getEndpoint() + ":" + port + locationTimesServiceUri + mockLocationId;;
+
 		when(mockLocationTimesService.getLocationTimesById(mockLocationId)).thenReturn(LocationTimesFactory.getLocationTimes());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("locationId", equalTo(mockLocationId));
 		verify(mockLocationTimesService, times(1)).getLocationTimesById(anyString());
+	}
+
+//	@Test
+//	public void shouldGetLocationIdForMissingTimeInformation() {
+//		when(mockLocationTimesService.getLocationTimesById(mockLocationId)).thenReturn(LocationTimesFactory.getLocationTimesWithoutTimeInfo());
+//
+//		RestAssuredMockMvc.given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
+//				.when().get(LOCATION_PATH +  mockLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
+//				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-times-200.schema.json"));
+//	}
+
+	/**
+	 * This test is additional to #assertContent(). Its aim is to validate the fields and values sent back to the client
+	 * because it can happen different ways even if all cases valid according to the schema.
+	 * This test also validates the content but less flexible and more difficult to maintain than #assertContent(). Therefore #assertContent() is considered as the primary
+	 * test for content. This test is considered a "nice to have" test and should be maintained as long as reasonable.
+	 */
+	private void assertFormat(ValidatableResponse blobContent, String expectedFormat) {
+
+		String bodyJson = blobContent.extract().body().asString();
+
+		String expectedJson = "";
+				//readFile(expectedFormat);
+
+		//Only makes sense with strict. The order should not matter, why strict can be too strict, but the presence of fields does matter, therefore strict is needed.
+		assertEquals(expectedJson, bodyJson, true);
 	}
 
 }

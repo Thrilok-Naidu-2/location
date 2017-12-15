@@ -57,6 +57,20 @@ public class LocationTimesFactory {
         return locationTimes;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     /**
      * Create a mock list of locationTimes without time information.
      * @return @link LocationTimes}

@@ -48,8 +48,6 @@ public class DownstreamIntegrationTest {
 
 	private static final String DEFAULT_LOCATION_ID = LocationFactory.DEFAULT_LOCATION_ID;
 
-	private static final String DEFAULT_LOCATION_TIMES_ID = LocationTimesFactory.DEFAULT_LOCATION_ID;
-
 	@Autowired
 	private LocationTimesRepository locationTimesRepository;
 
@@ -71,7 +69,7 @@ public class DownstreamIntegrationTest {
 
 	private final String getLocationPathName = "name/";
 
-	private final String getLocationTimesPath = "times/";
+	private final String locationTimesPath = "times/";
 
 	private int initialData;
 
@@ -81,7 +79,7 @@ public class DownstreamIntegrationTest {
 
 	private List<LocationTimes> newlyCreatedLocationTimes;
 
-	private LocationTimes testLocationTimesService = buildLocationTimesTestService();
+	private LocationTimes testLocationTimes = buildLocationTimesTestData();
 
 	private String mockLocationId = "0000000000001";
 
@@ -91,7 +89,7 @@ public class DownstreamIntegrationTest {
 		return LocationFactory.getLocation();
 	}
 
-	private LocationTimes buildLocationTimesTestService() {
+	private LocationTimes buildLocationTimesTestData() {
 		return LocationTimesFactory.getLocationTimes();
 	}
 
@@ -115,8 +113,8 @@ public class DownstreamIntegrationTest {
 
 		newlyCreatedLocationTimes = new ArrayList<LocationTimes>();
 
-		locationTimesRepository.save(testLocationTimesService);
-		newlyCreatedLocationTimes.add(testLocationTimesService);
+		locationTimesRepository.save(testLocationTimes);
+		newlyCreatedLocationTimes.add(testLocationTimes);
 	}
 
 	@After
@@ -193,7 +191,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 				.when()
-				.get(path + V1 + getLocationTimesPath + testLocationTimesService.getLocationId())
+				.get(path + V1 + locationTimesPath + testLocationTimes.getLocationId())
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-times-200.schema.json"));

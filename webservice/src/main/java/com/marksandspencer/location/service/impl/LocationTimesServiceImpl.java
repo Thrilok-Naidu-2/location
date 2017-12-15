@@ -17,7 +17,7 @@ public class LocationTimesServiceImpl implements LocationTimesService {
 
 	@Override
 	public LocationTimes getLocationTimesById(final String locationId) {
-		final LocationTimes locationTimes = locationTimesRepository.findByLocationId(locationId);
+		final LocationTimes locationTimes = locationTimesRepository.findOne(locationId);
 		if (locationTimes == null) {
 			throw new NoLocationTimesFoundException("Location Times with location id " + locationId + " could not be found.");
 		}

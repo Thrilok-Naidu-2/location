@@ -182,3 +182,24 @@ traits: !include common/common-traits.yaml
               application/json:
                 schema: !include responses/get-locations-200.schema.json
                 example: !include responses/get-locations-200.example.json
+/times/{locationId}:
+  description: Interact with a specific location
+  type: general-types
+  displayName: LocationTime details
+  uriParameters:
+    locationId:
+      displayName: locationId
+      description: unique ID of the location
+      example: "1234"
+      required: true
+  get:
+    displayName: Get Location Times
+    description: This will return location times for the given locationId
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include responses/get-location-times-200.schema.json
+            example: !include responses/get-location-times-200.example.json

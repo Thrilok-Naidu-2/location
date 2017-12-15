@@ -24,5 +24,7 @@ dependencies {
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
 
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
+    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.0"
+
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }

@@ -1,6 +1,5 @@
 package com.marksandspencer.location.domain.location.times;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -11,7 +10,6 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.time.LocalDate;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
 		"validFrom",
 		"validTo",
@@ -28,7 +26,6 @@ public class WeeklyScheduleException {
 	private LocalDate validTo;
 
 	@JsonProperty
-	@JsonInclude(JsonInclude.Include.NON_NULL)
 	private WeeklyScheduleForException exception;
 
 	public WeeklyScheduleException() {
@@ -37,7 +34,7 @@ public class WeeklyScheduleException {
 	public WeeklyScheduleException(final LocalDate validFrom, final LocalDate validTo, final WeeklyScheduleForException exception) {
 		this.validFrom = validFrom;
 		this.validTo = validTo;
-		this.exception = exception;
+		setException(exception);
 	}
 
 	public LocalDate getValidFrom() {

@@ -10,7 +10,6 @@ import com.marksandspencer.location.service.LocationTimesService;
 import com.marksandspencer.location.service.impl.LocationServiceImpl;
 import com.marksandspencer.location.service.impl.LocationServiceMockImpl;
 import com.marksandspencer.location.service.impl.LocationTimesServiceImpl;
-import com.marksandspencer.location.service.impl.LocationTimesServiceMockImpl;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -166,12 +165,8 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public LocationTimesService locationTimesService(final MockConfig mockConfig, final LocationTimesRepository repo) {
-		if (!mockConfig.getData()) {
-			return new LocationTimesServiceImpl(repo);
-		} else {
-			return new LocationTimesServiceMockImpl();
-		}
+	public LocationTimesService locationTimesService(final LocationTimesRepository repo) {
+		return new LocationTimesServiceImpl(repo);
 	}
 
 	@Bean

@@ -9,7 +9,6 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
 		"locationId",
 		"tradingHours"
@@ -30,7 +29,7 @@ public class LocationTimes {
 
 	public LocationTimes(final String locationId, final OperationalTimesSchedule tradingHours) {
 		this.locationId = locationId;
-		this.tradingHours = tradingHours;
+		setTradingHours(tradingHours);
 	}
 
 	public String getLocationId() {
