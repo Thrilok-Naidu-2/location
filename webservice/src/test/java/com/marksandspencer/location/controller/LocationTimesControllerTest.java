@@ -1,7 +1,7 @@
 package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.exception.NoLocationTimesFoundException;
-import com.marksandspencer.location.factory.LocationTimesFactory;
+import com.marksandspencer.location.testdata.LocationTimesFactory;
 import com.marksandspencer.location.handler.exception.RestResponseEntityExceptionHandler;
 import com.marksandspencer.location.service.LocationTimesService;
 import com.marksandspencer.location.service.impl.LocationTimesServiceImpl;

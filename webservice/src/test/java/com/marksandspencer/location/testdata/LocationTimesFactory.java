@@ -1,4 +1,4 @@
-package com.marksandspencer.location.factory;
+package com.marksandspencer.location.testdata;
 
 
 import com.marksandspencer.location.domain.location.times.LocationTimes;

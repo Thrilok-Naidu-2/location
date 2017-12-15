@@ -1,7 +1,7 @@
 package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.location.times.LocationTimes;
-import com.marksandspencer.location.factory.LocationTimesFactory;
+import com.marksandspencer.location.testdata.LocationTimesFactory;
 import com.marksandspencer.location.repository.LocationTimesRepository;
 import com.marksandspencer.location.service.impl.LocationTimesServiceImpl;
 import org.junit.Test;
