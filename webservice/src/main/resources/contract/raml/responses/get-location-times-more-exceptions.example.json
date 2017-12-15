@@ -1,0 +1,94 @@
+{
+  "locationId": "1000000004401",
+  "tradingHours": {
+    "base": {
+      "sunday": {
+        "start": "06:01",
+        "end": "16:31"
+      },
+      "monday": {
+        "start": "06:02",
+        "end": "16:32"
+      },
+      "tuesday": {
+        "start": "06:03",
+        "end": "16:33"
+      },
+      "wednesday": {
+        "start": "06:04",
+        "end": "16:34"
+      },
+      "thursday": {
+        "start": "06:05",
+        "end": "16:35"
+      },
+      "friday": {
+        "start": "06:06",
+        "end": "16:36"
+      },
+      "saturday": {
+        "start": "06:07",
+        "end": "16:37"
+      }
+    },
+    "exceptions": [
+      {
+        "validFrom": "2017-10-11",
+        "validTo": "2017-10-17",
+        "exception": {
+          "sunday": {
+            "start": "08:01",
+            "end": "18:31"
+          },
+          "tuesday": {
+            "start": "08:03",
+            "end": "18:33"
+          },
+          "thursday": {
+            "start": "08:05",
+            "end": "18:35"
+          },
+          "saturday": {
+            "start": "08:07",
+            "end": "18:37"
+          }
+        }
+      },
+      {
+        "validFrom": "2017-11-12",
+        "validTo": "2017-11-18",
+        "exception": {
+          "sunday": {
+            "start": "09:01",
+            "end": "19:31"
+          },
+          "monday": {
+            "start": "09:02",
+            "end": "19:32"
+          },
+          "tuesday": {
+            "start": "09:03",
+            "end": "19:33"
+          },
+          "wednesday": {
+            "start": "09:04",
+            "end": "19:34"
+          },
+          "thursday": {
+            "start": "09:05",
+            "end": "19:35"
+          },
+          "friday": {
+            "start": "09:06",
+            "end": "19:36"
+          },
+          "saturday": {
+            "start": "09:07",
+            "end": "19:37"
+          }
+        }
+      }
+    ]
+  }
+}
+

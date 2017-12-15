@@ -1,177 +1,94 @@
 {
-  "locationId": "5012068013798",
+  "locationId": "1000000004399",
   "tradingHours": {
     "base": {
       "sunday": {
-        "start": "16:00",
-        "end": "22:00"
+        "start": "06:01",
+        "end": "16:31"
       },
       "monday": {
-        "start": "15:30",
-        "end": "22:30"
+        "start": "06:02",
+        "end": "16:32"
       },
       "tuesday": {
-        "start": "14:30",
-        "end": "00:30"
+        "start": "06:03",
+        "end": "16:33"
       },
       "wednesday": {
-        "start": "14:30",
-        "end": "00:30"
+        "start": "06:04",
+        "end": "16:34"
       },
       "thursday": {
-        "start": "14:30",
-        "end": "01:30"
+        "start": "06:05",
+        "end": "16:35"
       },
       "friday": {
-        "start": "14:30",
-        "end": "01:30"
+        "start": "06:06",
+        "end": "16:36"
       },
       "saturday": {
-        "start": "14:30",
-        "end": "00:30"
+        "start": "06:07",
+        "end": "16:37"
       }
     },
     "exceptions": [
       {
-        "validFrom": "2017-11-27",
-        "validTo": "2017-11-27",
+        "validFrom": "2017-10-11",
+        "validTo": "2017-10-17",
         "exception": {
-          "monday": {
-            "start": "14:30",
-            "end": "00:30"
-          }
-        }
-      },
-      {
-        "validFrom": "2017-11-28",
-        "validTo": "2017-11-28",
-        "exception": {
+          "sunday": {
+            "start": "08:01",
+            "end": "18:31"
+          },
           "tuesday": {
-            "start": "14:30",
-            "end": "00:30"
-          }
-        }
-      },
-      {
-        "validFrom": "2017-11-29",
-        "validTo": "2017-11-29",
-        "exception": {
-          "wednesday": {
-            "start": "14:30",
-            "end": "00:30"
-          }
-        }
-      },
-      {
-        "validFrom": "2017-11-30",
-        "validTo": "2017-11-30",
-        "exception": {
+            "start": "08:03",
+            "end": "18:33"
+          },
           "thursday": {
-            "start": "14:30",
-            "end": "01:30"
-          }
-        }
-      },
-      {
-        "validFrom": "2017-12-01",
-        "validTo": "2017-12-01",
-        "exception": {
-          "friday": {
-            "start": "14:30",
-            "end": "01:30"
-          }
-        }
-      },
-      {
-        "validFrom": "2017-12-02",
-        "validTo": "2017-12-02",
-        "exception": {
+            "start": "08:05",
+            "end": "18:35"
+          },
           "saturday": {
-            "start": "14:30",
-            "end": "00:30"
+            "start": "08:07",
+            "end": "18:37"
           }
         }
       },
       {
-        "validFrom": "2017-12-21",
-        "validTo": "2017-12-21",
+        "validFrom": "2017-11-12",
+        "validTo": "2017-11-18",
         "exception": {
-          "thursday": {
-            "start": "13:30",
-            "end": "02:30"
-          }
-        }
-      },
-      {
-        "validFrom": "2017-12-22",
-        "validTo": "2017-12-22",
-        "exception": {
-          "friday": {
-            "start": "12:30",
-            "end": "03:30"
-          }
-        }
-      },
-      {
-        "validFrom": "2017-12-23",
-        "validTo": "2017-12-23",
-        "exception": {
-          "saturday": {
-            "start": "12:30",
-            "end": "03:30"
-          }
-        }
-      },
-      {
-        "validFrom": "2017-12-25",
-        "validTo": "2017-12-25",
-        "exception": {
+          "sunday": {
+            "start": "09:01",
+            "end": "19:31"
+          },
           "monday": {
-            "start": "05:30",
-            "end": "05:30"
-          }
-        }
-      },
-      {
-        "validFrom": "2017-12-26",
-        "validTo": "2017-12-26",
-        "exception": {
+            "start": "09:02",
+            "end": "19:32"
+          },
           "tuesday": {
-            "start": "05:30",
-            "end": "05:30"
-          }
-        }
-      },
-      {
-        "validFrom": "2017-12-27",
-        "validTo": "2017-12-27",
-        "exception": {
+            "start": "09:03",
+            "end": "19:33"
+          },
           "wednesday": {
-            "start": "13:30",
-            "end": "00:30"
-          }
-        }
-      },
-      {
-        "validFrom": "2017-12-30",
-        "validTo": "2017-12-30",
-        "exception": {
+            "start": "09:04",
+            "end": "19:34"
+          },
+          "thursday": {
+            "start": "09:05",
+            "end": "19:35"
+          },
+          "friday": {
+            "start": "09:06",
+            "end": "19:36"
+          },
           "saturday": {
-            "start": "13:30",
-            "end": "00:30"
-          }
-        }
-      },
-      {
-        "validFrom": "2018-01-01",
-        "validTo": "2018-01-01",
-        "exception": {
-          "monday": {
-            "start": "05:30",
-            "end": "05:30"
+            "start": "09:07",
+            "end": "19:37"
           }
         }
       }
     ]
   }
 }
+
