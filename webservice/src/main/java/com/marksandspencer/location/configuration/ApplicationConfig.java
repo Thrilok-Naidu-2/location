@@ -164,7 +164,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		}
 	}
 
-	@Bean
 	public LocationTimesService locationTimesService(final LocationTimesRepository repo) {
 		return new LocationTimesServiceImpl(repo);
 	}
