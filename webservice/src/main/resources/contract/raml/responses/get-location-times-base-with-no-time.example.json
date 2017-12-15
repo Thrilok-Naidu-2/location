@@ -30,6 +30,30 @@
         "start": null,
         "end": null
       }
-    }
+    },
+    "exceptions": [
+      {
+        "validFrom": "2017-10-11",
+        "validTo": "2017-10-17",
+        "exception": {
+          "sunday": {
+            "start": null,
+            "end": null
+          },
+          "tuesday": {
+            "start": null,
+            "end": null
+          },
+          "thursday": {
+            "start": null,
+            "end": null
+          },
+          "saturday": {
+            "start": null,
+            "end": null
+          }
+        }
+      }
+    ]
   }
 }

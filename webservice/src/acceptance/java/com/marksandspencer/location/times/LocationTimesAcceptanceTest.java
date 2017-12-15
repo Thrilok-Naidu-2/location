@@ -77,6 +77,9 @@ public class LocationTimesAcceptanceTest {
 
 	private static final String BASE_WITH_NO_TIME_FORMAT_JSON = "contract/raml/responses/get-location-times-base-with-no-time.example.json";
 
+	private static final String NO_TIME_FORMAT_JSON = "contract/raml/responses/get-location-times-no-time-information.example.json";
+
+
 	private static final String EXPECTED_LOCATION_TIMES_FORMAT_JSON = "contract/raml/responses/get-location-times-200.example.json";
 
 
@@ -222,9 +225,24 @@ public class LocationTimesAcceptanceTest {
 						.statusCode(HTTP_CODE_OK)
 						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 
-		assertFormat(blobContent, BASE_WITH_NO_TIME_FORMAT_JSON);
+		assertFormat(blobContent, NO_TIME_FORMAT_JSON);
 
 	}
+
+//	@Test
+//	public void shouldGetLocationTimesForMissingTime() {
+//		final String locationId = "1000000004403";
+//		final String path = getSearchPath() + locationId;
+//		ValidatableResponse blobContent =
+//				RestAssured.when()
+//						.get(path)
+//						.then()
+//						.statusCode(HTTP_CODE_OK)
+//						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
+//
+//		assertFormat(blobContent, NO_TIME_FORMAT_JSON);
+//
+//	}
 
 	protected void assertContentValues(ValidatableResponse blobContent, String expectedFormat) {
 		assertContent(blobContent);

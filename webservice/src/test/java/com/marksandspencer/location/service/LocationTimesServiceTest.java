@@ -1,6 +1,7 @@
 package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.location.times.LocationTimes;
+import com.marksandspencer.location.exception.NoLocationTimesFoundException;
 import com.marksandspencer.location.testdata.LocationTimesFactory;
 import com.marksandspencer.location.repository.LocationTimesRepository;
 import com.marksandspencer.location.service.impl.LocationTimesServiceImpl;
@@ -37,6 +38,13 @@ public class LocationTimesServiceTest {
 
 	}
 
-
+	@Test(expected = NoLocationTimesFoundException.class)
+	public void shouldGetNoLocationTimesExceptionForMissingTimes() {
+		final LocationTimesRepository locationTimesRepository = mock(LocationTimesRepository.class);
+		final LocationTimesServiceImpl locationTimesService = new LocationTimesServiceImpl(locationTimesRepository);
+		final String invalidLocationId = "1234567";
+		when(locationTimesRepository.findOne(invalidLocationId)).thenThrow(new NoLocationTimesFoundException("No locationTimes with location ID " + invalidLocationId + " found."));
+		final LocationTimes locationTimes = locationTimesService.getLocationTimesById(invalidLocationId);
+	}
 
 }

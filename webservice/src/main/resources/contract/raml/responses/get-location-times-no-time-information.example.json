@@ -30,31 +30,7 @@
         "start": null,
         "end": null
       }
-    },
-    "exceptions": [
-      {
-        "validFrom": null,
-        "validTo": null,
-        "exception": {
-          "sunday": {
-            "start": null,
-            "end": null
-          },
-          "tuesday": {
-            "start": null,
-            "end": null
-          },
-          "thursday": {
-            "start": null,
-            "end": null
-          },
-          "saturday": {
-            "start": null,
-            "end": null
-          }
-        }
-      }
-    ]
+    }
   }
 }
 
