@@ -92,30 +92,4 @@ public class LocationTimesFactory {
         return new LocationTimes(locationId, tradingHours);
     }
 
-//    public static LocationTimes createLocationTimesWithNoTradingHours() {
-//        return locationTimes(DEFAULT_LOCATION_ID, NO_TRADING_HOURS);
-//    }
-
-//    public static LocationTimes createLocationTimesWithEmptyTradingHours() {
-//        OperationalTimesSchedule operationalTimesSchedule = new OperationalTimesSchedule();
-//        return locationTimes(DEFAULT_LOCATION_ID, operationalTimesSchedule);
-//    }
-//
-//    public static LocationTimes createLocationTimesWithEmptyTradingHours() {
-//        OperationalTimesSchedule operationalTimesSchedule = new OperationalTimesSchedule();
-//        return locationTimes(DEFAULT_LOCATION_ID, operationalTimesSchedule);
-//    }
-
-//    /**
-//     * Create a mock list of locationTimes without time information.
-//     * @return @link LocationTimes}
-//     */
-//    public static LocationTimes getLocationTimesWithoutTimeInfo() {
-//        LocationTimes locationTimes = new LocationTimes();
-//        locationTimes.setLocationId(DEFAULT_LOCATION_ID);
-//        return locationTimes;
-//    }
-
-
-
 }
