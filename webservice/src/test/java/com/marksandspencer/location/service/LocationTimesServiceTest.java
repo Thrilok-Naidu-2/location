@@ -39,7 +39,7 @@ public class LocationTimesServiceTest {
 		final LocationTimesRepository locationTimesRepository = mock(LocationTimesRepository.class);
 		final LocationTimesServiceImpl locationTimesService = new LocationTimesServiceImpl(locationTimesRepository);
 		final String invalidLocationId = "1232068013000";
-		when(locationTimesRepository.findOne(invalidLocationId)).thenThrow(new NoLocationTimesFoundException("No locationTimes with location ID " + invalidLocationId + " found."));
+		when(locationTimesRepository.findOne(invalidLocationId)).thenReturn(null);
 		final LocationTimes locationTimes = locationTimesService.getLocationTimesById(invalidLocationId);
 	}
 
