@@ -9,7 +9,7 @@ import com.marksandspencer.location.domain.location.times.LocationTimes;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.repository.LocationRepository;
 import com.marksandspencer.location.repository.LocationTimesRepository;
-import com.marksandspencer.location.testdata.LocationTimesFactory;
+import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -90,7 +90,7 @@ public class DownstreamIntegrationTest {
 	}
 
 	private LocationTimes buildLocationTimesTestData() {
-		return LocationTimesFactory.getLocationTimes();
+		return LocationTimesTestDataFactory.getLocationTimes();
 	}
 
 

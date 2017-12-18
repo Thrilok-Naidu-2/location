@@ -1,7 +1,9 @@
 package com.marksandspencer.location.domain.location.times;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalTimeIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalTimeIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -13,10 +15,14 @@ public class ScheduleTimes {
 
 	@JsonProperty
 	@JsonSerialize(using = CustomLocalTimeIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalTimeIsoDeserializer.class)
+
 	private LocalTime start;
 
 	@JsonProperty
 	@JsonSerialize(using = CustomLocalTimeIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalTimeIsoDeserializer.class)
+
 	private LocalTime end;
 
 	public ScheduleTimes() {

@@ -3,7 +3,9 @@ package com.marksandspencer.location.domain.location.times;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -20,10 +22,12 @@ public class WeeklyScheduleException {
 
 	@JsonProperty
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate validFrom;
 
 	@JsonProperty
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate validTo;
 
 	@JsonInclude(JsonInclude.Include.NON_NULL)

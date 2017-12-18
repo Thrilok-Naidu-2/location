@@ -7,7 +7,6 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-import java.time.Instant;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -30,7 +29,7 @@ public class OperationalTimesSchedule {
 	public OperationalTimesSchedule() {
 	}
 
-	public OperationalTimesSchedule(final Instant lastUpdated, final WeeklySchedule base, final List<WeeklyScheduleException> exceptions) {
+	public OperationalTimesSchedule(final WeeklySchedule base, final List<WeeklyScheduleException> exceptions) {
 		this.base = base;
 		this.exceptions = exceptions;
 	}

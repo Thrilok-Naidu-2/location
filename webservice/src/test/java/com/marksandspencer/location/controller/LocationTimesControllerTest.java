@@ -1,10 +1,10 @@
 package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.exception.NoLocationTimesFoundException;
-import com.marksandspencer.location.testdata.LocationTimesFactory;
 import com.marksandspencer.location.handler.exception.RestResponseEntityExceptionHandler;
 import com.marksandspencer.location.service.LocationTimesService;
 import com.marksandspencer.location.service.impl.LocationTimesServiceImpl;
+import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
 import com.mongodb.MongoException;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.apache.http.HttpStatus;
@@ -46,7 +46,7 @@ public class LocationTimesControllerTest {
 
 	@Test
 	public void shouldGetLocationTimesForJson() {
-		when(locationTimesService.getLocationTimesById(mockedLocationId)).thenReturn(LocationTimesFactory.getLocationTimes());
+		when(locationTimesService.getLocationTimesById(mockedLocationId)).thenReturn(LocationTimesTestDataFactory.getLocationTimes());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
                 .when().get(LOCATION_PATH +  mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()

@@ -2,9 +2,9 @@ package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.location.times.LocationTimes;
 import com.marksandspencer.location.exception.NoLocationTimesFoundException;
-import com.marksandspencer.location.testdata.LocationTimesFactory;
 import com.marksandspencer.location.repository.LocationTimesRepository;
 import com.marksandspencer.location.service.impl.LocationTimesServiceImpl;
+import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
 import org.junit.Test;
 
 import java.time.LocalDateTime;
@@ -25,17 +25,13 @@ public class LocationTimesServiceTest {
 	public void shouldGetLocationTimesByLocationId() {
 		final LocationTimesRepository locationTimesRepository = mock(LocationTimesRepository.class);
 		final LocationTimesServiceImpl locationTimesService = new LocationTimesServiceImpl(locationTimesRepository);
-		when(locationTimesRepository.findOne(LOCATION_ID)).thenReturn(LocationTimesFactory.getLocationTimes());
+		when(locationTimesRepository.findOne(LOCATION_ID)).thenReturn(LocationTimesTestDataFactory.getLocationTimes());
 
 		final LocationTimes locationTimes = locationTimesService.getLocationTimesById(LOCATION_ID);
 
 		assertNotNull(locationTimes);
         assertThat(locationTimes.getLocationId(), is(LOCATION_ID));
 		assertThat(locationTimes.getTradingHours().getBase().getSunday().getStart(), is(LocalDateTime.parse(START).toLocalTime()));
-
-
-
-
 	}
 
 	@Test(expected = NoLocationTimesFoundException.class)

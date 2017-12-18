@@ -1,34 +1,34 @@
 {
-  "locationId": "1000000004402",
+  "locationId": "1000000004404",
   "tradingHours": {
     "base": {
       "sunday": {
-        "start": null,
-        "end": null
+        "start": "06:01",
+        "end": "16:31"
       },
       "monday": {
-        "start": null,
-        "end": null
+        "start": "06:02",
+        "end": "16:32"
       },
       "tuesday": {
-        "start": null,
-        "end": null
+        "start": "06:03",
+        "end": "16:33"
       },
       "wednesday": {
-        "start": null,
-        "end": null
+        "start": "06:04",
+        "end": "16:34"
       },
       "thursday": {
-        "start": null,
-        "end": null
+        "start": "06:05",
+        "end": "16:35"
       },
       "friday": {
-        "start": null,
-        "end": null
+        "start": "06:06",
+        "end": "16:36"
       },
       "saturday": {
-        "start": null,
-        "end": null
+        "start": "06:07",
+        "end": "16:37"
       }
     },
     "exceptions": [
@@ -38,22 +38,35 @@
         "exception": {
           "sunday": {
             "start": null,
+            "end": "18:31"
+          },
+          "monday": {
+            "start": "08:02",
             "end": null
           },
           "tuesday": {
             "start": null,
+            "end": "18:33"
+          },
+          "wednesday": {
+            "start": "08:04",
             "end": null
           },
           "thursday": {
             "start": null,
+            "end": "18:35"
+          },
+          "friday": {
+            "start": "08:06",
             "end": null
           },
           "saturday": {
             "start": null,
-            "end": null
+            "end": "18:37"
           }
         }
       }
     ]
   }
 }
+
