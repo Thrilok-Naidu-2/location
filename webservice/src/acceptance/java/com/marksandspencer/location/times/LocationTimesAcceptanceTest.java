@@ -7,8 +7,6 @@ import com.marksandspencer.location.repository.LocationTimesRepository;
 import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
 import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
-import io.restassured.config.RestAssuredConfig;
-import io.restassured.config.SSLConfig;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
@@ -31,14 +29,14 @@ import java.util.List;
 
 import static com.marksandspencer.utils.files.FileUtils.readFile;
 import static io.restassured.RestAssured.basic;
-import static java.lang.String.valueOf;
+import static io.restassured.RestAssured.when;
 import static org.junit.Assert.assertTrue;
 import static org.skyscreamer.jsonassert.JSONAssert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
  * Acceptance test spins up an application server, with mocked out downstream calls, and tests via
- * REST calls. This wil be for checking the data itself is as expected.
+ * REST calls. This will be for checking the data itself is as expected.
  */
 
 @RunWith(SpringRunner.class)
@@ -63,8 +61,6 @@ public class LocationTimesAcceptanceTest {
 
 	private static final String CONTENT_SCHEMA_JSON = "contract/raml/responses/location-times.schema.json";
 
-	private static final long LOCATION_ID_BASE = 1000000004396L;
-
 	private static final String NO_TRADING_HOURS_FORMAT_JSON = "com/marksandspencer/location/times/get-location-times-no-trading-hours.example.json";
 
 	private static final String EMPTY_TRADING_HOURS_FORMAT_JSON = "com/marksandspencer/location/times/get-location-times-empty-trading-hours.example.json";
@@ -88,8 +84,6 @@ public class LocationTimesAcceptanceTest {
 	private static final String NULL_DAYS_SET_IN_EXCEPTION_FORMAT_JSON = "com/marksandspencer/location/times/get-location-times-null_days-in-exception.example.json";
 
 	private static final String NO_DAYS_SET_IN_EXCEPTION_FORMAT_JSON = "com/marksandspencer/location/times/get-location-times-no_days-in-exception.example.json";
-
-	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	@Autowired
 	private SecurityConfig securityConfig;
@@ -122,192 +116,133 @@ public class LocationTimesAcceptanceTest {
 	@Test
 	public void shouldGetLocationTimesForNoTradingHours() {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoTradingHours();
-		createTestEntities(testEntity);
-		ValidatableResponse blobContent =
-				RestAssured.when()
-						.get(getSearchPath(1))
-						.then()
-						.statusCode(HTTP_CODE_OK)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 
-		assertContentValues(blobContent, NO_TRADING_HOURS_FORMAT_JSON, testEntity);
+		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
+		assertContentValues(responseContent, NO_TRADING_HOURS_FORMAT_JSON, testEntity);
 	}
 
 	@Test
 	public void shouldGetLocationTimesForEmptyTradingHours() {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithEmptyTradingHours();
-		createTestEntities(testEntity);
-		ValidatableResponse blobContent =
-				RestAssured.when()
-						.get(getSearchPath(2))
-						.then()
-						.statusCode(HTTP_CODE_OK)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 
-		assertContentValues(blobContent, EMPTY_TRADING_HOURS_FORMAT_JSON, testEntity);
+		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
+		assertContentValues(responseContent, EMPTY_TRADING_HOURS_FORMAT_JSON, testEntity);
 	}
 
 	@Test
 	public void shouldGetLocationTimesForNoException() {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoException();
-		createTestEntities(testEntity);
-		ValidatableResponse blobContent =
-				RestAssured.when()
-						.get(getSearchPath(3))
-						.then()
-						.statusCode(HTTP_CODE_OK)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 
-		assertContentValues(blobContent, NO_EXCEPTION_FORMAT_JSON, testEntity);
+		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
+		assertContentValues(responseContent, NO_EXCEPTION_FORMAT_JSON, testEntity);
 	}
 
 	@Test
 	public void shouldGetLocationTimesForOneException() {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithOneException();
-		createTestEntities(testEntity);
-		ValidatableResponse blobContent =
-				RestAssured.when()
-						.get(getSearchPath(4))
-						.then()
-						.statusCode(HTTP_CODE_OK)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 
-		assertContentValues(blobContent, ONE_EXCEPTION_FORMAT_JSON, testEntity);
+		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
+		assertContentValues(responseContent, ONE_EXCEPTION_FORMAT_JSON, testEntity);
 	}
 
 	@Test
 	public void shouldGetLocationTimesForMoreExceptions() {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithMoreExceptions();
-		createTestEntities(testEntity);
-		ValidatableResponse blobContent =
-				RestAssured.when()
-						.get(getSearchPath(5))
-						.then()
-						.statusCode(HTTP_CODE_OK)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 
-		assertContentValues(blobContent, MORE_EXCEPTION_FORMAT_JSON, testEntity);
+		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
+		assertContentValues(responseContent, MORE_EXCEPTION_FORMAT_JSON, testEntity);
 	}
 
 	@Test
 	public void shouldGetLocationTimesForBaseWithNoTime() {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoTimeInBase();
-		createTestEntities(testEntity);
-		ValidatableResponse blobContent =
-				RestAssured.when()
-						.get(getSearchPath(6))
-						.then()
-						.statusCode(HTTP_CODE_OK)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 
-		assertContentValues(blobContent, BASE_WITH_NO_TIME_FORMAT_JSON, testEntity);
+		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
+		assertContentValues(responseContent, BASE_WITH_NO_TIME_FORMAT_JSON, testEntity);
 	}
 
 	@Test
 	public void shouldGetLocationTimesForNoValidFromTo() {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoValidFromTo();
-		createTestEntities(testEntity);
-		ValidatableResponse blobContent =
-				RestAssured.when()
-						.get(getSearchPath(7))
-						.then()
-						.statusCode(HTTP_CODE_OK)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 
-		assertContentValues(blobContent, NO_VALID_FROM_TO_FORMAT_JSON, testEntity);
+		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
+		assertContentValues(responseContent, NO_VALID_FROM_TO_FORMAT_JSON, testEntity);
 	}
 
 	@Test
 	public void shouldGetLocationTimesForNoExceptionStartOrEndTime() {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoExceptionStartOrEndTime();
-		createTestEntities(testEntity);
-		ValidatableResponse blobContent =
-				RestAssured.when()
-						.get(getSearchPath(8))
-						.then()
-						.statusCode(HTTP_CODE_OK)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 
-		assertContentValues(blobContent, NO_EXCEPTION_START_OR_END_TIME_FORMAT_JSON, testEntity);
+		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
+		assertContentValues(responseContent, NO_EXCEPTION_START_OR_END_TIME_FORMAT_JSON, testEntity);
 	}
 
 	@Test
 	public void shouldGetLocationTimesForFewDaysNotSetInException() {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithFewDaysNotSetInException();
-		createTestEntities(testEntity);
-		ValidatableResponse blobContent =
-				RestAssured.when()
-						.get(getSearchPath(9))
-						.then()
-						.statusCode(HTTP_CODE_OK)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 
-		assertContentValues(blobContent, FEW_DAYS_NOT_SET_IN_EXCEPTION_FORMAT_JSON, testEntity);
+		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
+		assertContentValues(responseContent, FEW_DAYS_NOT_SET_IN_EXCEPTION_FORMAT_JSON, testEntity);
 	}
 
 	@Test
 	public void shouldGetLocationTimesForNoExceptionStartAndEndTime() {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoExceptionStartAndEndTime();
-		createTestEntities(testEntity);
-		ValidatableResponse blobContent =
-				RestAssured.when()
-						.get(getSearchPath(10))
-						.then()
-						.statusCode(HTTP_CODE_OK)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 
-		assertContentValues(blobContent, NO_EXCEPTION_START_AND_END_TIME_FORMAT_JSON, testEntity);
+		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
+		assertContentValues(responseContent, NO_EXCEPTION_START_AND_END_TIME_FORMAT_JSON, testEntity);
 	}
 
 	@Test
 	public void shouldGetLocationTimesForNullDaysSetInException() {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNullDaysSetInException();
-		createTestEntities(testEntity);
-		ValidatableResponse blobContent =
-				RestAssured.when()
-						.get(getSearchPath(11))
-						.then()
-						.statusCode(HTTP_CODE_OK)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 
-		assertContentValues(blobContent, NULL_DAYS_SET_IN_EXCEPTION_FORMAT_JSON, testEntity);
+		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
+		assertContentValues(responseContent, NULL_DAYS_SET_IN_EXCEPTION_FORMAT_JSON, testEntity);
 	}
 
 	@Test
 	public void shouldGetLocationTimesForNoDaysSetInException() {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoDaysSetInException();
+
+		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
+
+		assertContentValues(responseContent, NO_DAYS_SET_IN_EXCEPTION_FORMAT_JSON, testEntity);
+	}
+
+	private ValidatableResponse saveAndGetLocationTimesWithCorrectSchema(LocationTimes testEntity) {
 		createTestEntities(testEntity);
-		ValidatableResponse blobContent =
-				RestAssured.when()
-						.get(getSearchPath(12))
-						.then()
-						.statusCode(HTTP_CODE_OK)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
-
-		assertContentValues(blobContent, NO_DAYS_SET_IN_EXCEPTION_FORMAT_JSON, testEntity);
-
+		return getLocationTimesWithCorrectSchema(testEntity.getLocationId());
 	}
 
-	protected void assertContentValues(ValidatableResponse blobContent, String expectedFormat, LocationTimes testEntity) {
-		assertContent(blobContent, testEntity);
-		assertFormat(blobContent, expectedFormat);
+	private ValidatableResponse getLocationTimesWithCorrectSchema(String locationId) {
+		return
+				when()
+					.get(getUrl(locationId))
+				.then()
+					.statusCode(HTTP_CODE_OK)
+					.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 	}
 
+	private void assertContentValues(ValidatableResponse responseContent, String expectedFormat, LocationTimes testEntity) {
+		assertContent(responseContent, testEntity);
+		assertFormat(responseContent, expectedFormat);
+	}
 
-	private void assertContent(ValidatableResponse blobContent, LocationTimes testEntity) {
+	private void assertContent(ValidatableResponse responseContent, LocationTimes testEntity) {
 		LocationTimes locationTimes =
-				blobContent
+				responseContent
 						.defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
 						.extract().as(LocationTimes.class);
 		assertTrue(testEntity.equals(locationTimes));
@@ -319,9 +254,9 @@ public class LocationTimesAcceptanceTest {
 	 * This test also validates the content but less flexible and more difficult to maintain than #assertContent(). Therefore #assertContent() is considered as the primary
 	 * test for content. This test is considered a "nice to have" test and should be maintained as long as reasonable.
 	 */
-	private void assertFormat(ValidatableResponse blobContent, String expectedFormat) {
+	private void assertFormat(ValidatableResponse responseContent, String expectedFormat) {
 
-		String bodyJson = blobContent.extract().body().asString();
+		String bodyJson = responseContent.extract().body().asString();
 
 		String expectedJson = readFile(expectedFormat);
 
@@ -334,18 +269,13 @@ public class LocationTimesAcceptanceTest {
 		return CONTENT_SCHEMA_JSON;
 	}
 
-	private String getSearchPath(int orderNumber) {
-		return locationConfig.getEndpoint() + ":" + port + LOCATION_TIMES_SERVICE_URI + locationId(orderNumber);
+	private String getUrl(String locationId) {
+		return locationConfig.getEndpoint() + ":" + port + LOCATION_TIMES_SERVICE_URI + locationId;
 	}
 
 	private void createTestEntities(LocationTimes testEntity) {
 		locationTimesRepository.save(testEntity);
 		testEntities.add(testEntity);
 	}
-
-	private static String locationId(int orderNumber) {
-		return valueOf(LOCATION_ID_BASE + orderNumber);
-	}
-
 
 }
