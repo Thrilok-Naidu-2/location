@@ -46,7 +46,7 @@ public class LocationTimesControllerTest {
 
 	@Test
 	public void shouldGetLocationTimesForJson() {
-		when(locationTimesService.getLocationTimesById(mockedLocationId)).thenReturn(LocationTimesTestDataFactory.getLocationTimes());
+		when(locationTimesService.getLocationTimesById(mockedLocationId)).thenReturn(LocationTimesTestDataFactory.getDefaultLocationTimes());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
                 .when().get(LOCATION_PATH +  mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
