@@ -5,10 +5,6 @@ import com.marksandspencer.location.domain.location.times.OperationalTimesSchedu
 import com.marksandspencer.location.domain.location.times.WeeklySchedule;
 import com.marksandspencer.location.domain.location.times.WeeklyScheduleException;
 
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.LocalTime;
-
 import static com.marksandspencer.location.testdata.LocationTimesFactory.base;
 import static com.marksandspencer.location.testdata.LocationTimesFactory.exception;
 import static com.marksandspencer.location.testdata.LocationTimesFactory.friday;
@@ -30,24 +26,19 @@ public class LocationTimesTestDataFactory {
 
 	private static final OperationalTimesSchedule NO_TRADING_HOURS = null;
 
-	private static final Instant NO_LAST_UPDATED = null;
-
 	private static final WeeklySchedule NO_BASE = null;
 
 	private static final WeeklyScheduleException NO_EXCEPTION = null;
-
-	private static final String LAST_UPDATED = "2017-09-18T15:00:41Z";
 
 	private static final String DEFAULT_LOCATION_ID = "5012068013798";
 
 	private static final long LOCATION_ID_BASE = 1000000004396L;
 
-
 	/**
 	 * create a mock list of locationTimes.
 	 * @return @link LocationTimes}
 	 */
-	public static LocationTimes getLocationTimes() {
+	public static LocationTimes getDefaultLocationTimes() {
 		return locationTimes(
 				DEFAULT_LOCATION_ID,
 				tradingHours(
@@ -330,14 +321,5 @@ public class LocationTimesTestDataFactory {
 
 	private static String locationId(int orderNumber) {
 		return valueOf(LOCATION_ID_BASE + orderNumber);
-	}
-
-	private static LocalDate getFormattedDate() {
-		return LocalDate.now();
-	}
-
-	private static LocalTime getFormattedTime() {
-
-		return LocalTime.of(10, 30, 00) ;
 	}
 }

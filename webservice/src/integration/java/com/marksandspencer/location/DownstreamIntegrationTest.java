@@ -1,7 +1,5 @@
 package com.marksandspencer.location;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.location.configuration.LocationConfig;
 import com.marksandspencer.location.configuration.SecurityConfig;
 import com.marksandspencer.location.domain.Location;
@@ -26,7 +24,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -90,28 +87,23 @@ public class DownstreamIntegrationTest {
 	}
 
 	private LocationTimes buildLocationTimesTestData() {
-		return LocationTimesTestDataFactory.getLocationTimes();
+		return LocationTimesTestDataFactory.getDefaultLocationTimes();
 	}
-
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-
-	/**
-	 * Pre-test method to prepare the database for the tests.
-	 */
 	@Before
 	public void setup() {
 		path = locationConfig.getEndpoint() + ":" + port + "/api/locations/";
 		final SecurityConfig.User user = securityConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
-		newlyCreatedLocations = new ArrayList<Location>();
+		newlyCreatedLocations = new ArrayList<>();
 
 		initialData = (int) locationRepository.count();
 		locationRepository.save(testService);
 		newlyCreatedLocations.add(testService);
 
-		newlyCreatedLocationTimes = new ArrayList<LocationTimes>();
+		newlyCreatedLocationTimes = new ArrayList<>();
 
 		locationTimesRepository.save(testLocationTimes);
 		newlyCreatedLocationTimes.add(testLocationTimes);
@@ -195,19 +187,6 @@ public class DownstreamIntegrationTest {
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-times-200.schema.json"));
-	}
-
-
-	private JsonNode getJsonObjectFromFile(final String fileName) {
-		final JsonNode jsonNode;
-		try {
-			jsonNode = JsonLoader.fromResource("/" + fileName);
-			return jsonNode;
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-
-		return null;
 	}
 
 }

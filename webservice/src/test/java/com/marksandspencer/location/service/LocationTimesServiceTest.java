@@ -6,41 +6,41 @@ import com.marksandspencer.location.repository.LocationTimesRepository;
 import com.marksandspencer.location.service.impl.LocationTimesServiceImpl;
 import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
 
-import java.time.LocalDateTime;
-
-import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertNotNull;
+import static org.hamcrest.CoreMatchers.equalTo;
 import static org.junit.Assert.assertThat;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+@RunWith(MockitoJUnitRunner.class)
 public class LocationTimesServiceTest {
 	
     private static final String LOCATION_ID = "5012068013798";
 
-    private static final String START = "2017-12-07T10:30:00.000";
+	@Mock
+    private LocationTimesRepository locationTimesRepository;
+
+	@InjectMocks
+	private LocationTimesServiceImpl locationTimesService;
 
 	@Test
 	public void shouldGetLocationTimesByLocationId() {
-		final LocationTimesRepository locationTimesRepository = mock(LocationTimesRepository.class);
-		final LocationTimesServiceImpl locationTimesService = new LocationTimesServiceImpl(locationTimesRepository);
-		when(locationTimesRepository.findOne(LOCATION_ID)).thenReturn(LocationTimesTestDataFactory.getLocationTimes());
+		LocationTimes defaultLocationTimes = LocationTimesTestDataFactory.getDefaultLocationTimes();
+		String locationId = defaultLocationTimes.getLocationId();
 
-		final LocationTimes locationTimes = locationTimesService.getLocationTimesById(LOCATION_ID);
+		when(locationTimesRepository.findOne(locationId)).thenReturn(defaultLocationTimes);
 
-		assertNotNull(locationTimes);
-        assertThat(locationTimes.getLocationId(), is(LOCATION_ID));
-		assertThat(locationTimes.getTradingHours().getBase().getSunday().getStart(), is(LocalDateTime.parse(START).toLocalTime()));
+		final LocationTimes locationTimes = locationTimesService.getLocationTimesById(locationId);
+
+		assertThat(locationTimes, equalTo(defaultLocationTimes));
 	}
 
 	@Test(expected = NoLocationTimesFoundException.class)
 	public void shouldGetNoLocationTimesExceptionForMissingTimes() {
-		final LocationTimesRepository locationTimesRepository = mock(LocationTimesRepository.class);
-		final LocationTimesServiceImpl locationTimesService = new LocationTimesServiceImpl(locationTimesRepository);
-		final String invalidLocationId = "1232068013000";
-		when(locationTimesRepository.findOne(invalidLocationId)).thenReturn(null);
-		final LocationTimes locationTimes = locationTimesService.getLocationTimesById(invalidLocationId);
+		when(locationTimesRepository.findOne(LOCATION_ID)).thenReturn(null);
+		locationTimesService.getLocationTimesById(LOCATION_ID);
 	}
-
 }
