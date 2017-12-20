@@ -75,13 +75,13 @@ public class I005MessageParserTest {
 
 	private static final String SITE_2_ID_PARSED = "1000000004397";
 
-	private static final GoodsReceipt NO_SITE_BASE = null;
+	private static final GoodsReceipt NO_BASE_FOR_SITE = null;
 
-	private static final TradingHoursException NO_SITE_EXCEPTION = null;
+	private static final TradingHoursException NO_EXCEPTION_FOR_SITE = null;
 
-	private static final WeeklySchedule NO_LOCATION_BASE = null;
+	private static final WeeklySchedule NO_BASE_FOR_LOCATION = null;
 
-	private static final WeeklyScheduleException NO_LOCATION_EXCEPTION = null;
+	private static final WeeklyScheduleException NO_EXCEPTION_FOR_LOCATION = null;
 
 	private static final TimeRange NO_DAILY_SCHEDULE = null;
 
@@ -102,13 +102,13 @@ public class I005MessageParserTest {
 	public void oneSiteWithoutBase() {
 
 		givenDefaultSiteWith(
-				NO_SITE_BASE
+				NO_BASE_FOR_SITE
 		);
 
 		whenMessageParsedSuccessfully();
 
 		expectedDefaultLocationWith(
-				NO_LOCATION_BASE
+				NO_BASE_FOR_LOCATION
 		);
 	}
 
@@ -164,19 +164,19 @@ public class I005MessageParserTest {
 	public void twoSitesWithoutBase() {
 
 		givenTwoDefaultSitesWith(
-				NO_SITE_BASE,
-				NO_SITE_EXCEPTION,
-				NO_SITE_BASE,
-				NO_SITE_EXCEPTION
+				NO_BASE_FOR_SITE,
+				NO_EXCEPTION_FOR_SITE,
+				NO_BASE_FOR_SITE,
+				NO_EXCEPTION_FOR_SITE
 		);
 
 		whenMessageParsedSuccessfully();
 
 		expectedTwoDefaultLocationsWith(
-				NO_LOCATION_BASE,
-				NO_LOCATION_EXCEPTION,
-				NO_LOCATION_BASE,
-				NO_LOCATION_EXCEPTION
+				NO_BASE_FOR_LOCATION,
+				NO_EXCEPTION_FOR_LOCATION,
+				NO_BASE_FOR_LOCATION,
+				NO_EXCEPTION_FOR_LOCATION
 		);
 	}
 
@@ -185,18 +185,18 @@ public class I005MessageParserTest {
 
 		givenTwoDefaultSitesWith(
 				siteBase1(),
-				NO_SITE_EXCEPTION,
+				NO_EXCEPTION_FOR_SITE,
 				siteBase2(),
-				NO_SITE_EXCEPTION
+				NO_EXCEPTION_FOR_SITE
 		);
 
 		whenMessageParsedSuccessfully();
 
 		expectedTwoDefaultLocationsWith(
 				locationBase1(),
-				NO_LOCATION_EXCEPTION,
+				NO_EXCEPTION_FOR_LOCATION,
 				locationBase2(),
-				NO_LOCATION_EXCEPTION
+				NO_EXCEPTION_FOR_LOCATION
 		);
 	}
 
@@ -420,7 +420,7 @@ public class I005MessageParserTest {
 						tradingHours(
 								lastUpdated(MESSAGE_CREATED_AT_PARSED),
 								locationBase1(),
-								NO_LOCATION_EXCEPTION
+								NO_EXCEPTION_FOR_LOCATION
 						)
 				)
 		);
@@ -734,7 +734,7 @@ public class I005MessageParserTest {
 										NO_DAILY_SCHEDULE,
 										NO_DAILY_SCHEDULE,
 										i005_saturday("060700", "163700")),
-								NO_SITE_EXCEPTION
+								NO_EXCEPTION_FOR_SITE
 						)
 				)
 		);
@@ -754,7 +754,7 @@ public class I005MessageParserTest {
 										null,
 										null,
 										saturday("06:07", "16:37")),
-								NO_LOCATION_EXCEPTION
+								NO_EXCEPTION_FOR_LOCATION
 						)
 				)
 		);
@@ -775,7 +775,7 @@ public class I005MessageParserTest {
 										NO_DAILY_SCHEDULE,
 										NO_DAILY_SCHEDULE,
 										NO_DAILY_SCHEDULE),
-								NO_SITE_EXCEPTION
+								NO_EXCEPTION_FOR_SITE
 						)
 				)
 		);
@@ -787,8 +787,8 @@ public class I005MessageParserTest {
 						SITE_1_ID_PARSED,
 						tradingHours(
 								lastUpdated(MESSAGE_CREATED_AT_PARSED),
-								NO_LOCATION_BASE,
-								NO_LOCATION_EXCEPTION
+								NO_BASE_FOR_LOCATION,
+								NO_EXCEPTION_FOR_LOCATION
 						)
 				)
 		);
@@ -870,7 +870,7 @@ public class I005MessageParserTest {
 						tradingHours(
 								lastUpdated(MESSAGE_CREATED_AT_PARSED),
 								locationBase1(),
-								NO_LOCATION_EXCEPTION
+								NO_EXCEPTION_FOR_LOCATION
 						)
 				)
 		);
