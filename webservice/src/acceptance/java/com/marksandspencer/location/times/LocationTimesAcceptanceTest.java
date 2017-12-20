@@ -73,8 +73,6 @@ public class LocationTimesAcceptanceTest {
 
 	private static final String BASE_WITH_NO_TIME_FORMAT_JSON = "com/marksandspencer/location/times/get-location-times-base-with-no-time.example.json";
 
-	private static final String NO_VALID_FROM_TO_FORMAT_JSON = "com/marksandspencer/location/times/get-location-times-no-valid-from-to.example.json";
-
 	private static final String NO_EXCEPTION_START_OR_END_TIME_FORMAT_JSON = "com/marksandspencer/location/times/get-location-times-no-exception_start_or_end_time.example.json";
 
 	private static final String FEW_DAYS_NOT_SET_IN_EXCEPTION_FORMAT_JSON = "com/marksandspencer/location/times/get-location-times-few-days-not-set-in-exception.example.json";
@@ -165,15 +163,6 @@ public class LocationTimesAcceptanceTest {
 		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
 		assertContentValues(responseContent, BASE_WITH_NO_TIME_FORMAT_JSON, testEntity);
-	}
-
-	@Test
-	public void shouldGetLocationTimesForNoValidFromTo() {
-		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoValidFromTo();
-
-		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
-
-		assertContentValues(responseContent, NO_VALID_FROM_TO_FORMAT_JSON, testEntity);
 	}
 
 	@Test
