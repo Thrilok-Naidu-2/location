@@ -56,6 +56,7 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
+@SuppressWarnings({"MultipleStringLiterals"})
 public class I005MessageParserTest {
 
 	private static final String NO_CREATED_AT_TIMESTAMP = null;
@@ -295,7 +296,7 @@ public class I005MessageParserTest {
 	}
 
 	@Test
-	public void dateTimeFormatExceptionsAreNotPropagated() {
+	public void timeFormatExceptionsAreNotPropagated() {
 
 		String incorrect = "incorrect";
 
@@ -313,8 +314,8 @@ public class I005MessageParserTest {
 										i005_friday(incorrect, "163600"),
 										i005_saturday("060700", incorrect)),
 								i005_exception(
-										i005_validFrom(incorrect),
-										i005_validTo(incorrect),
+										i005_validFrom("20171011"),
+										i005_validTo("20171112"),
 										i005_sunday(incorrect, "183100"),
 										i005_monday("080200", incorrect),
 										i005_tuesday(incorrect, "183300"),
@@ -342,8 +343,8 @@ public class I005MessageParserTest {
 										friday(null, "16:36"),
 										saturday("06:07", null)),
 								exception(
-										validFrom(null),
-										validTo(null),
+										validFrom("2017-10-11"),
+										validTo("2017-11-12"),
 										sunday(null, "18:31"),
 										monday("08:02", null),
 										tuesday(null, "18:33"),
@@ -357,32 +358,99 @@ public class I005MessageParserTest {
 	}
 
 	@Test
-	public void whenDateTimeFieldsAreNotSetTheyAreParsedAsNull() {
-		String notSet = null;
+	public void dateFormatExceptionForValidFromDateIsNotPropagatedButMakesExceptionInvalid() {
+		String incorrect = "incorrect";
+		assertInvalidDatesForExceptionMakesExceptionIgnored(incorrect, "20171112");
+	}
 
+	@Test
+	public void dateFormatExceptionForValidToDateIsNotPropagatedButMakesExceptionInvalid() {
+		String incorrect = "incorrect";
+		assertInvalidDatesForExceptionMakesExceptionIgnored("20171011", incorrect);
+	}
+
+	@Test
+	public void blankValidFromDateMakesExceptionInvalid() {
+		String blank = "  	";
+		assertInvalidDatesForExceptionMakesExceptionIgnored(blank, "20171112");
+	}
+
+	@Test
+	public void blankValidToDateMakesExceptionInvalid() {
+		String blank = "  	";
+		assertInvalidDatesForExceptionMakesExceptionIgnored("20171011", blank);
+	}
+
+	@Test
+	public void unsetValidFromDateMakesExceptionInvalid() {
+		assertInvalidDatesForExceptionMakesExceptionIgnored(null, "20171112");
+	}
+
+	@Test
+	public void unsetValidToDateMakesExceptionInvalid() {
+		assertInvalidDatesForExceptionMakesExceptionIgnored("20171011", null);
+	}
+
+	private void assertInvalidDatesForExceptionMakesExceptionIgnored(String validFrom, String validTo) {
+		given(
+				i005_message(
+						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_site(
+								SITE_1_ID,
+								siteBase1(),
+								i005_exception(
+										i005_validFrom(validFrom),
+										i005_validTo(validTo),
+										i005_sunday("080100", "183100"),
+										i005_monday("080200", "183200"),
+										i005_tuesday("080300", "183300"),
+										i005_wednesday("080400", "183400"),
+										i005_thursday("080500", "183500"),
+										i005_friday("080600", "183600"),
+										i005_saturday("080700", "183700"))
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								locationBase1(),
+								NO_LOCATION_EXCEPTION
+						)
+				)
+		);
+	}
+
+	@Test
+	public void whenTimeFieldsAreNotSetTheyAreParsedAsNull() {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
 						i005_site(
 								SITE_1_ID,
 								i005_base(
-										i005_sunday("060100", notSet),
-										i005_monday(notSet, "163200"),
-										i005_tuesday("060300", notSet),
-										i005_wednesday(notSet, "163400"),
-										i005_thursday("060500", notSet),
-										i005_friday(notSet, "163600"),
-										i005_saturday("060700", notSet)),
+										i005_sunday("060100", null),
+										i005_monday(null, "163200"),
+										i005_tuesday("060300", null),
+										i005_wednesday(null, "163400"),
+										i005_thursday("060500", null),
+										i005_friday(null, "163600"),
+										i005_saturday("060700", null)),
 								i005_exception(
-										i005_validFrom(notSet),
-										i005_validTo(notSet),
-										i005_sunday(notSet, "183100"),
-										i005_monday("080200", notSet),
-										i005_tuesday(notSet, "183300"),
-										i005_wednesday("080400", notSet),
-										i005_thursday(notSet, "183500"),
-										i005_friday("080600", notSet),
-										i005_saturday(notSet, "183700"))
+										i005_validFrom("20171011"),
+										i005_validTo("20171112"),
+										i005_sunday(null, "183100"),
+										i005_monday("080200", null),
+										i005_tuesday(null, "183300"),
+										i005_wednesday("080400", null),
+										i005_thursday(null, "183500"),
+										i005_friday("080600", null),
+										i005_saturday(null, "183700"))
 						)
 				)
 		);
@@ -403,8 +471,70 @@ public class I005MessageParserTest {
 										friday(null, "16:36"),
 										saturday("06:07", null)),
 								exception(
-										validFrom(null),
-										validTo(null),
+										validFrom("2017-10-11"),
+										validTo("2017-11-12"),
+										sunday(null, "18:31"),
+										monday("08:02", null),
+										tuesday(null, "18:33"),
+										wednesday("08:04", null),
+										thursday(null, "18:35"),
+										friday("08:06", null),
+										saturday(null, "18:37"))
+						)
+				)
+		);
+	}
+
+	@Test
+	public void whenTimeFieldsAreBlankTheyAreParsedAsNull() {
+
+		String blank = " 	";
+
+		given(
+				i005_message(
+						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_site(
+								SITE_1_ID,
+								i005_base(
+										i005_sunday("060100", blank),
+										i005_monday(blank, "163200"),
+										i005_tuesday("060300", blank),
+										i005_wednesday(blank, "163400"),
+										i005_thursday("060500", blank),
+										i005_friday(blank, "163600"),
+										i005_saturday("060700", blank)),
+								i005_exception(
+										i005_validFrom("20171011"),
+										i005_validTo("20171112"),
+										i005_sunday(blank, "183100"),
+										i005_monday("080200", blank),
+										i005_tuesday(blank, "183300"),
+										i005_wednesday("080400", blank),
+										i005_thursday(blank, "183500"),
+										i005_friday("080600", blank),
+										i005_saturday(blank, "183700"))
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								base(
+										sunday("06:01", null),
+										monday(null, "16:32"),
+										tuesday("06:03", null),
+										wednesday(null, "16:34"),
+										thursday("06:05", null),
+										friday(null, "16:36"),
+										saturday("06:07", null)),
+								exception(
+										validFrom("2017-10-11"),
+										validTo("2017-11-12"),
 										sunday(null, "18:31"),
 										monday("08:02", null),
 										tuesday(null, "18:33"),
@@ -419,8 +549,6 @@ public class I005MessageParserTest {
 
 	@Test
 	public void whenNoneOfTheTimesAreSetForADayOfBaseTheDayIsPresentWithNullTimes() {
-		String notSet = null;
-
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
@@ -428,11 +556,11 @@ public class I005MessageParserTest {
 								SITE_1_ID,
 								i005_base(
 										i005_sunday("060100", "163100"),
-										i005_monday(notSet, notSet),
+										i005_monday(null, null),
 										i005_tuesday("060300", "163300"),
-										i005_wednesday(notSet, notSet),
+										i005_wednesday(null, null),
 										i005_thursday("060500", "163500"),
-										i005_friday(notSet, notSet),
+										i005_friday(null, null),
 										i005_saturday("060700", "163700")),
 								siteException1()
 						)
@@ -460,11 +588,49 @@ public class I005MessageParserTest {
 		);
 	}
 
+	@Test
+	public void whenNoneOfTheTimesAreSetForAllDaysOfBaseTheDaysArePresentWithNullTimes() {
+		given(
+				i005_message(
+						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_site(
+								SITE_1_ID,
+								i005_base(
+										i005_sunday(null, null),
+										i005_monday(null, null),
+										i005_tuesday(null, null),
+										i005_wednesday(null, null),
+										i005_thursday(null, null),
+										i005_friday(null, null),
+										i005_saturday(null, null)),
+								siteException1()
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								base(
+										sunday(null, null),
+										monday(null, null),
+										tuesday(null, null),
+										wednesday(null, null),
+										thursday(null, null),
+										friday(null, null),
+										saturday(null, null)),
+								locationException1()
+						)
+				)
+		);
+	}
 
 	@Test
-	public void whenNoneOfTheTimesAreSetForADayOfAnExceptionsTheDayIsNotSet() {
-		String notSet = null;
-
+	public void whenNoneOfTheTimesAreSetForADayOfAnExceptionTheDayIsNotSet() {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
@@ -474,13 +640,13 @@ public class I005MessageParserTest {
 								i005_exception(
 										i005_validFrom("20171011"),
 										i005_validTo("20171112"),
-										i005_sunday(notSet, notSet),
+										i005_sunday(null, null),
 										i005_monday("080200", "183200"),
-										i005_tuesday(notSet, notSet),
+										i005_tuesday(null, null),
 										i005_wednesday("080400", "183400"),
-										i005_thursday(notSet, notSet),
+										i005_thursday(null, null),
 										i005_friday("080600", "183600"),
-										i005_saturday(notSet, notSet))
+										i005_saturday(null, null))
 						)
 				)
 		);
@@ -502,6 +668,51 @@ public class I005MessageParserTest {
 										wednesday("08:04", "18:34"),
 										null,
 										friday("08:06", "18:36"),
+										null)
+						)
+				)
+		);
+	}
+
+	@Test
+	public void whenNoneOfTheTimesAreSetForAllDaysOfAnExceptionTheExceptionIsPresentButTheDaysAreNotSet() {
+		given(
+				i005_message(
+						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_site(
+								SITE_1_ID,
+								siteBase1(),
+								i005_exception(
+										i005_validFrom("20171011"),
+										i005_validTo("20171112"),
+										i005_sunday(null, null),
+										i005_monday(null, null),
+										i005_tuesday(null, null),
+										i005_wednesday(null, null),
+										i005_thursday(null, null),
+										i005_friday(null, null),
+										i005_saturday(null, null))
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								locationBase1(),
+								exception(
+										validFrom("2017-10-11"),
+										validTo("2017-11-12"),
+										null,
+										null,
+										null,
+										null,
+										null,
+										null,
 										null)
 						)
 				)
@@ -584,7 +795,7 @@ public class I005MessageParserTest {
 	}
 
 	@Test
-	public void tradingHoursExceptionWithSomeMissingData() {
+	public void tradingHoursExceptionWithSomeMissingDays() {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
@@ -592,7 +803,7 @@ public class I005MessageParserTest {
 								SITE_1_ID,
 								siteBase1(),
 								i005_exception(
-										i005_validFrom(null),
+										i005_validFrom("20171011"),
 										i005_validTo("20171112"),
 										NO_DAILY_SCHEDULE,
 										NO_DAILY_SCHEDULE,
@@ -614,7 +825,7 @@ public class I005MessageParserTest {
 								lastUpdated(MESSAGE_CREATED_AT_PARSED),
 								locationBase1(),
 								exception(
-										validFrom(null),
+										validFrom("2017-10-11"),
 										validTo("2017-11-12"),
 										null,
 										null,
@@ -630,7 +841,7 @@ public class I005MessageParserTest {
 
 
 	@Test
-	public void tradingHoursExceptionWithAllMissingData() {
+	public void tradingHoursExceptionWithAllMissingDays() {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
@@ -638,8 +849,8 @@ public class I005MessageParserTest {
 								SITE_1_ID,
 								siteBase1(),
 								i005_exception(
-										null,
-										null,
+										i005_validFrom("20171011"),
+										i005_validTo("20171112"),
 										NO_DAILY_SCHEDULE,
 										NO_DAILY_SCHEDULE,
 										NO_DAILY_SCHEDULE,
