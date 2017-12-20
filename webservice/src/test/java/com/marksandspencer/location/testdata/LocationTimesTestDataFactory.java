@@ -168,31 +168,6 @@ public class LocationTimesTestDataFactory {
 				));
 	}
 
-	public static LocationTimes createLocationTimesWithNoValidFromTo() {
-		return locationTimes(
-				locationId(7),
-				tradingHours(
-						base(
-								sunday("06:01", "16:31"),
-								monday("06:02", "16:32"),
-								tuesday("06:03", "16:33"),
-								wednesday("06:04", "16:34"),
-								thursday("06:05", "16:35"),
-								friday("06:06", "16:36"),
-								saturday("06:07", "16:37")),
-						exception(
-								validFrom(null),
-								validTo(null),
-								sunday("08:01", "18:31"),
-								monday("08:02", "18:32"),
-								tuesday("08:03", "18:33"),
-								wednesday("08:04", "18:34"),
-								thursday("08:05", "18:35"),
-								friday("08:06", "18:36"),
-								saturday("08:07", "18:37"))
-				));
-	}
-
 	public static LocationTimes createLocationTimesWithNoExceptionStartOrEndTime() {
 		return locationTimes(
 						locationId(8),
