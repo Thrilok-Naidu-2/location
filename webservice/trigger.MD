@@ -9,5 +9,5 @@
 - triggering concourse build *5   
 - triggering concourse build *6
 - triggering concourse build *6
-- trigger for cluster v3  
+- trigger for cluster v3   
  
