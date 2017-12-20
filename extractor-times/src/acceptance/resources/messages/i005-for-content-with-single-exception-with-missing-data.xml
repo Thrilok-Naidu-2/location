@@ -39,7 +39,8 @@
                 </Validity>
             </GoodsReceipt>
             <TradingHoursException>
-                <ValidToDate/>
+                <ValidFromDate>20170918</ValidFromDate>
+                <ValidToDate>20171002</ValidToDate>
                 <Validity>
                     <Sunday MorningFrom="070000" Noon="210000"/>
                     <Monday Noon="183000"/>

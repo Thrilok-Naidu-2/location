@@ -12,6 +12,7 @@ import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
 import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleException;
 import com.marksandspencer.helper.datetime.DateParserUtils;
 import com.marksandspencer.utils.datetime.LocalTimeUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -199,20 +200,49 @@ public class I005MessageParser {
 
 	private WeeklyScheduleException retrieveScheduleException(TradingHoursException tradingHoursException) {
 
-		LocalDate validFrom = formatDate(tradingHoursException.getValidFromDate());
+		LocalDate validFrom = parseLocalDate(tradingHoursException.getValidFromDate());
 
-		LocalDate validTo = formatDate(tradingHoursException.getValidToDate());
+		LocalDate validTo = parseLocalDate(tradingHoursException.getValidToDate());
 
 		WeeklySchedule exceptionSchedule = retrieveWeeklyScheduleWithOptionalDays(tradingHoursException.getValidity());
 
-		return isAnyExceptionDataSet(validFrom, validTo, exceptionSchedule) ?  new WeeklyScheduleException(validFrom, validTo, exceptionSchedule) : null;
+		return isAnyValidExceptionDataSet(validFrom, validTo, exceptionSchedule) ?  new WeeklyScheduleException(validFrom, validTo, exceptionSchedule) : null;
 	}
 
-	private boolean isAnyExceptionDataSet(LocalDate validFrom, LocalDate validTo, WeeklySchedule exceptionSchedule) {
-		return !(validFrom == null && validTo == null && exceptionSchedule == null);
+	private boolean isAnyValidExceptionDataSet(LocalDate validFrom, LocalDate validTo, WeeklySchedule exceptionSchedule) {
+		return isValidException(validFrom, validTo) && hasAnyExceptionTimeSet(validFrom, validTo, exceptionSchedule);
+	}
+
+	private boolean isValidException(LocalDate validFrom, LocalDate validTo) {
+		boolean hasValidDates = validFrom != null && validTo != null;
+
+		if (!hasValidDates) {
+			logger.warn("There is no valid validFrom:" + validFrom + " and/or validTo:" + validTo + " value set for trading hours exception.");
+		}
+
+		return hasValidDates;
+	}
+
+	private boolean hasAnyExceptionTimeSet(LocalDate validFrom, LocalDate validTo, WeeklySchedule exceptionSchedule) {
+		boolean hasAnyExceptionTimeSet = exceptionSchedule != null;
+
+		if (!hasAnyExceptionTimeSet) {
+			logger.warn("There is no time set for trading hours exception for period validFrom:" + validFrom + " validTo:" + validTo + ".");
+		}
+
+		return hasAnyExceptionTimeSet;
 	}
 
 	private LocalTime parseLocalTime(String timeString) {
+		if (timeString == null) {
+			return null;
+		}
+
+		if (StringUtils.isBlank(timeString)) {
+			logger.warn("Blank local time has been received.");
+			return null;
+		}
+
 		try {
 			return LocalTimeUtils.parseLocalTime(timeString);
 
@@ -221,6 +251,19 @@ public class I005MessageParser {
 			//Not to fail fast, but continue processing other times for the same site
 			return null;
 		}
+	}
+
+	private LocalDate parseLocalDate(String dateString) {
+		if (dateString == null) {
+			return null;
+		}
+
+		if (StringUtils.isBlank(dateString)) {
+			logger.warn("Blank local date has been received.");
+			return null;
+		}
+
+		return formatDate(dateString);
 	}
 
 	private static <T> List<T> asNoNullsList(List<T> elements) {

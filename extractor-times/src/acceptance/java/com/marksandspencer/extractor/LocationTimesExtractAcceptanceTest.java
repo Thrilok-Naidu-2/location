@@ -74,6 +74,8 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS = "messages/i005-for-content-with-multiple-exceptions.xml";
 
+    private static final String MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS_WITH_MISSING_DATE = "messages/i005-for-content-with-multiple-exceptions-with-missing-date.xml";
+
     private static final String MESSAGE_CONTENT_WITH_PARTIAL_WEEK_EXCEPTION = "messages/i005-for-content-with-partial-week-exception.xml";
 
     private static final String MESSAGE_CONTENT_ZERO_TIME = "messages/i005-for-content-zero-time.xml";
@@ -93,6 +95,8 @@ public class LocationTimesExtractAcceptanceTest {
     private static final String RESULT_CONTENT_WITH_SINGLE_EXCEPTION = "results/result-for-content-with-single-exception.json";
 
     private static final String RESULT_CONTENT_WITH_MULTIPLE_EXCEPTIONS = "results/result-for-content-with-multiple-exceptions.json";
+
+    private static final String RESULT_CONTENT_WITH_MULTIPLE_EXCEPTIONS_WITH_MISSING_DATE = "results/result-for-content-with-multiple-exceptions-with-missing-date.json";
 
     private static final String RESULT_CONTENT_WITH_PARTIAL_WEEK_EXCEPTION = "results/result-for-content-with-partial-week-exception.json";
 
@@ -182,6 +186,12 @@ public class LocationTimesExtractAcceptanceTest {
     public void shouldProcessDeliveryTimeWithMultipleExceptions() throws Exception {
         sendMessage(MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_MULTIPLE_EXCEPTIONS);
+    }
+
+    @Test
+    public void shouldProcessDeliveryTimeWithMultipleExceptionsWithMissingDate() throws Exception {
+        sendMessage(MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS_WITH_MISSING_DATE);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_MULTIPLE_EXCEPTIONS_WITH_MISSING_DATE);
     }
 
     @Test

@@ -34,8 +34,8 @@
     },
     "exceptions": [
       {
-        "validFrom": null,
-        "validTo": null,
+        "validFrom": "2017-09-18",
+        "validTo": "2017-10-02",
         "exception": {
           "sunday": {
             "start": "07:00",
