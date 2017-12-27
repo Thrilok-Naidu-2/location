@@ -14,8 +14,8 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 		"locationId",
 		"locationName",
 		"locationDescription",
-        "legacyShortDesc",
-        "sapSiteCode"
+		"legacyShortDesc",
+		"sapSiteCode"
 		})
 @JsonRootName(value = "listing")
 public class LocationListing {
@@ -101,7 +101,13 @@ public class LocationListing {
         if (getLocationName() != null ? !getLocationName().equals(that.getLocationName()) : that.getLocationName() != null) {
             return false;
         }
-        return getLocationDescription() != null ? getLocationDescription().equals(that.getLocationDescription()) : that.getLocationDescription() == null;
+        if (getLocationDescription() != null ? !getLocationDescription().equals(that.getLocationDescription()) : that.getLocationDescription() != null) {
+            return false;
+        }
+        if (getLegacyShortDesc() != null ? !getLegacyShortDesc().equals(that.getLegacyShortDesc()) : that.getLegacyShortDesc() != null) {
+            return false;
+        }
+        return getSapSiteCode() != null ? getSapSiteCode().equals(that.getSapSiteCode()) : that.getSapSiteCode() == null;
     }
 
     @Override
@@ -109,6 +115,8 @@ public class LocationListing {
         int result = getLocationId() != null ? getLocationId().hashCode() : 0;
         result = 31 * result + (getLocationName() != null ? getLocationName().hashCode() : 0);
         result = 31 * result + (getLocationDescription() != null ? getLocationDescription().hashCode() : 0);
+        result = 31 * result + (getLegacyShortDesc() != null ? getLegacyShortDesc().hashCode() : 0);
+        result = 31 * result + (getSapSiteCode() != null ? getSapSiteCode().hashCode() : 0);
         return result;
     }
 

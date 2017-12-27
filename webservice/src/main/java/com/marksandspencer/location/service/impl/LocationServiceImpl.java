@@ -34,10 +34,7 @@ public class LocationServiceImpl implements LocationService {
 	@Override
 	public Page<LocationListing> getLocationListing(final Pageable pageable) {
 		final Page<Location> pageLocation =  locationRepository.findAll(pageable);
-		return pageLocation.map(r -> {LocationListing listing = new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription());
-		listing.setLegacyShortDesc(r.getLegacyShortDesc());
-		listing.setSapSiteCode(r.getSapSiteCode());
-		return listing;});
+		return pageLocation.map(this::getListing);
 	}
 
 	@Override
@@ -100,17 +97,14 @@ public class LocationServiceImpl implements LocationService {
 			pageLocation = locationRepository.findAll(pageable);
 		}
 
-		return pageLocation.map(r -> {LocationListing listing = new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription());
-		listing.setLegacyShortDesc(r.getLegacyShortDesc());
-		listing.setSapSiteCode(r.getSapSiteCode());
-		return listing;});
+		return pageLocation.map(this::getListing);
 	}
 
-    private ArrayList<LocationListing> getListing(final ArrayList<Location> locations) {
-	    return locations
-                .stream()
-                .map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()))
-                .collect(Collectors.toCollection(ArrayList::new));
+    private LocationListing getListing(final Location location) {
+		LocationListing listing = new LocationListing(location.getLocationId(), location.getLocationName(), location.getLocationDescription());
+		listing.setLegacyShortDesc(location.getLegacyShortDesc());
+		listing.setSapSiteCode(location.getSapSiteCode());
+		return listing;
     }
 
     private void save(final Location Location) {
