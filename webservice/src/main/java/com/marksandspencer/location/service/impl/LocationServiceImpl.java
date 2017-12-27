@@ -34,7 +34,10 @@ public class LocationServiceImpl implements LocationService {
 	@Override
 	public Page<LocationListing> getLocationListing(final Pageable pageable) {
 		final Page<Location> pageLocation =  locationRepository.findAll(pageable);
-		return pageLocation.map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()));
+		return pageLocation.map(r -> {LocationListing listing = new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription());
+		listing.setLegacyShortDesc(r.getLegacyShortDesc());
+		listing.setSapSiteCode(r.getSapSiteCode());
+		return listing;});
 	}
 
 	@Override
@@ -97,7 +100,10 @@ public class LocationServiceImpl implements LocationService {
 			pageLocation = locationRepository.findAll(pageable);
 		}
 
-		return pageLocation.map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()));
+		return pageLocation.map(r -> {LocationListing listing = new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription());
+		listing.setLegacyShortDesc(r.getLegacyShortDesc());
+		listing.setSapSiteCode(r.getSapSiteCode());
+		return listing;});
 	}
 
     private ArrayList<LocationListing> getListing(final ArrayList<Location> locations) {

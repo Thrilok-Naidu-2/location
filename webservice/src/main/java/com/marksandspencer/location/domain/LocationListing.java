@@ -13,7 +13,9 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 @JsonPropertyOrder({
 		"locationId",
 		"locationName",
-		"locationDescription"
+		"locationDescription",
+        "legacyShortDesc",
+        "sapSiteCode"
 		})
 @JsonRootName(value = "listing")
 public class LocationListing {
@@ -26,6 +28,12 @@ public class LocationListing {
 
 	@JsonProperty
 	private String locationDescription;
+
+    @JsonProperty
+    private String legacyShortDesc;
+
+    @JsonProperty
+    private String sapSiteCode;
 
 	public LocationListing() {
 	}
@@ -58,6 +66,22 @@ public class LocationListing {
 
     public void setLocationDescription(final String description) {
         this.locationDescription = description;
+    }
+
+    public String getLegacyShortDesc() {
+        return legacyShortDesc;
+    }
+
+    public void setLegacyShortDesc(String legacyShortDesc) {
+        this.legacyShortDesc = legacyShortDesc;
+    }
+
+    public void setSapSiteCode(String sapSiteCode) {
+        this.sapSiteCode = sapSiteCode;
+    }
+
+    public String getSapSiteCode() {
+        return sapSiteCode;
     }
 
     @Override
@@ -94,6 +118,8 @@ public class LocationListing {
                 + "locationId='" + locationId + '\''
                 + ", locationName='" + locationName + '\''
                 + ", locationDescription='" + locationDescription + '\''
+                + ", legacyShortDesc='" + legacyShortDesc + '\''
+                + ", sapSiteCode='" + sapSiteCode + '\''
                 + '}';
     }
 }
