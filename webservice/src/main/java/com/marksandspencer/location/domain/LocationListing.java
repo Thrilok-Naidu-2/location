@@ -13,7 +13,9 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 @JsonPropertyOrder({
 		"locationId",
 		"locationName",
-		"locationDescription"
+		"locationDescription",
+		"legacyShortDesc",
+		"sapSiteCode"
 		})
 @JsonRootName(value = "listing")
 public class LocationListing {
@@ -26,6 +28,12 @@ public class LocationListing {
 
 	@JsonProperty
 	private String locationDescription;
+
+    @JsonProperty
+    private String legacyShortDesc;
+
+    @JsonProperty
+    private String sapSiteCode;
 
 	public LocationListing() {
 	}
@@ -60,6 +68,22 @@ public class LocationListing {
         this.locationDescription = description;
     }
 
+    public String getLegacyShortDesc() {
+        return legacyShortDesc;
+    }
+
+    public void setLegacyShortDesc(String legacyShortDesc) {
+        this.legacyShortDesc = legacyShortDesc;
+    }
+
+    public void setSapSiteCode(String sapSiteCode) {
+        this.sapSiteCode = sapSiteCode;
+    }
+
+    public String getSapSiteCode() {
+        return sapSiteCode;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -77,7 +101,13 @@ public class LocationListing {
         if (getLocationName() != null ? !getLocationName().equals(that.getLocationName()) : that.getLocationName() != null) {
             return false;
         }
-        return getLocationDescription() != null ? getLocationDescription().equals(that.getLocationDescription()) : that.getLocationDescription() == null;
+        if (getLocationDescription() != null ? !getLocationDescription().equals(that.getLocationDescription()) : that.getLocationDescription() != null) {
+            return false;
+        }
+        if (getLegacyShortDesc() != null ? !getLegacyShortDesc().equals(that.getLegacyShortDesc()) : that.getLegacyShortDesc() != null) {
+            return false;
+        }
+        return getSapSiteCode() != null ? getSapSiteCode().equals(that.getSapSiteCode()) : that.getSapSiteCode() == null;
     }
 
     @Override
@@ -85,6 +115,8 @@ public class LocationListing {
         int result = getLocationId() != null ? getLocationId().hashCode() : 0;
         result = 31 * result + (getLocationName() != null ? getLocationName().hashCode() : 0);
         result = 31 * result + (getLocationDescription() != null ? getLocationDescription().hashCode() : 0);
+        result = 31 * result + (getLegacyShortDesc() != null ? getLegacyShortDesc().hashCode() : 0);
+        result = 31 * result + (getSapSiteCode() != null ? getSapSiteCode().hashCode() : 0);
         return result;
     }
 
@@ -94,6 +126,8 @@ public class LocationListing {
                 + "locationId='" + locationId + '\''
                 + ", locationName='" + locationName + '\''
                 + ", locationDescription='" + locationDescription + '\''
+                + ", legacyShortDesc='" + legacyShortDesc + '\''
+                + ", sapSiteCode='" + sapSiteCode + '\''
                 + '}';
     }
 }
