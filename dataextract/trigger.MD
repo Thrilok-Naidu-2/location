@@ -3,7 +3,7 @@
 - triggering dataextract after changing values staging
 - triggering after changing the CPU
 * trigger deploy to new cluster
-- SSL disabled for dataextract stage ingress
+- SSL disabled for dataextract stage ingress 
 - trigger deploy to new dev cluster x2
 - trigger to run cleanly through pipeline      
 - wrong units for memory 
