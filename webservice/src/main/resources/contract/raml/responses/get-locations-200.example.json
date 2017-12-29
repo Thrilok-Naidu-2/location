@@ -23,7 +23,7 @@
       "locationOpeningDate": "2008-10-27",
       "locationClosingDate": "9999-12-31",
       "locationStatus": {
-        "blockingReason": "Open for Delivery",
+        "blockingReason": "OpenForDelivery",
         "blockFromDate": "2013-10-06T23:00:00Z",
         "blockToDate": "9999-12-31T00:00:00Z"
       },
@@ -62,7 +62,7 @@
       "locationOpeningDate": "2014-06-25",
       "locationClosingDate": "9999-12-31",
       "locationStatus": {
-        "blockingReason": "Open for Delivery",
+        "blockingReason": "OpenForDelivery",
         "blockFromDate": "2014-05-07T23:00:00Z",
         "blockToDate": "9999-12-31T00:00:00Z"
       },

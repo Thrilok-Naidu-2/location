@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.location.service.EventHubService;
+import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -10,6 +11,7 @@ import org.springframework.boot.actuate.endpoint.PublicMetrics;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
@@ -19,6 +21,7 @@ import java.util.Collection;
 @EnableWebMvc
 @EnableCaching
 @Configuration
+@ComponentScan(value = {"com.marksandspencer.utils"})
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
     /**
@@ -74,6 +77,11 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
     ServletRegistrationBean servletRegistrationBean() {
         DefaultExports.initialize();
         return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
+    }
+
+    @Bean
+    ValidationJsonUtils validationJsonUtils() {
+        return new ValidationJsonUtils("resource:/extractor/src/main/resources/location.schema.json");
     }
 
 }

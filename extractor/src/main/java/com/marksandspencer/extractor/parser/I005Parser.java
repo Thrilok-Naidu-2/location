@@ -5,14 +5,17 @@ import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.Address;
 import com.marksandspencer.extractor.domain.persistence.Facilities;
 import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.location.DateParserUtils;
+import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -21,13 +24,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.marksandspencer.extractor.domain.persistence.Location.ContactLocationType;
-import static com.marksandspencer.extractor.domain.persistence.Location.LegacyValues;
-import static com.marksandspencer.extractor.domain.persistence.Location.LocationCategory;
-import static com.marksandspencer.extractor.domain.persistence.Location.LocationProfile;
 
 @Component
 public class I005Parser {
+
+	@Autowired
+	private CommonUtils commonUtils;
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -59,9 +61,7 @@ public class I005Parser {
 					location.setAddress(retrieveAddress(site));
 					location.setLocationProfile(retrieveProfile(site));
 					location.setLocationStatus(retrieveLocationStatus(site));
-					location.setCurrencyCode(
-							site.getPos() != null && site.getPos().getPosCurrency() != null
-									? site.getPos().getPosCurrency() : null);
+					location.setCurrencyCode(retrieveCurrenyCode(site));
 					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
 					location.setFacilities(retrieveStoreFacilities(site));
 					location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
@@ -70,6 +70,17 @@ public class I005Parser {
 			}
 		}
 		return locationList;
+	}
+
+	private String retrieveCurrenyCode(SiteCdf.Site site) {
+
+		String currencyCode = null;
+
+		if (site.getPos() != null && site.getPos().getPosCurrency() != null) {
+			currencyCode = site.getPos().getPosCurrency();
+		}
+
+		return (String) commonUtils.requiredShortFieldConversion(currencyCode, "PosCurrency");
 	}
 
 	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {
@@ -135,33 +146,41 @@ public class I005Parser {
 
 	private LocationStatus retrieveLocationStatus(final SiteCdf.Site site) {
 		final LocationStatus locationStatus = new LocationStatus();
+
+		String blockingReason = null;
+
 		if (site.getLayout() != null && site.getLayout().getBlockingReason() != null) {
-			locationStatus.setBlockingReason(SiteConstants.blockingReasonMap.get(site.getLayout().getBlockingReason()));
+			blockingReason = (String) commonUtils.requiredFieldConversion(
+					site.getLayout().getBlockingReason(), "BlockingReason");
 			locationStatus.setBlockFromDate(
 					DateParserUtils.formatDate(site.getLayout().getBlockFromDate()));
 			locationStatus.setBlockToDate(
 					DateParserUtils.formatDate(site.getLayout().getBlockToDate()));
-			return locationStatus;
 		}
+
+		locationStatus.setBlockingReason(SiteConstants.blockingReasonMap.get(blockingReason));
+
 		return locationStatus;
 	}
 
 	private String retrieveLocationName(final SiteCdf.Site site) {
+		String locationName = null;
 		if (site.getContacts() != null) {
-			return site.getContacts().getSupplierName();
+			locationName = site.getContacts().getSupplierName();
 		}
-		return null;
+		return (String) commonUtils.requiredFieldConversion(locationName, "SupplierName");
 	}
 
 	private String retrieveLocationDesc(final SiteCdf.Site site) {
 		if (site.getContacts() != null) {
-			return site.getContacts().getSupplierAliasName();
+			return (String) commonUtils.requiredFieldConversion(site.getContacts().getSupplierAliasName(), "SupplierAliasName");
+		} else {
+			return (String) commonUtils.requiredFieldConversion("", "SupplierAliasName");
 		}
-		return null;
 	}
 
 	private boolean isContactsWithTelephoneNumber(final SiteCdf.Site site) {
-		return (site.getContacts() != null && site.getContacts().getTelephoneNo() != null);
+		return (site.getContacts() != null && !StringUtils.isBlank(site.getContacts().getTelephoneNo()));
 	}
 
 	private Telephone retrieveTelephone(final SiteCdf.Site site) {
@@ -169,50 +188,54 @@ public class I005Parser {
 			final Telephone telephone = new Telephone();
 			telephone.setPhoneNumber(site.getContacts().getTelephoneNo());
 			// For now we default this phone type
-			telephone.setPhoneType(ContactLocationType.OFFICE_PHONE_1.toString());
+			telephone.setPhoneType(LocationEnums.ContactLocationType.OFFICE_PHONE_1.toString());
 			return telephone;
 		}
 		return null;
 	}
 
-	private LocationCategory retrieveCategory(final SiteCdf.Site site) {
+	private LocationEnums.LocationCategory retrieveCategory(final SiteCdf.Site site) {
 		if (site.getSiteCat() != null) {
 			if ("A".equalsIgnoreCase(site.getSiteCat())) {
-				return LocationCategory.STORE;
+				return LocationEnums.LocationCategory.STORE;
 			} else if ("B".equalsIgnoreCase(site.getSiteCat())) {
-				return LocationCategory.DISTRIBUTION_CENTER;
+				return LocationEnums.LocationCategory.DISTRIBUTION_CENTER;
+			} else {
+				return LocationEnums.LocationCategory.NOT_DEFINED;
 			}
 		}
-		return null;
+		return LocationEnums.LocationCategory.NOT_DEFINED;
 	}
 
-	private LocationProfile retrieveProfile(final SiteCdf.Site site) {
+	private LocationEnums.LocationProfile retrieveProfile(final SiteCdf.Site site) {
 		if (site.getSiteProfile() != null) {
 			if ("Z001".equalsIgnoreCase(site.getSiteProfile())) {
-				return LocationProfile.M_S_STORES;
+				return LocationEnums.LocationProfile.M_S_STORES;
 			} else if ("Z002".equalsIgnoreCase(site.getSiteProfile())) {
-				return LocationProfile.M_S_DISTRIBUTION_CENTRES;
+				return LocationEnums.LocationProfile.M_S_DISTRIBUTION_CENTRES;
 			} else if ("Z003".equalsIgnoreCase(site.getSiteProfile())) {
-				return LocationProfile.PARTNER_STORES;
+				return LocationEnums.LocationProfile.PARTNER_STORES;
 			} else if ("Z004".equalsIgnoreCase(site.getSiteProfile())) {
-				return LocationProfile.DUMMY_STORES_M_S;
+				return LocationEnums.LocationProfile.DUMMY_STORES_M_S;
 			} else if ("Z005".equalsIgnoreCase(site.getSiteProfile())) {
-				return LocationProfile.DO_NOT_USE;
+				return LocationEnums.LocationProfile.DO_NOT_USE;
 			} else if ("Z006".equalsIgnoreCase(site.getSiteProfile())) {
-				return LocationProfile.PARTNER_DC;
+				return LocationEnums.LocationProfile.PARTNER_DC;
 			} else if ("Z007".equalsIgnoreCase(site.getSiteProfile())) {
-				return LocationProfile.FSV_LOCATIONS;
+				return LocationEnums.LocationProfile.FSV_LOCATIONS;
+			} else {
+				return LocationEnums.LocationProfile.NOT_DEFINED;
 			}
 		}
-		return null;
+		return LocationEnums.LocationProfile.NOT_DEFINED;
 	}
 
 	private Location.Email retrieveEmail(final SiteCdf.Site site) {
-		if (site.getContacts() != null && site.getContacts().getEmailId() != null) {
+		if (site.getContacts() != null && !StringUtils.isBlank(site.getContacts().getEmailId())) {
 			final Location.Email email = new Location.Email();
 			email.setEmailAddress(site.getContacts().getEmailId());
 			// For now we are defaulting this type
-			email.setEmailType(ContactLocationType.OFFICE_PHONE_1);
+			email.setEmailType(LocationEnums.ContactLocationType.OFFICE_PHONE_1);
 			return email;
 		}
 		return null;
@@ -220,17 +243,27 @@ public class I005Parser {
 
 	private Address retrieveAddress(final SiteCdf.Site site) {
 		final Address address = new Address();
+
+		String addressLine = null;
+		String city = null;
+		String country = null;
+		String postcode  = null;
+
 		if (site.getContacts() != null) {
 			if (site.getContacts().getPostalAddress() != null) {
-				address.setAddressLine(site.getContacts().getPostalAddress().getStreet());
-				address.setCity(site.getContacts().getPostalAddress().getCity());
-				address.setCountry(site.getContacts().getPostalAddress().getCtryCode());
+				addressLine = site.getContacts().getPostalAddress().getStreet();
+				city = site.getContacts().getPostalAddress().getCity();
+				country = site.getContacts().getPostalAddress().getCtryCode();
 			}
-			address.setPostcode(site.getContacts().getCompanyPostalCode());
-
-			return address;
+			postcode = site.getContacts().getCompanyPostalCode();
 		}
-		return null;
+
+		address.setAddressLine((String) commonUtils.requiredFieldConversion(addressLine, "Street"));
+		address.setCity((String) commonUtils.requiredFieldConversion(city, "City"));
+		address.setCountry((String) commonUtils.requiredFieldConversion(country, "CtryCode"));
+		address.setPostcode((String) commonUtils.requiredFieldConversion(postcode, "CompanyPostalCode"));
+
+		return address;
 	}
 
 	private boolean isNotNullCustomer(final SiteCdf.Site.Customer customer) {
@@ -259,8 +292,8 @@ public class I005Parser {
 	}
 
 	private boolean isCustomerWithLastNameToStore(final SiteCdf.Site.Customer customer) {
-		return (customer.getDeptNo().equals(LegacyValues.LEGACY_DEPT_NO.toString())
-					&& customer.getRole().equals(LegacyValues.LEGACY_ROLE.toString()));
+		return (customer.getDeptNo().equals(LocationEnums.LegacyValues.LEGACY_DEPT_NO.toString())
+					&& customer.getRole().equals(LocationEnums.LegacyValues.LEGACY_ROLE.toString()));
 	}
 
 	private void validateMessage(final SiteCdf siteCdf) {

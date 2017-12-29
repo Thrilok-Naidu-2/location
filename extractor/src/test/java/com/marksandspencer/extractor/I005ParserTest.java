@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import com.marksandspencer.extractor.exception.ParserException;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.helper.location.DateParserUtils;
@@ -29,7 +30,7 @@ public class I005ParserTest {
         assertThat(location.getSapSiteCode(), is("1234"));
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
-        assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
+        assertThat(location.getLocationStatus().getBlockingReason(), is("OpenForDelivery"));
         assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(LAST_UPDATED_TIMESTAMP).toString()));
         assertThat(location.getLegacyShortDesc(), is("042"));
     }
@@ -43,7 +44,7 @@ public class I005ParserTest {
         assertThat(location.getSapSiteCode(), is("1234"));
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC"));
         assertThat(location.getLocationName(), is("SUPPLIER"));
-        assertThat(location.getLocationStatus().getBlockingReason(), is("Open for Delivery"));
+        assertThat(location.getLocationStatus().getBlockingReason(), is("OpenForDelivery"));
         assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(LAST_UPDATED_TIMESTAMP).toString()));
         assertThat(location.getFacilities().getTillPointSales(), is(true));
         assertThat(location.getFacilities().getNewSellingChannel(), is(true));
@@ -232,7 +233,7 @@ public class I005ParserTest {
         pos.setPosCurrency("EUR");
 
         final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
-        customer.setRole(Location.LegacyValues.LEGACY_ROLE.toString());
+        customer.setRole(LocationEnums.LegacyValues.LEGACY_ROLE.toString());
         customer.setDeptNo("ZF08");
         customer.setLastName("042");
         final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
@@ -270,8 +271,8 @@ public class I005ParserTest {
         pos.setPosCurrency("EUR");
 
         final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
-        customer.setRole(Location.LegacyValues.LEGACY_ROLE.toString());
-        customer.setDeptNo(Location.LegacyValues.LEGACY_DEPT_NO.toString());
+        customer.setRole(LocationEnums.LegacyValues.LEGACY_ROLE.toString());
+        customer.setDeptNo(LocationEnums.LegacyValues.LEGACY_DEPT_NO.toString());
         customer.setLastName("042");
         final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
         customers.add(customer);
