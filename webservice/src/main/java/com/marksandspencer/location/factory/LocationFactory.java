@@ -40,12 +40,16 @@ public class LocationFactory {
         list_one.setLocationId("0000000001234");
         list_one.setLocationName("Marble Arch");
         list_one.setLocationDescription("Store");
+        list_one.setLegacyShortDesc("137");
+        list_one.setSapSiteCode("1371");
         listing.add(list_one);
 
         final LocationListing list_two = new LocationListing();
         list_two.setLocationId("0000000007845");
         list_two.setLocationName("Bradford NDC");
         list_two.setLocationDescription("Depot");
+        list_two.setLegacyShortDesc("917");
+        list_two.setSapSiteCode("1379");
         listing.add(list_two);
 
         return listing;
@@ -160,6 +164,8 @@ public class LocationFactory {
         location.setTelephone(telephone);
         location.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
         location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
+        location.setLegacyShortDesc("137");
+        location.setSapSiteCode("1371");
         locations.add(location);
 
         final Location location_1 = new Location();
@@ -170,8 +176,10 @@ public class LocationFactory {
         location_1.setCurrencyCode("GBP");
         location_1.setLocationStatus(locationStatus);
         location_1.setAddress(address);
-        location.setTelephone(telephone);
+        location_1.setTelephone(telephone);
         location_1.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
+        location_1.setLegacyShortDesc("917");
+        location_1.setSapSiteCode("1379");
         locations.add(location_1);
 
         final Location location_2 = new Location();
@@ -182,8 +190,10 @@ public class LocationFactory {
         location_2.setCurrencyCode("INR");
         location_2.setLocationStatus(locationStatus);
         location_2.setAddress(address);
-        location.setTelephone(telephone);
+        location_2.setTelephone(telephone);
         location_2.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
+        location_2.setLegacyShortDesc("097");
+        location_2.setSapSiteCode("0974");
         locations.add(location_2);
 
         final Location location_3 = new Location();
@@ -196,6 +206,8 @@ public class LocationFactory {
         location_3.setAddress(address);
         location.setTelephone(telephone);
         location_3.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
+        location_3.setLegacyShortDesc("822");
+        location_3.setSapSiteCode("1178");
         locations.add(location_3);
 
         return locations;

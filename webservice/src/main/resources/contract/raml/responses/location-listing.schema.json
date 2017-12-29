@@ -10,6 +10,12 @@
     },
     "locationDescription": {
       "type": "string"
+    },
+    "legacyShortDesc" : {
+      "type": "string"
+    },
+    "sapSiteCode" : {
+      "type":"string"
     }
   },
   "required": [
