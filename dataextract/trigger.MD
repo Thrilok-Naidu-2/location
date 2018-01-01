@@ -5,7 +5,7 @@
 * trigger deploy to new cluster
 - SSL disabled for dataextract stage ingress 
 - trigger deploy to new dev cluster x2
-- trigger to run cleanly through pipeline      
+- trigger to run cleanly through pipeline       
 - wrong units for memory 
 - deployment trigger    
 - trigger to try test reports
