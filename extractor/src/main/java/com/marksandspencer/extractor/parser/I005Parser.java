@@ -28,10 +28,14 @@ import java.util.stream.Collectors;
 @Component
 public class I005Parser {
 
-	@Autowired
-	private CommonUtils commonUtils;
+	private final CommonUtils commonUtils;
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	@Autowired
+	public I005Parser(CommonUtils commonUtils) {
+		this.commonUtils = commonUtils;
+	}
 
 	public List<Location> parse(final SiteCdf siteCdf) {
 		final List<Location> locationList = new ArrayList<Location>();

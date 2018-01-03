@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import com.marksandspencer.extractor.exception.ParserException;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.helper.location.DateParserUtils;
+import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -19,7 +20,7 @@ import static org.junit.Assert.assertThat;
 public class I005ParserTest {
     private static final String LAST_UPDATED_TIMESTAMP = "2017-02-17T14:24:13";
 
-    private I005Parser parser = new I005Parser();
+    private I005Parser parser = new I005Parser(new CommonUtils());
 
     @Test
     public void testParserWhenSiteCdfIsValidIsSuccessful() {
