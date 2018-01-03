@@ -10,4 +10,4 @@
 - deployment trigger    
 - trigger to try test reports 
 - trigger for dev cluster v3 
-- a dummy trigger for git-repo
+- a dummy trigger for git-repo 
