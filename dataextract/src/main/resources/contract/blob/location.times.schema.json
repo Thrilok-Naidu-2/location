@@ -140,10 +140,10 @@
             "type": "object",
             "properties": {
               "validFrom": {
-                "type": ["string", "null"]
+                "type": "string"
               },
               "validTo": {
-                "type": ["string", "null"]
+                "type": "string"
               },
               "exception": {
                 "type": "object",
