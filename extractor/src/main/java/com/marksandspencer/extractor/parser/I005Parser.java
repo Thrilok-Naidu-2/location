@@ -65,7 +65,7 @@ public class I005Parser {
 					location.setAddress(retrieveAddress(site));
 					location.setLocationProfile(retrieveProfile(site));
 					location.setLocationStatus(retrieveLocationStatus(site));
-					location.setCurrencyCode(retrieveCurrenyCode(site));
+					location.setCurrencyCode(retrieveCurrencyCode(site));
 					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
 					location.setFacilities(retrieveStoreFacilities(site));
 					location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
@@ -76,11 +76,11 @@ public class I005Parser {
 		return locationList;
 	}
 
-	private String retrieveCurrenyCode(SiteCdf.Site site) {
+	private String retrieveCurrencyCode(SiteCdf.Site site) {
 
 		String currencyCode = null;
 
-		if (site.getPos() != null && site.getPos().getPosCurrency() != null) {
+		if (site.getPos() != null) {
 			currencyCode = site.getPos().getPosCurrency();
 		}
 
@@ -176,11 +176,14 @@ public class I005Parser {
 	}
 
 	private String retrieveLocationDesc(final SiteCdf.Site site) {
+
+		String supplierAliasName = null;
+
 		if (site.getContacts() != null) {
-			return (String) commonUtils.requiredFieldConversion(site.getContacts().getSupplierAliasName(), "SupplierAliasName");
-		} else {
-			return (String) commonUtils.requiredFieldConversion("", "SupplierAliasName");
+			supplierAliasName = site.getContacts().getSupplierAliasName();
 		}
+
+		return (String) commonUtils.requiredFieldConversion(supplierAliasName, "SupplierAliasName");
 	}
 
 	private boolean isContactsWithTelephoneNumber(final SiteCdf.Site site) {
@@ -204,8 +207,6 @@ public class I005Parser {
 				return LocationEnums.LocationCategory.STORE;
 			} else if ("B".equalsIgnoreCase(site.getSiteCat())) {
 				return LocationEnums.LocationCategory.DISTRIBUTION_CENTER;
-			} else {
-				return LocationEnums.LocationCategory.NOT_DEFINED;
 			}
 		}
 		return LocationEnums.LocationCategory.NOT_DEFINED;
@@ -227,8 +228,6 @@ public class I005Parser {
 				return LocationEnums.LocationProfile.PARTNER_DC;
 			} else if ("Z007".equalsIgnoreCase(site.getSiteProfile())) {
 				return LocationEnums.LocationProfile.FSV_LOCATIONS;
-			} else {
-				return LocationEnums.LocationProfile.NOT_DEFINED;
 			}
 		}
 		return LocationEnums.LocationProfile.NOT_DEFINED;
