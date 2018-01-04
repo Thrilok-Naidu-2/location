@@ -32,6 +32,7 @@ jmeter {
     enableReports = true
     enableExtendedReports = true
     ignoreFailures = false
+    jmUserProperties = ["hostn=" + project.getProperty('hostn')]
     enableExtendedReports = true
 }
 
