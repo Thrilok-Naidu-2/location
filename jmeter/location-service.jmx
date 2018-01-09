@@ -132,7 +132,7 @@ if (elapsed &gt; threshold) {
     if (failureCount &gt; maxErrors) {
         SampleResult.setSuccessful(false);
         Failure = true;
-        FailureMessage = &quot;Slow resonse above the allowance, specified in %.&quot;;
+        FailureMessage = &quot;Slow response above the allowance, specified in %.&quot;;
         log.error(threadMessage + FailureMessage);
     }
 }</stringProp>
@@ -356,7 +356,7 @@ if (elapsed &gt; threshold) {
     if (failureCount &gt; maxErrors) {
         SampleResult.setSuccessful(false);
         Failure = true;
-        FailureMessage = &quot;Slow resonse above the allowance, specified in %.&quot;;
+        FailureMessage = &quot;Slow response above the allowance, specified in %.&quot;;
         log.error(threadMessage + FailureMessage);
     }
 }</stringProp>
@@ -580,7 +580,7 @@ if (elapsed &gt; threshold) {
     if (failureCount &gt; maxErrors) {
         SampleResult.setSuccessful(false);
         Failure = true;
-        FailureMessage = &quot;Slow resonse above the allowance, specified in %.&quot;;
+        FailureMessage = &quot;Slow response above the allowance, specified in %.&quot;;
         log.error(threadMessage + FailureMessage);
     }
 }</stringProp>
@@ -812,7 +812,7 @@ if (elapsed &gt; threshold) {
     if (failureCount &gt; maxErrors) {
         SampleResult.setSuccessful(false);
         Failure = true;
-        FailureMessage = &quot;Slow resonse above the allowance, specified in %.&quot;;
+        FailureMessage = &quot;Slow response above the allowance, specified in %.&quot;;
         log.error(threadMessage + FailureMessage);
     }
 }</stringProp>
@@ -1051,7 +1051,7 @@ if (elapsed &gt; threshold) {
     if (failureCount &gt; maxErrors) {
         SampleResult.setSuccessful(false);
         Failure = true;
-        FailureMessage = &quot;Slow resonse above the allowance, specified in %.&quot;;
+        FailureMessage = &quot;Slow response above the allowance, specified in %.&quot;;
         log.error(threadMessage + FailureMessage);
     }
 }</stringProp>
@@ -1290,7 +1290,7 @@ if (elapsed &gt; threshold) {
     if (failureCount &gt; maxErrors) {
         SampleResult.setSuccessful(false);
         Failure = true;
-        FailureMessage = &quot;Slow resonse above the allowance, specified in %.&quot;;
+        FailureMessage = &quot;Slow response above the allowance, specified in %.&quot;;
         log.error(threadMessage + FailureMessage);
     }
 }</stringProp>
@@ -1522,7 +1522,7 @@ if (elapsed &gt; threshold) {
     if (failureCount &gt; maxErrors) {
         SampleResult.setSuccessful(false);
         Failure = true;
-        FailureMessage = &quot;Slow resonse above the allowance, specified in %.&quot;;
+        FailureMessage = &quot;Slow response above the allowance, specified in %.&quot;;
         log.error(threadMessage + FailureMessage);
     }
 }</stringProp>
@@ -1746,7 +1746,7 @@ if (elapsed &gt; threshold) {
     if (failureCount &gt; maxErrors) {
         SampleResult.setSuccessful(false);
         Failure = true;
-        FailureMessage = &quot;Slow resonse above the allowance, specified in %.&quot;;
+        FailureMessage = &quot;Slow response above the allowance, specified in %.&quot;;
         log.error(threadMessage + FailureMessage);
     }
 }</stringProp>
