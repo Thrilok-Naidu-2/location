@@ -47,7 +47,7 @@
 						"Office2",
 						"RegionalOffice",
 						"HeadOffice",
-				"NotDefined"
+						"NotDefined"
 					],
 					"default": "Office1"
 				}
@@ -74,7 +74,7 @@
 						"Office2",
 						"RegionalOffice",
 						"HeadOffice",
-				"NotDefined"
+						"NotDefined"
 					],
 					"default": "Office1"
 				}
@@ -204,7 +204,7 @@
 						"Stock_Management_Application_ Live",
 						"Temporary_Closure",
 						"Site_Closing",
-				"NotDefined"
+						"NotDefined"
 					]
 				},
 				"blockFromDate": {
@@ -279,6 +279,13 @@
 					"type": "boolean"
 				}
 			}
+		},
+		"language": {
+			"description": "Language ISO used for Communication or Description. Mapping I0005 Site.Contacts.LangKey and using mapping table M030",
+			"type": "string",
+			"minLength": 2,
+			"maxLength": 2,
+			"default": "EN"
 		}
 	},
 	"required": [
