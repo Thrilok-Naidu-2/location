@@ -234,7 +234,7 @@
 			"maxLength": 2
 		},
 		"priceList": {
-			"description": "Defines the price list the location is associated with. Map from first I0005/Site/ArticleGroup/ItemPriceListType in xml",
+			"description": "Defines the price list the location is associated with. Map from first I0005/Site/ArticleGroup/ItemPriceListType in xml and look up  to M031 to translate ref site to price list",
 			"type": "string",
 			"maxLength": 3
 		},
