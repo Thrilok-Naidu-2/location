@@ -84,7 +84,9 @@ public class I005Parser {
 			currencyCode = site.getPos().getPosCurrency();
 		}
 
-		return (String) commonUtils.requiredShortFieldConversion(currencyCode, "PosCurrency");
+		currencyCode = (String) commonUtils.requiredShortFieldConversion(currencyCode, "PosCurrency");
+
+		return (currencyCode.length() != 3 ? "N_D" : currencyCode);
 	}
 
 	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {
@@ -154,13 +156,14 @@ public class I005Parser {
 		String blockingReason = null;
 
 		if (site.getLayout() != null && site.getLayout().getBlockingReason() != null) {
-			blockingReason = (String) commonUtils.requiredFieldConversion(
-					site.getLayout().getBlockingReason(), "BlockingReason");
+			blockingReason = site.getLayout().getBlockingReason();
 			locationStatus.setBlockFromDate(
 					DateParserUtils.formatDate(site.getLayout().getBlockFromDate()));
 			locationStatus.setBlockToDate(
 					DateParserUtils.formatDate(site.getLayout().getBlockToDate()));
 		}
+
+		blockingReason = (String) commonUtils.requiredFieldConversion(blockingReason, "BlockingReason");
 
 		locationStatus.setBlockingReason(SiteConstants.blockingReasonMap.get(blockingReason));
 
