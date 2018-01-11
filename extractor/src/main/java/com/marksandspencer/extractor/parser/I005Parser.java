@@ -263,7 +263,7 @@ public class I005Parser {
 
 		address.setAddressLine((String) commonUtils.requiredFieldConversion(addressLine, "Street"));
 		address.setCity((String) commonUtils.requiredFieldConversion(city, "City"));
-		address.setCountry((String) commonUtils.requiredFieldConversion(country, "CtryCode"));
+		address.setCountry((String) commonUtils.requiredShortFieldConversion(country, "CtryCode"));
 		address.setPostcode((String) commonUtils.requiredFieldConversion(postcode, "CompanyPostalCode"));
 
 		return address;

@@ -1,0 +1,116 @@
+package com.marksandspencer.extractor.utils;
+
+import com.marksandspencer.extractor.domain.kafka.SiteCdf;
+import com.marksandspencer.extractor.domain.persistence.LocationEnums;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class I005MessageCreatorHelper {
+
+    public static final String LAST_UPDATED_TIMESTAMP = "2017-02-17T14:24:13";
+
+    public static SiteCdf buildMockedSiteCdfFacilityTest() {
+        final SiteCdf siteCdf = new SiteCdf();
+        final List<SiteCdf.Site> siteList = new ArrayList<>();
+        final SiteCdf.Header header = buildMockedHeader();
+        siteCdf.setHeader(header);
+
+        final SiteCdf.Payload payload = new SiteCdf.Payload();
+
+        siteList.add(buildMockedSiteFacilityTest());
+
+        payload.setSite(siteList);
+        siteCdf.setPayload(payload);
+        return siteCdf;
+    }
+
+
+    public static SiteCdf buildMockedSiteCdf() {
+        final SiteCdf siteCdf = new SiteCdf();
+        final List<SiteCdf.Site> siteList = new ArrayList<>();
+        final SiteCdf.Header header = buildMockedHeader();
+        siteCdf.setHeader(header);
+
+        final SiteCdf.Payload payload = new SiteCdf.Payload();
+
+        siteList.add(buildMockedSite());
+
+        payload.setSite(siteList);
+        siteCdf.setPayload(payload);
+        return siteCdf;
+    }
+
+    public static SiteCdf.Header buildMockedHeader() {
+        final SiteCdf.Header header = new SiteCdf.Header();
+        header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+        return header;
+    }
+
+    public static SiteCdf.Site buildMockedSiteFacilityTest() {
+        final SiteCdf.Site site = new SiteCdf.Site();
+        site.setIntlLocNo1("1234567");
+        site.setIntLocNo2("01234");
+        site.setIntLocNoInd("9");
+
+        final SiteCdf.Site.Contacts contacts = new SiteCdf.Site.Contacts();
+        contacts.setSupplierName("SUPPLIER");
+        contacts.setSupplierAliasName("SUPPLIER LONG DESC");
+        final SiteCdf.Site.Layout layout = new SiteCdf.Site.Layout();
+        layout.setBlockingReason("02");
+        final SiteCdf.Site.Pos pos = new SiteCdf.Site.Pos();
+        pos.setPosCurrency("EUR");
+
+        final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
+        customer.setRole(LocationEnums.LegacyValues.LEGACY_ROLE.toString());
+        customer.setDeptNo("ZF08");
+        customer.setLastName("042");
+        final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
+        customers.add(customer);
+
+        final SiteCdf.Site.ArticleGroup articleGroup = new SiteCdf.Site.ArticleGroup();
+        final SiteCdf.Site.ArticleGroup articleGroup2 = new SiteCdf.Site.ArticleGroup();
+        articleGroup.setDeptNo("ZF08");
+        articleGroup2.setDeptNo("ZF05");
+        final List<SiteCdf.Site.ArticleGroup> articleGroupList = new ArrayList<>(2);
+        articleGroupList.add(articleGroup);
+        articleGroupList.add(articleGroup2);
+
+        site.setArticleGroupList(articleGroupList);
+        site.setContacts(contacts);
+        site.setLayout(layout);
+        site.setPos(pos);
+        site.setCustomer(customers);
+
+        return site;
+    }
+
+    public static SiteCdf.Site buildMockedSite() {
+        final SiteCdf.Site site = new SiteCdf.Site();
+        site.setIntlLocNo1("1234567");
+        site.setIntLocNo2("01234");
+        site.setIntLocNoInd("9");
+
+        final SiteCdf.Site.Contacts contacts = new SiteCdf.Site.Contacts();
+        contacts.setSupplierName("SUPPLIER");
+        contacts.setSupplierAliasName("SUPPLIER LONG DESC");
+        final SiteCdf.Site.Layout layout = new SiteCdf.Site.Layout();
+        layout.setBlockingReason("02");
+        final SiteCdf.Site.Pos pos = new SiteCdf.Site.Pos();
+        pos.setPosCurrency("EUR");
+
+        final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
+        customer.setRole(LocationEnums.LegacyValues.LEGACY_ROLE.toString());
+        customer.setDeptNo(LocationEnums.LegacyValues.LEGACY_DEPT_NO.toString());
+        customer.setLastName("042");
+        final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
+        customers.add(customer);
+
+        site.setContacts(contacts);
+        site.setLayout(layout);
+        site.setPos(pos);
+        site.setCustomer(customers);
+
+        return site;
+    }
+}

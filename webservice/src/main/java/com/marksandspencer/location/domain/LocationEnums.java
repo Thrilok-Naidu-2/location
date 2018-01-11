@@ -1,13 +1,14 @@
 package com.marksandspencer.location.domain;
 
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.utils.logging.LoggingConstants;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class LocationEnums {
 
-    public static final String NOT_DEFINED = "NotDefined";
+    public static final String NOT_DEFINED = LoggingConstants.STRING_NOT_DEFINED;
 
     public enum LocationCategory {
 
