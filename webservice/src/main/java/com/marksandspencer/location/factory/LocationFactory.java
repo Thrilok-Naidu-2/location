@@ -3,6 +3,7 @@ package com.marksandspencer.location.factory;
 
 import com.marksandspencer.location.domain.Address;
 import com.marksandspencer.location.domain.Location;
+import com.marksandspencer.location.domain.LocationEnums;
 import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.LocationStatus;
 import com.marksandspencer.location.domain.Telephone;
@@ -71,7 +72,7 @@ public class LocationFactory {
         location.setLocationId(DEFAULT_LOCATION_ID);
         location.setSapSiteCode("0123");
         location.setLocationName("Donnington");
-        location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
+        location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
 
         final Telephone telephone = new Telephone();
         telephone.setPhoneNumber("01304234234");
@@ -84,7 +85,7 @@ public class LocationFactory {
 //                DateParserUtils.formatDate("19990312000000"));
         location.setCurrencyCode("GBP");
         location.setLocationDescription("Manchester");
-        location.setLocationProfile(Location.LocationProfile.DO_NOT_USE);
+        location.setLocationProfile(LocationEnums.LocationProfile.DO_NOT_USE);
         final Address address = new Address();
         address.setAddressLine("12 Road Street");
         address.setPostcode("M2 3FG");
@@ -92,7 +93,7 @@ public class LocationFactory {
         address.setCity("Manchester");
         location.setAddress(address);
         final LocationStatus locationStatus = new LocationStatus();
-        locationStatus.setBlockingReason("Temporary Closure");
+        locationStatus.setBlockingReason("TemporaryClosure");
 //        locationStatus.setBlockToDate(
 //                DateParserUtils.formatDate("19990312000000"));
 //        locationStatus.setBlockFromDate(
@@ -109,7 +110,7 @@ public class LocationFactory {
         final Location service = new Location();
         service.setLocationId(DEFAULT_LOCATION_ID);
         service.setLocationName("Donnington");
-        service.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
+        service.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
         service.setLocationStatus(new LocationStatus());
         service.setLocationDescription(LONDON);
         return service;
@@ -129,7 +130,7 @@ public class LocationFactory {
 		}
         location.setLocationName(locationForm.getName());
         location.setLocationDescription(locationForm.getDescription());
-		location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
+		location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
 		location.setCurrencyCode("EUR");
 		location.setLocationStatus(new LocationStatus());
 		return location;
@@ -151,7 +152,7 @@ public class LocationFactory {
         telephone.setPhoneNumber("01304234234");
         telephone.setPhoneType("Office1");
         final LocationStatus locationStatus = new LocationStatus();
-        locationStatus.setBlockingReason("Site Closing");
+        locationStatus.setBlockingReason("SiteClosing");
 
         final Location location = new Location();
         location.setLocationName("Oxford Street");
@@ -161,8 +162,8 @@ public class LocationFactory {
         location.setLocationStatus(locationStatus);
         location.setAddress(address);
         location.setTelephone(telephone);
-        location.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
-        location.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
+        location.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
+        location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
         location.setLegacyShortDesc("137");
         location.setSapSiteCode("1371");
         locations.add(location);
@@ -171,12 +172,12 @@ public class LocationFactory {
         location_1.setLocationName("Brent Cross");
         location_1.setLocationId("0000017281945");
         location_1.setLocationDescription(LONDON);
-        location_1.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
+        location_1.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
         location_1.setCurrencyCode("GBP");
         location_1.setLocationStatus(locationStatus);
         location_1.setAddress(address);
         location_1.setTelephone(telephone);
-        location_1.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
+        location_1.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
         location_1.setLegacyShortDesc("917");
         location_1.setSapSiteCode("1379");
         locations.add(location_1);
@@ -185,12 +186,12 @@ public class LocationFactory {
         location_2.setLocationName("Marble Arch");
         location_2.setLocationId("0000000198099");
         location_2.setLocationDescription(LONDON);
-        location_2.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
+        location_2.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
         location_2.setCurrencyCode("INR");
         location_2.setLocationStatus(locationStatus);
         location_2.setAddress(address);
         location_2.setTelephone(telephone);
-        location_2.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
+        location_2.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
         location_2.setLegacyShortDesc("097");
         location_2.setSapSiteCode("0974");
         locations.add(location_2);
@@ -199,12 +200,12 @@ public class LocationFactory {
         location_3.setLocationName("Donnington");
         location_3.setLocationId("0198099998900");
         location_3.setLocationDescription(LONDON);
-        location_3.setLocationCategory(Location.LocationCategory.DISTRIBUTION_CENTER);
+        location_3.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
         location_3.setCurrencyCode("USD");
         location_3.setLocationStatus(locationStatus);
         location_3.setAddress(address);
         location.setTelephone(telephone);
-        location_3.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
+        location_3.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
         location_3.setLegacyShortDesc("822");
         location_3.setSapSiteCode("1178");
         locations.add(location_3);

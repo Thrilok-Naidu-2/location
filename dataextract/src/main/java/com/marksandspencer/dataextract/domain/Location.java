@@ -1,10 +1,9 @@
 package com.marksandspencer.dataextract.domain;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -13,8 +12,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.Map;
+
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
@@ -95,10 +93,10 @@ public class Location {
     private Address address;
 
     @JsonProperty
-    private Location.LocationProfile locationProfile;
+    private LocationEnums.LocationProfile locationProfile;
 
     @JsonProperty
-    private Location.LocationCategory locationCategory;
+    private LocationEnums.LocationCategory locationCategory;
 
     @JsonProperty
     private String legacyShortDesc;
@@ -200,11 +198,11 @@ public class Location {
         this.locationDescription = locationDescription;
     }
 
-    public LocationCategory getLocationCategory() {
+    public LocationEnums.LocationCategory getLocationCategory() {
         return locationCategory;
     }
 
-    public void setLocationCategory(final LocationCategory locationCategory) {
+    public void setLocationCategory(final LocationEnums.LocationCategory locationCategory) {
         this.locationCategory = locationCategory;
     }
 
@@ -240,11 +238,11 @@ public class Location {
         this.address = address;
     }
 
-    public LocationProfile getLocationProfile() {
+    public LocationEnums.LocationProfile getLocationProfile() {
         return locationProfile;
     }
 
-    public void setLocationProfile(final LocationProfile locationProfile) {
+    public void setLocationProfile(final LocationEnums.LocationProfile locationProfile) {
         this.locationProfile = locationProfile;
     }
 
@@ -382,139 +380,13 @@ public class Location {
                 + '}';
     }
 
-    public enum LocationCategory {
-
-        STORE("Store"),
-        DISTRIBUTION_CENTER("Distribution_Center");
-
-        private final String value;
-        private static final Map<String, Location.LocationCategory> CONSTANTS = new HashMap<String, Location.LocationCategory>();
-
-        static {
-            for (Location.LocationCategory c: values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
-
-        private LocationCategory(final String value) {
-            this.value = value;
-        }
-
-        @Override
-        public String toString() {
-            return this.value;
-        }
-
-        @JsonValue
-        public String value() {
-            return this.value;
-        }
-
-        @JsonCreator
-        public static Location.LocationCategory fromValue(final String value) {
-            final Location.LocationCategory constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
-        }
-
-    }
-
-    public enum LocationProfile {
-
-        M_S_STORES("M_S_Stores"),
-        M_S_DISTRIBUTION_CENTRES("M_S_Distribution_Centres"),
-        PARTNER_STORES("Partner_Stores"),
-        DUMMY_STORES_M_S("Dummy_Stores_M_S"),
-        DO_NOT_USE("Do_Not_Use"),
-        PARTNER_DC("Partner_DC"),
-        FSV_LOCATIONS("FSV_Locations");
-
-        private static final Map<String, LocationProfile> CONSTANTS = new HashMap<String, LocationProfile>();
-
-        private final String value;
-
-
-        static {
-            for (Location.LocationProfile c: values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
-
-        private LocationProfile(final String value) {
-            this.value = value;
-        }
-
-        @Override
-        public String toString() {
-            return this.value;
-        }
-
-        @JsonValue
-        public String value() {
-            return this.value;
-        }
-
-        @JsonCreator
-        public static Location.LocationProfile fromValue(final String value) {
-            final Location.LocationProfile constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
-        }
-
-    }
-
-    public enum ContactLocationType {
-        OFFICE_PHONE_1("Office1"),
-        OFFICE_PHONE_2("Office2"),
-        REGIONAL_OFFICE("RegionalOffice"),
-        HEAD_OFFICE("HeadOffice");
-
-        private static final Map<String, ContactLocationType> CONSTANTS = new HashMap<String, ContactLocationType>();
-
-        private final String value;
-
-        static {
-            for (ContactLocationType c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
-
-        private ContactLocationType(final String value) {
-            this.value = value;
-        }
-
-        @Override
-        public String toString() {
-            return this.value;
-        }
-
-        public String value() {
-            return this.value;
-        }
-
-        public static ContactLocationType fromValue(final String value) {
-            final ContactLocationType constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
-        }
-    }
-
     public static class Email {
 
         @JsonProperty
         private String emailAddress;
 
         @JsonProperty
-        private ContactLocationType emailType;
+        private LocationEnums.ContactLocationType emailType;
 
         public String getEmailAddress() {
             return emailAddress;
@@ -524,11 +396,11 @@ public class Location {
             this.emailAddress = emailAddress;
         }
 
-        public ContactLocationType getEmailType() {
+        public LocationEnums.ContactLocationType getEmailType() {
             return emailType;
         }
 
-        public void setEmailType(final ContactLocationType emailType) {
+        public void setEmailType(final LocationEnums.ContactLocationType emailType) {
             this.emailType = emailType;
         }
 
