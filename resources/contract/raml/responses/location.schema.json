@@ -143,7 +143,7 @@
     "currencyCode": {
       "description": "ISO currency definition 3 digits. Mapping I005/Site/POS/POSCurrency",
       "type": "string",
-      "minLength": 3,
+      "minLength": 2,
       "maxLength": 3
     },
     "longitude": {

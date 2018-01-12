@@ -7,7 +7,7 @@ import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import com.marksandspencer.extractor.parser.I005Parser;
-import com.marksandspencer.extractor.utils.I005MessageCreatorHelper;
+import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
@@ -26,7 +26,7 @@ public class I005ValidateParserTest {
 
     @Test
     public void testValidatedLocation() throws IOException, ProcessingException {
-        final SiteCdf siteCdf = I005MessageCreatorHelper.buildMockedSiteCdf();
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
         final List<Location> resultLocationList = i005Parser.parse(siteCdf);
         assertTrue(validationJsonUtils.getJsonValidationReport(resultLocationList.get(0)).isSuccess());
     }
@@ -46,7 +46,7 @@ public class I005ValidateParserTest {
      */
     @Test
     public void testValidLocationMissingRequiredAttrs() throws IOException, ProcessingException {
-        final SiteCdf siteCdf = I005MessageCreatorHelper.buildMockedSiteCdf();
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).getContacts().setSupplierName(null);
         siteCdf.getPayload().getSite().get(0).getContacts().setPostalAddress(null);
         siteCdf.getPayload().getSite().get(0).getContacts().setCompanyPostalCode(null);
@@ -66,7 +66,7 @@ public class I005ValidateParserTest {
         assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultLocationList.get(0).getAddress().getPostcode());
         assertEquals(LocationEnums.LocationProfile.NOT_DEFINED, resultLocationList.get(0).getLocationProfile());
         assertEquals(LocationEnums.LocationCategory.NOT_DEFINED, resultLocationList.get(0).getLocationCategory());
-        assertEquals("N_D", resultLocationList.get(0).getCurrencyCode());
+        assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultLocationList.get(0).getCurrencyCode());
         assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultLocationList.get(0).getLocationStatus().getBlockingReason());
         assertTrue(validationJsonUtils.getJsonValidationReport(resultLocationList.get(0)).isSuccess());
     }
@@ -82,7 +82,7 @@ public class I005ValidateParserTest {
     @Test
     public void testValidatedTelephone() throws IOException, ProcessingException {
         String telephone = "013930494009";
-        final SiteCdf siteCdf = I005MessageCreatorHelper.buildMockedSiteCdf();
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).getContacts().setTelephoneNo(telephone);
         final List<Location> resultLocationList = i005Parser.parse(siteCdf);
 
@@ -104,7 +104,7 @@ public class I005ValidateParserTest {
     @Test
     public void testValidatedEmail() throws IOException, ProcessingException {
         String email = "leke@mns.com";
-        final SiteCdf siteCdf = I005MessageCreatorHelper.buildMockedSiteCdf();
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).getContacts().setEmailId(email);
         final List<Location> resultLocationList = i005Parser.parse(siteCdf);
 

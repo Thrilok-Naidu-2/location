@@ -84,9 +84,7 @@ public class I005Parser {
 			currencyCode = site.getPos().getPosCurrency();
 		}
 
-		currencyCode = (String) commonUtils.requiredShortFieldConversion(currencyCode, "PosCurrency");
-
-		return (currencyCode.length() != 3 ? "N_D" : currencyCode);
+		return (String) commonUtils.requiredShortFieldConversion(currencyCode, "PosCurrency");
 	}
 
 	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {

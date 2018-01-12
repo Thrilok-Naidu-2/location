@@ -1,14 +1,18 @@
 #%RAML 1.0
-title: location-service
+title: location-service and location-dataextract-service
 version: v1
-baseUri: http://api.marksandspencer.com/api/locations/{apiversion}
+baseUri: http://{host}/api/locations/v{apiversion}
 #baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/location/{apiversion}
 description: This is the parent resource for all enterprise services on the location
 baseUriParameters:
- apiversion:
-   displayName: ApiVersion
-   type: string
-   enum: [ "1" ]
+  host:
+    displayName: URI for the service
+    type: string
+    enum: [ "location-service.dev.platform.mnscorp.net", "location-service-stage.dev.platform.mnscorp.net", "location-service.prod.services.mnscorp.net" ]
+  apiversion:
+    displayName: ApiVersion
+    type: string
+    enum: [ "1" ]
 mediaType: application/json
 securitySchemes:
   basic:
@@ -20,7 +24,7 @@ schemas:
   common-error-response-json: !include common/common-error-response.schema.json
 documentation:
   - title: Home
-    content: This is the **location service Frontend RESTful web service API**.
+    content: This is the **location service Frontend RESTful web service API**. And the **location service data extractor RESTful web service API**.
 resourceTypes: 
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
@@ -203,3 +207,44 @@ traits: !include common/common-traits.yaml
           application/json:
             schema: !include responses/get-location-times-200.schema.json
             example: !include responses/get-location-times-200.example.json
+/dataextract:
+  displayName: Extract_all_locations
+  description: Extracting all locations
+  type: general-types
+  get:
+    displayName: GET_all_locations_extract
+    description: Getting the all locations extract
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      201:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
+      202:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-ongoing-response.schema.json
+            example: !include responses/get-dataextract-ongoing-response.example.json
+
+/times/dataextract:
+  displayName: Extract_all_location_times
+  description: Extracting all location times
+  type: general-types
+  get:
+    displayName: GET_all_location_times_extract
+    description: Getting the all location times extract
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      201:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
+      202:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-ongoing-response.schema.json
+            example: !include responses/get-dataextract-ongoing-response.example.json

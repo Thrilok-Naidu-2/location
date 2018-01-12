@@ -57,9 +57,9 @@ public abstract class BaseExtractAcceptanceTests {
 
     protected static final String EXPIRY_TIME_FIELD = "expires";
 
-    protected static final String ONGOING_RESPONSE_SCHEMA_JSON = "contract/raml/responses/de-get-dataextract-ongoing-response.schema.json";
+    protected static final String ONGOING_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-ongoing-response.schema.json";
 
-    protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/de-get-dataextract-completed-response.schema.json";
+    protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 
     @LocalServerPort
     protected int port;
