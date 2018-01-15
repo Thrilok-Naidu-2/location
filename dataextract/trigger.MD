@@ -8,6 +8,6 @@
 - trigger to run cleanly through pipeline       
 - wrong units for memory 
 - deployment trigger    
-- trigger to try test reports
+- trigger to try test reports  
 - trigger for dev cluster v3 
-- a dummy trigger for git-repo
+- a dummy trigger for git-repo 

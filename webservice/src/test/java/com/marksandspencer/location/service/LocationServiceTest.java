@@ -1,6 +1,7 @@
 package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.Location;
+import com.marksandspencer.location.domain.LocationEnums;
 import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.factory.LocationFactory;
@@ -62,7 +63,7 @@ public class LocationServiceTest {
 		assertNotNull(location);
         assertThat(location.getLocationId(), is(LOCATION_ID));
         assertThat(location.getLocationName(), is(NAME));
-        assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
+        assertThat(location.getLocationCategory(), is(LocationEnums.LocationCategory.DISTRIBUTION_CENTER));
     }
 
     @Test
@@ -76,7 +77,7 @@ public class LocationServiceTest {
 		assertNotNull(location);
 		assertThat(location.getLocationId(), is(LOCATION_ID));
 		assertThat(location.getLocationName(), is(NAME));
-		assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
+		assertThat(location.getLocationCategory(), is(LocationEnums.LocationCategory.DISTRIBUTION_CENTER));
 	}
 
 	@Test
@@ -160,7 +161,7 @@ public class LocationServiceTest {
 		assertNotNull(location);
 		assertThat(location.getLocationId(), is(LOCATION_ID));
 		assertThat(location.getLocationName(), is(NAME));
-		assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
+		assertThat(location.getLocationCategory(), is(LocationEnums.LocationCategory.DISTRIBUTION_CENTER));
 	}
 
 	@Test

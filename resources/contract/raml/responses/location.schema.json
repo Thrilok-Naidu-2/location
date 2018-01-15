@@ -46,7 +46,8 @@
             "Office1",
             "Office2",
             "RegionalOffice",
-            "HeadOffice"
+            "HeadOffice",
+            "NotDefined"
           ],
           "default": "Office1"
         }
@@ -72,7 +73,8 @@
             "Office1",
             "Office2",
             "RegionalOffice",
-            "HeadOffice"
+            "HeadOffice",
+            "NotDefined"
           ],
           "default": "Office1"
         }
@@ -119,13 +121,14 @@
       "description": "Defines whether the location is Franchise or MnS. Mapping of I005/Site/SiteProfile and mapping to enum types",
       "type": "string",
       "enum": [
-        "M_S_Stores",
-        "M_S_Distribution_Centres",
-        "Partner_Stores",
-        "Dummy_Stores_M_S",
-        "Do_Not_Use",
-        "Partner_DC",
-        "FSV_Locations"
+        "MSStores",
+        "MSDistributionCentres",
+        "PartnerStores",
+        "DummyStoresMS",
+        "DoNotUse",
+        "PartnerDC",
+        "FSVLocations",
+        "NotDefined"
       ]
     },
     "locationCategory": {
@@ -133,13 +136,14 @@
       "type": "string",
       "enum": [
         "Store",
-        "Distribution_Center"
+        "DistributionCenter",
+        "NotDefined"
       ]
     },
     "currencyCode": {
       "description": "ISO currency definition 3 digits. Mapping I005/Site/POS/POSCurrency",
       "type": "string",
-      "minLength": 3,
+      "minLength": 2,
       "maxLength": 3
     },
     "longitude": {
@@ -172,11 +176,12 @@
           "description": "Mapping I005/Site/Layout/BlockingReason map to enum list",
           "type": "string",
           "enum": [
-            "Creation in Progress",
-            "Open for Delivery",
-            "Stock Management Application Live",
-            "Temporary Closure",
-            "Site Closing"
+            "CreationInProgress",
+            "OpenForDelivery",
+            "StockManagementApplicationLive",
+            "TemporaryClosure",
+            "SiteClosing",
+            "NotDefined"
           ]
         },
         "blockFromDate": {

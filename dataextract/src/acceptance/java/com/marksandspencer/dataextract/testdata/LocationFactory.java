@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.testdata;
 
 import com.marksandspencer.dataextract.domain.Address;
 import com.marksandspencer.dataextract.domain.Location;
+import com.marksandspencer.dataextract.domain.LocationEnums;
 import com.marksandspencer.dataextract.domain.LocationStatus;
 import com.marksandspencer.dataextract.domain.Telephone;
 
@@ -29,8 +30,8 @@ public class LocationFactory {
         location.setLocationName(LOCATION_NAME);
         location.setSapSiteCode(SAP_SITE_CODE);
         location.setLocationDescription(LOCATION_DESCRIPTION);
-        location.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
-        location.setLocationCategory(Location.LocationCategory.STORE);
+        location.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
+        location.setLocationCategory(LocationEnums.LocationCategory.STORE);
         location.setCurrencyCode("GBP");
         location.setLocationOpeningDate(LocalDate.of(1999, 11, 7));
         location.setLocationClosingDate(LocalDate.of(2018, 1, 2));
@@ -43,7 +44,7 @@ public class LocationFactory {
         location.setAddress(address);
 
         LocationStatus locationStatus = new LocationStatus();
-        locationStatus.setBlockingReason("Creation in Progress");
+        locationStatus.setBlockingReason("CreationInProgress");
         locationStatus.setBlockFromDate(LocalDate.now());
         locationStatus.setBlockToDate(LocalDate.now());
         location.setLocationStatus(locationStatus);
