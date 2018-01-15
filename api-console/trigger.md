@@ -6,3 +6,4 @@
 * Changed format of options
 * Trigger after npm fix
 * Trigger for production cfg change
+* Triggering a new build
