@@ -145,9 +145,9 @@
 			]
 		},
 		"currency": {
-			"description": "ISO currency definition 3 digits. Mapping I005/Site/POS/POSCurrency",
+			"description": "ISO currency definition 3 digits. Mapping I005/Site/POS/POSCurrency. Allowing 2 digits for 'ND' where the entry has not been defined.",
 			"type": "string",
-			"minLength": 3,
+			"minLength": 2,
 			"maxLength": 3
 		},
 		"longitude": {
@@ -168,6 +168,11 @@
 			"description": "ID of Location manager to reference against employee data. Future not provided today",
 			"type": "string",
 			"maxLength": 40
+		},
+		"operatorID": {
+			"description": "This is the operator of the site. Not well maintained in SAP ECC, and therefore optional. In the Customer segment Customer/Partner/PartnerFuncCode = 'ZO', take the value Customer/Partner/PartnerNo which is a single Character. Use the single Char and M029, to find the operatorID e.g. G = N0100007 ",
+			"type": "string",
+			"maxLength": 13
 		},
 		"openingDate": {
 			"description": "When the location is operational. Mapping of I005/Site/OpeningDate",
