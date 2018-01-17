@@ -75,6 +75,8 @@ public class I005ValidateParserTest {
         assertEquals(LocationEnums.LocationCategory.NOT_DEFINED, resultLocationList.get(0).getLocationCategory());
         assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultLocationList.get(0).getCurrencyCode());
         assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultLocationList.get(0).getLocationStatus().getBlockingReason());
+        assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultLocationList.get(0).getDistributionChannel());
+        assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultLocationList.get(0).getSalesOrg());
         assertTrue(validationJsonUtils.getJsonValidationReport(resultLocationList.get(0)).isSuccess());
     }
 
