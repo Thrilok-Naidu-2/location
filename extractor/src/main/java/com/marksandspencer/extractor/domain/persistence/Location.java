@@ -56,6 +56,12 @@ public class Location {
 
     private Facilities facilities;
 
+    private String salesOrg;
+
+    private String distributionChannel;
+
+    private String priceList;
+
     public String getLocationId() {
         return locationId;
     }
@@ -232,6 +238,30 @@ public class Location {
         this.facilities = facilities;
     }
 
+    public String getSalesOrg() {
+        return salesOrg;
+    }
+
+    public void setSalesOrg(String salesOrg) {
+        this.salesOrg = salesOrg;
+    }
+
+    public String getDistributionChannel() {
+        return distributionChannel;
+    }
+
+    public void setDistributionChannel(String distributionChannel) {
+        this.distributionChannel = distributionChannel;
+    }
+
+    public String getPriceList() {
+        return priceList;
+    }
+
+    public void setPriceList(String priceList) {
+        this.priceList = priceList;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this)
@@ -254,6 +284,9 @@ public class Location {
                 .append("locationProfile", locationProfile)
                 .append("locationCategory", locationCategory)
                 .append("lastUpdatedTimestamp", lastUpdatedTimestamp)
+                .append("salesOrg", salesOrg)
+                .append("distributionChannel", distributionChannel)
+                .append("priceList", priceList)
                 .toString();
     }
 

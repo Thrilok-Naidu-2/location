@@ -11,6 +11,7 @@ import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.location.DateParserUtils;
+import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -30,11 +31,14 @@ public class I005Parser {
 
 	private final CommonUtils commonUtils;
 
+	private final M031Service m031Service;
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
-	public I005Parser(CommonUtils commonUtils) {
+	public I005Parser(CommonUtils commonUtils, M031Service m031Service) {
 		this.commonUtils = commonUtils;
+		this.m031Service = m031Service;
 	}
 
 	public List<Location> parse(final SiteCdf siteCdf) {
@@ -69,11 +73,33 @@ public class I005Parser {
 					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
 					location.setFacilities(retrieveStoreFacilities(site));
 					location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
+					location.setSalesOrg(site.getSalesOrg());
+					location.setDistributionChannel(site.getDistrChannel());
+					location.setPriceList(retrievePriceList(site));
 					locationList.add(location);
 				}
 			}
 		}
 		return locationList;
+	}
+
+	private String retrievePriceList(SiteCdf.Site site) {
+		String priceList = null;
+
+		if (site.getArticleGroupList() != null && site.getArticleGroupList().get(0) != null) {
+			String priceListType = site.getArticleGroupList().get(0).getItemPriceListType();
+
+			if (priceListType != null && !priceListType.equalsIgnoreCase("Z200")) {
+				try {
+					priceList = m031Service.getPriceListFromSiteRef(priceListType);
+				} catch (Exception exception) {
+					throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
+				}
+			}
+
+		}
+
+		return priceList;
 	}
 
 	private String retrieveCurrencyCode(SiteCdf.Site site) {
