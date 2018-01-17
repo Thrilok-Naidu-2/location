@@ -125,13 +125,13 @@
 			"description": "Defines whether the location is Franchise or MnS. Mapping of I005/Site/SiteProfile and mapping to enum types",
 			"type": "string",
 			"enum": [
-				"M_S_Stores",
-				"M_S_Distribution_Centres",
-				"Partner_Stores",
-				"Dummy_Stores_M_S",
-				"Do_Not_Use",
-				"Partner_DC",
-				"FSV_Locations",
+				"MSStores",
+				"MSDistributionCentres",
+				"PartnerStores",
+				"DummyStoresMS",
+				"DoNotUse",
+				"PartnerDC",
+				"FSVLocations",
 				"NotDefined"
 			]
 		},
@@ -140,7 +140,7 @@
 			"type": "string",
 			"enum": [
 				"Store",
-				"Distribution_Center",
+				"DistributionCenter",
 				"NotDefined"
 			]
 		},
@@ -204,11 +204,11 @@
 					"description": "Mapping I005/Site/Layout/BlockingReason map to enum list",
 					"type": "string",
 					"enum": [
-						"Creation_in_Progress",
-						"Open_for_Delivery",
-						"Stock_Management_Application_ Live",
-						"Temporary_Closure",
-						"Site_Closing",
+						"CreationInProgress",
+						"OpenForDelivery",
+						"StockManagementApplicationLive",
+						"TemporaryClosure",
+						"SiteClosing",
 						"NotDefined"
 					]
 				},
