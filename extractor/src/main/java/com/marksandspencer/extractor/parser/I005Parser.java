@@ -73,7 +73,7 @@ public class I005Parser {
 					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
 					location.setFacilities(retrieveStoreFacilities(site));
 					location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
-					location.setSalesOrg(commonUtils.requiredShortFieldConversion(site.getSalesOrg(), "SalesOrg"));
+					location.setSalesOrganisation(commonUtils.requiredShortFieldConversion(site.getSalesOrg(), "SalesOrg"));
 					location.setDistributionChannel(commonUtils.requiredShortFieldConversion(site.getDistrChannel(), "DistrChannel"));
 					location.setPriceList(retrievePriceList(site));
 					locationList.add(location);

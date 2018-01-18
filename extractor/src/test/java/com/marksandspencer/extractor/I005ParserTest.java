@@ -218,7 +218,7 @@ public class I005ParserTest {
         when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn("05");
 
         List<Location> locationList = parser.parse(siteCdf);
-        assertEquals("SalesOrg did not match" , "1000" , locationList.get(0).getSalesOrg());
+        assertEquals("SalesOrg did not match" , "1000" , locationList.get(0).getSalesOrganisation());
         assertEquals("DistributionChannel did not match" , "01" , locationList.get(0).getDistributionChannel());
         assertEquals("PriceList did not match" , "05" , locationList.get(0).getPriceList());
     }

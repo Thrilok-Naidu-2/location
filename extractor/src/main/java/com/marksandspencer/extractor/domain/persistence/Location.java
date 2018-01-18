@@ -56,7 +56,7 @@ public class Location {
 
     private Facilities facilities;
 
-    private String salesOrg;
+    private String salesOrganisation;
 
     private String distributionChannel;
 
@@ -238,12 +238,12 @@ public class Location {
         this.facilities = facilities;
     }
 
-    public String getSalesOrg() {
-        return salesOrg;
+    public String getSalesOrganisation() {
+        return salesOrganisation;
     }
 
-    public void setSalesOrg(String salesOrg) {
-        this.salesOrg = salesOrg;
+    public void setSalesOrganisation(String salesOrganisation) {
+        this.salesOrganisation = salesOrganisation;
     }
 
     public String getDistributionChannel() {
@@ -284,7 +284,7 @@ public class Location {
                 .append("locationProfile", locationProfile)
                 .append("locationCategory", locationCategory)
                 .append("lastUpdatedTimestamp", lastUpdatedTimestamp)
-                .append("salesOrg", salesOrg)
+                .append("salesOrganisation", salesOrganisation)
                 .append("distributionChannel", distributionChannel)
                 .append("priceList", priceList)
                 .toString();
