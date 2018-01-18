@@ -35,7 +35,10 @@ import java.time.LocalDate;
         "timeZoneOffset",
         "locationStatus",
         "legacyShortDesc",
-        "facilities"
+        "facilities",
+        "salesOrganisation",
+        "distributionChannel",
+        "priceList"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Location {
@@ -103,6 +106,15 @@ public class Location {
 
     @JsonProperty
     private Facilities facilities;
+
+    @JsonProperty
+    private String salesOrganisation;
+
+    @JsonProperty
+    private String distributionChannel;
+
+    @JsonProperty
+    private String priceList;
 
     public String getLocationId() {
         return locationId;
@@ -262,6 +274,30 @@ public class Location {
         this.facilities = facilities;
     }
 
+    public String getSalesOrganisation() {
+        return salesOrganisation;
+    }
+
+    public void setSalesOrganisation(String salesOrganisation) {
+        this.salesOrganisation = salesOrganisation;
+    }
+
+    public String getDistributionChannel() {
+        return distributionChannel;
+    }
+
+    public void setDistributionChannel(String distributionChannel) {
+        this.distributionChannel = distributionChannel;
+    }
+
+    public String getPriceList() {
+        return priceList;
+    }
+
+    public void setPriceList(String priceList) {
+        this.priceList = priceList;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -291,6 +327,9 @@ public class Location {
                 .append(locationProfile, location.locationProfile)
                 .append(legacyShortDesc, location.legacyShortDesc)
                 .append(facilities, location.facilities)
+                .append(salesOrganisation, location.salesOrganisation)
+                .append(distributionChannel, location.distributionChannel)
+                .append(priceList, location.priceList)
                 .isEquals();
     }
 
@@ -316,6 +355,9 @@ public class Location {
                 .append(locationProfile)
                 .append(legacyShortDesc)
                 .append(facilities)
+                .append(salesOrganisation)
+                .append(distributionChannel)
+                .append(priceList)
                 .toHashCode();
     }
 
@@ -377,6 +419,14 @@ public class Location {
                 + '\''
                 + ", facilities="
                 + facilities
+                + '\''
+                + ", salesOrganisation="
+                + salesOrganisation
+                + ", distributionChannel="
+                + distributionChannel
+                + '\''
+                + ", priceList="
+                + priceList
                 + '}';
     }
 
