@@ -168,6 +168,21 @@
       "description": "Closing Date. Mapping of I005/Site/ClosingDate",
       "type": "string"
     },
+    "salesOrganisation": {
+      "description": "Defines the company code that the site is assigned to for accounting. Map from I0005/Site/SalesOrg",
+      "type": "string",
+      "maxLength": 4
+    },
+    "distributionChannel": {
+      "description": "Defines the channel within the company. We use 01 for mainchain, 02 for wholesale, 03 for ecom/direct, 04 internal distr, 05 outlet.  Map from I0005/Site/DistrChannel",
+      "type": "string",
+      "maxLength": 2
+    },
+    "priceList": {
+      "description": "Defines the price list the location is associated with. Map from first I0005/Site/ArticleGroup/ItemPriceListType in xml",
+      "type": "string",
+      "maxLength": 3
+    },
     "locationStatus": {
       "description": "The status of the site (BlockingReason in SAP)",
       "type": "object",
@@ -244,6 +259,8 @@
     "locationProfile",
     "locationCategory",
     "currencyCode",
-    "locationStatus"
+    "locationStatus",
+    "salesOrganisation",
+    "distributionChannel"
   ]
 }
