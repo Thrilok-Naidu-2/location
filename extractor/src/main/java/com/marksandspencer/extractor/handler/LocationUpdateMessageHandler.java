@@ -60,8 +60,8 @@ public class LocationUpdateMessageHandler {
     }
 
     private boolean locationIsMoreRecentOrSameAsLocation(final Location location, final Location comparisonLocation) {
-        final Instant locationLastUpdatedTimestamp = location.getLastUpdatedTimestamp();
-        final Instant comparisonLocationLastUpdatedTimestamp = comparisonLocation.getLastUpdatedTimestamp();
+        final Instant locationLastUpdatedTimestamp = location.getLastUpdatedSource();
+        final Instant comparisonLocationLastUpdatedTimestamp = comparisonLocation.getLastUpdatedSource();
         final int cmp = locationLastUpdatedTimestamp.compareTo(comparisonLocationLastUpdatedTimestamp);
         if (cmp == 0 ) {
             logger.info("Duplicate location. Overwriting");

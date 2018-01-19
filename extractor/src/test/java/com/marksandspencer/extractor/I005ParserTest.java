@@ -32,8 +32,9 @@ public class I005ParserTest {
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("OpenForDelivery"));
-        assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_TIMESTAMP).toString()));
+        assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_SOURCE).toString()));
         assertThat(location.getLegacyShortDesc(), is("042"));
+        assertThat(location.getMessageId(), is(I0005MessageFactory.MESSAGE_ID));
     }
 
     @Test
@@ -46,10 +47,11 @@ public class I005ParserTest {
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC"));
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("OpenForDelivery"));
-        assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_TIMESTAMP).toString()));
+        assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_SOURCE).toString()));
         assertThat(location.getFacilities().getTillPointSales(), is(true));
         assertThat(location.getFacilities().getNewSellingChannel(), is(true));
 	    assertThat(location.getFacilities().getBakery(), is(false));
+        assertThat(location.getMessageId(), is(I0005MessageFactory.MESSAGE_ID));
     }
 
     @Test
@@ -180,6 +182,22 @@ public class I005ParserTest {
         siteCdf.getPayload().getSite().get(0).setIntLocNoInd("0");
         List<Location> locationList = parser.parse(siteCdf);
         assertEquals("Location should not be added when site number is invalid" , 0 , locationList.size());
+    }
+
+    @Test
+    public void testParseWhenHeaderDataisMissing() {
+        final List<Location> locationList = parser.parse(I0005MessageFactory.buildMockedSiteCdfWithoutHeaderValues());
+        final Location location = locationList.get(0);
+        assertThat(location.getMessageId(), is(I0005MessageFactory.MESSAGE_ID_DEFAULT));
+        assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_SOURCE_DEFAULT).toString()));
+        assertThat(location.getCurrencyCode(), is("EUR"));
+        assertThat(location.getLocationId(), is("1234567012349") );
+        assertThat(location.getSapSiteCode(), is("1234"));
+        assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC") );
+        assertThat(location.getLocationName(), is("SUPPLIER"));
+        assertThat(location.getLocationStatus().getBlockingReason(), is("OpenForDelivery"));
+        assertThat(location.getLegacyShortDesc(), is("042"));
+
     }
 
 }

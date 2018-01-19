@@ -10,19 +10,23 @@ import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
 import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleException;
 import com.marksandspencer.extractor.exception.MessageValidationException;
+import com.marksandspencer.utils.xstream.CommonUtils;
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
+import org.springframework.test.util.ReflectionTestUtils;
 
-import java.time.Instant;
 import java.util.List;
 
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_base;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_createdAt;
+import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_messageId;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_exception;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_friday;
+import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.lastUpdatedSource;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_message;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_monday;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_saturday;
@@ -37,7 +41,6 @@ import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.base;
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.exception;
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.friday;
-import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.lastUpdated;
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.locationTimes;
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.monday;
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.saturday;
@@ -61,7 +64,13 @@ public class I005MessageParserTest {
 
 	private static final String NO_CREATED_AT_TIMESTAMP = null;
 
-	private static final Instant NO_LAST_UPDATED = null;
+	private static final String NO_LAST_UPDATED_SOURCE = "1970-01-01T00:00:00Z";
+
+	private static final String MESSAGE_ID = "58A21E99F2840C30E10080000A9020E8";
+
+	private static final String NO_MESSAGE_ID =  null;
+
+	private static final String DEFAULT_MESSAGE_ID = "NotDefined";
 
 	private static final String MESSAGE_CREATED_AT = "2017-09-18T15:00:41";
 
@@ -97,6 +106,11 @@ public class I005MessageParserTest {
 
 	@InjectMocks
 	private I005MessageParser i005MessageParser;
+
+	@Before
+	public void setUp() {
+		ReflectionTestUtils.setField(i005MessageParser, "commonUtils", new CommonUtils());
+	}
 
 	@Test
 	public void oneSiteWithoutBase() {
@@ -237,6 +251,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						NO_CREATED_AT_TIMESTAMP,
+						MESSAGE_ID,
 						i005_site(
 								SITE_1_ID,
 								siteBase1(),
@@ -251,7 +266,38 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								NO_LAST_UPDATED,
+								lastUpdatedSource(NO_LAST_UPDATED_SOURCE),
+								MESSAGE_ID,
+								locationBase1(),
+								locationException1()
+						)
+				)
+		);
+	}
+
+	@Test
+	public void messageCanHaveNoTimeStampAndMessageId() {
+
+		given(
+				i005_message(
+						NO_CREATED_AT_TIMESTAMP,
+						NO_MESSAGE_ID,
+						i005_site(
+								SITE_1_ID,
+								siteBase1(),
+								siteException1()
+						)
+				)
+		);
+
+		whenMessageParsedSuccessfully();
+
+		expected(
+				locationTimes(
+						SITE_1_ID_PARSED,
+						tradingHours(
+								lastUpdatedSource(NO_LAST_UPDATED_SOURCE),
+								DEFAULT_MESSAGE_ID,
 								locationBase1(),
 								locationException1()
 						)
@@ -303,6 +349,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						MESSAGE_ID,
 						i005_site(
 								SITE_1_ID,
 								i005_base(
@@ -333,7 +380,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								base(
 										sunday("06:01", null),
 										monday(null, "16:32"),
@@ -395,6 +443,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								siteBase1(),
@@ -418,7 +467,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								locationBase1(),
 								NO_EXCEPTION_FOR_LOCATION
 						)
@@ -431,6 +481,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								i005_base(
@@ -461,7 +512,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								base(
 										sunday("06:01", null),
 										monday(null, "16:32"),
@@ -493,6 +545,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								i005_base(
@@ -523,7 +576,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								base(
 										sunday("06:01", null),
 										monday(null, "16:32"),
@@ -552,6 +606,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								i005_base(
@@ -573,7 +628,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								base(
 										sunday("06:01", "16:31"),
 										monday(null, null),
@@ -593,6 +649,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								i005_base(
@@ -614,7 +671,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								base(
 										sunday(null, null),
 										monday(null, null),
@@ -634,6 +692,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								siteBase1(),
@@ -657,7 +716,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								locationBase1(),
 								exception(
 										validFrom("2017-10-11"),
@@ -679,6 +739,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								siteBase1(),
@@ -702,7 +763,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								locationBase1(),
 								exception(
 										validFrom("2017-10-11"),
@@ -724,6 +786,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								i005_base(
@@ -745,7 +808,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								base(
 										null,
 										null,
@@ -765,6 +829,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								i005_base(
@@ -786,7 +851,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								NO_BASE_FOR_LOCATION,
 								NO_EXCEPTION_FOR_LOCATION
 						)
@@ -799,6 +865,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								siteBase1(),
@@ -822,7 +889,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								locationBase1(),
 								exception(
 										validFrom("2017-10-11"),
@@ -845,6 +913,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								siteBase1(),
@@ -868,7 +937,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								locationBase1(),
 								NO_EXCEPTION_FOR_LOCATION
 						)
@@ -920,6 +990,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								base,
@@ -933,6 +1004,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
+						i005_messageId(MESSAGE_ID),
 						i005_site(
 								SITE_1_ID,
 								base1,
@@ -956,7 +1028,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						locationId,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								base,
 								exceptions
 						)
@@ -969,7 +1042,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								base1,
 								exception1
 						)
@@ -977,7 +1051,8 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_2_ID_PARSED,
 						tradingHours(
-								lastUpdated(MESSAGE_CREATED_AT_PARSED),
+								lastUpdatedSource(MESSAGE_CREATED_AT_PARSED),
+								MESSAGE_ID,
 								base2,
 								exception2
 						)

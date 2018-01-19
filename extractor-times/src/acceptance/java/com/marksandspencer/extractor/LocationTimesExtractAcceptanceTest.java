@@ -102,6 +102,10 @@ public class LocationTimesExtractAcceptanceTest {
 
     private static final String RESULT_CONTENT_ZERO_TIME = "results/result-for-content-zero-time.json";
 
+    private static final String MESSAGE_CONTENT_WITH_MISSING_HEADER_DATA = "messages/i005-for-content-missing-header.xml";
+
+    private static final String RESULT_CONTENT_WITH_MISSING_HEADER_DATA = "results/result-for-content-missing-header.json";
+
 
     @Value("${kafka.topic}")
     private String topic;
@@ -307,6 +311,12 @@ public class LocationTimesExtractAcceptanceTest {
         assertNumberOfRepositoryUpdates(6);
     }
 
+    @Test
+    public void shouldProcessWithDefaultValuesForMissingHeaderData() throws Exception {
+        sendMessage(MESSAGE_CONTENT_WITH_MISSING_HEADER_DATA);
+        assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_MISSING_HEADER_DATA);
+    }
+
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
         Set<LocalTime> uniqueStartTimes = getUniqueStartTimes(processedLocationTimes);
         assertThat(uniqueStartTimes.size()).isEqualTo(expectedUpdates);
@@ -409,6 +419,8 @@ public class LocationTimesExtractAcceptanceTest {
         LocationTimes expected = mapper.readValue(new File(resource.toURI()), LocationTimes.class);
 
         assertEquals(expected, result);
+
+        assertThat(result.getTradingHours().getLastUpdated()).isNotNull();
     }
 
     private LocationTimes getSingleResult() {

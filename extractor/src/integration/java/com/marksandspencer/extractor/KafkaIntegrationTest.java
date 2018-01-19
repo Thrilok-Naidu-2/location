@@ -51,6 +51,18 @@ public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_THREE_LOCATIONS_UPDATED = "sample-multiple-locations-updated.xml";
 
+    private static final String FILE_NAME_LOCATION_MISSING_HEADER = "sample-location-missing-header.xml";
+
+    private static final String MESSAGE_ID = "58A21E99F2840C30E10080000A9020E8";
+
+    private static final String MESSAGE_ID_DEFAULT = "NotDefined";
+
+    private static final String LAST_UPDATED_SOURCE_DEFAULT = "1970-01-01T00:00:00Z";
+
+    private static final String LAST_UPDATED_SOURCE_NEW_RECORD = "2017-02-17T14:24:13Z";
+
+    private static final String LAST_UPDATED_SOURCE_UPDATED_RECORD = "2017-02-17T16:24:13Z";
+
     @Value("${kafka.topic}")
     private String topic;
 
@@ -131,6 +143,65 @@ public class KafkaIntegrationTest {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_DUPLICATE_TIMESTAMP);
 
         assertNumberOfRepositoryUpdates(2);
+    }
+
+    @Test
+    public void shouldHaveLocationHeaderDataFromKafkaResponseForNewLocation() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
+        assertNumberOfRepositoryUpdates(1);
+        assertValuesOfLocationHeaderResponseDataForNewRecord();
+
+    }
+
+    @Test
+    public void shouldHaveLocationHeaderDataFromKafkaResponseForUpdatedLocation() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
+        addMessageFromFile(FILE_NAME_SINGLE_LOCATION_UPDATED);
+
+        assertNumberOfRepositoryUpdates(2);
+        assertValuesOfLocationHeaderResponseDataForUpdatedRecord();
+
+    }
+
+    @Test
+    public void shouldHaveDefaultValuesForLocationHeaderMissingDataFromKafka() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_LOCATION_MISSING_HEADER);
+
+        assertNumberOfRepositoryUpdates(1);
+        assertDefaultValuesOfLocationHeaderMissingData();
+
+    }
+
+    private void assertValuesOfLocationHeaderResponseDataForNewRecord() throws InterruptedException {
+        final List<Location> locations = processMessagesIntoLocations();
+        for (final Location location : locations) {
+            assertThat(location.getMessageId()).isEqualTo(MESSAGE_ID);
+            assertThat(location.getLastUpdatedSource().toString()).isEqualTo(LAST_UPDATED_SOURCE_NEW_RECORD);
+            assertThat(location.getLastUpdated()).isNotNull();
+        }
+
+    }
+
+    private void assertValuesOfLocationHeaderResponseDataForUpdatedRecord() throws InterruptedException {
+        final List<Location> locations = processMessagesIntoLocations();
+        for (final Location location : locations) {
+
+            assertThat(location.getMessageId()).isEqualTo(MESSAGE_ID);
+            assertThat(location.getLastUpdatedSource().toString()).isEqualTo(LAST_UPDATED_SOURCE_UPDATED_RECORD);
+            assertThat(location.getLastUpdated()).isNotNull();
+        }
+
+    }
+
+    private void assertDefaultValuesOfLocationHeaderMissingData() throws InterruptedException {
+        final List<Location> locations = processMessagesIntoLocations();
+
+        for (final Location location : locations) {
+            assertThat(location.getMessageId()).isEqualTo(MESSAGE_ID_DEFAULT);
+            assertThat(location.getLastUpdatedSource().toString()).isEqualTo(LAST_UPDATED_SOURCE_DEFAULT);
+            assertThat(location.getLastUpdated()).isNotNull();
+        }
+
     }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
