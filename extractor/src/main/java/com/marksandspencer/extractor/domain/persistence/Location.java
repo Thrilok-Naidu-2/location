@@ -1,10 +1,6 @@
 package com.marksandspencer.extractor.domain.persistence;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedDate;
@@ -63,8 +59,6 @@ public class Location {
 
     private String messageId;
 
-    @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     @LastModifiedDate
     private Instant lastUpdated;
 

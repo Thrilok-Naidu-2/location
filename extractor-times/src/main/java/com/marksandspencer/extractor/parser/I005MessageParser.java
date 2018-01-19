@@ -10,7 +10,6 @@ import com.marksandspencer.extractor.domain.persistence.OperationalTimesSchedule
 import com.marksandspencer.extractor.domain.persistence.ScheduleTimes;
 import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
 import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleException;
-import com.marksandspencer.helper.datetime.DateParserUtils;
 import com.marksandspencer.utils.datetime.LocalTimeUtils;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -301,13 +300,8 @@ public class I005MessageParser {
 	 */
 	private Instant retrieveMessageTimestamp(I005Message i005Message) {
 		I005Message.Header header = i005Message.getHeader();
-		String createdAt = null;
-		if (header != null) {
-			createdAt = header.getCreatedAt();
-			if (createdAt != null && !createdAt.isEmpty()) {
-				return DateParserUtils.formatDateTime(createdAt);
-			}
-		}
+		String createdAt = header != null ? header.getCreatedAt() : null;
+
 		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedTimestamp", Instant.class);
 	}
 
@@ -316,10 +310,8 @@ public class I005MessageParser {
 	 */
 	private String retrieveMessageId(I005Message i005Message) {
 		I005Message.Header header = i005Message.getHeader();
-		String messageId = null;
-		if (header != null) {
-			messageId = header.getMessageId();
-		}
+		String messageId =  header != null ? header.getMessageId() : null;
+
 		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
 	}
 

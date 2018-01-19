@@ -188,15 +188,8 @@ public class I005ParserTest {
     public void testParseWhenHeaderDataisMissing() {
         final List<Location> locationList = parser.parse(I0005MessageFactory.buildMockedSiteCdfWithoutHeaderValues());
         final Location location = locationList.get(0);
-        assertThat(location.getMessageId(), is(I0005MessageFactory.MESSAGE_ID_DEFAULT));
-        assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_SOURCE_DEFAULT).toString()));
-        assertThat(location.getCurrencyCode(), is("EUR"));
-        assertThat(location.getLocationId(), is("1234567012349") );
-        assertThat(location.getSapSiteCode(), is("1234"));
-        assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC") );
-        assertThat(location.getLocationName(), is("SUPPLIER"));
-        assertThat(location.getLocationStatus().getBlockingReason(), is("OpenForDelivery"));
-        assertThat(location.getLegacyShortDesc(), is("042"));
+        assertThat(location.getMessageId(), is(I0005MessageFactory.NOT_DEFINED_MESSAGE_ID));
+        assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.NOT_DEFINED_LAST_UPDATED_SOURCE).toString()));
 
     }
 

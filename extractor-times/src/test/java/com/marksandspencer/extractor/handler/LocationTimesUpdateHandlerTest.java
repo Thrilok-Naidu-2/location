@@ -38,7 +38,7 @@ public class LocationTimesUpdateHandlerTest {
 
 	private static final Instant LAST_UPDATED_SOURCE_OLD = parse("2016-09-18T15:00:41Z");
 
-	private static final String messageId = "58A21E99F2840C30E10080000A9020E8";
+	private static final String MESSAGE_ID = "58A21E99F2840C30E10080000A9020E8";
 
 	private static final WeeklyScheduleException NO_EXCEPTION = null;
 
@@ -89,7 +89,7 @@ public class LocationTimesUpdateHandlerTest {
 	@Test
 	public void processOneLocationTimesNoExistingOne() {
 
-		LocationTimes locationTimes = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_NEW, messageId, base1, tradingHOursException1));
+		LocationTimes locationTimes = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_NEW, MESSAGE_ID, base1, tradingHOursException1));
 
 		when(locationTimesRepository.findOne(LOCATION_ID_1)).thenReturn(null);
 
@@ -102,8 +102,8 @@ public class LocationTimesUpdateHandlerTest {
 	@Test
 	public void processTwoLocationTimesNoExistingOne() {
 
-		LocationTimes locationTimes1 = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_NEW, messageId, base1, tradingHOursException1));
-		LocationTimes locationTimes2 = locationTimes(LOCATION_ID_2, tradingHours(LAST_UPDATED_SOURCE_NEW, messageId, base2, tradingHOursException2));
+		LocationTimes locationTimes1 = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_NEW, MESSAGE_ID, base1, tradingHOursException1));
+		LocationTimes locationTimes2 = locationTimes(LOCATION_ID_2, tradingHours(LAST_UPDATED_SOURCE_NEW, MESSAGE_ID, base2, tradingHOursException2));
 
 		when(locationTimesRepository.findOne(LOCATION_ID_1)).thenReturn(null);
 		when(locationTimesRepository.findOne(LOCATION_ID_2)).thenReturn(null);
@@ -132,7 +132,7 @@ public class LocationTimesUpdateHandlerTest {
 
 	@Test
 	public void processOneLocationTimesHasExistingWithoutTradingHours() {
-		LocationTimes locationTimes = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_NEW, messageId, base1, tradingHOursException1));
+		LocationTimes locationTimes = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_NEW, MESSAGE_ID, base1, tradingHOursException1));
 		LocationTimes existingLocationTimes = locationTimes(LOCATION_ID_1, null);
 
 		processOneLocationTimesWhenHasExistingOne(locationTimes, existingLocationTimes, LOCATION_ID_1);
@@ -142,8 +142,8 @@ public class LocationTimesUpdateHandlerTest {
 
 	@Test
 	public void processOneLocationTimesHasExistingWithoutTimestamp() {
-		LocationTimes locationTimes = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_NEW, messageId, base1, tradingHOursException1));
-		LocationTimes existingLocationTimes = locationTimes(LOCATION_ID_1, tradingHours(null, messageId, base0, tradingHOursException2));
+		LocationTimes locationTimes = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_NEW, MESSAGE_ID, base1, tradingHOursException1));
+		LocationTimes existingLocationTimes = locationTimes(LOCATION_ID_1, tradingHours(null, MESSAGE_ID, base0, tradingHOursException2));
 
 		processOneLocationTimesWhenHasExistingOne(locationTimes, existingLocationTimes, LOCATION_ID_1);
 
@@ -153,7 +153,7 @@ public class LocationTimesUpdateHandlerTest {
 	@Test
 	public void processOneLocationTimesWithoutTradingHoursButHasExistingOne() {
 		LocationTimes locationTimes = locationTimes(LOCATION_ID_1, null);
-		LocationTimes existingLocationTimes = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_OLD, messageId, base0, tradingHOursException2));;
+		LocationTimes existingLocationTimes = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_OLD, MESSAGE_ID, base0, tradingHOursException2));;
 
 		processOneLocationTimesWhenHasExistingOne(locationTimes, existingLocationTimes, LOCATION_ID_1);
 
@@ -162,8 +162,8 @@ public class LocationTimesUpdateHandlerTest {
 
 	@Test
 	public void processOneLocationTimesWithoutTimestampButHasExistingOne() {
-		LocationTimes locationTimes = locationTimes(LOCATION_ID_1, tradingHours(null, messageId, base1, tradingHOursException1));
-		LocationTimes existingLocationTimes = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_OLD, messageId, base0, tradingHOursException2));;
+		LocationTimes locationTimes = locationTimes(LOCATION_ID_1, tradingHours(null, MESSAGE_ID, base1, tradingHOursException1));
+		LocationTimes existingLocationTimes = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_OLD, MESSAGE_ID, base0, tradingHOursException2));;
 
 		processOneLocationTimesWhenHasExistingOne(locationTimes, existingLocationTimes, LOCATION_ID_1);
 
@@ -171,8 +171,8 @@ public class LocationTimesUpdateHandlerTest {
 	}
 
 	private void processOneLocationTimesWhenHasExistingOneAssertUpdate(Instant newRecordTimestamp, Instant existingRecordTimestamp, boolean newWins) {
-		LocationTimes locationTimes = locationTimes(LOCATION_ID_1, tradingHours(newRecordTimestamp, messageId, base1, tradingHOursException1));
-		LocationTimes existingLocationTimes = locationTimes(LOCATION_ID_1, tradingHours(existingRecordTimestamp, messageId, base0, tradingHOursException2));
+		LocationTimes locationTimes = locationTimes(LOCATION_ID_1, tradingHours(newRecordTimestamp, MESSAGE_ID, base1, tradingHOursException1));
+		LocationTimes existingLocationTimes = locationTimes(LOCATION_ID_1, tradingHours(existingRecordTimestamp, MESSAGE_ID, base0, tradingHOursException2));
 
 		processOneLocationTimesWhenHasExistingOne(locationTimes, existingLocationTimes, LOCATION_ID_1);
 

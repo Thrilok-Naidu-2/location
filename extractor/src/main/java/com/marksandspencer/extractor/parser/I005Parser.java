@@ -133,21 +133,12 @@ public class I005Parser {
 	}
 
 	private Instant retrieveLastUpdatedSource(final SiteCdf.Header header) {
-		String createdAt = null;
-		if (header != null) {
-			createdAt = header.getCreatedAt();
-			if (createdAt != null && !createdAt.isEmpty()) {
-				return DateParserUtils.formatDateTime(createdAt);
-			}
-		}
+		String createdAt = header != null ? header.getCreatedAt() : null;
 		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedTimestamp", Instant.class);
 	}
 
 	private String retrieveMessageId(final SiteCdf.Header header) {
-		String messageId = null;
-		if (header != null) {
-			messageId = header.getMessageId();
-		}
+		String messageId =  header != null ? header.getMessageId() : null;
 		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
 	}
 

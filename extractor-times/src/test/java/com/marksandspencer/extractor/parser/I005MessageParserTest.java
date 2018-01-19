@@ -14,10 +14,8 @@ import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
-import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.List;
 
@@ -64,11 +62,11 @@ public class I005MessageParserTest {
 
 	private static final String NO_CREATED_AT_TIMESTAMP = null;
 
-	private static final String NO_LAST_UPDATED_SOURCE = "1970-01-01T00:00:00Z";
+	private static final String NOT_DEFINED_LAST_UPDATED_SOURCE = "1970-01-01T00:00:00Z";
 
 	private static final String MESSAGE_ID = "58A21E99F2840C30E10080000A9020E8";
 
-	private static final String NO_MESSAGE_ID =  null;
+	private static final String NOT_DEFINED_MESSAGE_ID =  null;
 
 	private static final String DEFAULT_MESSAGE_ID = "NotDefined";
 
@@ -104,12 +102,11 @@ public class I005MessageParserTest {
 	@Mock
 	private I005MessageValidator i005MessageValidator;
 
-	@InjectMocks
 	private I005MessageParser i005MessageParser;
 
 	@Before
 	public void setUp() {
-		ReflectionTestUtils.setField(i005MessageParser, "commonUtils", new CommonUtils());
+		i005MessageParser = new I005MessageParser(i005MessageValidator, new CommonUtils());
 	}
 
 	@Test
@@ -266,7 +263,7 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdatedSource(NO_LAST_UPDATED_SOURCE),
+								lastUpdatedSource(NOT_DEFINED_LAST_UPDATED_SOURCE),
 								MESSAGE_ID,
 								locationBase1(),
 								locationException1()
@@ -281,7 +278,7 @@ public class I005MessageParserTest {
 		given(
 				i005_message(
 						NO_CREATED_AT_TIMESTAMP,
-						NO_MESSAGE_ID,
+						NOT_DEFINED_MESSAGE_ID,
 						i005_site(
 								SITE_1_ID,
 								siteBase1(),
@@ -296,7 +293,7 @@ public class I005MessageParserTest {
 				locationTimes(
 						SITE_1_ID_PARSED,
 						tradingHours(
-								lastUpdatedSource(NO_LAST_UPDATED_SOURCE),
+								lastUpdatedSource(NOT_DEFINED_LAST_UPDATED_SOURCE),
 								DEFAULT_MESSAGE_ID,
 								locationBase1(),
 								locationException1()

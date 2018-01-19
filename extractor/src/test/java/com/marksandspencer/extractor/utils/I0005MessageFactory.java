@@ -6,15 +6,17 @@ import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.codehaus.groovy.runtime.InvokerHelper.asList;
+
 public class I0005MessageFactory {
 
     public static final String LAST_UPDATED_SOURCE = "2017-02-17T14:24:13";
 
     public static final String MESSAGE_ID = "58A21E99F2840C30E10080000A9020E8";
 
-    public static final String MESSAGE_ID_DEFAULT = "NotDefined";
+    public static final String NOT_DEFINED_MESSAGE_ID = "NotDefined";
 
-    public static final String LAST_UPDATED_SOURCE_DEFAULT = "1970-01-01T00:00:00";
+    public static final String NOT_DEFINED_LAST_UPDATED_SOURCE = "1970-01-01T00:00:00";
 
     public static SiteCdf buildMockedSiteCdfFacilityTest() {
         final SiteCdf siteCdf = new SiteCdf();
@@ -49,16 +51,15 @@ public class I0005MessageFactory {
 
     public static SiteCdf buildMockedSiteCdfWithoutHeaderValues() {
         final SiteCdf siteCdf = new SiteCdf();
-        final List<SiteCdf.Site> siteList = new ArrayList<>();
         final SiteCdf.Header header = buildMockedHeaderWithoutValues();
         siteCdf.setHeader(header);
 
         final SiteCdf.Payload payload = new SiteCdf.Payload();
-
-        siteList.add(buildMockedSite());
-
-        payload.setSite(siteList);
         siteCdf.setPayload(payload);
+
+        final List<SiteCdf.Site> siteList = asList(buildMockedSite());
+        payload.setSite(siteList);
+
         return siteCdf;
     }
 

@@ -55,9 +55,9 @@ public class KafkaIntegrationTest {
 
     private static final String MESSAGE_ID = "58A21E99F2840C30E10080000A9020E8";
 
-    private static final String MESSAGE_ID_DEFAULT = "NotDefined";
+    private static final String NOT_DEFINED_MESSAGE_ID = "NotDefined";
 
-    private static final String LAST_UPDATED_SOURCE_DEFAULT = "1970-01-01T00:00:00Z";
+    private static final String NOT_DEFINED_LAST_UPDATED_SOURCE = "1970-01-01T00:00:00Z";
 
     private static final String LAST_UPDATED_SOURCE_NEW_RECORD = "2017-02-17T14:24:13Z";
 
@@ -197,8 +197,8 @@ public class KafkaIntegrationTest {
         final List<Location> locations = processMessagesIntoLocations();
 
         for (final Location location : locations) {
-            assertThat(location.getMessageId()).isEqualTo(MESSAGE_ID_DEFAULT);
-            assertThat(location.getLastUpdatedSource().toString()).isEqualTo(LAST_UPDATED_SOURCE_DEFAULT);
+            assertThat(location.getMessageId()).isEqualTo(NOT_DEFINED_MESSAGE_ID);
+            assertThat(location.getLastUpdatedSource().toString()).isEqualTo(NOT_DEFINED_LAST_UPDATED_SOURCE);
             assertThat(location.getLastUpdated()).isNotNull();
         }
 
