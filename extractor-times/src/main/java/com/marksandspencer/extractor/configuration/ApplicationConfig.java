@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.configuration;
 
+import com.marksandspencer.utils.xstream.CommonUtils;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -64,4 +65,8 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
         return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
     }
 
+    @Bean
+    CommonUtils commonUtils() {
+        return new CommonUtils();
+    }
 }

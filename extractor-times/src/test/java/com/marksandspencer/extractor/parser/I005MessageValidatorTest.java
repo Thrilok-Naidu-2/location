@@ -28,6 +28,8 @@ public class I005MessageValidatorTest {
 
 	private static final String MESSAGE_CREATED_AT = "2017-09-18T15:00:41";
 
+	private static final String MESSAGE_ID = "58A21E99F2840C30E10080000A9020E8";
+
 	@Mock
 	private Site site;
 
@@ -120,7 +122,7 @@ public class I005MessageValidatorTest {
 	}
 
 	private Header header() {
-		return i005_header(MESSAGE_CREATED_AT);
+		return i005_header(MESSAGE_CREATED_AT, MESSAGE_ID);
 	}
 
 	private Payload payload() {

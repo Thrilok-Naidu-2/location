@@ -71,11 +71,11 @@ public class LocationTimesUpdateHandler {
 
             OperationalTimesSchedule newTradingHours = locationTimes.getTradingHours();
 
-            Instant newTimestamp = newTradingHours != null ? newTradingHours.getLastUpdated() : null;
+            Instant newTimestamp = newTradingHours != null ? newTradingHours.getLastUpdatedSource() : null;
 
             OperationalTimesSchedule existingTradingHours = existingLocationTimes.getTradingHours();
 
-            Instant existingTimestamp = existingTradingHours != null ? existingTradingHours.getLastUpdated() : null;
+            Instant existingTimestamp = existingTradingHours != null ? existingTradingHours.getLastUpdatedSource() : null;
 
             if (isMoreRecentOrSameAsExisting(newTimestamp, existingTimestamp)) {
                 logger.info("Updating trading hours for existing location times.");

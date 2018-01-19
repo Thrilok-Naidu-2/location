@@ -17,12 +17,12 @@ public class I005MessageFactory {
 		return new I005Message(header, payload);
 	}
 
-	public static I005Message i005_message(String createdAt, Site... sites) {
-		return i005_message(i005_header(createdAt), i005_payload(sites));
+	public static I005Message i005_message(String createdAt, String messageId, Site... sites) {
+		return i005_message(i005_header(createdAt, messageId), i005_payload(sites));
 	}
 
-	public static Header i005_header(String createdAt) {
-		return new Header(createdAt, null);
+	public static Header i005_header(String createdAt, String messageId) {
+		return new Header(createdAt, messageId);
 	}
 
 	public static Payload i005_payload(Site... sites) {
@@ -31,6 +31,10 @@ public class I005MessageFactory {
 
 	public static String i005_createdAt(String createdAt) {
 		return createdAt;
+	}
+
+	public static String i005_messageId(String messageId) {
+		return messageId;
 	}
 
 	public static Site i005_site(SiteId siteId, GoodsReceipt base, TradingHoursException... exceptions) {

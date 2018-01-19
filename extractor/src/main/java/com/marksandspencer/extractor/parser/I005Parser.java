@@ -68,7 +68,8 @@ public class I005Parser {
 					location.setCurrencyCode(retrieveCurrencyCode(site));
 					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
 					location.setFacilities(retrieveStoreFacilities(site));
-					location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
+					location.setMessageId(retrieveMessageId(siteCdf.getHeader()));
+					location.setLastUpdatedSource(retrieveLastUpdatedSource(siteCdf.getHeader()));
 					locationList.add(location);
 				}
 			}
@@ -131,15 +132,16 @@ public class I005Parser {
 		return facilities;
 	}
 
-	private Instant retrieveLastUpdatedTimestamp(final SiteCdf.Header header) {
-		if (header != null) {
-			final String createdAt = header.getCreatedAt();
-			if (createdAt != null) {
-				return DateParserUtils.formatDateTime(createdAt);
-			}
-		}
-		return null;
+	private Instant retrieveLastUpdatedSource(final SiteCdf.Header header) {
+		String createdAt = header != null ? header.getCreatedAt() : null;
+		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedTimestamp", Instant.class);
 	}
+
+	private String retrieveMessageId(final SiteCdf.Header header) {
+		String messageId =  header != null ? header.getMessageId() : null;
+		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
+	}
+
 
 	private String retrieveLocationId(final SiteCdf.Site site) {
 		final String intlLocNo2 = site.getIntLocNo2();
