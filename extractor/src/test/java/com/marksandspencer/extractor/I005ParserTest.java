@@ -4,12 +4,21 @@ import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
 
 import com.marksandspencer.extractor.exception.ParserException;
+
 import com.marksandspencer.extractor.parser.I005Parser;
+
 import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.helper.location.DateParserUtils;
-import com.marksandspencer.utils.xstream.CommonUtils;
-import org.junit.Test;
 
+import com.marksandspencer.utils.middleware.service.M031Service;
+import com.marksandspencer.utils.xstream.CommonUtils;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
+
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.marksandspencer.extractor.utils.I0005MessageFactory.buildMockedSiteCdfFacilityTest;
@@ -17,10 +26,21 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
+import static org.mockito.Matchers.anyString;
+import static org.mockito.Mockito.when;
 
+@RunWith(MockitoJUnitRunner.class)
 public class I005ParserTest {
 
-    private I005Parser parser = new I005Parser(new CommonUtils());
+    @Mock
+    private M031Service m031Service;
+
+    private I005Parser parser;
+
+    @Before
+    public void setUp() {
+        parser = new I005Parser(new CommonUtils(), m031Service);
+    }
 
     @Test
     public void testParserWhenSiteCdfIsValidIsSuccessful() {
@@ -185,6 +205,27 @@ public class I005ParserTest {
     }
 
     @Test
+    public void testParserShouldSaveSalesOrgDistributionChannelPriceList() throws Exception {
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
+        siteCdf.getPayload().getSite().get(0).setSalesOrg("1000");
+        siteCdf.getPayload().getSite().get(0).setDistrChannel("01");
+        SiteCdf.Site.ArticleGroup articleGroup = new SiteCdf.Site.ArticleGroup();
+        articleGroup.setItemPriceListType("Z205");
+
+        List list = new ArrayList();
+        list.add(articleGroup);
+
+        siteCdf.getPayload().getSite().get(0).setArticleGroupList(list);
+
+        when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn("05");
+
+        List<Location> locationList = parser.parse(siteCdf);
+        assertEquals("SalesOrg did not match" , "1000" , locationList.get(0).getSalesOrganisation());
+        assertEquals("DistributionChannel did not match" , "01" , locationList.get(0).getDistributionChannel());
+        assertEquals("PriceList did not match" , "05" , locationList.get(0).getPriceList());
+    }
+
+    @Test
     public void testParseWhenHeaderDataisMissing() {
         final List<Location> locationList = parser.parse(I0005MessageFactory.buildMockedSiteCdfWithoutHeaderValues());
         final Location location = locationList.get(0);
@@ -192,5 +233,4 @@ public class I005ParserTest {
         assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.NOT_DEFINED_LAST_UPDATED_SOURCE).toString()));
 
     }
-
 }

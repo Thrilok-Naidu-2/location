@@ -57,6 +57,12 @@ public class Location {
 
     private Facilities facilities;
 
+    private String salesOrganisation;
+
+    private String distributionChannel;
+
+    private String priceList;
+
     private String messageId;
 
     @LastModifiedDate
@@ -238,6 +244,30 @@ public class Location {
         this.facilities = facilities;
     }
 
+    public String getSalesOrganisation() {
+        return salesOrganisation;
+    }
+
+    public void setSalesOrganisation(String salesOrganisation) {
+        this.salesOrganisation = salesOrganisation;
+    }
+
+    public String getDistributionChannel() {
+        return distributionChannel;
+    }
+
+    public void setDistributionChannel(String distributionChannel) {
+        this.distributionChannel = distributionChannel;
+    }
+
+    public String getPriceList() {
+        return priceList;
+    }
+
+    public void setPriceList(String priceList) {
+        this.priceList = priceList;
+    }
+
     public String getMessageId() {
         return messageId;
     }
@@ -277,6 +307,9 @@ public class Location {
                 .append("locationCategory", locationCategory)
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("messageId", messageId)
+                .append("salesOrganisation", salesOrganisation)
+                .append("distributionChannel", distributionChannel)
+                .append("priceList", priceList)
                 .toString();
     }
 

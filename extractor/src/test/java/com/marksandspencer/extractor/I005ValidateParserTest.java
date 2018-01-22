@@ -10,8 +10,11 @@ import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
+import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.Test;
+import org.mockito.Mock;
+
 import java.io.IOException;
 import java.util.List;
 
@@ -20,9 +23,13 @@ import static org.junit.Assert.assertEquals;
 
 
 public class I005ValidateParserTest {
+
+    @Mock
+    private M031Service m031Service;
+
     private ValidationJsonUtils validationJsonUtils = new ValidationJsonUtils("resource:/contract/raml/responses/location.schema.json");
 
-    private I005Parser i005Parser = new I005Parser(new CommonUtils());
+    private I005Parser i005Parser = new I005Parser(new CommonUtils(), m031Service);
 
     @Test
     public void testValidatedLocation() throws IOException, ProcessingException {
@@ -68,6 +75,8 @@ public class I005ValidateParserTest {
         assertEquals(LocationEnums.LocationCategory.NOT_DEFINED, resultLocationList.get(0).getLocationCategory());
         assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultLocationList.get(0).getCurrencyCode());
         assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultLocationList.get(0).getLocationStatus().getBlockingReason());
+        assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultLocationList.get(0).getDistributionChannel());
+        assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultLocationList.get(0).getSalesOrganisation());
         assertTrue(validationJsonUtils.getJsonValidationReport(resultLocationList.get(0)).isSuccess());
     }
 
