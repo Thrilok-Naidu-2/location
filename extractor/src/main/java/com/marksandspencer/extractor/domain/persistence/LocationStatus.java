@@ -1,10 +1,11 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
 
-
+@JsonInclude(JsonInclude.Include.NON_NULL)
 @Document(collection = "LocationStatus")
 public class LocationStatus {
 

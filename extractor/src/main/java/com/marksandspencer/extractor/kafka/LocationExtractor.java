@@ -81,7 +81,7 @@ public class LocationExtractor {
                     final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
                     if (existingLocation != null) {
                         logger.info("Location already exists");
-                        locationUpdateHandler.processMessageIfMoreRecentThanExisting(location, existingLocation);
+                        locationUpdateHandler.processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
                         logger.info("Location updated successfully");
                     } else {
                         locationRepository.save(location);

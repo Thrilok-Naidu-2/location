@@ -41,6 +41,7 @@ build
 /dataextract/locations.csv
 /dataextract/out/*
 /extractor/out/*
+/extractor-times/out/*
 /stackTest/out/*
 /webservice/out/*
 /infra/k8s/staging-kubeconfig.yaml
@@ -54,3 +55,7 @@ stackTest/build
 /webservice/src/main/resources/application-credentials.yml
 /extractor/src/main/resources/application-credentials.yml
 /dataextract/src/main/resources/application-credentials.yml
+/infra/helm/location-service-jmsbridge/credentials_dev.yaml
+/infra/helm/location-service-jmsbridge/credentials_prod.yaml
+/infra/helm/location-service-jmsbridge/credentials_stage.yaml
+/extractor-times/src/main/resources/application-credentials.yml

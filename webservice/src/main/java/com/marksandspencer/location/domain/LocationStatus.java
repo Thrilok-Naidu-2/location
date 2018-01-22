@@ -4,14 +4,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
-import java.time.LocalDate;
+import java.time.Instant;
 
 /**
  * Part of the Location object.
@@ -35,12 +35,12 @@ public class LocationStatus {
     private String blockingReason;
 
     @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    private LocalDate blockFromDate;
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    private Instant blockFromDate;
 
     @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    private LocalDate blockToDate;
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    private Instant blockToDate;
 
     public String getBlockingReason() {
         return blockingReason;
@@ -50,19 +50,19 @@ public class LocationStatus {
         this.blockingReason = blockingReason;
     }
 
-    public LocalDate getBlockFromDate() {
+    public Instant getBlockFromDate() {
         return blockFromDate;
     }
 
-    public void setBlockFromDate(final LocalDate blockFromDate) {
+    public void setBlockFromDate(final Instant blockFromDate) {
         this.blockFromDate = blockFromDate;
     }
 
-    public LocalDate getBlockToDate() {
+    public Instant getBlockToDate() {
         return blockToDate;
     }
 
-    public void setBlockToDate(final LocalDate blockToDate) {
+    public void setBlockToDate(final Instant blockToDate) {
         this.blockToDate = blockToDate;
     }
 

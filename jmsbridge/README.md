@@ -1,6 +1,6 @@
 steps to connect to mq
 
-1) ssh botman@ext.dev.mq.core.apps.mnscorp.net
+1) ssh botman@ext.dev.mq.core.apps.mnscorp.net 
 
 2) docker exec -it $(docker ps -aqf "name=AZMQGW01") bash
 AZMQGW01 - Queue manager

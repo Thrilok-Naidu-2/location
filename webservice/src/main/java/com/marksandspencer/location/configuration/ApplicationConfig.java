@@ -49,6 +49,12 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+	@Value("${spring.data.mongodb.locationTimesCollection}")
+	private String locationTimesCollection;
+
+	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+	private int maxConnectionIdleTimeInMs;
+
 	@Override
 	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
 		registry.addResourceHandler("/static/**").addResourceLocations("/static/").setCachePeriod(3600);
@@ -68,9 +74,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
-			return MongoClientOptions.builder().sslEnabled(true).build();
+			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
 		} else {
-			return MongoClientOptions.builder().sslEnabled(false).build();
+			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
 		}
 	}
 
@@ -80,6 +86,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
+	}
+
+	public String getLocationTimesCollection() {
+		return locationTimesCollection;
+	}
+
+	public void setLocationTimesCollection(final String locationTimesCollection) {
+		this.locationTimesCollection = locationTimesCollection;
 	}
 
 	/**

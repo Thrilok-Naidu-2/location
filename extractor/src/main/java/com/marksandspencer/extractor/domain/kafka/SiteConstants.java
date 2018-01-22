@@ -14,11 +14,13 @@ public class SiteConstants {
 
     static {
         final Map<String, String> blockingMap = new HashMap<String, String>();
-        blockingMap.put("01", "Creation in Progress");
-        blockingMap.put("02", "Open for Delivery");
-        blockingMap.put("03", "Stock Management Applications Live");
-        blockingMap.put("04", "Temporary Closure");
-        blockingMap.put("05", "Site Closing");
+        blockingMap.put("01", "CreationInProgress");
+        blockingMap.put("02", "OpenForDelivery");
+        blockingMap.put("03", "StockManagementApplicationLive");
+        blockingMap.put("04", "TemporaryClosure");
+        blockingMap.put("05", "SiteClosing");
+        blockingMap.put("NotDefined", "NotDefined");
+
         blockingReasonMap = Collections.unmodifiableMap(blockingMap);
 
         final Map<String, String> categoryMap = new HashMap<String, String>();

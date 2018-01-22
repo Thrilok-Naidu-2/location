@@ -33,6 +33,10 @@ spec:
         backend:
           serviceName: {{ template "fullname" . }}
           servicePort: http
+      - path: /api/locations/v1/times/dataextract
+        backend:
+          serviceName: {{ template "fullname" . }}
+          servicePort: http
       - path: /metrics
         backend:
           serviceName: {{ template "fullname" . }}

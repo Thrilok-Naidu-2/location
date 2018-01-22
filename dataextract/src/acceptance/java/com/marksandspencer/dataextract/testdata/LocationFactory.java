@@ -2,7 +2,9 @@ package com.marksandspencer.dataextract.testdata;
 
 import com.marksandspencer.dataextract.domain.Address;
 import com.marksandspencer.dataextract.domain.Location;
+import com.marksandspencer.dataextract.domain.LocationEnums;
 import com.marksandspencer.dataextract.domain.LocationStatus;
+import com.marksandspencer.dataextract.domain.Telephone;
 
 import java.time.LocalDate;
 
@@ -11,7 +13,7 @@ public class LocationFactory {
 
 
 
-    private static final String LOCATION_ID = "12340";
+    private static final String LOCATION_ID = "0000000012340";
 
     private static final String LOCATION_NAME = "TEST RETAIL PARK";
 
@@ -23,29 +25,34 @@ public class LocationFactory {
     public static Location createDefaultTestLocation() {
 
         Location location = new Location();
+
         location.setLocationId(LOCATION_ID);
         location.setLocationName(LOCATION_NAME);
         location.setSapSiteCode(SAP_SITE_CODE);
         location.setLocationDescription(LOCATION_DESCRIPTION);
+        location.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
+        location.setLocationCategory(LocationEnums.LocationCategory.STORE);
+        location.setCurrencyCode("GBP");
+        location.setLocationOpeningDate(LocalDate.of(1999, 11, 7));
+        location.setLocationClosingDate(LocalDate.of(2018, 1, 2));
+
         Address address = new Address();
         address.setAddressLine("test address line");
         address.setCity("Test City");
-        address.setCountry("Test Country");
+        address.setCountry("GB");
         address.setPostcode("T110TT");
         location.setAddress(address);
+
         LocationStatus locationStatus = new LocationStatus();
-        locationStatus.setBlockingReason("Test Reason");
+        locationStatus.setBlockingReason("CreationInProgress");
         locationStatus.setBlockFromDate(LocalDate.now());
         locationStatus.setBlockToDate(LocalDate.now());
-        location.setLocationStatus(new LocationStatus());
-        location.setTelephone("123456789");
-        location.setLocationProfile(Location.LocationProfile.DUMMY_STORES_M_S);
-        location.setLocationCategory(Location.LocationCategory.STORE);
-        location.setLocationClass("kkkk");
-        location.setCurrencyCode("GBP");
-        location.setLocationOpeningDate(null);
-        location.setLocationClosingDate(null);
+        location.setLocationStatus(locationStatus);
 
+        Telephone telephone = new Telephone();
+        telephone.setPhoneNumber("123456789");
+        telephone.setPhoneType("Office1");
+        location.setTelephone(telephone);
 
         return location;
     }

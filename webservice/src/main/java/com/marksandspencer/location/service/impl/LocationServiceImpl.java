@@ -10,9 +10,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+
 import java.util.List;
-import java.util.stream.Collectors;
+
 
 @Service
 public class LocationServiceImpl implements LocationService {
@@ -34,7 +34,7 @@ public class LocationServiceImpl implements LocationService {
 	@Override
 	public Page<LocationListing> getLocationListing(final Pageable pageable) {
 		final Page<Location> pageLocation =  locationRepository.findAll(pageable);
-		return pageLocation.map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()));
+		return pageLocation.map(this::getListing);
 	}
 
 	@Override
@@ -49,6 +49,15 @@ public class LocationServiceImpl implements LocationService {
 	@Override
 	public List<Location> getLocationById(final List<String> locationId) {
 		return locationRepository.findByLocationIdIn(locationId);
+	}
+
+	@Override
+	public Location getLocationByName(final String locationName) {
+		final Location location = locationRepository.findLocationByLocationName(locationName);
+		if (location == null) {
+			throw new NoLocationFoundException("Location with name " + locationName + " could not be found.");
+		}
+		return location;
 	}
 
 	@Override
@@ -88,14 +97,14 @@ public class LocationServiceImpl implements LocationService {
 			pageLocation = locationRepository.findAll(pageable);
 		}
 
-		return pageLocation.map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()));
+		return pageLocation.map(this::getListing);
 	}
 
-    private ArrayList<LocationListing> getListing(final ArrayList<Location> locations) {
-	    return locations
-                .stream()
-                .map(r -> new LocationListing(r.getLocationId(), r.getLocationName(), r.getLocationDescription()))
-                .collect(Collectors.toCollection(ArrayList::new));
+    private LocationListing getListing(final Location location) {
+		LocationListing listing = new LocationListing(location.getLocationId(), location.getLocationName(), location.getLocationDescription());
+		listing.setLegacyShortDesc(location.getLegacyShortDesc());
+		listing.setSapSiteCode(location.getSapSiteCode());
+		return listing;
     }
 
     private void save(final Location Location) {

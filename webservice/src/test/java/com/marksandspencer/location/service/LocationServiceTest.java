@@ -1,6 +1,7 @@
 package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.Location;
+import com.marksandspencer.location.domain.LocationEnums;
 import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.factory.LocationFactory;
@@ -29,7 +30,7 @@ import static org.mockito.Mockito.when;
 
 public class LocationServiceTest {
 	
-    private static final String LOCATION_ID = "178945";
+    private static final String LOCATION_ID = "0000000178945";
 
     private static final String NAME = "Donnington";
 
@@ -62,8 +63,22 @@ public class LocationServiceTest {
 		assertNotNull(location);
         assertThat(location.getLocationId(), is(LOCATION_ID));
         assertThat(location.getLocationName(), is(NAME));
-        assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
+        assertThat(location.getLocationCategory(), is(LocationEnums.LocationCategory.DISTRIBUTION_CENTER));
     }
+
+    @Test
+	public void shouldGetLocationByLocationName() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findLocationByLocationName(NAME)).thenReturn(LocationFactory.getLocation());
+
+		final Location location = locationService.getLocationByName(NAME);
+
+		assertNotNull(location);
+		assertThat(location.getLocationId(), is(LOCATION_ID));
+		assertThat(location.getLocationName(), is(NAME));
+		assertThat(location.getLocationCategory(), is(LocationEnums.LocationCategory.DISTRIBUTION_CENTER));
+	}
 
 	@Test
 	public void shouldThrowNoLocationFoundException() {
@@ -146,7 +161,7 @@ public class LocationServiceTest {
 		assertNotNull(location);
 		assertThat(location.getLocationId(), is(LOCATION_ID));
 		assertThat(location.getLocationName(), is(NAME));
-		assertThat(location.getLocationCategory(), is(Location.LocationCategory.DISTRIBUTION_CENTER));
+		assertThat(location.getLocationCategory(), is(LocationEnums.LocationCategory.DISTRIBUTION_CENTER));
 	}
 
 	@Test

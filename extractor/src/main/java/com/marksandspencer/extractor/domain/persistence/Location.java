@@ -1,22 +1,22 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.Map;
 
-
+@JsonInclude(JsonInclude.Include.NON_NULL)
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Location {
     @Id
     private String locationId;
 
     private String sapSiteCode;
-    
+
     private LocalDate locationOpeningDate;
 
     private LocalDate locationClosingDate;
@@ -31,8 +31,6 @@ public class Location {
 
     private LocationStatus locationStatus;
 
-    private String locationClass;
-
     private String locationName;
 
     private String latitude;
@@ -41,17 +39,34 @@ public class Location {
 
     private String locationDescription;
 
-    private String telephone;
+    private Telephone telephone;
 
-    private String email;
+    private Location.Email email;
 
     private Address address;
 
-    private Location.LocationProfile locationProfile;
+    private LocationEnums.LocationProfile locationProfile;
 
-    private Location.LocationCategory locationCategory;
+    private LocationEnums.LocationCategory locationCategory;
 
-    private Instant lastUpdatedTimestamp;
+    private Instant lastUpdatedSource;
+
+    private String siteCat;
+
+    private String legacyShortDesc;
+
+    private Facilities facilities;
+
+    private String salesOrganisation;
+
+    private String distributionChannel;
+
+    private String priceList;
+
+    private String messageId;
+
+    @LastModifiedDate
+    private Instant lastUpdated;
 
     public String getLocationId() {
         return locationId;
@@ -62,11 +77,13 @@ public class Location {
     }
 
     public String getSapSiteCode() {
-        return  sapSiteCode; }
+        return sapSiteCode;
+    }
 
     public void setSapSiteCode(final String sapSiteCode) {
-        this.sapSiteCode = sapSiteCode; }
-        
+        this.sapSiteCode = sapSiteCode;
+    }
+
     public LocalDate getLocationOpeningDate() {
         return locationOpeningDate;
     }
@@ -115,14 +132,6 @@ public class Location {
         this.locationManagerId = locationManagerId;
     }
 
-    public String getLocationClass() {
-        return locationClass;
-    }
-
-    public void setLocationClass(final String locationClass) {
-        this.locationClass = locationClass;
-    }
-
     public String getLocationName() {
         return locationName;
     }
@@ -155,11 +164,11 @@ public class Location {
         this.locationDescription = locationDescription;
     }
 
-    public LocationCategory getLocationCategory() {
+    public LocationEnums.LocationCategory getLocationCategory() {
         return locationCategory;
     }
 
-    public void setLocationCategory(final LocationCategory locationCategory) {
+    public void setLocationCategory(final LocationEnums.LocationCategory locationCategory) {
         this.locationCategory = locationCategory;
     }
 
@@ -171,19 +180,19 @@ public class Location {
         this.locationStatus = locationStatus;
     }
 
-    public String getTelephone() {
+    public Telephone getTelephone() {
         return telephone;
     }
 
-    public void setTelephone(final String telephone) {
+    public void setTelephone(final Telephone telephone) {
         this.telephone = telephone;
     }
 
-    public String getEmail() {
+    public Email getEmail() {
         return email;
     }
 
-    public void setEmail(final String email) {
+    public void setEmail(final Email email) {
         this.email = email;
     }
 
@@ -195,20 +204,84 @@ public class Location {
         this.address = address;
     }
 
-    public LocationProfile getLocationProfile() {
+    public LocationEnums.LocationProfile getLocationProfile() {
         return locationProfile;
     }
 
-    public void setLocationProfile(final LocationProfile locationProfile) {
+    public void setLocationProfile(final LocationEnums.LocationProfile locationProfile) {
         this.locationProfile = locationProfile;
     }
 
-    public Instant getLastUpdatedTimestamp() {
-        return lastUpdatedTimestamp;
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
     }
 
-    public void setLastUpdatedTimestamp(final Instant lastUpdatedTimestamp) {
-        this.lastUpdatedTimestamp = lastUpdatedTimestamp;
+    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
+    }
+
+    public String getSiteCat() {
+        return siteCat;
+    }
+
+    public void setSiteCat(final String siteCat) {
+        this.siteCat = siteCat;
+    }
+
+    public String getLegacyShortDesc() {
+        return legacyShortDesc;
+    }
+
+    public void setLegacyShortDesc(final String legacyShortDesc) {
+        this.legacyShortDesc = legacyShortDesc;
+    }
+
+    public Facilities getFacilities() {
+        return facilities;
+    }
+
+    public void setFacilities(final Facilities facilities) {
+        this.facilities = facilities;
+    }
+
+    public String getSalesOrganisation() {
+        return salesOrganisation;
+    }
+
+    public void setSalesOrganisation(String salesOrganisation) {
+        this.salesOrganisation = salesOrganisation;
+    }
+
+    public String getDistributionChannel() {
+        return distributionChannel;
+    }
+
+    public void setDistributionChannel(String distributionChannel) {
+        this.distributionChannel = distributionChannel;
+    }
+
+    public String getPriceList() {
+        return priceList;
+    }
+
+    public void setPriceList(String priceList) {
+        this.priceList = priceList;
+    }
+
+    public String getMessageId() {
+        return messageId;
+    }
+
+    public void setMessageId(String messageId) {
+        this.messageId = messageId;
+    }
+
+    public Instant getLastUpdated() {
+        return lastUpdated;
+    }
+
+    public void setLastUpdated(Instant lastUpdated) {
+        this.lastUpdated = lastUpdated;
     }
 
     @Override
@@ -223,7 +296,6 @@ public class Location {
                 .append("locationOpenForDeliveriesDate", locationOpenForDeliveriesDate)
                 .append("locationManagerId", locationManagerId)
                 .append("locationStatus", locationStatus)
-                .append("locationClass", locationClass)
                 .append("locationName", locationName)
                 .append("latitude", latitude)
                 .append("longitude", longitude)
@@ -233,90 +305,42 @@ public class Location {
                 .append("address", address)
                 .append("locationProfile", locationProfile)
                 .append("locationCategory", locationCategory)
-                .append("lastUpdatedTimestamp", lastUpdatedTimestamp)
+                .append("lastUpdatedSource", lastUpdatedSource)
+                .append("messageId", messageId)
+                .append("salesOrganisation", salesOrganisation)
+                .append("distributionChannel", distributionChannel)
+                .append("priceList", priceList)
                 .toString();
     }
 
-    public enum LocationCategory {
+    public static class Email {
 
-        STORE("Store"),
-        DISTRIBUTION_CENTER("Distribution_Center");
+        private String emailAddress;
 
-        private final String value;
-        private static final Map<String, Location.LocationCategory> CONSTANTS = new HashMap<String, Location.LocationCategory>();
+        private LocationEnums.ContactLocationType emailType;
 
-        static {
-            for (Location.LocationCategory c: values()) {
-                CONSTANTS.put(c.value, c);
-            }
+        public String getEmailAddress() {
+            return emailAddress;
         }
 
-        private LocationCategory(final String value) {
-            this.value = value;
+        public void setEmailAddress(final String emailAddress) {
+            this.emailAddress = emailAddress;
         }
 
-        @Override
-        public String toString() {
-            return this.value;
+        public LocationEnums.ContactLocationType getEmailType() {
+            return emailType;
         }
 
-        public String value() {
-            return this.value;
-        }
-
-        public static Location.LocationCategory fromValue(final String value) {
-            final Location.LocationCategory constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
-        }
-
-    }
-
-    public enum LocationProfile {
-
-        M_S_STORES("M_S_Stores"),
-        M_S_DISTRIBUTION_CENTRES("M_S_Distribution_Centres"),
-        PARTNER_STORES("Partner_Stores"),
-        DUMMY_STORES_M_S("Dummy_Stores_M_S"),
-        DO_NOT_USE("Do_Not_Use"),
-        PARTNER_DC("Partner_DC"),
-        FSV_LOCATIONS("FSV_Locations");
-
-        private static final Map<String, LocationProfile> CONSTANTS = new HashMap<String, LocationProfile>();
-
-        private final String value;
-
-
-        static {
-            for (Location.LocationProfile c: values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
-
-        private LocationProfile(final String value) {
-            this.value = value;
+        public void setEmailType(final LocationEnums.ContactLocationType emailType) {
+            this.emailType = emailType;
         }
 
         @Override
         public String toString() {
-            return this.value;
+            return "Email{"
+                    + "emailAddress='" + emailAddress
+                    + '\'' + ", emailType=" + emailType
+                    + '}';
         }
-
-        public String value() {
-            return this.value;
-        }
-
-        public static Location.LocationProfile fromValue(final String value) {
-            final Location.LocationProfile constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
-        }
-
     }
 }

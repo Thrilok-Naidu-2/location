@@ -1,0 +1,35 @@
+{
+  "locationId": "1000000004399",
+  "tradingHours": {
+    "base": {
+      "sunday": {
+        "start": "06:01",
+        "end": "16:31"
+      },
+      "monday": {
+        "start": "06:02",
+        "end": "16:32"
+      },
+      "tuesday": {
+        "start": "06:03",
+        "end": "16:33"
+      },
+      "wednesday": {
+        "start": "06:04",
+        "end": "16:34"
+      },
+      "thursday": {
+        "start": "06:05",
+        "end": "16:35"
+      },
+      "friday": {
+        "start": "06:06",
+        "end": "16:36"
+      },
+      "saturday": {
+        "start": "06:07",
+        "end": "16:37"
+      }
+    }
+  }
+}
