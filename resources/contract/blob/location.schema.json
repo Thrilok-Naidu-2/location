@@ -1,7 +1,3 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "items": {
-    "$ref": "/contract/raml/responses/location.schema.json"
-  }
+  "$ref": "../raml/responses/location.schema.json"
 }
