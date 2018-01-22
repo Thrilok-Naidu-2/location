@@ -15,12 +15,12 @@ public class LocationTimesFactory {
 		return new LocationTimes(locationId, tradingHours);
 	}
 
-	public static OperationalTimesSchedule tradingHours(Instant lastUpdated, WeeklySchedule base, WeeklyScheduleException... exceptions) {
-		return new OperationalTimesSchedule(lastUpdated, base, asNoNullsList(exceptions));
+	public static OperationalTimesSchedule tradingHours(Instant lastUpdatedSource, String messageId, WeeklySchedule base, WeeklyScheduleException... exceptions) {
+		return new OperationalTimesSchedule(lastUpdatedSource, messageId, base, asNoNullsList(exceptions));
 	}
 
-	public static Instant lastUpdated(String lastUpdated) {
-		return Instant.parse(lastUpdated);
+	public static Instant lastUpdatedSource(String lastUpdatedSource) {
+		return Instant.parse(lastUpdatedSource);
 	}
 
 	public static WeeklySchedule base(ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {

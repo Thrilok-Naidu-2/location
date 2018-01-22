@@ -87,6 +87,12 @@ public class SiteCdf {
         @XStreamAlias("SiteLongitude")
         private String siteLongitude;
 
+        @XStreamAlias("SalesOrg")
+        private String salesOrg;
+
+        @XStreamAlias("DistrChannel")
+        private String distrChannel;
+
         @XStreamAlias("POS")
         private Pos pos;
 
@@ -269,12 +275,23 @@ public class SiteCdf {
             @XStreamAlias("DeptNo")
             private String deptNo;
 
+            @XStreamAlias("ItemPriceListType")
+            private String itemPriceListType;
+
             public String getDeptNo() {
                 return deptNo;
             }
 
             public void setDeptNo(final String deptNo) {
                 this.deptNo = deptNo;
+            }
+
+            public String getItemPriceListType() {
+                return itemPriceListType;
+            }
+
+            public void setItemPriceListType(String itemPriceListType) {
+                this.itemPriceListType = itemPriceListType;
             }
         }
 
@@ -432,6 +449,22 @@ public class SiteCdf {
 
         public void setSiteLongitude(final String siteLongitude) {
             this.siteLongitude = siteLongitude;
+        }
+
+        public String getSalesOrg() {
+            return salesOrg;
+        }
+
+        public void setSalesOrg(String salesOrg) {
+            this.salesOrg = salesOrg;
+        }
+
+        public String getDistrChannel() {
+            return distrChannel;
+        }
+
+        public void setDistrChannel(String distrChannel) {
+            this.distrChannel = distrChannel;
         }
     }
 

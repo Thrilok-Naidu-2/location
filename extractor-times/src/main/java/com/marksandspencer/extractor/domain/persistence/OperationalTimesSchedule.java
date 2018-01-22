@@ -19,6 +19,12 @@ public class OperationalTimesSchedule {
 	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 	private Instant lastUpdated;
 
+	@JsonSerialize(using = CustomInstantIsoSerializer.class)
+	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+	private Instant lastUpdatedSource;
+
+	private String messageId;
+
 	private WeeklySchedule base;
 
 	private List<WeeklyScheduleException> exceptions;
@@ -30,8 +36,9 @@ public class OperationalTimesSchedule {
 	public OperationalTimesSchedule() {
 	}
 
-	public OperationalTimesSchedule(final Instant lastUpdated, final WeeklySchedule base, final List<WeeklyScheduleException> exceptions) {
-		this.lastUpdated = lastUpdated;
+	public OperationalTimesSchedule(final Instant lastUpdatedSource, String messageId, final WeeklySchedule base, final List<WeeklyScheduleException> exceptions) {
+		this.lastUpdatedSource = lastUpdatedSource;
+		this.messageId = messageId;
 		this.base = base;
 		this.exceptions = exceptions;
 	}
@@ -56,6 +63,22 @@ public class OperationalTimesSchedule {
 		this.exceptions = exceptions;
 	}
 
+	public Instant getLastUpdatedSource() {
+		return lastUpdatedSource;
+	}
+
+	public void setLastUpdatedSource(Instant lastUpdatedSource) {
+		this.lastUpdatedSource = lastUpdatedSource;
+	}
+
+	public String getMessageId() {
+		return messageId;
+	}
+
+	public void setMessageId(String messageId) {
+		this.messageId = messageId;
+	}
+
 	@Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -69,7 +92,8 @@ public class OperationalTimesSchedule {
 		final OperationalTimesSchedule that = (OperationalTimesSchedule) o;
 
 		return new EqualsBuilder()
-				.append(lastUpdated, that.lastUpdated)
+				.append(lastUpdatedSource, that.lastUpdatedSource)
+				.append(messageId, that.messageId)
 				.append(base, that.base)
 				.append(exceptions, that.exceptions)
 				.isEquals();
@@ -78,7 +102,8 @@ public class OperationalTimesSchedule {
 	@Override
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
-				.append(lastUpdated)
+				.append(lastUpdatedSource)
+				.append(messageId)
 				.append(base)
 				.append(exceptions)
 				.toHashCode();
@@ -87,7 +112,8 @@ public class OperationalTimesSchedule {
 	@Override
 	public String toString() {
 		return new ToStringBuilder(this)
-				.append("lastUpdated", lastUpdated)
+				.append("lastUpdatedSource", lastUpdatedSource)
+				.append("messageId", messageId)
 				.append("base", base)
 				.append("exceptions", exceptions)
 				.toString();
