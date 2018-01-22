@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -363,71 +364,31 @@ public class Location {
 
     @Override
     public String toString() {
-        return "Location{"
-                + "locationId='" + locationId
-                + '\''
-                + ", locationOpeningDate='"
-                + locationOpeningDate
-                + '\''
-                + ", locationClosingDate='"
-                + locationClosingDate
-                + '\''
-                + ", timeZoneOffset='"
-                + timeZoneOffset
-                + '\''
-                + ", currencyCode='"
-                + currencyCode
-                + '\''
-                + ", locationOpenForDeliveriesDate='"
-                + locationOpenForDeliveriesDate
-                + '\''
-                + ", locationManagerId='"
-                + locationManagerId
-                + '\''
-                + ", locationStatus="
-                + locationStatus
-                + '\''
-                + ", locationName='"
-                + locationName
-                + '\''
-                + ", latitude='"
-                + latitude
-                + '\''
-                + ", longitude='"
-                + longitude
-                + '\''
-                + ", locationDescription='"
-                + locationDescription
-                + '\''
-                + ", locationCategory='"
-                + locationCategory
-                + '\''
-                + ", telephone='"
-                + telephone
-                + '\''
-                + ", email='"
-                + email
-                + '\''
-                + ", address="
-                + address
-                + '\''
-                + ", locationProfile="
-                + locationProfile
-                + '\''
-                + ", legacyShortDesc="
-                + legacyShortDesc
-                + '\''
-                + ", facilities="
-                + facilities
-                + '\''
-                + ", salesOrganisation="
-                + salesOrganisation
-                + ", distributionChannel="
-                + distributionChannel
-                + '\''
-                + ", priceList="
-                + priceList
-                + '}';
+        return new ToStringBuilder(this)
+                .append("locationId", locationId)
+                .append("sapSiteCode", sapSiteCode)
+                .append("locationOpeningDate", locationOpeningDate)
+                .append("locationClosingDate", locationClosingDate)
+                .append("timeZoneOffset", timeZoneOffset)
+                .append("currencyCode", currencyCode)
+                .append("locationOpenForDeliveriesDate", locationOpenForDeliveriesDate)
+                .append("locationManagerId", locationManagerId)
+                .append("locationStatus", locationStatus)
+                .append("locationName", locationName)
+                .append("latitude", latitude)
+                .append("longitude", longitude)
+                .append("locationDescription", locationDescription)
+                .append("telephone", telephone)
+                .append("email", email)
+                .append("address", address)
+                .append("locationProfile", locationProfile)
+                .append("locationCategory", locationCategory)
+                .append("legacyShortDesc", legacyShortDesc)
+                .append("facilities", facilities)
+                .append("salesOrganisation", salesOrganisation)
+                .append("distributionChannel", distributionChannel)
+                .append("priceList", priceList)
+                .toString();
     }
 
     public static class Email {
