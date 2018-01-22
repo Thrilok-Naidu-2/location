@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
@@ -48,7 +49,7 @@ public class Location {
 
     private LocationEnums.LocationCategory locationCategory;
 
-    private Instant lastUpdatedTimestamp;
+    private Instant lastUpdatedSource;
 
     private String siteCat;
 
@@ -61,6 +62,11 @@ public class Location {
     private String distributionChannel;
 
     private String priceList;
+
+    private String messageId;
+
+    @LastModifiedDate
+    private Instant lastUpdated;
 
     public String getLocationId() {
         return locationId;
@@ -206,12 +212,12 @@ public class Location {
         this.locationProfile = locationProfile;
     }
 
-    public Instant getLastUpdatedTimestamp() {
-        return lastUpdatedTimestamp;
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
     }
 
-    public void setLastUpdatedTimestamp(final Instant lastUpdatedTimestamp) {
-        this.lastUpdatedTimestamp = lastUpdatedTimestamp;
+    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
     }
 
     public String getSiteCat() {
@@ -262,6 +268,22 @@ public class Location {
         this.priceList = priceList;
     }
 
+    public String getMessageId() {
+        return messageId;
+    }
+
+    public void setMessageId(String messageId) {
+        this.messageId = messageId;
+    }
+
+    public Instant getLastUpdated() {
+        return lastUpdated;
+    }
+
+    public void setLastUpdated(Instant lastUpdated) {
+        this.lastUpdated = lastUpdated;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this)
@@ -283,7 +305,8 @@ public class Location {
                 .append("address", address)
                 .append("locationProfile", locationProfile)
                 .append("locationCategory", locationCategory)
-                .append("lastUpdatedTimestamp", lastUpdatedTimestamp)
+                .append("lastUpdatedSource", lastUpdatedSource)
+                .append("messageId", messageId)
                 .append("salesOrganisation", salesOrganisation)
                 .append("distributionChannel", distributionChannel)
                 .append("priceList", priceList)

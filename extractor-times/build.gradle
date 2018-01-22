@@ -16,6 +16,7 @@ dependencies {
     compile "org.springframework:spring-oxm:5.0.2.RELEASE"
     compile "org.springframework.kafka:spring-kafka:1.2.2.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:1.2.2.RELEASE"
+    compile "com.thoughtworks.xstream:xstream:1.4.10"
 
     compile "com.marksandspencer:common-utils:0.4"
 

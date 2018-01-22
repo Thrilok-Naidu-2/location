@@ -52,8 +52,9 @@ public class I005ParserTest {
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("OpenForDelivery"));
-        assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_TIMESTAMP).toString()));
+        assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_SOURCE).toString()));
         assertThat(location.getLegacyShortDesc(), is("042"));
+        assertThat(location.getMessageId(), is(I0005MessageFactory.MESSAGE_ID));
     }
 
     @Test
@@ -66,10 +67,11 @@ public class I005ParserTest {
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC"));
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("OpenForDelivery"));
-        assertThat(location.getLastUpdatedTimestamp().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_TIMESTAMP).toString()));
+        assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_SOURCE).toString()));
         assertThat(location.getFacilities().getTillPointSales(), is(true));
         assertThat(location.getFacilities().getNewSellingChannel(), is(true));
 	    assertThat(location.getFacilities().getBakery(), is(false));
+        assertThat(location.getMessageId(), is(I0005MessageFactory.MESSAGE_ID));
     }
 
     @Test
@@ -223,4 +225,12 @@ public class I005ParserTest {
         assertEquals("PriceList did not match" , "05" , locationList.get(0).getPriceList());
     }
 
+    @Test
+    public void testParseWhenHeaderDataisMissing() {
+        final List<Location> locationList = parser.parse(I0005MessageFactory.buildMockedSiteCdfWithoutHeaderValues());
+        final Location location = locationList.get(0);
+        assertThat(location.getMessageId(), is(I0005MessageFactory.NOT_DEFINED_MESSAGE_ID));
+        assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.NOT_DEFINED_LAST_UPDATED_SOURCE).toString()));
+
+    }
 }

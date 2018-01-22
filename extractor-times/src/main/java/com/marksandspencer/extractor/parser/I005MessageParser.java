@@ -10,8 +10,8 @@ import com.marksandspencer.extractor.domain.persistence.OperationalTimesSchedule
 import com.marksandspencer.extractor.domain.persistence.ScheduleTimes;
 import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
 import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleException;
-import com.marksandspencer.helper.datetime.DateParserUtils;
 import com.marksandspencer.utils.datetime.LocalTimeUtils;
+import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,9 +41,12 @@ public class I005MessageParser {
 
 	private final I005MessageValidator i005MessageValidator;
 
+	private final CommonUtils commonUtils;
+
 	@Autowired
-	public I005MessageParser(I005MessageValidator i005MessageValidator) {
+	public I005MessageParser(I005MessageValidator i005MessageValidator, CommonUtils commonUtils) {
 		this.i005MessageValidator = i005MessageValidator;
+		this.commonUtils = commonUtils;
 	}
 
 	public List<LocationTimes> parse(I005Message i005Message) {
@@ -53,9 +56,11 @@ public class I005MessageParser {
 
 		Instant messageTimestamp = retrieveMessageTimestamp(i005Message);
 
+		String messageId = retrieveMessageId(i005Message);
+
 		List<I005Message.Site> sites = getSites(i005Message);
 
-		List<LocationTimes> locationTimesForAllLocations = sites.stream().filter(i005MessageValidator::isValidSite).map(site -> parseLocationTimesForSite(site, messageTimestamp)).filter(Objects::nonNull).collect(toList());
+		List<LocationTimes> locationTimesForAllLocations = sites.stream().filter(i005MessageValidator::isValidSite).map(site -> parseLocationTimesForSite(site, messageTimestamp, messageId)).filter(Objects::nonNull).collect(toList());
 
 		return locationTimesForAllLocations;
 	}
@@ -65,7 +70,7 @@ public class I005MessageParser {
 		return sites != null ? sites : emptyList();
 	}
 
-	private LocationTimes parseLocationTimesForSite(I005Message.Site site, Instant messageTimestamp) {
+	private LocationTimes parseLocationTimesForSite(I005Message.Site site, Instant messageTimestamp, String messageId) {
 		try {
 			String locationId = retrieveLocationId(site);
 
@@ -73,7 +78,7 @@ public class I005MessageParser {
 
 			logger.info("Parsing location times for site.");
 
-			OperationalTimesSchedule tradingHours = retrieveTradingHours(site, messageTimestamp);
+			OperationalTimesSchedule tradingHours = retrieveTradingHours(site, messageTimestamp, messageId);
 
 			return new LocationTimes(locationId, tradingHours);
 
@@ -87,13 +92,17 @@ public class I005MessageParser {
 		}
 	}
 
-	private OperationalTimesSchedule retrieveTradingHours(I005Message.Site site, Instant messageTimestamp) {
+	private OperationalTimesSchedule retrieveTradingHours(I005Message.Site site, Instant messageTimestamp, String messageId) {
 
 		WeeklySchedule baseSchedule = retrieveBaseSchedule(site.getGoodsReceipt());
 
 		List<WeeklyScheduleException> scheduleExceptions = retrieveScheduleExceptions(site.getTradingHoursExceptions());
 
-		return new OperationalTimesSchedule(messageTimestamp, baseSchedule, asNoNullsList(scheduleExceptions));
+		OperationalTimesSchedule operationalTimesSchedule = new OperationalTimesSchedule(messageTimestamp, messageId, baseSchedule, asNoNullsList(scheduleExceptions));
+
+		operationalTimesSchedule.setLastUpdated(Instant.now());
+
+		return operationalTimesSchedule;
 	}
 
 	private WeeklySchedule retrieveBaseSchedule(GoodsReceipt goodsReceipt) {
@@ -291,13 +300,19 @@ public class I005MessageParser {
 	 */
 	private Instant retrieveMessageTimestamp(I005Message i005Message) {
 		I005Message.Header header = i005Message.getHeader();
-		if (header != null) {
-			String createdAt = header.getCreatedAt();
-			if (createdAt != null) {
-				return DateParserUtils.formatDateTime(createdAt);
-			}
-		}
-		return null;
+		String createdAt = header != null ? header.getCreatedAt() : null;
+
+		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedTimestamp", Instant.class);
+	}
+
+	/**
+	 * Note: Common logic between different extractors.
+	 */
+	private String retrieveMessageId(I005Message i005Message) {
+		I005Message.Header header = i005Message.getHeader();
+		String messageId =  header != null ? header.getMessageId() : null;
+
+		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
 	}
 
 }
