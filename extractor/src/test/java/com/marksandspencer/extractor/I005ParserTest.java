@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.helper.location.DateParserUtils;
 
+import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.Before;
@@ -223,6 +224,24 @@ public class I005ParserTest {
         assertEquals("SalesOrg did not match" , "1000" , locationList.get(0).getSalesOrganisation());
         assertEquals("DistributionChannel did not match" , "01" , locationList.get(0).getDistributionChannel());
         assertEquals("PriceList did not match" , "05" , locationList.get(0).getPriceList());
+    }
+
+    @Test
+    public void testParserShouldReturnNotDefinedWhenNoValidPriceListTypeIsGiven() throws Exception {
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
+
+        SiteCdf.Site.ArticleGroup articleGroup = new SiteCdf.Site.ArticleGroup();
+        articleGroup.setItemPriceListType("M031_0");
+
+        List list = new ArrayList();
+        list.add(articleGroup);
+
+        siteCdf.getPayload().getSite().get(0).setArticleGroupList(list);
+
+        when(m031Service.getPriceListFromSiteRef(anyString())).thenThrow(new Exception());
+
+        List<Location> locationList = parser.parse(siteCdf);
+        assertEquals("PriceList did not match" , LoggingConstants.STRING_SHORT_NOT_DEFINED , locationList.get(0).getPriceList());
     }
 
     @Test
