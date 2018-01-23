@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.marksandspencer.extractor.utils.I0005MessageFactory.buildMockedSiteCdfFacilityTest;
+import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
@@ -233,10 +234,7 @@ public class I005ParserTest {
         SiteCdf.Site.ArticleGroup articleGroup = new SiteCdf.Site.ArticleGroup();
         articleGroup.setItemPriceListType("M031_0");
 
-        List list = new ArrayList();
-        list.add(articleGroup);
-
-        siteCdf.getPayload().getSite().get(0).setArticleGroupList(list);
+        siteCdf.getPayload().getSite().get(0).setArticleGroupList(asList(articleGroup));
 
         when(m031Service.getPriceListFromSiteRef(anyString())).thenThrow(new Exception());
 
