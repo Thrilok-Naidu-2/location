@@ -25,6 +25,8 @@ public class Location {
 
     private String currencyCode;
 
+    private String language;
+
     private LocalDate locationOpenForDeliveriesDate;
 
     private String locationManagerId;
@@ -114,6 +116,14 @@ public class Location {
 
     public void setCurrencyCode(final String currencyCode) {
         this.currencyCode = currencyCode;
+    }
+
+    public String getLanguage() {
+        return language;
+    }
+
+    public void setLanguage(String language) {
+        this.language = language;
     }
 
     public LocalDate getLocationOpenForDeliveriesDate() {
@@ -293,6 +303,7 @@ public class Location {
                 .append("locationClosingDate", locationClosingDate)
                 .append("timeZoneOffset", timeZoneOffset)
                 .append("currencyCode", currencyCode)
+                .append("language", language)
                 .append("locationOpenForDeliveriesDate", locationOpenForDeliveriesDate)
                 .append("locationManagerId", locationManagerId)
                 .append("locationStatus", locationStatus)

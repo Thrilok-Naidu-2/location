@@ -11,6 +11,7 @@ import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.location.DateParserUtils;
+import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang.StringUtils;
@@ -33,12 +34,15 @@ public class I005Parser {
 
 	private final M031Service m031Service;
 
+	private final M030Service m030Service;
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
-	public I005Parser(CommonUtils commonUtils, M031Service m031Service) {
+	public I005Parser(CommonUtils commonUtils, M031Service m031Service, M030Service m030Service) {
 		this.commonUtils = commonUtils;
 		this.m031Service = m031Service;
+		this.m030Service = m030Service;
 	}
 
 	public List<Location> parse(final SiteCdf siteCdf) {
@@ -70,6 +74,7 @@ public class I005Parser {
 					location.setLocationProfile(retrieveProfile(site));
 					location.setLocationStatus(retrieveLocationStatus(site));
 					location.setCurrencyCode(retrieveCurrencyCode(site));
+					location.setLanguage(retrieveLanguage(site));
 					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
 					location.setFacilities(retrieveStoreFacilities(site));
 					location.setMessageId(retrieveMessageId(siteCdf.getHeader()));
@@ -112,6 +117,16 @@ public class I005Parser {
 		}
 
 		return (String) commonUtils.requiredShortFieldConversion(currencyCode, "PosCurrency");
+	}
+
+	private String retrieveLanguage(SiteCdf.Site site) {
+		String language = null;
+		if (site.getContacts() != null && StringUtils.isNotBlank(site.getContacts().getLangKey())) {
+			language = m030Service.getTwoCharLangCodeFromOneCharLangKey(site.getContacts().getLangKey());
+		} else {
+			language = "EN";
+		}
+		return language;
 	}
 
 	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {

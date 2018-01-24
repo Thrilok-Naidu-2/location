@@ -42,6 +42,7 @@ public class LocationExtractor {
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
+        System.out.println("Record is " + record);
         try {
             SiteCdf siteCdf = null;
             try {

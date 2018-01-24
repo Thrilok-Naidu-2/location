@@ -146,6 +146,12 @@
       "minLength": 2,
       "maxLength": 3
     },
+    "language": {
+      "description": "Language ISO used for Communication or Description. Mapping I0005 Site.Contacts.LangKey and using mapping table M030",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 2
+    },
     "longitude": {
       "description": "Longitude location reference of a site or position. Longitude field is DDD.MM.SS.X, Where DDD is Degrees and can have values 00 to 180. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59.Where X is direction and can have values E, W to represent east, and west. Mapping I005/Site/SiteLongitude",
       "type": "string",
@@ -244,6 +250,7 @@
     "locationProfile",
     "locationCategory",
     "currencyCode",
+    "language",
     "locationStatus"
   ]
 }
