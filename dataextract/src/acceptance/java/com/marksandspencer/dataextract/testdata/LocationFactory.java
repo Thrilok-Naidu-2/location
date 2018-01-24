@@ -54,6 +54,9 @@ public class LocationFactory {
         telephone.setPhoneType("Office1");
         location.setTelephone(telephone);
 
+        location.setDistributionChannel("01");
+        location.setSalesOrganisation("1000");
+        location.setPriceList("05");
         return location;
     }
 

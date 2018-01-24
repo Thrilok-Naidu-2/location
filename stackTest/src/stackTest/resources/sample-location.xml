@@ -135,7 +135,7 @@
             <MessageFunc>005</MessageFunc>
             <ArticleGroup>
                 <DeptNo>ZF01</DeptNo>
-                <ItemPriceListType>M031_SV1</ItemPriceListType>
+                <ItemPriceListType>Z205</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>

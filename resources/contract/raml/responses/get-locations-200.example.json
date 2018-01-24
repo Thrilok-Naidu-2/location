@@ -37,7 +37,10 @@
         "customerOrdering": true,
         "hotFoodSeating": false,
         "tillPointSales": true
-      }
+      },
+      "salesOrganisation" : "1000",
+      "distributionChannel" : "01",
+      "priceList" : "05"
     },
     {
       "locationId": "5012068013125",
@@ -76,7 +79,10 @@
         "customerOrdering": true,
         "hotFoodSeating": true,
         "tillPointSales": true
-      }
+      },
+      "salesOrganisation" : "1000",
+      "distributionChannel" : "01",
+      "priceList" : "05"
     }
   ]
 }
