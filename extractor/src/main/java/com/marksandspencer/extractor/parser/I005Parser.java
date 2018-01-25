@@ -125,17 +125,15 @@ public class I005Parser {
 
 	private String retrieveLanguage(SiteCdf.Site site) {
 		String language = null;
-		if (site.getContacts() != null) {
+		if (site.getContacts() != null && site.getContacts().getLangKey() != null) {
 			try {
 				language = m030Service.getTwoCharLangCodeFromOneCharLangKey(site.getContacts().getLangKey());
 			} catch (NoSuchElementException e) {
 				// in case any unexpected value comes for language in xml explicitly setting it as "EN" (the default)
 				language = "EN";
 			}
-		} else {
-			language = "EN";
 		}
-		return (String) commonUtils.requiredShortFieldConversion(language, "language");
+		return commonUtils.requiredShortFieldConversion(language, "language");
 	}
 
 	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {
