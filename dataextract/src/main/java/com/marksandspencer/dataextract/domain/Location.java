@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -36,7 +37,10 @@ import java.time.LocalDate;
         "timeZoneOffset",
         "locationStatus",
         "legacyShortDesc",
-        "facilities"
+        "facilities",
+        "salesOrganisation",
+        "distributionChannel",
+        "priceList"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Location {
@@ -107,6 +111,15 @@ public class Location {
 
     @JsonProperty
     private Facilities facilities;
+
+    @JsonProperty
+    private String salesOrganisation;
+
+    @JsonProperty
+    private String distributionChannel;
+
+    @JsonProperty
+    private String priceList;
 
     public String getLocationId() {
         return locationId;
@@ -274,6 +287,30 @@ public class Location {
         this.facilities = facilities;
     }
 
+    public String getSalesOrganisation() {
+        return salesOrganisation;
+    }
+
+    public void setSalesOrganisation(String salesOrganisation) {
+        this.salesOrganisation = salesOrganisation;
+    }
+
+    public String getDistributionChannel() {
+        return distributionChannel;
+    }
+
+    public void setDistributionChannel(String distributionChannel) {
+        this.distributionChannel = distributionChannel;
+    }
+
+    public String getPriceList() {
+        return priceList;
+    }
+
+    public void setPriceList(String priceList) {
+        this.priceList = priceList;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -304,6 +341,9 @@ public class Location {
                 .append(locationProfile, location.locationProfile)
                 .append(legacyShortDesc, location.legacyShortDesc)
                 .append(facilities, location.facilities)
+                .append(salesOrganisation, location.salesOrganisation)
+                .append(distributionChannel, location.distributionChannel)
+                .append(priceList, location.priceList)
                 .isEquals();
     }
 
@@ -330,71 +370,40 @@ public class Location {
                 .append(locationProfile)
                 .append(legacyShortDesc)
                 .append(facilities)
+                .append(salesOrganisation)
+                .append(distributionChannel)
+                .append(priceList)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
-        return "Location{"
-                + "locationId='" + locationId
-                + '\''
-                + ", locationOpeningDate='"
-                + locationOpeningDate
-                + '\''
-                + ", locationClosingDate='"
-                + locationClosingDate
-                + '\''
-                + ", timeZoneOffset='"
-                + timeZoneOffset
-                + '\''
-                + ", currencyCode='"
-                + currencyCode
-                + '\''
-                + ", language='"
-                + language
-                + '\''
-                + ", locationOpenForDeliveriesDate='"
-                + locationOpenForDeliveriesDate
-                + '\''
-                + ", locationManagerId='"
-                + locationManagerId
-                + '\''
-                + ", locationStatus="
-                + locationStatus
-                + '\''
-                + ", locationName='"
-                + locationName
-                + '\''
-                + ", latitude='"
-                + latitude
-                + '\''
-                + ", longitude='"
-                + longitude
-                + '\''
-                + ", locationDescription='"
-                + locationDescription
-                + '\''
-                + ", locationCategory='"
-                + locationCategory
-                + '\''
-                + ", telephone='"
-                + telephone
-                + '\''
-                + ", email='"
-                + email
-                + '\''
-                + ", address="
-                + address
-                + '\''
-                + ", locationProfile="
-                + locationProfile
-                + '\''
-                + ", legacyShortDesc="
-                + legacyShortDesc
-                + '\''
-                + ", facilities="
-                + facilities
-                + '}';
+        return new ToStringBuilder(this)
+                .append("locationId", locationId)
+                .append("sapSiteCode", sapSiteCode)
+                .append("locationOpeningDate", locationOpeningDate)
+                .append("locationClosingDate", locationClosingDate)
+                .append("timeZoneOffset", timeZoneOffset)
+                .append("currencyCode", currencyCode)
+                .append("language", language)
+                .append("locationOpenForDeliveriesDate", locationOpenForDeliveriesDate)
+                .append("locationManagerId", locationManagerId)
+                .append("locationStatus", locationStatus)
+                .append("locationName", locationName)
+                .append("latitude", latitude)
+                .append("longitude", longitude)
+                .append("locationDescription", locationDescription)
+                .append("telephone", telephone)
+                .append("email", email)
+                .append("address", address)
+                .append("locationProfile", locationProfile)
+                .append("locationCategory", locationCategory)
+                .append("legacyShortDesc", legacyShortDesc)
+                .append("facilities", facilities)
+                .append("salesOrganisation", salesOrganisation)
+                .append("distributionChannel", distributionChannel)
+                .append("priceList", priceList)
+                .toString();
     }
 
     public static class Email {

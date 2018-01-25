@@ -83,6 +83,8 @@ public class LocationFactory {
 //                DateParserUtils.formatDate("19990424000000"));
 //        location.setLocationOpeningDate(
 //                DateParserUtils.formatDate("19990312000000"));
+        location.setSalesOrganisation("1000");
+        location.setDistributionChannel("0");
         location.setCurrencyCode("GBP");
         location.setLanguage("EN");
         location.setLocationDescription("Manchester");
@@ -168,6 +170,8 @@ public class LocationFactory {
         location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
         location.setLegacyShortDesc("137");
         location.setSapSiteCode("1371");
+        location.setSalesOrganisation("1000");
+        location.setDistributionChannel("0");
         locations.add(location);
 
         final Location location_1 = new Location();
@@ -183,6 +187,8 @@ public class LocationFactory {
         location_1.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
         location_1.setLegacyShortDesc("917");
         location_1.setSapSiteCode("1379");
+        location_1.setSalesOrganisation("1000");
+        location_1.setDistributionChannel("0");
         locations.add(location_1);
 
         final Location location_2 = new Location();
@@ -198,6 +204,8 @@ public class LocationFactory {
         location_2.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
         location_2.setLegacyShortDesc("097");
         location_2.setSapSiteCode("0974");
+        location_2.setSalesOrganisation("1000");
+        location_2.setDistributionChannel("0");
         locations.add(location_2);
 
         final Location location_3 = new Location();
@@ -213,6 +221,8 @@ public class LocationFactory {
         location_3.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
         location_3.setLegacyShortDesc("822");
         location_3.setSapSiteCode("1178");
+        location_3.setSalesOrganisation("1000");
+        location_3.setDistributionChannel("0");
         locations.add(location_3);
 
         return locations;

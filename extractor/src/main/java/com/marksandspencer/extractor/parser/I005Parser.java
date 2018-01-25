@@ -12,6 +12,7 @@ import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.location.DateParserUtils;
 import com.marksandspencer.utils.middleware.service.M030Service;
+import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang.StringUtils;
@@ -100,7 +101,9 @@ public class I005Parser {
 				try {
 					priceList = m031Service.getPriceListFromSiteRef(priceListType);
 				} catch (Exception exception) {
-					throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
+					logger.error("Exception while getting priceList from M031. Could not find priceList for the following priceListType(ItemPriceListType):" + priceListType);
+					priceList = LoggingConstants.STRING_SHORT_NOT_DEFINED;
+
 				}
 			}
 

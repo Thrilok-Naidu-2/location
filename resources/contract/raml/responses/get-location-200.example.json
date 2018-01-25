@@ -36,5 +36,8 @@
     "customerOrdering": true,
     "hotFoodSeating": false,
     "tillPointSales": true
-  }
+  },
+  "salesOrganisation" : "1000",
+  "distributionChannel" : "01",
+  "priceList" : "05"
 }
