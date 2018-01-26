@@ -16,3 +16,4 @@
 * trigger deploy 02
 * trigger for dev cluster v3
 * triggering a build
+* trigger stack test
