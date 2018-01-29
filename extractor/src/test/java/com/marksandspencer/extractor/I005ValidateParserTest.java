@@ -23,6 +23,7 @@ import org.mockito.runners.MockitoJUnitRunner;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import static junit.framework.TestCase.assertTrue;
 import static org.junit.Assert.assertEquals;
@@ -49,7 +50,6 @@ public class I005ValidateParserTest {
     @Test
     public void testValidatedLocation() throws IOException, ProcessingException {
         final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
-        when(m030Service.getTwoCharLangCodeFromOneCharLangKey(anyString())).thenReturn("EN");
         final List<Location> resultLocationList = i005Parser.parse(siteCdf);
         assertTrue(validationJsonUtils.getJsonValidationReport(resultLocationList.get(0)).isSuccess());
     }
@@ -72,13 +72,14 @@ public class I005ValidateParserTest {
     public void testValidLocationMissingRequiredAttrs() throws IOException, ProcessingException {
         final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).getContacts().setSupplierName(null);
-        siteCdf.getPayload().getSite().get(0).getContacts().setLangKey(null);
         siteCdf.getPayload().getSite().get(0).getContacts().setPostalAddress(null);
         siteCdf.getPayload().getSite().get(0).getContacts().setCompanyPostalCode(null);
+        siteCdf.getPayload().getSite().get(0).getContacts().setLangKey("?");
         siteCdf.getPayload().getSite().get(0).setSiteProfile(null);
         siteCdf.getPayload().getSite().get(0).setSiteCat(null);
         siteCdf.getPayload().getSite().get(0).setPos(null);
         siteCdf.getPayload().getSite().get(0).setLayout(null);
+        when(m030Service.getTwoCharLangCodeFromOneCharLangKey(anyString())).thenThrow(NoSuchElementException.class);
 
         final List<Location> resultLocationList = i005Parser.parse(siteCdf);
 

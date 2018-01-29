@@ -11,8 +11,8 @@ import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.location.DateParserUtils;
-import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.logging.LoggingConstants;
+import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang.StringUtils;
@@ -124,14 +124,17 @@ public class I005Parser {
 	}
 
 	private String retrieveLanguage(SiteCdf.Site site) {
-		String language = null;
+		String language;
 		if (site.getContacts() != null && site.getContacts().getLangKey() != null) {
 			try {
 				language = m030Service.getTwoCharLangCodeFromOneCharLangKey(site.getContacts().getLangKey());
 			} catch (NoSuchElementException e) {
-				// in case any unexpected value comes for language in xml explicitly setting it as "EN" (the default)
-				language = "EN";
+				// in case any unexpected value comes for language in xml setting it as null
+				language = null;
 			}
+		} else {
+			// in case language keys is missing in xml setting the default value
+			language = "EN";
 		}
 		return commonUtils.requiredShortFieldConversion(language, "language");
 	}
