@@ -9,7 +9,7 @@ import com.marksandspencer.extractor.parser.I005Parser;
 
 import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.helper.location.DateParserUtils;
-
+import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
@@ -37,11 +37,14 @@ public class I005ParserTest {
     @Mock
     private M031Service m031Service;
 
+    @Mock
+    private M030Service m030Service;
+
     private I005Parser parser;
 
     @Before
     public void setUp() {
-        parser = new I005Parser(new CommonUtils(), m031Service);
+        parser = new I005Parser(new CommonUtils(), m031Service, m030Service);
     }
 
     @Test

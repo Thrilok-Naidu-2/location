@@ -22,7 +22,7 @@ dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.10"
 
     compile "com.marksandspencer:eventhub-framework:0.1"
-    compile "com.marksandspencer:common-utils:0.4"
+    compile "com.marksandspencer:common-utils:0.5"
 
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"

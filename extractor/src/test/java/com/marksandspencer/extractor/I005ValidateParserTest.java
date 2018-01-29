@@ -10,26 +10,42 @@ import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
+import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Spy;
+import org.mockito.runners.MockitoJUnitRunner;
+
 
 import java.io.IOException;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import static junit.framework.TestCase.assertTrue;
 import static org.junit.Assert.assertEquals;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.anyString;
 
-
+@RunWith(MockitoJUnitRunner.class)
 public class I005ValidateParserTest {
 
     @Mock
     private M031Service m031Service;
 
+    @Mock
+    private M030Service m030Service;
+
+    @Spy
+    private CommonUtils commonUtils;
+
     private ValidationJsonUtils validationJsonUtils = new ValidationJsonUtils("resource:/contract/raml/responses/location.schema.json");
 
-    private I005Parser i005Parser = new I005Parser(new CommonUtils(), m031Service);
+    @InjectMocks
+    private I005Parser i005Parser;
 
     @Test
     public void testValidatedLocation() throws IOException, ProcessingException {
@@ -46,6 +62,7 @@ public class I005ValidateParserTest {
      * locationProfile.
      * locationCategory.
      * currencyCode.
+     * language.
      * locationStatus.
      *
      * @throws IOException - if cant load schema
@@ -57,10 +74,12 @@ public class I005ValidateParserTest {
         siteCdf.getPayload().getSite().get(0).getContacts().setSupplierName(null);
         siteCdf.getPayload().getSite().get(0).getContacts().setPostalAddress(null);
         siteCdf.getPayload().getSite().get(0).getContacts().setCompanyPostalCode(null);
+        siteCdf.getPayload().getSite().get(0).getContacts().setLangKey("?");
         siteCdf.getPayload().getSite().get(0).setSiteProfile(null);
         siteCdf.getPayload().getSite().get(0).setSiteCat(null);
         siteCdf.getPayload().getSite().get(0).setPos(null);
         siteCdf.getPayload().getSite().get(0).setLayout(null);
+        when(m030Service.getTwoCharLangCodeFromOneCharLangKey(anyString())).thenThrow(NoSuchElementException.class);
 
         final List<Location> resultLocationList = i005Parser.parse(siteCdf);
 
@@ -74,6 +93,7 @@ public class I005ValidateParserTest {
         assertEquals(LocationEnums.LocationProfile.NOT_DEFINED, resultLocationList.get(0).getLocationProfile());
         assertEquals(LocationEnums.LocationCategory.NOT_DEFINED, resultLocationList.get(0).getLocationCategory());
         assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultLocationList.get(0).getCurrencyCode());
+        assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultLocationList.get(0).getLanguage());
         assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultLocationList.get(0).getLocationStatus().getBlockingReason());
         assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultLocationList.get(0).getDistributionChannel());
         assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultLocationList.get(0).getSalesOrganisation());

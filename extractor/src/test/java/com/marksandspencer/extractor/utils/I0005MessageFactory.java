@@ -115,6 +115,7 @@ public class I0005MessageFactory {
         final SiteCdf.Site.Contacts contacts = new SiteCdf.Site.Contacts();
         contacts.setSupplierName("SUPPLIER");
         contacts.setSupplierAliasName("SUPPLIER LONG DESC");
+        contacts.setLangKey("E");
         final SiteCdf.Site.Layout layout = new SiteCdf.Site.Layout();
         layout.setBlockingReason("02");
         final SiteCdf.Site.Pos pos = new SiteCdf.Site.Pos();

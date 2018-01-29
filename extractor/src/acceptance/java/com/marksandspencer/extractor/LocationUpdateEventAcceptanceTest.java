@@ -104,6 +104,7 @@ public class LocationUpdateEventAcceptanceTest {
         location.setLocationName("LIVERPOOL");
         location.setLocationStatus(new LocationStatus());
         location.setCurrencyCode("GBP");
+        location.setLanguage("EN");
         return location;
     }
 

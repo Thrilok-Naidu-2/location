@@ -166,6 +166,9 @@ public class SiteCdf {
             @XStreamAlias("SupplierAliasName")
             protected String supplierAliasName;
 
+            @XStreamAlias("LangKey")
+            protected String langKey;
+
             @XStreamAlias("TelephoneNo")
             protected String telephoneNo;
 
@@ -232,6 +235,14 @@ public class SiteCdf {
 
             public void setSupplierAliasName(final String supplierAliasName) {
                 this.supplierAliasName = supplierAliasName;
+            }
+
+            public String getLangKey() {
+                return langKey;
+            }
+
+            public void setLangKey(String langKey) {
+                this.langKey = langKey;
             }
 
             public static class PostalAddress {

@@ -12,6 +12,7 @@ import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.location.DateParserUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
+import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang.StringUtils;
@@ -24,6 +25,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
 
@@ -34,12 +36,15 @@ public class I005Parser {
 
 	private final M031Service m031Service;
 
+	private final M030Service m030Service;
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
-	public I005Parser(CommonUtils commonUtils, M031Service m031Service) {
+	public I005Parser(CommonUtils commonUtils, M031Service m031Service, M030Service m030Service) {
 		this.commonUtils = commonUtils;
 		this.m031Service = m031Service;
+		this.m030Service = m030Service;
 	}
 
 	public List<Location> parse(final SiteCdf siteCdf) {
@@ -71,6 +76,7 @@ public class I005Parser {
 					location.setLocationProfile(retrieveProfile(site));
 					location.setLocationStatus(retrieveLocationStatus(site));
 					location.setCurrencyCode(retrieveCurrencyCode(site));
+					location.setLanguage(retrieveLanguage(site));
 					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
 					location.setFacilities(retrieveStoreFacilities(site));
 					location.setMessageId(retrieveMessageId(siteCdf.getHeader()));
@@ -115,6 +121,22 @@ public class I005Parser {
 		}
 
 		return (String) commonUtils.requiredShortFieldConversion(currencyCode, "PosCurrency");
+	}
+
+	private String retrieveLanguage(SiteCdf.Site site) {
+		String language;
+		if (site.getContacts() != null && site.getContacts().getLangKey() != null) {
+			try {
+				language = m030Service.getTwoCharLangCodeFromOneCharLangKey(site.getContacts().getLangKey());
+			} catch (NoSuchElementException e) {
+				// in case any unexpected value comes for language in xml setting it as null
+				language = null;
+			}
+		} else {
+			// in case language keys is missing in xml setting the default value
+			language = "EN";
+		}
+		return commonUtils.requiredShortFieldConversion(language, "language");
 	}
 
 	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {

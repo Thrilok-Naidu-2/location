@@ -27,6 +27,7 @@ import java.time.LocalDate;
         "locationProfile",
         "locationCategory",
         "currencyCode",
+        "language",
         "longitude",
         "latitude",
         "locationManagerId",
@@ -64,6 +65,9 @@ public class Location {
 
     @JsonProperty
     private String currencyCode;
+
+    @JsonProperty
+    private String language;
 
     @JsonProperty
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -161,6 +165,14 @@ public class Location {
 
     public void setCurrencyCode(final String currencyCode) {
         this.currencyCode = currencyCode;
+    }
+
+    public String getLanguage() {
+        return language;
+    }
+
+    public void setLanguage(String language) {
+        this.language = language;
     }
 
     public LocalDate getLocationOpenForDeliveriesDate() {
@@ -314,6 +326,7 @@ public class Location {
                 .append(locationClosingDate, location.locationClosingDate)
                 .append(timeZoneOffset, location.timeZoneOffset)
                 .append(currencyCode, location.currencyCode)
+                .append(language, location.language)
                 .append(locationOpenForDeliveriesDate, location.locationOpenForDeliveriesDate)
                 .append(locationManagerId, location.locationManagerId)
                 .append(locationStatus, location.locationStatus)
@@ -342,6 +355,7 @@ public class Location {
                 .append(locationClosingDate)
                 .append(timeZoneOffset)
                 .append(currencyCode)
+                .append(language)
                 .append(locationOpenForDeliveriesDate)
                 .append(locationManagerId)
                 .append(locationStatus)
@@ -371,6 +385,7 @@ public class Location {
                 .append("locationClosingDate", locationClosingDate)
                 .append("timeZoneOffset", timeZoneOffset)
                 .append("currencyCode", currencyCode)
+                .append("language", language)
                 .append("locationOpenForDeliveriesDate", locationOpenForDeliveriesDate)
                 .append("locationManagerId", locationManagerId)
                 .append("locationStatus", locationStatus)
