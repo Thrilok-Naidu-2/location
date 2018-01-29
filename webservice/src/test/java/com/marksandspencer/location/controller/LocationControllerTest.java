@@ -11,7 +11,6 @@ import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.apache.http.HttpStatus;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
@@ -22,7 +21,6 @@ import org.springframework.web.context.request.async.AsyncRequestTimeoutExceptio
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
-import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.mockito.Matchers.any;
@@ -37,11 +35,13 @@ public class LocationControllerTest {
 
 	private static final String LOCATION_PATH = "/api/locations/v1/";
 
-	private static final String getLocationPath = "id/";
+	private static final String getLocationPathId = "id/";
+
+	private static final String getLocationPathName = "name/";
 
 	private static final int MAXIMUM_POST_ELEMENTS = 100;
 
-	private final String mockedLocationId = "1234";
+	private final String mockedLocationId = "000000001234";
 
 	private final String locationName = "Donnington";
 
@@ -88,19 +88,23 @@ public class LocationControllerTest {
 		when(locationService.getLocationById(mockedLocationId)).thenReturn(LocationFactory.getLocation());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
-                .when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
+                .when().get(LOCATION_PATH + getLocationPathId + mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
 	}
 
-	// need to be added back once we are supporting xml response. right now xml reponse are not supported
-	@Ignore
 	@Test
-	public void shouldGetLocationByIdForXml() {
-		when(locationService.getLocationById(mockedLocationId)).thenReturn(LocationFactory.getLocation());
+	public void shouldGetLocationByNameForJson() {
+		when(locationService.getLocationByName(locationName)).thenReturn(LocationFactory.getLocation());
 
+		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
+				.when().get(LOCATION_PATH + getLocationPathName + locationName).then().statusCode(HttpStatus.SC_OK).assertThat()
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
+	}
+
+	@Test
+	public void shouldGetNotAcceptableForGetLocationByIdForXml() {
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(mockMvcBuilder)
-                .when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
-                .body(matchesXsdInClasspath("contract/raml/responses/get-location-200.schema.xsd"));
+                .when().get(LOCATION_PATH + getLocationPathId + mockedLocationId).then().statusCode(HttpStatus.SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -108,7 +112,7 @@ public class LocationControllerTest {
 		when(locationService.getLocationById(mockedLocationId)).thenThrow(new NoLocationFoundException("No location with location ID " + mockedLocationId + " found."));
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
-				.when().get(LOCATION_PATH + getLocationPath + mockedLocationId).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
+				.when().get(LOCATION_PATH + getLocationPathId + mockedLocationId).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
 				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
 	}
 
@@ -128,18 +132,14 @@ public class LocationControllerTest {
 	}
 
 	@Test
-	public void shouldGetLocationsByLocationIdForXmlResponse() {
-		when(locationService.getLocationById(anyList())).thenReturn(LocationFactory.getLocationsList());
-
+	public void shouldGetNotAcceptableForGetLocationsByLocationIdForXmlResponse() {
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(mockMvcBuilder).contentType(ContentType.JSON)
 				.body("{\"locationId\":[\"1\",\"2\"]"
 						+ "\n}")
 				.when().post(LOCATION_PATH
 				+ urlGetByIds)
-				.then().statusCode(200)
-				.body(matchesXsdInClasspath("contract/raml/responses/get-locations-200.schema.xsd"));;
+				.then().statusCode(HttpStatus.SC_NOT_ACCEPTABLE);
 
-		verify(locationService, times(1)).getLocationById(anyList());
 	}
 
 	@Test

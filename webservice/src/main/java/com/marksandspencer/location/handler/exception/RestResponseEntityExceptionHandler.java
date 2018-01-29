@@ -5,6 +5,7 @@ package com.marksandspencer.location.handler.exception;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
+import com.marksandspencer.location.exception.NoLocationTimesFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
@@ -36,6 +37,12 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(NoLocationFoundException.class)
 	public ResponseEntity<MessageResponse> noLocationFoundExceptionHandler(final NoLocationFoundException ex) {
+		String errorRef = logError(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + "  :  " + errorRef), HttpStatus.NOT_FOUND);
+	}
+
+	@ExceptionHandler(NoLocationTimesFoundException.class)
+	public ResponseEntity<MessageResponse> noLocationTimesFoundExceptionHandler(final NoLocationTimesFoundException ex) {
 		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + "  :  " + errorRef), HttpStatus.NOT_FOUND);
 	}

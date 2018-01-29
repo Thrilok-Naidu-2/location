@@ -1,7 +1,7 @@
 apiVersion: v1
 name: location-service-extractor
 version: 1
-description: Location-Service Enterprise Web Service for All locations
+description: Location-Service Enterprise Extractor
 home: https://github.com/DigitalInnovation/location-service
 sources:
   - https://github.com/DigitalInnovation/location-service

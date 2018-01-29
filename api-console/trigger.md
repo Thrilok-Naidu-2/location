@@ -4,3 +4,6 @@
 * Added grunt download to dockerfile
 * New console version was missing dependencies
 * Changed format of options
+* Trigger after npm fix
+* Trigger for production cfg change
+* Triggering a new build

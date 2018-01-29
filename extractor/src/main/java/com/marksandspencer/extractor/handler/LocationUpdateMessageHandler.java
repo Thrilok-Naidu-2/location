@@ -15,6 +15,8 @@ import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Change;
 import org.javers.core.diff.Diff;
 import org.javers.core.diff.changetype.ValueChange;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -29,6 +31,8 @@ import java.util.Map;
 
 @Component
 public class LocationUpdateMessageHandler {
+
+    Logger logger = LoggerFactory.getLogger(LocationUpdateMessageHandler.class);
 
     private static final String UPDATE_EVENT_TYPE = "location update";
 
@@ -47,16 +51,25 @@ public class LocationUpdateMessageHandler {
     @Value("${kafka.handler.baseProductUrl}")
     private String baseUrl;
 
-    public void processMessageIfMoreRecentThanExisting(final Location location, final Location existingLocation) {
-        if (locationIsMoreRecentThanLocation(location, existingLocation)) {
+    public void processMessageIfMoreRecentOrSameAsExisting(final Location location, final Location existingLocation) {
+        if (locationIsMoreRecentOrSameAsLocation(location, existingLocation)) {
             processMessage(location, existingLocation);
+        } else {
+            logger.info("Location not most recent Ignoring");
         }
     }
 
-    private boolean locationIsMoreRecentThanLocation(final Location location, final Location comparisonLocation) {
-        final Instant locationLastUpdatedTimestamp = location.getLastUpdatedTimestamp();
-        final Instant comparisonLocationLastUpdatedTimestamp = comparisonLocation.getLastUpdatedTimestamp();
-        return comparisonLocationLastUpdatedTimestamp == null || (locationLastUpdatedTimestamp != null && locationLastUpdatedTimestamp.isAfter(comparisonLocationLastUpdatedTimestamp));
+    private boolean locationIsMoreRecentOrSameAsLocation(final Location location, final Location comparisonLocation) {
+        final Instant locationLastUpdatedSource = location.getLastUpdatedSource();
+        final Instant comparisonLocationLastUpdatedSource = comparisonLocation.getLastUpdatedSource();
+        final int cmp = locationLastUpdatedSource.compareTo(comparisonLocationLastUpdatedSource);
+        if (cmp == 0 ) {
+            logger.info("Duplicate location. Overwriting");
+        }
+
+        return comparisonLocationLastUpdatedSource == null || (locationLastUpdatedSource != null
+                && cmp >= 0 );
+
     }
 
     private void processMessage(final Location location, final Location existingLocation) {

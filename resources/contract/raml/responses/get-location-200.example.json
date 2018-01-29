@@ -1,0 +1,39 @@
+{
+  "locationId": "5012068007704",
+  "sapSiteCode": "0770",
+  "locationDescription": "MARBLE ARCH",
+  "locationName": "MARBLE ARCH",
+  "telephone": {
+    "phoneNumber": "020 7935 7954",
+    "phoneType": "Office1"
+  },
+  "address": {
+    "city": "London",
+    "postcode": "W1C 1AP",
+    "country": "GB",
+    "addressLine": "458 Oxford Street"
+  },
+  "locationProfile": "M_S_Stores",
+  "locationCategory": "Store",
+  "currencyCode": "GBP",
+  "longitude": "000.09.10.W",
+  "latitude": "51.30.50.N",
+  "locationOpeningDate": "2008-10-27",
+  "locationClosingDate": "9999-12-31",
+  "locationStatus": {
+    "blockingReason": "OpenForDelivery",
+    "blockFromDate": "2013-10-06T23:00:00Z",
+    "blockToDate": "9999-12-31T00:00:00Z"
+  },
+  "legacyShortDesc": "077",
+  "facilities": {
+    "bakery": true,
+    "deli": false,
+    "patisserie": false,
+    "coffeeShop": true,
+    "newSellingChannel": false,
+    "customerOrdering": true,
+    "hotFoodSeating": false,
+    "tillPointSales": true
+  }
+}

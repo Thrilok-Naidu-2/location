@@ -1,0 +1,18 @@
+{
+  "locations": [
+    {
+      "locationId": "1234",
+      "locationName": "Marble Arch",
+      "locationDescription": "Store",
+      "legacyShortDesc": "137",
+      "sapSiteCode" : "1371"
+    },
+    {
+      "locationId": "7845",
+      "locationName": "Bradford NDC",
+      "locationDescription": "Depot",
+      "legacyShortDesc": "917",
+      "sapSiteCode" : "1379"
+    }
+  ]
+}

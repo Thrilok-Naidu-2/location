@@ -1,0 +1,73 @@
+{
+  "locationId": "1000000004396",
+  "tradingHours": {
+    "lastUpdatedSource": "2017-02-17T14:24:13Z",
+    "messageId": "58A21E99F2840C30E10080000A9020E8",
+    "base": {
+      "sunday": {
+        "start": "00:00",
+        "end": "00:00"
+      },
+      "monday": {
+        "start": "00:00",
+        "end": "00:00"
+      },
+      "tuesday": {
+        "start": "00:00",
+        "end": "00:00"
+      },
+      "wednesday": {
+        "start": "00:00",
+        "end": "00:00"
+      },
+      "thursday": {
+        "start": "00:00",
+        "end": "00:00"
+      },
+      "friday": {
+        "start": "00:00",
+        "end": "00:00"
+      },
+      "saturday": {
+        "start": "00:00",
+        "end": "00:00"
+      }
+    },
+    "exceptions": [
+      {
+        "validFrom": "2017-09-18",
+        "validTo": "2017-10-02",
+        "exception": {
+          "sunday": {
+            "start": "00:00",
+            "end": "00:00"
+          },
+          "monday": {
+            "start": "00:00",
+            "end": "00:00"
+          },
+          "tuesday": {
+            "start": "00:00",
+            "end": "00:00"
+          },
+          "wednesday": {
+            "start": "00:00",
+            "end": "00:00"
+          },
+          "thursday": {
+            "start": "00:00",
+            "end": "00:00"
+          },
+          "friday": {
+            "start": "00:00",
+            "end": "00:00"
+          },
+          "saturday": {
+            "start": "00:00",
+            "end": "00:00"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+#%RAML 1.0
+title: location-service and location-dataextract-service
+version: v1
+baseUri: http://{host}/api/locations/v{apiversion}
+#baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/location/{apiversion}
+description: This is the parent resource for all enterprise services on the location
+baseUriParameters:
+  host:
+    displayName: URI for the service
+    type: string
+    enum: [ "location-service.dev.platform.mnscorp.net", "location-service-stage.dev.platform.mnscorp.net", "location-service.prod.services.mnscorp.net" ]
+  apiversion:
+    displayName: ApiVersion
+    type: string
+    enum: [ "1" ]
+mediaType: application/json
+securitySchemes:
+  basic:
+    description: |
+      This API supports Basic Authentication.
+    type: Basic Authentication
+securedBy: [basic]
+schemas: 
+  common-error-response-json: !include common/common-error-response.schema.json
+documentation:
+  - title: Home
+    content: This is the **location service Frontend RESTful web service API**. And the **location service data extractor RESTful web service API**.
+resourceTypes: 
+  general-types: !include common/header-resourcetypes-trait.yaml
+traits: !include common/common-traits.yaml
+/listing:
+  description: listing of locations
+  type: general-types
+  get:
+    description: This will return a summarised paging list of all the locations and the hypermedia
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    queryParameters:
+      page:
+        displayName: Page number
+        description: Page to be retrieved
+        type: number
+        required: false
+        example: 0
+      size:
+        displayName: Page size
+        description: Page size of page to be retrieved
+        type: number
+        required: false
+        example: 7
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include responses/get-locations-listings-paging-200.schema.json
+            example: !include responses/get-locations-listings-paging-200.example.json
+/search:
+  description: search locations with either locationId and locationName
+  type: general-types
+  get:
+    description: This will return a summarised paging list of all the locations and the hypermedia
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    queryParameters:
+      locationId:
+        displayName: locationId
+        description: unique ID of the location
+        example: "1234"
+        required: false
+      locationName:
+        displayName: locationName
+        description: Name of the location
+        example: "Marble Arch"
+        required: false
+      page:
+        displayName: Page number
+        description: Page to be retrieved
+        type: number
+        required: false
+        example: 0
+      size:
+        displayName: Page size
+        description: Page size of page to be retrieved
+        type: number
+        required: false
+        example: 7
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include responses/get-locations-listings-paging-200.schema.json
+            example: !include responses/get-locations-listings-paging-200.example.json
+/id/{locationId}:
+  description: Interact with a specific location
+  type: general-types
+  displayName: Location details
+  uriParameters: 
+    locationId: 
+      displayName: locationId
+      description: unique ID of the location
+      example: "1234"
+      required: true
+  get:
+    displayName: Get Location
+    description: This will return an object of the location details and the hypermedia
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include responses/get-location-200.schema.json
+            example: !include responses/get-location-200.example.json
+/id/{locationName}:
+  description: Interact with a specific location
+  type: general-types
+  displayName: Location details
+  uriParameters:
+    locationId:
+      displayName: locationName
+      description: unique locationName of the location
+      example: "MARBLE ARCH"
+      required: true
+  get:
+    displayName: Get Location
+    description: This will return an object of the location details and the hypermedia
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include responses/get-location-200.schema.json
+            example: !include responses/get-location-200.example.json
+/details:
+    description: returns detailed locations for the given locationIds
+    type: general-types
+    post:
+        description: This will return a detailed list for the locations id submitted
+        securedBy: basic
+        is: [with-common-error-responses-json]
+        body:
+          application/json:
+            schema: !include requests/details-locations-locationIds.schema.json
+            example: !include requests/details-locations-locationIds.example.json
+        responses:
+          200:
+            description: Successfully returns a detailed list of the locations submitted
+            body:
+              application/json:
+                schema: !include responses/get-locations-200.schema.json
+                example: !include responses/get-locations-200.example.json
+
+    get:
+        description: This will return a detailed location
+        securedBy: basic
+        is: [with-common-error-responses-json]
+        queryParameters:
+                sapSiteCode:
+                   displayName: sapSiteCode
+                   description: 4 digit sapSiteCode
+                   example: "1234"
+                   required: true
+        responses:
+          200:
+            description: Successfully returns a detailed list of the locations submitted
+            body:
+              application/json:
+                schema: !include responses/get-location-200.schema.json
+                example: !include responses/get-location-200.example.json
+/details/sapSiteCode:
+    description: returns detailed locations for the given sapSiteCodes
+    type: general-types
+    post:
+        description: This will return a detailed list of locations for each sapSitecode submitted
+        securedBy: basic
+        is: [with-common-error-responses-json]
+        body:
+          application/json:
+            schema: !include requests/details-locations-sapSiteCodes.schema.json
+            example: !include requests/details-locations-sapSiteCodes.example.json
+        responses:
+          200:
+            description: Successfully returns a detailed list of the locations submitted
+            body:
+              application/json:
+                schema: !include responses/get-locations-200.schema.json
+                example: !include responses/get-locations-200.example.json
+/times/{locationId}:
+  description: Returns the location time information for the given location id.
+  type: general-types
+  displayName: Location time details
+  uriParameters:
+    locationId:
+      displayName: locationId
+      description: unique ID of the location
+      example: "5012068013712"
+      required: true
+  get:
+    displayName: Get Location Times
+    description: This will return location times for the given location id.
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include responses/get-location-times-200.schema.json
+            example: !include responses/get-location-times-200.example.json
+/dataextract:
+  displayName: Extract_all_locations
+  description: Extracting all locations
+  type: general-types
+  get:
+    displayName: GET_all_locations_extract
+    description: Getting the all locations extract
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      201:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
+      202:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-ongoing-response.schema.json
+            example: !include responses/get-dataextract-ongoing-response.example.json
+
+/times/dataextract:
+  displayName: Extract_all_location_times
+  description: Extracting all location times
+  type: general-types
+  get:
+    displayName: GET_all_location_times_extract
+    description: Getting the all location times extract
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      201:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
+      202:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-ongoing-response.schema.json
+            example: !include responses/get-dataextract-ongoing-response.example.json

@@ -5,8 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 
-import javax.xml.bind.annotation.XmlType;
-
 /**
  * This LocationListing object contains a few key attributes from the main Location object.
  * It is used for quick reference or summaries by the users.
@@ -14,13 +12,10 @@ import javax.xml.bind.annotation.XmlType;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
 		"locationId",
-		"name",
-		"description"
-		})
-@XmlType(propOrder = {
-		"locationId",
-		"name",
-		"description"
+		"locationName",
+		"locationDescription",
+		"legacyShortDesc",
+		"sapSiteCode"
 		})
 @JsonRootName(value = "listing")
 public class LocationListing {
@@ -29,18 +24,24 @@ public class LocationListing {
 	private String locationId;
 
 	@JsonProperty
-	private String name;
+	private String locationName;
 
 	@JsonProperty
-	private String description;
+	private String locationDescription;
+
+    @JsonProperty
+    private String legacyShortDesc;
+
+    @JsonProperty
+    private String sapSiteCode;
 
 	public LocationListing() {
 	}
 
-    public LocationListing(final String locationId, final String name, final String description) {
+    public LocationListing(final String locationId, final String locationName, final String description) {
         this.locationId = locationId;
-        this.name = name;
-        this.description = description;
+        this.locationName = locationName;
+        this.locationDescription = description;
     }
 
     public String getLocationId() {
@@ -51,20 +52,36 @@ public class LocationListing {
         this.locationId = locationId;
     }
 
-    public String getName() {
-        return name;
+    public String getLocationName() {
+        return locationName;
     }
 
-    public void setName(final String name) {
-        this.name = name;
+    public void setLocationName(final String locationName) {
+        this.locationName = locationName;
     }
 
-    public String getDescription() {
-        return description;
+    public String getLocationDescription() {
+        return locationDescription;
     }
 
-    public void setDescription(final String description) {
-        this.description = description;
+    public void setLocationDescription(final String description) {
+        this.locationDescription = description;
+    }
+
+    public String getLegacyShortDesc() {
+        return legacyShortDesc;
+    }
+
+    public void setLegacyShortDesc(String legacyShortDesc) {
+        this.legacyShortDesc = legacyShortDesc;
+    }
+
+    public void setSapSiteCode(String sapSiteCode) {
+        this.sapSiteCode = sapSiteCode;
+    }
+
+    public String getSapSiteCode() {
+        return sapSiteCode;
     }
 
     @Override
@@ -81,17 +98,25 @@ public class LocationListing {
         if (getLocationId() != null ? !getLocationId().equals(that.getLocationId()) : that.getLocationId() != null) {
             return false;
         }
-        if (getName() != null ? !getName().equals(that.getName()) : that.getName() != null) {
+        if (getLocationName() != null ? !getLocationName().equals(that.getLocationName()) : that.getLocationName() != null) {
             return false;
         }
-        return getDescription() != null ? getDescription().equals(that.getDescription()) : that.getDescription() == null;
+        if (getLocationDescription() != null ? !getLocationDescription().equals(that.getLocationDescription()) : that.getLocationDescription() != null) {
+            return false;
+        }
+        if (getLegacyShortDesc() != null ? !getLegacyShortDesc().equals(that.getLegacyShortDesc()) : that.getLegacyShortDesc() != null) {
+            return false;
+        }
+        return getSapSiteCode() != null ? getSapSiteCode().equals(that.getSapSiteCode()) : that.getSapSiteCode() == null;
     }
 
     @Override
     public int hashCode() {
         int result = getLocationId() != null ? getLocationId().hashCode() : 0;
-        result = 31 * result + (getName() != null ? getName().hashCode() : 0);
-        result = 31 * result + (getDescription() != null ? getDescription().hashCode() : 0);
+        result = 31 * result + (getLocationName() != null ? getLocationName().hashCode() : 0);
+        result = 31 * result + (getLocationDescription() != null ? getLocationDescription().hashCode() : 0);
+        result = 31 * result + (getLegacyShortDesc() != null ? getLegacyShortDesc().hashCode() : 0);
+        result = 31 * result + (getSapSiteCode() != null ? getSapSiteCode().hashCode() : 0);
         return result;
     }
 
@@ -99,8 +124,10 @@ public class LocationListing {
     public String toString() {
         return "LocationListing{"
                 + "locationId='" + locationId + '\''
-                + ", name='" + name + '\''
-                + ", description='" + description + '\''
+                + ", locationName='" + locationName + '\''
+                + ", locationDescription='" + locationDescription + '\''
+                + ", legacyShortDesc='" + legacyShortDesc + '\''
+                + ", sapSiteCode='" + sapSiteCode + '\''
                 + '}';
     }
 }
