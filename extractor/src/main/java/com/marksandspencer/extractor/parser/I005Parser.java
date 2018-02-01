@@ -11,10 +11,9 @@ import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.location.DateParserUtils;
-import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.middleware.service.M030Service;
-import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,16 +33,13 @@ public class I005Parser {
 
 	private final CommonUtils commonUtils;
 
-	private final M031Service m031Service;
-
 	private final M030Service m030Service;
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
-	public I005Parser(CommonUtils commonUtils, M031Service m031Service, M030Service m030Service) {
+	public I005Parser(CommonUtils commonUtils, M030Service m030Service) {
 		this.commonUtils = commonUtils;
-		this.m031Service = m031Service;
 		this.m030Service = m030Service;
 	}
 
@@ -93,22 +89,9 @@ public class I005Parser {
 
 	private String retrievePriceList(SiteCdf.Site site) {
 		String priceList = null;
-
-		if (site.getArticleGroupList() != null && site.getArticleGroupList().get(0) != null) {
-			String priceListType = site.getArticleGroupList().get(0).getItemPriceListType();
-
-			if (priceListType != null && !priceListType.equalsIgnoreCase("Z200")) {
-				try {
-					priceList = m031Service.getPriceListFromSiteRef(priceListType);
-				} catch (Exception exception) {
-					logger.error("Exception while getting priceList from M031. Could not find priceList for the following priceListType(ItemPriceListType):" + priceListType);
-					priceList = LoggingConstants.STRING_SHORT_NOT_DEFINED;
-
-				}
-			}
-
+		if (CollectionUtils.isNotEmpty(site.getArticleGroupList()) && site.getArticleGroupList().get(0) != null) {
+			priceList = site.getArticleGroupList().get(0).getItemPriceListType();
 		}
-
 		return priceList;
 	}
 
