@@ -10,8 +10,6 @@ import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.helper.location.DateParserUtils;
 import com.marksandspencer.utils.middleware.service.M030Service;
-import com.marksandspencer.utils.logging.LoggingConstants;
-import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.Before;
 import org.junit.Test;
@@ -21,9 +19,9 @@ import org.mockito.runners.MockitoJUnitRunner;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import static com.marksandspencer.extractor.utils.I0005MessageFactory.buildMockedSiteCdfFacilityTest;
-import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
@@ -35,16 +33,13 @@ import static org.mockito.Mockito.when;
 public class I005ParserTest {
 
     @Mock
-    private M031Service m031Service;
-
-    @Mock
     private M030Service m030Service;
 
     private I005Parser parser;
 
     @Before
     public void setUp() {
-        parser = new I005Parser(new CommonUtils(), m031Service, m030Service);
+        parser = new I005Parser(new CommonUtils(), m030Service);
     }
 
     @Test
@@ -215,34 +210,34 @@ public class I005ParserTest {
         siteCdf.getPayload().getSite().get(0).setSalesOrg("1000");
         siteCdf.getPayload().getSite().get(0).setDistrChannel("01");
         SiteCdf.Site.ArticleGroup articleGroup = new SiteCdf.Site.ArticleGroup();
-        articleGroup.setItemPriceListType("Z205");
+        articleGroup.setItemPriceListType("41");
 
         List list = new ArrayList();
         list.add(articleGroup);
 
         siteCdf.getPayload().getSite().get(0).setArticleGroupList(list);
 
-        when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn("05");
-
         List<Location> locationList = parser.parse(siteCdf);
         assertEquals("SalesOrg did not match" , "1000" , locationList.get(0).getSalesOrganisation());
         assertEquals("DistributionChannel did not match" , "01" , locationList.get(0).getDistributionChannel());
-        assertEquals("PriceList did not match" , "05" , locationList.get(0).getPriceList());
+        assertEquals("PriceList did not match" , "41" , locationList.get(0).getPriceList());
     }
 
     @Test
-    public void testParserShouldReturnNotDefinedWhenNoValidPriceListTypeIsGiven() throws Exception {
+    public void testParserShouldReturnNotDefinedWhenUnexpectedLanguageCodeIsGiven() {
         final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
-
-        SiteCdf.Site.ArticleGroup articleGroup = new SiteCdf.Site.ArticleGroup();
-        articleGroup.setItemPriceListType("M031_0");
-
-        siteCdf.getPayload().getSite().get(0).setArticleGroupList(asList(articleGroup));
-
-        when(m031Service.getPriceListFromSiteRef(anyString())).thenThrow(new Exception());
-
+        siteCdf.getPayload().getSite().get(0).getContacts().setLangKey("?");
+        when(m030Service.getTwoCharLangCodeFromOneCharLangKey(anyString())).thenThrow(NoSuchElementException.class);
         List<Location> locationList = parser.parse(siteCdf);
-        assertEquals("PriceList did not match" , LoggingConstants.STRING_SHORT_NOT_DEFINED , locationList.get(0).getPriceList());
+        assertEquals("Language is not defined" , "ND" , locationList.get(0).getLanguage());
+    }
+
+    @Test
+    public void testParserShouldReturnNullWhenUnexpectedLanguageCodeIsGiven() {
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
+        siteCdf.getPayload().getSite().get(0).getContacts().setLangKey(null);
+        List<Location> locationList = parser.parse(siteCdf);
+        assertEquals("Language is not defined" , "EN" , locationList.get(0).getLanguage());
     }
 
     @Test
