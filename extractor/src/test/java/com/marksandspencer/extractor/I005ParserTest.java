@@ -237,7 +237,7 @@ public class I005ParserTest {
         final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).getContacts().setLangKey(null);
         List<Location> locationList = parser.parse(siteCdf);
-        assertEquals("Language is not defined" , "EN" , locationList.get(0).getLanguage());
+        assertEquals("Language set to default" , "EN" , locationList.get(0).getLanguage());
     }
 
     @Test
