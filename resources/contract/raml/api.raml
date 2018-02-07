@@ -29,10 +29,10 @@ resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
 /listing:
-  description: listing of locations
+  description: This provides a list of location. This list can be filtered using the parameters.
   type: general-types
   get:
-    description: This will return a summarised paging list of all the locations and the hypermedia
+    description: This will return a summarised paging list of all the locations and the hypermedia which can be filtered using the parameters.
     securedBy: basic
     is: [with-common-error-responses-json]
     queryParameters:
@@ -55,7 +55,7 @@ traits: !include common/common-traits.yaml
             schema: !include responses/get-locations-listings-paging-200.schema.json
             example: !include responses/get-locations-listings-paging-200.example.json
 /search:
-  description: search locations with either locationId and locationName
+  description: search locations with either locationId and locationName and wild cards
   type: general-types
   get:
     description: This will return a summarised paging list of all the locations and the hypermedia
@@ -112,7 +112,7 @@ traits: !include common/common-traits.yaml
             schema: !include responses/get-location-200.schema.json
             example: !include responses/get-location-200.example.json
 /id/{locationName}:
-  description: Interact with a specific location
+  description: TACTICAL Solution - should be decomemed and search used
   type: general-types
   displayName: Location details
   uriParameters:
@@ -123,7 +123,7 @@ traits: !include common/common-traits.yaml
       required: true
   get:
     displayName: Get Location
-    description: This will return an object of the location details and the hypermedia
+    description: TACTICAL Solution - should be decomemed and search used
     securedBy: basic
     is: [with-common-error-responses-json]
     responses:
@@ -136,7 +136,7 @@ traits: !include common/common-traits.yaml
     description: returns detailed locations for the given locationIds
     type: general-types
     post:
-        description: This will return a detailed list for the locations id submitted
+        description: This will return a detailed list for the SAPSitecode ids submitted
         securedBy: basic
         is: [with-common-error-responses-json]
         body:
@@ -169,7 +169,9 @@ traits: !include common/common-traits.yaml
                 schema: !include responses/get-location-200.schema.json
                 example: !include responses/get-location-200.example.json
 /details/sapSiteCode:
-    description: returns detailed locations for the given sapSiteCodes
+    description: |
+      Tactical - needs changing to /details 
+      returns detailed locations for the given sapSiteCodes
     type: general-types
     post:
         description: This will return a detailed list of locations for each sapSitecode submitted
