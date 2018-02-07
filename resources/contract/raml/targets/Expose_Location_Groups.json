@@ -62,7 +62,8 @@
 						"StoreClass",
 						"ShapeOfChain",
 						"PromotionEnds",
-						"FoodsShapeOfChain"
+						"FoodsShapeOfChain",
+						"NotDefined"
 					]
 				},
 				"groups": {
