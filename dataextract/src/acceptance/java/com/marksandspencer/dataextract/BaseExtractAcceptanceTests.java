@@ -1,8 +1,10 @@
 package com.marksandspencer.dataextract;
 
+import com.marksandspencer.dataextract.configuration.SecurityConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
+import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
@@ -25,6 +27,7 @@ import java.time.temporal.ChronoUnit;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
@@ -86,6 +89,9 @@ public abstract class BaseExtractAcceptanceTests {
     protected abstract void createTestEntities();
 
     protected abstract void deleteTestEntities();
+
+    @Autowired
+    private SecurityConfig securityConfig;
 
     @Before
     public void setup() {
@@ -198,7 +204,13 @@ public abstract class BaseExtractAcceptanceTests {
         return completedMessage;
     }
 
+    protected void setAuthentication() {
+        final SecurityConfig.User user = securityConfig.getUser();
+        RestAssured.authentication = basic(user.getName(), user.getPassword());
+    }
+
     protected void buildTestFixture() {
+        setAuthentication();
         createTestEntities();
         ensureStatusEmpty();
     }
