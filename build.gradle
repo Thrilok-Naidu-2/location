@@ -5,7 +5,7 @@ def lookupDockerHost() {
 }
 
 def lookupESRegistryHost() {
-    System.getenv("ES_REGISTRY") ?: "registry.pulp.devops.mnscorp.net"
+    System.getenv("DOCKER_REGISTRY_URL") ?: "registry.pulp.devops.mnscorp.net"
 }
 
 def lookupDockerRegistryUser() {
