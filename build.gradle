@@ -4,6 +4,10 @@ def lookupDockerHost() {
     System.getenv("DOCKER_HOST") ?: "unix:///var/run/docker.sock"
 }
 
+def lookupESRegistryHost() {
+    System.getenv("ES_REGISTRY") ?: "registry.pulp.devops.mnscorp.net"
+}
+
 def lookupDockerRegistryUser() {
     System.getenv("DOCKER_REGISTRY_USERNAME") ?: "DOCKER_REGISTRY_USERNAME not set"
 }
@@ -46,6 +50,7 @@ plugins {
     id "com.marksandspencer.integration-test" version "1.0.1"
     id "java"
     id "com.bmuschko.docker-remote-api" version "3.0.5"
+    id "com.bmuschko.docker-java-application" version "3.0.11"
 }
 
 subprojects {
@@ -60,7 +65,7 @@ subprojects {
 
     group = "services"
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-    def registry = "registry.pulp.devops.mnscorp.net"
+    def registry = lookupESRegistryHost();
 
     repositories {
         mavenCentral()
@@ -85,7 +90,7 @@ subprojects {
         compile "io.prometheus:simpleclient_spring_boot:0.0.23"
         compile "org.codehaus.janino:janino:3.0.7"
     }
-    
+
     springBoot {
         mainClass = mainClassName
     }
@@ -111,7 +116,7 @@ subprojects {
         url = lookupDockerHost()
         certPath = lookupSslKeysDirectory()
         registryCredentials {
-            url = "https://registry.pulp.devops.mnscorp.net/v2"
+            url = registry + "/v2"
             username = lookupDockerRegistryUser()
             password = lookupDockerRegistryPassword()
         }
@@ -119,7 +124,7 @@ subprojects {
 
         javaApplication {
             baseImage = "openjdk:8u121-jdk"
-            maintainer = "Mainframe Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
+            maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
             ports = [8080]
             tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
         }
