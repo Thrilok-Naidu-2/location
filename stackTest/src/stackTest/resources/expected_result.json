@@ -13,7 +13,7 @@
     "country": "GB",
     "addressLine": "35 Church Street"
   },
-  "locationProfile": "M_S_Stores",
+  "locationProfile": "MSStores",
   "locationCategory": "Store",
   "currencyCode": "GBP",
   "locationOpeningDate": "1928-11-28",
@@ -33,5 +33,8 @@
     "customerOrdering": true,
     "hotFoodSeating": false,
     "tillPointSales": true
-  }
+  },
+  "salesOrganisation" : "1000",
+  "distributionChannel" : "01",
+  "priceList" : "05"
 }

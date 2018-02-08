@@ -146,6 +146,13 @@
       "minLength": 2,
       "maxLength": 3
     },
+    "language": {
+      "description": "Language ISO used for Communication or Description. Mapping I0005 Site.Contacts.LangKey and using mapping table M030",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 2,
+      "default": "'EN"
+    },
     "longitude": {
       "description": "Longitude location reference of a site or position. Longitude field is DDD.MM.SS.X, Where DDD is Degrees and can have values 00 to 180. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59.Where X is direction and can have values E, W to represent east, and west. Mapping I005/Site/SiteLongitude",
       "type": "string",
@@ -167,6 +174,21 @@
     "locationClosingDate": {
       "description": "Closing Date. Mapping of I005/Site/ClosingDate",
       "type": "string"
+    },
+    "salesOrganisation": {
+      "description": "Defines the company code that the site is assigned to for accounting. Map from I0005/Site/SalesOrg",
+      "type": "string",
+      "maxLength": 4
+    },
+    "distributionChannel": {
+      "description": "Defines the channel within the company. We use 01 for mainchain, 02 for wholesale, 03 for ecom/direct, 04 internal distr, 05 outlet.  Map from I0005/Site/DistrChannel",
+      "type": "string",
+      "maxLength": 2
+    },
+    "priceList": {
+      "description": "Defines the price list the location is associated with. Map from first I0005/Site/ArticleGroup/ItemPriceListType in xml",
+      "type": "string",
+      "maxLength": 3
     },
     "locationStatus": {
       "description": "The status of the site (BlockingReason in SAP)",
@@ -244,6 +266,10 @@
     "locationProfile",
     "locationCategory",
     "currencyCode",
-    "locationStatus"
+    "language",
+    "locationStatus",
+    "salesOrganisation",
+    "distributionChannel"
+
   ]
 }

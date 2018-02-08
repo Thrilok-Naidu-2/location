@@ -10,11 +10,11 @@ import java.time.Instant;
 public class LocationFactory {
     private static LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
 
-    private static final Instant LAST_UPDATED_TIMESTAMP = convertStringToInstant("2017-02-17T14:24:13");
+    private static final Instant LAST_UPDATED_SOURCE = convertStringToInstant("2017-02-17T14:24:13");
 
-    private static final Instant LAST_UPDATED_TIMESTAMP_NEW = convertStringToInstant("2018-02-17T14:24:13");
+    private static final Instant LAST_UPDATED_SOURCE_NEW = convertStringToInstant("2018-02-17T14:24:13");
 
-    private static final Instant LAST_UPDATED_TIMESTAMP_OLD = convertStringToInstant("2016-02-17T14:24:13");
+    private static final Instant LAST_UPDATED_SOURCE_OLD = convertStringToInstant("2016-02-17T14:24:13");
 
     /**
 	 * The fields of Location with mock data added.
@@ -23,7 +23,7 @@ public class LocationFactory {
 	public static Location getLocation_001() {
 		final Location location = getLocation_001_Base();
         location.setLocationName("Donnington");
-        location.setLastUpdatedTimestamp(LAST_UPDATED_TIMESTAMP);
+        location.setLastUpdatedSource(LAST_UPDATED_SOURCE);
 		return location;
 	}
 
@@ -34,14 +34,14 @@ public class LocationFactory {
     public static Location getLocation_001_Changed() {
         final Location location = getLocation_001_Base();
         location.setLocationName("Donnington_NEW");
-        location.setLastUpdatedTimestamp(LAST_UPDATED_TIMESTAMP_NEW);
+        location.setLastUpdatedSource(LAST_UPDATED_SOURCE_NEW);
         return location;
     }
 
     public static Location getLocation_001_Old() {
         final Location location = getLocation_001_Base();
         location.setLocationName("Donnington_OLD");
-        location.setLastUpdatedTimestamp(LAST_UPDATED_TIMESTAMP_OLD);
+        location.setLastUpdatedSource(LAST_UPDATED_SOURCE_OLD);
         return location;
     }
 

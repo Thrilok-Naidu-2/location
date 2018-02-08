@@ -40,8 +40,17 @@
 			"type": "object",
 			"properties": {
 				"parentGroup": {
-					"description": "Defines the link to any site groups. Map only following groups FFIDIV to type Finance Division, ZGDIV to Division, ZGARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGCCL to store class",
-					"type": "string"
+					"description": "Defines the link to any site groups. Map only following groups FFIDIV to type Finance Division, ZGDIV to Division, ZGARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGCCL to store class. ZFDCS to Foods Shape of Chain",
+					"type": "string",
+					"enum": [
+						"FFIDIV",
+						"ZGDIV",
+						"ZGARE",
+						"ZGMSOC",
+						"ZFDPE",
+						"ZGCCL",
+						"ZFDCS"
+					]
 				},
 				"name": {
 					"description": "name of above group",
@@ -52,7 +61,9 @@
 						"Area",
 						"StoreClass",
 						"ShapeOfChain",
-						"PromotionEnds"
+						"PromotionEnds",
+						"FoodsShapeOfChain",
+						"NotDefined"
 					]
 				},
 				"groups": {
