@@ -83,7 +83,10 @@ public class LocationFactory {
 //                DateParserUtils.formatDate("19990424000000"));
 //        location.setLocationOpeningDate(
 //                DateParserUtils.formatDate("19990312000000"));
+        location.setSalesOrganisation("1000");
+        location.setDistributionChannel("0");
         location.setCurrencyCode("GBP");
+        location.setLanguage("EN");
         location.setLocationDescription("Manchester");
         location.setLocationProfile(LocationEnums.LocationProfile.DO_NOT_USE);
         final Address address = new Address();
@@ -159,6 +162,7 @@ public class LocationFactory {
         location.setLocationId("0000000378945");
         location.setLocationDescription(LONDON);
         location.setCurrencyCode("EUR");
+        location.setLanguage("EN");
         location.setLocationStatus(locationStatus);
         location.setAddress(address);
         location.setTelephone(telephone);
@@ -166,6 +170,8 @@ public class LocationFactory {
         location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
         location.setLegacyShortDesc("137");
         location.setSapSiteCode("1371");
+        location.setSalesOrganisation("1000");
+        location.setDistributionChannel("0");
         locations.add(location);
 
         final Location location_1 = new Location();
@@ -174,12 +180,15 @@ public class LocationFactory {
         location_1.setLocationDescription(LONDON);
         location_1.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
         location_1.setCurrencyCode("GBP");
+        location_1.setLanguage("EN");
         location_1.setLocationStatus(locationStatus);
         location_1.setAddress(address);
         location_1.setTelephone(telephone);
         location_1.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
         location_1.setLegacyShortDesc("917");
         location_1.setSapSiteCode("1379");
+        location_1.setSalesOrganisation("1000");
+        location_1.setDistributionChannel("0");
         locations.add(location_1);
 
         final Location location_2 = new Location();
@@ -188,12 +197,15 @@ public class LocationFactory {
         location_2.setLocationDescription(LONDON);
         location_2.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
         location_2.setCurrencyCode("INR");
+        location_2.setLanguage("EN");
         location_2.setLocationStatus(locationStatus);
         location_2.setAddress(address);
         location_2.setTelephone(telephone);
         location_2.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
         location_2.setLegacyShortDesc("097");
         location_2.setSapSiteCode("0974");
+        location_2.setSalesOrganisation("1000");
+        location_2.setDistributionChannel("0");
         locations.add(location_2);
 
         final Location location_3 = new Location();
@@ -202,12 +214,15 @@ public class LocationFactory {
         location_3.setLocationDescription(LONDON);
         location_3.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
         location_3.setCurrencyCode("USD");
+        location_3.setLanguage("EN");
         location_3.setLocationStatus(locationStatus);
         location_3.setAddress(address);
         location.setTelephone(telephone);
         location_3.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
         location_3.setLegacyShortDesc("822");
         location_3.setSapSiteCode("1178");
+        location_3.setSalesOrganisation("1000");
+        location_3.setDistributionChannel("0");
         locations.add(location_3);
 
         return locations;

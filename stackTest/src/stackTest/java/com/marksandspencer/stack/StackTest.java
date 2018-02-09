@@ -92,13 +92,13 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationWhenMessageIsPushedToMQ() throws Exception {
+    public void shouldGetLocationWhenMessageIsPushedToMq() throws Exception {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
 
         assertExpectedNotInDatabase();
 
-        sendToMQ();
+        sendToMq();
         pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();
@@ -113,7 +113,7 @@ public class StackTest {
         document = getDocumentFromFile(fileName);
     }
 
-    private void sendToMQ() throws TransformerException {
+    private void sendToMq() throws TransformerException {
         final String message = serialize(document);
         jmsTemplate.send(session -> session.createTextMessage(message));
     }
@@ -147,7 +147,14 @@ public class StackTest {
     }
 
     private void assertExpectedNotInDatabase() {
-        final LocationPlaceholder location = locationRepository.findOne(expectedId);
+        LocationPlaceholder location = locationRepository.findOne(expectedId);
+
+        if (location != null) {
+            System.out.println("WARNING: Location '" + location.getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            locationRepository.delete(expectedId);
+        }
+
+        location = locationRepository.findOne(expectedId);
         assertNull(location);
     }
 

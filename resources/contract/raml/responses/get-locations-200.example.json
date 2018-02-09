@@ -37,7 +37,10 @@
         "customerOrdering": true,
         "hotFoodSeating": false,
         "tillPointSales": true
-      }
+      },
+      "salesOrganisation" : "1000",
+      "distributionChannel" : "01",
+      "priceList" : "05"
     },
     {
       "locationId": "5012068013125",
@@ -57,6 +60,7 @@
       "locationProfile": "M_S_Stores",
       "locationCategory": "Store",
       "currencyCode": "GBP",
+      "language": "EN",
       "longitude": "001.31.57.W",
       "latitude": "53.58.36.N",
       "locationOpeningDate": "2014-06-25",
@@ -76,7 +80,10 @@
         "customerOrdering": true,
         "hotFoodSeating": true,
         "tillPointSales": true
-      }
+      },
+      "salesOrganisation" : "1000",
+      "distributionChannel" : "01",
+      "priceList" : "05"
     }
   ]
 }

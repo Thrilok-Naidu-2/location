@@ -11,7 +11,9 @@ import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.location.DateParserUtils;
+import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,6 +24,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
 
@@ -30,11 +33,14 @@ public class I005Parser {
 
 	private final CommonUtils commonUtils;
 
+	private final M030Service m030Service;
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
-	public I005Parser(CommonUtils commonUtils) {
+	public I005Parser(CommonUtils commonUtils, M030Service m030Service) {
 		this.commonUtils = commonUtils;
+		this.m030Service = m030Service;
 	}
 
 	public List<Location> parse(final SiteCdf siteCdf) {
@@ -66,14 +72,27 @@ public class I005Parser {
 					location.setLocationProfile(retrieveProfile(site));
 					location.setLocationStatus(retrieveLocationStatus(site));
 					location.setCurrencyCode(retrieveCurrencyCode(site));
+					location.setLanguage(retrieveLanguage(site));
 					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
 					location.setFacilities(retrieveStoreFacilities(site));
-					location.setLastUpdatedTimestamp(retrieveLastUpdatedTimestamp(siteCdf.getHeader()));
+					location.setMessageId(retrieveMessageId(siteCdf.getHeader()));
+					location.setLastUpdatedSource(retrieveLastUpdatedSource(siteCdf.getHeader()));
+                    location.setSalesOrganisation(commonUtils.requiredShortFieldConversion(site.getSalesOrg(), "SalesOrg"));
+                    location.setDistributionChannel(commonUtils.requiredShortFieldConversion(site.getDistrChannel(), "DistrChannel"));
+                    location.setPriceList(retrievePriceList(site));
 					locationList.add(location);
 				}
 			}
 		}
 		return locationList;
+	}
+
+	private String retrievePriceList(SiteCdf.Site site) {
+		String priceList = null;
+		if (CollectionUtils.isNotEmpty(site.getArticleGroupList()) && site.getArticleGroupList().get(0) != null) {
+			priceList = site.getArticleGroupList().get(0).getItemPriceListType();
+		}
+		return priceList;
 	}
 
 	private String retrieveCurrencyCode(SiteCdf.Site site) {
@@ -85,6 +104,22 @@ public class I005Parser {
 		}
 
 		return (String) commonUtils.requiredShortFieldConversion(currencyCode, "PosCurrency");
+	}
+
+	private String retrieveLanguage(SiteCdf.Site site) {
+		String language;
+		if (site.getContacts() != null && site.getContacts().getLangKey() != null) {
+			try {
+				language = m030Service.getTwoCharLangCodeFromOneCharLangKey(site.getContacts().getLangKey());
+			} catch (NoSuchElementException e) {
+				// in case any unexpected value comes for language in xml setting it as null
+				language = null;
+			}
+		} else {
+			// in case language keys is missing in xml setting the default value
+			language = "EN";
+		}
+		return commonUtils.requiredShortFieldConversion(language, "language");
 	}
 
 	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {
@@ -131,15 +166,16 @@ public class I005Parser {
 		return facilities;
 	}
 
-	private Instant retrieveLastUpdatedTimestamp(final SiteCdf.Header header) {
-		if (header != null) {
-			final String createdAt = header.getCreatedAt();
-			if (createdAt != null) {
-				return DateParserUtils.formatDateTime(createdAt);
-			}
-		}
-		return null;
+	private Instant retrieveLastUpdatedSource(final SiteCdf.Header header) {
+		String createdAt = header != null ? header.getCreatedAt() : null;
+		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedTimestamp", Instant.class);
 	}
+
+	private String retrieveMessageId(final SiteCdf.Header header) {
+		String messageId =  header != null ? header.getMessageId() : null;
+		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
+	}
+
 
 	private String retrieveLocationId(final SiteCdf.Site site) {
 		final String intlLocNo2 = site.getIntLocNo2();

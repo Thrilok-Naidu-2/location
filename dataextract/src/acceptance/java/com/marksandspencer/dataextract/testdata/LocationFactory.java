@@ -33,6 +33,7 @@ public class LocationFactory {
         location.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
         location.setLocationCategory(LocationEnums.LocationCategory.STORE);
         location.setCurrencyCode("GBP");
+        location.setLanguage("EN");
         location.setLocationOpeningDate(LocalDate.of(1999, 11, 7));
         location.setLocationClosingDate(LocalDate.of(2018, 1, 2));
 
@@ -54,6 +55,9 @@ public class LocationFactory {
         telephone.setPhoneType("Office1");
         location.setTelephone(telephone);
 
+        location.setDistributionChannel("01");
+        location.setSalesOrganisation("1000");
+        location.setPriceList("05");
         return location;
     }
 
