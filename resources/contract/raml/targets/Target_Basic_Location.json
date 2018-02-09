@@ -282,8 +282,22 @@
 				"tillPointScales": {
 					"description": "If true then the location has a Till Point Scales. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF08",
 					"type": "boolean"
+				},
+				"Foods": {
+					"description": "Defines if the site processes or sells foods. Mapped from I005/site/customer if one of the customer segments has DeptNo=ZSIT and Role=Z2 set to Y",
+					"type": "boolean",
+					"default": false
+				},
+				"CH": {
+					"description": "Defines if the site processes or sells clothing  and Home goods, If i0005/site//LocationTypeId = 0015 or null then false",
+					"type": "boolean",
+					"default": false
 				}
-			}
+			},
+			"required": [
+				"Foods",
+				"CH"
+			]
 		},
 		"language": {
 			"description": "Language ISO used for Communication or Description. Mapping I0005 Site.Contacts.LangKey and using mapping table M030",
