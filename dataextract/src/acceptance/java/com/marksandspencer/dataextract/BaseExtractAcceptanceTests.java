@@ -95,6 +95,7 @@ public abstract class BaseExtractAcceptanceTests {
 
     @Before
     public void setup() {
+        setAuthentication();
         buildTestFixture();
     }
 
@@ -210,7 +211,6 @@ public abstract class BaseExtractAcceptanceTests {
     }
 
     protected void buildTestFixture() {
-        setAuthentication();
         createTestEntities();
         ensureStatusEmpty();
     }

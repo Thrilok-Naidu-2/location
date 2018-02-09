@@ -22,7 +22,6 @@ import java.util.Map;
 
 @Configuration("WebSecurityConfig")
 @EnableWebSecurity
-@Component
 @EnableConfigurationProperties
 public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
