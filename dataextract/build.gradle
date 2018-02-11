@@ -2,7 +2,6 @@ plugins {
     id 'com.sourcemuse.mongo' version '1.0.0'
 }
 mainClassName = "com.marksandspencer.dataextract.Application"
-sourceCompatibility = 1.8
 
 jar {
     baseName = 'location-dataextract'

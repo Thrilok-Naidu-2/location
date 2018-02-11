@@ -5,7 +5,7 @@ def lookupDockerHost() {
 }
 
 def lookupESRegistryHost() {
-    System.getenv("DOCKER_REGISTRY_URL") ?: "registry.pulp.devops.mnscorp.net"
+    System.getenv("DOCKER_REGISTRY_URL") ?: "registry-mainframeservices.platform.mnscorp.net"
 }
 
 def lookupDockerRegistryUser() {
@@ -44,92 +44,39 @@ private String lookupEnvVar(String envVarKey) {
     return envVar
 }
 
+// When these plugins are used we have set them as consistent versions
 plugins {
     id "com.marksandspencer.spring-boot" version "1.0"
     id "com.marksandspencer.acceptance-test" version "1.0.2"
     id "com.marksandspencer.integration-test" version "1.0.1"
     id "java"
+    id "com.bmuschko.docker-remote-api" version "3.0.5"
     id "com.bmuschko.docker-java-application" version "3.0.11"
-    id "com.bmuschko.docker-remote-api" version "3.0.11"
 }
 
 subprojects {
-    apply plugin: 'com.marksandspencer.spring-boot'
-    apply plugin: 'com.marksandspencer.acceptance-test'
-    apply plugin: 'com.marksandspencer.integration-test'
-    apply plugin: 'java'
-    apply plugin: 'com.bmuschko.docker-remote-api'
-    apply plugin: "com.bmuschko.docker-java-application"
-    apply plugin: 'checkstyle'
-    apply plugin: 'application'
-
-    group = "services"
-    project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-    def registry = lookupESRegistryHost();
 
     repositories {
-        mavenCentral()
-        flatDir {
-            dirs "$rootDir/gradle/dependencies"
-        }
-        // We currently are having issues connecting to nexus from concourse so this is jar is held here for now
-//    maven{
-//        credentials {
-//            username nexusUser
-//            password nexusPassword
-//        }
-//        url "http://nexus.devops.mnscorp.net/content/repositories/enterprise-services-releases"
-//    }
+      mavenCentral()
+      flatDir {
+          dirs "$rootDir/gradle/dependencies"
+      }
     }
+}
 
-    dependencies {
-        compile "io.prometheus:simpleclient:0.0.23"
-        compile "io.prometheus:simpleclient_hotspot:0.0.23"
-        compile "io.prometheus:simpleclient_servlet:0.0.23"
-        compile "io.prometheus:simpleclient_pushgateway:0.0.23"
-        compile "io.prometheus:simpleclient_spring_boot:0.0.23"
-        compile "org.codehaus.janino:janino:3.0.7"
-    }
+// These are all java code applications
+configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times","stackTest"]}){
+    // all java
+    apply plugin: "application"
+    apply plugin: "java"
+    apply plugin: 'checkstyle'
+    apply plugin: "com.marksandspencer.spring-boot"
 
-    springBoot {
-        mainClass = mainClassName
-    }
+    // all java apps
+    sourceCompatibility = 1.8
+    generateGitProperties.enabled = false
 
-    bootRun {
-        // This line loads all command line arguments into gradle
-        systemProperties = System.properties
-    }
-
-    test{
-        systemProperties = System.properties
-    }
-
-    acceptanceTest{
-        systemProperties = System.properties
-    }
-
-    integrationTest {
-        systemProperties = System.properties
-    }
-
-    docker {
-        url = lookupDockerHost()
-        certPath = lookupSslKeysDirectory()
-        registryCredentials {
-            url = registry + "/v2"
-            username = lookupDockerRegistryUser()
-            password = lookupDockerRegistryPassword()
-        }
-
-
-        javaApplication {
-            baseImage = "openjdk:8u121-jdk"
-            maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
-            ports = [8080]
-            tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
-        }
-    }
-
+    // all java apps
     checkstyle {
         configFile = rootProject.file('config/checkstyle/checkstyle.xml')
         // Change this boolean to see or not see violations in the console
@@ -140,7 +87,12 @@ subprojects {
         toolVersion "7.5.1"
         // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
     }
+    checkstyleMain.enabled = true
+    checkstyleTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest
+    test.dependsOn checkstyleMain, checkstyleTest
 
+    // same for all java subprojects - needs java plugin applied to work
     sourceSets {
         main {
             resources {
@@ -149,14 +101,34 @@ subprojects {
         }
     }
 
-    checkstyleMain.enabled = true
-    checkstyleTest.enabled = true
+    springBoot {
+        mainClass = mainClassName
+    }
 
-    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest, checkstyleIntegrationTest
-    acceptanceTest.dependsOn checkstyleAcceptanceTest
-    integrationTest.dependsOn checkstyleIntegrationTest
+    bootRun {
+        // This line loads all command line arguments into gradle
+        systemProperties = System.properties
+    }
+}
 
+// These are all exposed java modules now
+configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times"]}){
+    // not stack
+    apply plugin: "com.bmuschko.docker-remote-api"
+    apply plugin: "com.bmuschko.docker-java-application"
+    // these are across all the java apps since concourse will call the tests even if there are none in the project
+    apply plugin: "com.marksandspencer.integration-test"
+    apply plugin: "com.marksandspencer.acceptance-test"
+
+    // not stack
     dependencies {
+        compile "io.prometheus:simpleclient:0.0.23"
+        compile "io.prometheus:simpleclient_hotspot:0.0.23"
+        compile "io.prometheus:simpleclient_servlet:0.0.23"
+        compile "io.prometheus:simpleclient_pushgateway:0.0.23"
+        compile "io.prometheus:simpleclient_spring_boot:0.0.23"
+        compile "org.codehaus.janino:janino:3.0.7"
+
         compile "com.marksandspencer:mands-springboot-logging:1.0.0"
         compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
         compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.3.RELEASE"
@@ -168,6 +140,41 @@ subprojects {
         testCompile "org.springframework.boot:spring-boot-starter-test"
         testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
         testCompile "junit:junit:4.12"
+    }
 
+    // not stack
+    group = "services"
+    project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    def registry = lookupESRegistryHost();
+
+    // not stack
+    docker {
+        url = lookupDockerHost()
+        certPath = lookupSslKeysDirectory()
+        registryCredentials {
+            url = registry + "/v2"
+            username = lookupDockerRegistryUser()
+            password = lookupDockerRegistryPassword()
+        }
+
+        javaApplication {
+            baseImage = "openjdk:8u121-jdk"
+            maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
+            ports = [8080]
+            tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
+        }
+    }
+
+    // not stack
+    test {
+        systemProperties = System.properties
+    }
+
+    acceptanceTest {
+        systemProperties = System.properties
+    }
+
+    integrationTest {
+        systemProperties = System.properties
     }
 }
