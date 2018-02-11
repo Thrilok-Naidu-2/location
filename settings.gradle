@@ -3,7 +3,7 @@ include 'extractor-times'
 include 'webservice'
 include 'dataextract'
 include 'stackTest'
-include 'resources'
+// include 'resources'
 
 // We need this for the helm deployment
 rootProject.name = 'location-service'
