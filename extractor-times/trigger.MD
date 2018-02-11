@@ -3,3 +3,4 @@
 * initial trigger
 * get new K8s config
 * trigger new build
+* trigger for nexus

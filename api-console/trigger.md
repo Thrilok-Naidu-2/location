@@ -1,4 +1,4 @@
-#### Use this to trigger the build 
+#### Use this to trigger the build
 
 * trigger against new api-console version
 * Added grunt download to dockerfile
@@ -7,3 +7,4 @@
 * Trigger after npm fix
 * Trigger for production cfg change
 * Triggering a new build
+* Trigger for nexus
