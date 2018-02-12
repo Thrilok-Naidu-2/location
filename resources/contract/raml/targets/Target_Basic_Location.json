@@ -284,12 +284,12 @@
 					"type": "boolean"
 				},
 				"Foods": {
-					"description": "Defines if the site processes or sells foods. Mapped from I005/site/customer if one of the customer segments has DeptNo=ZSIT and Role=Z2 set to Y",
+					"description": "Defines if the site processes or sells foods. Mapped from I005/site/customer if one of the customer segments has DeptNo=ZSIT and Role=Z2 set to Y. True = processes/sells foods",
 					"type": "boolean",
 					"default": false
 				},
 				"CH": {
-					"description": "Defines if the site processes or sells clothing  and Home goods, If i0005/site//LocationTypeId = 0015 or null then false",
+					"description": "Defines if the site processes or sells clothing  and Home goods, If i0005/site//LocationTypeId = 0015 or null then false. True = processes/sells Clothing & Home",
 					"type": "boolean",
 					"default": false
 				}
