@@ -2,7 +2,7 @@ package com.marksandspencer.location;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.github.fge.jackson.JsonLoader;
-import com.marksandspencer.location.configuration.SecurityConfig;
+import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import io.restassured.RestAssured;
@@ -91,7 +91,7 @@ public class AcceptanceTest {
 	private final String jsonFiller = "\",\"";
 
 	@Autowired
-	private SecurityConfig securityConfig;
+	private UserConfig userConfig;
 
 
 	/**
@@ -99,7 +99,7 @@ public class AcceptanceTest {
 	 */
 	@Before
 	public void setup() {
-		final SecurityConfig.User user = securityConfig.getUser();
+		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 	}
 

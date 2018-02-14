@@ -11,14 +11,13 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.stereotype.Component;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 
 @Configuration("WebSecurityConfig")
 @EnableWebSecurity
@@ -35,6 +34,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .antMatchers("/login").permitAll()
                 .antMatchers(HttpMethod.GET, "/**").fullyAuthenticated()
+                .antMatchers(HttpMethod.POST, "/**").fullyAuthenticated()
                 .anyRequest().fullyAuthenticated()
                 .and()
                 .httpBasic()
@@ -49,7 +49,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     CorsConfigurationSource corsConfigurationSource() {
         final CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(Arrays.asList("*"));
-        configuration.setAllowedMethods(Arrays.asList("GET"));
+        configuration.setAllowedMethods(Arrays.asList("GET", "POST"));
         final UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
@@ -57,9 +57,9 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Autowired
     public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {
-        for ( String userName:user.getcredentials().keySet() ) {
+        for ( String credential:user.getCredentials() ) {
             auth.inMemoryAuthentication()
-                    .withUser(userName).password(user.getcredentials().get(userName)).roles("USER");
+                    .withUser(credential.split(":")[0]).password(credential.split(":")[1]).roles("USER");
         }
     }
 
@@ -70,9 +70,9 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     }
 
     public static class User {
-        private Map<String, String> credentials = new HashMap<String, String>();
+        private final List<String> credentials = new ArrayList<String>();
 
-        public Map<String, String> getcredentials() {
+        public List<String> getCredentials() {
             return this.credentials;
         }
     }

@@ -1,7 +1,7 @@
 package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.configuration.LocationConfig;
-import com.marksandspencer.location.configuration.SecurityConfig;
+import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.service.LocationService;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -32,7 +32,7 @@ public class ExceptionControllerTest {
     private LocationConfig locationConfig;
 
     @Autowired
-    private SecurityConfig securityConfig;
+    private UserConfig userConfig;
 
     @LocalServerPort
     private int port;
@@ -51,7 +51,7 @@ public class ExceptionControllerTest {
     @Before
     public void setup() {
         path = locationConfig.getEndpoint() + ":" + port + "/api";
-        final SecurityConfig.User user = securityConfig.getUser();
+        final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 

@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.dataextract.configuration.SecurityConfig;
+import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
@@ -91,7 +91,7 @@ public abstract class BaseExtractAcceptanceTests {
     protected abstract void deleteTestEntities();
 
     @Autowired
-    private SecurityConfig securityConfig;
+    private UserConfig userConfig;
 
     @Before
     public void setup() {
@@ -206,7 +206,7 @@ public abstract class BaseExtractAcceptanceTests {
     }
 
     protected void setAuthentication() {
-        final SecurityConfig.User user = securityConfig.getUser();
+        final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 

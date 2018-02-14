@@ -1,7 +1,7 @@
 package com.marksandspencer.location;
 
+import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.configuration.LocationConfig;
-import com.marksandspencer.location.configuration.SecurityConfig;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.location.times.LocationTimes;
 import com.marksandspencer.location.factory.LocationFactory;
@@ -55,7 +55,7 @@ public class DownstreamIntegrationTest {
 	private LocationConfig locationConfig;
 
 	@Autowired
-	private SecurityConfig securityConfig;
+	private UserConfig userConfig;
 
 	@LocalServerPort
 	private int port;
@@ -95,7 +95,7 @@ public class DownstreamIntegrationTest {
 	@Before
 	public void setup() {
 		path = locationConfig.getEndpoint() + ":" + port + "/api/locations/";
-		final SecurityConfig.User user = securityConfig.getUser();
+		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedLocations = new ArrayList<>();
 
