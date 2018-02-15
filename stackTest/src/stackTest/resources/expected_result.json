@@ -16,6 +16,7 @@
   "locationProfile": "MSStores",
   "locationCategory": "Store",
   "currencyCode": "GBP",
+  "language":"ND",
   "locationOpeningDate": "1928-11-28",
   "locationClosingDate": "9999-12-31",
   "locationStatus":{
