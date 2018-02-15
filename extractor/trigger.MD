@@ -18,3 +18,4 @@
 * triggering a build
 * trigger stack test
 * trigger for nexus
+* trigger build for stackTest
