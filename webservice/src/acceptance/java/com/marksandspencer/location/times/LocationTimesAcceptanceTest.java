@@ -1,7 +1,7 @@
 package com.marksandspencer.location.times;
 
 import com.marksandspencer.location.configuration.LocationConfig;
-import com.marksandspencer.location.configuration.SecurityConfig;
+import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.domain.location.times.LocationTimes;
 import com.marksandspencer.location.repository.LocationTimesRepository;
 import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
@@ -84,7 +84,7 @@ public class LocationTimesAcceptanceTest {
 	private static final String NO_DAYS_SET_IN_EXCEPTION_FORMAT_JSON = "com/marksandspencer/location/times/get-location-times-no_days-in-exception.example.json";
 
 	@Autowired
-	private SecurityConfig securityConfig;
+	private UserConfig userConfig;
 
 	private List<LocationTimes> testEntities;
 
@@ -96,7 +96,7 @@ public class LocationTimesAcceptanceTest {
 
 	@Before
 	public void setup() {
-		final SecurityConfig.User user = securityConfig.getUser();
+		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		testEntities = new ArrayList<>();
 	}
