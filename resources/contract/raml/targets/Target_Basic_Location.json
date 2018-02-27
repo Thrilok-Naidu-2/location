@@ -244,7 +244,7 @@
 			"maxLength": 3
 		},
 		"type": {
-			"description": "tbd - would be taken from store type, location type & site type in SAP",
+			"description": "defines the type of location. Heavily C&H bias at the moment. i0005/site//LocationTypeId",
 			"type": "string"
 		},
 		"facilities": {
@@ -289,14 +289,32 @@
 					"default": false
 				},
 				"CH": {
-					"description": "Defines if the site processes or sells clothing  and Home goods, If i0005/site//LocationTypeId = 0015 or null then false. True = processes/sells Clothing & Home",
+					"description": "Defines if the site processes or sells clothing  and Home goods, If i0005/site//LocationTypeId = 0001, 0003, 0005, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016, 0017, 0020 then true. True = processes/sells Clothing & Home",
+					"type": "boolean",
+					"default": false
+				},
+				"ecomDeliveries": {
+					"description": "Defines whether the site can received C&H, Food, both or neither ecom deliveries. Mapped from I0005/Site/CustOrderCollectionType where 1=Foods, 2=ClothingHome, 3=Both, 4=Neither",
+					"type": "string",
+					"enum": [
+						"Foods",
+						"ClothingHome",
+						"Both",
+						"Neither"
+					],
+					"default": "Neither"
+				},
+				"ecomChristmasDelivery": {
+					"description": "Defines if a site can accept ecom Christmas Deliveries. If value is Y then true. Mapped from I0005/Site/CFTOInd",
 					"type": "boolean",
 					"default": false
 				}
 			},
 			"required": [
 				"Foods",
-				"CH"
+				"CH",
+				"ecomDeliveries",
+				"ecomChristmasDelivery"
 			]
 		},
 		"language": {
