@@ -255,6 +255,16 @@
         "tillPointScales": {
           "description": "If true then the location has a Till Point Scales. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF08",
           "type": "boolean"
+        },
+        "foods": {
+          "description": "Defines if the site processes or sells foods. Mapped from I005/site/customer if one of the customer segments has DeptNo=ZSIT and Role=Z2 set to Y. True = processes/sells foods",
+          "type": "boolean",
+          "default": false
+        },
+        "cH": {
+          "description": "Defines if the site processes or sells clothing  and Home goods, If i0005/site//LocationTypeId = 0001, 0003, 0005, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016, 0017, 0020 then true. True = processes/sells Clothing & Home",
+          "type": "boolean",
+          "default": false
         }
       }
     }

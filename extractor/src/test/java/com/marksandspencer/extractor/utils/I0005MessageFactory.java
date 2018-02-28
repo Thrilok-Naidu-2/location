@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.utils;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
+import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 
 import java.util.ArrayList;
@@ -82,7 +83,8 @@ public class I0005MessageFactory {
         final SiteCdf.Site site = createBasicSite();
         final SiteCdf.Site.Customer customer = site.getCustomer().get(0);
 
-        customer.setDeptNo("ZF08");
+        customer.setDeptNo(SiteConstants.DEP_ZSIT);
+        customer.setRole(SiteConstants.ROLE_Z2);
 
         final SiteCdf.Site.ArticleGroup articleGroup = new SiteCdf.Site.ArticleGroup();
         final SiteCdf.Site.ArticleGroup articleGroup2 = new SiteCdf.Site.ArticleGroup();
@@ -111,6 +113,7 @@ public class I0005MessageFactory {
         site.setIntlLocNo1("1234567");
         site.setIntLocNo2("01234");
         site.setIntLocNoInd("9");
+        site.setLocationTypeId("0001");
 
         final SiteCdf.Site.Contacts contacts = new SiteCdf.Site.Contacts();
         contacts.setSupplierName("SUPPLIER");
