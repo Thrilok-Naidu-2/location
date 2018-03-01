@@ -2,6 +2,7 @@ package com.marksandspencer.location.factory;
 
 
 import com.marksandspencer.location.domain.Address;
+import com.marksandspencer.location.domain.Facilities;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationEnums;
 import com.marksandspencer.location.domain.LocationListing;
@@ -22,108 +23,121 @@ public class LocationFactory {
 
 	private static final String WAREHOUSE = "Warehouse";
 
-    private static final String LONDON = "London";
+	private static final String LONDON = "London";
 
-    private static final String DEPOT = "Depot";
+	private static final String DEPOT = "Depot";
 
-    private static final String ACTIVE = "Active";
+	private static final String ACTIVE = "Active";
 
-    /**
-     * Create a mock list of locations.
-     * @return List {@link LocationListing}
-     */
-    public static List<LocationListing> getLocationList() {
+	/**
+	 * Create a mock list of locations.
+	 *
+	 * @return List {@link LocationListing}
+	 */
+	public static List<LocationListing> getLocationList() {
 
-        final ArrayList<LocationListing> listing = new ArrayList<>();
+		final ArrayList<LocationListing> listing = new ArrayList<>();
 
-        final LocationListing list_one = new LocationListing();
-        list_one.setLocationId("0000000001234");
-        list_one.setLocationName("Marble Arch");
-        list_one.setLocationDescription("Store");
-        list_one.setLegacyShortDesc("137");
-        list_one.setSapSiteCode("1371");
-        listing.add(list_one);
+		final LocationListing list_one = new LocationListing();
+		list_one.setLocationId("0000000001234");
+		list_one.setLocationName("Marble Arch");
+		list_one.setLocationDescription("Store");
+		list_one.setLegacyShortDesc("137");
+		list_one.setSapSiteCode("1371");
+		listing.add(list_one);
 
-        final LocationListing list_two = new LocationListing();
-        list_two.setLocationId("0000000007845");
-        list_two.setLocationName("Bradford NDC");
-        list_two.setLocationDescription("Depot");
-        list_two.setLegacyShortDesc("917");
-        list_two.setSapSiteCode("1379");
-        listing.add(list_two);
+		final LocationListing list_two = new LocationListing();
+		list_two.setLocationId("0000000007845");
+		list_two.setLocationName("Bradford NDC");
+		list_two.setLocationDescription("Depot");
+		list_two.setLegacyShortDesc("917");
+		list_two.setSapSiteCode("1379");
+		listing.add(list_two);
 
-        return listing;
-    }
+		return listing;
+	}
 
-    /**
-     * Create a mock page of locations.
-     * @return Page {@link LocationListing}
-     */
-    public static Page<LocationListing> getLocationListPage() {
-        return new PageImpl<LocationListing>(getLocationList());
-    }
+	/**
+	 * Create a mock page of locations.
+	 *
+	 * @return Page {@link LocationListing}
+	 */
+	public static Page<LocationListing> getLocationListPage() {
+		return new PageImpl<LocationListing>(getLocationList());
+	}
 
 	/**
 	 * The fields of Location with mock data added.
-     * @return {@link Location}
+	 *
+	 * @return {@link Location}
 	 */
 	public static Location getLocation() {
 		final Location location = new Location();
-        location.setLocationId(DEFAULT_LOCATION_ID);
-        location.setSapSiteCode("0123");
-        location.setLocationName("Donnington");
-        location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
+		location.setLocationId(DEFAULT_LOCATION_ID);
+		location.setSapSiteCode("0123");
+		location.setLocationName("Donnington");
+		location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
 
-        final Telephone telephone = new Telephone();
-        telephone.setPhoneNumber("01304234234");
-        telephone.setPhoneType("Office1");
-        location.setTelephone(telephone);
+		final Telephone telephone = new Telephone();
+		telephone.setPhoneNumber("01304234234");
+		telephone.setPhoneType("Office1");
+		location.setTelephone(telephone);
 
 //        location.setLocationClosingDate(
 //                DateParserUtils.formatDate("19990424000000"));
 //        location.setLocationOpeningDate(
 //                DateParserUtils.formatDate("19990312000000"));
-        location.setSalesOrganisation("1000");
-        location.setDistributionChannel("0");
-        location.setCurrencyCode("GBP");
-        location.setLanguage("EN");
-        location.setLocationDescription("Manchester");
-        location.setLocationProfile(LocationEnums.LocationProfile.DO_NOT_USE);
-        final Address address = new Address();
-        address.setAddressLine("12 Road Street");
-        address.setPostcode("M2 3FG");
-        address.setCountry("UK");
-        address.setCity("Manchester");
-        location.setAddress(address);
-        final LocationStatus locationStatus = new LocationStatus();
-        locationStatus.setBlockingReason("TemporaryClosure");
+		location.setSalesOrganisation("1000");
+		location.setDistributionChannel("0");
+		location.setCurrencyCode("GBP");
+		location.setLanguage("EN");
+		location.setLocationDescription("Manchester");
+		location.setLocationProfile(LocationEnums.LocationProfile.DO_NOT_USE);
+
+		final Facilities facilities = new Facilities();
+		facilities.setFoods(true);
+		facilities.setCh(true);
+		location.setFacilities(facilities);
+
+		final Address address = new Address();
+		address.setAddressLine("12 Road Street");
+		address.setPostcode("M2 3FG");
+		address.setCountry("UK");
+		address.setCity("Manchester");
+		location.setAddress(address);
+
+		final LocationStatus locationStatus = new LocationStatus();
+		locationStatus.setBlockingReason("TemporaryClosure");
 //        locationStatus.setBlockToDate(
 //                DateParserUtils.formatDate("19990312000000"));
 //        locationStatus.setBlockFromDate(
 //                DateParserUtils.formatDate("19990213000000"));
-        location.setLocationStatus(locationStatus);
+		location.setLocationStatus(locationStatus);
 		return location;
 	}
 
-    /**
-     * The fields of Location for Listing with mock data added.
-     * @return {@link Location}
-     */
-    public static Location getLocationForListing() {
-        final Location service = new Location();
-        service.setLocationId(DEFAULT_LOCATION_ID);
-        service.setLocationName("Donnington");
-        service.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
-        service.setLocationStatus(new LocationStatus());
-        service.setLocationDescription(LONDON);
-        return service;
-    }
+	/**
+	 * The fields of Location for Listing with mock data added.
+	 *
+	 * @return {@link Location}
+	 */
+	public static Location getLocationForListing() {
+		final Location service = new Location();
+		service.setLocationId(DEFAULT_LOCATION_ID);
+		service.setLocationName("Donnington");
+		service.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
+		service.setLocationStatus(new LocationStatus());
+		service.setLocationDescription(LONDON);
+		return service;
+	}
 
-    /**
-     * Create {@link Location} with a default setup.
-     * @param locationForm basic location details.
-     * @return {@link Location}
-     */
+	/**
+	 * Create {@link Location} with a default setup.
+	 *
+	 * @param locationForm
+	 * 		basic location details.
+	 * @return {@link Location}
+	 */
 	public static Location createLocation(final LocationForm locationForm) {
 		final Location location = new Location();
 		if (StringUtils.isNotEmpty(locationForm.getLocationId())) {
@@ -131,108 +145,110 @@ public class LocationFactory {
 		} else {
 			location.setLocationId(("ID : " + UUID.randomUUID()));
 		}
-        location.setLocationName(locationForm.getName());
-        location.setLocationDescription(locationForm.getDescription());
+		location.setLocationName(locationForm.getName());
+		location.setLocationDescription(locationForm.getDescription());
 		location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
 		location.setCurrencyCode("EUR");
 		location.setLocationStatus(new LocationStatus());
 		return location;
 	}
 
-    /**
-     * Get a list of Locations.
-     * @return Page<>{@link Location}
-     */
-    public static List<Location> getLocationsList() {
-        final ArrayList<Location> locations = new ArrayList<>();
+	/**
+	 * Get a list of Locations.
+	 *
+	 * @return Page<>{@link Location}
+	 */
+	public static List<Location> getLocationsList() {
+		final ArrayList<Location> locations = new ArrayList<>();
 
-        final Address address = new Address();
-        address.setAddressLine("12 Road Street");
-        address.setPostcode("M2 3FG");
-        address.setCountry("UK");
-        address.setCity("Manchester");
-        final Telephone telephone = new Telephone();
-        telephone.setPhoneNumber("01304234234");
-        telephone.setPhoneType("Office1");
-        final LocationStatus locationStatus = new LocationStatus();
-        locationStatus.setBlockingReason("SiteClosing");
+		final Address address = new Address();
+		address.setAddressLine("12 Road Street");
+		address.setPostcode("M2 3FG");
+		address.setCountry("UK");
+		address.setCity("Manchester");
+		final Telephone telephone = new Telephone();
+		telephone.setPhoneNumber("01304234234");
+		telephone.setPhoneType("Office1");
+		final LocationStatus locationStatus = new LocationStatus();
+		locationStatus.setBlockingReason("SiteClosing");
 
-        final Location location = new Location();
-        location.setLocationName("Oxford Street");
-        location.setLocationId("0000000378945");
-        location.setLocationDescription(LONDON);
-        location.setCurrencyCode("EUR");
-        location.setLanguage("EN");
-        location.setLocationStatus(locationStatus);
-        location.setAddress(address);
-        location.setTelephone(telephone);
-        location.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
-        location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
-        location.setLegacyShortDesc("137");
-        location.setSapSiteCode("1371");
-        location.setSalesOrganisation("1000");
-        location.setDistributionChannel("0");
-        locations.add(location);
+		final Location location = new Location();
+		location.setLocationName("Oxford Street");
+		location.setLocationId("0000000378945");
+		location.setLocationDescription(LONDON);
+		location.setCurrencyCode("EUR");
+		location.setLanguage("EN");
+		location.setLocationStatus(locationStatus);
+		location.setAddress(address);
+		location.setTelephone(telephone);
+		location.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
+		location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
+		location.setLegacyShortDesc("137");
+		location.setSapSiteCode("1371");
+		location.setSalesOrganisation("1000");
+		location.setDistributionChannel("0");
+		locations.add(location);
 
-        final Location location_1 = new Location();
-        location_1.setLocationName("Brent Cross");
-        location_1.setLocationId("0000017281945");
-        location_1.setLocationDescription(LONDON);
-        location_1.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
-        location_1.setCurrencyCode("GBP");
-        location_1.setLanguage("EN");
-        location_1.setLocationStatus(locationStatus);
-        location_1.setAddress(address);
-        location_1.setTelephone(telephone);
-        location_1.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
-        location_1.setLegacyShortDesc("917");
-        location_1.setSapSiteCode("1379");
-        location_1.setSalesOrganisation("1000");
-        location_1.setDistributionChannel("0");
-        locations.add(location_1);
+		final Location location_1 = new Location();
+		location_1.setLocationName("Brent Cross");
+		location_1.setLocationId("0000017281945");
+		location_1.setLocationDescription(LONDON);
+		location_1.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
+		location_1.setCurrencyCode("GBP");
+		location_1.setLanguage("EN");
+		location_1.setLocationStatus(locationStatus);
+		location_1.setAddress(address);
+		location_1.setTelephone(telephone);
+		location_1.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
+		location_1.setLegacyShortDesc("917");
+		location_1.setSapSiteCode("1379");
+		location_1.setSalesOrganisation("1000");
+		location_1.setDistributionChannel("0");
+		locations.add(location_1);
 
-        final Location location_2 = new Location();
-        location_2.setLocationName("Marble Arch");
-        location_2.setLocationId("0000000198099");
-        location_2.setLocationDescription(LONDON);
-        location_2.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
-        location_2.setCurrencyCode("INR");
-        location_2.setLanguage("EN");
-        location_2.setLocationStatus(locationStatus);
-        location_2.setAddress(address);
-        location_2.setTelephone(telephone);
-        location_2.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
-        location_2.setLegacyShortDesc("097");
-        location_2.setSapSiteCode("0974");
-        location_2.setSalesOrganisation("1000");
-        location_2.setDistributionChannel("0");
-        locations.add(location_2);
+		final Location location_2 = new Location();
+		location_2.setLocationName("Marble Arch");
+		location_2.setLocationId("0000000198099");
+		location_2.setLocationDescription(LONDON);
+		location_2.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
+		location_2.setCurrencyCode("INR");
+		location_2.setLanguage("EN");
+		location_2.setLocationStatus(locationStatus);
+		location_2.setAddress(address);
+		location_2.setTelephone(telephone);
+		location_2.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
+		location_2.setLegacyShortDesc("097");
+		location_2.setSapSiteCode("0974");
+		location_2.setSalesOrganisation("1000");
+		location_2.setDistributionChannel("0");
+		locations.add(location_2);
 
-        final Location location_3 = new Location();
-        location_3.setLocationName("Donnington");
-        location_3.setLocationId("0198099998900");
-        location_3.setLocationDescription(LONDON);
-        location_3.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
-        location_3.setCurrencyCode("USD");
-        location_3.setLanguage("EN");
-        location_3.setLocationStatus(locationStatus);
-        location_3.setAddress(address);
-        location.setTelephone(telephone);
-        location_3.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
-        location_3.setLegacyShortDesc("822");
-        location_3.setSapSiteCode("1178");
-        location_3.setSalesOrganisation("1000");
-        location_3.setDistributionChannel("0");
-        locations.add(location_3);
+		final Location location_3 = new Location();
+		location_3.setLocationName("Donnington");
+		location_3.setLocationId("0198099998900");
+		location_3.setLocationDescription(LONDON);
+		location_3.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
+		location_3.setCurrencyCode("USD");
+		location_3.setLanguage("EN");
+		location_3.setLocationStatus(locationStatus);
+		location_3.setAddress(address);
+		location.setTelephone(telephone);
+		location_3.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
+		location_3.setLegacyShortDesc("822");
+		location_3.setSapSiteCode("1178");
+		location_3.setSalesOrganisation("1000");
+		location_3.setDistributionChannel("0");
+		locations.add(location_3);
 
-        return locations;
-    }
+		return locations;
+	}
 
-    /**
-     * Get a list of Locations.
-     * @return Page<>{@link Location}
-     */
-    public static Page<Location> getLocations() {
-        return new PageImpl<Location>(getLocationsList());
-    }
+	/**
+	 * Get a list of Locations.
+	 *
+	 * @return Page<>{@link Location}
+	 */
+	public static Page<Location> getLocations() {
+		return new PageImpl<Location>(getLocationsList());
+	}
 }
