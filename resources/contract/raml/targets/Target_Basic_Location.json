@@ -243,9 +243,31 @@
 			"type": "string",
 			"maxLength": 3
 		},
-		"type": {
-			"description": "defines the type of location. Heavily C&H bias at the moment. i0005/site//LocationTypeId",
-			"type": "string"
+		"cHType": {
+			"description": "defines the type of location for CH. Heavily A&R bias at the moment. i0005/site//LocationTypeId.0001=3rdPartyDC\r\n0002=FsvSupplier\r\n0003=ConStore\r\n0004=DirectSupplier\r\n0005=ECommStore\r\n0006=EComDC\r\n0007=HoldingCentre\r\n0008=InternationalCMStore\r\n0009=InternationalDC\r\n0010=InternationalWholesaleStore\r\n0011=NationalDC\r\n0012=OutletDC\r\n0013=OutletStore\r\n0014=RegionalDC\r\n0015=MainchainStore\r\n0016=InternationalWholesaleAccount\r\n0017=InternationalCrossDock\r\n0018=Port\r\n0019=FoodsSite\r\n0020=InternationalHub ",
+			"type": "string",
+			"enum": [
+				"3rdPartyDC",
+				"FsvSupplier",
+				"ConStore",
+				"DirectSupplier",
+				"ECommStore",
+				"HoldingCentre",
+				"EComDC",
+				"InternationalCMStore",
+				"InternationalDC",
+				"InternationalWholesaleStore",
+				"NationalDC",
+				"OutletDC",
+				"OutletStore",
+				"RegionalDC",
+				"MainchainStore",
+				"InternationalWholesaleAccount",
+				"InternationalCrossDock",
+				"Port",
+				"FoodsSite",
+				"InternationalHub"
+			]
 		},
 		"facilities": {
 			"description": "Defines facilities on the location such has car park, toilets, bakery etc",
@@ -283,12 +305,12 @@
 					"description": "If true then the location has a Till Point Scales. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF08",
 					"type": "boolean"
 				},
-				"Foods": {
+				"foods": {
 					"description": "Defines if the site processes or sells foods. Mapped from I005/site/customer if one of the customer segments has DeptNo=ZSIT and Role=Z2 set to Y. True = processes/sells foods",
 					"type": "boolean",
 					"default": false
 				},
-				"CH": {
+				"cH": {
 					"description": "Defines if the site processes or sells clothing  and Home goods, If i0005/site//LocationTypeId = 0001, 0003, 0005, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016, 0017, 0020 then true. True = processes/sells Clothing & Home",
 					"type": "boolean",
 					"default": false
@@ -311,8 +333,8 @@
 				}
 			},
 			"required": [
-				"Foods",
-				"CH",
+				"foods",
+				"cH",
 				"ecomDeliveries",
 				"ecomChristmasDelivery"
 			]
