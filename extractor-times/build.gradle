@@ -19,6 +19,7 @@ dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.10"
 
     compile "com.marksandspencer:common-utils:0.5"
+    compile "org.springframework.kafka:spring-kafka:1.3.2.RELEASE"
 
     testCompile "io.rest-assured:json-schema-validator:3.0.6"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.6"

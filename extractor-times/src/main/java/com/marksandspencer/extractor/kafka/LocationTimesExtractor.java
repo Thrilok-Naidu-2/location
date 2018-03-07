@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.support.Acknowledgment;
 
 import java.util.List;
 import java.util.UUID;
@@ -47,7 +48,7 @@ public class LocationTimesExtractor {
     }
 
     @KafkaListener(topics = "${kafka.topic}")
-    public void listen(final ConsumerRecord<?, ?> record) {
+    public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             MDC.put(MDC_KEY_MESSAGE_TYPE, I005_MESSAGE_TYPE);
             MDC.put(MDC_KEY_TRANSACTION_ID, UUID.randomUUID().toString());
@@ -67,6 +68,7 @@ public class LocationTimesExtractor {
 
         } finally {
             MDC.clear();
+            acknowledgment.acknowledge();
             latch.countDown();
         }
     }

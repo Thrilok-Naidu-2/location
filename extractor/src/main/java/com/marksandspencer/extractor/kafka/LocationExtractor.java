@@ -12,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.support.Acknowledgment;
 
 import java.util.List;
 import java.util.UUID;
@@ -41,7 +42,7 @@ public class LocationExtractor {
     private CountDownLatch latch = new CountDownLatch(1);
 
     @KafkaListener(topics = "${kafka.topic}")
-    public void listen(final ConsumerRecord<?, ?> record) {
+    public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             SiteCdf siteCdf = null;
             try {
@@ -93,6 +94,7 @@ public class LocationExtractor {
                 logger.error("Error occurred whilst trying to save/update record.", e);
                 throw e;
             }
+            acknowledgment.acknowledge();
             latch.countDown();
 
         } finally {
