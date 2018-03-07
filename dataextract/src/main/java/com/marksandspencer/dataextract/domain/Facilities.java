@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
@@ -167,5 +168,21 @@ public class Facilities {
         sb.append(", cH=").append(cH);
         sb.append('}');
         return sb.toString();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(bakery)
+                .append(deli)
+                .append(patisserie)
+                .append(coffeeShop)
+                .append(newSellingChannel)
+                .append(customerOrdering)
+                .append(hotFoodSeating)
+                .append(tillPointSales)
+                .append(foods)
+                .append(cH)
+                .toHashCode();
     }
 }
