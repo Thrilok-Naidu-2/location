@@ -23,6 +23,7 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
@@ -124,6 +125,20 @@ public class I005Parser {
 
 	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {
 		final Facilities facilities = new Facilities();
+
+		if (site.getCustomer() != null) {
+			for (final SiteCdf.Site.Customer cust : site.getCustomer()) {
+				if (SiteConstants.ROLE_Z2.equals(cust.getRole()) && SiteConstants.DEP_ZSIT.equals(cust.getDeptNo())) {
+					facilities.setFoods(true);
+					break;
+				}
+			}
+		}
+
+        if (Arrays.asList(SiteConstants.LOCATION_ID).contains(site.getLocationTypeId())) {
+		    facilities.setCH(true);
+        }
+
 		if (site.getArticleGroupList() == null) {
 			return facilities;
 		}

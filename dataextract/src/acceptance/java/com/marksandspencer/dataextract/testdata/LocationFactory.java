@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.testdata;
 
 import com.marksandspencer.dataextract.domain.Address;
+import com.marksandspencer.dataextract.domain.Facilities;
 import com.marksandspencer.dataextract.domain.Location;
 import com.marksandspencer.dataextract.domain.LocationEnums;
 import com.marksandspencer.dataextract.domain.LocationStatus;
@@ -25,7 +26,6 @@ public class LocationFactory {
     public static Location createDefaultTestLocation() {
 
         Location location = new Location();
-
         location.setLocationId(LOCATION_ID);
         location.setLocationName(LOCATION_NAME);
         location.setSapSiteCode(SAP_SITE_CODE);
@@ -36,7 +36,10 @@ public class LocationFactory {
         location.setLanguage("EN");
         location.setLocationOpeningDate(LocalDate.of(1999, 11, 7));
         location.setLocationClosingDate(LocalDate.of(2018, 1, 2));
-
+        Facilities facilities= new Facilities();
+        facilities.setFoods(true);
+        facilities.setCH(true);
+        location.setFacilities(facilities);
         Address address = new Address();
         address.setAddressLine("test address line");
         address.setCity("Test City");

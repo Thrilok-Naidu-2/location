@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
@@ -14,7 +15,9 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
         "newSellingChannel",
         "customerOrdering",
         "hotFoodSeating",
-        "tillPointSales"
+        "tillPointSales",
+        "foods",
+        "cH"
         })
 public class Facilities {
 
@@ -41,6 +44,12 @@ public class Facilities {
 
     @JsonProperty
     private boolean tillPointSales;
+
+    @JsonProperty
+    private boolean foods;
+
+    @JsonProperty
+    private boolean cH;
 
     public boolean getBakery() {
         return bakery;
@@ -106,6 +115,22 @@ public class Facilities {
         this.tillPointSales = tillPointSales;
     }
 
+    public boolean getFoods() {
+        return foods;
+    }
+
+    public void setFoods(final boolean foods) {
+        this.foods = foods;
+    }
+
+    public boolean getCH() {
+        return cH;
+    }
+
+    public void setCH(final boolean cH) {
+        this.cH = cH;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -123,6 +148,8 @@ public class Facilities {
                 .append(customerOrdering, facilities.customerOrdering)
                 .append(hotFoodSeating, facilities.hotFoodSeating)
                 .append(tillPointSales, facilities.tillPointSales)
+                .append(foods, facilities.foods)
+                .append(cH, facilities.cH)
                 .isEquals();
     }
 
@@ -137,7 +164,25 @@ public class Facilities {
         sb.append(", customerOrdering=").append(customerOrdering);
         sb.append(", hotFoodSeating=").append(hotFoodSeating);
         sb.append(", tillPointSales=").append(tillPointSales);
+        sb.append(", foods=").append(foods);
+        sb.append(", cH=").append(cH);
         sb.append('}');
         return sb.toString();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(bakery)
+                .append(deli)
+                .append(patisserie)
+                .append(coffeeShop)
+                .append(newSellingChannel)
+                .append(customerOrdering)
+                .append(hotFoodSeating)
+                .append(tillPointSales)
+                .append(foods)
+                .append(cH)
+                .toHashCode();
     }
 }

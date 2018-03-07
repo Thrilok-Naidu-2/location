@@ -93,6 +93,10 @@ public class SiteCdf {
         @XStreamAlias("DistrChannel")
         private String distrChannel;
 
+        // This field is added to identify that product is from C N H
+        @XStreamAlias("LocationTypeId")
+        private String locationTypeId ;
+
         @XStreamAlias("POS")
         private Pos pos;
 
@@ -476,6 +480,14 @@ public class SiteCdf {
 
         public void setDistrChannel(String distrChannel) {
             this.distrChannel = distrChannel;
+        }
+
+        public String getLocationTypeId() {
+            return locationTypeId;
+        }
+
+        public void setLocationTypeId(String locationTypeId) {
+            this.locationTypeId = locationTypeId;
         }
     }
 

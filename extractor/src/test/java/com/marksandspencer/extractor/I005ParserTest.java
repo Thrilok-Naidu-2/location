@@ -71,6 +71,8 @@ public class I005ParserTest {
         assertThat(location.getFacilities().getTillPointSales(), is(true));
         assertThat(location.getFacilities().getNewSellingChannel(), is(true));
 	    assertThat(location.getFacilities().getBakery(), is(false));
+        assertThat(location.getFacilities().getFoods(), is(true));
+        assertThat(location.getFacilities().getCH(), is(true));
         assertThat(location.getMessageId(), is(I0005MessageFactory.MESSAGE_ID));
     }
 

@@ -21,6 +21,10 @@ public class Facilities {
 
     private boolean tillPointSales;
 
+    private boolean foods;
+
+    private boolean cH;
+
     public boolean getBakery() {
         return bakery;
     }
@@ -83,5 +87,21 @@ public class Facilities {
 
     public void setTillPointSales(boolean tillPointSales) {
         this.tillPointSales = tillPointSales;
+    }
+
+    public boolean getFoods() {
+        return foods;
+    }
+
+    public void setFoods(boolean foods) {
+        this.foods = foods;
+    }
+
+    public boolean getCH() {
+        return cH;
+    }
+
+    public void setCH(boolean cH) {
+        this.cH = cH;
     }
 }
