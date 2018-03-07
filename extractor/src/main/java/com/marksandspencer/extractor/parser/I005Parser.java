@@ -126,10 +126,12 @@ public class I005Parser {
 	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {
 		final Facilities facilities = new Facilities();
 
-		for (final SiteCdf.Site.Customer cust : site.getCustomer()) {
-			if (SiteConstants.ROLE_Z2.equals(cust.getRole()) && SiteConstants.DEP_ZSIT.equals(cust.getDeptNo())) {
-				facilities.setFoods(true);
-				break;
+		if (site.getCustomer() != null) {
+			for (final SiteCdf.Site.Customer cust : site.getCustomer()) {
+				if (SiteConstants.ROLE_Z2.equals(cust.getRole()) && SiteConstants.DEP_ZSIT.equals(cust.getDeptNo())) {
+					facilities.setFoods(true);
+					break;
+				}
 			}
 		}
 

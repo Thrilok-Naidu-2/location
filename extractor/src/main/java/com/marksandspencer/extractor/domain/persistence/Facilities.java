@@ -101,7 +101,7 @@ public class Facilities {
         return cH;
     }
 
-    public void setCH(boolean CH) {
-        this.cH = CH;
+    public void setCH(boolean cH) {
+        this.cH = cH;
     }
 }

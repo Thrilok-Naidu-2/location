@@ -130,6 +130,7 @@
             <LocationType>16</LocationType>
             <SalesOrg>1000</SalesOrg>
             <DistrChannel>01</DistrChannel>
+            <LocationTypeId>0001</LocationTypeId>
             <AccountGrp>Z007</AccountGrp>
             <CustomerNumber>0000000437</CustomerNumber>
             <MessageFunc>005</MessageFunc>
