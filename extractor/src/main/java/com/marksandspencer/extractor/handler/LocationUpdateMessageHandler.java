@@ -4,12 +4,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.POJONode;
 import com.marksandspencer.extractor.domain.event.EventMetaData;
-import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.event.LocationUpdateEvent;
+import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.repository.LocationRepository;
-
 import com.marksandspencer.location.service.EventHubService;
-
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Change;
@@ -17,12 +15,14 @@ import org.javers.core.diff.Diff;
 import org.javers.core.diff.changetype.ValueChange;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -62,18 +62,30 @@ public class LocationUpdateMessageHandler {
     private boolean locationIsMoreRecentOrSameAsLocation(final Location location, final Location comparisonLocation) {
         final Instant locationLastUpdatedSource = location.getLastUpdatedSource();
         final Instant comparisonLocationLastUpdatedSource = comparisonLocation.getLastUpdatedSource();
+
+        if (comparisonLocationLastUpdatedSource == null) {
+            logger.warn("No last updated timestamp was found for existing location.");
+            return true;
+        }
+
+        if (locationLastUpdatedSource == null) {
+            logger.warn("No last updated timestamp was found for new location.");
+            return false;
+        }
+
         final int cmp = locationLastUpdatedSource.compareTo(comparisonLocationLastUpdatedSource);
         if (cmp == 0 ) {
             logger.info("Duplicate location. Overwriting");
         }
 
-        return comparisonLocationLastUpdatedSource == null || (locationLastUpdatedSource != null
-                && cmp >= 0 );
-
+        return cmp >= 0;
     }
 
     private void processMessage(final Location location, final Location existingLocation) {
+        logger.info("Saving location.");
         locationRepository.save(location);
+
+        logger.info("Processing events for location.");
         final LocationUpdateEvent event = buildUpdateEvent(location, existingLocation);
         if (event.getEventMetaData() != null
                 && event.getEventMetaData().getChangedAttributes() != null
@@ -157,5 +169,34 @@ public class LocationUpdateMessageHandler {
 
     public void setEventHubService(final EventHubService eventHubService) {
         this.eventHubService = eventHubService;
+    }
+
+    public void processLocations(final List<Location> locationList) {
+        if (locationList == null) {
+            return;
+        }
+
+        locationList.forEach(this::processLocation);
+    }
+
+    private void processLocation(final Location location) {
+        try {
+            MDC.put("locationId", location.getLocationId());
+            final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
+            if (existingLocation == null) {
+                logger.info("Location does not exist yet");
+                locationRepository.save(location);
+                logger.info("New Location saved successfully");
+            } else {
+                logger.info("Location already exists");
+                processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
+                logger.info("Location updated successfully");
+            }
+        } catch (Exception e) {
+            logger.error("Error while processing location times for location.", e);
+            //Continue processing for other locations
+        } finally {
+            MDC.remove("locationId");
+        }
     }
 }
