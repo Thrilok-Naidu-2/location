@@ -2,11 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
-
-import com.marksandspencer.extractor.exception.ParserException;
-
 import com.marksandspencer.extractor.parser.I005Parser;
-
 import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.helper.location.DateParserUtils;
 import com.marksandspencer.utils.middleware.service.M030Service;
@@ -150,28 +146,6 @@ public class I005ParserTest {
 
         final List<Location> locationList = parser.parse(siteMessage);
         assertThat(locationList.get(1).getLongitude(), is("000.37.23.W"));
-    }
-
-    @Test(expected = ParserException.class)
-    public void shouldThrowExceptionWhenLatitudeIsInvalid() {
-        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
-        final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
-        final String longitude = "000372W";
-        site.setSiteLongitude(longitude);
-        siteMessage.getPayload().getSite().add(site);
-
-        parser.parse(siteMessage);
-    }
-
-    @Test(expected = ParserException.class)
-    public void shouldThrowExceptionWhenLongitudeIsInvalid() {
-        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
-        final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
-        final String latitude = "003723W";
-        site.setSiteLatitude(latitude);
-        siteMessage.getPayload().getSite().add(site);
-
-        parser.parse(siteMessage);
     }
 
     @Test(expected = IllegalArgumentException.class)

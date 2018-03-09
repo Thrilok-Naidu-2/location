@@ -13,7 +13,7 @@
     "country": "GB",
     "addressLine": "458 Oxford Street"
   },
-  "locationProfile": "M_S_Stores",
+  "locationProfile": "MSStores",
   "locationCategory": "Store",
   "currencyCode": "GBP",
   "language": "EN",
@@ -35,7 +35,9 @@
     "newSellingChannel": false,
     "customerOrdering": true,
     "hotFoodSeating": false,
-    "tillPointSales": true
+    "tillPointSales": true,
+    "foods": true,
+    "cH": false
   },
   "salesOrganisation" : "1000",
   "distributionChannel" : "01",
