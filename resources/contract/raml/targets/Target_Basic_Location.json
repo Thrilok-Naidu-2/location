@@ -269,6 +269,10 @@
 				"InternationalHub"
 			]
 		},
+		"foodType": {
+			"description": "it is expected that foods will have different location type definitions from C&H for store that have both foods and C&H. This is to provide that.",
+			"type": "string"
+		},
 		"facilities": {
 			"description": "Defines facilities on the location such has car park, toilets, bakery etc",
 			"type": "object",
@@ -345,6 +349,28 @@
 			"minLength": 2,
 			"maxLength": 2,
 			"default": "EN"
+		},
+		"stockMaintainInd": {
+			"description": "TACTICAL for foods - strategic should just be whether a store is stock maintained or not, and product hierarchy values should be in the product hierarchy",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"nodeId": {
+						"description": "Unique ID of the node within the product hierarchy. Mapped from I0005 site/customer/StockMaintainDeptCode",
+						"type": "string",
+						"maxLength": 18
+					},
+					"indicator": {
+						"description": "True implies that stock is maintained at that node in the hierarchy. Mapped from  I0005 site/customer/StockMaintainInd. True = 'Y', else false",
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"nodeId",
+					"indicator"
+				]
+			}
 		}
 	},
 	"required": [
