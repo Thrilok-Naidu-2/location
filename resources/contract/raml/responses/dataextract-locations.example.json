@@ -1,0 +1,92 @@
+[
+  {
+    "locationId": "5012068007704",
+    "sapSiteCode": "0770",
+    "locationDescription": "MARBLE ARCH",
+    "locationName": "MARBLE ARCH",
+    "telephone": {
+      "phoneNumber": "020 7935 7954",
+      "phoneType": "Office1"
+    },
+    "address": {
+      "city": "London",
+      "postcode": "W1C 1AP",
+      "country": "GB",
+      "addressLine": "458 Oxford Street"
+    },
+    "locationProfile": "MSStores",
+    "locationCategory": "Store",
+    "currencyCode": "GBP",
+    "longitude": "000.09.10.W",
+    "latitude": "51.30.50.N",
+    "locationOpeningDate": "2008-10-27",
+    "locationClosingDate": "9999-12-31",
+    "locationStatus": {
+      "blockingReason": "OpenForDelivery",
+      "blockFromDate": "2013-10-06T23:00:00Z",
+      "blockToDate": "9999-12-31T00:00:00Z"
+    },
+    "language": "EN",
+    "legacyShortDesc": "077",
+    "facilities": {
+      "bakery": true,
+      "deli": false,
+      "patisserie": false,
+      "coffeeShop": true,
+      "newSellingChannel": false,
+      "customerOrdering": true,
+      "hotFoodSeating": false,
+      "tillPointSales": true,
+      "foods": true,
+      "cH": true
+    },
+    "salesOrganisation" : "1000",
+    "distributionChannel" : "01",
+    "priceList" : "05"
+  },
+  {
+    "locationId": "5012068013125",
+    "sapSiteCode": "1312",
+    "locationDescription": "OATLANDS",
+    "locationName": "OATLANDS HARROGATE SF",
+    "telephone": {
+      "phoneNumber": "01423 847548",
+      "phoneType": "Office1"
+    },
+    "address": {
+      "city": "HARROGATE",
+      "postcode": "HG2 8DS",
+      "country": "GB",
+      "addressLine": "UNIT 1 OATLANDS RP BEECH AVENUE"
+    },
+    "locationProfile": "MSStores",
+    "locationCategory": "Store",
+    "currencyCode": "GBP",
+    "language": "EN",
+    "longitude": "001.31.57.W",
+    "latitude": "53.58.36.N",
+    "locationOpeningDate": "2014-06-25",
+    "locationClosingDate": "9999-12-31",
+    "locationStatus": {
+      "blockingReason": "OpenForDelivery",
+      "blockFromDate": "2014-05-07T23:00:00Z",
+      "blockToDate": "9999-12-31T00:00:00Z"
+    },
+    "legacyShortDesc": "147",
+    "facilities": {
+      "bakery": true,
+      "deli": true,
+      "patisserie": true,
+      "coffeeShop": true,
+      "newSellingChannel": true,
+      "customerOrdering": true,
+      "hotFoodSeating": true,
+      "tillPointSales": true,
+      "foods": true,
+      "cH": true
+    },
+    "salesOrganisation" : "1000",
+    "distributionChannel" : "01",
+    "priceList" : "05"
+  }
+]

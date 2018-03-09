@@ -17,6 +17,7 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -26,7 +27,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.NoSuchElementException;
-import java.util.stream.Collectors;
+import java.util.Objects;
+
+import static java.util.stream.Collectors.toList;
 
 
 @Component
@@ -45,47 +48,63 @@ public class I005Parser {
 	}
 
 	public List<Location> parse(final SiteCdf siteCdf) {
-		final List<Location> locationList = new ArrayList<Location>();
 		validateMessage(siteCdf);
+		List<Location> locationList = new ArrayList<Location>();
 
 		if (siteCdf.getPayload().getSite() != null) {
-			for (final SiteCdf.Site site : siteCdf.getPayload().getSite()) {
-				if (isValidSite(site) ) {
-					final Location location = new Location();
-
-					location.setLocationId(retrieveLocationId(site));
-					location.setSapSiteCode(StringUtils.right(site.getIntLocNo2(), 4));
-					final LocalDate closingDate = DateParserUtils.formatDate(site.getClosingDate());
-					final LocalDate openingDate = DateParserUtils.formatDate(site.getOpeningDate());
-					location.setLocationClosingDate(closingDate);
-					location.setLocationOpeningDate(openingDate);
-					location.setLocationName(retrieveLocationName(site));
-					location.setLocationDescription(retrieveLocationDesc(site));
-					location.setLatitude(LatitudeUtils.format(site.getSiteLatitude()));
-					location.setLongitude(LongitudeUtils.format(site.getSiteLongitude()));
-
-					location.setLocationCategory(retrieveCategory(site));
-
-					location.setTelephone(retrieveTelephone(site));
-
-					location.setEmail(retrieveEmail(site));
-					location.setAddress(retrieveAddress(site));
-					location.setLocationProfile(retrieveProfile(site));
-					location.setLocationStatus(retrieveLocationStatus(site));
-					location.setCurrencyCode(retrieveCurrencyCode(site));
-					location.setLanguage(retrieveLanguage(site));
-					location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
-					location.setFacilities(retrieveStoreFacilities(site));
-					location.setMessageId(retrieveMessageId(siteCdf.getHeader()));
-					location.setLastUpdatedSource(retrieveLastUpdatedSource(siteCdf.getHeader()));
-                    location.setSalesOrganisation(commonUtils.requiredShortFieldConversion(site.getSalesOrg(), "SalesOrg"));
-                    location.setDistributionChannel(commonUtils.requiredShortFieldConversion(site.getDistrChannel(), "DistrChannel"));
-                    location.setPriceList(retrievePriceList(site));
-					locationList.add(location);
-				}
-			}
+			locationList = siteCdf.getPayload().getSite().stream()
+					.filter(this::isValidSite)
+					.map(site -> parseLocation(siteCdf, site))
+					.filter(Objects::nonNull)
+					.collect(toList());
 		}
 		return locationList;
+	}
+
+	private Location parseLocation(SiteCdf siteCdf, SiteCdf.Site site) {
+		try {
+			final Location location = new Location();
+
+			location.setLocationId(retrieveLocationId(site));
+			MDC.put("locationId", location.getLocationId());
+
+			location.setSapSiteCode(StringUtils.right(site.getIntLocNo2(), 4));
+			final LocalDate closingDate = DateParserUtils.formatDate(site.getClosingDate());
+			final LocalDate openingDate = DateParserUtils.formatDate(site.getOpeningDate());
+			location.setLocationClosingDate(closingDate);
+			location.setLocationOpeningDate(openingDate);
+			location.setLocationName(retrieveLocationName(site));
+			location.setLocationDescription(retrieveLocationDesc(site));
+			location.setLatitude(LatitudeUtils.format(site.getSiteLatitude()));
+			location.setLongitude(LongitudeUtils.format(site.getSiteLongitude()));
+
+			location.setLocationCategory(retrieveCategory(site));
+
+			location.setTelephone(retrieveTelephone(site));
+
+			location.setEmail(retrieveEmail(site));
+			location.setAddress(retrieveAddress(site));
+			location.setLocationProfile(retrieveProfile(site));
+			location.setLocationStatus(retrieveLocationStatus(site));
+			location.setCurrencyCode(retrieveCurrencyCode(site));
+			location.setLanguage(retrieveLanguage(site));
+			location.setLegacyShortDesc(retrieveLegacyShortDesc(site));
+			location.setFacilities(retrieveStoreFacilities(site));
+			location.setMessageId(retrieveMessageId(siteCdf.getHeader()));
+			location.setLastUpdatedSource(retrieveLastUpdatedSource(siteCdf.getHeader()));
+			location.setSalesOrganisation(commonUtils.requiredShortFieldConversion(site.getSalesOrg(), "SalesOrg"));
+			location.setDistributionChannel(commonUtils.requiredShortFieldConversion(site.getDistrChannel(), "DistrChannel"));
+			location.setPriceList(retrievePriceList(site));
+
+			return location;
+		} catch (Exception exception) {
+			logger.error("Could not parse site.", exception);
+
+			//Continue processing for other sites.
+			return null;
+		} finally {
+			MDC.remove("locationId");
+		}
 	}
 
 	private String retrievePriceList(SiteCdf.Site site) {
@@ -145,7 +164,7 @@ public class I005Parser {
 
 		// For each article group, filter out those that have a null deptNo.
 		// Otherwise map to the deptNo, get a distinct list of depts and return as array
-		final List<String> depts = site.getArticleGroupList().stream().filter(a -> a.getDeptNo() != null).map(SiteCdf.Site.ArticleGroup::getDeptNo).distinct().collect(Collectors.toList());
+		final List<String> depts = site.getArticleGroupList().stream().filter(a -> a.getDeptNo() != null).map(SiteCdf.Site.ArticleGroup::getDeptNo).distinct().collect(toList());
 
 		for (final String dept : depts) {
 			switch (dept.trim().toUpperCase()) {
