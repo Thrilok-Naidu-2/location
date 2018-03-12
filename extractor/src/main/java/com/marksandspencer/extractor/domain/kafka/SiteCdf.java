@@ -93,10 +93,6 @@ public class SiteCdf {
         @XStreamAlias("DistrChannel")
         private String distrChannel;
 
-        // This field is added to identify that product is from C N H
-        @XStreamAlias("LocationTypeId")
-        private String locationTypeId ;
-
         @XStreamAlias("POS")
         private Pos pos;
 
@@ -106,11 +102,41 @@ public class SiteCdf {
         @XStreamAlias("Layout")
         private Layout layout;
 
+        @XStreamAlias("SiteTypePriority")
+        private SiteTypePriority siteTypePriority;
+
         @XStreamImplicit(itemFieldName = "Customer")
         private List<Customer> customer;
 
         @XStreamImplicit(itemFieldName = "ArticleGroup")
         private List<ArticleGroup> articleGroupList;
+
+        public static class SiteTypePriority {
+
+            // This field is added to identify that product is from C N H
+            @XStreamAlias("LocationTypeId")
+            private String locationTypeId;
+
+            @XStreamAlias("LocationTypeDesc")
+            private String locationTypeDesc;
+
+            public void setLocationTypeId(String locationTypeId) {
+                this.locationTypeId = locationTypeId;
+            }
+
+            public void setLocationTypeDesc(String locationTypeDesc) {
+                this.locationTypeDesc = locationTypeDesc;
+            }
+
+
+            public String getLocationTypeId() {
+                return locationTypeId;
+            }
+
+            public String getLocationTypeDesc() {
+                return locationTypeDesc;
+            }
+        }
 
         public static class Pos {
             @XStreamAlias("POSCurrency")
@@ -482,12 +508,12 @@ public class SiteCdf {
             this.distrChannel = distrChannel;
         }
 
-        public String getLocationTypeId() {
-            return locationTypeId;
+        public SiteTypePriority getSiteTypePriority() {
+            return siteTypePriority;
         }
 
-        public void setLocationTypeId(String locationTypeId) {
-            this.locationTypeId = locationTypeId;
+        public void setSiteTypePriority(SiteTypePriority siteTypePriority) {
+            this.siteTypePriority = siteTypePriority;
         }
     }
 
