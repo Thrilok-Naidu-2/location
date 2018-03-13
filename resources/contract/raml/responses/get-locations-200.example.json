@@ -15,7 +15,7 @@
         "country": "GB",
         "addressLine": "458 Oxford Street"
       },
-      "locationProfile": "M_S_Stores",
+      "locationProfile": "MSStores",
       "locationCategory": "Store",
       "currencyCode": "GBP",
       "longitude": "000.09.10.W",
@@ -27,6 +27,7 @@
         "blockFromDate": "2013-10-06T23:00:00Z",
         "blockToDate": "9999-12-31T00:00:00Z"
       },
+      "language": "EN",
       "legacyShortDesc": "077",
       "facilities": {
         "bakery": true,
@@ -36,7 +37,9 @@
         "newSellingChannel": false,
         "customerOrdering": true,
         "hotFoodSeating": false,
-        "tillPointSales": true
+        "tillPointSales": true,
+        "foods": true,
+        "cH": true
       },
       "salesOrganisation" : "1000",
       "distributionChannel" : "01",
@@ -57,7 +60,7 @@
         "country": "GB",
         "addressLine": "UNIT 1 OATLANDS RP BEECH AVENUE"
       },
-      "locationProfile": "M_S_Stores",
+      "locationProfile": "MSStores",
       "locationCategory": "Store",
       "currencyCode": "GBP",
       "language": "EN",
@@ -79,7 +82,9 @@
         "newSellingChannel": true,
         "customerOrdering": true,
         "hotFoodSeating": true,
-        "tillPointSales": true
+        "tillPointSales": true,
+        "foods": true,
+        "cH": true
       },
       "salesOrganisation" : "1000",
       "distributionChannel" : "01",

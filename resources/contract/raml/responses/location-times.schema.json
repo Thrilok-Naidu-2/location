@@ -1,265 +1,270 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$schema": "http://json-schema.org/draft-06/schema#",
   "description": "Basic view of the Location opening times TradingHours, Cafe, Food Hall etc. This is caculated from the standard opening times and any exceptions applied",
   "type": "object",
   "properties": {
-    "locationId": {
-      "description": "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)",
-      "type": "string",
-      "minLength": 13,
-      "maxLength": 13
-    },
-    "tradingHours": {
-      "description": "based on I0005/Site/GoodsReceipt",
+    "locationTime": {
       "type": "object",
       "properties": {
-        "base": {
-          "description": "base times for the trading hour object",
+        "locationId": {
+          "description": "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)",
+          "type": "string",
+          "minLength": 13,
+          "maxLength": 13
+        },
+        "tradingHours": {
+          "description": "based on I0005/Site/GoodsReceipt",
           "type": "object",
           "properties": {
-            "sunday": {
+            "base": {
+              "description": "base times for the trading hour object",
               "type": "object",
               "properties": {
-                "start": {
-                  "$ref": "#/definitions/start"
+                "sunday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
                 },
-                "end": {
-                  "$ref": "#/definitions/end"
+                "monday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
+                },
+                "tuesday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
+                },
+                "wednesday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
+                },
+                "thursday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
+                },
+                "friday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
+                },
+                "saturday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
                 }
               },
               "required": [
-                "start",
-                "end"
+                "sunday",
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday"
               ]
             },
-            "monday": {
-              "type": "object",
-              "properties": {
-                "start": {
-                  "$ref": "#/definitions/start"
-                },
-                "end": {
-                  "$ref": "#/definitions/end"
-                }
-              },
-              "required": [
-                "start",
-                "end"
-              ]
-            },
-            "tuesday": {
-              "type": "object",
-              "properties": {
-                "start": {
-                  "$ref": "#/definitions/start"
-                },
-                "end": {
-                  "$ref": "#/definitions/end"
-                }
-              },
-              "required": [
-                "start",
-                "end"
-              ]
-            },
-            "wednesday": {
-              "type": "object",
-              "properties": {
-                "start": {
-                  "$ref": "#/definitions/start"
-                },
-                "end": {
-                  "$ref": "#/definitions/end"
-                }
-              },
-              "required": [
-                "start",
-                "end"
-              ]
-            },
-            "thursday": {
-              "type": "object",
-              "properties": {
-                "start": {
-                  "$ref": "#/definitions/start"
-                },
-                "end": {
-                  "$ref": "#/definitions/end"
-                }
-              },
-              "required": [
-                "start",
-                "end"
-              ]
-            },
-            "friday": {
-              "type": "object",
-              "properties": {
-                "start": {
-                  "$ref": "#/definitions/start"
-                },
-                "end": {
-                  "$ref": "#/definitions/end"
-                }
-              },
-              "required": [
-                "start",
-                "end"
-              ]
-            },
-            "saturday": {
-              "type": "object",
-              "properties": {
-                "start": {
-                  "$ref": "#/definitions/start"
-                },
-                "end": {
-                  "$ref": "#/definitions/end"
-                }
-              },
-              "required": [
-                "start",
-                "end"
-              ]
-            }
-          },
-          "required": [
-            "sunday",
-            "monday",
-            "tuesday",
-            "wednesday",
-            "thursday",
-            "friday",
-            "saturday"
-          ]
-        },
-        "exceptions": {
-          "description": "exception times - based on I0005/Site/TradingHoursException",
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "validFrom": {
-                "type": "string"
-              },
-              "validTo": {
-                "type": "string"
-              },
-              "exception": {
+            "exceptions": {
+              "description": "exception times - based on I0005/Site/TradingHoursException",
+              "type": "array",
+              "items": {
                 "type": "object",
                 "properties": {
-                  "sunday": {
-                    "type": "object",
-                    "properties": {
-                      "start": {
-                        "$ref": "#/definitions/start"
-                      },
-                      "end": {
-                        "$ref": "#/definitions/end"
-                      }
-                    },
-                    "required": [
-                      "start",
-                      "end"
-                    ]
+                  "validFrom": {
+                    "type": "string"
                   },
-                  "monday": {
-                    "type": "object",
-                    "properties": {
-                      "start": {
-                        "$ref": "#/definitions/start"
-                      },
-                      "end": {
-                        "$ref": "#/definitions/end"
-                      }
-                    },
-                    "required": [
-                      "start",
-                      "end"
-                    ]
+                  "validTo": {
+                    "type": "string"
                   },
-                  "tuesday": {
+                  "exception": {
                     "type": "object",
                     "properties": {
-                      "start": {
-                        "$ref": "#/definitions/start"
+                      "sunday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
                       },
-                      "end": {
-                        "$ref": "#/definitions/end"
-                      }
-                    },
-                    "required": [
-                      "start",
-                      "end"
-                    ]
-                  },
-                  "wednesday": {
-                    "type": "object",
-                    "properties": {
-                      "start": {
-                        "$ref": "#/definitions/start"
+                      "monday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
                       },
-                      "end": {
-                        "$ref": "#/definitions/end"
-                      }
-                    },
-                    "required": [
-                      "start",
-                      "end"
-                    ]
-                  },
-                  "thursday": {
-                    "type": "object",
-                    "properties": {
-                      "start": {
-                        "$ref": "#/definitions/start"
+                      "tuesday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
                       },
-                      "end": {
-                        "$ref": "#/definitions/end"
-                      }
-                    },
-                    "required": [
-                      "start",
-                      "end"
-                    ]
-                  },
-                  "friday": {
-                    "type": "object",
-                    "properties": {
-                      "start": {
-                        "$ref": "#/definitions/start"
+                      "wednesday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
                       },
-                      "end": {
-                        "$ref": "#/definitions/end"
-                      }
-                    },
-                    "required": [
-                      "start",
-                      "end"
-                    ]
-                  },
-                  "saturday": {
-                    "type": "object",
-                    "properties": {
-                      "start": {
-                        "$ref": "#/definitions/start"
+                      "thursday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
                       },
-                      "end": {
-                        "$ref": "#/definitions/end"
+                      "friday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
+                      },
+                      "saturday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
                       }
-                    },
-                    "required": [
-                      "start",
-                      "end"
-                    ]
+                    }
                   }
-                }
+                },
+                "required": [
+                  "validFrom",
+                  "validTo"
+                ]
               }
-            },
-            "required": [
-              "validFrom",
-              "validTo"
-            ]
+            }
           }
         }
       }

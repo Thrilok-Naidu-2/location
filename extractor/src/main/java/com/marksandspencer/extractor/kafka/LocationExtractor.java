@@ -4,12 +4,12 @@ import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.handler.LocationUpdateMessageHandler;
 import com.marksandspencer.extractor.parser.I005Parser;
+import com.marksandspencer.extractor.parser.SiteCdfMessageMarshaller;
 import com.marksandspencer.extractor.repository.LocationRepository;
-import com.marksandspencer.helper.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.slf4j.MDC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
@@ -21,6 +21,9 @@ import java.util.concurrent.CountDownLatch;
 public class LocationExtractor {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    @Autowired
+    private SiteCdfMessageMarshaller siteCdfMessageMarshaller;
 
     @Autowired
     private LocationRepository locationRepository;
@@ -44,62 +47,69 @@ public class LocationExtractor {
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
-            SiteCdf siteCdf = null;
-            try {
-                MDC.put("transactionId", UUID.randomUUID().toString());
-                MDC.put("offset", String.valueOf(record.offset()));
-                logger.info("Reading message from Kafka ");
-                siteCdf = (SiteCdf) FileUtils.convertXmlStringToObject((String) record.value(), SiteCdf.class);
-                logger.info("Message successfully read from Kafka ");
-            } catch (Exception e) {
-                logger.error("Message unsuccessfully read from Kafka ", e);
-                throw e;
-            }
+            MDC.put("transactionId", UUID.randomUUID().toString());
+            MDC.put("offset", String.valueOf(record.offset()));
 
-            String messageId = "";
-            if (siteCdf != null && siteCdf.getHeader() != null) {
-                messageId = siteCdf.getHeader().getMessageId();
-                MDC.put("messageId", messageId);
-                logger.info("Parsing message ");
-            } else {
-                logger.warn("Parsing message. No messageId found");
-            }
+            logger.info("STARTED: Message processing for locations.");
 
-            List<Location> locationList = null;
-            try {
-                locationList = i005Parser.parse(siteCdf);
-                logger.info("Successfully parsed record ");
-            } catch (Exception e) {
-                logger.error("Unsuccessfully parsed record ", e);
-                throw e;
-            }
+            SiteCdf siteCdf = unmarshal(record);
 
-            try {
-                final int locationSize = (locationList != null ? locationList.size() : 0);
-                logger.info(locationSize + " locations found ");
-                for (Location location : locationList) {
-                    MDC.put("locationId", location.getLocationId());
-                    final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
-                    if (existingLocation != null) {
-                        logger.info("Location already exists");
-                        locationUpdateHandler.processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
-                        logger.info("Location updated successfully");
-                    } else {
-                        locationRepository.save(location);
-                        logger.info("Location saved successfully");
-                    }
+            extractMessageId(siteCdf);
 
-                }
-            } catch (Exception e) {
-                logger.error("Error occurred whilst trying to save/update record.", e);
-                throw e;
-            }
-            acknowledgment.acknowledge();
-            latch.countDown();
+            List<Location> locationList = getAllLocations(siteCdf);
+
+            processLocations(locationList);
+
+            logger.info("FINISHED: Message processing for locations.");
 
         } finally {
             MDC.clear();
+            acknowledgment.acknowledge();
+            latch.countDown();
         }
 
+    }
+
+    private void processLocations(final List<Location> locationList) {
+        try {
+            final int locationSize = (locationList != null ? locationList.size() : 0);
+            logger.info(locationSize + " locations found ");
+
+            locationUpdateHandler.processLocations(locationList);
+        } catch (Exception e) {
+            logger.error("Error occurred whilst processing locations", e);
+            throw e;
+        }
+    }
+
+    private List<Location> getAllLocations(final SiteCdf siteCdf) {
+        try {
+            logger.info("Parsing record");
+            return i005Parser.parse(siteCdf);
+        } catch (Exception e) {
+            logger.error("Unsuccessfully parsed record ", e);
+            throw e;
+        }
+    }
+
+    private SiteCdf unmarshal(ConsumerRecord<?, ?> record) {
+        try {
+            logger.info("Unmarshalling message.");
+            return siteCdfMessageMarshaller.unmarshal(record);
+        } catch (Exception e) {
+            logger.error("Error while unmarshalling message.", e);
+            throw e;
+        }
+    }
+
+    private void extractMessageId(SiteCdf i005Message) {
+        SiteCdf.Header header = i005Message.getHeader();
+
+        if (header != null) {
+            String messageId = header.getMessageId();
+            MDC.put("messageId", messageId);
+        } else {
+            logger.warn("Could not retrieve message ID because there is no header.");
+        }
     }
 }

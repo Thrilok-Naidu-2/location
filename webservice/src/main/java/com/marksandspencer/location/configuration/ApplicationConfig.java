@@ -2,11 +2,7 @@ package com.marksandspencer.location.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.location.logging.LoggingFilter;
-import com.marksandspencer.location.repository.LocationRepository;
 import com.marksandspencer.location.service.EventHubService;
-import com.marksandspencer.location.service.LocationService;
-import com.marksandspencer.location.service.impl.LocationServiceImpl;
-import com.marksandspencer.location.service.impl.LocationServiceMockImpl;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -150,15 +146,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");
 		return filterRegBean;
-	}
-
-	@Bean
-	public LocationService locationService(final MockConfig mockConfig, final LocationRepository repo) {
-		if (!mockConfig.getData()) {
-			return new LocationServiceImpl(repo);
-		} else {
-			return new LocationServiceMockImpl();
-		}
 	}
 
 	@Bean

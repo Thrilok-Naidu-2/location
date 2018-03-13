@@ -11,6 +11,7 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
+import org.springframework.kafka.support.Acknowledgment;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,6 +38,9 @@ public class LocationTimesExtractorTest {
 	private ConsumerRecord<?, ?> record;
 
 	@Mock
+	private Acknowledgment acknowledgment;
+
+	@Mock
 	private I005Message i005Message;
 
 	private List<LocationTimes> allLocationTimes = new ArrayList<>();
@@ -51,7 +55,7 @@ public class LocationTimesExtractorTest {
 		when(i005MessageMarshaller.unmarshal(record)).thenReturn(i005Message);
 		when(i005MessageParser.parse(i005Message)).thenReturn(allLocationTimes);
 
-		locationTimesExtractor.listen(record);
+		locationTimesExtractor.listen(record, acknowledgment);
 
 		verify(locationTimesUpdateHandler).processLocationTimes(allLocationTimes);
 	}
@@ -61,7 +65,7 @@ public class LocationTimesExtractorTest {
 		when(i005MessageMarshaller.unmarshal(record)).thenThrow(testException);
 
 		try {
-			locationTimesExtractor.listen(record);
+			locationTimesExtractor.listen(record, acknowledgment);
 			fail("Should throw exception");
 		} catch (Exception exception) {
 			//NOP
@@ -77,7 +81,7 @@ public class LocationTimesExtractorTest {
 		when(i005MessageParser.parse(i005Message)).thenThrow(testException);
 
 		try {
-			locationTimesExtractor.listen(record);
+			locationTimesExtractor.listen(record, acknowledgment);
 			fail("Should throw exception");
 		} catch (Exception exception) {
 			//NOP
@@ -92,7 +96,7 @@ public class LocationTimesExtractorTest {
 		when(i005MessageParser.parse(i005Message)).thenReturn(allLocationTimes);
 		doThrow(testException).when(locationTimesUpdateHandler).processLocationTimes(allLocationTimes);
 
-		locationTimesExtractor.listen(record);
+		locationTimesExtractor.listen(record, acknowledgment);
 	}
 
 }
