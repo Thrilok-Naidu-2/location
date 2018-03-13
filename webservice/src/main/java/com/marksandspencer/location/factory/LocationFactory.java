@@ -96,7 +96,7 @@ public class LocationFactory {
 
 		final Facilities facilities = new Facilities();
 		facilities.setFoods(true);
-		facilities.setCh(true);
+		facilities.setcH(true);
 		location.setFacilities(facilities);
 
 		final Address address = new Address();

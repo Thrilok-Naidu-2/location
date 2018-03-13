@@ -113,7 +113,9 @@ public class I0005MessageFactory {
         site.setIntlLocNo1("1234567");
         site.setIntLocNo2("01234");
         site.setIntLocNoInd("9");
-        site.setLocationTypeId("0001");
+
+        final SiteCdf.Site.SiteTypePriority  siteTypePriority = new SiteCdf.Site.SiteTypePriority();
+        siteTypePriority.setLocationTypeId("0001");
 
         final SiteCdf.Site.Contacts contacts = new SiteCdf.Site.Contacts();
         contacts.setSupplierName("SUPPLIER");

@@ -123,13 +123,16 @@ public class Facilities {
         this.foods = foods;
     }
 
-    public boolean getCH() {
+
+    public boolean getcH() {
         return cH;
     }
 
-    public void setCH(final boolean cH) {
+    public void setcH(boolean cH) {
         this.cH = cH;
     }
+
+
 
     @Override
     public boolean equals(final Object o) {

@@ -154,9 +154,11 @@ public class I005Parser {
 			}
 		}
 
-        if (Arrays.asList(SiteConstants.LOCATION_ID).contains(site.getLocationTypeId())) {
-		    facilities.setCH(true);
-        }
+		if (site.getSiteTypePriority() != null) {
+			if (Arrays.asList(SiteConstants.LOCATION_ID).contains(site.getSiteTypePriority().getLocationTypeId())) {
+				facilities.setCH(true);
+			}
+		}
 
 		if (site.getArticleGroupList() == null) {
 			return facilities;

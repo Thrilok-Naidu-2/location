@@ -38,7 +38,7 @@ public class LocationFactory {
         location.setLocationClosingDate(LocalDate.of(2018, 1, 2));
         Facilities facilities= new Facilities();
         facilities.setFoods(true);
-        facilities.setCH(true);
+        facilities.setcH(true);
         location.setFacilities(facilities);
         Address address = new Address();
         address.setAddressLine("test address line");
