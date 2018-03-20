@@ -3,7 +3,7 @@ title: location-service and location-dataextract-service
 version: v1
 baseUri: http://{host}/api/locations/v{apiversion}
 #baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/location/{apiversion}
-description: This is the parent resource for all enterprise services on the location
+description: This is the definition of the Location Service Domain.
 baseUriParameters:
   host:
     displayName: URI for the service
@@ -17,14 +17,27 @@ mediaType: application/json
 securitySchemes:
   basic:
     description: |
-      This API supports Basic Authentication.
+      This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern](https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
 securedBy: [basic]
 schemas: 
   common-error-response-json: !include common/common-error-response.schema.json
 documentation:
   - title: Home
-    content: This is the **location service Frontend RESTful web service API**. And the **location service data extractor RESTful web service API**.
+    content: |
+      The Location Service Domain contains the definition of all endpoints (operation and events) that are part of the Location Service Domain. 
+      
+      Each Resource (Operation / Event) described here provides:
+      - a list of the request URL, 
+      - what data is required in the request,
+      - what additional queries are present.
+
+      Enterprise Services validate incoming data from the source systems and filter out anything that doesn't match certain criteria.  The criteria is as follows:
+      - IntlLocNo1 exists and is not only zeroes,
+      - IntlLocNo2 exists,
+      - IntLocNoInd exists
+      
+      The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary](https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
 resourceTypes: 
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
