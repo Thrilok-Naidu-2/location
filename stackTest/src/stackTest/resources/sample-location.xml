@@ -1764,6 +1764,10 @@
                 <BlockToDate>99991231</BlockToDate>
             </Layout>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <CompanyCode>M054_SV1</CompanyCode>
                 <ReconAccNo>0000230060</ReconAccNo>
                 <PaymentTerms>0001</PaymentTerms>
@@ -1786,6 +1790,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <PartnerFuncCode>RE</PartnerFuncCode>
                 <CustNo>0000000437</CustNo>
                 <ChangeStartDate>20140423</ChangeStartDate>
@@ -1805,6 +1813,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <PartnerFuncCode>RG</PartnerFuncCode>
                 <CustNo>0000000437</CustNo>
                 <ChangeStartDate>20140423</ChangeStartDate>
@@ -1823,6 +1835,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <TaxClassificationInd>1</TaxClassificationInd>
                 <PartnerFuncCode>WE</PartnerFuncCode>
                 <CustNo>0000000437</CustNo>
@@ -1842,6 +1858,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <ChangeStartDate>20140423</ChangeStartDate>
                 <DeliveryMethod>F</DeliveryMethod>
                 <SupplyingSite>5568</SupplyingSite>
@@ -1858,6 +1878,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <ChangeStartDate>20140423</ChangeStartDate>
                 <DeliveryMethod>G</DeliveryMethod>
                 <SupplyingSite>5212</SupplyingSite>
@@ -1871,6 +1895,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <ChangeStartDate>20140423</ChangeStartDate>
                 <DeliveryMethod>H</DeliveryMethod>
                 <SupplyingSite>5212</SupplyingSite>
@@ -1884,6 +1912,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <ChangeStartDate>20140423</ChangeStartDate>
                 <DeliveryMethod>L</DeliveryMethod>
                 <SupplyingSite>5212</SupplyingSite>
@@ -1897,6 +1929,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <ChangeStartDate>20140423</ChangeStartDate>
                 <DeliveryMethod>R</DeliveryMethod>
                 <SupplyingSite>5212</SupplyingSite>
@@ -1910,6 +1946,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <ChangeStartDate>20140423</ChangeStartDate>
                 <DeliveryMethod>S</DeliveryMethod>
                 <SupplyingSite>5212</SupplyingSite>
@@ -1923,6 +1963,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <ChangeStartDate>20140423</ChangeStartDate>
                 <DeliveryMethod>T</DeliveryMethod>
                 <SupplyingSite>5212</SupplyingSite>
@@ -1936,6 +1980,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <PartnerFuncCode>AG</PartnerFuncCode>
                 <CustNo>0000000437</CustNo>
                 <ChangeStartDate>20140423</ChangeStartDate>
@@ -1951,6 +1999,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <PartnerFuncCode>RE</PartnerFuncCode>
                 <CustNo>0000000437</CustNo>
                 <ChangeStartDate>20140423</ChangeStartDate>
@@ -1966,6 +2018,10 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
                 <PartnerFuncCode>RG</PartnerFuncCode>
                 <CustNo>0000000437</CustNo>
                 <ChangeStartDate>20140423</ChangeStartDate>
@@ -2178,6 +2234,23 @@
                 <StockMaintainDeptCode>F5-F79</StockMaintainDeptCode>
                 <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <CompanyCode>1000</CompanyCode>
+                <PartnerFuncCode>AG</PartnerFuncCode>
+                <CustNo>0000000353</CustNo>
+                <ChangeStartDate>20100303</ChangeStartDate>
+                <LifeCaptureInd>1</LifeCaptureInd>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z1</Role>
+                <LastName>9315</LastName>
+                <StockMaintainDeptCode>F5-F01</StockMaintainDeptCode>
+                <StockMaintainInd>F</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+                <Partner>
+                    <PartnerFuncCode>ZO</PartnerFuncCode>
+                    <PartnerNo>G</PartnerNo>
+                </Partner>
             </Customer>
             <Customer>
                 <ChangeStartDate>20140423</ChangeStartDate>

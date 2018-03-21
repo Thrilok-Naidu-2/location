@@ -11,6 +11,7 @@ import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.location.DateParserUtils;
+import com.marksandspencer.utils.middleware.service.M029Service;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.collections.CollectionUtils;
@@ -39,12 +40,15 @@ public class I005Parser {
 
 	private final M030Service m030Service;
 
+	private final M029Service m029Service;
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
-	public I005Parser(CommonUtils commonUtils, M030Service m030Service) {
+	public I005Parser(CommonUtils commonUtils, M030Service m030Service, M029Service m029Service) {
 		this.commonUtils = commonUtils;
 		this.m030Service = m030Service;
+		this.m029Service = m029Service;
 	}
 
 	public List<Location> parse(final SiteCdf siteCdf) {
@@ -95,6 +99,7 @@ public class I005Parser {
 			location.setSalesOrganisation(commonUtils.requiredShortFieldConversion(site.getSalesOrg(), "SalesOrg"));
 			location.setDistributionChannel(commonUtils.requiredShortFieldConversion(site.getDistrChannel(), "DistrChannel"));
 			location.setPriceList(retrievePriceList(site));
+			location.setOperatorId(retrieveOperatorId(site));
 
 			return location;
 		} catch (Exception exception) {
@@ -391,6 +396,27 @@ public class I005Parser {
 		}
 	}
 
+	private boolean isNotNullCustomerPartner(final SiteCdf.Site.Customer customer) {
+		return (customer.getPartner() != null
+				&& customer.getPartner().getPartnerNo() != null
+				&& customer.getPartner().getPartnerFuncCode() != null);
+	}
+
+	private String retrieveOperatorId(SiteCdf.Site site) {
+		String operatorId = null;
+		if (site.getCustomer() != null) {
+			for (final SiteCdf.Site.Customer cust : site.getCustomer()) {
+				if (isNotNullCustomerPartner(cust)) {
+					if (SiteConstants.PARTNERFUNCCODE.equals(cust.getPartner().getPartnerFuncCode())) {
+						operatorId = m029Service.getVendorFromOperator(cust.getPartner().getPartnerNo());
+					}
+
+				}
+			}
+		}
+		return operatorId;
+	}
+
 	private boolean isValidSite(final SiteCdf.Site site) {
 
 		if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
@@ -403,4 +429,6 @@ public class I005Parser {
 		}
 		return true;
 	}
+
+
 }

@@ -129,7 +129,6 @@ public class I0005MessageFactory {
         final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
         customer.setRole(LocationEnums.LegacyValues.LEGACY_ROLE.toString());
         customer.setLastName("042");
-
         final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
 
         site.setContacts(contacts);

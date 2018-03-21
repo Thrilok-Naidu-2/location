@@ -190,6 +190,11 @@
       "type": "string",
       "maxLength": 3
     },
+    "operatorID": {
+      "description": "This is the operator of the site. Not well maintained in SAP ECC, and therefore optional. In the Customer segment Customer/Partner/PartnerFuncCode = 'ZO', take the value Customer/Partner/PartnerNo which is a single Character. Use the single Char and M029, to find the operatorID e.g. G = N0100007 ",
+      "type": "string",
+      "maxLength": 13
+    },
     "locationStatus": {
       "description": "The status of the site (BlockingReason in SAP)",
       "type": "object",

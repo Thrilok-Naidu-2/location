@@ -36,7 +36,8 @@ public class LocationFactory {
         location.setLanguage("EN");
         location.setLocationOpeningDate(LocalDate.of(1999, 11, 7));
         location.setLocationClosingDate(LocalDate.of(2018, 1, 2));
-        Facilities facilities= new Facilities();
+        location.setOperatorId("N0100007");
+        Facilities facilities = new Facilities();
         facilities.setFoods(true);
         facilities.setcH(true);
         location.setFacilities(facilities);

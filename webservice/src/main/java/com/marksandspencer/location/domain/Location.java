@@ -45,7 +45,8 @@ import java.time.LocalDate;
         "facilities",
         "salesOrganisation",
         "distributionChannel",
-        "priceList"
+        "priceList",
+        "operatorId"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Location {
@@ -125,6 +126,9 @@ public class Location {
 
     @JsonProperty
     private String priceList;
+
+    @JsonProperty
+    private String operatorId;
 
     public String getLocationId() {
         return locationId;
@@ -316,6 +320,14 @@ public class Location {
         this.priceList = priceList;
     }
 
+    public String getOperatorId() {
+        return operatorId;
+    }
+
+    public void setOperatorId(String operatorId) {
+        this.operatorId = operatorId;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -348,6 +360,7 @@ public class Location {
                 .append(salesOrganisation, location.salesOrganisation)
                 .append(distributionChannel, location.distributionChannel)
                 .append(priceList, location.priceList)
+                .append(operatorId, location.operatorId)
                 .isEquals();
     }
 
@@ -377,6 +390,7 @@ public class Location {
                 .append(salesOrganisation)
                 .append(distributionChannel)
                 .append(priceList)
+                .append(operatorId)
                 .toHashCode();
     }
 
@@ -407,6 +421,7 @@ public class Location {
                 .append("salesOrganisation", salesOrganisation)
                 .append("distributionChannel", distributionChannel)
                 .append("priceList", priceList)
+                .append("operatorId", operatorId)
                 .toString();
     }
 
