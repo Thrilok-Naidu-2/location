@@ -270,7 +270,7 @@
 			]
 		},
 		"foodType": {
-			"description": "From I0005/site/StoreTypeCode - where R=tradingStore, C=nonTradingStore, B=chilledAndAmbientDC, S=frozenDC, T=longLifeDC, I=internationalDC - else drop the field",
+			"description": "From I0005/site/StoreTypeCode - where R=tradingStore, C=nonTradingStore, B=chilledAndAmbientDC, S=frozenDC, T=longLifeDC, I=exportDC - else drop the field",
 			"type": "string",
 			"enum": [
 				"tradingStore",
@@ -278,7 +278,7 @@
 				"nonTradingStore",
 				"frozenDC",
 				"longLifeDC",
-				"internationalDC"
+				"exportDC"
 			]
 		},
 		"facilities": {
@@ -380,6 +380,7 @@
 				]
 			}
 		}
+		
 	},
 	"required": [
 		"locationId",

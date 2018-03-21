@@ -49,7 +49,7 @@ public class I005ParserTest {
         final Location location = locationList.get(0);
         assertThat(location.getCurrencyCode(), is("EUR"));
         assertThat(location.getLocationId(), is("1234567012349") );
-        assertThat(location.getSapSiteCode(), is("1234"));
+        assertThat(location.getSapSiteCode(), is("0437"));
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("OpenForDelivery"));
@@ -64,7 +64,7 @@ public class I005ParserTest {
         final Location location = locationList.get(0);
         assertThat(location.getCurrencyCode(), is("EUR"));
         assertThat(location.getLocationId(), is("1234567012349"));
-        assertThat(location.getSapSiteCode(), is("1234"));
+        assertThat(location.getSapSiteCode(), is("0437"));
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC"));
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("OpenForDelivery"));
