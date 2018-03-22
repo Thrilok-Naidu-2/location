@@ -202,11 +202,12 @@ public class SiteCdf {
             }
 
             public static class Partner {
+                
                 @XStreamAlias("PartnerFuncCode")
-                protected String partnerFuncCode ;
+                protected String partnerFuncCode;
 
                 @XStreamAlias("PartnerNo")
-                protected String partnerNo ;
+                protected String partnerNo;
 
                 public String getPartnerFuncCode() {
                     return partnerFuncCode;
