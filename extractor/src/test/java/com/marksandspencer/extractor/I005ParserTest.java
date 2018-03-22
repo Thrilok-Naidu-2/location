@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.helper.location.DateParserUtils;
+import com.marksandspencer.utils.middleware.service.M029Service;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.Before;
@@ -31,11 +32,15 @@ public class I005ParserTest {
     @Mock
     private M030Service m030Service;
 
+    @Mock
+    private M029Service m029Service;
+
     private I005Parser parser;
 
     @Before
     public void setUp() {
-        parser = new I005Parser(new CommonUtils(), m030Service);
+        parser = new I005Parser(new CommonUtils(), m030Service,
+                m029Service);
     }
 
     @Test
@@ -222,5 +227,31 @@ public class I005ParserTest {
         assertThat(location.getMessageId(), is(I0005MessageFactory.NOT_DEFINED_MESSAGE_ID));
         assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.NOT_DEFINED_LAST_UPDATED_SOURCE).toString()));
 
+    }
+
+    @Test
+    public void testOperatorId() {
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
+        final SiteCdf.Site.Customer.Partner partner = new SiteCdf.Site.Customer.Partner();
+        partner.setPartnerNo("G");
+        partner.setPartnerFuncCode("ZO");
+        siteCdf.getPayload().getSite().get(0).getCustomer().get(0).setPartner(partner);
+        when(m029Service.getVendorFromOperator(anyString())).thenReturn("N0100007");
+        List<Location> locationList = parser.parse(siteCdf);
+        assertEquals( 1 , locationList.size(), 0);
+        assertEquals("OperatorId validation" , "N0100007" , locationList.get(0).getOperatorId());
+    }
+
+    @Test
+    public void testOperatorIdNullCheck() {
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
+        final SiteCdf.Site.Customer.Partner partner = new SiteCdf.Site.Customer.Partner();
+        partner.setPartnerNo("S");
+        partner.setPartnerFuncCode("ZO");
+        siteCdf.getPayload().getSite().get(0).getCustomer().get(0).setPartner(partner);
+        when(m029Service.getVendorFromOperator("S")).thenReturn(null);
+        List<Location> locationList = parser.parse(siteCdf);
+        assertEquals( 1 , locationList.size(), 0);
+        assertEquals("OperatorId validation" , null, locationList.get(0).getOperatorId());
     }
 }
