@@ -1,6 +1,6 @@
 {
   "locationId": "1234567004386",
-  "sapSiteCode": "0438",
+  "sapSiteCode": "9999",
   "locationDescription": "LIVERPOOL",
   "locationName": "LIVERPOOL",
   "telephone":{
@@ -39,6 +39,8 @@
   },
   "salesOrganisation" : "1000",
   "distributionChannel" : "01",
+
   "priceList" : "05",
   "operatorId" : "N0100007"
 }
+

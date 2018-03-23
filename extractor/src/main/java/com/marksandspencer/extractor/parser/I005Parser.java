@@ -72,7 +72,7 @@ public class I005Parser {
 			location.setLocationId(retrieveLocationId(site));
 			MDC.put("locationId", location.getLocationId());
 
-			location.setSapSiteCode(StringUtils.right(site.getIntLocNo2(), 4));
+			location.setSapSiteCode(site.getSite());
 			final LocalDate closingDate = DateParserUtils.formatDate(site.getClosingDate());
 			final LocalDate openingDate = DateParserUtils.formatDate(site.getOpeningDate());
 			location.setLocationClosingDate(closingDate);

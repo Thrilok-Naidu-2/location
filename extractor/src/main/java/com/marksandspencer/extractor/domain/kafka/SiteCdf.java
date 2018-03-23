@@ -93,6 +93,9 @@ public class SiteCdf {
         @XStreamAlias("DistrChannel")
         private String distrChannel;
 
+        @XStreamAlias("Site")
+        private String site;
+
         @XStreamAlias("POS")
         private Pos pos;
 
@@ -199,11 +202,12 @@ public class SiteCdf {
             }
 
             public static class Partner {
+                
                 @XStreamAlias("PartnerFuncCode")
-                protected String partnerFuncCode ;
+                protected String partnerFuncCode;
 
                 @XStreamAlias("PartnerNo")
-                protected String partnerNo ;
+                protected String partnerNo;
 
                 public String getPartnerFuncCode() {
                     return partnerFuncCode;
@@ -552,6 +556,14 @@ public class SiteCdf {
 
         public void setSiteTypePriority(SiteTypePriority siteTypePriority) {
             this.siteTypePriority = siteTypePriority;
+        }
+
+        public String getSite() {
+            return site;
+        }
+
+        public void setSite(final String site) {
+            this.site = site;
         }
     }
 
