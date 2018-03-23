@@ -231,7 +231,6 @@ public class I005ParserTest {
         partner.setPartnerNo("N0100007");
         partner.setPartnerFuncCode("ZO");
         siteCdf.getPayload().getSite().get(0).getCustomer().get(0).setPartner(partner);
-        when(partner.getPartnerFuncCode()).thenReturn("N0100007");
         List<Location> locationList = parser.parse(siteCdf);
         assertEquals( 1 , locationList.size(), 0);
         assertEquals("OperatorId validation" , "N0100007" , locationList.get(0).getOperatorId());
