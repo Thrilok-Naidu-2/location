@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.domain;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.marksandspencer.utils.logging.LoggingConstants;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -170,6 +171,60 @@ public class LocationEnums {
 
         public static LocationEnums.LegacyValues fromValue(final String value) {
             final LocationEnums.LegacyValues constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+    }
+
+    public enum CHType {
+        THIRD_PARTY_DC("3rdPartyDC"),
+        FSV_SUPPLIER("FsvSupplier"),
+        CON_STORE("ConStore"),
+        DIRECT_SUPPLIER("DirectSupplier"),
+        ECOMM_STORE("ECommStore"),
+        HOLDING_CENTRE("HoldingCentre"),
+        ECOM_DC("EComDC"),
+        INTERNATIONAL_CM_STORE("InternationalCMStore"),
+        INTERNATIONAL_DC("InternationalDC"),
+        INTERNATIONAL_WHOLESALE_STORE("InternationalWholesaleStore"),
+        NATIONAL_DC("NationalDC"),
+        OUTLET_DC("OutletDC"),
+        OUTLET_STORE("OutletStore"),
+        REGIONAL_DC("RegionalDC"),
+        MAINCHAIN_STORE("MainchainStore"),
+        INTERNATIONAL_WHOLESALE_ACCOUNT("InternationalWholesaleAccount"),
+        INTERNATIONAL_CROSSDOCK("InternationalCrossDock"),
+        PORT("Port"),
+        FOODS_SITE("FoodsSite"),
+        INTERNATIONAL_HUB("InternationalHub");
+
+        private final String value;
+
+        private static final Map<String, CHType> CONSTANTS = new HashMap<>();
+
+        static {
+            Arrays.stream(values()).forEach(constant -> CONSTANTS.put(constant.value, constant));
+        }
+
+        CHType(final String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        @JsonValue
+        public String value() {
+            return this.value;
+        }
+
+        public static CHType fromValue(final String value) {
+            final CHType constant = CONSTANTS.get(value);
             if (constant == null) {
                 throw new IllegalArgumentException(value);
             } else {

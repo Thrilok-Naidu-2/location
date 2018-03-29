@@ -95,7 +95,7 @@ public class I005Parser {
 			location.setSalesOrganisation(commonUtils.requiredShortFieldConversion(site.getSalesOrg(), "SalesOrg"));
 			location.setDistributionChannel(commonUtils.requiredShortFieldConversion(site.getDistrChannel(), "DistrChannel"));
 			location.setPriceList(retrievePriceList(site));
-
+			location.setcHType(retrieveCHType(site.getSiteTypePriority()));
 			return location;
 		} catch (Exception exception) {
 			logger.error("Could not parse site.", exception);
@@ -105,6 +105,13 @@ public class I005Parser {
 		} finally {
 			MDC.remove("locationId");
 		}
+	}
+
+	private LocationEnums.CHType retrieveCHType(final SiteCdf.Site.SiteTypePriority siteTypePriority) {
+		if (siteTypePriority == null || siteTypePriority.getLocationTypeId() == null) {
+			return null;
+		}
+		return SiteConstants.locationTypeIdCHTypeMap.get(siteTypePriority.getLocationTypeId().trim());
 	}
 
 	private String retrievePriceList(SiteCdf.Site site) {

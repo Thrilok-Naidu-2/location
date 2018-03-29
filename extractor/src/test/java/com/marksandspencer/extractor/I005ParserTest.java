@@ -2,6 +2,8 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.domain.persistence.LocationEnums;
+import com.marksandspencer.extractor.domain.persistence.LocationEnums.CHType;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.helper.location.DateParserUtils;
@@ -222,5 +224,51 @@ public class I005ParserTest {
         assertThat(location.getMessageId(), is(I0005MessageFactory.NOT_DEFINED_MESSAGE_ID));
         assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.NOT_DEFINED_LAST_UPDATED_SOURCE).toString()));
 
+    }
+
+    @Test
+    public void testCHTypeIFtLocationTypeIsNull() {
+        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+        siteMessage.getPayload().getSite().add(I0005MessageFactory.buildMockedSite());
+        siteMessage.getPayload().getSite().get(0).setSiteTypePriority(null);
+        assertNull(parser.parse(siteMessage).get(0).getcHType());
+
+        final SiteCdf.Site.SiteTypePriority siteTypePriority = new SiteCdf.Site.SiteTypePriority();
+        siteTypePriority.setLocationTypeId(null);
+        siteMessage.getPayload().getSite().get(0).setSiteTypePriority(siteTypePriority);
+        assertNull(parser.parse(siteMessage).get(0).getcHType());
+    }
+
+    @Test
+    public void testCHTypeMapping() {
+        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+        siteMessage.getPayload().getSite().add(I0005MessageFactory.buildMockedSite());
+        checkCHTypeMapping(siteMessage, "0001", CHType.THIRD_PARTY_DC);
+        checkCHTypeMapping(siteMessage, "0002", CHType.FSV_SUPPLIER);
+        checkCHTypeMapping(siteMessage, "0003", CHType.CON_STORE);
+        checkCHTypeMapping(siteMessage, "0004", CHType.DIRECT_SUPPLIER);
+        checkCHTypeMapping(siteMessage, "0005", CHType.ECOMM_STORE);
+        checkCHTypeMapping(siteMessage, "0006", CHType.ECOM_DC);
+        checkCHTypeMapping(siteMessage, "0007", CHType.HOLDING_CENTRE);
+        checkCHTypeMapping(siteMessage, "0008", CHType.INTERNATIONAL_CM_STORE);
+        checkCHTypeMapping(siteMessage, "0009", CHType.INTERNATIONAL_DC);
+        checkCHTypeMapping(siteMessage, "0010", CHType.INTERNATIONAL_WHOLESALE_STORE);
+        checkCHTypeMapping(siteMessage, "0011", CHType.NATIONAL_DC);
+        checkCHTypeMapping(siteMessage, "0012", CHType.OUTLET_DC);
+        checkCHTypeMapping(siteMessage, "0013", CHType.OUTLET_STORE);
+        checkCHTypeMapping(siteMessage, "0014", CHType.REGIONAL_DC);
+        checkCHTypeMapping(siteMessage, "0015", CHType.MAINCHAIN_STORE);
+        checkCHTypeMapping(siteMessage, "0016", CHType.INTERNATIONAL_WHOLESALE_ACCOUNT);
+        checkCHTypeMapping(siteMessage, "0017", CHType.INTERNATIONAL_CROSSDOCK);
+        checkCHTypeMapping(siteMessage, "0018", CHType.PORT);
+        checkCHTypeMapping(siteMessage, "0019", CHType.FOODS_SITE);
+        checkCHTypeMapping(siteMessage, "0020", CHType.INTERNATIONAL_HUB);
+    }
+
+    private void checkCHTypeMapping(final SiteCdf siteMessage, final String locationTypeId, final LocationEnums.CHType chType) {
+        siteMessage.getPayload().getSite().get(0).setSiteTypePriority(new SiteCdf.Site.SiteTypePriority());
+        siteMessage.getPayload().getSite().get(0).getSiteTypePriority().setLocationTypeId(locationTypeId);
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertEquals(locationList.get(0).getcHType(), chType);
     }
 }
