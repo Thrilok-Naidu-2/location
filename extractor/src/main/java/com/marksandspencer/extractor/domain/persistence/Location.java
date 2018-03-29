@@ -67,6 +67,8 @@ public class Location {
 
     private String messageId;
 
+    private String operatorId;
+
     @LastModifiedDate
     private Instant lastUpdated;
 
@@ -296,6 +298,14 @@ public class Location {
         this.lastUpdated = lastUpdated;
     }
 
+    public String getOperatorId() {
+        return operatorId;
+    }
+
+    public void setOperatorId(String operatorId) {
+        this.operatorId = operatorId;
+    }
+
     public LocationEnums.CHType getcHType() {
         return cHType;
     }
@@ -331,6 +341,7 @@ public class Location {
                 .append("salesOrganisation", salesOrganisation)
                 .append("distributionChannel", distributionChannel)
                 .append("priceList", priceList)
+                .append("operatorId", operatorId)
                 .append("cHType", cHType)
                 .toString();
     }

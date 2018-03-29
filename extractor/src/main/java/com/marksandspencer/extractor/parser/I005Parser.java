@@ -95,6 +95,7 @@ public class I005Parser {
 			location.setSalesOrganisation(commonUtils.requiredShortFieldConversion(site.getSalesOrg(), "SalesOrg"));
 			location.setDistributionChannel(commonUtils.requiredShortFieldConversion(site.getDistrChannel(), "DistrChannel"));
 			location.setPriceList(retrievePriceList(site));
+			location.setOperatorId(retrieveOperatorId(site));
 			location.setcHType(retrieveCHType(site.getSiteTypePriority()));
 			return location;
 		} catch (Exception exception) {
@@ -398,6 +399,27 @@ public class I005Parser {
 		}
 	}
 
+	private boolean isNotNullCustomerPartner(final SiteCdf.Site.Customer customer) {
+		return (customer.getPartner() != null
+				&& customer.getPartner().getPartnerFuncCode() != null
+				&& customer.getPartner().getPartnerNo() != null);
+	}
+
+	private String retrieveOperatorId(SiteCdf.Site site) {
+		String operatorId = null;
+		if (site.getCustomer() != null) {
+			for (final SiteCdf.Site.Customer cust : site.getCustomer()) {
+				if (isNotNullCustomerPartner(cust)) {
+					if (SiteConstants.PARTNERFUNCCODE.equals(cust.getPartner().getPartnerFuncCode())) {
+						operatorId = cust.getPartner().getPartnerNo();
+					}
+
+				}
+			}
+		}
+		return operatorId;
+	}
+
 	private boolean isValidSite(final SiteCdf.Site site) {
 
 		if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
@@ -410,4 +432,6 @@ public class I005Parser {
 		}
 		return true;
 	}
+
+
 }

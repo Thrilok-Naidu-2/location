@@ -154,6 +154,8 @@ public class SiteCdf {
             }
         }
 
+
+
         public static class Customer {
             @XStreamAlias("Role")
             protected String role;
@@ -163,6 +165,9 @@ public class SiteCdf {
 
             @XStreamAlias("LastName")
             private String lastName;
+
+            @XStreamAlias("Partner")
+            private Partner partner;
 
             public String getRole() {
                 return role;
@@ -187,6 +192,40 @@ public class SiteCdf {
             public void setLastName(final String lastName) {
                 this.lastName = lastName;
             }
+
+            public Partner getPartner() {
+                return partner;
+            }
+
+            public void setPartner(Partner partner) {
+                this.partner = partner;
+            }
+
+            public static class Partner {
+                
+                @XStreamAlias("PartnerFuncCode")
+                protected String partnerFuncCode;
+
+                @XStreamAlias("PartnerNo")
+                protected String partnerNo;
+
+                public String getPartnerFuncCode() {
+                    return partnerFuncCode;
+                }
+
+                public void setPartnerFuncCode(String partnerFuncCode) {
+                    this.partnerFuncCode = partnerFuncCode;
+                }
+
+                public String getPartnerNo() {
+                    return partnerNo;
+                }
+
+                public void setPartnerNo(String partnerNo) {
+                    this.partnerNo = partnerNo;
+                }
+            }
+
         }
 
         public static class Contacts {

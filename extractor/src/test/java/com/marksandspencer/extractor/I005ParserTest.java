@@ -227,6 +227,30 @@ public class I005ParserTest {
     }
 
     @Test
+    public void testOperatorId() {
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
+        final SiteCdf.Site.Customer.Partner partner = new SiteCdf.Site.Customer.Partner();
+        partner.setPartnerNo("N0100007");
+        partner.setPartnerFuncCode("ZO");
+        siteCdf.getPayload().getSite().get(0).getCustomer().get(0).setPartner(partner);
+        List<Location> locationList = parser.parse(siteCdf);
+        assertEquals( 1 , locationList.size(), 0);
+        assertEquals("OperatorId validation" , "N0100007" , locationList.get(0).getOperatorId());
+    }
+
+    @Test
+    public void testOperatorIdNullCheck() {
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
+        final SiteCdf.Site.Customer.Partner partner = new SiteCdf.Site.Customer.Partner();
+        partner.setPartnerNo("N0100007");
+        partner.setPartnerFuncCode("AO");
+        siteCdf.getPayload().getSite().get(0).getCustomer().get(0).setPartner(partner);
+        List<Location> locationList = parser.parse(siteCdf);
+        assertEquals( 1 , locationList.size(), 0);
+        assertEquals("OperatorId validation" , null, locationList.get(0).getOperatorId());
+    }
+
+    @Test
     public void testCHTypeIFtLocationTypeIsNull() {
         final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
         siteMessage.getPayload().getSite().add(I0005MessageFactory.buildMockedSite());

@@ -40,5 +40,6 @@
   "salesOrganisation" : "1000",
   "distributionChannel" : "01",
   "priceList" : "05",
+  "operatorId" : "N0100007",
   "cHType": "InternationalWholesaleAccount"
 }

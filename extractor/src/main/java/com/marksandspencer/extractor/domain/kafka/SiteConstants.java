@@ -20,6 +20,8 @@ public class SiteConstants {
 
     public static final String[] LOCATION_ID = { "0001", "0003", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012", "0013", "0014", "0015", "0016", "0017", "0020"};
 
+    public static final String PARTNERFUNCCODE = "ZO";
+
     public static final Map<String, CHType> locationTypeIdCHTypeMap;
 
     static {

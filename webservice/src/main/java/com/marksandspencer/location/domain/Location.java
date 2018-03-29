@@ -46,6 +46,7 @@ import java.time.LocalDate;
         "salesOrganisation",
         "distributionChannel",
         "priceList",
+        "operatorId",
         "cHType"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
@@ -126,6 +127,9 @@ public class Location {
 
     @JsonProperty
     private String priceList;
+
+    @JsonProperty
+    private String operatorId;
 
     @JsonProperty
     private LocationEnums.CHType cHType;
@@ -320,6 +324,14 @@ public class Location {
         this.priceList = priceList;
     }
 
+    public String getOperatorId() {
+        return operatorId;
+    }
+
+    public void setOperatorId(String operatorId) {
+        this.operatorId = operatorId;
+    }
+
     public LocationEnums.CHType getcHType() {
         return cHType;
     }
@@ -360,6 +372,7 @@ public class Location {
                 .append(salesOrganisation, location.salesOrganisation)
                 .append(distributionChannel, location.distributionChannel)
                 .append(priceList, location.priceList)
+                .append(operatorId, location.operatorId)
                 .append(cHType, location.cHType)
                 .isEquals();
     }
@@ -390,6 +403,7 @@ public class Location {
                 .append(salesOrganisation)
                 .append(distributionChannel)
                 .append(priceList)
+                .append(operatorId)
                 .append(cHType)
                 .toHashCode();
     }
@@ -421,6 +435,7 @@ public class Location {
                 .append("salesOrganisation", salesOrganisation)
                 .append("distributionChannel", distributionChannel)
                 .append("priceList", priceList)
+                .append("operatorId", operatorId)
                 .append("cHType", cHType)
                 .toString();
     }

@@ -105,6 +105,7 @@ public class LocationUpdateEventAcceptanceTest {
         location.setLocationStatus(new LocationStatus());
         location.setCurrencyCode("GBP");
         location.setLanguage("EN");
+        location.setOperatorId("N0100007");
         return location;
     }
 
