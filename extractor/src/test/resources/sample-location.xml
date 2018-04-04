@@ -28,6 +28,11 @@
                 <BlockFromDate>19880101</BlockFromDate>
                 <BlockToDate>99991231</BlockToDate>
             </Layout>
+            <SiteTypePriority>
+                <LocationTypeId>0016</LocationTypeId>
+                <LocationTypeDesc>International Wholesale Account</LocationTypeDesc>
+                <LocationPriorityId>0000</LocationPriorityId>
+            </SiteTypePriority>
         </ns0:Site>
     </ns0:Payload>
 </ns0:MnSDocument>

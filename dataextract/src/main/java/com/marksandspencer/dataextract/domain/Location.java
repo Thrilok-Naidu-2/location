@@ -124,6 +124,9 @@ public class Location {
     @JsonProperty
     private String operatorId;
 
+    @JsonProperty
+    private LocationEnums.CHType cHType;
+
     public String getLocationId() {
         return locationId;
     }
@@ -322,6 +325,14 @@ public class Location {
         this.operatorId = operatorId;
     }
 
+    public LocationEnums.CHType getcHType() {
+        return cHType;
+    }
+
+    public void setcHType(final LocationEnums.CHType cHType) {
+        this.cHType = cHType;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -356,6 +367,7 @@ public class Location {
                 .append(distributionChannel, location.distributionChannel)
                 .append(priceList, location.priceList)
                 .append(operatorId, location.operatorId)
+                .append(cHType, location.cHType)
                 .isEquals();
     }
 
@@ -386,6 +398,7 @@ public class Location {
                 .append(distributionChannel)
                 .append(priceList)
                 .append(operatorId)
+                .append(cHType)
                 .toHashCode();
     }
 
@@ -417,6 +430,7 @@ public class Location {
                 .append("distributionChannel", distributionChannel)
                 .append("priceList", priceList)
                 .append("operatorId", operatorId)
+                .append("cHType", cHType)
                 .toString();
     }
 

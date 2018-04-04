@@ -2525,6 +2525,8 @@
                 <AltDeptNo>F6-F98A</AltDeptNo>
             </SupplySite>
             <SiteTypePriority>
+                <LocationTypeId>0016</LocationTypeId>
+                <LocationTypeDesc>International Wholesale Account</LocationTypeDesc>
                 <LocationPriorityId>0000</LocationPriorityId>
             </SiteTypePriority>
         </ns0:Site>

@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor.domain.kafka;
 
+import com.marksandspencer.extractor.domain.persistence.LocationEnums.CHType;
+
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,6 +22,8 @@ public class SiteConstants {
 
     public static final String PARTNERFUNCCODE = "ZO";
 
+    public static final Map<String, CHType> locationTypeIdCHTypeMap;
+
     static {
         final Map<String, String> blockingMap = new HashMap<String, String>();
         blockingMap.put("01", "CreationInProgress");
@@ -36,6 +40,28 @@ public class SiteConstants {
         categoryMap.put("B", "Warehouse");
         siteCatMap = Collections.unmodifiableMap(categoryMap);
 
+        final Map<String, CHType> cHTypeMap = new HashMap<>();
+        cHTypeMap.put("0001", CHType.THIRD_PARTY_DC);
+        cHTypeMap.put("0002", CHType.FSV_SUPPLIER);
+        cHTypeMap.put("0003", CHType.CON_STORE);
+        cHTypeMap.put("0004", CHType.DIRECT_SUPPLIER);
+        cHTypeMap.put("0005", CHType.ECOMM_STORE);
+        cHTypeMap.put("0006", CHType.ECOM_DC);
+        cHTypeMap.put("0007", CHType.HOLDING_CENTRE);
+        cHTypeMap.put("0008", CHType.INTERNATIONAL_CM_STORE);
+        cHTypeMap.put("0009", CHType.INTERNATIONAL_DC);
+        cHTypeMap.put("0010", CHType.INTERNATIONAL_WHOLESALE_STORE);
+        cHTypeMap.put("0011", CHType.NATIONAL_DC);
+        cHTypeMap.put("0012", CHType.OUTLET_DC);
+        cHTypeMap.put("0013", CHType.OUTLET_STORE);
+        cHTypeMap.put("0014", CHType.REGIONAL_DC);
+        cHTypeMap.put("0015", CHType.MAINCHAIN_STORE);
+        cHTypeMap.put("0016", CHType.INTERNATIONAL_WHOLESALE_ACCOUNT);
+        cHTypeMap.put("0017", CHType.INTERNATIONAL_CROSSDOCK);
+        cHTypeMap.put("0018", CHType.PORT);
+        cHTypeMap.put("0019", CHType.FOODS_SITE);
+        cHTypeMap.put("0020", CHType.INTERNATIONAL_HUB);
 
+        locationTypeIdCHTypeMap = Collections.unmodifiableMap(cHTypeMap);
     }
 }
