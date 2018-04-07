@@ -72,6 +72,8 @@ public class Location {
     @LastModifiedDate
     private Instant lastUpdated;
 
+    private LocationEnums.CHType cHType;
+
     public String getLocationId() {
         return locationId;
     }
@@ -304,6 +306,14 @@ public class Location {
         this.operatorId = operatorId;
     }
 
+    public LocationEnums.CHType getcHType() {
+        return cHType;
+    }
+
+    public void setcHType(final LocationEnums.CHType cHType) {
+        this.cHType = cHType;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this)
@@ -332,6 +342,7 @@ public class Location {
                 .append("distributionChannel", distributionChannel)
                 .append("priceList", priceList)
                 .append("operatorId", operatorId)
+                .append("cHType", cHType)
                 .toString();
     }
 
