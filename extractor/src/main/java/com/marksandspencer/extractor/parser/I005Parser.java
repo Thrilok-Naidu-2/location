@@ -67,6 +67,7 @@ public class I005Parser {
 
 			location.setLocationId(retrieveLocationId(site));
 			MDC.put("locationId", location.getLocationId());
+			location.setOffset(MDC.get("offset"));
 
 			location.setSapSiteCode(site.getSite());
 			final LocalDate closingDate = DateParserUtils.formatDate(site.getClosingDate());
@@ -153,8 +154,8 @@ public class I005Parser {
 	private Facilities retrieveStoreFacilities(final SiteCdf.Site site) {
 		final Facilities facilities = new Facilities();
 
-		if (site.getCustomer() != null) {
-			for (final SiteCdf.Site.Customer cust : site.getCustomer()) {
+		if (site.getCustomers() != null) {
+			for (final SiteCdf.Site.Customer cust : site.getCustomers()) {
 				if (SiteConstants.ROLE_Z2.equals(cust.getRole()) && SiteConstants.DEP_ZSIT.equals(cust.getDeptNo())) {
 					facilities.setFoods(true);
 					break;
@@ -216,7 +217,7 @@ public class I005Parser {
 	}
 
 	private String retrieveMessageId(final SiteCdf.Header header) {
-		String messageId =  header != null ? header.getMessageId() : null;
+		String messageId = header != null ? header.getMessageId() : null;
 		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
 	}
 
@@ -331,7 +332,7 @@ public class I005Parser {
 		String addressLine = null;
 		String city = null;
 		String country = null;
-		String postcode  = null;
+		String postcode = null;
 
 		if (site.getContacts() != null) {
 			if (site.getContacts().getPostalAddress() != null) {
@@ -358,8 +359,8 @@ public class I005Parser {
 	}
 
 	private String retrieveLegacyShortDesc(final SiteCdf.Site site) {
-		if (site.getCustomer() != null) {
-			final SiteCdf.Site.Customer customer = site.getCustomer().stream().filter(this::isNotNullCustomer).filter(this::isCustomerWithLastNameToStore).findFirst().orElse(null);
+		if (site.getCustomers() != null) {
+			final SiteCdf.Site.Customer customer = site.getCustomers().stream().filter(this::isNotNullCustomer).filter(this::isCustomerWithLastNameToStore).findFirst().orElse(null);
 			if (customer != null) {
 				if (isValidLegacyShortDescLength(customer.getLastName())) {
 					return customer.getLastName();
@@ -377,7 +378,7 @@ public class I005Parser {
 
 	private boolean isCustomerWithLastNameToStore(final SiteCdf.Site.Customer customer) {
 		return (customer.getDeptNo().equals(LocationEnums.LegacyValues.LEGACY_DEPT_NO.toString())
-					&& customer.getRole().equals(LocationEnums.LegacyValues.LEGACY_ROLE.toString()));
+				&& customer.getRole().equals(LocationEnums.LegacyValues.LEGACY_ROLE.toString()));
 	}
 
 	private void validateMessage(final SiteCdf siteCdf) {
@@ -399,21 +400,19 @@ public class I005Parser {
 		}
 	}
 
-	private boolean isNotNullCustomerPartner(final SiteCdf.Site.Customer customer) {
-		return (customer.getPartner() != null
-				&& customer.getPartner().getPartnerFuncCode() != null
-				&& customer.getPartner().getPartnerNo() != null);
-	}
-
 	private String retrieveOperatorId(SiteCdf.Site site) {
 		String operatorId = null;
-		if (site.getCustomer() != null) {
-			for (final SiteCdf.Site.Customer cust : site.getCustomer()) {
-				if (isNotNullCustomerPartner(cust)) {
-					if (SiteConstants.PARTNERFUNCCODE.equals(cust.getPartner().getPartnerFuncCode())) {
-						operatorId = cust.getPartner().getPartnerNo();
-					}
+		if (site.getCustomers() != null) {
+			for (final SiteCdf.Site.Customer cust : site.getCustomers()) {
+				if (cust.getPartners() != null) {
+					for (final SiteCdf.Site.Customer.Partner partner : cust.getPartners()) {
+						if (partner != null) {
+							if (SiteConstants.PARTNERFUNCCODE.equals(partner.getPartnerFuncCode())) {
+								operatorId = partner.getPartnerNo();
+							}
 
+						}
+					}
 				}
 			}
 		}
