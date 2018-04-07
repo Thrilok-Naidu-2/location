@@ -109,7 +109,7 @@ public class SiteCdf {
         private SiteTypePriority siteTypePriority;
 
         @XStreamImplicit(itemFieldName = "Customer")
-        private List<Customer> customer;
+        private List<Customer> customers;
 
         @XStreamImplicit(itemFieldName = "ArticleGroup")
         private List<ArticleGroup> articleGroupList;
@@ -166,8 +166,8 @@ public class SiteCdf {
             @XStreamAlias("LastName")
             private String lastName;
 
-            @XStreamAlias("Partner")
-            private Partner partner;
+            @XStreamImplicit(itemFieldName = "Partner")
+            private List<Partner> partners;
 
             public String getRole() {
                 return role;
@@ -193,12 +193,12 @@ public class SiteCdf {
                 this.lastName = lastName;
             }
 
-            public Partner getPartner() {
-                return partner;
+            public List<Partner> getPartners() {
+                return partners;
             }
 
-            public void setPartner(Partner partner) {
-                this.partner = partner;
+            public void setPartners(List<Partner> partners) {
+                this.partners = partners;
             }
 
             public static class Partner {
@@ -486,12 +486,12 @@ public class SiteCdf {
             this.layout = layout;
         }
 
-        public List<Customer> getCustomer() {
-            return customer;
+        public List<Customer> getCustomers() {
+            return customers;
         }
 
-        public void setCustomer(List<Customer> customer) {
-            this.customer = customer;
+        public void setCustomers(List<Customer> customers) {
+            this.customers = customers;
         }
 
         public List<ArticleGroup> getArticleGroupList() {

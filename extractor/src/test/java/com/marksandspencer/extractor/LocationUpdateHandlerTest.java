@@ -59,6 +59,14 @@ public class LocationUpdateHandlerTest {
     }
 
     @Test
+    public void testHandlerIfSameTimestampProductIsUpdatedInDb() throws Exception {
+        final Location existingLocation = LocationFactory.getLocation_001();
+        final Location newLocation = LocationFactory.getLocation_001();
+        locationUpdateMessageHandler.processMessageIfMoreRecentOrSameAsExisting(newLocation, existingLocation);
+        verify(locationRepository , times(1)).save(newLocation );
+    }
+
+    @Test
     public void testHandlerIfEventIsEmitted() throws Exception {
         final Location existingLocation = LocationFactory.getLocation_001();
         final Location newLocation = LocationFactory.getLocation_001_Changed();

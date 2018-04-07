@@ -69,6 +69,8 @@ public class Location {
 
     private String operatorId;
 
+    private String offset;
+
     @LastModifiedDate
     private Instant lastUpdated;
 
@@ -296,6 +298,14 @@ public class Location {
 
     public void setLastUpdated(Instant lastUpdated) {
         this.lastUpdated = lastUpdated;
+    }
+
+    public String getOffset() {
+        return offset;
+    }
+
+    public void setOffset(final String offset) {
+        this.offset = offset;
     }
 
     public String getOperatorId() {

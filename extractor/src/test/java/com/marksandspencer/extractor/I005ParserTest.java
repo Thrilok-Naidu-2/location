@@ -16,6 +16,7 @@ import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -232,7 +233,7 @@ public class I005ParserTest {
         final SiteCdf.Site.Customer.Partner partner = new SiteCdf.Site.Customer.Partner();
         partner.setPartnerNo("N0100007");
         partner.setPartnerFuncCode("ZO");
-        siteCdf.getPayload().getSite().get(0).getCustomer().get(0).setPartner(partner);
+        siteCdf.getPayload().getSite().get(0).getCustomers().get(0).setPartners(Collections.singletonList(partner));
         List<Location> locationList = parser.parse(siteCdf);
         assertEquals( 1 , locationList.size(), 0);
         assertEquals("OperatorId validation" , "N0100007" , locationList.get(0).getOperatorId());
@@ -244,7 +245,7 @@ public class I005ParserTest {
         final SiteCdf.Site.Customer.Partner partner = new SiteCdf.Site.Customer.Partner();
         partner.setPartnerNo("N0100007");
         partner.setPartnerFuncCode("AO");
-        siteCdf.getPayload().getSite().get(0).getCustomer().get(0).setPartner(partner);
+        siteCdf.getPayload().getSite().get(0).getCustomers().get(0).setPartners(Collections.singletonList(partner));
         List<Location> locationList = parser.parse(siteCdf);
         assertEquals( 1 , locationList.size(), 0);
         assertEquals("OperatorId validation" , null, locationList.get(0).getOperatorId());
