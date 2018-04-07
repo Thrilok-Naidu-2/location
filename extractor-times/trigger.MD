@@ -5,3 +5,4 @@
 * trigger new build
 * trigger for nexus
 * trigger build for deploy to stage
+* trigger build for deploy to stage

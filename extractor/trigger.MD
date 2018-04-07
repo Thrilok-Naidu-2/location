@@ -20,3 +20,4 @@
 * trigger for nexus
 * trigger build for stackTest
 * trigger build for deploy to stage
+* trigger build for deploy to stage
