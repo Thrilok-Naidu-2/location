@@ -81,7 +81,7 @@ public class I0005MessageFactory {
     public static SiteCdf.Site buildMockedSiteFacilityTest() {
 
         final SiteCdf.Site site = createBasicSite();
-        final SiteCdf.Site.Customer customer = site.getCustomer().get(0);
+        final SiteCdf.Site.Customer customer = site.getCustomers().get(0);
 
         customer.setDeptNo(SiteConstants.DEP_ZSIT);
         customer.setRole(SiteConstants.ROLE_Z2);
@@ -102,7 +102,7 @@ public class I0005MessageFactory {
     public static SiteCdf.Site buildMockedSite() {
         final SiteCdf.Site site = createBasicSite();
 
-        final SiteCdf.Site.Customer customer = site.getCustomer().get(0);
+        final SiteCdf.Site.Customer customer = site.getCustomers().get(0);
         customer.setDeptNo(LocationEnums.LegacyValues.LEGACY_DEPT_NO.toString());
 
         return site;
@@ -136,7 +136,7 @@ public class I0005MessageFactory {
         site.setLayout(layout);
         site.setPos(pos);
         customers.add(customer);
-        site.setCustomer(customers);
+        site.setCustomers(customers);
 
         return site;
     }
