@@ -13,3 +13,4 @@
 - new build for jmeter * 2    
 - trigger new build for soapui
 - trigger for nexus 
+- trigger build for deployment to stage
