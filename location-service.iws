@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="410e78ab-1c99-484c-b364-3923cec864be" name="Default" comment="">
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.gitignore" afterPath="$PROJECT_DIR$/.gitignore" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/extractor/src/main/resources/application.yml" afterPath="$PROJECT_DIR$/extractor/src/main/resources/application.yml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/location-service.ipr" afterPath="$PROJECT_DIR$/location-service.ipr" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/location-service.iws" afterPath="$PROJECT_DIR$/location-service.iws" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/webservice/src/main/java/com/marksandspencer/location/controller/LocationController.java" afterPath="$PROJECT_DIR$/webservice/src/main/java/com/marksandspencer/location/controller/LocationController.java" />
-    </list>
+    <list default="true" id="410e78ab-1c99-484c-b364-3923cec864be" name="Default" comment="" />
     <ignored path="$PROJECT_DIR$/extractor-times/.gradle/" />
     <ignored path="$PROJECT_DIR$/extractor-times/build/" />
     <ignored path="$PROJECT_DIR$/extractor-times/out/" />
