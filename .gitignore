@@ -59,6 +59,3 @@ stackTest/build
 /infra/helm/location-service-jmsbridge/credentials_prod.yaml
 /infra/helm/location-service-jmsbridge/credentials_stage.yaml
 /extractor-times/src/main/resources/application-credentials.yml
-location-service.ipr
-location-service.iws
-location-service.iml
