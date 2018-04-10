@@ -27,6 +27,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.beans.factory.annotation.Value;
 
 import javax.validation.Valid;
 import java.io.IOException;
@@ -42,7 +43,8 @@ public class LocationController {
 
 	private final String sapSchemaUrl = "/contract/raml/requests/details-locations-sapSiteCodes.schema.json";
 
-	private Integer maximumPageSizeForLocation = 100;
+	@Value("${paging.size.max}")
+	private Integer maximumPageSizeForLocation ;
 
     public LocationController(final LocationService locationService) {
         this.locationService = locationService;
@@ -65,7 +67,7 @@ public class LocationController {
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET,  produces = {"application/json"})
 	public ResponseEntity<LocationListingListWrapper> getAllLocations(final Pageable pageable) {
 		if (pageable.getPageSize() > maximumPageSizeForLocation) {
-			throw new ValidationException("Page size has exceeded the maximum limit of 100");
+			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation);
 		}
         return new ResponseEntity<>(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.getLocationListing(pageable)), HttpStatus.OK);
 	}
@@ -87,7 +89,7 @@ public class LocationController {
 					})
 	public ResponseEntity<LocationListingListWrapper> searchLocations(final Pageable pageable , @RequestParam(value = "locationId", required = false) final String idRegex, @RequestParam(value = "locationName", required = false) final String nameRegex) {
 		if (pageable.getPageSize() > maximumPageSizeForLocation) {
-			throw new ValidationException("Page size has exceeded the maximum limit of 100");
+			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation);
 		}
 		return new ResponseEntity(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, pageable)), HttpStatus.OK);
 	}

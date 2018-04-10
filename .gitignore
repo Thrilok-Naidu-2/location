@@ -48,6 +48,9 @@ build
 classes
 stackTest/.gradle
 stackTest/build
+location-service.ipr
+location-service.iws
+location-service.iml
 
 /stackTest/src/stackTest/resources/locationservice_keystore.jks
 /infra/k8s/prod-kubeconfig.yaml
