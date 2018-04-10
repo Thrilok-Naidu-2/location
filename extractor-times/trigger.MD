@@ -8,3 +8,4 @@
 * trigger build for deploy to stage
 * trigger build for deploy to stage
 * trigger build for deploy to stage
+* trigger build for deploy to stage
