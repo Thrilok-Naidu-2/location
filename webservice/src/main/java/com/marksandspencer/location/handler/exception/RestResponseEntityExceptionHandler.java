@@ -47,6 +47,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + "  :  " + errorRef), HttpStatus.NOT_FOUND);
 	}
+
 	@ExceptionHandler(ValidationException.class)
 	public ResponseEntity<MessageResponse> validationExceptionHandler(final ValidationException ex) {
 		String errorRef = logError(ex);
