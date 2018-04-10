@@ -23,6 +23,7 @@ import java.util.UUID;
 @ControllerAdvice
 public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
 	private final String stringLiteral = "  :  ";
 
 	@ExceptionHandler(Exception.class)
