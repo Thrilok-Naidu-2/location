@@ -14,6 +14,7 @@ import com.marksandspencer.location.domain.wrappers.response.LocationListingList
 import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.service.LocationService;
+import com.marksandspencer.location.exception.ValidationException;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import org.springframework.data.domain.PageImpl;
@@ -41,6 +42,8 @@ public class LocationController {
 
 	private final String sapSchemaUrl = "/contract/raml/requests/details-locations-sapSiteCodes.schema.json";
 
+	private Integer maximumPageSizeForLocation = 100;
+
     public LocationController(final LocationService locationService) {
         this.locationService = locationService;
     }
@@ -61,6 +64,9 @@ public class LocationController {
 							+ "Multiple sort criteria are supported.")})
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET,  produces = {"application/json"})
 	public ResponseEntity<LocationListingListWrapper> getAllLocations(final Pageable pageable) {
+		if(pageable.getPageSize()> maximumPageSizeForLocation){
+			throw new ValidationException("Page size has exceeded the maximum limit of 100");
+		}
         return new ResponseEntity<>(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.getLocationListing(pageable)), HttpStatus.OK);
 	}
 
@@ -80,6 +86,9 @@ public class LocationController {
 							+ "Multiple sort criteria are supported.")
 					})
 	public ResponseEntity<LocationListingListWrapper> searchLocations(final Pageable pageable , @RequestParam(value = "locationId", required = false) final String idRegex, @RequestParam(value = "locationName", required = false) final String nameRegex) {
+		if(pageable.getPageSize()> maximumPageSizeForLocation){
+			throw new ValidationException("Page size has exceeded the maximum limit of 100");
+		}
 		return new ResponseEntity(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, pageable)), HttpStatus.OK);
 	}
 

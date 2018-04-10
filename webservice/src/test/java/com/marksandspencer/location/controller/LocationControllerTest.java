@@ -73,23 +73,31 @@ public class LocationControllerTest {
 				.body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
 	}
 
-    @Test
-    public void shouldGetLocationListingSortedForJson() {
-        when(locationService.getLocationListing(anyObject() )).thenReturn(LocationFactory.getLocationListPage());
+	@Test
+	public void shouldGetBadRequestForPageSizeExceedingMaxLimit() {
+		when(locationService.getLocationListing(anyObject() )).thenReturn(LocationFactory.getLocationListPage());
 
-        given().accept(MediaType.APPLICATION_JSON_VALUE)
+		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder).queryParam("size", "101")
+				.when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_BAD_REQUEST);
+	}
+
+	@Test
+	public void shouldGetLocationListingSortedForJson() {
+		when(locationService.getLocationListing(anyObject() )).thenReturn(LocationFactory.getLocationListPage());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(mockMvcBuilder)
-                .when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_OK).assertThat()
-                .body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
-    }
+				.when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_OK).assertThat()
+				.body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
+	}
 
 	@Test
 	public void shouldGetLocationByIdForJson() {
 		when(locationService.getLocationById(mockedLocationId)).thenReturn(LocationFactory.getLocation());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
-                .when().get(LOCATION_PATH + getLocationPathId + mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
-                .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
+				.when().get(LOCATION_PATH + getLocationPathId + mockedLocationId).then().statusCode(HttpStatus.SC_OK).assertThat()
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
 	}
 
 	@Test
@@ -104,7 +112,7 @@ public class LocationControllerTest {
 	@Test
 	public void shouldGetNotAcceptableForGetLocationByIdForXml() {
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(mockMvcBuilder)
-                .when().get(LOCATION_PATH + getLocationPathId + mockedLocationId).then().statusCode(HttpStatus.SC_NOT_ACCEPTABLE);
+				.when().get(LOCATION_PATH + getLocationPathId + mockedLocationId).then().statusCode(HttpStatus.SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -149,9 +157,9 @@ public class LocationControllerTest {
 				.standaloneSetup(mockMvcBuilder)
 				.contentType(ContentType.JSON)
 				.body("{\"locationId\":" + locationIds + "}")
-		.when()
+				.when()
 				.post(LOCATION_PATH + urlGetByIds)
-		.then()
+				.then()
 				.statusCode(HttpStatus.SC_BAD_REQUEST);
 	}
 
@@ -167,6 +175,19 @@ public class LocationControllerTest {
 				.assertThat().body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
 		verify(locationService, times(1)).searchLocations(mockedLocationId, locationName, pageRequest);
 	}
+
+
+	@Test
+	public void shouldGetBadRequestForPageSizeExceedingMaxLimitForSearchLocations() {
+		when(locationService.searchLocations(any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.standaloneSetup(mockMvcBuilder).queryParam("size", "101")
+				.when().get(LOCATION_PATH + "search?locationId=" + mockedLocationId + "&locationName=")
+				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
+
+	}
+
 
 	@Test
 	public void shouldFindByLocationNameMatchesRegexForJson() {
@@ -246,9 +267,9 @@ public class LocationControllerTest {
 				.accept(MediaType.APPLICATION_JSON_VALUE).contentType(ContentType.JSON)
 				.standaloneSetup(mockMvcBuilder)
 				.body("{\"sapSiteCode\":" + sapSiteCodes + "}")
-		.when()
+				.when()
 				.post(LOCATION_PATH + "details/sapSiteCode")
-		.then()
+				.then()
 				.statusCode(HttpStatus.SC_BAD_REQUEST);
 
 	}
