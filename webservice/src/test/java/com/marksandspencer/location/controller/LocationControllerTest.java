@@ -74,15 +74,6 @@ public class LocationControllerTest {
 	}
 
 	@Test
-	public void shouldGetLocationListingForJsonk() {
-		when(locationService.getLocationListing(anyObject() )).thenReturn(LocationFactory.getLocationListPage());
-
-		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
-				.when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_OK).assertThat()
-				.body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
-	}
-
-	@Test
 	public void shouldGetBadRequestForPageSizeExceedingMaxLimit() {
 		when(locationService.getLocationListing(anyObject() )).thenReturn(LocationFactory.getLocationListPage());
 
