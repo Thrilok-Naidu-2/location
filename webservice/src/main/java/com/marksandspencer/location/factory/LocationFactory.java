@@ -1,6 +1,5 @@
 package com.marksandspencer.location.factory;
 
-
 import com.marksandspencer.location.domain.Address;
 import com.marksandspencer.location.domain.Facilities;
 import com.marksandspencer.location.domain.Location;
@@ -8,14 +7,11 @@ import com.marksandspencer.location.domain.LocationEnums;
 import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.LocationStatus;
 import com.marksandspencer.location.domain.Telephone;
-import com.marksandspencer.location.domain.ui.LocationForm;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 public class LocationFactory {
 
@@ -129,28 +125,6 @@ public class LocationFactory {
 		service.setLocationStatus(new LocationStatus());
 		service.setLocationDescription(LONDON);
 		return service;
-	}
-
-	/**
-	 * Create {@link Location} with a default setup.
-	 *
-	 * @param locationForm
-	 * 		basic location details.
-	 * @return {@link Location}
-	 */
-	public static Location createLocation(final LocationForm locationForm) {
-		final Location location = new Location();
-		if (StringUtils.isNotEmpty(locationForm.getLocationId())) {
-			location.setLocationId(locationForm.getLocationId());
-		} else {
-			location.setLocationId(("ID : " + UUID.randomUUID()));
-		}
-		location.setLocationName(locationForm.getName());
-		location.setLocationDescription(locationForm.getDescription());
-		location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
-		location.setCurrencyCode("EUR");
-		location.setLocationStatus(new LocationStatus());
-		return location;
 	}
 
 	/**
