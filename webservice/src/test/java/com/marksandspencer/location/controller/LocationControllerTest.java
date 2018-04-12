@@ -75,9 +75,9 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldGetBadRequestForPageSizeExceedingMaxLimit() {
-		when(locationService.getLocationListing(anyObject() )).thenReturn(LocationFactory.getLocationListPage());
 
-		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder).queryParam("size", "101")
+		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
+				.queryParam("size", "101")
 				.when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_BAD_REQUEST);
 	}
 
@@ -179,7 +179,6 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldGetBadRequestForPageSizeExceedingMaxLimitForSearchLocations() {
-		when(locationService.searchLocations(any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(mockMvcBuilder).queryParam("size", "101")
