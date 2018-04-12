@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.Facilities;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
+import com.marksandspencer.extractor.domain.persistence.StockMaintainIndicator;
 import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
@@ -28,6 +29,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 import static java.util.stream.Collectors.toList;
 
@@ -98,6 +100,7 @@ public class I005Parser {
 			location.setPriceList(retrievePriceList(site));
 			location.setOperatorId(retrieveOperatorId(site));
 			location.setcHType(retrieveCHType(site.getSiteTypePriority()));
+			location.setStockMaintainInd(retrieveStockMaintainIndicator(site));
 			return location;
 		} catch (Exception exception) {
 			logger.error("Could not parse site.", exception);
@@ -430,6 +433,28 @@ public class I005Parser {
 			return false;
 		}
 		return true;
+	}
+
+	private List<StockMaintainIndicator> retrieveStockMaintainIndicator(final SiteCdf.Site site) {
+		List<StockMaintainIndicator> stockMaintainIndicatorList = null;
+		if (! CollectionUtils.isEmpty(site.getCustomers())) {
+
+			stockMaintainIndicatorList =  site.getCustomers().stream()
+					.filter(customer -> null != customer.getStockMaintainDeptCode())
+					.filter(customer -> null != customer.getStockMaintainInd())
+					.map(I005Parser::setStockMaintainIndicator)
+					.collect(Collectors.toList());
+		}
+		return stockMaintainIndicatorList;
+	}
+
+	private static StockMaintainIndicator setStockMaintainIndicator(final SiteCdf.Site.Customer customer) {
+		StockMaintainIndicator stockMaintainInd = new StockMaintainIndicator();
+		boolean result = customer.getStockMaintainInd().equalsIgnoreCase("Y") ? true : false;
+		stockMaintainInd.setIndicator(result);
+
+		stockMaintainInd.setNodeId(customer.getStockMaintainDeptCode());
+		return stockMaintainInd;
 	}
 
 

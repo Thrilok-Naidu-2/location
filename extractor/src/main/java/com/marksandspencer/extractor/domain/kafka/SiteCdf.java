@@ -169,6 +169,12 @@ public class SiteCdf {
             @XStreamImplicit(itemFieldName = "Partner")
             private List<Partner> partners;
 
+            @XStreamAlias("StockMaintainDeptCode")
+            private String stockMaintainDeptCode;
+
+            @XStreamAlias("StockMaintainInd")
+            private String stockMaintainInd;
+
             public String getRole() {
                 return role;
             }
@@ -199,6 +205,22 @@ public class SiteCdf {
 
             public void setPartners(List<Partner> partners) {
                 this.partners = partners;
+            }
+
+            public String getStockMaintainDeptCode() {
+                return stockMaintainDeptCode;
+            }
+
+            public void setStockMaintainDeptCode(final String stockMaintainDeptCode) {
+                this.stockMaintainDeptCode = stockMaintainDeptCode;
+            }
+
+            public String getStockMaintainInd() {
+                return stockMaintainInd;
+            }
+
+            public void setStockMaintainInd(final String stockMaintainInd) {
+                this.stockMaintainInd = stockMaintainInd;
             }
 
             public static class Partner {

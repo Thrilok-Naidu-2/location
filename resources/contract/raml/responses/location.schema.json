@@ -298,6 +298,28 @@
         "FoodsSite",
         "InternationalHub"
       ]
+    },
+    "stockMaintainInd": {
+      "description": "TACTICAL for foods - strategic should just be whether a store is stock maintained or not, and product hierarchy values should be in the product hierarchy",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "description": "Unique ID of the node within the product hierarchy. Mapped from I0005 site/customer/StockMaintainDeptCode",
+            "type": "string",
+            "maxLength": 18
+          },
+          "indicator": {
+            "description": "True implies that stock is maintained at that node in the hierarchy. Mapped from  I0005 site/customer/StockMaintainInd. True = 'Y', else false",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "nodeId",
+          "indicator"
+        ]
+      }
     }
   },
   "required": [

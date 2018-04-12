@@ -9,6 +9,7 @@ import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.helper.location.DateParserUtils;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import org.hamcrest.collection.IsEmptyCollection;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -25,6 +26,7 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.when;
 
@@ -296,4 +298,46 @@ public class I005ParserTest {
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(locationList.get(0).getcHType(), chType);
     }
+
+    @Test
+    public void testStockMaintainIndIsSaved() {
+        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+        final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
+        final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
+        final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
+        customer.setStockMaintainDeptCode("F5-F01");
+        customer.setStockMaintainInd("Y");
+        customers.add(customer);
+        site.setCustomers(customers);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertThat(locationList.get(1).getStockMaintainInd().get(0).getNodeId(), is("F5-F01"));
+        assertTrue(locationList.get(1).getStockMaintainInd().get(0).isIndicator());
+    }
+
+    @Test
+    public void testStockMaintainIndIsNotIsNotSaved() {
+        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+        final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
+        final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
+        final SiteCdf.Site.Customer customer1 = new SiteCdf.Site.Customer();
+        customer1.setStockMaintainDeptCode(null);
+        customer1.setStockMaintainInd("Y");
+        customers.add(customer1);
+        final SiteCdf.Site.Customer customer2 = new SiteCdf.Site.Customer();
+        customer2.setStockMaintainDeptCode("F5-F01");
+        customer2.setStockMaintainInd(null);
+        customers.add(customer2);
+        final SiteCdf.Site.Customer customer3 = new SiteCdf.Site.Customer();
+        customer3.setStockMaintainDeptCode(null);
+        customer3.setStockMaintainInd(null);
+        customers.add(customer3);
+        site.setCustomers(customers);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertThat(locationList.get(0).getStockMaintainInd(), IsEmptyCollection.empty());
+    }
+
 }

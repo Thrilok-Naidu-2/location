@@ -8,6 +8,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Document(collection = "#{applicationConfig.getCollectionName()}")
@@ -75,6 +76,8 @@ public class Location {
     private Instant lastUpdated;
 
     private LocationEnums.CHType cHType;
+
+    private List<StockMaintainIndicator> stockMaintainInd;
 
     public String getLocationId() {
         return locationId;
@@ -324,6 +327,14 @@ public class Location {
         this.cHType = cHType;
     }
 
+    public List<StockMaintainIndicator> getStockMaintainInd() {
+        return stockMaintainInd;
+    }
+
+    public void setStockMaintainInd(final List<StockMaintainIndicator> stockMaintainInd) {
+        this.stockMaintainInd = stockMaintainInd;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this)
@@ -353,6 +364,7 @@ public class Location {
                 .append("priceList", priceList)
                 .append("operatorId", operatorId)
                 .append("cHType", cHType)
+				.append("stockmaintainind", stockMaintainInd)
                 .toString();
     }
 

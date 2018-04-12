@@ -104,6 +104,8 @@ public class I0005MessageFactory {
 
         final SiteCdf.Site.Customer customer = site.getCustomers().get(0);
         customer.setDeptNo(LocationEnums.LegacyValues.LEGACY_DEPT_NO.toString());
+        customer.setStockMaintainDeptCode("F5-F01");
+        customer.setStockMaintainDeptCode("Y");
 
         return site;
     }
