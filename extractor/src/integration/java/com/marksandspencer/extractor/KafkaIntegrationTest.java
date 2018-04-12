@@ -63,7 +63,7 @@ public class KafkaIntegrationTest {
 
     private static final String LAST_UPDATED_SOURCE_UPDATED_RECORD = "2017-02-17T16:24:13Z";
 
-    private static final String FILE_NAME_LOCATION_WITH_CUSTOMER_AND_STOCK_IND = "sample-loaction-with-customer-and-stock-ind.xml";
+    private static final String FILE_NAME_LOCATION_WITH_CUSTOMER_AND_STOCK_IND = "sample-location-with-customer-and-stock-ind.xml";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -96,7 +96,7 @@ public class KafkaIntegrationTest {
     public void tearDown() {
         final Set<String> ids = getUniqueLocationIdsFromMessages();
         for (String id : ids) {
-            //locationRepository.delete(id);
+            locationRepository.delete(id);
         }
     }
 
