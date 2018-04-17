@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
@@ -52,8 +53,13 @@ public class DataExtractorAsync<T> {
             logger.debug("Creating JSON file for extract");
             final String jsonExtract = extractUtility.createJsonFile(entities);
 
-            logger.debug("Uploading JSON file to blob store");
-            blobManager.uploadFile(jsonExtract);
+            try {
+                logger.debug("Uploading JSON file to blob store");
+                // Max waiting time after the upload - 5 mins, checks the status for every 5s
+                blobManager.uploadFileAndWaitForCompletion(jsonExtract, 300000, 5000);
+            } catch (ExtractUploadConfirmationException exception) {
+                logger.error(exception.getMessage());
+            }
 
             logger.debug("Setting extract status to " + COMPLETED);
             statusHelper.setExtractionStatus(COMPLETED);
