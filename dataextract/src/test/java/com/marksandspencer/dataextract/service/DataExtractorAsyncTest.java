@@ -49,9 +49,9 @@ public class DataExtractorAsyncTest {
     @Mock
     private List<TestData> testDataList;
 
-    private final int WAITING_TIME_5MIN = 300000;
+    private final int WAITING_TIME_MS = 300000; //5 MIN
 
-    private final int SLEEPING_TIME_5S = 5000;
+    private final int SLEEPING_TIME_MS = 5000; // 5 Seconds
 
     @Test
     public void startDataExtract() throws IOException, InterruptedException {
@@ -62,7 +62,7 @@ public class DataExtractorAsyncTest {
 
         InOrder inOrder = inOrder(blobManager, statusHelper);
 
-        inOrder.verify(blobManager, times(1)).uploadFileAndWaitForCompletion(JSON_FILE_PATH , WAITING_TIME_5MIN , SLEEPING_TIME_5S );
+        inOrder.verify(blobManager, times(1)).uploadFileAndWaitForCompletion(JSON_FILE_PATH , WAITING_TIME_MS , SLEEPING_TIME_MS);
         inOrder.verify(statusHelper, times(1)).setExtractionStatus(COMPLETED);
     }
 
