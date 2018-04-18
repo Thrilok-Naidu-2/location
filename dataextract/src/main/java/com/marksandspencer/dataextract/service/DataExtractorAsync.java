@@ -30,9 +30,9 @@ public class DataExtractorAsync<T> {
 
     private final DataExtractStatusHelper statusHelper;
 
-    private final int waitingTimeMs = 300000; //5 MIN
+    private static final int WAITING_TIME_MS = 300000; //5 MIN
 
-    private final int sleepingTimeMs = 5000; // 5 Seconds
+    private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
 
     public DataExtractorAsync(
             final MongoRepository<T, ? extends Serializable> repository,
@@ -59,7 +59,7 @@ public class DataExtractorAsync<T> {
 
             try {
                 logger.debug("Uploading JSON file to blob store");
-                blobManager.uploadFileAndWaitForCompletion(jsonExtract, waitingTimeMs, sleepingTimeMs);
+                blobManager.uploadFileAndWaitForCompletion(jsonExtract, WAITING_TIME_MS, SLEEPING_TIME_MS);
             } catch (ExtractUploadConfirmationException exception) {
                 logger.error(exception.getMessage() , exception);
             }
