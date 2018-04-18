@@ -1,0 +1,80 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "Location Groups",
+	"type": "object",
+	"properties": {
+		"ID": {
+			"description": "GLN of the asscociated loactions. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK",
+			"type": "string",
+			"minLength": 13,
+			"maxLength": 13
+		},
+		"parentGroupID": {
+			"description": "Retrieve only groups, wher e the parentGroup is  ZFIDIV, ZGMDIV, ZGMARE, ZGMSOC, ZFDPE, ZGMCCL, ZFDCS ",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"parentGroup": {
+						"description": "Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain",
+						"type": "string",
+						"enum": [
+							"ZFIDIV",
+							"ZGMDIV",
+							"ZGMARE",
+							"ZGMSOC",
+							"ZFDPE",
+							"ZGMCCL",
+							"ZFDCS"
+						]
+					},
+					"name": {
+						"description": "name of above group, by converting the ID into the enumerated list",
+						"type": "string",
+						"enum": [
+							"FinanceDivision",
+							"Division",
+							"Area",
+							"StoreClass",
+							"ShapeOfChain",
+							"PromotionEnds",
+							"FoodsShapeOfChain",
+							"NotDefined"
+						]
+					},
+					"groups": {
+						"description": "List of groups attached to the store group. Normally the location will have one, but could be more",
+						"type": "array",
+						"minItems": 1,
+						"items": {
+							"type": "object",
+							"properties": {
+								"group": {
+									"description": "Defines the group node ID. Mapped from I0006/E1OCLFM/E1KSSKM/CLASS",
+									"type": "string",
+									"maxLength": 18
+								},
+								"name": {
+									"description": "I0006/E1KLAHM/E1SWORM/KSCHL ,Where I0006/E1KLAHM/E1SWORM/SPRAS_ISO = \"EN\" and I0006/E1KLAHM/E1SWORM/KLPOS> = \"01\"",
+									"type": "string"
+								}
+							},
+							"required": [
+								"group",
+								"name"
+							]
+						}
+					}
+				},
+				"required": [
+					"parentGroup",
+					"name",
+					"groups"
+				]
+			}
+		}
+	},
+	"required": [
+		"ID"
+	]
+}

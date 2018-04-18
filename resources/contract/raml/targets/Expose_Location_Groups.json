@@ -3,57 +3,65 @@
 	"description": "Location Groups",
 	"type": "object",
 	"properties": {
-		"locationGroups": {
-			"description": "only for groups that belong to the defined parent groups",
-			"type": "object",
-			"properties": {
-				"groupID": {
-					"description": "Defines the group node ID. Mapped from I0006/E1OCLFM-E1KSSKM-CLASS",
-					"type": "string",
-					"maxLength": 18
-				},
-				"locations": {
-					"description": "List of locations attached to the store group. From SAP each location / group link is published individually",
-					"type": "array",
-					"items": {
-						"type": "object",
-						"properties": {
-							"ID": {
-								"description": "GLN of the asscociated loactions. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM-OBJEK",
-								"type": "string",
-								"minLength": 13,
-								"maxLength": 13
-							}
-						},
-						"required": [
-							"ID"
-						]
+		"locations": {
+			"description": "List of locations attached to the store group. From SAP each location / group link is published individually. Use MSGFN to verify in delete, insert or change: 0003 is delete, 0004 and 0005 is change, 0009 is new record",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"description": "GLN of the asscociated loactions. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK",
+						"type": "string",
+						"minLength": 13,
+						"maxLength": 13
+					},
+					"group": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"groupId": {
+									"description": "Defines the group node ID. Mapped from I0006/E1OCLFM/E1KSSKM/CLASS",
+									"type": "string",
+									"maxLength": 18
+								},
+								"parentGroupId": {
+									"description": "Defines the group node ID. Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR",
+									"type": "string",
+									"maxLength": 18
+								}
+							},
+							"required": [
+								"groupId",
+								"parentGroupId"
+							]
+						}
 					}
-				}
-			},
-			"required": [
-				"groupID"
-			]
+				},
+				"required": [
+					"id"
+				]
+			}
 		},
 		"groupRelationships": {
-			"description": "map only defined groups",
+			"description": "map only defined groups. MSGFN to verify in delete, insert or change: 0003 is delete, 0004 and 0005 is change, 0009 is new record",
 			"type": "object",
 			"properties": {
 				"parentGroup": {
-					"description": "Defines the link to any site groups. Map only following groups FFIDIV to type Finance Division, ZGDIV to Division, ZGARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGCCL to store class. ZFDCS to Foods Shape of Chain",
+					"description": "I0006/E1KLAHM/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain",
 					"type": "string",
 					"enum": [
-						"FFIDIV",
-						"ZGDIV",
-						"ZGARE",
+						"ZFIDIV",
+						"ZGMDIV",
+						"ZGMARE",
 						"ZGMSOC",
 						"ZFDPE",
-						"ZGCCL",
+						"ZGMCCL",
 						"ZFDCS"
 					]
 				},
 				"name": {
-					"description": "name of above group",
+					"description": "name of above group, by converting the ID into the enumerated list",
 					"type": "string",
 					"enum": [
 						"FinanceDivision",
@@ -67,23 +75,23 @@
 					]
 				},
 				"groups": {
-					"description": "List of loactions attached to the store group. From SAP each location / group link is published individually",
+					"description": "List of locations attached to the store group. From SAP each location / group link is published individually",
 					"type": "array",
 					"items": {
 						"type": "object",
 						"properties": {
-							"ID": {
-								"description": "Group ID related to the parent group. I0006/E1KLAHM-CLASS",
+							"id": {
+								"description": "Group ID related to the parent group. I0006/E1KLAHM/CLASS",
 								"type": "string",
 								"maxLength": 18
 							},
 							"name": {
-								"description": "Where <E1KLAHM-E1SWORM-SPRAS_ISO> = \"EN\" and <E1KLAHM-E1SWORM-KLPOS> = \"01\"",
+								"description": "I0006/E1KLAHM/E1SWORM/KSCHL ,Where I0006/E1KLAHM/E1SWORM/SPRAS_ISO = \"EN\" and I0006/E1KLAHM/E1SWORM/KLPOS> = \"01\"",
 								"type": "string"
 							}
 						},
 						"required": [
-							"ID",
+							"id",
 							"name"
 						]
 					}
