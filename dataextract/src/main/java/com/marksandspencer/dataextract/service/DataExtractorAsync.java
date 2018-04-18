@@ -30,6 +30,10 @@ public class DataExtractorAsync<T> {
 
     private final DataExtractStatusHelper statusHelper;
 
+    private final int WAITING_TIME_5MIN = 300000;
+
+    private final int SLEEPING_TIME_5S = 5000;
+
     public DataExtractorAsync(
             final MongoRepository<T, ? extends Serializable> repository,
             final BlobManager blobManager,
@@ -55,10 +59,9 @@ public class DataExtractorAsync<T> {
 
             try {
                 logger.debug("Uploading JSON file to blob store");
-                // Max waiting time after the upload - 5 mins, checks the status for every 5s
-                blobManager.uploadFileAndWaitForCompletion(jsonExtract, 300000, 5000);
+                blobManager.uploadFileAndWaitForCompletion(jsonExtract, WAITING_TIME_5MIN, SLEEPING_TIME_5S);
             } catch (ExtractUploadConfirmationException exception) {
-                logger.error(exception.getMessage());
+                logger.error(exception.getMessage() , exception);
             }
 
             logger.debug("Setting extract status to " + COMPLETED);
