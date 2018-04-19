@@ -13,6 +13,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
+import java.util.List;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -40,7 +41,8 @@ import java.time.LocalDate;
         "facilities",
         "salesOrganisation",
         "distributionChannel",
-        "priceList"
+        "priceList" ,
+        "stockMaintainInd"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Location {
@@ -126,6 +128,9 @@ public class Location {
 
     @JsonProperty
     private LocationEnums.CHType cHType;
+
+    @JsonProperty
+    private List<StockMaintainIndicator> stockMaintainInd;
 
     public String getLocationId() {
         return locationId;
@@ -333,6 +338,14 @@ public class Location {
         this.cHType = cHType;
     }
 
+    public List<StockMaintainIndicator> getStockMaintainInd() {
+        return stockMaintainInd;
+    }
+
+    public void setStockMaintainInd(final List<StockMaintainIndicator> stockMaintainInd) {
+        this.stockMaintainInd = stockMaintainInd;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -368,6 +381,7 @@ public class Location {
                 .append(priceList, location.priceList)
                 .append(operatorId, location.operatorId)
                 .append(cHType, location.cHType)
+                .append(stockMaintainInd, location.stockMaintainInd)
                 .isEquals();
     }
 
@@ -399,6 +413,7 @@ public class Location {
                 .append(priceList)
                 .append(operatorId)
                 .append(cHType)
+                .append(stockMaintainInd)
                 .toHashCode();
     }
 
@@ -431,6 +446,7 @@ public class Location {
                 .append("priceList", priceList)
                 .append("operatorId", operatorId)
                 .append("cHType", cHType)
+                .append("stockMaintainInd", stockMaintainInd)
                 .toString();
     }
 

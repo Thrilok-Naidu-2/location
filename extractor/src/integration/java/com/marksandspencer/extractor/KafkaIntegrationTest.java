@@ -63,6 +63,8 @@ public class KafkaIntegrationTest {
 
     private static final String LAST_UPDATED_SOURCE_UPDATED_RECORD = "2017-02-17T16:24:13Z";
 
+    private static final String FILE_NAME_LOCATION_WITH_CUSTOMER_AND_STOCK_IND = "sample-location-with-customer-and-stock-ind.xml";
+
     @Value("${kafka.topic}")
     private String topic;
 
@@ -170,6 +172,13 @@ public class KafkaIntegrationTest {
         assertNumberOfRepositoryUpdates(1);
         assertDefaultValuesOfLocationHeaderMissingData();
 
+    }
+
+    @Test
+    public void shouldAddLocationFromKafkaMessageWithCustomer() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_LOCATION_WITH_CUSTOMER_AND_STOCK_IND);
+
+        assertNumberOfRepositoryUpdates(1);
     }
 
     private void assertValuesOfLocationHeaderResponseDataForNewRecord() throws InterruptedException {
