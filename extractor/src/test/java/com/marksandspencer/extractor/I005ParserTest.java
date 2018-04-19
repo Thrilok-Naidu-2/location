@@ -224,7 +224,7 @@ public class I005ParserTest {
     public void testParseWhenHeaderDataisMissing() {
         final List<Location> locationList = parser.parse(I0005MessageFactory.buildMockedSiteCdfWithoutHeaderValues());
         final Location location = locationList.get(0);
-        assertThat(location.getMessageId(), is(I0005MessageFactory.NOT_DEFINED_MESSAGE_ID));
+        assertThat(location.getMessageId(), is(I0005MessageFactory.NOT_DEFINED_VALUE));
         assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.NOT_DEFINED_LAST_UPDATED_SOURCE).toString()));
 
     }
@@ -329,7 +329,7 @@ public class I005ParserTest {
         siteMessage.getPayload().getSite().add(site);
 
         final List<Location> locationList = parser.parse(siteMessage);
-        assertThat(locationList.get(1).getStockMaintainInd().get(0).getNodeId(), is(I0005MessageFactory.NOT_DEFINED_MESSAGE_ID));
+        assertThat(locationList.get(1).getStockMaintainInd().get(0).getNodeId(), is(I0005MessageFactory.NOT_DEFINED_VALUE));
         assertFalse(locationList.get(1).getStockMaintainInd().get(0).isIndicator());
     }
 
@@ -346,7 +346,7 @@ public class I005ParserTest {
         siteMessage.getPayload().getSite().add(site);
 
         final List<Location> locationList = parser.parse(siteMessage);
-        assertThat(locationList.get(1).getStockMaintainInd().get(0).getNodeId(), is(I0005MessageFactory.NOT_DEFINED_MESSAGE_ID));
+        assertThat(locationList.get(1).getStockMaintainInd().get(0).getNodeId(), is(I0005MessageFactory.NOT_DEFINED_VALUE));
         assertFalse(locationList.get(1).getStockMaintainInd().get(0).isIndicator());
     }
 
