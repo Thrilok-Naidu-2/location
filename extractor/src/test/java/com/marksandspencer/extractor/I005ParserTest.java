@@ -9,7 +9,6 @@ import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.helper.location.DateParserUtils;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.hamcrest.collection.IsEmptyCollection;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -24,6 +23,7 @@ import java.util.NoSuchElementException;
 import static com.marksandspencer.extractor.utils.I0005MessageFactory.buildMockedSiteCdfFacilityTest;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
@@ -317,27 +317,37 @@ public class I005ParserTest {
     }
 
     @Test
-    public void testStockMaintainIndIsNotIsNotSaved() {
+    public void testStockMaintainIndShouldReturnNotDefinedAndFalseWhenNullIsGiven() {
         final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
         final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
         final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
-        final SiteCdf.Site.Customer customer1 = new SiteCdf.Site.Customer();
-        customer1.setStockMaintainDeptCode(null);
-        customer1.setStockMaintainInd("Y");
-        customers.add(customer1);
-        final SiteCdf.Site.Customer customer2 = new SiteCdf.Site.Customer();
-        customer2.setStockMaintainDeptCode("F5-F01");
-        customer2.setStockMaintainInd(null);
-        customers.add(customer2);
-        final SiteCdf.Site.Customer customer3 = new SiteCdf.Site.Customer();
-        customer3.setStockMaintainDeptCode(null);
-        customer3.setStockMaintainInd(null);
-        customers.add(customer3);
+        final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
+        customer.setStockMaintainDeptCode(null);
+        customer.setStockMaintainInd(null);
+        customers.add(customer);
         site.setCustomers(customers);
         siteMessage.getPayload().getSite().add(site);
 
         final List<Location> locationList = parser.parse(siteMessage);
-        assertThat(locationList.get(0).getStockMaintainInd(), IsEmptyCollection.empty());
+        assertThat(locationList.get(1).getStockMaintainInd().get(0).getNodeId(), is(I0005MessageFactory.NOT_DEFINED_MESSAGE_ID));
+        assertFalse(locationList.get(1).getStockMaintainInd().get(0).isIndicator());
+    }
+
+    @Test
+    public void testStockMaintainIndShouldReturnNotDefinedAndFalseWhenEmptyIsGiven() {
+        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+        final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
+        final List<SiteCdf.Site.Customer> customers = new ArrayList<>();
+        final SiteCdf.Site.Customer customer = new SiteCdf.Site.Customer();
+        customer.setStockMaintainDeptCode("");
+        customer.setStockMaintainInd("");
+        customers.add(customer);
+        site.setCustomers(customers);
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertThat(locationList.get(1).getStockMaintainInd().get(0).getNodeId(), is(I0005MessageFactory.NOT_DEFINED_MESSAGE_ID));
+        assertFalse(locationList.get(1).getStockMaintainInd().get(0).isIndicator());
     }
 
 }

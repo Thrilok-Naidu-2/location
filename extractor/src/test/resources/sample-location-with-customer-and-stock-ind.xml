@@ -51,25 +51,6 @@
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
-                <PartnerFuncCode>RE</PartnerFuncCode>
-                <CustNo>0000000437</CustNo>
-                <ChangeStartDate>20140423</ChangeStartDate>
-                <DeliveryMethod>B</DeliveryMethod>
-                <PriceListType></PriceListType>
-                <SupplyingSite>5212</SupplyingSite>
-                <LifeCaptureInd></LifeCaptureInd>
-                <DeptNo>ZSIT</DeptNo>
-                <Role>Z2</Role>
-                <LastName>012</LastName>
-                <ValidFromDate>20090620</ValidFromDate>
-                <ValidToDate>99991231</ValidToDate>
-                <SupplySiteDeptCode></SupplySiteDeptCode>
-                <StockMaintainDeptCode>F5-F02</StockMaintainDeptCode>
-                <StockMaintainInd>Y</StockMaintainInd>
-                <RDCCode></RDCCode>
-                <AccountGrp>Z007</AccountGrp>
-            </Customer>
-            <Customer>
                 <PartnerFuncCode>RG</PartnerFuncCode>
                 <CustNo>0000000437</CustNo>
                 <ChangeStartDate>20140423</ChangeStartDate>
@@ -82,8 +63,8 @@
                 <ValidFromDate>19881001</ValidFromDate>
                 <ValidToDate>99991231</ValidToDate>
                 <SupplySiteDeptCode></SupplySiteDeptCode>
-                <StockMaintainDeptCode>F5-F03</StockMaintainDeptCode>
-                <StockMaintainInd>Y</StockMaintainInd>
+                <StockMaintainDeptCode></StockMaintainDeptCode>
+                <StockMaintainInd></StockMaintainInd>
                 <RDCCode></RDCCode>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>

@@ -364,7 +364,7 @@ public class Location {
                 .append("priceList", priceList)
                 .append("operatorId", operatorId)
                 .append("cHType", cHType)
-				.append("stockmaintainind", stockMaintainInd)
+				.append("stockMaintainInd", stockMaintainInd)
                 .toString();
     }
 
