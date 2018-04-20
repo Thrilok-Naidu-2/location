@@ -18,6 +18,7 @@ import java.util.List;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
+import static org.mockito.Matchers.anyInt;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
@@ -48,8 +49,12 @@ public class DataExtractorAsyncTest {
     @Mock
     private List<TestData> testDataList;
 
+    private static final int WAITING_TIME_MS = 300000; //5 MIN
+
+    private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
+
     @Test
-    public void startDataExtract() throws IOException {
+    public void startDataExtract() throws IOException, InterruptedException {
         when(repository.findAll()).thenReturn(testDataList);
         when(extractUtility.createJsonFile(testDataList)).thenReturn(JSON_FILE_PATH);
 
@@ -57,12 +62,12 @@ public class DataExtractorAsyncTest {
 
         InOrder inOrder = inOrder(blobManager, statusHelper);
 
-        inOrder.verify(blobManager, times(1)).uploadFile(JSON_FILE_PATH);
+        inOrder.verify(blobManager, times(1)).uploadFileAndWaitForCompletion(JSON_FILE_PATH , WAITING_TIME_MS, SLEEPING_TIME_MS);
         inOrder.verify(statusHelper, times(1)).setExtractionStatus(COMPLETED);
     }
 
     @Test
-    public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingData() throws IOException {
+    public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingData() throws IOException, InterruptedException {
         when(repository.findAll()).thenThrow(new IllegalArgumentException("Test exception"));
 
         try {
@@ -72,7 +77,7 @@ public class DataExtractorAsyncTest {
             //nop
         }
 
-        verify(blobManager, never()).uploadFile(anyString());
+        verify(blobManager, never()).uploadFileAndWaitForCompletion(anyString() , anyInt() , anyInt());
         verify(statusHelper, times(1)).setExtractionStatus(FAILED);
     }
 

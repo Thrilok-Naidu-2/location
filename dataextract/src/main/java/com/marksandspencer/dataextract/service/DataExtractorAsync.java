@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
@@ -29,6 +30,10 @@ public class DataExtractorAsync<T> {
 
     private final DataExtractStatusHelper statusHelper;
 
+    private static final int WAITING_TIME_MS = 300000; //5 MIN
+
+    private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
+
     public DataExtractorAsync(
             final MongoRepository<T, ? extends Serializable> repository,
             final BlobManager blobManager,
@@ -52,8 +57,12 @@ public class DataExtractorAsync<T> {
             logger.debug("Creating JSON file for extract");
             final String jsonExtract = extractUtility.createJsonFile(entities);
 
-            logger.debug("Uploading JSON file to blob store");
-            blobManager.uploadFile(jsonExtract);
+            try {
+                logger.debug("Uploading JSON file to blob store");
+                blobManager.uploadFileAndWaitForCompletion(jsonExtract, WAITING_TIME_MS, SLEEPING_TIME_MS);
+            } catch (ExtractUploadConfirmationException exception) {
+                logger.error(exception.getMessage() , exception);
+            }
 
             logger.debug("Setting extract status to " + COMPLETED);
             statusHelper.setExtractionStatus(COMPLETED);
