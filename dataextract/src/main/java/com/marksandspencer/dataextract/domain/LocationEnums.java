@@ -232,4 +232,45 @@ public class LocationEnums {
             }
         }
     }
+
+    public enum FoodType {
+        TRADING_STORE("tradingStore"),
+        CHILLED_AND_AMBIENT_DC("chilledAndAmbientDC"),
+        NON_TRADING_STORE("nonTradingStore"),
+        FROZEN_DC("frozenDC"),
+        LONG_LIFE_DC("longLifeDC"),
+        EXPORT_DC("exportDC");
+
+        private final String value;
+
+        private static final Map<String, FoodType> CONSTANTS = new HashMap<>();
+
+        static {
+            Arrays.stream(values()).forEach(constant -> CONSTANTS.put(constant.value, constant));
+        }
+
+        FoodType(final String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        @JsonValue
+        public String value() {
+            return this.value;
+        }
+
+        public static FoodType fromValue(final String value) {
+            final FoodType constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+    }
+
 }
