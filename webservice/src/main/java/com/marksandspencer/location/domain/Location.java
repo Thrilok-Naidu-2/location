@@ -236,6 +236,7 @@ public class Location {
     public void setLongitude(final String longitude) {
         this.longitude = longitude;
     }
+
     public LocationEnums.FoodType getFoodType() {
         return foodType;
     }
