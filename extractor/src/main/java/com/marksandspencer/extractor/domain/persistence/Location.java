@@ -77,6 +77,8 @@ public class Location {
 
     private LocationEnums.CHType cHType;
 
+    private LocationEnums.FoodType foodType;
+
     private List<StockMaintainIndicator> stockMaintainInd;
 
     public String getLocationId() {
@@ -327,6 +329,15 @@ public class Location {
         this.cHType = cHType;
     }
 
+    public LocationEnums.FoodType getFoodType() {
+        return foodType;
+    }
+
+    public void setFoodType(LocationEnums.FoodType foodType) {
+        this.foodType = foodType;
+    }
+
+
     public List<StockMaintainIndicator> getStockMaintainInd() {
         return stockMaintainInd;
     }
@@ -364,6 +375,7 @@ public class Location {
                 .append("priceList", priceList)
                 .append("operatorId", operatorId)
                 .append("cHType", cHType)
+                .append("foodType", foodType)
 				.append("stockMaintainInd", stockMaintainInd)
                 .toString();
     }

@@ -350,4 +350,53 @@ public class I005ParserTest {
         assertFalse(locationList.get(1).getStockMaintainInd().get(0).isIndicator());
     }
 
+    @Test
+    public void testFoodTypeMapping() {
+        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+        siteMessage.getPayload().getSite().add(I0005MessageFactory.buildMockedSite());
+        checkFoodTypeMapping(siteMessage, "R", LocationEnums.FoodType.TRADING_STORE);
+        checkFoodTypeMapping(siteMessage, "B", LocationEnums.FoodType.CHILLED_AND_AMBIENT_DC);
+        checkFoodTypeMapping(siteMessage, "C", LocationEnums.FoodType.NON_TRADING_STORE);
+        checkFoodTypeMapping(siteMessage, "S", LocationEnums.FoodType.FROZEN_DC);
+        checkFoodTypeMapping(siteMessage, "T", LocationEnums.FoodType.LONG_LIFE_DC);
+        checkFoodTypeMapping(siteMessage, "I", LocationEnums.FoodType.EXPORT_DC);
+    }
+
+    private void checkFoodTypeMapping(final SiteCdf siteMessage, final String storeTypeCode, final LocationEnums.FoodType foodType) {
+        final List<SiteCdf.Site> siteList = new ArrayList<>();
+        siteList.add(I0005MessageFactory.buildMockedSite());
+        siteMessage.getPayload().setSite(siteList);
+        siteMessage.getPayload().getSite().get(0).setStoreTypeCode(storeTypeCode);
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertEquals(locationList.get(0).getFoodType(), foodType);
+    }
+
+    @Test
+    public void testFoodType() {
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
+        SiteCdf.Site site = new SiteCdf.Site();
+        site.setStoreTypeCode("C");
+        site.setIntlLocNo1("1234567");
+        site.setIntLocNo2("01234");
+        site.setIntLocNoInd("9");
+        siteCdf.getPayload().setSite(Collections.singletonList(site));
+        List<Location> locationList = parser.parse(siteCdf);
+        assertEquals( 1 , locationList.size(), 0);
+        assertEquals("FoodType validation" , LocationEnums.FoodType.NON_TRADING_STORE, locationList.get(0).getFoodType());
+    }
+
+    @Test
+    public void testFoodTypeNullCheck() {
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
+        SiteCdf.Site site = new SiteCdf.Site();
+        site.setStoreTypeCode("A");
+        site.setIntlLocNo1("1234567");
+        site.setIntLocNo2("01234");
+        site.setIntLocNoInd("9");
+        siteCdf.getPayload().setSite(Collections.singletonList(site));
+        List<Location> locationList = parser.parse(siteCdf);
+        assertEquals( 1 , locationList.size(), 0);
+        assertEquals("FoodType validation" , null, locationList.get(0).getFoodType());
+    }
+
 }
