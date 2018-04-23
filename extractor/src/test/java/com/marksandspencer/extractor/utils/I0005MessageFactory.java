@@ -15,7 +15,7 @@ public class I0005MessageFactory {
 
     public static final String MESSAGE_ID = "58A21E99F2840C30E10080000A9020E8";
 
-    public static final String NOT_DEFINED_MESSAGE_ID = "NotDefined";
+    public static final String NOT_DEFINED_VALUE = "NotDefined";
 
     public static final String NOT_DEFINED_LAST_UPDATED_SOURCE = "1970-01-01T00:00:00";
 

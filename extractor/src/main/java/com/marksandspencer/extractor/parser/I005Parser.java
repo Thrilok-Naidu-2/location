@@ -440,22 +440,17 @@ public class I005Parser {
 		if (! CollectionUtils.isEmpty(site.getCustomers())) {
 
 			stockMaintainIndicatorList =  site.getCustomers().stream()
-					.filter(customer -> null != customer.getStockMaintainDeptCode())
-					.filter(customer -> null != customer.getStockMaintainInd())
-					.map(I005Parser::setStockMaintainIndicator)
+					.map(this::setStockMaintainIndicator)
 					.collect(Collectors.toList());
 		}
 		return stockMaintainIndicatorList;
 	}
 
-	private static StockMaintainIndicator setStockMaintainIndicator(final SiteCdf.Site.Customer customer) {
+	private  StockMaintainIndicator setStockMaintainIndicator(final SiteCdf.Site.Customer customer) {
 		StockMaintainIndicator stockMaintainInd = new StockMaintainIndicator();
-		boolean result = customer.getStockMaintainInd().equalsIgnoreCase("Y") ? true : false;
-		stockMaintainInd.setIndicator(result);
-
-		stockMaintainInd.setNodeId(customer.getStockMaintainDeptCode());
+		stockMaintainInd.setNodeId((String) commonUtils.requiredFieldConversion(customer.getStockMaintainDeptCode(), "StockMaintainDeptCode"));
+		stockMaintainInd.setIndicator((customer.getStockMaintainInd() != null && customer.getStockMaintainInd().equalsIgnoreCase("Y")) ? true : false);
 		return stockMaintainInd;
 	}
-
 
 }
