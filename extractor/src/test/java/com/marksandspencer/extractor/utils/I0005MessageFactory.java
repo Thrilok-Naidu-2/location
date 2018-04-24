@@ -116,7 +116,7 @@ public class I0005MessageFactory {
         site.setIntLocNo2("01234");
         site.setIntLocNoInd("9");
         site.setSite("0437");
-        site.setStoreTypeCode("C");
+        site.setStoreTypeCode("null");
 
         final SiteCdf.Site.SiteTypePriority  siteTypePriority = new SiteCdf.Site.SiteTypePriority();
         siteTypePriority.setLocationTypeId("0001");
