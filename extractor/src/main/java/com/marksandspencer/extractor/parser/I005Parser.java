@@ -114,7 +114,9 @@ public class I005Parser {
 	}
 
 	private LocationEnums.FoodType retrievefoodType(final SiteCdf.Site site) {
-
+		if (site.getStoreTypeCode() == null) {
+			return null;
+		}
 		return SiteConstants.storeTypeCodeFoodTypeMap.get(site.getStoreTypeCode().trim());
 	}
 

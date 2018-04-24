@@ -360,8 +360,6 @@ public class I005ParserTest {
         checkFoodTypeMapping(siteMessage, "S", LocationEnums.FoodType.FROZEN_DC);
         checkFoodTypeMapping(siteMessage, "T", LocationEnums.FoodType.LONG_LIFE_DC);
         checkFoodTypeMapping(siteMessage, "I", LocationEnums.FoodType.EXPORT_DC);
-        List<Location> locationList = parser.parse(siteMessage);
-        assertEquals( 1 , locationList.size(), 0);
     }
 
     private void checkFoodTypeMapping(final SiteCdf siteMessage, final String storeTypeCode, final LocationEnums.FoodType foodType) {
@@ -371,6 +369,7 @@ public class I005ParserTest {
         siteMessage.getPayload().getSite().get(0).setStoreTypeCode(storeTypeCode);
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(locationList.get(0).getFoodType(), foodType);
+        assertEquals( 1 , locationList.size(), 0);
     }
 
     @Test
@@ -378,6 +377,7 @@ public class I005ParserTest {
         final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
         siteCdf.getPayload().setSite(siteCdf.getPayload().getSite());
         List<Location> locationList = parser.parse(siteCdf);
+        System.out.println(siteCdf.getPayload().getSite().get(0).getStoreTypeCode());
         assertEquals( 1 , locationList.size(), 0);
         assertEquals("FoodType validation" , null, locationList.get(0).getFoodType());
     }
