@@ -42,6 +42,7 @@
   "priceList" : "05",
   "operatorId" : "N0100007",
   "cHType": "InternationalWholesaleAccount",
+  "foodType": "tradingStore",
   "stockMaintainInd": [
     {
       "nodeId": "F5-F01",

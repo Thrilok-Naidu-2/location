@@ -121,6 +121,7 @@
             <StoreReportSeqNo>LI4</StoreReportSeqNo>
             <CFTOInd>Y</CFTOInd>
             <LocationTypeName>Full Line</LocationTypeName>
+            <StoreTypeCode>R</StoreTypeCode>
             <VatRegionNo>GB232128892</VatRegionNo>
             <DivisionDesc>Premier Major  High St</DivisionDesc>
             <AreaDesc>Merseyside Cheshire  North Wa</AreaDesc>

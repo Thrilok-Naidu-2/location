@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.domain.kafka;
 
 import com.marksandspencer.extractor.domain.persistence.LocationEnums.CHType;
+import com.marksandspencer.extractor.domain.persistence.LocationEnums.FoodType;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -23,6 +24,8 @@ public class SiteConstants {
     public static final String PARTNERFUNCCODE = "ZO";
 
     public static final Map<String, CHType> locationTypeIdCHTypeMap;
+
+    public static final Map<String, FoodType> storeTypeCodeFoodTypeMap;
 
     static {
         final Map<String, String> blockingMap = new HashMap<String, String>();
@@ -63,5 +66,16 @@ public class SiteConstants {
         cHTypeMap.put("0020", CHType.INTERNATIONAL_HUB);
 
         locationTypeIdCHTypeMap = Collections.unmodifiableMap(cHTypeMap);
+
+        final Map<String, FoodType> foodTypeMap = new HashMap<>();
+        foodTypeMap.put("R", FoodType.TRADING_STORE);
+        foodTypeMap.put("B", FoodType.CHILLED_AND_AMBIENT_DC);
+        foodTypeMap.put("C", FoodType.NON_TRADING_STORE);
+        foodTypeMap.put("S", FoodType.FROZEN_DC);
+        foodTypeMap.put("T", FoodType.LONG_LIFE_DC);
+        foodTypeMap.put("I", FoodType.EXPORT_DC);
+
+        storeTypeCodeFoodTypeMap = Collections.unmodifiableMap(foodTypeMap);
+
     }
 }

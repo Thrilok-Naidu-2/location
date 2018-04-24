@@ -299,6 +299,18 @@
         "InternationalHub"
       ]
     },
+    "foodType": {
+      "description": "From I0005/site/StoreTypeCode - where R=tradingStore, C=nonTradingStore, B=chilledAndAmbientDC, S=frozenDC, T=longLifeDC, I=exportDC - else drop the field",
+      "type": "string",
+      "enum": [
+        "tradingStore",
+        "chilledAndAmbientDC",
+        "nonTradingStore",
+        "frozenDC",
+        "longLifeDC",
+        "exportDC"
+      ]
+    },
     "stockMaintainInd": {
       "description": "TACTICAL for foods - strategic should just be whether a store is stock maintained or not, and product hierarchy values should be in the product hierarchy",
       "type": "array",

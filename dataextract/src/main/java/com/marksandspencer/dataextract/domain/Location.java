@@ -130,6 +130,9 @@ public class Location {
     private LocationEnums.CHType cHType;
 
     @JsonProperty
+    private LocationEnums.FoodType foodType;
+
+    @JsonProperty
     private List<StockMaintainIndicator> stockMaintainInd;
 
     public String getLocationId() {
@@ -160,6 +163,14 @@ public class Location {
 
     public void setLocationClosingDate(final LocalDate locationClosingDate) {
         this.locationClosingDate = locationClosingDate;
+    }
+
+    public LocationEnums.FoodType getFoodType() {
+        return foodType;
+    }
+
+    public void setFoodType(LocationEnums.FoodType foodType) {
+        this.foodType = foodType;
     }
 
     public String getTimeZoneOffset() {
@@ -381,6 +392,7 @@ public class Location {
                 .append(priceList, location.priceList)
                 .append(operatorId, location.operatorId)
                 .append(cHType, location.cHType)
+                .append(foodType, location.foodType)
                 .append(stockMaintainInd, location.stockMaintainInd)
                 .isEquals();
     }
@@ -413,6 +425,7 @@ public class Location {
                 .append(priceList)
                 .append(operatorId)
                 .append(cHType)
+                .append(foodType)
                 .append(stockMaintainInd)
                 .toHashCode();
     }
@@ -446,6 +459,7 @@ public class Location {
                 .append("priceList", priceList)
                 .append("operatorId", operatorId)
                 .append("cHType", cHType)
+                .append("foodType", foodType)
                 .append("stockMaintainInd", stockMaintainInd)
                 .toString();
     }
