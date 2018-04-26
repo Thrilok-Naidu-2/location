@@ -74,10 +74,10 @@ public class LocationControllerTest {
 	}
 
 	@Test
-	public void shouldGetBadRequestForPageSizeExceedingMaxLimit() {
+	public void shouldGetBadRequestForPageSizeExceedingMaxLimitGetAllLocations() {
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
-				.queryParam("size", "101")
+				.queryParam("size", "2000")
 				.when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_BAD_REQUEST);
 	}
 
@@ -181,7 +181,7 @@ public class LocationControllerTest {
 	public void shouldGetBadRequestForPageSizeExceedingMaxLimitForSearchLocations() {
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
-				.standaloneSetup(mockMvcBuilder).queryParam("size", "101")
+				.standaloneSetup(mockMvcBuilder).queryParam("size", "2000")
 				.when().get(LOCATION_PATH + "search?locationId=" + mockedLocationId + "&locationName=")
 				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
 

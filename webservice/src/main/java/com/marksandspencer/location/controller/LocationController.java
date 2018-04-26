@@ -44,7 +44,7 @@ public class LocationController {
 	private final String sapSchemaUrl = "/contract/raml/requests/details-locations-sapSiteCodes.schema.json";
 
 	@Value("${paging.size.max}")
-	private Integer maximumPageSizeForLocation = 100;
+	private Integer maximumPageSizeForLocation = 1999;
 
     public LocationController(final LocationService locationService) {
         this.locationService = locationService;
