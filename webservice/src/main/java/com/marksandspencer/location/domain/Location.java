@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.location.domain.wrappers.StockMaintainIndicator;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -14,6 +15,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
+import java.util.List;
 
 
 /**
@@ -47,7 +49,8 @@ import java.time.LocalDate;
         "distributionChannel",
         "priceList",
         "operatorId",
-        "cHType"
+        "cHType",
+		"stockMaintainInd"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Location {
@@ -133,6 +136,12 @@ public class Location {
 
     @JsonProperty
     private LocationEnums.CHType cHType;
+
+    @JsonProperty
+    private LocationEnums.FoodType foodType;
+
+    @JsonProperty
+    private List<StockMaintainIndicator> stockMaintainInd;
 
     public String getLocationId() {
         return locationId;
@@ -226,6 +235,14 @@ public class Location {
 
     public void setLongitude(final String longitude) {
         this.longitude = longitude;
+    }
+
+    public LocationEnums.FoodType getFoodType() {
+        return foodType;
+    }
+
+    public void setFoodType(LocationEnums.FoodType foodType) {
+        this.foodType = foodType;
     }
 
     public String getLocationDescription() {
@@ -340,7 +357,15 @@ public class Location {
         this.cHType = cHType;
     }
 
-    @Override
+	public List<StockMaintainIndicator> getStockMaintainInd() {
+		return stockMaintainInd;
+	}
+
+	public void setStockMaintainInd(final List<StockMaintainIndicator> stockMaintainInd) {
+		this.stockMaintainInd = stockMaintainInd;
+	}
+
+	@Override
     public boolean equals(final Object o) {
         if (this == o) return true;
 
@@ -374,6 +399,8 @@ public class Location {
                 .append(priceList, location.priceList)
                 .append(operatorId, location.operatorId)
                 .append(cHType, location.cHType)
+                .append(foodType, location.foodType)
+				.append(stockMaintainInd, location.stockMaintainInd)
                 .isEquals();
     }
 
@@ -405,6 +432,8 @@ public class Location {
                 .append(priceList)
                 .append(operatorId)
                 .append(cHType)
+                .append(foodType)
+				.append(stockMaintainInd)
                 .toHashCode();
     }
 
@@ -437,6 +466,8 @@ public class Location {
                 .append("priceList", priceList)
                 .append("operatorId", operatorId)
                 .append("cHType", cHType)
+                .append("foodType", foodType)
+				.append("stockMaintainInd", stockMaintainInd)
                 .toString();
     }
 

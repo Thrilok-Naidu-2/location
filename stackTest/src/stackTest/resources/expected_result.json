@@ -41,5 +41,16 @@
   "distributionChannel" : "01",
   "priceList" : "05",
   "operatorId" : "N0100007",
-  "cHType": "InternationalWholesaleAccount"
+  "cHType": "InternationalWholesaleAccount",
+  "foodType": "tradingStore",
+  "stockMaintainInd": [
+    {
+      "nodeId": "F5-F01",
+      "indicator": true
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    }
+  ]
 }

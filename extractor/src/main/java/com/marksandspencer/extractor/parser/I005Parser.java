@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.Facilities;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
+import com.marksandspencer.extractor.domain.persistence.StockMaintainIndicator;
 import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
@@ -28,6 +29,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 import static java.util.stream.Collectors.toList;
 
@@ -98,6 +100,8 @@ public class I005Parser {
 			location.setPriceList(retrievePriceList(site));
 			location.setOperatorId(retrieveOperatorId(site));
 			location.setcHType(retrieveCHType(site.getSiteTypePriority()));
+			location.setStockMaintainInd(retrieveStockMaintainIndicator(site));
+			location.setFoodType(retrievefoodType(site));
 			return location;
 		} catch (Exception exception) {
 			logger.error("Could not parse site.", exception);
@@ -107,6 +111,13 @@ public class I005Parser {
 		} finally {
 			MDC.remove("locationId");
 		}
+	}
+
+	private LocationEnums.FoodType retrievefoodType(final SiteCdf.Site site) {
+		if (site.getStoreTypeCode() == null) {
+			return null;
+		}
+		return SiteConstants.storeTypeCodeFoodTypeMap.get(site.getStoreTypeCode().trim());
 	}
 
 	private LocationEnums.CHType retrieveCHType(final SiteCdf.Site.SiteTypePriority siteTypePriority) {
@@ -432,5 +443,22 @@ public class I005Parser {
 		return true;
 	}
 
+	private List<StockMaintainIndicator> retrieveStockMaintainIndicator(final SiteCdf.Site site) {
+		List<StockMaintainIndicator> stockMaintainIndicatorList = null;
+		if (! CollectionUtils.isEmpty(site.getCustomers())) {
+
+			stockMaintainIndicatorList =  site.getCustomers().stream()
+					.map(this::setStockMaintainIndicator)
+					.collect(Collectors.toList());
+		}
+		return stockMaintainIndicatorList;
+	}
+
+	private  StockMaintainIndicator setStockMaintainIndicator(final SiteCdf.Site.Customer customer) {
+		StockMaintainIndicator stockMaintainInd = new StockMaintainIndicator();
+		stockMaintainInd.setNodeId((String) commonUtils.requiredFieldConversion(customer.getStockMaintainDeptCode(), "StockMaintainDeptCode"));
+		stockMaintainInd.setIndicator((customer.getStockMaintainInd() != null && customer.getStockMaintainInd().equalsIgnoreCase("Y")) ? true : false);
+		return stockMaintainInd;
+	}
 
 }

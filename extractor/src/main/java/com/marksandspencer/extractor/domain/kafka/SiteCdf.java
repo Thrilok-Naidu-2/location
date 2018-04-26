@@ -66,6 +66,9 @@ public class SiteCdf {
         @XStreamAlias("IntLocNoInd")
         private String intLocNoInd;
 
+        @XStreamAlias("StoreTypeCode")
+        private String storeTypeCode;
+
         @XStreamAlias("SiteCat")
         protected String siteCat;
 
@@ -169,6 +172,12 @@ public class SiteCdf {
             @XStreamImplicit(itemFieldName = "Partner")
             private List<Partner> partners;
 
+            @XStreamAlias("StockMaintainDeptCode")
+            private String stockMaintainDeptCode;
+
+            @XStreamAlias("StockMaintainInd")
+            private String stockMaintainInd;
+
             public String getRole() {
                 return role;
             }
@@ -199,6 +208,22 @@ public class SiteCdf {
 
             public void setPartners(List<Partner> partners) {
                 this.partners = partners;
+            }
+
+            public String getStockMaintainDeptCode() {
+                return stockMaintainDeptCode;
+            }
+
+            public void setStockMaintainDeptCode(final String stockMaintainDeptCode) {
+                this.stockMaintainDeptCode = stockMaintainDeptCode;
+            }
+
+            public String getStockMaintainInd() {
+                return stockMaintainInd;
+            }
+
+            public void setStockMaintainInd(final String stockMaintainInd) {
+                this.stockMaintainInd = stockMaintainInd;
             }
 
             public static class Partner {
@@ -524,6 +549,14 @@ public class SiteCdf {
 
         public void setSiteLatitude(final String siteLatitude) {
             this.siteLatitude = siteLatitude;
+        }
+
+        public String getStoreTypeCode() {
+            return storeTypeCode;
+        }
+
+        public void setStoreTypeCode(String storeTypeCode) {
+            this.storeTypeCode = storeTypeCode;
         }
 
         public String getSiteLongitude() {

@@ -33,6 +33,7 @@
                 <LocationTypeDesc>International Wholesale Account</LocationTypeDesc>
                 <LocationPriorityId>0000</LocationPriorityId>
             </SiteTypePriority>
+            <StoreTypeCode>R</StoreTypeCode>
         </ns0:Site>
     </ns0:Payload>
 </ns0:MnSDocument>
