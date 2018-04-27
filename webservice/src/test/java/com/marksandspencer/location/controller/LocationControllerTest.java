@@ -74,7 +74,7 @@ public class LocationControllerTest {
 	}
 
 	@Test
-	public void shouldGetBadRequestForPageSizeExceedingMaxLimitGetAllLocations() {
+	public void shouldGetBadRequestForPageSizeExceedingMaxLimitForGetAllLocations() {
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
 				.queryParam("size", "2000")
