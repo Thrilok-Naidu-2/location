@@ -33,11 +33,7 @@ npm-debug.log
 /keystore.p12
 /infra/concourse/gpg-public.key
 /infra/concourse/gpg_private.key
-/gradle.properties
-/webservice/gradle.properties
-/extractor/gradle.properties
 build
-/dataextract/gradle.properties
 /dataextract/locations.csv
 /dataextract/out/*
 /extractor/out/*

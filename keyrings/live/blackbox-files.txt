@@ -1,7 +1,5 @@
-dataextract/gradle.properties
 dataextract/src/main/resources/application-credentials.yml
 extractor-times/src/main/resources/application-credentials.yml
-extractor/gradle.properties
 extractor/src/main/resources/application-credentials.yml
 infra/concourse/credentials.yml
 infra/concourse/gpg-public.key
@@ -16,5 +14,4 @@ infra/k8s/staging-kubeconfig.yaml
 infra/k8s/test-kubeconfig.yaml
 stackTest/src/stackTest/resources/application-credentials.yml
 stackTest/src/stackTest/resources/locationservice_keystore.jks
-webservice/gradle.properties
 webservice/src/main/resources/application-credentials.yml
