@@ -43,7 +43,7 @@
     "salesOrganisation" : "1000",
     "distributionChannel" : "01",
     "priceList" : "05",
-    "foodType": "tradingStore"
+    "foodType": "trading"
   },
   {
     "locationId": "5012068013125",
@@ -89,6 +89,6 @@
     "salesOrganisation" : "1000",
     "distributionChannel" : "01",
     "priceList" : "05",
-    "foodType": "tradingStore"
+    "foodType": "trading"
   }
 ]
