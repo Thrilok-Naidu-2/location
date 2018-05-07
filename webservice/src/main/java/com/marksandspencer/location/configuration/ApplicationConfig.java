@@ -51,6 +51,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
+	@Value("${spring.data.mongodb.locationGroupCollection}")
+	private String locationGroupCollection;
+
 	@Override
 	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
 		registry.addResourceHandler("/static/**").addResourceLocations("/static/").setCachePeriod(3600);
@@ -90,6 +93,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	public void setLocationTimesCollection(final String locationTimesCollection) {
 		this.locationTimesCollection = locationTimesCollection;
+	}
+
+	public String getLocationGroupCollection() {
+		return locationGroupCollection;
+	}
+
+	public void setLocationGroupCollection(String locationGroupCollection) {
+		this.locationGroupCollection = locationGroupCollection;
 	}
 
 	/**

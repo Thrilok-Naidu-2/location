@@ -1,12 +1,15 @@
 package com.marksandspencer.location;
 
-import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.configuration.LocationConfig;
+import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.domain.Location;
+import com.marksandspencer.location.domain.LocationGroup;
 import com.marksandspencer.location.domain.location.times.LocationTimes;
 import com.marksandspencer.location.factory.LocationFactory;
+import com.marksandspencer.location.repository.LocationGroupRepository;
 import com.marksandspencer.location.repository.LocationRepository;
 import com.marksandspencer.location.repository.LocationTimesRepository;
+import com.marksandspencer.location.testdata.LocationGroupFactory;
 import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -21,7 +24,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
@@ -38,7 +40,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles(profiles = "dev")
+//@ActiveProfiles(profiles = "dev")
 public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
@@ -50,6 +52,9 @@ public class DownstreamIntegrationTest {
 
 	@Autowired
 	private LocationRepository locationRepository;
+
+	@Autowired
+	private LocationGroupRepository locationGroupRepository;
 
 	@Autowired
 	private LocationConfig locationConfig;
@@ -72,6 +77,8 @@ public class DownstreamIntegrationTest {
 
 	private List<Location> newlyCreatedLocations;
 
+	private List<LocationGroup> newlyCreatedLocationGroups;
+
 	private Location testService = buildTestService();
 
 	private List<LocationTimes> newlyCreatedLocationTimes;
@@ -81,6 +88,8 @@ public class DownstreamIntegrationTest {
 	private String mockLocationId = "0000000000001";
 
 	private String mockLocationName = "Do";
+
+	private LocationGroup locationGroup = LocationGroupFactory.getLocationGroup();
 
 	private Location buildTestService() {
 		return LocationFactory.getLocation();
@@ -107,6 +116,10 @@ public class DownstreamIntegrationTest {
 
 		locationTimesRepository.save(testLocationTimes);
 		newlyCreatedLocationTimes.add(testLocationTimes);
+
+		newlyCreatedLocationGroups = new ArrayList<>();
+		locationGroupRepository.save(locationGroup);
+		newlyCreatedLocationGroups.add(locationGroup);
 	}
 
 	@After
@@ -117,6 +130,10 @@ public class DownstreamIntegrationTest {
 
 		if (newlyCreatedLocationTimes != null && newlyCreatedLocationTimes.size() > 0) {
 			locationTimesRepository.delete(newlyCreatedLocationTimes);
+		}
+
+		if (newlyCreatedLocationGroups != null && !newlyCreatedLocationGroups.isEmpty()) {
+			locationGroupRepository.delete(newlyCreatedLocationGroups);
 		}
 	}
 
@@ -187,6 +204,18 @@ public class DownstreamIntegrationTest {
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-times-200.schema.json"));
+	}
+
+	@Test
+	public void getLocationGroupById() {
+		final String locationGroupId = "0000000001874";
+		given()
+				.config(relaxedValidationConfig)
+				.when()
+				.get(path + V1 + "locationgroup/" + locationGroupId)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-group.example.json"));
 	}
 
 }
