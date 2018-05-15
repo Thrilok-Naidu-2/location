@@ -4,6 +4,8 @@ package com.marksandspencer.location.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.marksandspencer.location.domain.group.enums.ParentGroupID;
+import com.marksandspencer.location.domain.group.enums.ParentGroupName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -73,27 +75,27 @@ public class LocationGroup {
     public static class ParentGroup {
 
         @JsonProperty
-        private GroupEnums.ParentGroupID parentGroupId;
+        private ParentGroupID parentGroupId;
 
         @JsonProperty
-        private GroupEnums.ParentGroupName name;
+        private ParentGroupName name;
 
         @JsonProperty
         private List<Group> groups;
 
-        public GroupEnums.ParentGroupID getParentGroupId() {
+        public ParentGroupID getParentGroupId() {
             return parentGroupId;
         }
 
-        public void setParentGroupId(GroupEnums.ParentGroupID parentGroupId) {
+        public void setParentGroupId(ParentGroupID parentGroupId) {
             this.parentGroupId = parentGroupId;
         }
 
-        public GroupEnums.ParentGroupName getName() {
+        public ParentGroupName getName() {
             return name;
         }
 
-        public void setName(GroupEnums.ParentGroupName name) {
+        public void setName(ParentGroupName name) {
             this.name = name;
         }
 
@@ -103,6 +105,30 @@ public class LocationGroup {
 
         public void setGroups(List<Group> groups) {
             this.groups = groups;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final ParentGroup parentGroup = (ParentGroup) o;
+
+            return new EqualsBuilder()
+                    .append(parentGroupId, parentGroup.parentGroupId)
+                    .append(name, parentGroup.name)
+                    .append(groups, parentGroup.groups)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(parentGroupId)
+                    .append(name)
+                    .append(groups)
+                    .toHashCode();
         }
 
         @Override
@@ -137,6 +163,28 @@ public class LocationGroup {
 
         public void setName(String name) {
             this.name = name;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final Group group = (Group) o;
+
+            return new EqualsBuilder()
+                    .append(groupId, group.groupId)
+                    .append(name, group.name)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(groupId)
+                    .append(name)
+                    .toHashCode();
         }
 
         @Override

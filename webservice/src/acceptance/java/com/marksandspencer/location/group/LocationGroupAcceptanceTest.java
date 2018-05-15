@@ -1,4 +1,4 @@
-package com.marksandspencer.location;
+package com.marksandspencer.location.group;
 
 import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.service.LocationGroupService;
