@@ -272,3 +272,29 @@ traits: !include common/common-traits.yaml
           application/json:
             schema: !include responses/get-dataextract-ongoing-response.schema.json
             example: !include responses/get-dataextract-ongoing-response.example.json
+
+/group/dataextract:
+  displayName: Extract_all_location groups
+  description: Extracting all location groups
+  type: general-types
+  get:
+    displayName: GET_all_location_groups_extract
+    description: Getting the all location groups extract
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include responses/dataextract-location-group.schema.json
+            example: !include responses/dataextract-location-times.example.json
+      201:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
+      202:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-ongoing-response.schema.json
+            example: !include responses/get-dataextract-ongoing-response.example.json

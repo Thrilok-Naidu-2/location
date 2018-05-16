@@ -62,7 +62,8 @@
 							"required": [
 								"groupId",
 								"name"
-							]
+							],
+							"additionalProperties": false
 						}
 					}
 				},
@@ -70,11 +71,13 @@
 					"parentGroupId",
 					"name",
 					"groups"
-				]
+				],
+				"additionalProperties": false
 			}
 		}
 	},
 	"required": [
 		"ID"
-	]
+	],
+	"additionalProperties": false
 }
