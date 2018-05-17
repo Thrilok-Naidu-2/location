@@ -15,3 +15,4 @@
 - trigger build for prod
 - dev build
 - trigger for nexus
+- triggering to redeploy to stage
