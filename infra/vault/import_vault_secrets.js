@@ -105,7 +105,7 @@ function initConfig(){
   config = JSON.parse(data)
   credentialFilePaths = Object.keys(config.credentials)
   login();
-});
+ });
 }
 
 initConfig();
