@@ -1,0 +1,15 @@
+{
+  "ID": "0000000001874",
+  "parentGroups": [
+    {
+      "parentGroupId": "ZFIDIV",
+      "name": "FinanceDivision",
+      "groups": [
+        {
+          "groupId": "ZNYORK",
+          "name": "EN"
+        }
+      ]
+    }
+  ]
+}

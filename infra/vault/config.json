@@ -1,0 +1,11 @@
+{
+  "credentials" : {
+    "webservice/src/main/resources/application-credentials":"location-service-webservice-credentials",
+    "dataextract/src/main/resources/application-credentials":"location-service-dataextract-credentials",
+    "extractor/src/main/resources/application-credentials":"location-service-extractor-credentials",
+    "stackTest/src/stackTest/resources/application-credentials":"location-service-stackTest-credentials",
+    "extractor-times/src/main/resources/application-credentials":"location-service-extractor-times-credentials"
+  },
+  "keys" : {
+  }
+}

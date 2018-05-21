@@ -272,6 +272,27 @@ traits: !include common/common-traits.yaml
           application/json:
             schema: !include responses/get-dataextract-ongoing-response.schema.json
             example: !include responses/get-dataextract-ongoing-response.example.json
+/locationgroup/{locationId}:
+  description: Returns the location group information for the given location id.
+  type: general-types
+  displayName: Location group details
+  uriParameters:
+    locationId:
+      displayName: locationId
+      description: unique ID of the location
+      example: "0000000001874"
+      required: true
+  get:
+    displayName: Get Location group
+    description: This will return location groups for the given location id.
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include responses/location-Groups-from-location.schema.json
+            example: !include responses/get-location-group.example.json
 
 /group/dataextract:
   displayName: Extract_all_location groups
