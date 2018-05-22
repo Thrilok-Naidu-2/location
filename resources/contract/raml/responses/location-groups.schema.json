@@ -4,7 +4,7 @@
 	"type": "object",
 	"properties": {
 		"ID": {
-			"description": "GLN of the asscociated loactions. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK",
+			"description": "GLN of the associated locations. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK",
 			"type": "string",
 			"minLength": 13,
 			"maxLength": 13
