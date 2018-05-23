@@ -160,7 +160,8 @@ traits: !include common/common-traits.yaml
   description: returns detailed locations for the given locationIds
   type: general-types
   post:
-    description: This will return a detailed list for the SAPSitecode ids submitted
+   (deprecate): To be renamed /locations/v1/ids
+    description: This will return a detailed list for the locations ids submitted
     securedBy: basic
     is: [with-common-error-responses-json]
     body:
@@ -197,6 +198,7 @@ traits: !include common/common-traits.yaml
     returns detailed locations for the given sapSiteCodes
   type: general-types
   post:
+    (deprecate): To be renamed /details/sapSiteCodes
     description: This will return a detailed list of locations for each sapSitecode submitted
     securedBy: basic
     is: [with-common-error-responses-json]
