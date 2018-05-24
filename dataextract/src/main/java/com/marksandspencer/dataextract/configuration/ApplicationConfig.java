@@ -26,6 +26,9 @@ public class ApplicationConfig {
 	@Value("${spring.data.mongodb.locationTimesCollection}")
 	private String locationTimesCollection;
 
+	@Value("${spring.data.mongodb.locationGroupCollection}")
+	private String locationGroupCollection;
+
 	public String getCollectionName() {
 		return collectionName;
 	}
@@ -40,6 +43,14 @@ public class ApplicationConfig {
 
 	public void setLocationTimesCollection(final String locationTimesCollection) {
 		this.locationTimesCollection = locationTimesCollection;
+	}
+
+	public String getLocationGroupCollection() {
+		return locationGroupCollection;
+	}
+
+	public void setLocationGroupCollection(String locationGroupCollection) {
+		this.locationGroupCollection = locationGroupCollection;
 	}
 
 	@Bean

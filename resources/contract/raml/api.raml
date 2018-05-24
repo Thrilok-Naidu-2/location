@@ -14,14 +14,39 @@ baseUriParameters:
     type: string
     enum: [ "1" ]
 mediaType: application/json
+annotationTypes:
+  deprecate:
+  admin:
 securitySchemes:
   basic:
     description: |
       This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern](https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
 securedBy: [basic]
-schemas: 
+types: 
   common-error-response-json: !include common/common-error-response.schema.json
+  BasicLocation:
+      type: !include responses/get-location-200.schema.json
+      example: !include responses/get-location-200.example.json
+  LocationTimes:
+      type: !include responses/get-location-times-200.schema.json
+      example: !include responses/get-location-times-200.example.json
+  LocationGroup:
+      type: !include responses/get-location-group-200.schema.json
+      example: !include responses/get-location-group-200.example.json
+  LocationListing:
+      type: !include responses/get-locations-listings-200.schema.json
+      example: !include responses/get-locations-listings-200.example.json
+  DataExtract:
+      type: !include responses/dataextract-locations.schema.json
+      example: !include responses/dataextract-locations.example.json
+  DataExtract-times:
+      type: !include responses/dataextract-location-times.schema.json
+      example: !include responses/dataextract-location-times.example.json
+  DataExtractGroup:
+      type: !include responses/dataextract-location-group.schema.json
+      example: !include responses/dataextract-location-group.example.json
+
 documentation:
   - title: Home
     content: |
@@ -65,7 +90,7 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/get-locations-listings-paging-200.schema.json
+            type: !include responses/get-locations-listings-paging-200.schema.json
             example: !include responses/get-locations-listings-paging-200.example.json
 /search:
   description: search locations with either locationId and locationName and wild cards
@@ -73,7 +98,7 @@ traits: !include common/common-traits.yaml
   get:
     description: This will return a summarised paging list of all the locations and the hypermedia
     securedBy: basic
-    is: [with-common-error-responses-json]
+    is: [with-common-error-responses-json,with-paging]
     queryParameters:
       locationId:
         displayName: locationId
@@ -85,28 +110,15 @@ traits: !include common/common-traits.yaml
         description: Name of the location
         example: "Marble Arch"
         required: false
-      page:
-        displayName: Page number
-        description: Page to be retrieved
-        type: number
-        required: false
-        example: 0
-      size:
-        displayName: Page size
-        description: Page size of page to be retrieved
-        type: number
-        required: false
-        example: 7
     responses:
       200:
         body:
           application/json:
-            schema: !include responses/get-locations-listings-paging-200.schema.json
+            type: !include responses/get-locations-listings-paging-200.schema.json
             example: !include responses/get-locations-listings-paging-200.example.json
 /id/{locationId}:
   description: Interact with a specific location
   type: general-types
-  displayName: Location details
   uriParameters: 
     locationId: 
       displayName: locationId
@@ -122,12 +134,11 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/get-location-200.schema.json
+            type: !include responses/get-location-200.schema.json
             example: !include responses/get-location-200.example.json
 /id/{locationName}:
   description: TACTICAL Solution - should be decomemed and search used
   type: general-types
-  displayName: Location details
   uriParameters:
     locationId:
       displayName: locationName
@@ -143,25 +154,26 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/get-location-200.schema.json
+            type: !include responses/get-location-200.schema.json
             example: !include responses/get-location-200.example.json
 /details:
   description: returns detailed locations for the given locationIds
   type: general-types
   post:
-    description: This will return a detailed list for the SAPSitecode ids submitted
+    (deprecate): To be renamed /locations/v1/ids
+    description: This will return a detailed list for the locations ids submitted
     securedBy: basic
     is: [with-common-error-responses-json]
     body:
       application/json:
-        schema: !include requests/details-locations-locationIds.schema.json
+        type: !include requests/details-locations-locationIds.schema.json
         example: !include requests/details-locations-locationIds.example.json
     responses:
       200:
         description: Successfully returns a detailed list of the locations submitted
         body:
           application/json:
-            schema: !include responses/get-locations-200.schema.json
+            type: !include responses/get-locations-200.schema.json
             example: !include responses/get-locations-200.example.json
   get:
     description: This will return a detailed location
@@ -178,7 +190,7 @@ traits: !include common/common-traits.yaml
         description: Successfully returns a detailed list of the locations submitted
         body:
           application/json:
-            schema: !include responses/get-location-200.schema.json
+            type: !include responses/get-location-200.schema.json
             example: !include responses/get-location-200.example.json
 /details/sapSiteCode:
   description: |
@@ -186,24 +198,24 @@ traits: !include common/common-traits.yaml
     returns detailed locations for the given sapSiteCodes
   type: general-types
   post:
+    (deprecate): To be renamed /details/sapSiteCodes
     description: This will return a detailed list of locations for each sapSitecode submitted
     securedBy: basic
     is: [with-common-error-responses-json]
     body:
       application/json:
-        schema: !include requests/details-locations-sapSiteCodes.schema.json
+        type: !include requests/details-locations-sapSiteCodes.schema.json
         example: !include requests/details-locations-sapSiteCodes.example.json
     responses:
       200:
         description: Successfully returns a detailed list of the locations submitted
         body:
           application/json:
-            schema: !include responses/get-locations-200.schema.json
+            type: !include responses/get-locations-200.schema.json
             example: !include responses/get-locations-200.example.json
 /times/{locationId}:
   description: Returns the location time information for the given location id.
   type: general-types
-  displayName: Location time details
   uriParameters:
     locationId:
       displayName: locationId
@@ -219,10 +231,9 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/get-location-times-200.schema.json
+            type: !include responses/get-location-times-200.schema.json
             example: !include responses/get-location-times-200.example.json
 /dataextract:
-  displayName: Extract_all_locations
   description: Extracting all locations
   type: general-types
   get:
@@ -231,24 +242,18 @@ traits: !include common/common-traits.yaml
     securedBy: basic
     is: [with-common-error-responses-json]
     responses:
-      200:
-        body:
-          application/json:
-            schema: !include responses/dataextract-locations.schema.json
-            example: !include responses/dataextract-locations.example.json
       201:
         body:
           application/json:
-            schema: !include responses/get-dataextract-completed-response.schema.json
+            type: !include responses/get-dataextract-completed-response.schema.json
             example: !include responses/get-dataextract-completed-response.example.json
       202:
         body:
           application/json:
-            schema: !include responses/get-dataextract-ongoing-response.schema.json
+            type: !include responses/get-dataextract-ongoing-response.schema.json
             example: !include responses/get-dataextract-ongoing-response.example.json
 
 /times/dataextract:
-  displayName: Extract_all_location_times
   description: Extracting all location times
   type: general-types
   get:
@@ -257,25 +262,19 @@ traits: !include common/common-traits.yaml
     securedBy: basic
     is: [with-common-error-responses-json]
     responses:
-      200:
-        body:
-          application/json:
-            schema: !include responses/dataextract-location-times.schema.json
-            example: !include responses/dataextract-location-times.example.json
       201:
         body:
           application/json:
-            schema: !include responses/get-dataextract-completed-response.schema.json
+            type: !include responses/get-dataextract-completed-response.schema.json
             example: !include responses/get-dataextract-completed-response.example.json
       202:
         body:
           application/json:
-            schema: !include responses/get-dataextract-ongoing-response.schema.json
+            type: !include responses/get-dataextract-ongoing-response.schema.json
             example: !include responses/get-dataextract-ongoing-response.example.json
 /locationgroup/{locationId}:
   description: Returns the location group information for the given location id.
   type: general-types
-  displayName: Location group details
   uriParameters:
     locationId:
       displayName: locationId
@@ -291,5 +290,25 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/location-Groups-from-location.schema.json
-            example: !include responses/get-location-group.example.json
+            type: !include responses/location-groups.schema.json
+            example: !include responses/get-location-group-200.example.json
+
+/group/dataextract:
+  description: Extracting all location groups
+  type: general-types
+  get:
+    displayName: GET_all_location_groups_extract
+    description: Getting the all location groups extract
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      201:
+        body:
+          application/json:
+            type: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
+      202:
+        body:
+          application/json:
+            type: !include responses/get-dataextract-ongoing-response.schema.json
+            example: !include responses/get-dataextract-ongoing-response.example.json
