@@ -215,7 +215,7 @@ public class DownstreamIntegrationTest {
 				.get(path + V1 + "locationgroup/" + locationGroupId)
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-group.example.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-group-200.example.json"));
 	}
 
 }
