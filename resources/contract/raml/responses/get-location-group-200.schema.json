@@ -2,11 +2,7 @@
   "$schema": "http://json-schema.org/draft-04/schema#",
   "type": "object",
   "properties": {
-    "locations": {
-      "type": "array",
-      "items": {
-        "$ref": "location-groups.schema.json"
-      }
-    }
+        "$ref": "location-groups.schema.json#/properties"
+
   }
 }
