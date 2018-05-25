@@ -65,7 +65,7 @@ public class AcceptanceTest {
 
 	private final String locationsIds = "ids";
 
-    private final String sapSiteCodes = "/sapSiteCodes";
+	private final String sapSiteCodes = "/sapSiteCodes";
 
 	@MockBean(name = "locationService")
 	private LocationService mockLocationService;

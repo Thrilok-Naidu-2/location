@@ -138,7 +138,7 @@ public class LocationControllerTest {
 				.when().post(LOCATION_PATH
 				+ urlGetByIds)
 				.then().statusCode(200)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_LOCATIONS_200_SCHEMA_JSON));;
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_LOCATIONS_200_SCHEMA_JSON));
 
 		verify(locationService, times(1)).getLocationById(anyList());
 	}
@@ -153,7 +153,7 @@ public class LocationControllerTest {
                 .when().post(LOCATION_PATH
                 + "ids")
                 .then().statusCode(200)
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_LOCATIONS_200_SCHEMA_JSON));;
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_LOCATIONS_200_SCHEMA_JSON));
 
         verify(locationService, times(1)).getLocationById(anyList());
     }
