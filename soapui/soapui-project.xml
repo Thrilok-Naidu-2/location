@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<con:soapui-project xmlns:con="http://eviware.com/soapui/config" activeEnvironment="Default" name="location-service" resourceRoot="" soapui-version="5.3.0" abortOnError="false" runType="SEQUENTIAL" id="9e402c52-8912-4127-ab08-66d7bfafe2fb">
+<con:soapui-project activeEnvironment="Default" name="location-service" resourceRoot="" soapui-version="5.3.0" abortOnError="false" runType="SEQUENTIAL" id="9e402c52-8912-4127-ab08-66d7bfafe2fb" xmlns:con="http://eviware.com/soapui/config">
 	<con:settings>
-		<con:setting id="com.eviware.soapui.impl.wsdl.actions.iface.tools.soapui.TestRunnerAction@values-local">
-			<![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config">
+		<con:setting id="com.eviware.soapui.impl.wsdl.actions.iface.tools.soapui.TestRunnerAction@values-local"><![CDATA[
+			<xml-fragment xmlns:con="http://eviware.com/soapui/config">
         <con:entry key="Environment" value="Default"/>
         <con:entry key="Global Properties" value=""/>
         <con:entry key="TestSuite" value="location-service-TestSuite"/>
@@ -33,10 +33,10 @@
         <con:entry key="Save After" value="false"/>
         <con:entry key="Add Settings" value="false"/>
         <con:entry key="Endpoint" value=""/>
-    </xml-fragment>]]>
-		</con:setting>
+    </xml-fragment>
+		]]></con:setting>
 	</con:settings>
-	<con:interface xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="con:RestService" wadlVersion="http://wadl.dev.java.net/2009/02" name="location-service- http" type="rest" id="a499d2f3-0487-4135-94a0-5f72ace4e90f">
+	<con:interface xsi:type="con:RestService" wadlVersion="http://wadl.dev.java.net/2009/02" name="location-service- http" type="rest" id="a499d2f3-0487-4135-94a0-5f72ace4e90f" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 		<con:settings/>
 		<con:definitionCache type="TEXT" rootPart=""/>
 		<con:endpoints>
@@ -150,7 +150,7 @@
 				</con:representation>
 				<con:request name="GET" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -271,7 +271,7 @@
 				</con:representation>
 				<con:request name="GET" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -396,7 +396,7 @@
 				</con:representation>
 				<con:request name="GET" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -532,7 +532,7 @@
 				</con:representation>
 				<con:request name="POST" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/json" postQueryString="false">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -656,7 +656,7 @@
 				</con:representation>
 				<con:request name="GET" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -671,7 +671,7 @@
 					<con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
 					<con:jmsPropertyConfig/>
 					<con:parameters>
-						<entry xmlns="http://eviware.com/soapui/config" key="locationId" value="5012068052971"/>
+						<entry key="locationId" value="5012068052971" xmlns="http://eviware.com/soapui/config"/>
 					</con:parameters>
 					<con:parameterOrder>
 						<con:entry>locationId</con:entry>
@@ -797,7 +797,7 @@
 				</con:representation>
 				<con:request name="POST" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/json" postQueryString="false">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -919,7 +919,7 @@
 				</con:representation>
 				<con:request name="GET" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -940,7 +940,283 @@
 				</con:request>
 			</con:method>
 		</con:resource>
-	</con:interface>
+	<con:resource name="/api/locations/v1/ids" path="/api/locations/v1/ids" id="982190e2-636a-49b9-b58f-77eaa2ac3400">
+			<con:settings/>
+			<con:parameters/>
+			
+			<con:method name="POST" method="POST" id="32342076-9f0e-4cf9-a895-6e5b7c82ac00">
+				<con:settings/>
+				<con:parameters>
+					<con:parameter>
+						<con:name>locationId</con:name>
+						<con:value>12345678</con:value>
+						<con:style>PLAIN</con:style>
+						<con:default>12345678</con:default>
+					</con:parameter>
+				</con:parameters>
+				<con:representation type="FAULT">
+					<con:mediaType>text/plain</con:mediaType>
+					<con:status>401 404</con:status>
+					<con:params/>
+					<con:element xmlns:ns="http://localhost/common/api/audit/1">ns:Fault</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType>text/plain</con:mediaType>
+					<con:status>200</con:status>
+					<con:params/>
+					<con:element xmlns:ent="http://localhost/common/api/audit/1/entries">ent:Response</con:element>
+				</con:representation>
+				<con:representation type="REQUEST">
+					<con:mediaType>text/plain</con:mediaType>
+					<con:params/>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType>application/json;charset=UTF-8</con:mediaType>
+					<con:status>200</con:status>
+					<con:params/>
+					<con:element xmlns:ent="http://localhost/common/api/audit/1/entries">ent:Response</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="FAULT">
+					<con:mediaType>application/json;charset=UTF-8</con:mediaType>
+					<con:status>404 400 500</con:status>
+					<con:params/>
+					<con:element xmlns:lis="http://location-service.k8s.mnsdigital.io/:8080/locations/listing">lis:Fault</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType>application/xml</con:mediaType>
+					<con:status>200</con:status>
+					<con:params/>
+					<con:element>location</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="REQUEST">
+					<con:mediaType>application/json</con:mediaType>
+					<con:params/>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType>text/html</con:mediaType>
+					<con:status>301</con:status>
+					<con:params/>
+					<con:element>html</con:element>
+				</con:representation>
+				<con:representation type="FAULT">
+					<con:mediaType>text/plain; charset=utf-8</con:mediaType>
+					<con:status>404</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:request name="POST" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/json" postQueryString="false">
+					<con:settings>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+					</con:settings>
+					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+					<con:request/>
+					<con:originalUri>http://location-service.k8s.mnsdigital.io/:8080/locations/listing</con:originalUri>
+					<con:credentials>
+						<con:username>${#Project#ENDPOINT_USERNAME}</con:username>
+						<con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
+						<con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+						<con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+						<con:authType>Global HTTP Settings</con:authType>
+					</con:credentials>
+					<con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+					<con:jmsPropertyConfig/>
+					<con:parameters/>
+					<con:parameterOrder>
+						<con:entry>locationId</con:entry>
+					</con:parameterOrder>
+				</con:request>
+			</con:method>
+		</con:resource><con:resource name="/api/locations/v1/details/sapSiteCodes" path="/api/locations/v1/details/sapSiteCodes" id="982190e2-636a-49b9-b58f-77eaa2ac3400">
+			<con:settings/>
+			<con:parameters/>
+			<con:method name="POST" method="POST" id="32342076-9f0e-4cf9-a895-6e5b7c82ac00">
+				<con:settings/>
+				<con:parameters/>
+				<con:representation type="FAULT">
+					<con:mediaType>text/plain</con:mediaType>
+					<con:status>401 404</con:status>
+					<con:params/>
+					<con:element xmlns:ns="http://localhost/common/api/audit/1">ns:Fault</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType>text/plain</con:mediaType>
+					<con:status>200</con:status>
+					<con:params/>
+					<con:element xmlns:ent="http://localhost/common/api/audit/1/entries">ent:Response</con:element>
+				</con:representation>
+				<con:representation type="REQUEST">
+					<con:mediaType>text/plain</con:mediaType>
+					<con:params/>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType>application/json;charset=UTF-8</con:mediaType>
+					<con:status>200</con:status>
+					<con:params/>
+					<con:element xmlns:ent="http://localhost/common/api/audit/1/entries">ent:Response</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="FAULT">
+					<con:mediaType>application/json;charset=UTF-8</con:mediaType>
+					<con:status>404 500</con:status>
+					<con:params/>
+					<con:element xmlns:lis="http://location-service.k8s.mnsdigital.io/:8080/locations/listing">lis:Fault</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType>application/xml</con:mediaType>
+					<con:status>200</con:status>
+					<con:params/>
+					<con:element>location</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType xsi:nil="true"/>
+					<con:status>0</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:representation type="FAULT">
+					<con:mediaType>application/xml</con:mediaType>
+					<con:status>405</con:status>
+					<con:params/>
+					<con:element>message</con:element>
+				</con:representation>
+				<con:representation type="REQUEST">
+					<con:mediaType>application/json</con:mediaType>
+					<con:params/>
+				</con:representation>
+				<con:representation type="RESPONSE">
+					<con:mediaType>text/html</con:mediaType>
+					<con:status>301</con:status>
+					<con:params/>
+					<con:element>html</con:element>
+				</con:representation>
+				<con:representation type="FAULT">
+					<con:mediaType>text/plain; charset=utf-8</con:mediaType>
+					<con:status>404</con:status>
+					<con:params/>
+					<con:element>data</con:element>
+				</con:representation>
+				<con:request name="POST" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/json" postQueryString="false">
+					<con:settings>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+					</con:settings>
+					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+					<con:request/>
+					<con:originalUri>http://location-service.k8s.mnsdigital.io/:8080/locations/listing</con:originalUri>
+					<con:credentials>
+						<con:username>${#Project#ENDPOINT_USERNAME}</con:username>
+						<con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
+						<con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+						<con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+						<con:authType>Global HTTP Settings</con:authType>
+					</con:credentials>
+					<con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+					<con:jmsPropertyConfig/>
+					<con:parameters/>
+					<con:parameterOrder/>
+				</con:request>
+			</con:method>
+		</con:resource></con:interface>
 	<con:testSuite id="33a289f1-9941-4448-b2d3-995878ec4804" name="location-service-TestSuite">
 		<con:description>TestSuite generated for REST Service [location-service- http]</con:description>
 		<con:settings/>
@@ -949,10 +1225,10 @@
 			<con:settings/>
 			<con:testStep type="restrequest" name="GET /api/locations/v1/listing" id="b6595e89-56e7-4561-8ddd-12196a3b4b39">
 				<con:settings/>
-				<con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="location-service- http" resourcePath="/api/locations/v1/listing" methodName="GET" xsi:type="con:RestRequestStep">
+				<con:config service="location-service- http" resourcePath="/api/locations/v1/listing" methodName="GET" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="GET /api/locations/v1/listing" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 						</con:settings>
 						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 						<con:request/>
@@ -977,7 +1253,7 @@
 			</con:testStep>
 			<con:testStep type="transfer" name="locationIdtransfer" id="0d0bbe24-7c81-441d-80e5-c1983d543f04">
 				<con:settings/>
-				<con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="con:PropertyTransfersStep">
+				<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false" disabled="true">
 						<con:name>locationId</con:name>
 						<con:sourceType>Response</con:sourceType>
@@ -994,10 +1270,10 @@
 			</con:testStep>
 			<con:testStep type="restrequest" name="GET /api/locations/v1/id" id="d036a9b3-6d4a-42f0-a1e3-4cf2d3f94a41">
 				<con:settings/>
-				<con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="location-service- http" resourcePath="/api/locations/v1/details" methodName="GET" xsi:type="con:RestRequestStep">
+				<con:config service="location-service- http" resourcePath="/api/locations/v1/details" methodName="GET" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="GET /api/locations/v1/id" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 						</con:settings>
 						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 						<con:request/>
@@ -1025,10 +1301,10 @@
 			</con:testStep>
 			<con:testStep type="restrequest" name="GET /api/locations/v1/details" id="3879305d-8b83-4ad0-b4f4-79a4116ecc45">
 				<con:settings/>
-				<con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="location-service- http" resourcePath="/api/locations/v1/details" methodName="GET" xsi:type="con:RestRequestStep">
+				<con:config service="location-service- http" resourcePath="/api/locations/v1/details" methodName="GET" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="GET /api/locations/v1/details" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 						</con:settings>
 						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 						<con:request/>
@@ -1048,7 +1324,7 @@
 						<con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
 						<con:jmsPropertyConfig/>
 						<con:parameters>
-							<entry xmlns="http://eviware.com/soapui/config" key="sapSiteCode" value="1300"/>
+							<entry key="sapSiteCode" value="1300" xmlns="http://eviware.com/soapui/config"/>
 						</con:parameters>
 						<con:parameterOrder>
 							<con:entry>locationID</con:entry>
@@ -1058,13 +1334,13 @@
 			</con:testStep>
 			<con:testStep type="restrequest" name="POST /api/locations/v1/details" id="177c10ca-2606-4828-8987-7e3be82805ad">
 				<con:settings/>
-				<con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="location-service- http" resourcePath="/api/locations/v1/details" methodName="POST" xsi:type="con:RestRequestStep">
+				<con:config service="location-service- http" resourcePath="/api/locations/v1/details" methodName="POST" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="POST /api/locations/v1/details" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/x-www-form-urlencoded" postQueryString="false">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config"&gt;
-								&lt;con:entry key="Content-Type" value="application/json"/&gt;
-								&lt;con:entry key="Accept" value="application/json"/&gt;
-								&lt;/xml-fragment&gt;</con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">
+								&lt;con:entry key="Content-Type" value="application/json"/>
+								&lt;con:entry key="Accept" value="application/json"/>
+								&lt;/xml-fragment></con:setting>
 							<con:setting id="com.eviware.soapui.impl.support.AbstractHttpRequest@follow-redirects">true</con:setting>
 						</con:settings>
 						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
@@ -1099,10 +1375,10 @@
 			</con:testStep>
 			<con:testStep type="restrequest" name="GET /api/locations/v1/search" id="ea540d54-48a9-4fc7-9f3b-feb39eb4b643">
 				<con:settings/>
-				<con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="location-service- http" resourcePath="/api/locations/v1/search" methodName="GET" xsi:type="con:RestRequestStep">
+				<con:config service="location-service- http" resourcePath="/api/locations/v1/search" methodName="GET" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="GET /api/locations/v1/search" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 						</con:settings>
 						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 						<con:request/>
@@ -1122,7 +1398,7 @@
 						<con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
 						<con:jmsPropertyConfig/>
 						<con:parameters>
-							<entry xmlns="http://eviware.com/soapui/config" key="locationId" value="5012068052971"/>
+							<entry key="locationId" value="5012068052971" xmlns="http://eviware.com/soapui/config"/>
 						</con:parameters>
 						<con:parameterOrder>
 							<con:entry>locationId</con:entry>
@@ -1132,10 +1408,10 @@
 			</con:testStep>
 			<con:testStep type="restrequest" name="POST /api/locations/v1/details/sapSiteCode" id="b9d14897-240b-4a10-b78c-114284dc17e0">
 				<con:settings/>
-				<con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="location-service- http" resourcePath="/api/locations/v1/details/sapSiteCode" methodName="POST" xsi:type="con:RestRequestStep">
+				<con:config service="location-service- http" resourcePath="/api/locations/v1/details/sapSiteCode" methodName="POST" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="POST /api/locations/v1/details/sapSiteCode" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/json" postQueryString="false">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 							<con:setting id="com.eviware.soapui.impl.support.AbstractHttpRequest@follow-redirects">true</con:setting>
 						</con:settings>
 						<con:encoding/>
@@ -1165,10 +1441,10 @@
 			</con:testStep>
 			<con:testStep type="restrequest" name="GET /api/locations/v1/times" id="a3bccfce-938d-4cb3-a327-1d846ed39cb4">
 				<con:settings/>
-				<con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="location-service- http" resourcePath="/api/locations/v1/times/{locationID}" methodName="GET" xsi:type="con:RestRequestStep">
+				<con:config service="location-service- http" resourcePath="/api/locations/v1/times/{locationID}" methodName="GET" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="GET /api/locations/v1/times" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
 						</con:settings>
 						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 						<con:request/>
@@ -1194,11 +1470,83 @@
 					</con:restRequest>
 				</con:config>
 			</con:testStep>
-			<con:properties/>
+			<con:testStep type="restrequest" name="POST /api/locations/v1/ids" id="62c7e466-a1c7-42f0-b18d-ccf10a12b071">
+				<con:settings/>
+				<con:config service="location-service- http" resourcePath="/api/locations/v1/ids" methodName="POST" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+					<con:restRequest name="POST /api/locations/v1/ids" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/x-www-form-urlencoded" postQueryString="false">
+						<con:settings>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">
+  &lt;con:entry key="Accept" value="application/json"/>
+  &lt;con:entry key="Content-Type" value="application/json"/>
+&lt;/xml-fragment></con:setting>
+							<con:setting id="com.eviware.soapui.impl.support.AbstractHttpRequest@follow-redirects">true</con:setting>
+						</con:settings>
+						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+						<con:request>{
+							"locationId": [
+							"5012068052971"
+							]
+							}
+						</con:request>
+						<con:originalUri>http://location-service.k8s.mnsdigital.io/:8080/locations/listing</con:originalUri>
+						<con:assertion type="Valid HTTP Status Codes" id="754f9a88-d7d6-453f-9a87-a431870f0bbc" name="Valid HTTP Status Codes">
+							<con:configuration>
+								<codes>200
+								</codes>
+							</con:configuration>
+						</con:assertion>
+						<con:credentials>
+							<con:username>${#Project#ENDPOINT_USERNAME}</con:username>
+							<con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
+							<con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+							<con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+							<con:authType>Global HTTP Settings</con:authType>
+						</con:credentials>
+						<con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+						<con:jmsPropertyConfig/>
+						<con:parameters/>
+						<con:parameterOrder>
+							<con:entry>locationId</con:entry>
+						</con:parameterOrder>
+					</con:restRequest>
+				</con:config>
+			</con:testStep><con:testStep type="restrequest" name="POST /api/locations/v1/details/sapSiteCodes" id="7e58e95b-2ab8-4215-9ff0-bbe1d8bc7be4">
+				<con:settings/>
+				<con:config service="location-service- http" resourcePath="/api/locations/v1/details/sapSiteCodes" methodName="POST" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+					<con:restRequest name="POST /api/locations/v1/details/sapSiteCodes" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/json" postQueryString="false">
+						<con:settings>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+							<con:setting id="com.eviware.soapui.impl.support.AbstractHttpRequest@follow-redirects">true</con:setting>
+						</con:settings>
+						<con:encoding/>
+						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+						<con:request>{
+							"sapSiteCode": [1300]
+							}</con:request>
+						<con:originalUri>http://location-service.k8s.mnsdigital.io/:8080/locations/listing</con:originalUri>
+						<con:assertion type="Valid HTTP Status Codes" id="444386ab-5c8e-4365-94be-69f90e710dab" name="Valid HTTP Status Codes">
+							<con:configuration>
+								<codes>200</codes>
+							</con:configuration>
+						</con:assertion>
+						<con:credentials>
+							<con:username>${#Project#ENDPOINT_USERNAME}</con:username>
+							<con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
+							<con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+							<con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+							<con:authType>Global HTTP Settings</con:authType>
+						</con:credentials>
+						<con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+						<con:jmsPropertyConfig/>
+						<con:parameters/>
+						<con:parameterOrder/>
+					</con:restRequest>
+				</con:config>
+			</con:testStep><con:properties/>
 		</con:testCase>
 		<con:properties/>
 	</con:testSuite>
-	<con:endpointStrategy xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="con:DefaultEndpointStrategy">
+	<con:endpointStrategy xsi:type="con:DefaultEndpointStrategy" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 		<con:endpoint mode="OVERRIDE" username="" password="" domain="">${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 	</con:endpointStrategy>
 	<con:properties>
