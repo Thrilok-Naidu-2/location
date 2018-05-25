@@ -41,6 +41,10 @@ public class LocationControllerTest {
 
 	private static final int MAXIMUM_POST_ELEMENTS = 100;
 
+	public static final String CONTRACT_RAML_RESPONSES_GET_LOCATIONS_200_SCHEMA_JSON = "contract/raml/responses/get-locations-200.schema.json";
+
+	public static final String NEW_LINE = "\n}";
+
 	private final String mockedLocationId = "000000001234";
 
 	private final String locationName = "Donnington";
@@ -130,20 +134,35 @@ public class LocationControllerTest {
 
 		given().standaloneSetup(mockMvcBuilder).contentType(ContentType.JSON)
 				.body("{\"locationId\":[\"1\",\"2\"]"
-						+ "\n}")
+						+ NEW_LINE)
 				.when().post(LOCATION_PATH
 				+ urlGetByIds)
 				.then().statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-locations-200.schema.json"));;
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_LOCATIONS_200_SCHEMA_JSON));;
 
 		verify(locationService, times(1)).getLocationById(anyList());
 	}
+
+    @Test
+    public void shouldGetLocationsByLocationIdWithNewUri() {
+        when(locationService.getLocationById(anyList())).thenReturn(LocationFactory.getLocationsList());
+
+        given().standaloneSetup(mockMvcBuilder).contentType(ContentType.JSON)
+                .body("{\"locationId\":[\"1\",\"2\"]"
+                        + NEW_LINE )
+                .when().post(LOCATION_PATH
+                + "ids")
+                .then().statusCode(200)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_LOCATIONS_200_SCHEMA_JSON));;
+
+        verify(locationService, times(1)).getLocationById(anyList());
+    }
 
 	@Test
 	public void shouldGetNotAcceptableForGetLocationsByLocationIdForXmlResponse() {
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(mockMvcBuilder).contentType(ContentType.JSON)
 				.body("{\"locationId\":[\"1\",\"2\"]"
-						+ "\n}")
+						+ NEW_LINE)
 				.when().post(LOCATION_PATH
 				+ urlGetByIds)
 				.then().statusCode(HttpStatus.SC_NOT_ACCEPTABLE);
@@ -253,13 +272,26 @@ public class LocationControllerTest {
 		given().accept(MediaType.APPLICATION_JSON_VALUE).contentType(ContentType.JSON)
 				.standaloneSetup(MockMvcBuilders.standaloneSetup(new LocationController(locationService)))
 				.body("{\"sapSiteCode\":[\"1\",\"2\"]"
-						+ "\n}")
+						+ NEW_LINE)
 				.when().post(LOCATION_PATH + "details/sapSiteCode")
 				.then().statusCode(HttpStatus.SC_OK)
-				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-locations-200.schema.json"));
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_LOCATIONS_200_SCHEMA_JSON));
 	}
 
-	@Test
+    @Test
+    public void shouldFindLocationsWithSapSiteCodesWithNewUri() {
+        when(locationService.getLocationsBySapSiteCode(anyList())).thenReturn(LocationFactory.getLocationsList());
+
+        given().accept(MediaType.APPLICATION_JSON_VALUE).contentType(ContentType.JSON)
+                .standaloneSetup(MockMvcBuilders.standaloneSetup(new LocationController(locationService)))
+                .body("{\"sapSiteCode\":[\"1\",\"2\"]"
+                        + NEW_LINE )
+                .when().post(LOCATION_PATH + "details/sapSiteCodes")
+                .then().statusCode(HttpStatus.SC_OK)
+                .assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_LOCATIONS_200_SCHEMA_JSON));
+    }
+
+    @Test
 	public void shouldGiveBadRequestForPostingTooManySapSiteCodes() {
 		final String sapSiteCodes = CommonUtils.generateJsonList(getInvalidNumberOfPostElements());
 		given()

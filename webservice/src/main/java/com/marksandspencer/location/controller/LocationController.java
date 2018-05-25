@@ -115,7 +115,7 @@ public class LocationController {
 	 * @param locationIds the location ids.
 	 * @return {@link MessageResponse} containing locations detail for the given location.
 	 */
-	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json"},  produces = {"application/json"})
+	@RequestMapping(value = {"/v1/details", "v1/ids"}, method = RequestMethod.POST , consumes = {"application/json"},  produces = {"application/json"})
 	public ResponseEntity getLocations(@Valid @RequestBody final LocationIds locationIds) {
 		final MessageResponse msg = new MessageResponse();
 
@@ -159,7 +159,7 @@ public class LocationController {
 	 * @param sapSiteCodes the sapSiteCode ids.
 	 * @return {@link MessageResponse} containing locations detail for the given location.
 	 */
-	@RequestMapping(value = "/v1/details/sapSiteCode", method = RequestMethod.POST , consumes = {"application/json"},  produces = {"application/json"})
+	@RequestMapping(value = {"/v1/details/sapSiteCode", "/v1/details/sapSiteCodes"}, method = RequestMethod.POST , consumes = {"application/json"},  produces = {"application/json"})
 	public ResponseEntity getSapCodeLocations(@Valid @RequestBody final SapSiteCodes sapSiteCodes) {
 		final MessageResponse msg = new MessageResponse();
 
