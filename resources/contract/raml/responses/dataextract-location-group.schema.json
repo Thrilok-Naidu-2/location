@@ -2,6 +2,6 @@
   "$schema": "http://json-schema.org/draft-06/schema#",
   "type": "array",
       "items": {
-        "$ref": "../responses/location-Groups-from-location.schema.json#/properties"
+        "$ref": "../responses/location-groups.schema.json#/properties"
       }
 }

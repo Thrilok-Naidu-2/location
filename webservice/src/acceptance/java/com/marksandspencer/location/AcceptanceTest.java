@@ -63,6 +63,10 @@ public class AcceptanceTest {
 
 	private final String mockLocationName = "Marble";
 
+	private final String locationsIds = "ids";
+
+	private final String sapSiteCodes = "/sapSiteCodes";
+
 	@MockBean(name = "locationService")
 	private LocationService mockLocationService;
 
@@ -170,6 +174,45 @@ public class AcceptanceTest {
 				.post(path).then().statusCode(HttpStatus.SC_OK).body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
 		verify(mockLocationService, times(1)).getLocationsBySapSiteCode(anyList());
 	}
+
+    @Test
+    public void shouldGetLocationsByIds() {
+        final String path =  baseUrl + port + locationServiceUri + locationsIds;
+        when(mockLocationService.getLocationById(mockLocationIds)).thenReturn(LocationFactory.getLocationsList());
+
+        given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"locationId\":[\""
+                + mockLocationId1
+                + jsonFiller
+                + mockLocationId2
+                + jsonFiller
+                + mockLocationId3
+                + jsonFiller
+                + mockLocationId4
+                + "\"]"
+                + "\n}")
+                .post(path).then().statusCode(HttpStatus.SC_OK).body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+        verify(mockLocationService, times(1)).getLocationById(anyList());
+    }
+
+    @Test
+    public void shouldGetLocationsFromSapSiteCodes() {
+
+        final String path = baseUrl + port + locationServiceUri + getLocationByLocationsId + sapSiteCodes;
+        when(mockLocationService.getLocationsBySapSiteCode(mockLocationIds)).thenReturn(LocationFactory.getLocationsList());
+
+        given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"sapSiteCode\":[\""
+                + mockLocationId1
+                + jsonFiller
+                + mockLocationId2
+                + jsonFiller
+                + mockLocationId3
+                + jsonFiller
+                + mockLocationId4
+                + "\"]"
+                + "\n}")
+                .post(path).then().statusCode(HttpStatus.SC_OK).body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+        verify(mockLocationService, times(1)).getLocationsBySapSiteCode(anyList());
+    }
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {
 		final JsonNode jsonNode;
