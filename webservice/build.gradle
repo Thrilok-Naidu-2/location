@@ -23,11 +23,12 @@ dependencies {
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
     compile "com.marksandspencer:eventhub-framework:0.1"
     compile "com.marksandspencer:common-utils:0.9"
+    compile "commons-lang:commons-lang:2.6"
 
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
 
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
-    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.0"
+    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
 
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }

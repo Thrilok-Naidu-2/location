@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.repository.LocationTimesRepository;
 import com.marksandspencer.dataextract.testdata.LocationTimesTestDataFactory;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
+import org.json.JSONException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 
@@ -99,7 +100,7 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
     }
 
     @Override
-    protected void assertContentValues(ValidatableResponse blobContent) {
+    protected void assertContentValues(ValidatableResponse blobContent) throws JSONException {
         assertContent(blobContent);
         assertFormat(blobContent);
     }
@@ -123,7 +124,7 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
      * This test also validates the content but less flexible and more difficult to maintain than #assertContent(). Therefore #assertContent() is considered as the primary
      * test for content. This test is considered a "nice to have" test and should be maintained as long as reasonable.
      */
-    private void assertFormat(ValidatableResponse blobContent) {
+    private void assertFormat(ValidatableResponse blobContent) throws JSONException {
 
         String bodyJson = blobContent.extract().body().asString();
 

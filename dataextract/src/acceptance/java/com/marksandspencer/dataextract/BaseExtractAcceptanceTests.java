@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.ValidatableResponse;
+import org.json.JSONException;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -84,7 +85,7 @@ public abstract class BaseExtractAcceptanceTests {
 
     protected abstract int getEstimatedTimeToCreateInSec();
 
-    protected abstract void assertContentValues(ValidatableResponse blobContent);
+    protected abstract void assertContentValues(ValidatableResponse blobContent) throws JSONException;
 
     protected abstract void createTestEntities();
 
@@ -158,7 +159,7 @@ public abstract class BaseExtractAcceptanceTests {
     }
 
     @Test
-    public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
+    public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException, JSONException {
         givenFirstExtract();
 
         startExtraction();
