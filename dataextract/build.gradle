@@ -28,10 +28,12 @@ dependencies {
 
     compile "com.marksandspencer:common-utils:0.9"
     compile "com.marksandspencer:blob-framework:0.6"
+    compile "org.apache.httpcomponents:httpclient:4.3.6"
+    compile "commons-lang:commons-lang:2.6"
 
     testCompile "io.rest-assured:spring-mock-mvc:3.0.6"
     testCompile "io.rest-assured:json-schema-validator:3.0.6"
 
-    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.0"
+    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
 
 }

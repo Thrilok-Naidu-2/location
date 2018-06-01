@@ -5,15 +5,13 @@ import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.domain.location.times.LocationTimes;
 import com.marksandspencer.location.repository.LocationTimesRepository;
 import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
-import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
+import org.json.JSONException;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.Before;
-import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -89,11 +87,6 @@ public class LocationTimesAcceptanceTest {
 	private List<LocationTimes> testEntities;
 
 
-	@BeforeClass
-	public static void beforeClass() {
-		Hystrix.reset();
-	}
-
 	@Before
 	public void setup() {
 		final UserConfig.User user = userConfig.getUser();
@@ -106,13 +99,9 @@ public class LocationTimesAcceptanceTest {
 		locationTimesRepository.delete(testEntities);
 	}
 
-	@AfterClass
-	public static void tearDownAfterClass() {
-		Hystrix.reset();
-	}
 
 	@Test
-	public void shouldGetLocationTimesForNoTradingHours() {
+	public void shouldGetLocationTimesForNoTradingHours() throws JSONException {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoTradingHours();
 
 		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
@@ -121,7 +110,7 @@ public class LocationTimesAcceptanceTest {
 	}
 
 	@Test
-	public void shouldGetLocationTimesForEmptyTradingHours() {
+	public void shouldGetLocationTimesForEmptyTradingHours() throws JSONException {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithEmptyTradingHours();
 
 		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
@@ -130,7 +119,7 @@ public class LocationTimesAcceptanceTest {
 	}
 
 	@Test
-	public void shouldGetLocationTimesForNoException() {
+	public void shouldGetLocationTimesForNoException() throws JSONException {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoException();
 
 		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
@@ -139,7 +128,7 @@ public class LocationTimesAcceptanceTest {
 	}
 
 	@Test
-	public void shouldGetLocationTimesForOneException() {
+	public void shouldGetLocationTimesForOneException() throws JSONException {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithOneException();
 
 		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
@@ -148,7 +137,7 @@ public class LocationTimesAcceptanceTest {
 	}
 
 	@Test
-	public void shouldGetLocationTimesForMoreExceptions() {
+	public void shouldGetLocationTimesForMoreExceptions() throws JSONException {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithMoreExceptions();
 
 		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
@@ -157,7 +146,7 @@ public class LocationTimesAcceptanceTest {
 	}
 
 	@Test
-	public void shouldGetLocationTimesForBaseWithNoTime() {
+	public void shouldGetLocationTimesForBaseWithNoTime() throws JSONException {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoTimeInBase();
 
 		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
@@ -166,7 +155,7 @@ public class LocationTimesAcceptanceTest {
 	}
 
 	@Test
-	public void shouldGetLocationTimesForNoExceptionStartOrEndTime() {
+	public void shouldGetLocationTimesForNoExceptionStartOrEndTime() throws JSONException {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoExceptionStartOrEndTime();
 
 		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
@@ -175,7 +164,7 @@ public class LocationTimesAcceptanceTest {
 	}
 
 	@Test
-	public void shouldGetLocationTimesForFewDaysNotSetInException() {
+	public void shouldGetLocationTimesForFewDaysNotSetInException() throws JSONException {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithFewDaysNotSetInException();
 
 		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
@@ -184,7 +173,7 @@ public class LocationTimesAcceptanceTest {
 	}
 
 	@Test
-	public void shouldGetLocationTimesForNoExceptionStartAndEndTime() {
+	public void shouldGetLocationTimesForNoExceptionStartAndEndTime() throws JSONException {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoExceptionStartAndEndTime();
 
 		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
@@ -193,7 +182,7 @@ public class LocationTimesAcceptanceTest {
 	}
 
 	@Test
-	public void shouldGetLocationTimesForNullDaysSetInException() {
+	public void shouldGetLocationTimesForNullDaysSetInException() throws JSONException {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNullDaysSetInException();
 
 		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
@@ -202,7 +191,7 @@ public class LocationTimesAcceptanceTest {
 	}
 
 	@Test
-	public void shouldGetLocationTimesForNoDaysSetInException() {
+	public void shouldGetLocationTimesForNoDaysSetInException() throws JSONException {
 		LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoDaysSetInException();
 
 		ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
@@ -224,7 +213,7 @@ public class LocationTimesAcceptanceTest {
 					.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 	}
 
-	private void assertContentValues(ValidatableResponse responseContent, String expectedFormat, LocationTimes testEntity) {
+	private void assertContentValues(ValidatableResponse responseContent, String expectedFormat, LocationTimes testEntity) throws JSONException {
 		assertContent(responseContent, testEntity);
 		assertFormat(responseContent, expectedFormat);
 	}
@@ -243,7 +232,7 @@ public class LocationTimesAcceptanceTest {
 	 * This test also validates the content but less flexible and more difficult to maintain than #assertContent(). Therefore #assertContent() is considered as the primary
 	 * test for content. This test is considered a "nice to have" test and should be maintained as long as reasonable.
 	 */
-	private void assertFormat(ValidatableResponse responseContent, String expectedFormat) {
+	private void assertFormat(ValidatableResponse responseContent, String expectedFormat) throws JSONException {
 
 		String bodyJson = responseContent.extract().body().asString();
 

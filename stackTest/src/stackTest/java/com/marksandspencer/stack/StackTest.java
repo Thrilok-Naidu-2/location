@@ -9,6 +9,7 @@ import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.LocationRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
+import org.json.JSONException;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -159,7 +160,7 @@ public class StackTest {
         assertNull(location);
     }
 
-    private void assertResponseAsExpected() throws IOException {
+    private void assertResponseAsExpected() throws IOException, JSONException {
         assertResponseStatusIsSuccess();
         assertResponseFieldsAsExpected();
     }
@@ -168,7 +169,7 @@ public class StackTest {
         assertTrue(isResponseStatusSuccess());
     }
 
-    private void assertResponseFieldsAsExpected() throws IOException {
+    private void assertResponseFieldsAsExpected() throws IOException, JSONException {
         final JsonNode json = getJsonFromHttpResponse(response);
         //  No extra attributes, and non-strict array ordering
         JSONAssert.assertEquals(expected.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);
