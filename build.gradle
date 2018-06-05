@@ -65,7 +65,7 @@ subprojects {
 }
 def springBootVersion = '1.5.12.RELEASE'
 // These are all java code applications
-configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times","stackTest"]}){
+configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times", "extractor-groups","stackTest"]}){
     // all java
     apply plugin: "application"
     apply plugin: "java"
@@ -122,7 +122,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
 }
 
 // These are all exposed java modules now
-configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times"]}){
+configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times", "extractor-groups"]}){
     // not stack
     apply plugin: "com.bmuschko.docker-remote-api"
     apply plugin: "com.bmuschko.docker-java-application"
