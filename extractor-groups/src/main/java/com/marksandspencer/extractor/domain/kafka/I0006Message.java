@@ -100,9 +100,11 @@ public class I0006Message {
         public String getKlagr() {
             return klagr;
         }
+
         public String getClazz() {
             return clazz;
         }
+
         public List<E1sworm> getE1sworm() {
             return e1sworm;
         }
@@ -118,7 +120,7 @@ public class I0006Message {
         private String kschl;
 
         @XStreamAlias("SPRAS_ISO")
-        private String SprasIso;
+        private String sprasIso;
 
         @XStreamAlias("KLPOS")
         private String klpos;
@@ -128,7 +130,7 @@ public class I0006Message {
         }
 
         public String getSprasIso() {
-            return SprasIso;
+            return sprasIso;
         }
 
         public String getKlpos() {

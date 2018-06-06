@@ -82,7 +82,7 @@ public class LocationGroupCreateUpdateHandler {
                 LocationGroup masterGroup = this.locationGroupMasterRepository.findOne(group.getGroupId());
                 if (masterGroup == null) {
                     group.setName("Not available");
-                } else if (masterGroup.getParentGroupId() == parentGroup.getParentGroupId()){
+                } else if (masterGroup.getParentGroupId() == parentGroup.getParentGroupId()) {
                     group.setName(masterGroup.getGroupName());
                 } else {
                     parentUpdatedLocationGroupList.add(masterGroup);
@@ -135,7 +135,7 @@ public class LocationGroupCreateUpdateHandler {
             MDC.put(MDC_KEY_LOCATION_GROUP_ID, locationGroup.getLocationGroupId());
             logger.info("Processing the Location group Info.");
             LocationGroup existingLocationGroup = locationGroupMasterRepository.findOne(locationGroup.getLocationGroupId());
-            if(existingLocationGroup == null) {
+            if (existingLocationGroup == null) {
                 logger.info("Location group does not exist yet.");
                 locationGroupMasterRepository.save(locationGroup);
                 logger.info("Location group saved successfully");

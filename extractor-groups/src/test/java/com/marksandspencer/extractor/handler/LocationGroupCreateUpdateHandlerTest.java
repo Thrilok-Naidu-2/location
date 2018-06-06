@@ -84,6 +84,7 @@ public class LocationGroupCreateUpdateHandlerTest {
         locationGroupCreateUpdateHandler.processLocationGroupList(parseResultsWrapper2);
         Assert.assertEquals(0, parseResultsWrapper2.getLocationsGroupsList().get(0).getParentGroups().size());
     }
+
     @Test
     public void shouldProcessLocationsGroupsListWithExistingLocationsGroupsAlone() {
         UpdateParseResultsWrapper parseResultsWrapper1 = LocationGroupFactory.createUpdateParseResultsWrapperWithLocationsGroupsList(new UpdateParseResultsWrapper());
@@ -93,6 +94,7 @@ public class LocationGroupCreateUpdateHandlerTest {
         locationGroupCreateUpdateHandler.processLocationGroupList(parseResultsWrapper2);
         Assert.assertEquals(1, parseResultsWrapper2.getLocationsGroupsList().get(0).getParentGroups().size());
     }
+
     @Test
     public void shouldProcessLocationsGroupsListWithExistingOldLocationsGroupsAlone() {
         UpdateParseResultsWrapper parseResultsWrapper1 = LocationGroupFactory.createUpdateParseResultsWrapperWithLocationsGroupsList(new UpdateParseResultsWrapper());

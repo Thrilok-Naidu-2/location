@@ -144,6 +144,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
         compile "ch.qos.logback:logback-access:1.2.1"
         compile "org.javers:javers-core:3.1.0"
         compile "com.thoughtworks.xstream:xstream:1.4.9"
+        compile "commons-collections:commons-collections:3.2"
 
         testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
         testCompile "junit:junit:4.12"

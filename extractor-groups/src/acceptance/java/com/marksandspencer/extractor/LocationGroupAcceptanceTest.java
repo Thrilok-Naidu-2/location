@@ -6,10 +6,8 @@ import com.marksandspencer.extractor.domain.persistence.LocationGroup;
 import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
 import com.marksandspencer.extractor.repository.LocationGroupMasterRepository;
 import com.marksandspencer.helper.FileUtils;
-import com.netflix.hystrix.Hystrix;
 
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -81,11 +79,6 @@ public class LocationGroupAcceptanceTest {
     @After
     public void tearDown() {
 
-    }
-
-    @AfterClass
-    public static void tearDownAfterClass() {
-        Hystrix.reset();
     }
 
     @Test

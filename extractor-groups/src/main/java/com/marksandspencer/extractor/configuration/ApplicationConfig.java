@@ -21,7 +21,7 @@ import java.util.Collection;
 @EnableWebMvc
 @EnableCaching
 @Configuration
-@ComponentScan(basePackages = {"com.marksandspencer.utils"}, excludeFilters={@ComponentScan.Filter(type= FilterType.ASSIGNABLE_TYPE, value= ValidationJsonUtils.class)})
+@ComponentScan(basePackages = {"com.marksandspencer.utils"}, excludeFilters = {@ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, value = ValidationJsonUtils.class)})
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 

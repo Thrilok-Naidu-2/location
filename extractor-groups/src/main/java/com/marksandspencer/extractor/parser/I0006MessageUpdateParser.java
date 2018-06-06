@@ -17,7 +17,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 
 
@@ -47,7 +48,7 @@ public class I0006MessageUpdateParser {
         final UpdateParseResultsWrapper wrapper = new UpdateParseResultsWrapper();
         payload.getClsmas03().getIdocList().stream()
                 .filter(i0006MessageValidator::isValidLocationGroup).forEach(idoc -> collectParseResultsToWrapper(header, idoc, wrapper));
-         return wrapper;
+        return wrapper;
     }
 
     private void collectParseResultsToWrapper(I0006Message.Header header, I0006Message.Idoc idoc, UpdateParseResultsWrapper wrapper) {
@@ -55,23 +56,23 @@ public class I0006MessageUpdateParser {
         I0006Message.E1oclfm e1oclfm = idoc.getE1oclfm();
         if (e1klahm != null || e1oclfm != null) {  // insert/update of Location group
             if (e1klahm != null) {
-                String parentGroupId = (String)this.commonUtils.requiredFieldConversion(e1klahm.getKlagr(), "parentGroupId");
+                String parentGroupId = (String) this.commonUtils.requiredFieldConversion(e1klahm.getKlagr(), "parentGroupId");
                 ParentGroupType parentGroupType;
                 try {
                     parentGroupType = ParentGroupType.valueOf(parentGroupId);
-                } catch(IllegalArgumentException iae) {
+                } catch (IllegalArgumentException iae) {
                     return;
                 }
                 LocationGroup locationGroup = new LocationGroup();
-                locationGroup.setLocationGroupId((String)this.commonUtils.requiredFieldConversion(e1klahm.getClazz(), "groupId"));
+                locationGroup.setLocationGroupId((String) this.commonUtils.requiredFieldConversion(e1klahm.getClazz(), "groupId"));
                 locationGroup.setMessageId(retrieveMessageId(header));
                 locationGroup.setLastUpdatedSource(retrieveMessageTimestamp(header));
                 locationGroup.setParentGroupId(parentGroupType);
                 if (CollectionUtils.isNotEmpty(e1klahm.getE1sworm())) {
                     String groupName = e1klahm.getE1sworm().stream()
-                            .filter(e1sworm -> StringUtils.equals(e1sworm.getSprasIso(),"EN") &&
-                            StringUtils.equals(e1sworm.getKlpos(),"01")).findFirst().get().getKschl();
-                    locationGroup.setGroupName((String)this.commonUtils.requiredFieldConversion(groupName, "name"));
+                            .filter(e1sworm -> StringUtils.equals(e1sworm.getSprasIso(), "EN")
+                                    && StringUtils.equals(e1sworm.getKlpos(), "01")).findFirst().get().getKschl();
+                    locationGroup.setGroupName((String) this.commonUtils.requiredFieldConversion(groupName, "name"));
                 } else {
                     locationGroup.setGroupName(LoggingConstants.STRING_NOT_DEFINED);
                     LoggingConstants.logRequiredAttributeMsg("groupName");
@@ -98,17 +99,17 @@ public class I0006MessageUpdateParser {
                                     .findFirst().orElse(null);
                             if (parentGroup == null) {
                                 parentGroup = new LocationsGroups.ParentGroup();
-                                String parentGroupId = (String)this.commonUtils.requiredFieldConversion(e1ksskm.getZ1mdE1ksskm001().getKlagr(), "parentGroupId");
+                                String parentGroupId = (String) this.commonUtils.requiredFieldConversion(e1ksskm.getZ1mdE1ksskm001().getKlagr(), "parentGroupId");
                                 try {
                                     parentGroup.setParentGroupId(ParentGroupType.valueOf(parentGroupId));
-                                } catch(IllegalArgumentException iae) {
+                                } catch (IllegalArgumentException iae) {
                                     continue;
                                 }
                                 parentGroup.setGroups(new ArrayList());
                                 parentGroupList.add(parentGroup);
                             }
                             LocationsGroups.ParentGroup.Group group = new LocationsGroups.ParentGroup.Group();
-                            group.setGroupId((String)this.commonUtils.requiredFieldConversion(e1ksskm.getClazz(), "groupId"));
+                            group.setGroupId((String) this.commonUtils.requiredFieldConversion(e1ksskm.getClazz(), "groupId"));
                             parentGroup.getGroups().add(group);
                         } else {
                             LoggingConstants.logRequiredAttributeMsg("locationGroup");
@@ -118,7 +119,7 @@ public class I0006MessageUpdateParser {
                         LocationsGroups locationsGroups = new LocationsGroups();
                         locationsGroups.setMessageId(retrieveMessageId(header));
                         locationsGroups.setLastUpdatedSource(retrieveMessageTimestamp(header));
-                        locationsGroups.setId((String)this.commonUtils.requiredFieldConversion(locationId, "id"));
+                        locationsGroups.setId((String) this.commonUtils.requiredFieldConversion(locationId, "id"));
                         locationsGroups.setParentGroups(parentGroupList);
                         wrapper.getLocationsGroupsList().add(locationsGroups);
                     }

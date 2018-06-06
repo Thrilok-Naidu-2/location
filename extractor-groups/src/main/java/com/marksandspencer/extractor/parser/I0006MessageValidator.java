@@ -33,8 +33,8 @@ public class I0006MessageValidator {
      */
     private void validatePayload(final I0006Message i0006Message) {
 
-        if (i0006Message.getPayload() == null || i0006Message.getPayload().getClsmas03() == null ||
-                CollectionUtils.isEmpty(i0006Message.getPayload().getClsmas03().getIdocList())) {
+        if (i0006Message.getPayload() == null || i0006Message.getPayload().getClsmas03() == null
+                || CollectionUtils.isEmpty(i0006Message.getPayload().getClsmas03().getIdocList())) {
             throw new MessageValidationException("Payload is null for I0006 message with header timestamp "
                     + (i0006Message.getHeader() != null ? i0006Message.getHeader().getCreatedAt() : null));
         }
@@ -45,7 +45,7 @@ public class I0006MessageValidator {
         boolean isE1oclfmValid = true;
         I0006Message.E1klahm e1klahm = idoc.getE1klahm();
         I0006Message.E1oclfm e1oclfm = idoc.getE1oclfm();
-        if(e1klahm != null && e1klahm.getClazz()== null) {
+        if (e1klahm != null && e1klahm.getClazz() == null) {
             isE1klahmValid = false;
             logger.error("Group id is 'null'");
         }
@@ -53,7 +53,7 @@ public class I0006MessageValidator {
             logger.error("Location id is 'null'");
             isE1oclfmValid = false;
         }
-        if(e1klahm == null && e1oclfm == null) {
+        if (e1klahm == null && e1oclfm == null) {
             isE1klahmValid = false;
             isE1oclfmValid = false;
             logger.error("Group id and Location id are  'null'");

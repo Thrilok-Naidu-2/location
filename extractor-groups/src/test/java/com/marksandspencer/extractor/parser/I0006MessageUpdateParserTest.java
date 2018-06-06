@@ -39,8 +39,8 @@ public class I0006MessageUpdateParserTest {
     @InjectMocks
     private I0006MessageUpdateParser i0006MessageUpdateParser = new I0006MessageUpdateParser(new I0006MessageValidator(), new CommonUtils());
 
-    private I0006Message buildI0006MessageObjectFromI006Xml(final String XmlfileName) {
-        final String fileContent = FileUtils.readFile(XmlfileName);
+    private I0006Message buildI0006MessageObjectFromI006Xml(final String xmlfileName) {
+        final String fileContent = FileUtils.readFile(xmlfileName);
         return (I0006Message) FileUtils.convertXmlStringToObject(fileContent, I0006Message.class);
     }
 

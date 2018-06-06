@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.wrappers.DeleteParseResultsWrapper;
-import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
 import com.marksandspencer.helper.FileUtils;
 import org.junit.Test;
 
@@ -16,8 +15,8 @@ public class I0006MessageDeletionParserTest {
 
     private I0006MessageDeletionParser i0006MessageDeletionParser = new I0006MessageDeletionParser(new I0006MessageValidator());
 
-    private I0006Message buildI0006MessageObjectFromI006Xml(final String XmlfileName) {
-        final String fileContent = FileUtils.readFile(XmlfileName);
+    private I0006Message buildI0006MessageObjectFromI006Xml(final String xmlfileName) {
+        final String fileContent = FileUtils.readFile(xmlfileName);
         return (I0006Message) FileUtils.convertXmlStringToObject(fileContent, I0006Message.class);
     }
 
