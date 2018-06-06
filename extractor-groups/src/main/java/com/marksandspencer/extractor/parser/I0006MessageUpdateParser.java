@@ -1,0 +1,143 @@
+package com.marksandspencer.extractor.parser;
+
+import com.marksandspencer.extractor.domain.kafka.I0006Message;
+import com.marksandspencer.extractor.domain.persistence.LocationGroup;
+import com.marksandspencer.extractor.domain.persistence.LocationsGroups;
+import com.marksandspencer.extractor.domain.persistence.ParentGroupType;
+import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
+import com.marksandspencer.utils.logging.LoggingConstants;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
+import com.marksandspencer.utils.xstream.CommonUtils;
+import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
+
+
+@Component
+public class I0006MessageUpdateParser {
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    private final CommonUtils commonUtils;
+
+    private final I0006MessageValidator i0006MessageValidator;
+
+    @Autowired
+    private CacheLoader cacheLoader;
+
+    public I0006MessageUpdateParser(I0006MessageValidator i0006MessageValidator, CommonUtils commonUtils) {
+        this.i0006MessageValidator = i0006MessageValidator;
+        this.commonUtils = commonUtils;
+
+    }
+
+    public UpdateParseResultsWrapper parse(final I0006Message i0006Message) {
+        i0006MessageValidator.validateMessage(i0006Message);
+        I0006Message.Payload payload = i0006Message.getPayload();
+
+        final I0006Message.Header header = i0006Message.getHeader();
+        final UpdateParseResultsWrapper wrapper = new UpdateParseResultsWrapper();
+        payload.getClsmas03().getIdocList().stream()
+                .filter(i0006MessageValidator::isValidLocationGroup).forEach(idoc -> collectParseResultsToWrapper(header, idoc, wrapper));
+        return wrapper;
+    }
+
+    private void collectParseResultsToWrapper(I0006Message.Header header, I0006Message.Idoc idoc, UpdateParseResultsWrapper wrapper) {
+        I0006Message.E1klahm e1klahm = idoc.getE1klahm();
+        I0006Message.E1oclfm e1oclfm = idoc.getE1oclfm();
+        if (e1klahm != null || e1oclfm != null) {  // insert/update of Location group
+            if (e1klahm != null) {
+                String parentGroupId = (String) this.commonUtils.requiredFieldConversion(e1klahm.getKlagr(), "parentGroupId");
+                ParentGroupType parentGroupType;
+                try {
+                    parentGroupType = ParentGroupType.valueOf(parentGroupId);
+                } catch (IllegalArgumentException iae) {
+                    return;
+                }
+                LocationGroup locationGroup = new LocationGroup();
+                locationGroup.setLocationGroupId((String) this.commonUtils.requiredFieldConversion(e1klahm.getClazz(), "groupId"));
+                locationGroup.setMessageId(retrieveMessageId(header));
+                locationGroup.setLastUpdatedSource(retrieveMessageTimestamp(header));
+                locationGroup.setParentGroupId(parentGroupType);
+                if (CollectionUtils.isNotEmpty(e1klahm.getE1sworm())) {
+                    String groupName = e1klahm.getE1sworm().stream()
+                            .filter(e1sworm -> StringUtils.equals(e1sworm.getSprasIso(), "EN")
+                                    && StringUtils.equals(e1sworm.getKlpos(), "01")).findFirst().get().getKschl();
+                    locationGroup.setGroupName((String) this.commonUtils.requiredFieldConversion(groupName, "name"));
+                } else {
+                    locationGroup.setGroupName(LoggingConstants.STRING_NOT_DEFINED);
+                    LoggingConstants.logRequiredAttributeMsg("groupName");
+                }
+                wrapper.getLocationGroupList().add(locationGroup);
+            }
+            if (e1oclfm != null && CollectionUtils.isNotEmpty(e1oclfm.getE1ksskmList())) { // insert/update of Location's groups
+                int sapSiteCodeLength = StringUtils.length(e1oclfm.getObjek());
+                if (sapSiteCodeLength < 4) {
+                    return;
+                }
+                final String sapSiteCode = StringUtils.substring(e1oclfm.getObjek(),  - 4);
+                GlnToSapSiteCodeCache cacheEntry = cacheLoader.getGlnToSapSiteCodeCacheList().stream()
+                        .filter(glnToSapSiteCode -> glnToSapSiteCode.getValue().equals(sapSiteCode)).findFirst().orElse(null);
+                if (cacheEntry == null) {
+                    return;
+                } else {
+                    String locationId = cacheEntry.getId();
+                    List<LocationsGroups.ParentGroup> parentGroupList = new ArrayList<>(e1oclfm.getE1ksskmList().size());
+                    for (I0006Message.E1ksskm e1ksskm : e1oclfm.getE1ksskmList()) {
+                        if (e1ksskm.getZ1mdE1ksskm001() != null) {
+                            LocationsGroups.ParentGroup parentGroup = parentGroupList.stream()
+                                    .filter(currentParentGroup -> (e1ksskm.getZ1mdE1ksskm001().getKlagr().equals(currentParentGroup.getParentGroupId().name())))
+                                    .findFirst().orElse(null);
+                            if (parentGroup == null) {
+                                parentGroup = new LocationsGroups.ParentGroup();
+                                String parentGroupId = (String) this.commonUtils.requiredFieldConversion(e1ksskm.getZ1mdE1ksskm001().getKlagr(), "parentGroupId");
+                                try {
+                                    parentGroup.setParentGroupId(ParentGroupType.valueOf(parentGroupId));
+                                } catch (IllegalArgumentException iae) {
+                                    continue;
+                                }
+                                parentGroup.setGroups(new ArrayList());
+                                parentGroupList.add(parentGroup);
+                            }
+                            LocationsGroups.ParentGroup.Group group = new LocationsGroups.ParentGroup.Group();
+                            group.setGroupId((String) this.commonUtils.requiredFieldConversion(e1ksskm.getClazz(), "groupId"));
+                            parentGroup.getGroups().add(group);
+                        } else {
+                            LoggingConstants.logRequiredAttributeMsg("locationGroup");
+                        }
+                    }
+                    if (!parentGroupList.isEmpty()) {
+                        LocationsGroups locationsGroups = new LocationsGroups();
+                        locationsGroups.setMessageId(retrieveMessageId(header));
+                        locationsGroups.setLastUpdatedSource(retrieveMessageTimestamp(header));
+                        locationsGroups.setId((String) this.commonUtils.requiredFieldConversion(locationId, "id"));
+                        locationsGroups.setParentGroups(parentGroupList);
+                        wrapper.getLocationsGroupsList().add(locationsGroups);
+                    }
+                }
+            }
+        } else {
+            LoggingConstants.logRequiredAttributeMsg("e1klahm");
+            LoggingConstants.logRequiredAttributeMsg("e1oclfm");
+        }
+    }
+
+    private Instant retrieveMessageTimestamp(I0006Message.Header header) {
+        String createdAt = header != null ? header.getCreatedAt() : null;
+        return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedTimestamp", Instant.class);
+    }
+
+    private String retrieveMessageId(final I0006Message.Header header) {
+        String messageId =  header != null ? header.getMessageId() : null;
+        return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
+    }
+}
