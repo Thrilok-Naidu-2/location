@@ -15,7 +15,7 @@ public class LocationGroupFactory {
         LocationGroup.ParentGroup parentGroup = new LocationGroup.ParentGroup();
         locationGroup.setParentGroups(Collections.singletonList(parentGroup));
         parentGroup.setParentGroupId(ParentGroupID.ZFIDIV);
-        parentGroup.setName(ParentGroupName.FINANCE_DIVISION);
+        parentGroup.setName(ParentGroupName.FinanceDivision);
         LocationGroup.Group group = new LocationGroup.Group();
         parentGroup.setGroups(Collections.singletonList(group));
         group.setGroupId("ZNYORK");

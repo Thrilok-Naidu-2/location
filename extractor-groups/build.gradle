@@ -1,0 +1,29 @@
+mainClassName = "com.marksandspencer.extractor.Application"
+
+jar {
+    baseName = 'location-service-extractor-groups'
+    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes 'Implementation-Title': 'Location-Service-Extractor-Groups',
+                'Implementation-Version': version
+    }
+}
+
+dependencies {
+    compile "org.apache.commons:commons-lang3:3.5"
+    compile "com.github.fge:json-schema-validator:2.2.6"
+    compile "io.springfox:springfox-swagger2:2.5.0"
+    compile "io.springfox:springfox-swagger-ui:2.5.0"
+    compile "org.apache.tomcat.embed:tomcat-embed-core"
+    compile "org.springframework:spring-oxm:4.3.6.RELEASE"
+    compile "com.thoughtworks.xstream:xstream:1.4.10"
+
+    compile "com.marksandspencer:eventhub-framework:0.1"
+    compile "com.marksandspencer:common-utils:0.9"
+    compile "org.springframework.kafka:spring-kafka:1.3.2.RELEASE"
+    compile "org.springframework.kafka:spring-kafka-test:1.3.2.RELEASE"
+
+    testCompile "io.rest-assured:json-schema-validator:3.0.2"
+    acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
+    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
+}
