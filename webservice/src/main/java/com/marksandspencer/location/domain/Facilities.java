@@ -22,112 +22,112 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 public class Facilities {
 
     @JsonProperty
-    private boolean bakery;
+    private Boolean bakery;
 
     @JsonProperty
-    private boolean deli;
+    private Boolean deli;
 
     @JsonProperty
-    private boolean patisserie;
+    private Boolean patisserie;
 
     @JsonProperty
-    private boolean coffeeShop;
+    private Boolean coffeeShop;
 
     @JsonProperty
-    private boolean newSellingChannel;
+    private Boolean newSellingChannel;
 
     @JsonProperty
-    private boolean customerOrdering;
+    private Boolean customerOrdering;
 
     @JsonProperty
-    private boolean hotFoodSeating;
+    private Boolean hotFoodSeating;
 
     @JsonProperty
-    private boolean tillPointSales;
+    private Boolean tillPointSales;
 
     @JsonProperty
-    private boolean foods;
+    private Boolean foods;
 
     @JsonProperty
-    private boolean cH;
+    private Boolean cH;
 
-    public boolean getBakery() {
+    public Boolean getBakery() {
         return bakery;
     }
 
-    public void setBakery(boolean bakery) {
+    public void setBakery(Boolean bakery) {
         this.bakery = bakery;
     }
 
-    public boolean getDeli() {
+    public Boolean getDeli() {
         return deli;
     }
 
-    public void setDeli(boolean deli) {
+    public void setDeli(Boolean deli) {
         this.deli = deli;
     }
 
-    public boolean getPatisserie() {
+    public Boolean getPatisserie() {
         return patisserie;
     }
 
-    public void setPatisserie(boolean patisserie) {
+    public void setPatisserie(Boolean patisserie) {
         this.patisserie = patisserie;
     }
 
-    public boolean getCoffeeShop() {
+    public Boolean getCoffeeShop() {
         return coffeeShop;
     }
 
-    public void setCoffeeShop(boolean coffeeShop) {
+    public void setCoffeeShop(Boolean coffeeShop) {
         this.coffeeShop = coffeeShop;
     }
 
-    public boolean getNewSellingChannel() {
+    public Boolean getNewSellingChannel() {
         return newSellingChannel;
     }
 
-    public void setNewSellingChannel(boolean newSellingChannel) {
+    public void setNewSellingChannel(Boolean newSellingChannel) {
         this.newSellingChannel = newSellingChannel;
     }
 
-    public boolean getCustomerOrdering() {
+    public Boolean getCustomerOrdering() {
         return customerOrdering;
     }
 
-    public void setCustomerOrdering(boolean customerOrdering) {
+    public void setCustomerOrdering(Boolean customerOrdering) {
         this.customerOrdering = customerOrdering;
     }
 
-    public boolean getHotFoodSeating() {
+    public Boolean getHotFoodSeating() {
         return hotFoodSeating;
     }
 
-    public void setHotFoodSeating(boolean hotFoodSeating) {
+    public void setHotFoodSeating(Boolean hotFoodSeating) {
         this.hotFoodSeating = hotFoodSeating;
     }
 
-    public boolean getTillPointSales() {
+    public Boolean getTillPointSales() {
         return tillPointSales;
     }
 
-    public void setTillPointSales(boolean tillPointSales) {
+    public void setTillPointSales(Boolean tillPointSales) {
         this.tillPointSales = tillPointSales;
     }
 
-    public boolean getFoods() {
+    public Boolean getFoods() {
         return foods;
     }
 
-    public void setFoods(boolean foods) {
+    public void setFoods(Boolean foods) {
         this.foods = foods;
     }
 
-    public boolean getcH() {
+    public Boolean getcH() {
         return cH;
     }
 
-    public void setcH(boolean cH) {
+    public void setcH(Boolean cH) {
         this.cH = cH;
     }
 
