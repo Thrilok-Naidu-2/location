@@ -23,7 +23,6 @@ dependencies {
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
     compile "com.thoughtworks.xstream:xstream:1.4.10"
     compile "commons-lang:commons-lang:2.6"
-    compile "commons-validator:commons-validator:1.4.0"
 
     compile "com.marksandspencer:eventhub-framework:0.1"
     compile "com.marksandspencer:common-utils:0.9"
