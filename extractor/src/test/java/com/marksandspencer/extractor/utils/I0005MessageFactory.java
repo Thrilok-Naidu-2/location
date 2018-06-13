@@ -114,7 +114,7 @@ public class I0005MessageFactory {
         final SiteCdf.Site site = new SiteCdf.Site();
         site.setIntlLocNo1("1234567");
         site.setIntLocNo2("01234");
-        site.setIntLocNoInd("6");
+        site.setIntLocNoInd("9");
         site.setSite("0437");
 
         final SiteCdf.Site.SiteTypePriority  siteTypePriority = new SiteCdf.Site.SiteTypePriority();

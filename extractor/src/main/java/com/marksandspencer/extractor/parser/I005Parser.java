@@ -16,8 +16,6 @@ import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.commons.validator.routines.checkdigit.CheckDigitException;
-import org.apache.commons.validator.routines.checkdigit.EAN13CheckDigit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -432,41 +430,18 @@ public class I005Parser {
 		return operatorId;
 	}
 
-    private boolean isValidSite(final SiteCdf.Site site) {
+	private boolean isValidSite(final SiteCdf.Site site) {
 
-        boolean validCheckSum;
-        if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
-            logger.error(
-                    "One or more mandatory parameters is missing/invalid in I005 Message. "
-                            + " intlLocNo1 is " + site.getIntlLocNo1()
-                            + " intlLocNo2 is " + site.getIntLocNo2()
-                            + " intLocNoInd is " + site.getIntLocNoInd());
-            return false;
-        } else {
-            validCheckSum = computeCheckSum(site);
-        }
-        return validCheckSum;
-    }
-
-    private boolean computeCheckSum(final SiteCdf.Site site) {
-        String checkDigit;
-        String glnNumber = "";
-        boolean isCheckSumValid = false;
-        try {
-            glnNumber = site.getIntlLocNo1() + String.format("%05d", Integer.parseInt(site.getIntLocNo2()));
-            checkDigit = EAN13CheckDigit.EAN13_CHECK_DIGIT.calculate(glnNumber);
-            if (checkDigit.equals(site.getIntLocNoInd())) {
-                isCheckSumValid = true;
-            } else {
-                logger.error("CheckSum value failed for {}. Expected - {}, given {}", glnNumber, checkDigit, site.getIntLocNoInd());
-            }
-
-        } catch (CheckDigitException | NumberFormatException e) {
-            logger.error("Error while calculating check Digit for number {}", glnNumber);
-        }
-
-        return isCheckSumValid;
-    }
+		if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
+			logger.error(
+					"One or more mandatory parameters is missing/invalid in I005 Message. "
+							+ " intlLocNo1 is " + site.getIntlLocNo1()
+							+ " intlLocNo2 is " + site.getIntLocNo2()
+							+ " intLocNoInd is " + site.getIntLocNoInd());
+			return false;
+		}
+		return true;
+	}
 
 	private List<StockMaintainIndicator> retrieveStockMaintainIndicator(final SiteCdf.Site site) {
 		List<StockMaintainIndicator> stockMaintainIndicatorList = null;
