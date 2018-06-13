@@ -17,4 +17,5 @@
 - deploy trigger
 - trigger build for deployment to stage
 - trigger build for deployment to stage
+- trigger build for deployment to stage
 

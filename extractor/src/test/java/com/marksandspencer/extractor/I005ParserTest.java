@@ -71,7 +71,7 @@ public class I005ParserTest {
         assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_SOURCE).toString()));
         assertThat(location.getFacilities().getTillPointSales(), is(true));
         assertThat(location.getFacilities().getNewSellingChannel(), is(true));
-	    assertThat(location.getFacilities().getBakery(), is(false));
+        assertNull(location.getFacilities().getBakery());
         assertThat(location.getFacilities().getFoods(), is(true));
         assertThat(location.getMessageId(), is(I0005MessageFactory.MESSAGE_ID));
     }

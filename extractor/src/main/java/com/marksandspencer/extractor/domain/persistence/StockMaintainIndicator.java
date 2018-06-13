@@ -7,7 +7,7 @@ public class StockMaintainIndicator {
 
 	private String nodeId;
 
-	private boolean indicator;
+	private Boolean indicator;
 
 	public String getNodeId() {
 		return nodeId;
@@ -17,11 +17,11 @@ public class StockMaintainIndicator {
 		this.nodeId = nodeId;
 	}
 
-	public boolean isIndicator() {
+	public Boolean isIndicator() {
 		return indicator;
 	}
 
-	public void setIndicator(final boolean indicator) {
+	public void setIndicator(final Boolean indicator) {
 		this.indicator = indicator;
 	}
 }
