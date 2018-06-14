@@ -56,3 +56,4 @@ stackTest/build
 /infra/helm/location-service-jmsbridge/credentials_stage.yaml
 /extractor-times/src/main/resources/application-credentials.yml
 /extractor-groups/src/main/resources/application-credentials.yml
+/gradle.properties

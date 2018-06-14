@@ -22,7 +22,7 @@ dependencies {
     compile "org.apache.tomcat.embed:tomcat-embed-core"
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
     compile "com.marksandspencer:eventhub-framework:0.1"
-    compile "com.marksandspencer:common-utils:0.9"
+    compile "com.marksandspencer:common-utils:1.0.13"
     compile "commons-lang:commons-lang:2.6"
 
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
