@@ -61,11 +61,18 @@ subprojects {
       flatDir {
           dirs "$rootDir/gradle/dependencies"
       }
+	  maven {
+		credentials {
+			username nexusUsername
+			password nexusPassword
+		}
+		url "${nexusUrl}/repository/maven-releases/"
+	  }
     }
 }
 def springBootVersion = '1.5.12.RELEASE'
 // These are all java code applications
-configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times","stackTest"]}){
+configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times", "extractor-groups","stackTest"]}){
     // all java
     apply plugin: "application"
     apply plugin: "java"
@@ -122,7 +129,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
 }
 
 // These are all exposed java modules now
-configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times"]}){
+configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times", "extractor-groups"]}){
     // not stack
     apply plugin: "com.bmuschko.docker-remote-api"
     apply plugin: "com.bmuschko.docker-java-application"
@@ -144,6 +151,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
         compile "ch.qos.logback:logback-access:1.2.1"
         compile "org.javers:javers-core:3.1.0"
         compile "com.thoughtworks.xstream:xstream:1.4.9"
+        compile "commons-collections:commons-collections:3.2"
 
         testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
         testCompile "junit:junit:4.12"
