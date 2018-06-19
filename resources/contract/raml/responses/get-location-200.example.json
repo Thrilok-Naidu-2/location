@@ -43,6 +43,7 @@
     "foods": true,
     "cH": false
   },
+  "cHType": "ConStore",
   "salesOrganisation" : "1000",
   "distributionChannel" : "01",
   "priceList" : "05",
