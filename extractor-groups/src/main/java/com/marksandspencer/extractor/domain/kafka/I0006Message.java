@@ -52,13 +52,29 @@ public class I0006Message {
         @XStreamAlias("CLSMAS03")
         private Clsmas03 clsmas03;
 
+        @XStreamAlias("ZMDE_CLFMAS01EXT001")
+        private ZmdeClfmas01Ext001 zmdeClfmas01Ext001;
+
         public Clsmas03 getClsmas03() {
             return clsmas03;
+        }
+
+        public ZmdeClfmas01Ext001 getZmdeClfmas01Ext001() {
+            return zmdeClfmas01Ext001;
         }
     }
 
     public static class Clsmas03 {
 
+        @XStreamImplicit(itemFieldName = "IDOC")
+        private List<Idoc> idocList;
+
+        public List<Idoc> getIdocList() {
+            return idocList;
+        }
+    }
+
+    public static class ZmdeClfmas01Ext001 {
         @XStreamImplicit(itemFieldName = "IDOC")
         private List<Idoc> idocList;
 

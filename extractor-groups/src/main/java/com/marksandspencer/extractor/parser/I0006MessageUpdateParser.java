@@ -43,10 +43,18 @@ public class I0006MessageUpdateParser {
     public UpdateParseResultsWrapper parse(final I0006Message i0006Message) {
         i0006MessageValidator.validateMessage(i0006Message);
         I0006Message.Payload payload = i0006Message.getPayload();
-
+        I0006Message.Clsmas03 clsmas03 = payload.getClsmas03();
+        I0006Message.ZmdeClfmas01Ext001 zmdeClfmas01Ext001 = payload.getZmdeClfmas01Ext001();
+        List<I0006Message.Idoc> consolidatedIdocList = new ArrayList();
+        if (clsmas03 != null && CollectionUtils.isNotEmpty(clsmas03.getIdocList())) {
+            consolidatedIdocList.addAll(clsmas03.getIdocList());
+        }
+        if (zmdeClfmas01Ext001 != null && CollectionUtils.isNotEmpty(zmdeClfmas01Ext001.getIdocList())) {
+            consolidatedIdocList.addAll(zmdeClfmas01Ext001.getIdocList());
+        }
         final I0006Message.Header header = i0006Message.getHeader();
         final UpdateParseResultsWrapper wrapper = new UpdateParseResultsWrapper();
-        payload.getClsmas03().getIdocList().stream()
+        consolidatedIdocList.stream()
                 .filter(i0006MessageValidator::isValidLocationGroup).forEach(idoc -> collectParseResultsToWrapper(header, idoc, wrapper));
         return wrapper;
     }
