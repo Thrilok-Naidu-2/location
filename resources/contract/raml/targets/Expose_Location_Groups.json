@@ -15,7 +15,7 @@
 						"minLength": 13,
 						"maxLength": 13
 					},
-					"group": {
+					"groups": {
 						"type": "array",
 						"items": {
 							"type": "object",
