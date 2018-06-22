@@ -8,7 +8,9 @@ public enum ParentGroupID {
     ZFDPE("PromotionEnds"),
     ZGMCCL("StoreClass"),
     ZFDCS("FoodsShapeOfChain"),
+    ZF9("MinimumSalesPrice"),
     NOTDEF("NotDefined");
+
 
     private String parentGroupName;
 
