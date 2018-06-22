@@ -22,17 +22,17 @@ public class DataExtractorAsync<T> {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private final MongoRepository<T, ? extends Serializable> repository;
+    public final MongoRepository<T, ? extends Serializable> repository;
 
-    private final BlobManager blobManager;
+    public final BlobManager blobManager;
 
-    private final ExtractUtility extractUtility;
+    public final ExtractUtility extractUtility;
 
-    private final DataExtractStatusHelper statusHelper;
+    public final DataExtractStatusHelper statusHelper;
 
-    private static final int WAITING_TIME_MS = 300000; //5 MIN
+    public static final int WAITING_TIME_MS = 300000; //5 MIN
 
-    private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
+    public static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
 
     public DataExtractorAsync(
             final MongoRepository<T, ? extends Serializable> repository,
@@ -82,7 +82,7 @@ public class DataExtractorAsync<T> {
      * Should be used only when trying to save the state for a previous error
      * and therefore enough to report the original error.
      */
-    private void setExtractionStatusIgnoreError(final ExtractStatus status) {
+    protected void setExtractionStatusIgnoreError(final ExtractStatus status) {
         try {
             logger.debug("Setting extract status to " + status);
             statusHelper.setExtractionStatus(status);

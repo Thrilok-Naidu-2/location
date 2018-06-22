@@ -3,6 +3,10 @@ package com.marksandspencer.dataextract;
 import com.marksandspencer.dataextract.configuration.LocationConfig;
 import com.marksandspencer.dataextract.configuration.LocationGroupExtractConfig;
 import com.marksandspencer.dataextract.domain.LocationGroup;
+import com.marksandspencer.dataextract.domain.LocationGroupInfo;
+import com.marksandspencer.dataextract.domain.LocationGroupMaster;
+import com.marksandspencer.dataextract.repository.LocationGroupMasterGroupingRepository;
+import com.marksandspencer.dataextract.repository.LocationGroupMasterRepository;
 import com.marksandspencer.dataextract.repository.LocationGroupRepository;
 import com.marksandspencer.dataextract.testdata.LocationGroupFactory;
 import io.restassured.parsing.Parser;
@@ -15,9 +19,6 @@ import java.net.URI;
 import java.util.List;
 
 import static com.marksandspencer.utils.files.FileUtils.readFile;
-import static java.util.Arrays.asList;
-import static org.hamcrest.Matchers.equalTo;
-import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 import static org.skyscreamer.jsonassert.JSONAssert.assertEquals;
 
@@ -29,7 +30,7 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
 
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
-    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-location-group.schema.json";
+    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-expose-location-groups.schema.json";
 
     private static final String EXPECTED_FORMAT = "com/marksandspencer/dataextract/expectedLocationGroupDataExtract.json";
 
@@ -38,6 +39,12 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
 
     @Autowired
     private LocationGroupRepository repository;
+
+    @Autowired
+    private LocationGroupMasterRepository masterRepository;
+
+    @Autowired
+    private LocationGroupMasterGroupingRepository groupingRepository;
 
     @Value("${storage.blob.resourceContext.locationGroupExtract.extractInterval}")
     private int extractInterval;
@@ -51,7 +58,11 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
     @Value("${storage.blob.resourceContext.locationGroupExtract.blobName}")
     private String blobName;
 
-    private List<LocationGroup> testEntities;
+    private List<LocationGroup> locations;
+
+    private List<LocationGroupMaster> locationGroupMasterList;
+
+    private LocationGroupInfo testEntitiy;
 
     @Override
     protected String getExtractName() {
@@ -90,13 +101,17 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
 
     @Override
     protected void createTestEntities() {
-        testEntities = LocationGroupFactory.getLocationGroups();
-        repository.save(testEntities);
+        locations = LocationGroupFactory.getLocationGroups();
+        repository.save(locations);
+        locationGroupMasterList = LocationGroupFactory.getLocationGroupMaster();
+        masterRepository.save(locationGroupMasterList);
+        testEntitiy = groupingRepository.findGroupRelationShipsByParentGroupId();
     }
 
     @Override
     protected void deleteTestEntities() {
-        repository.delete(testEntities);
+        repository.delete(locations);
+        masterRepository.delete(locationGroupMasterList);
     }
 
     @Override
@@ -106,16 +121,12 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
     }
 
     private void assertContent(ValidatableResponse blobContent) {
-        LocationGroup[] allLocationGroups =
-                blobContent
-                        .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(LocationGroup[].class);
-
-        assertThat(allLocationGroups.length, equalTo(testEntities.size()));
-
-        List<LocationGroup> locationGroupAsList = asList(allLocationGroups);
-
-        testEntities.forEach(testEntity -> assertTestEntities(locationGroupAsList, testEntity));
+        LocationGroupInfo locationGroupInfo = blobContent.defaultParser(Parser.JSON)
+                        .extract().as(LocationGroupInfo.class);
+        testEntitiy.getLocations().forEach(testEntity -> assertTrue(locationGroupInfo.getLocations().contains(testEntity)));
+        testEntitiy.getGroupRelationships().forEach(testEntity -> {
+            assertTrue(locationGroupInfo.getGroupRelationships().contains(testEntity));
+        });
     }
 
     /**
@@ -129,13 +140,8 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
         String bodyJson = blobContent.extract().body().asString();
 
         String expectedJson = readFile(EXPECTED_FORMAT);
-
-        //Only makes sense with strict. The order should not matter, why strict can be too strict, but the presence of fields does matter, therefore strict is needed.
-        assertEquals(expectedJson, bodyJson, true);
+        assertEquals(expectedJson, bodyJson, false);
     }
 
-    private void assertTestEntities(List<LocationGroup> allLocationGroups, LocationGroup testEntity) {
-        assertTrue(allLocationGroups.contains(testEntity));
-    }
 
 }

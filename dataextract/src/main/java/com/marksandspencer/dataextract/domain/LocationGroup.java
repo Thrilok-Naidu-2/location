@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.dataextract.domain.group.enums.ParentGroupID;
-import com.marksandspencer.dataextract.domain.group.enums.ParentGroupName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -20,17 +19,17 @@ public class LocationGroup {
 
     @Id
     @JsonProperty("ID")
-    private String locationGroupId;
+    private String locationId;
 
     @JsonProperty
     private List<ParentGroup> parentGroups;
 
-    public String getLocationGroupId() {
-        return locationGroupId;
+    public String getLocationId() {
+        return locationId;
     }
 
-    public void setLocationGroupId(String locationGroupId) {
-        this.locationGroupId = locationGroupId;
+    public void setLocationId(String locationId) {
+        this.locationId = locationId;
     }
 
     public List<ParentGroup> getParentGroups() {
@@ -50,7 +49,7 @@ public class LocationGroup {
         final LocationGroup location = (LocationGroup) o;
 
         return new EqualsBuilder()
-                .append(locationGroupId, location.locationGroupId)
+                .append(locationId, location.locationId)
                 .append(parentGroups, location.parentGroups)
                 .isEquals();
     }
@@ -58,7 +57,7 @@ public class LocationGroup {
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(locationGroupId)
+                .append(locationId)
                 .append(parentGroups)
                 .toHashCode();
     }
@@ -66,7 +65,7 @@ public class LocationGroup {
     @Override
     public String toString() {
         return new ToStringBuilder(this)
-                .append("locationGroupId", locationGroupId)
+                .append("locationGroupId", locationId)
                 .append("parentGroups", parentGroups)
                 .toString();
     }
@@ -77,7 +76,7 @@ public class LocationGroup {
         private ParentGroupID parentGroupId;
 
         @JsonProperty
-        private ParentGroupName name;
+        private String name;
 
         @JsonProperty
         private List<Group> groups;
@@ -90,11 +89,11 @@ public class LocationGroup {
             this.parentGroupId = parentGroupId;
         }
 
-        public ParentGroupName getName() {
+        public String getName() {
             return name;
         }
 
-        public void setName(ParentGroupName name) {
+        public void setName(String name) {
             this.name = name;
         }
 
