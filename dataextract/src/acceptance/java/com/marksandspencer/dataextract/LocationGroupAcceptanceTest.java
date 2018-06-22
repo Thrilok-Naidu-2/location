@@ -140,9 +140,7 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
         String bodyJson = blobContent.extract().body().asString();
 
         String expectedJson = readFile(EXPECTED_FORMAT);
-
-        //Only makes sense with strict. The order should not matter, why strict can be too strict, but the presence of fields does matter, therefore strict is needed.
-        assertEquals(expectedJson, bodyJson, true);
+        assertEquals(expectedJson, bodyJson, false);
     }
 
 
