@@ -40,6 +40,12 @@ public class LocationGroup {
     private String messageId;
 
     @JsonProperty
+    private String offset;
+
+    @JsonProperty
+    private String idocNumber;
+
+    @JsonProperty
     private ParentGroupType parentGroupId;
 
     @JsonProperty
@@ -77,6 +83,22 @@ public class LocationGroup {
         this.messageId = messageId;
     }
 
+    public String getOffset() {
+        return offset;
+    }
+
+    public void setOffset(final String offset) {
+        this.offset = offset;
+    }
+
+    public String getIdocNumber() {
+        return idocNumber;
+    }
+
+    public void setIdocNumber(final String idocNumber) {
+        this.idocNumber = idocNumber;
+    }
+
     public ParentGroupType getParentGroupId() {
         return parentGroupId;
     }
@@ -107,6 +129,7 @@ public class LocationGroup {
                 .append(messageId, that.messageId)
                 .append(parentGroupId, that.parentGroupId)
                 .append(groupName, that.groupName)
+                .append(idocNumber, this.idocNumber)
                 .isEquals();
     }
 
@@ -118,6 +141,7 @@ public class LocationGroup {
                 .append(messageId)
                 .append(parentGroupId)
                 .append(groupName)
+                .append(idocNumber)
                 .toHashCode();
     }
 
@@ -128,8 +152,10 @@ public class LocationGroup {
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("lastUpdated", lastUpdated)
                 .append("messageId", messageId)
+                .append("offset", offset)
                 .append("parentGroupId", parentGroupId)
                 .append("groupName", groupName)
+                .append("idocNumber", idocNumber)
                 .toString();
     }
 }

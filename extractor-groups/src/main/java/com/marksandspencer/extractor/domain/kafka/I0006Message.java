@@ -84,11 +84,19 @@ public class I0006Message {
     }
 
     public static class Idoc {
+
+        @XStreamAlias("EDI_DC40")
+        private EdiDc40 ediDc40;
+
         @XStreamAlias("E1KLAHM")
         private E1klahm e1klahm;
 
         @XStreamAlias("E1OCLFM")
         private E1oclfm e1oclfm;
+
+        public EdiDc40 getEdiDc40() {
+            return ediDc40;
+        }
 
         public E1klahm getE1klahm() {
             return e1klahm;
@@ -96,6 +104,20 @@ public class I0006Message {
 
         public E1oclfm getE1oclfm() {
             return e1oclfm;
+        }
+    }
+
+    public static class EdiDc40 {
+
+        @XStreamAlias("DOCNUM")
+        private String docNum;
+
+        public String getDocNum() {
+            return docNum;
+        }
+
+        public void setDocNum(final String docNum) {
+            this.docNum = docNum;
         }
     }
 

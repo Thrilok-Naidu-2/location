@@ -28,7 +28,7 @@ public class LocationGroupsExtractor {
 
     private static final String MDC_KEY_TRANSACTION_ID = "transactionId";
 
-    private static final String MDC_KEY_OFFSET = "offset";
+    public static final String MDC_KEY_OFFSET = "offset";
 
     private static final String MDC_KEY_MESSAGE_ID = "messageId";
 
