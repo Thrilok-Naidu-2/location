@@ -9,7 +9,8 @@ public enum ParentGroupID {
     ZGMSOC,
     ZFDPE,
     ZGMCCL,
-    ZFDCS;
+    ZFDCS,
+    ZF9;
 
     @JsonValue
     public String value() {
