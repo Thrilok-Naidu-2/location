@@ -156,11 +156,11 @@ public class LocationGroupCreateUpdateHandler {
 
     private boolean isMoreRecentOrSameAsExisting(Instant newTimestamp, Instant existingTimestamp) {
         if (existingTimestamp == null) {
-            logger.warn("No last updated timestamp was found for existing supplier.");
+            logger.warn("No last updated timestamp was found for existing doc.");
             return true;
         }
         if (newTimestamp == null) {
-            logger.warn("No last updated timestamp was found for new supplier.");
+            logger.warn("No last updated timestamp was found for new doc.");
             return false;
         }
         int cmp = newTimestamp.compareTo(existingTimestamp);
