@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.LocationGroup;
 import com.marksandspencer.extractor.domain.persistence.LocationsGroups;
 import com.marksandspencer.extractor.domain.persistence.ParentGroupType;
 import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
+import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
@@ -13,6 +14,7 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -74,6 +76,8 @@ public class I0006MessageUpdateParser {
                 LocationGroup locationGroup = new LocationGroup();
                 locationGroup.setLocationGroupId((String) this.commonUtils.requiredFieldConversion(e1klahm.getClazz(), "groupId"));
                 locationGroup.setMessageId(retrieveMessageId(header));
+                locationGroup.setOffset(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
+                locationGroup.setIdocNumber(retrieveIdocNumber(idoc));
                 locationGroup.setLastUpdatedSource(retrieveMessageTimestamp(header));
                 locationGroup.setParentGroupId(parentGroupType);
                 if (CollectionUtils.isNotEmpty(e1klahm.getE1sworm())) {
@@ -126,6 +130,8 @@ public class I0006MessageUpdateParser {
                     if (!parentGroupList.isEmpty()) {
                         LocationsGroups locationsGroups = new LocationsGroups();
                         locationsGroups.setMessageId(retrieveMessageId(header));
+                        locationsGroups.setOffset(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
+                        locationsGroups.setIdocNumber(retrieveIdocNumber(idoc));
                         locationsGroups.setLastUpdatedSource(retrieveMessageTimestamp(header));
                         locationsGroups.setId((String) this.commonUtils.requiredFieldConversion(locationId, "id"));
                         locationsGroups.setParentGroups(parentGroupList);
@@ -147,5 +153,10 @@ public class I0006MessageUpdateParser {
     private String retrieveMessageId(final I0006Message.Header header) {
         String messageId =  header != null ? header.getMessageId() : null;
         return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
+    }
+
+    private String retrieveIdocNumber(final I0006Message.Idoc idoc) {
+        String idocNumber =  idoc.getEdiDc40() != null ? idoc.getEdiDc40().getDocNum() : null;
+        return (String) commonUtils.requiredFieldConversion(idocNumber, "IdocNumber");
     }
 }

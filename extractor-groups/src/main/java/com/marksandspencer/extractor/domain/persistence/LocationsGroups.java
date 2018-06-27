@@ -32,6 +32,10 @@ public class LocationsGroups {
 
     private String messageId;
 
+    private String offset;
+
+    private String idocNumber;
+
     private List<ParentGroup> parentGroups;
 
     public static class ParentGroup {
@@ -183,6 +187,22 @@ public class LocationsGroups {
         this.messageId = messageId;
     }
 
+    public String getOffset() {
+        return offset;
+    }
+
+    public void setOffset(final String offset) {
+        this.offset = offset;
+    }
+
+    public String getIdocNumber() {
+        return idocNumber;
+    }
+
+    public void setIdocNumber(final String idocNumber) {
+        this.idocNumber = idocNumber;
+    }
+
     public List<ParentGroup> getParentGroups() {
         return parentGroups;
     }
@@ -204,6 +224,7 @@ public class LocationsGroups {
                 .append(lastUpdatedSource, that.lastUpdatedSource)
                 .append(messageId, that.messageId)
                 .append(parentGroups, that.parentGroups)
+                .append(idocNumber, that.idocNumber)
                 .isEquals();
     }
 
@@ -214,6 +235,7 @@ public class LocationsGroups {
                 .append(lastUpdatedSource)
                 .append(messageId)
                 .append(parentGroups)
+                .append(idocNumber)
                 .toHashCode();
     }
 
@@ -224,6 +246,8 @@ public class LocationsGroups {
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("lastUpdated", lastUpdated)
                 .append("messageId", messageId)
+                .append("offset", offset)
+                .append("idocNumber", idocNumber)
                 .append("parentGroups", parentGroups)
                 .toString();
     }
