@@ -138,6 +138,9 @@ public class LocationMetaServiceTest {
 
 		final LocationIntegrityData locationIntegrityData = locationMetaService.startDataIntegrityCheckAsync(defaultLocationIntegrityData, firstFile).get();
 
+		/**Below is the temp solution and we need to revisit later. Without thread sleep the below test would fail
+		 * because the startDataIntegrityCheckAsync will take some time to complete as async process
+		 */
 		Thread.sleep(2000);
 
 		assertEquals(locationIntegrityData.getAdditionalLocationIdsInDB().contains("5012068004377"), true);
@@ -153,9 +156,8 @@ public class LocationMetaServiceTest {
 		final LocationIntegrityData locationIntegrityData = locationMetaService.startDataIntegrityCheckAsync(defaultLocationIntegrityData, firstFile).get();
 
 		/**Below is the temp solution and we need to revisit later. Without thread sleep the below test would fail
-		 * because the startDataIntegrityCheckAsync will take some time to complete
+		 * because the startDataIntegrityCheckAsync will take some time to complete as async process
 		 */
-
 		Thread.sleep(2000);
 
 		assertEquals(locationIntegrityData.getStatus(), COMPLETED);
