@@ -47,15 +47,9 @@ stackTest/build
 
 /stackTest/src/stackTest/resources/locationservice_keystore.jks
 /infra/k8s/prod-kubeconfig.yaml
-/stackTest/src/stackTest/resources/application-credentials.yml
-/webservice/src/main/resources/application-credentials.yml
-/extractor/src/main/resources/application-credentials.yml
-/dataextract/src/main/resources/application-credentials.yml
 /infra/helm/location-service-jmsbridge/credentials_dev.yaml
 /infra/helm/location-service-jmsbridge/credentials_prod.yaml
 /infra/helm/location-service-jmsbridge/credentials_stage.yaml
-/extractor-times/src/main/resources/application-credentials.yml
-/extractor-groups/src/main/resources/application-credentials.yml
 /gradle.properties
 
 /webservice/node_modules
