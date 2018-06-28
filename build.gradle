@@ -73,7 +73,7 @@ subprojects {
 }
 def springBootVersion = '1.5.12.RELEASE'
 // These are all java code applications
-configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times", "extractor-groups","stackTest"]}){
+configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups","stackTest"]}){
     // all java
     apply plugin: "application"
     apply plugin: "java"
@@ -130,7 +130,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
 }
 
 // These are all exposed java modules now
-configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times", "extractor-groups"]}){
+configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups"]}){
     // not stack
     apply plugin: "com.bmuschko.docker-remote-api"
     apply plugin: "com.bmuschko.docker-java-application"
@@ -155,6 +155,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
         compile "commons-collections:commons-collections:3.2"
 
         testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
+        testCompile "io.rest-assured:json-schema-validator:3.0.2"
         testCompile "junit:junit:4.12"
     }
 
@@ -194,7 +195,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
         systemProperties = System.properties
     }
 }
-configure(subprojects.findAll {it.name in ["webservice","dataextract"]}) {
+configure(subprojects.findAll {it.name in ["webservice","webservice-meta","dataextract"]}) {
     apply plugin: "com.moowork.node"
 
     dependencies {
