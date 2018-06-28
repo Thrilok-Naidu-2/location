@@ -1,4 +1,3 @@
-extractor-groups/src/main/resources/application-credentials.yml
 extractor-times/src/main/resources/application-credentials.yml
 infra/concourse/credentials.yml
 infra/concourse/gpg-public.key
