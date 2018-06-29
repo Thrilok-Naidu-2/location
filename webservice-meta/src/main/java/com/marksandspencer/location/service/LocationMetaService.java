@@ -33,4 +33,6 @@ public interface LocationMetaService {
 	 * @param multipartFile multipart file
 	 * */
 	AsyncResult<LocationIntegrityData> startDataIntegrityCheckAsync(LocationIntegrityData locationIntegrityData, MultipartFile multipartFile);
+
+	boolean isAsyncOperationInvoked();
 }

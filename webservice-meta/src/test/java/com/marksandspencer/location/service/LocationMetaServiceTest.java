@@ -20,6 +20,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
+import static org.awaitility.Awaitility.await;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
@@ -124,7 +125,7 @@ public class LocationMetaServiceTest {
 		MockMultipartFile firstFile = new MockMultipartFile(DATA, FILENAME_TXT, TEXT_PLAIN, "5012068004376\n5012068004377\n5012068004379".getBytes());
 		final LocationIntegrityData locationIntegrityData = locationMetaService.startDataIntegrityCheckAsync(defaultLocationIntegrityData, firstFile).get();
 
-		Thread.sleep(2000);
+		await().until(locationMetaService::isAsyncOperationInvoked);
 		assertEquals(locationIntegrityData.getStatus(), COMPLETED);
 		assertEquals(locationIntegrityData.getAdditionalLocationIdsInDB().isEmpty(), true);
 		assertEquals(locationIntegrityData.getAdditionalLocationIdsInCSV().contains("5012068004379"), true);
@@ -138,10 +139,7 @@ public class LocationMetaServiceTest {
 
 		final LocationIntegrityData locationIntegrityData = locationMetaService.startDataIntegrityCheckAsync(defaultLocationIntegrityData, firstFile).get();
 
-		/**Below is the temp solution and we need to revisit later. Without thread sleep the below test would fail
-		 * because the startDataIntegrityCheckAsync will take some time to complete as async process
-		 */
-		Thread.sleep(2000);
+		await().until(locationMetaService::isAsyncOperationInvoked);
 
 		assertEquals(locationIntegrityData.getAdditionalLocationIdsInDB().contains("5012068004377"), true);
 		assertEquals(locationIntegrityData.getAdditionalLocationIdsInCSV().contains("5012068004379"), true);
@@ -155,10 +153,7 @@ public class LocationMetaServiceTest {
 
 		final LocationIntegrityData locationIntegrityData = locationMetaService.startDataIntegrityCheckAsync(defaultLocationIntegrityData, firstFile).get();
 
-		/**Below is the temp solution and we need to revisit later. Without thread sleep the below test would fail
-		 * because the startDataIntegrityCheckAsync will take some time to complete as async process
-		 */
-		Thread.sleep(2000);
+		await().until(locationMetaService::isAsyncOperationInvoked);
 
 		assertEquals(locationIntegrityData.getStatus(), COMPLETED);
 		assertEquals(locationIntegrityData.getAdditionalLocationIdsInDB().isEmpty(), true);
