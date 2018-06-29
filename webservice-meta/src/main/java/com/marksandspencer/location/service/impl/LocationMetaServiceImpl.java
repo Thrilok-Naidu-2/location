@@ -39,7 +39,7 @@ public class LocationMetaServiceImpl implements LocationMetaService {
 
 	private final Log logger = LogFactory.getLog(getClass());
 
-	private volatile boolean initialized = false;
+	private volatile boolean isAsyncOperationInvoked = false;
 
 	public LocationMetaServiceImpl(final LocationRepository locationRepository, final LocationIntegrityDataRepository locationIntegrityDataRepository) {
 		this.locationRepository = locationRepository;
@@ -92,7 +92,7 @@ public class LocationMetaServiceImpl implements LocationMetaService {
 			final ExecutorService executor = newFixedThreadPool(10);
 			executor.execute(() -> {
 				try {
-					initialized = true;
+					isAsyncOperationInvoked = true;
 					compareData(locationIntegrityData, multipartFile, locationIds, presentInCsvNotInDb, presentInDbNotInCsv);
 				} catch (IOException e) {
 					logger.error("exception occured while running comparison " + e.getMessage());
@@ -141,7 +141,7 @@ public class LocationMetaServiceImpl implements LocationMetaService {
 
 	@Override
 	public boolean isAsyncOperationInvoked() {
-		return initialized;
+		return isAsyncOperationInvoked;
 	}
 }
 
