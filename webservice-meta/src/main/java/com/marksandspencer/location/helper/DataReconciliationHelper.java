@@ -2,6 +2,7 @@ package com.marksandspencer.location.helper;
 
 import com.google.common.collect.Iterators;
 import com.google.common.collect.PeekingIterator;
+import com.marksandspencer.utils.csv.CsvUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -21,7 +22,7 @@ public class DataReconciliationHelper {
 
 
 		while (scanner.hasNext()) {
-			List<String> line = CSVUtils.parseLine(scanner.nextLine());
+			List<String> line = CsvUtils.parseLine(scanner.nextLine());
 			if (StringUtils.isNumeric(line.get(0))) {
 				locationIds.add(line.get(0));
 			}
