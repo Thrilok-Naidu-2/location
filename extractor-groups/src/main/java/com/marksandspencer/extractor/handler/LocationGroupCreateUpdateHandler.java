@@ -114,18 +114,18 @@ public class LocationGroupCreateUpdateHandler {
     private void saveLocationsGroups(LocationsGroups locationsGroups) {
         LocationsGroups existingLocationsGroups = locationsGroupsRepository.findOne(locationsGroups.getId());
         if (existingLocationsGroups == null) {
-            logger.info("Location's group does not exist yet.");
+            logger.info("Location's group does not exist yet with id " + locationsGroups.getId());
             locationsGroupsRepository.save(locationsGroups);
             logger.info("Location's groups saved successfully");
         } else {
-            logger.info("Location's groups already exist.");
+            logger.info("Location's groups already exist for location Id " + locationsGroups.getId());
             Instant newTimestamp = locationsGroups.getLastUpdatedSource();
             Instant existingTimestamp = existingLocationsGroups.getLastUpdatedSource();
             if (isMoreRecentOrSameAsExisting(newTimestamp, existingTimestamp)) {
                 locationsGroupsRepository.save(locationsGroups);
                 logger.info("Location's groups updated successfully");
             } else {
-                logger.info("Location's groups are not the most recent. Ignoring.");
+                logger.info("Location's groups are not the most recent. Ignoring. Existing time stamp " + existingTimestamp + " and recent time stamp"  + newTimestamp);
             }
         }
     }
@@ -136,7 +136,7 @@ public class LocationGroupCreateUpdateHandler {
             logger.info("Processing the Location group Info.");
             LocationGroup existingLocationGroup = locationGroupMasterRepository.findOne(locationGroup.getLocationGroupId());
             if (existingLocationGroup == null) {
-                logger.info("Location group does not exist yet.");
+                logger.info("Location group does not exist yet with id " + locationGroup.getLocationGroupId());
                 locationGroupMasterRepository.save(locationGroup);
                 logger.info("Location group saved successfully");
             } else {
@@ -147,7 +147,7 @@ public class LocationGroupCreateUpdateHandler {
                     locationGroupMasterRepository.save(locationGroup);
                     logger.info("Location group updated successfully");
                 } else {
-                    logger.info("Location group is not the most recent. Ignoring.");
+                    logger.info("Location group is not the most recent. Ignoring. Existing time stamp " + existingTimestamp + " and recent time stamp"  + newTimestamp);
                 }
             }
         }
@@ -156,11 +156,11 @@ public class LocationGroupCreateUpdateHandler {
 
     private boolean isMoreRecentOrSameAsExisting(Instant newTimestamp, Instant existingTimestamp) {
         if (existingTimestamp == null) {
-            logger.warn("No last updated timestamp was found for existing supplier.");
+            logger.warn("No last updated timestamp was found for existing doc.");
             return true;
         }
         if (newTimestamp == null) {
-            logger.warn("No last updated timestamp was found for new supplier.");
+            logger.warn("No last updated timestamp was found for new doc.");
             return false;
         }
         int cmp = newTimestamp.compareTo(existingTimestamp);

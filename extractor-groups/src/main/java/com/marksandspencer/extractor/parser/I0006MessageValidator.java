@@ -33,11 +33,19 @@ public class I0006MessageValidator {
      */
     private void validatePayload(final I0006Message i0006Message) {
 
-        if (i0006Message.getPayload() == null || i0006Message.getPayload().getClsmas03() == null
-                || CollectionUtils.isEmpty(i0006Message.getPayload().getClsmas03().getIdocList())) {
+        if (i0006Message.getPayload() == null || (isClsMas03Null(i0006Message.getPayload())
+                && isZmdeClfmas01Ext001Null(i0006Message.getPayload()))) {
             throw new MessageValidationException("Payload is null for I0006 message with header timestamp "
                     + (i0006Message.getHeader() != null ? i0006Message.getHeader().getCreatedAt() : null));
         }
+    }
+
+    private boolean isClsMas03Null(I0006Message.Payload payload) {
+        return (payload.getClsmas03() == null || CollectionUtils.isEmpty(payload.getClsmas03().getIdocList()));
+    }
+
+    private boolean isZmdeClfmas01Ext001Null(I0006Message.Payload payload) {
+        return (payload.getZmdeClfmas01Ext001() == null || CollectionUtils.isEmpty(payload.getZmdeClfmas01Ext001().getIdocList()));
     }
 
     public boolean isValidLocationGroup(I0006Message.Idoc idoc) {
