@@ -66,4 +66,4 @@ stackTest/build
 /dataextract/node_modules
 /dataextract/deref.js
 /dataextract/package.json
-/resources/contract/raml-deref 
+/resources/contract/raml-deref
