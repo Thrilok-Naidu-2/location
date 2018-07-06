@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "fromDate": {
+      "type": "string"
+    },
+    "toDate": {
+      "type": "string"
+    },
+    "additionalLocationIdsInCSV": {
+      "type": "array"
+    },
+    "additionalLocationIdsInDB": {
+      "type": "array"
+    },
+    "status": {
+      "type": "string"
+    },
+    "lastUpdated": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "fromDate",
+    "toDate",
+    "additionalLocationIdsInCSV",
+    "additionalLocationIdsInDB",
+    "status",
+    "lastUpdated"
+  ]
+}
