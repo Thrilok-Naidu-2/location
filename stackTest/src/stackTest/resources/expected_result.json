@@ -1,56 +1,98 @@
 {
-  "locationId": "1234567004386",
-  "sapSiteCode": "9999",
-  "locationDescription": "LIVERPOOL",
-  "locationName": "LIVERPOOL",
-  "telephone":{
-    "phoneNumber": "0151 708 8383",
+  "locationId": "5012068052537",
+  "sapSiteCode": "5253",
+  "locationDescription": "KINGS CHELT HOME FD",
+  "locationName": "KINGSDITCH CHELTENHAM HOME FD",
+  "telephone": {
+    "phoneNumber": "01242 529823",
     "phoneType": "Office1"
   },
   "address": {
-    "city": "Liverpool",
-    "postcode": "L1 1DF",
+    "city": "Tewkesbury Road Cheltenham",
+    "postcode": "GL51 9PG",
     "country": "GB",
-    "addressLine": "35 Church Street"
+    "addressLine": "Unit 7 Kingsditch Retail Park"
   },
-  "locationProfile": "MSStores",
+  "locationProfile": "PartnerStores",
   "locationCategory": "Store",
-  "currencyCode": "GBP",
-  "language":"ND",
-  "locationOpeningDate": "1928-11-28",
+  "currencyCode": "INR",
+  "language": "EN",
+  "locationOpeningDate": "2011-06-15",
   "locationClosingDate": "9999-12-31",
-  "locationStatus":{
+  "locationStatus": {
     "blockingReason": "OpenForDelivery",
-    "blockFromDate": "1988-01-01T00:00:00Z",
+    "blockFromDate": "2013-06-30T00:00:00Z",
     "blockToDate": "9999-12-31T00:00:00Z"
   },
-  "legacyShortDesc": "012",
   "facilities": {
-    "bakery": true,
-    "deli": false,
-    "patisserie": false,
-    "coffeeShop": true,
-    "newSellingChannel": false,
-    "customerOrdering": true,
-    "hotFoodSeating": false,
-    "tillPointSales": true,
-    "foods": true,
+    "foods": false,
     "cH": true
   },
-  "salesOrganisation" : "1000",
-  "distributionChannel" : "01",
-  "priceList" : "05",
-  "operatorId" : "N0100007",
-  "cHType": "InternationalWholesaleAccount",
-  "foodType": "tradingStore",
+  "salesOrganisation": "7041",
+  "distributionChannel": "01",
+  "priceList": "41",
+  "cHType": "InternationalWholesaleStore",
   "stockMaintainInd": [
     {
-      "nodeId": "F5-F01",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
+    },
+    {
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
       "nodeId": "NotDefined",
       "indicator": false
     }
-  ]
+  ],
+  "foodType": "tradingStore"
 }
