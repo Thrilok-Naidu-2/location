@@ -50,7 +50,6 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_TIMES = "expected_result_times.json";
 
-
     private static final String MESSAGE_XML_FILENAME = "sample-location.xml";
 
     private static final String FIELD_ID = "locationId";
