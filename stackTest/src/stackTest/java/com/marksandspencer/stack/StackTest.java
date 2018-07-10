@@ -48,6 +48,9 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
+    private static final String EXPECTED_RESULT_TIMES = "expected_result_times.json";
+
+
     private static final String MESSAGE_XML_FILENAME = "sample-location.xml";
 
     private static final String FIELD_ID = "locationId";
@@ -55,6 +58,8 @@ public class StackTest {
     private static final String PATH_BASE = "/api/locations/v1/";
 
     private static final String PATH_ID = "id/";
+
+    private static final String LOCATION_TIMES_PATH = "times/";
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
@@ -105,6 +110,20 @@ public class StackTest {
 
         assertResponseAsExpected();
     }
+
+    @Test
+    public void shouldGetLocationTimesWhenMessageIsPushedToMq() throws Exception {
+        useXmlFromFile(MESSAGE_XML_FILENAME);
+        expectFromFile(EXPECTED_RESULT_TIMES);
+
+        assertExpectedNotInDatabase();
+
+        sendToMq();
+        pollRequests(LOCATION_TIMES_PATH + expectedId);
+
+        assertResponseAsExpected();
+    }
+
 
     private void expectFromFile(final String fileName) {
         expected = getJsonFromFile(fileName);
