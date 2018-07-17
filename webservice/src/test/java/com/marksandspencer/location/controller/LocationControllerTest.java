@@ -105,15 +105,6 @@ public class LocationControllerTest {
 	}
 
 	@Test
-	public void shouldGetLocationByNameForJson() {
-		when(locationService.getLocationByName(locationName)).thenReturn(LocationFactory.getLocation());
-
-		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
-				.when().get(LOCATION_PATH + getLocationPathName + locationName).then().statusCode(HttpStatus.SC_OK).assertThat()
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
-	}
-
-	@Test
 	public void shouldGetNotAcceptableForGetLocationByIdForXml() {
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(mockMvcBuilder)
 				.when().get(LOCATION_PATH + getLocationPathId + mockedLocationId).then().statusCode(HttpStatus.SC_NOT_ACCEPTABLE);
