@@ -175,17 +175,6 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void getsLocationByName() {
-		given()
-				.config(relaxedValidationConfig)
-				.when()
-				.get(path + V1 + getLocationPathName + testService.getLocationName())
-				.then()
-				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
-	}
-
-	@Test
 	public void searchLocations() {
 		given()
 				.config(relaxedValidationConfig)

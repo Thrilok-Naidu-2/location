@@ -104,11 +104,6 @@ public class LocationController {
 		return new ResponseEntity<>(locationService.getLocationById(locationId), HttpStatus.OK);
 	}
 
-	@RequestMapping(value = "/v1/name/{locationName}", method = RequestMethod.GET, produces = {"application/json"})
-	public ResponseEntity<Location> getLocationByLocationName(@PathVariable final String locationName) {
-		return new ResponseEntity<>(locationService.getLocationByName(locationName), HttpStatus.OK);
-	}
-
 	/**
 	 * Returns a list of the given locations.
 	 *
