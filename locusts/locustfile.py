@@ -1,25 +1,25 @@
 from locust import HttpLocust, TaskSet, task
 import json, random
+import common_lib as lib
 
 locationIds = []
 locationNames = []
 locationSapCodes = []
-headers = {"Authorization": "Basic bWZzOmRlbW8=", "Content-Type": "application/json"}
 
 
 class DexTests(TaskSet):
 
     @task(1)
     def locations(self):
-        response = self.client.get(url="/api/locations/v1/dataextract", headers=headers)
+        lib.get_http_request(self.client, url="/api/locations/v1/dataextract")
 
     @task(1)
     def locations_times(self):
-        response = self.client.get(url="/api/locations/v1/times/dataextract", headers=headers)
+        lib.get_http_request(self.client, url="/api/locations/v1/times/dataextract")
 
     @task(1)
     def locations_groups(self):
-        response = self.client.get(url="/api/locations/v1/group/dataextract", headers=headers)
+        lib.get_http_request(self.client, url="/api/locations/v1/group/dataextract")
 
 
 class WebTests(TaskSet):
@@ -27,48 +27,52 @@ class WebTests(TaskSet):
     def on_start(self):
         self.listing()
 
+
     @task(1)
     def listing(self):
-        response = self.client.get(url="/api/locations/v1/listing", headers=headers)
+        response = lib.get_http_request(self.client, url="/api/locations/v1/listing")
         parsed_response = json.loads(response.content)
         for i in range(parsed_response["locations"]["listing"]["size"]):
             locationIds.append(parsed_response["locations"]["listing"]["content"][i]["locationId"])
             locationNames.append(parsed_response["locations"]["listing"]["content"][i]["locationName"])
-            locationSapCodes.append(parsed_response["locations"]["listing"]["content"][i]["sapSiteCode"])
+            try:
+                locationSapCodes.append(parsed_response["locations"]["listing"]["content"][i]["sapSiteCode"])
+            except KeyError:
+                continue
 
     @task(2)
     def location_details_id(self):
-        response = self.client.get(url="/api/locations/v1/id/" + random.choice(locationIds), name="/api/locations/v1/id/[id]", headers=headers)
+        lib.get_http_request(self.client, url="/api/locations/v1/id/" + random.choice(locationIds), name="/api/locations/v1/id/[id]")
 
     @task(2)
     def location_groups_id(self):
-        response = self.client.get(url="/api/locations/v1/locationgroup/" + random.choice(locationIds), name="/api/locations/v1/locationgroup/[id]", headers=headers)
+        lib.get_http_request(self.client, url="/api/locations/v1/locationgroup/" + random.choice(locationIds), name="/api/locations/v1/locationgroup/[id]")
 
     @task(2)
     def location_times_id(self):
-        response = self.client.get(url="/api/locations/v1/times/" + random.choice(locationIds), name="/api/locations/v1/times/[id]", headers=headers)
+        lib.get_http_request(self.client, url="/api/locations/v1/times/" + random.choice(locationIds), name="/api/locations/v1/times/[id]")
 
     @task(2)
     def location_details_post_ids(self):
-        response = self.client.post(url="/api/locations/v1/ids", data=json.dumps({"locationId": locationIds}), headers=headers)
+        lib.post_http_request(self.client, url="/api/locations/v1/ids", data=json.dumps({"locationId": locationIds}))
 
     @task(2)
     def location_details_post_sap_codes(self):
-        response = self.client.post(url="/api/locations/v1/details/sapSiteCodes", data=json.dumps({"sapSiteCode": locationSapCodes}), headers=headers)
+        lib.post_http_request(self.client, url="/api/locations/v1/details/sapSiteCodes", data=json.dumps({"sapSiteCode": locationSapCodes}))
 
     @task(2)
     def location_details_sap_code(self):
-        response = self.client.get(url="/api/locations/v1/details", params = {"sapSiteCode": random.choice(locationSapCodes)}, name="/api/locations/v1/details?[sapSiteCode]", headers=headers)
+        lib.get_http_request(self.client, url="/api/locations/v1/details", params = {"sapSiteCode": random.choice(locationSapCodes)}, name="/api/locations/v1/details?[sapSiteCode]")
 
     @task(2)
     def location_search_name(self):
         # First 5 letters in the chosen name
-        response = self.client.get(url="/api/locations/v1/search", params={"locationName": random.choice(locationNames)[:5]}, name="/api/locations/v1/search?[name]", headers=headers)
+        lib.get_http_request(self.client, url="/api/locations/v1/search", params={"locationName": random.choice(locationNames)[:5]}, name="/api/locations/v1/search?[name]")
 
     @task(2)
     def location_search_id(self):
         # last 4 numbers in the chosen Id
-        response = self.client.get(url="/api/locations/v1/search", params={"locationId": random.choice(locationIds)[-4:]}, name="/api/locations/v1/search?[id]", headers=headers)
+        lib.get_http_request(self.client, url="/api/locations/v1/search", params={"locationId": random.choice(locationIds)[-4:]}, name="/api/locations/v1/search?[id]")
 
 
 class WebsiteUser(HttpLocust):
