@@ -15,3 +15,6 @@
 - trigger for nexus 
 - trigger build for deployment to stage
 - trigger build for deployment to stage
+- trigger build for deployment to stage
+- trigger pipeline for dev build
+- trigger build in dev for stack test

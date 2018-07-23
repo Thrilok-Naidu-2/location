@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
+import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.ValidatableResponse;
@@ -24,6 +25,7 @@ import java.net.URI;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
@@ -34,6 +36,7 @@ import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.startsWith;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -64,6 +67,10 @@ public abstract class BaseExtractAcceptanceTests {
     protected static final String ONGOING_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-ongoing-response.schema.json";
 
     protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
+
+    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+
+    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
     @LocalServerPort
     protected int port;
@@ -314,6 +321,12 @@ public abstract class BaseExtractAcceptanceTests {
         Instant expiresAt = Instant.parse(expires);
 
         assertEquals(getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
+    }
+
+    @Test
+    public void shouldValidateRamlForApiConsole() {
+        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+        assertTrue(validationResults.isEmpty());
     }
 
 }

@@ -8,6 +8,10 @@
       "phoneNumber": "020 7935 7954",
       "phoneType": "Office1"
     },
+    "email": {
+      "emailAddress": "john.doe@gorman.com",
+      "emailType": "Office1"
+    },
     "address": {
       "city": "London",
       "postcode": "W1C 1AP",
@@ -36,14 +40,26 @@
       "newSellingChannel": false,
       "customerOrdering": true,
       "hotFoodSeating": false,
-      "tillPointSales": true,
+      "tillPointScales": true,
       "foods": true,
       "cH": true
     },
+    "cHType": "ConStore",
     "salesOrganisation" : "1000",
     "distributionChannel" : "01",
     "priceList" : "05",
-    "foodType": "tradingStore"
+    "operatorID": "N0100007",
+    "foodType": "tradingStore",
+    "stockMaintainInd" : [
+      {
+        "nodeId" : "F5-F01",
+        "indicator" : true
+      },
+      {
+        "nodeId" : "F5-F02",
+        "indicator" : true
+      }
+    ]
   },
   {
     "locationId": "5012068013125",
@@ -53,6 +69,10 @@
     "telephone": {
       "phoneNumber": "01423 847548",
       "phoneType": "Office1"
+    },
+    "email": {
+      "emailAddress": "john.doe@gorman.com",
+      "emailType": "Office1"
     },
     "address": {
       "city": "HARROGATE",
@@ -82,13 +102,25 @@
       "newSellingChannel": true,
       "customerOrdering": true,
       "hotFoodSeating": true,
-      "tillPointSales": true,
+      "tillPointScales": true,
       "foods": true,
       "cH": true
     },
+    "cHType": "ConStore",
     "salesOrganisation" : "1000",
     "distributionChannel" : "01",
     "priceList" : "05",
-    "foodType": "tradingStore"
+    "operatorID": "N0100007",
+    "foodType": "tradingStore",
+    "stockMaintainInd" : [
+      {
+        "nodeId" : "F5-F01",
+        "indicator" : true
+      },
+      {
+        "nodeId" : "F5-F02",
+        "indicator" : true
+      }
+    ]
   }
 ]

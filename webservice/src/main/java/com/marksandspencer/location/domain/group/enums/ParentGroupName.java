@@ -10,6 +10,7 @@ public enum ParentGroupName {
     ShapeOfChain,
     PromotionEnds,
     FoodsShapeOfChain,
+    MinimumSalesPrice,
     NotDefined;
 
     @Override

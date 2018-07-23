@@ -4,19 +4,19 @@
 	"type": "object",
 	"properties": {
 		"ID": {
-			"description": "GLN of the asscociated loactions. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK",
+			"description": "GLN of the asscociated locations. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK",
 			"type": "string",
 			"minLength": 13,
 			"maxLength": 13
 		},
 		"parentGroups": {
-			"description": "Retrieve only groups, wher e the parentGroup is  ZFIDIV, ZGMDIV, ZGMARE, ZGMSOC, ZFDPE, ZGMCCL, ZFDCS ",
+			"description": "Retrieve only groups, where the parentGroup is  ZFIDIV, ZGMDIV, ZGMARE, ZGMSOC, ZFDPE, ZGMCCL, ZFDCS, ZF9",
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
 					"parentGroupId": {
-						"description": "Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain",
+						"description": "Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZF9 to minimum sales price",
 						"type": "string",
 						"enum": [
 							"ZFIDIV",
@@ -25,7 +25,8 @@
 							"ZGMSOC",
 							"ZFDPE",
 							"ZGMCCL",
-							"ZFDCS"
+							"ZFDCS",
+							"ZF9"
 						]
 					},
 					"name": {
@@ -39,7 +40,8 @@
 							"ShapeOfChain",
 							"PromotionEnds",
 							"FoodsShapeOfChain",
-							"NotDefined"
+							"NotDefined",
+							"MinimumSalesPrice"
 						]
 					},
 					"groups": {

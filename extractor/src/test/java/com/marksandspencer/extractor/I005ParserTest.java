@@ -48,7 +48,7 @@ public class I005ParserTest {
         final List<Location> locationList = parser.parse(I0005MessageFactory.buildMockedSiteCdf());
         final Location location = locationList.get(0);
         assertThat(location.getCurrencyCode(), is("EUR"));
-        assertThat(location.getLocationId(), is("1234567012349") );
+        assertThat(location.getLocationId(), is("1234567012346") );
         assertThat(location.getSapSiteCode(), is("0437"));
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC") );
         assertThat(location.getLocationName(), is("SUPPLIER"));
@@ -63,7 +63,7 @@ public class I005ParserTest {
         final List<Location> locationList = parser.parse(buildMockedSiteCdfFacilityTest());
         final Location location = locationList.get(0);
         assertThat(location.getCurrencyCode(), is("EUR"));
-        assertThat(location.getLocationId(), is("1234567012349"));
+        assertThat(location.getLocationId(), is("1234567012346"));
         assertThat(location.getSapSiteCode(), is("0437"));
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC"));
         assertThat(location.getLocationName(), is("SUPPLIER"));
@@ -71,7 +71,7 @@ public class I005ParserTest {
         assertThat(location.getLastUpdatedSource().toString(), is(DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_SOURCE).toString()));
         assertThat(location.getFacilities().getTillPointSales(), is(true));
         assertThat(location.getFacilities().getNewSellingChannel(), is(true));
-	    assertThat(location.getFacilities().getBakery(), is(false));
+        assertNull(location.getFacilities().getBakery());
         assertThat(location.getFacilities().getFoods(), is(true));
         assertThat(location.getMessageId(), is(I0005MessageFactory.MESSAGE_ID));
     }
@@ -92,13 +92,13 @@ public class I005ParserTest {
         final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
         site.setIntlLocNo1("7654321");
         site.setIntLocNo2("04321");
-        site.setIntLocNoInd("9");
+        site.setIntLocNoInd("0");
         siteMessage.getPayload().getSite().add(site);
 
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(2, locationList.size());
-        assertThat(locationList.get(0).getLocationId(), is("1234567012349") );
-        assertThat(locationList.get(1).getLocationId(), is("7654321043219") );
+        assertThat(locationList.get(0).getLocationId(), is("1234567012346") );
+        assertThat(locationList.get(1).getLocationId(), is("7654321043210") );
     }
 
     @Test

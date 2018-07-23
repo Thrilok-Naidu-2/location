@@ -8,3 +8,4 @@
 * Trigger for production cfg change
 * Triggering a new build
 * Trigger for nexus
+* trigger for new console version

@@ -52,6 +52,7 @@ plugins {
     id "java"
     id "com.bmuschko.docker-remote-api" version "3.0.5"
     id "com.bmuschko.docker-java-application" version "3.0.11"
+    id "com.moowork.node" version "1.2.0"
 }
 
 subprojects {
@@ -61,11 +62,18 @@ subprojects {
       flatDir {
           dirs "$rootDir/gradle/dependencies"
       }
+	  maven {
+		credentials {
+			username nexusUsername
+			password nexusPassword
+		}
+		url "${nexusUrl}/repository/maven-releases/"
+	  }
     }
 }
 def springBootVersion = '1.5.12.RELEASE'
 // These are all java code applications
-configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times","stackTest"]}){
+configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups","stackTest"]}){
     // all java
     apply plugin: "application"
     apply plugin: "java"
@@ -122,7 +130,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
 }
 
 // These are all exposed java modules now
-configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-times"]}){
+configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups"]}){
     // not stack
     apply plugin: "com.bmuschko.docker-remote-api"
     apply plugin: "com.bmuschko.docker-java-application"
@@ -144,8 +152,10 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
         compile "ch.qos.logback:logback-access:1.2.1"
         compile "org.javers:javers-core:3.1.0"
         compile "com.thoughtworks.xstream:xstream:1.4.9"
+        compile "commons-collections:commons-collections:3.2"
 
         testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
+        testCompile "io.rest-assured:json-schema-validator:3.0.2"
         testCompile "junit:junit:4.12"
     }
 
@@ -184,4 +194,61 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
     integrationTest {
         systemProperties = System.properties
     }
+}
+configure(subprojects.findAll {it.name in ["webservice","webservice-meta","dataextract"]}) {
+    apply plugin: "com.moowork.node"
+
+    dependencies {
+        compile "org.raml:raml-parser-2:1.0.9"
+    }
+
+    npm_install{
+        copy {
+            from "${project.projectDir}/../api-console/deref.js"
+            into "${project.projectDir}"
+        }
+        copy {
+            from "${project.projectDir}/../api-console/package.json"
+            into "${project.projectDir}"
+        }
+        copy {
+            from "${project.projectDir}/../resources/contract/raml/"
+            into "${project.projectDir}/../resources/contract/raml-deref/"
+        }
+
+        doLast {
+            println("npm install complete")
+        }
+    }
+
+    node {
+        version = '8.1.4'
+        npmVersion = '5.0.3'
+        download = true
+        // distBaseUrl = Custom artifactory location here for node/npm.
+    }
+
+    task derefSchema(type: NodeTask) {
+        script = file('deref.js')
+        args = [ "../resources/contract/raml-deref/"]
+        doLast {
+            copy {
+                println "Copy raml files for ${project.projectDir}"
+                from "${project.projectDir}/../resources/contract/raml-deref/"
+                into "${project.buildDir}/resources/main/contract/raml-deref/"
+            }
+
+            println("derefSchema complete")
+        }
+    }
+
+    task cleanDerefFiles(type: Delete){
+        delete  "${project.projectDir}/../resources/contract/raml-deref/"
+        delete  "${project.projectDir}/package.json"
+        delete  "${project.projectDir}/deref.js"
+    }
+
+    derefSchema.dependsOn npmInstall
+    acceptanceTest.dependsOn derefSchema
+    acceptanceTest.finalizedBy(cleanDerefFiles)
 }

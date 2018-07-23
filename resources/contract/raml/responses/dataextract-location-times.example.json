@@ -41,13 +41,25 @@
               "start": "08:01",
               "end": "18:31"
             },
+            "monday": {
+              "start": "08:02",
+              "end": "18:32"
+            },
             "tuesday": {
               "start": "08:03",
               "end": "18:33"
             },
+            "wednesday": {
+              "start": "08:04",
+              "end": "18:34"
+            },
             "thursday": {
               "start": "08:05",
               "end": "18:35"
+            },
+            "friday": {
+              "start": "08:06",
+              "end": "18:36"
             },
             "saturday": {
               "start": "08:07",
@@ -134,13 +146,25 @@
               "start": "08:01",
               "end": "18:31"
             },
+            "monday": {
+              "start": "08:02",
+              "end": "18:32"
+            },
             "tuesday": {
               "start": "08:03",
               "end": "18:33"
             },
+            "wednesday": {
+              "start": "08:04",
+              "end": "18:34"
+            },
             "thursday": {
               "start": "08:05",
               "end": "18:35"
+            },
+            "friday": {
+              "start": "08:06",
+              "end": "18:36"
             },
             "saturday": {
               "start": "08:07",

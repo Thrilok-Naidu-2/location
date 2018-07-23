@@ -1,6 +1,7 @@
 {
   "credentials" : {
     "webservice/src/main/resources/application-credentials":"location-service-webservice-credentials",
+    "webservice-meta/src/main/resources/application-credentials":"location-service-webservice-meta-credentials",
     "dataextract/src/main/resources/application-credentials":"location-service-dataextract-credentials",
     "extractor/src/main/resources/application-credentials":"location-service-extractor-credentials",
     "stackTest/src/stackTest/resources/application-credentials":"location-service-stackTest-credentials",

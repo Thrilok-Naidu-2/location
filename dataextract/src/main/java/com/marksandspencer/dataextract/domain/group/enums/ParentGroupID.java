@@ -1,18 +1,25 @@
 package com.marksandspencer.dataextract.domain.group.enums;
 
-import com.fasterxml.jackson.annotation.JsonValue;
-
 public enum ParentGroupID {
-    ZFIDIV,
-    ZGMDIV,
-    ZGMARE,
-    ZGMSOC,
-    ZFDPE,
-    ZGMCCL,
-    ZFDCS;
+    ZFIDIV("FinanceDivision"),
+    ZGMDIV("Division"),
+    ZGMARE("Area"),
+    ZGMSOC("shapeOfChain"),
+    ZFDPE("PromotionEnds"),
+    ZGMCCL("StoreClass"),
+    ZFDCS("FoodsShapeOfChain"),
+    ZF9("MinimumSalesPrice"),
+    NOTDEF("NotDefined");
 
-    @JsonValue
-    public String value() {
-        return this.name();
+
+    private String parentGroupName;
+
+    ParentGroupID(String parentGroupName) {
+        this.parentGroupName = parentGroupName;
     }
+
+    public String getParentGroupName() {
+        return parentGroupName;
+    }
+
 }

@@ -5,6 +5,7 @@ import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
+import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -29,6 +30,7 @@ import java.util.List;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.core.IsEqual.equalTo;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
@@ -93,6 +95,10 @@ public class AcceptanceTest {
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	private final String jsonFiller = "\",\"";
+
+	private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+
+	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
 	@Autowired
 	private UserConfig userConfig;
@@ -225,4 +231,9 @@ public class AcceptanceTest {
 		return null;
 	}
 
+	@Test
+	public void shouldValidateRamlForApiConsole() {
+		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+		assertTrue(validationResults.isEmpty());
+	}
 }

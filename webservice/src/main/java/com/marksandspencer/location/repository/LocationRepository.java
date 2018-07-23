@@ -13,8 +13,6 @@ import java.util.List;
 public interface LocationRepository extends PagingAndSortingRepository<Location, String> {
 	Location findByLocationId(String locationId);
 
-	Location findLocationByLocationName(String locationName);
-
 	Location findBySapSiteCode(String sapSiteCode);
 
     List<Location> findBySapSiteCodeIn(List<String> locationId);
