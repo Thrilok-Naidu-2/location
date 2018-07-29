@@ -31,16 +31,17 @@ class WebTests(TaskSet):
     @task(1)
     def listing(self):
         response = lib.get_http_request(self.client, url="/api/locations/v1/listing")
-        parsed_response = json.loads(response.content)
-        for i in range(parsed_response["locations"]["listing"]["size"]):
-            locationIds.append(parsed_response["locations"]["listing"]["content"][i]["locationId"])
-            locationNames.append(parsed_response["locations"]["listing"]["content"][i]["locationName"])
-            try:
-                locationSapCodes.append(parsed_response["locations"]["listing"]["content"][i]["sapSiteCode"])
-            except KeyError:
-                continue
+        if locationIds.__len__() is 0:
+            parsed_response = json.loads(response.content)
+            for i in range(parsed_response["locations"]["listing"]["size"]):
+                locationIds.append(parsed_response["locations"]["listing"]["content"][i]["locationId"])
+                locationNames.append(parsed_response["locations"]["listing"]["content"][i]["locationName"])
+                try:
+                    locationSapCodes.append(parsed_response["locations"]["listing"]["content"][i]["sapSiteCode"])
+                except KeyError:
+                    continue
 
-    @task(2)
+    @task(12)
     def location_details_id(self):
         lib.get_http_request(self.client, url="/api/locations/v1/id/" + random.choice(locationIds), name="/api/locations/v1/id/[id]")
 
@@ -85,5 +86,5 @@ class WebsiteUser(HttpLocust):
 class DataextractUser(HttpLocust):
     task_set = DexTests
     # simulated user will wait between executing each task (in ms)
-    min_wait = 5000
-    max_wait = 9000
+    min_wait = 15000
+    max_wait = 29000
