@@ -150,7 +150,7 @@
 				</con:representation>
 				<con:request name="GET" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -271,7 +271,7 @@
 				</con:representation>
 				<con:request name="GET" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER} " value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -396,7 +396,7 @@
 				</con:representation>
 				<con:request name="GET" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -532,7 +532,7 @@
 				</con:representation>
 				<con:request name="POST" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/json" postQueryString="false">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -656,7 +656,7 @@
 				</con:representation>
 				<con:request name="GET" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -797,7 +797,7 @@
 				</con:representation>
 				<con:request name="POST" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/json" postQueryString="false">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -919,7 +919,7 @@
 				</con:representation>
 				<con:request name="GET" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -1060,7 +1060,7 @@
 				</con:representation>
 				<con:request name="POST" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/json" postQueryString="false">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -1198,7 +1198,7 @@
 				</con:representation>
 				<con:request name="POST" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/json" postQueryString="false">
 					<con:settings>
-						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+						<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 					</con:settings>
 					<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 					<con:request/>
@@ -1228,7 +1228,7 @@
 				<con:config service="location-service- http" resourcePath="/api/locations/v1/listing" methodName="GET" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="GET /api/locations/v1/listing" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 						</con:settings>
 						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 						<con:request/>
@@ -1273,7 +1273,7 @@
 				<con:config service="location-service- http" resourcePath="/api/locations/v1/details" methodName="GET" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="GET /api/locations/v1/id" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 						</con:settings>
 						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 						<con:request/>
@@ -1304,7 +1304,7 @@
 				<con:config service="location-service- http" resourcePath="/api/locations/v1/details" methodName="GET" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="GET /api/locations/v1/details" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 						</con:settings>
 						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 						<con:request/>
@@ -1338,9 +1338,10 @@
 					<con:restRequest name="POST /api/locations/v1/details" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/x-www-form-urlencoded" postQueryString="false">
 						<con:settings>
 							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">
-								&lt;con:entry key="Content-Type" value="application/json"/>
-								&lt;con:entry key="Accept" value="application/json"/>
-								&lt;/xml-fragment></con:setting>
+  &lt;con:entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}"/>
+  &lt;con:entry key="Content-Type" value="application/json"/>
+  &lt;con:entry key="Accept" value="application/json"/>
+&lt;/xml-fragment></con:setting>
 							<con:setting id="com.eviware.soapui.impl.support.AbstractHttpRequest@follow-redirects">true</con:setting>
 						</con:settings>
 						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
@@ -1378,7 +1379,7 @@
 				<con:config service="location-service- http" resourcePath="/api/locations/v1/search" methodName="GET" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="GET /api/locations/v1/search" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 						</con:settings>
 						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 						<con:request/>
@@ -1411,7 +1412,7 @@
 				<con:config service="location-service- http" resourcePath="/api/locations/v1/details/sapSiteCode" methodName="POST" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="POST /api/locations/v1/details/sapSiteCode" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/json" postQueryString="false">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 							<con:setting id="com.eviware.soapui.impl.support.AbstractHttpRequest@follow-redirects">true</con:setting>
 						</con:settings>
 						<con:encoding/>
@@ -1444,7 +1445,7 @@
 				<con:config service="location-service- http" resourcePath="/api/locations/v1/times/{locationID}" methodName="GET" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="GET /api/locations/v1/times" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="text/plain">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 						</con:settings>
 						<con:endpoint>${#Project#ENDPOINT_PROTOCOL}://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
 						<con:request/>
@@ -1476,6 +1477,7 @@
 					<con:restRequest name="POST /api/locations/v1/ids" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/x-www-form-urlencoded" postQueryString="false">
 						<con:settings>
 							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">
+  &lt;con:entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}"/>
   &lt;con:entry key="Accept" value="application/json"/>
   &lt;con:entry key="Content-Type" value="application/json"/>
 &lt;/xml-fragment></con:setting>
@@ -1515,7 +1517,7 @@
 				<con:config service="location-service- http" resourcePath="/api/locations/v1/details/sapSiteCodes" methodName="POST" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 					<con:restRequest name="POST /api/locations/v1/details/sapSiteCodes" id="e2920aaa-2f62-40c7-98d1-b70bbab6a8a9" mediaType="application/json" postQueryString="false">
 						<con:settings>
-							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+							<con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="${#Project#APPLICATION_NAME_HEADER}" value="${#Project#APPLICATION_NAME}" xmlns="http://eviware.com/soapui/config"/></con:setting>
 							<con:setting id="com.eviware.soapui.impl.support.AbstractHttpRequest@follow-redirects">true</con:setting>
 						</con:settings>
 						<con:encoding/>
@@ -1571,7 +1573,7 @@
 			<con:name>ENDPOINT_PROTOCOL</con:name>
 			<con:value>http</con:value>
 		</con:property>
-	</con:properties>
+	<con:property><con:name>APPLICATION_NAME_HEADER</con:name><con:value>Application-Name</con:value></con:property><con:property><con:name>APPLICATION_NAME</con:name><con:value>Soap-UI-Test</con:value></con:property></con:properties>
 	<con:wssContainer/>
 	<con:oAuth2ProfileContainer/>
 	<con:databaseConnectionContainer/>

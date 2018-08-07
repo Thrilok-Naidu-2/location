@@ -46,6 +46,10 @@ public class AcceptanceTest {
 
 	public static final String QUERY_PARAM_TO_DATE = "toDate";
 
+	private static final String APPLICATION_NAME_HEADER = "Application-Name";
+
+	private static final String TEST_HEADER = "Test";
+
 	@LocalServerPort
 	private int port;
 
@@ -88,8 +92,15 @@ public class AcceptanceTest {
 		final String path = baseUrl + port + locationMetaServiceUri + getLocationsCountPath;
 		when(locationMetaService.getLocationsCount()).thenReturn(new LocationCountResponse(100L));
 
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("count", equalTo(100));
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("count", equalTo(100));
+
 		verify(locationMetaService, times(1)).getLocationsCount();
 	}
 
@@ -98,11 +109,16 @@ public class AcceptanceTest {
 		final String path = baseUrl + port + locationMetaServiceUri + getLocationsDataIntegrityPath;
 		when(locationMetaService.getLocationIntegrityDataForDateRange(fromDateStr, toDateStr)).thenThrow(new MongoException(hiddenErrorMessage));
 
-		given().config(relaxedValidationConfig)
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
 				.queryParam(QUERY_PARAM_FROM_DATE, fromDateStr)
 				.queryParam(QUERY_PARAM_TO_DATE, toDateStr)
-				.get(path).then().statusCode(org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR)
+				.get(path)
+				.then()
+				.statusCode(org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR)
 				.body(message, not(containsString(hiddenErrorMessage)));
+
 		verify(locationMetaService, times(1)).getLocationIntegrityDataForDateRange(fromDateStr, toDateStr);
 	}
 
@@ -111,12 +127,17 @@ public class AcceptanceTest {
 		final String path = baseUrl + port + locationMetaServiceUri + getLocationsDataIntegrityPath;
 		when(locationMetaService.getLocationIntegrityDataForDateRange(fromDateStr, toDateStr)).thenThrow(new AsyncRequestTimeoutException());
 
-		given().config(relaxedValidationConfig)
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
 				.queryParam(QUERY_PARAM_FROM_DATE, fromDateStr)
 				.queryParam(QUERY_PARAM_TO_DATE, toDateStr)
-				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
 				.body(message, not(containsString(hiddenErrorMessage)))
 				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));
+
 		verify(locationMetaService, times(1)).getLocationIntegrityDataForDateRange(fromDateStr, toDateStr);
 	}
 
@@ -125,11 +146,16 @@ public class AcceptanceTest {
 		final String path = baseUrl + port + locationMetaServiceUri + getLocationsDataIntegrityPath;
 		when(locationMetaService.getLocationIntegrityDataForDateRange(fromDateStr, toDateStr)).thenReturn(LocationMetaFactory.getLocationIntegrityData());
 
-		given().config(relaxedValidationConfig)
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
 				.queryParam(QUERY_PARAM_FROM_DATE, fromDateStr)
 				.queryParam(QUERY_PARAM_TO_DATE, toDateStr)
-				.get(path).then().statusCode(HttpStatus.SC_OK)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
 				.body("status", equalTo("Completed"));
+
 		verify(locationMetaService, times(1)).getLocationIntegrityDataForDateRange(fromDateStr, toDateStr);
 	}
 }

@@ -59,6 +59,10 @@ public class LocationGroupAcceptanceTest {
 	@Autowired
 	private UserConfig userConfig;
 
+	private static final String APPLICATION_NAME_HEADER = "Application-Name";
+
+	private static final String TEST_HEADER = "Test";
+
 
 	/**
 	 * Pre-test method to prepare the database for the tests.
@@ -74,8 +78,15 @@ public class LocationGroupAcceptanceTest {
 		final String path = baseUrl + port + locationServiceUri + getLocationGroupById + mockLocationGroupId;
 		when(locationGroupService.getLocationGroupById(mockLocationGroupId)).thenReturn(LocationGroupFactory.getLocationGroup());
 
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("ID", equalTo(mockLocationGroupId));
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("ID", equalTo(mockLocationGroupId));
+
 		verify(locationGroupService, times(1)).getLocationGroupById(anyString());
 	}
 

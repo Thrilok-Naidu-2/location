@@ -39,6 +39,9 @@ public class ExceptionControllerTest {
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
+    private static final String APPLICATION_NAME_HEADER = "Application-Name";
+
+    private static final String TEST_HEADER = "Test";
 
     /**
      * Pre-test method to prepare the database for the tests.
@@ -53,7 +56,11 @@ public class ExceptionControllerTest {
     @Test()
     public void throwsUnauthorisedJson() {
 		RestAssured.authentication = basic("wrong", "wrong");
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/data/integrity")
+        given()
+                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .config(relaxedValidationConfig)
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .get(path + "/data/integrity")
                 .then()
                 .statusCode(HttpStatus.UNAUTHORIZED.value())
                 .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
@@ -61,7 +68,11 @@ public class ExceptionControllerTest {
 
     @Test()
     public void testNoResourceFoundJson() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/wrong")
+        given()
+                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .config(relaxedValidationConfig)
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .get(path + "/wrong")
                 .then()
                 .statusCode(HttpStatus.NOT_FOUND.value())
                 .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
