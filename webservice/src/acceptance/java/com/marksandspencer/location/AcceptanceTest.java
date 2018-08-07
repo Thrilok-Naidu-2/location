@@ -100,6 +100,10 @@ public class AcceptanceTest {
 
 	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
+	private static final String APPLICATION_NAME_HEADER = "Application-Name";
+
+	private static final String TEST_HEADER = "Test";
+
 	@Autowired
 	private UserConfig userConfig;
 
@@ -118,8 +122,15 @@ public class AcceptanceTest {
 		final String path = baseUrl + port + locationServiceUri + getLocationPath + mockLocationId;
 		when(mockLocationService.getLocationById(mockLocationId)).thenReturn(LocationFactory.getLocation());
 
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("locationId", equalTo(mockLocationId));
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locationId", equalTo(mockLocationId));
+
 		verify(mockLocationService, times(1)).getLocationById(anyString());
 	}
 
@@ -128,7 +139,11 @@ public class AcceptanceTest {
 		final String path = baseUrl + port + locationServiceUri + getLocationByLocationsId;
 		when(mockLocationService.getLocationById(mockLocationIds)).thenReturn(LocationFactory.getLocationsList());
 
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"locationId\":[\""
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body("{\"locationId\":[\""
 				+ mockLocationId1
 				+ jsonFiller
 				+ mockLocationId2
@@ -138,7 +153,11 @@ public class AcceptanceTest {
 				+ mockLocationId4
 				+ "\"]"
 				+ "\n}")
-				.post(path).then().statusCode(HttpStatus.SC_OK).body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+				.post(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+
 		verify(mockLocationService, times(1)).getLocationById(anyList());
 	}
 
@@ -147,8 +166,15 @@ public class AcceptanceTest {
 		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&locationName=" + mockLocationName;
 		when(mockLocationService.searchLocations(anyString(), anyString(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
 
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+
 		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), anyObject());
 	}
 
@@ -157,8 +183,15 @@ public class AcceptanceTest {
 		final String path = baseUrl + port + locationServiceUri + "details?sapSiteCode=6444" ;
 		when(mockLocationService.getLocationBySapSiteCode(anyString())).thenReturn(LocationFactory.getLocation());
 
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("locationId", equalTo(mockLocationId));
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locationId", equalTo(mockLocationId));
+
 		verify(mockLocationService, times(1)).getLocationBySapSiteCode(anyString());
 	}
 
@@ -167,7 +200,11 @@ public class AcceptanceTest {
 		final String path = baseUrl + port + locationServiceUri + "details/sapSiteCode" ;
 		when(mockLocationService.getLocationsBySapSiteCode(mockLocationIds)).thenReturn(LocationFactory.getLocationsList());
 
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"sapSiteCode\":[\""
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body("{\"sapSiteCode\":[\""
 				+ mockLocationId1
 				+ jsonFiller
 				+ mockLocationId2
@@ -177,7 +214,11 @@ public class AcceptanceTest {
 				+ mockLocationId4
 				+ "\"]"
 				+ "\n}")
-				.post(path).then().statusCode(HttpStatus.SC_OK).body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+				.post(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+
 		verify(mockLocationService, times(1)).getLocationsBySapSiteCode(anyList());
 	}
 
@@ -186,7 +227,11 @@ public class AcceptanceTest {
         final String path =  baseUrl + port + locationServiceUri + locationsIds;
         when(mockLocationService.getLocationById(mockLocationIds)).thenReturn(LocationFactory.getLocationsList());
 
-        given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"locationId\":[\""
+        given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body("{\"locationId\":[\""
                 + mockLocationId1
                 + jsonFiller
                 + mockLocationId2
@@ -196,7 +241,11 @@ public class AcceptanceTest {
                 + mockLocationId4
                 + "\"]"
                 + "\n}")
-                .post(path).then().statusCode(HttpStatus.SC_OK).body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+                .post(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+
         verify(mockLocationService, times(1)).getLocationById(anyList());
     }
 
@@ -206,7 +255,11 @@ public class AcceptanceTest {
         final String path = baseUrl + port + locationServiceUri + getLocationByLocationsId + sapSiteCodes;
         when(mockLocationService.getLocationsBySapSiteCode(mockLocationIds)).thenReturn(LocationFactory.getLocationsList());
 
-        given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"sapSiteCode\":[\""
+        given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body("{\"sapSiteCode\":[\""
                 + mockLocationId1
                 + jsonFiller
                 + mockLocationId2
@@ -216,7 +269,11 @@ public class AcceptanceTest {
                 + mockLocationId4
                 + "\"]"
                 + "\n}")
-                .post(path).then().statusCode(HttpStatus.SC_OK).body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+                .post(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+
         verify(mockLocationService, times(1)).getLocationsBySapSiteCode(anyList());
     }
 

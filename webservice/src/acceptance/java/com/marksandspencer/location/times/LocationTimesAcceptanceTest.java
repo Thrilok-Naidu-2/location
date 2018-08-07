@@ -27,7 +27,7 @@ import java.util.List;
 
 import static com.marksandspencer.utils.files.FileUtils.readFile;
 import static io.restassured.RestAssured.basic;
-import static io.restassured.RestAssured.when;
+import static io.restassured.RestAssured.given;
 import static org.junit.Assert.assertTrue;
 import static org.skyscreamer.jsonassert.JSONAssert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -80,6 +80,10 @@ public class LocationTimesAcceptanceTest {
 	private static final String NULL_DAYS_SET_IN_EXCEPTION_FORMAT_JSON = "com/marksandspencer/location/times/get-location-times-null_days-in-exception.example.json";
 
 	private static final String NO_DAYS_SET_IN_EXCEPTION_FORMAT_JSON = "com/marksandspencer/location/times/get-location-times-no_days-in-exception.example.json";
+
+	private static final String APPLICATION_NAME_HEADER = "Application-Name";
+
+	private static final String TEST_HEADER = "Test";
 
 	@Autowired
 	private UserConfig userConfig;
@@ -205,12 +209,13 @@ public class LocationTimesAcceptanceTest {
 	}
 
 	private ValidatableResponse getLocationTimesWithCorrectSchema(String locationId) {
-		return
-				when()
-					.get(getUrl(locationId))
+		return given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.when()
+				.get(getUrl(locationId))
 				.then()
-					.statusCode(HTTP_CODE_OK)
-					.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
+				.statusCode(HTTP_CODE_OK)
+				.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
 	}
 
 	private void assertContentValues(ValidatableResponse responseContent, String expectedFormat, LocationTimes testEntity) throws JSONException {

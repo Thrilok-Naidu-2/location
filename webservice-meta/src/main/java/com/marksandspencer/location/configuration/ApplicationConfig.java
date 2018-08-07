@@ -1,6 +1,7 @@
 package com.marksandspencer.location.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.location.interceptor.LoggerInterceptor;
 import com.marksandspencer.location.logging.LoggingFilter;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
@@ -22,6 +23,7 @@ import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 
@@ -113,5 +115,11 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	ServletRegistrationBean servletRegistrationBean() {
 		DefaultExports.initialize();
 		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
+	}
+
+	@Override
+	public void addInterceptors(InterceptorRegistry registry) {
+		registry.addInterceptor(new LoggerInterceptor())
+				.addPathPatterns("/api/meta/**");
 	}
 }

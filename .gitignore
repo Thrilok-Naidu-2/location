@@ -68,3 +68,8 @@ stackTest/build
 /dataextract/deref.js
 /dataextract/package.json
 /resources/contract/raml-deref
+/webservice-meta/deref.js
+/webservice-meta/node_modules
+/webservice-meta/package-lock.json
+/webservice-meta/package.json
+/webservice-meta/src/main/resources/application-credentials.yml

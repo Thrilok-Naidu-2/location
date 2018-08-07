@@ -31,6 +31,7 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLE
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.basic;
+import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
@@ -71,6 +72,10 @@ public abstract class BaseExtractAcceptanceTests {
     private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
     private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
+
+    private static final String APPLICATION_NAME_HEADER = "Application-Name";
+
+    private static final String TEST_HEADER = "Test";
 
     @LocalServerPort
     protected int port;
@@ -134,9 +139,11 @@ public abstract class BaseExtractAcceptanceTests {
 
     protected void sendExtractRequestAndAssertStartedResponse() {
         ValidatableResponse body =
-                when()
+                given()
+                        .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                        .when()
                         .get(getPath())
-                .then()
+                        .then()
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(ONGOING_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(STARTED.name()))
@@ -154,9 +161,11 @@ public abstract class BaseExtractAcceptanceTests {
 
     protected void sendExtractRequestAndAssertInProgressResponse() {
         ValidatableResponse body =
-                when()
+                given()
+                        .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                        .when()
                         .get(getPath())
-                .then()
+                        .then()
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(ONGOING_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()))
@@ -200,9 +209,11 @@ public abstract class BaseExtractAcceptanceTests {
 
     protected ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
         ValidatableResponse completedMessage =
-                when()
+                given()
+                        .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                        .when()
                         .get(getPath())
-                .then()
+                        .then()
                         .statusCode(HTTP_CODE_CREATED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(COMPLETED_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(COMPLETED.name()))

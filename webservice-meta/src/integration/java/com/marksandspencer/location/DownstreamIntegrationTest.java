@@ -51,6 +51,9 @@ public class DownstreamIntegrationTest {
 
 	private final String toDateStr = "29-05-2018";
 
+	private static final String APPLICATION_NAME_HEADER = "Application-Name";
+
+	private static final String TEST_HEADER = "Test";
 
 	@Autowired
 	private LocationRepository locationRepository;
@@ -131,6 +134,7 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void getLocationsCount() {
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
 		.when()
 				.get(path + COUNT_PATH)
@@ -143,6 +147,7 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void shouldGetLocationIntegrityDataListForDateRange() {
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
 				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
 				.queryParam(QUERY_PARAM_TODATE, toDateStr)
@@ -155,6 +160,7 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void shouldGetInternalServerErrorByLocationIntegrityDataListForMissingQueryParam() {
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
 				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
 		.when()
@@ -168,6 +174,7 @@ public class DownstreamIntegrationTest {
 	public void shouldPostLocationIntegrityDataListForDateRange() {
 		File file = new File(Thread.currentThread().getContextClassLoader().getResource("test-data.csv").getFile());
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
 				.multiPart(file)
 				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
@@ -181,6 +188,7 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void shouldThrowErrorIfFileIsMissingPostLocationIntegrityDataListForDateRange() {
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
 				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
 				.queryParam(QUERY_PARAM_TODATE, toDateStr)

@@ -89,6 +89,10 @@ public class DownstreamIntegrationTest {
 
 	private String mockLocationName = "Do";
 
+	private static final String APPLICATION_NAME_HEADER = "Application-Name";
+
+	private static final String TEST_HEADER = "Test";
+
 	private LocationGroup locationGroup = LocationGroupFactory.getLocationGroup();
 
 	private Location buildTestService() {
@@ -141,6 +145,7 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void getsLocations() {
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.accept(MediaType.APPLICATION_JSON_VALUE).config(relaxedValidationConfig)
 		.when()
 				.get(path + V1 + "listing")
@@ -152,6 +157,7 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void getsLocationById() {
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
 		.when()
 				.get(path + V1 + getLocationPathId + testService.getLocationId())
@@ -163,6 +169,7 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void getLocationsByLocationIds() {
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
 				.body("{\"locationId\":[\"" + DEFAULT_LOCATION_ID + "\",\"fakeid*!_***&&&&\"]}")
@@ -177,6 +184,7 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void searchLocations() {
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
 		.when()
 				.get(path + V1 + "search?locationId=" + mockLocationId + "&locationName=" + mockLocationName)
@@ -187,6 +195,7 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void getLocationTimesById() {
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
 				.when()
 				.get(path + V1 + locationTimesPath + testLocationTimes.getLocationId())
@@ -199,6 +208,7 @@ public class DownstreamIntegrationTest {
 	public void getLocationGroupById() {
 		final String locationGroupId = "0000000001874";
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
 				.when()
 				.get(path + V1 + "locationgroup/" + locationGroupId)

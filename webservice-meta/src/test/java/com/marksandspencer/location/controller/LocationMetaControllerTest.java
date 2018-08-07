@@ -46,11 +46,13 @@ public class LocationMetaControllerTest {
 
 	public static final String QUERY_PARAM_TODATE = "toDate";
 
-
 	private static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_LOCATION_INTEGRITY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-location-integrity-data-200.schema.json";
 
+	private static final String APPLICATION_NAME_HEADER = "Application-Name";
+
+	private static final String TEST_HEADER = "Test";
 
 	@Before
 	public void setup() {
@@ -63,6 +65,7 @@ public class LocationMetaControllerTest {
 		when(locationMetaService.getLocationsCount()).thenReturn(new LocationCountResponse(100L));
 
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 		.when()
 				.get(COUNT_PATH)
 		.then()
@@ -78,6 +81,7 @@ public class LocationMetaControllerTest {
 		when(locationMetaService.reconcileLocationData(fromDateStr, toDateStr, firstFile)).thenReturn(defaultLocationIntegrityData);
 
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.multiPart(file)
 				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
 				.queryParam(QUERY_PARAM_TODATE, toDateStr)
@@ -92,6 +96,7 @@ public class LocationMetaControllerTest {
 		when(locationMetaService.getLocationIntegrityDataForDateRange(fromDateStr, toDateStr)).thenReturn(defaultLocationIntegrityData);
 
 		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
 				.queryParam(QUERY_PARAM_TODATE, toDateStr)
 		.when()

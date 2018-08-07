@@ -62,6 +62,10 @@
               <stringProp name="Header.name">Authorization</stringProp>
               <stringProp name="Header.value">Basic bWZzOmRlbW8=</stringProp>
             </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Application-Name</stringProp>
+              <stringProp name="Header.value">Jmeter-Test</stringProp>
+            </elementProp>
           </collectionProp>
         </HeaderManager>
         <hashTree/>
@@ -284,6 +288,10 @@ if (elapsed &gt; threshold) {
             <elementProp name="" elementType="Header">
               <stringProp name="Header.name">Authorization</stringProp>
               <stringProp name="Header.value">Basic bWZzOmRlbW8=</stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Application-Name</stringProp>
+              <stringProp name="Header.value">Jmeter-Test</stringProp>
             </elementProp>
           </collectionProp>
         </HeaderManager>
@@ -509,6 +517,10 @@ if (elapsed &gt; threshold) {
               <stringProp name="Header.name">Authorization</stringProp>
               <stringProp name="Header.value">Basic bWZzOmRlbW8=</stringProp>
             </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Application-Name</stringProp>
+              <stringProp name="Header.value">Jmeter-Test</stringProp>
+            </elementProp>
           </collectionProp>
         </HeaderManager>
         <hashTree/>
@@ -732,6 +744,10 @@ if (elapsed &gt; threshold) {
             <elementProp name="" elementType="Header">
               <stringProp name="Header.name">Authorization</stringProp>
               <stringProp name="Header.value">Basic bWZzOmRlbW8=</stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Application-Name</stringProp>
+              <stringProp name="Header.value">Jmeter-Test</stringProp>
             </elementProp>
           </collectionProp>
         </HeaderManager>
@@ -968,6 +984,10 @@ if (elapsed &gt; threshold) {
             <elementProp name="" elementType="Header">
               <stringProp name="Header.name">Content-Type</stringProp>
               <stringProp name="Header.value">application/json</stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Application-Name</stringProp>
+              <stringProp name="Header.value">Jmeter-Test</stringProp>
             </elementProp>
           </collectionProp>
         </HeaderManager>
@@ -1208,6 +1228,10 @@ if (elapsed &gt; threshold) {
               <stringProp name="Header.name">Content-Type</stringProp>
               <stringProp name="Header.value">application/json</stringProp>
             </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Application-Name</stringProp>
+              <stringProp name="Header.value">Jmeter-Test</stringProp>
+            </elementProp>
           </collectionProp>
         </HeaderManager>
         <hashTree/>
@@ -1443,6 +1467,10 @@ if (elapsed &gt; threshold) {
               <stringProp name="Header.name">Authorization</stringProp>
               <stringProp name="Header.value">Basic bWZzOmRlbW8=</stringProp>
             </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Application-Name</stringProp>
+              <stringProp name="Header.value">Jmeter-Test</stringProp>
+            </elementProp>
           </collectionProp>
         </HeaderManager>
         <hashTree/>
@@ -1674,6 +1702,10 @@ if (elapsed &gt; threshold) {
             <elementProp name="" elementType="Header">
               <stringProp name="Header.name">Authorization</stringProp>
               <stringProp name="Header.value">Basic bWZzOmRlbW8=</stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Application-Name</stringProp>
+              <stringProp name="Header.value">Jmeter-Test</stringProp>
             </elementProp>
           </collectionProp>
         </HeaderManager>
