@@ -1,0 +1,34 @@
+package com.marksandspencer.extractor.factory;
+
+import com.marksandspencer.extractor.domain.projection.LocationIdWithSapSiteCode;
+import org.springframework.data.projection.ProjectionFactory;
+import org.springframework.data.projection.SpelAwareProxyProjectionFactory;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class LocationFactory {
+
+    static ProjectionFactory factory = new SpelAwareProxyProjectionFactory();
+
+    public static List<LocationIdWithSapSiteCode> getLocationIdWithSapCodeList() {
+
+        List<LocationIdWithSapSiteCode> locationIdWithSapSiteCodeList = new ArrayList<>();
+        LocationIdWithSapSiteCode locationIdWithSapSiteCode = factory.createProjection(LocationIdWithSapSiteCode.class);
+        locationIdWithSapSiteCode.setLocationId("5012068021786");
+        locationIdWithSapSiteCode.setSapSiteCode("2178");
+        locationIdWithSapSiteCodeList.add(locationIdWithSapSiteCode);
+
+        locationIdWithSapSiteCode = factory.createProjection(LocationIdWithSapSiteCode.class);
+        locationIdWithSapSiteCode.setLocationId("5012068050311");
+        locationIdWithSapSiteCode.setSapSiteCode("5031");
+        locationIdWithSapSiteCodeList.add(locationIdWithSapSiteCode);
+
+        locationIdWithSapSiteCode = factory.createProjection(LocationIdWithSapSiteCode.class);
+        locationIdWithSapSiteCode.setLocationId("5012068050312");
+        locationIdWithSapSiteCodeList.add(locationIdWithSapSiteCode);
+
+        return locationIdWithSapSiteCodeList;
+    }
+
+}

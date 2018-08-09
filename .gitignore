@@ -41,6 +41,7 @@ build
 /extractor-times/out/*
 /stackTest/out/*
 /webservice/out/*
+/extractor-data-integrity/out/*
 /infra/k8s/staging-kubeconfig.yaml
 classes
 stackTest/.gradle
@@ -57,6 +58,7 @@ stackTest/build
 /infra/helm/location-service-jmsbridge/credentials_stage.yaml
 /extractor-times/src/main/resources/application-credentials.yml
 /extractor-groups/src/main/resources/application-credentials.yml
+/extractor-data-integrity/src/main/resources/application-credentials.yml
 /gradle.properties
 
 /webservice/node_modules
