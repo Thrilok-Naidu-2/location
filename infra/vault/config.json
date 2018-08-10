@@ -5,7 +5,8 @@
     "dataextract/src/main/resources/application-credentials":"location-service-dataextract-credentials",
     "extractor/src/main/resources/application-credentials":"location-service-extractor-credentials",
     "stackTest/src/stackTest/resources/application-credentials":"location-service-stackTest-credentials",
-    "extractor-times/src/main/resources/application-credentials":"location-service-extractor-times-credentials"
+    "extractor-times/src/main/resources/application-credentials":"location-service-extractor-times-credentials",
+    "extractor-data-integrity/src/main/resources/application-credentials":"location-service-extractor-data-integrity-credentials"
   },
   "keys" : {
   }

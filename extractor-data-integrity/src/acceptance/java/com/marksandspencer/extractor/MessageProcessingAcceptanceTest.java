@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
@@ -46,6 +45,8 @@ public class MessageProcessingAcceptanceTest {
 	public static final String FILE_NAME_PRODUCT_DATE_RANGE_EXCEEDS_MAXIMUM = "sample-I0005-daterange-exceeds-maximum.xml";
 
 	public static final String FILE_NAME_PRODUCT_INVALID_FRANCHISE_NAME = "sample-I0005-invalid-franchise.xml";
+
+	private static final String FILE_NAME_PRODUCT = "sample-product.xml";
 
 	@Value("${kafka.topic}")
 	private String topic;
@@ -95,7 +96,17 @@ public class MessageProcessingAcceptanceTest {
 
 		assertNumberOfRepositoryEntries(1);
 
-		assertI0005LocationData();
+		assertLocationData();
+	}
+
+	@Test
+	public void shouldNotAddTwoDataIntegrityResultsForProductFromKafka() throws InterruptedException {
+		addMessageToKafkaFromFile(FILE_NAME_PRODUCT);
+
+		getDataIntegrityResultsList();
+
+		assertNumberOfRepositoryEntries(0);
+
 	}
 
 	@Test
@@ -131,8 +142,7 @@ public class MessageProcessingAcceptanceTest {
 	}
 
 
-	private void assertI0005LocationData() {
-		assertEquals(InterfaceType.I0005, dataIntegrityResults.get(0).getInterfaceType());
+	private void assertLocationData() {
 		assertEquals(2, dataIntegrityResults.get(0).getAdditionalSapSiteCountInSap().size());
 	}
 

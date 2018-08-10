@@ -2,7 +2,6 @@ package com.marksandspencer.helper.location;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 
-import java.util.function.Predicate;
 
 /*
  * Utility File to hold all common business methods
@@ -23,10 +22,6 @@ public class ParserUtils {
 		} else {
 			return null;
 		}
-	}
-
-	public static Predicate<I0882Message.MdInterfaceItem> isLocationIdPresent() {
-		return mdInterfaceItem -> null != mdInterfaceItem && null != mdInterfaceItem.getLocationCode();
 	}
 
 	public static String getMessageIDocNumber(final I0882Message message) {

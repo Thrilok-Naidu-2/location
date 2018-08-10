@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
@@ -17,7 +16,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.Instant;
 import java.util.List;
 
-@Document(collection = "reconciliation-location")
+@Document(collection = "location-data-integrity-admin")
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class DataIntegrityResult {
 
@@ -37,10 +36,6 @@ public class DataIntegrityResult {
 
 	@JsonProperty
 	private String offset;
-
-	@JsonProperty
-	@Indexed(name = "interfaceType_1")
-	private InterfaceType interfaceType;
 
 	@JsonProperty
 	private long locationCountInMongo;
@@ -101,14 +96,6 @@ public class DataIntegrityResult {
 
 	public void setEndTime(final Instant endTime) {
 		this.endTime = endTime;
-	}
-
-	public InterfaceType getInterfaceType() {
-		return interfaceType;
-	}
-
-	public void setInterfaceType(final InterfaceType interfaceType) {
-		this.interfaceType = interfaceType;
 	}
 
 	public String getOffset() {
@@ -206,7 +193,6 @@ public class DataIntegrityResult {
 				+ ", endTime=" + endTime
 				+ ", sourceTransactionId='" + sourceTransactionId + '\''
 				+ ", offset='" + offset + '\''
-				+ ", interfaceType=" + interfaceType
 				+ ", lastUpdated=" + lastUpdated
 				+ ", lastUpdatedSource=" + lastUpdatedSource
 				+ ", locationCountInMongo=" + locationCountInMongo

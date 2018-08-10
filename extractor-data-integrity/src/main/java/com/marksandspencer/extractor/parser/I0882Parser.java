@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.constants.DataIntegrityConstants;
-import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.processor.DataIntegrityProcessor;
@@ -84,23 +83,25 @@ public class I0882Parser {
 	}
 
 	private DataIntegrityResult parseInterfaceToDataIntegrityResult(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime) {
-		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+		DataIntegrityResult dataIntegrityResult = null;
 		String sourceTransactionId = getSourceTransactionId(message, mdInterface);
 		try {
-			if (InterfaceType.I0005.value().equals(mdInterface.getInterfaceName())) {
+			if (DataIntegrityConstants.INTERFACE_I0005.equals(mdInterface.getInterfaceName())) {
 				// below method will run db queries and compare mongo content and sap message content and share the differences for Loaction Data
 				dataIntegrityResult = locationDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
+				MDC.put(LOGGING_FIELD_START_TIME, startTime.toString());
+				MDC.put(LOGGING_FIELD_END_TIME, endTime.toString());
+				MDC.put(INTERFACE_TYPE, mdInterface.getInterfaceName());
+				dataIntegrityResult.setSourceTransactionId(sourceTransactionId);
+				dataIntegrityResult.setStartTime(startTime);
+				dataIntegrityResult.setEndTime(endTime);
+				dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
+				dataIntegrityResult.setOffset(MDC.get("offset"));
+				logger.info("DataIntegrityResult Created");
 			}
-			//Save basic parsed data
-			dataIntegrityResult.setSourceTransactionId(sourceTransactionId);
-			dataIntegrityResult.setInterfaceType(InterfaceType.fromValue(mdInterface.getInterfaceName()));
-			dataIntegrityResult.setStartTime(startTime);
-			dataIntegrityResult.setEndTime(endTime);
-			dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
-			dataIntegrityResult.setOffset(MDC.get("offset"));
-			putDataIntegrityResultFieldsToMdc(dataIntegrityResult);
-			logger.info("DataIntegrityResult Created");
-			removeDataIntegrityResultFieldsMdc();
+
+			//do not save if interfacetype is not I0005
+
 		} catch (Exception e) {
 			logger.error("Exception occured while processing Idoc " + sourceTransactionId + e);
 			throw e;
@@ -110,18 +111,6 @@ public class I0882Parser {
 			MDC.remove(INTERFACE_TYPE);
 		}
 		return dataIntegrityResult;
-	}
-
-	private void removeDataIntegrityResultFieldsMdc() {
-		MDC.remove(LOGGING_FIELD_START_TIME);
-		MDC.remove(LOGGING_FIELD_END_TIME);
-		MDC.remove(INTERFACE_TYPE);
-	}
-
-	private void putDataIntegrityResultFieldsToMdc(final DataIntegrityResult dataIntegrityResult) {
-		MDC.put(LOGGING_FIELD_START_TIME, dataIntegrityResult.getStartTime().toString());
-		MDC.put(LOGGING_FIELD_END_TIME, dataIntegrityResult.getEndTime().toString());
-		MDC.put(INTERFACE_TYPE, dataIntegrityResult.getInterfaceType().value());
 	}
 
 	public I0882Parser(final CommonUtils commonUtils, final DataIntegrityProcessor locationDataIntegrityProcessor) {
