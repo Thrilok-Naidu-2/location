@@ -14,7 +14,6 @@ jar {
 }
 
 dependencies {
-    compile "org.springframework.boot:spring-boot-starter-thymeleaf"
     compile "org.apache.commons:commons-lang3:3.7"
     compile "com.github.fge:json-schema-validator:2.2.6"
     compile "io.springfox:springfox-swagger2:2.5.0"
@@ -31,5 +30,4 @@ dependencies {
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
     testCompile "io.rest-assured:json-schema-validator:3.0.6"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.6"
-    integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }
