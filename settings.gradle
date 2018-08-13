@@ -5,6 +5,7 @@ include 'webservice'
 include 'webservice-meta'
 include 'dataextract'
 include 'stackTest'
+include 'extractor-data-integrity'
 // include 'resources'
 
 // We need this for the helm deployment
