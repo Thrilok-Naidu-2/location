@@ -20,7 +20,7 @@ hs_err_pid*
 
 */build/*
 /out/*
-/node_modules/*
+*/node_modules/*
 /aml/target/*
 /aml/apiproxy/resources/node/node_modules/*
 /aml/node_modules/*
