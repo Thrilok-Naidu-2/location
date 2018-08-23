@@ -1,6 +1,8 @@
 package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.domain.DataIntegrityResult;
+import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
+import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 import com.marksandspencer.location.service.LocationMetaService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -34,4 +36,19 @@ public class LocationMetaController {
 		result = locationMetaService.getLocationIntegrityDataForDateRange(startTime, endTime);
 		return new ResponseEntity(result, HttpStatus.OK);
 	}
+
+	@ApiImplicitParams( {
+			@ApiImplicitParam(name = "startTime", dataType = "date-time", paramType = "query",
+					value = "Date format is expected dd.mm.yyyy HH:mm:ss"),
+			@ApiImplicitParam(name = "endTime", dataType = "date-time", paramType = "query",
+					value = "Date format is expected dd.mm.yyyy HH:mm:ss")})
+	@RequestMapping(value = "/v1/data/integrity/reconciliationDataSap", method = RequestMethod.GET, produces = "application/json")
+	public ResponseEntity<DataIntegrityResult> getAdditionalSapSiteCodeListForDateRange(
+			@RequestParam(required = true, value = "startTime", defaultValue = "") final String startTime,
+			@RequestParam(required = true, value = "endTime", defaultValue = "") final String endTime) {
+		AdditionalDataSap result = null;
+		result = locationMetaService.getAdditionalDataInSap(startTime, endTime);
+		return new ResponseEntity(result, HttpStatus.OK);
+	}
+
 }

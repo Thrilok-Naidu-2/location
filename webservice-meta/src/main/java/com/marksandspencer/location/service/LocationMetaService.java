@@ -1,6 +1,8 @@
 package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.DataIntegrityResult;
+import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
+import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 
 public interface LocationMetaService {
 
@@ -11,4 +13,7 @@ public interface LocationMetaService {
 	 * @param todate accepts date in dd-mm-yyyy, throws ParseException
 	 * */
 	DataIntegrityResult getLocationIntegrityDataForDateRange(String fromdate, String todate);
+
+    AdditionalDataSap getAdditionalDataInSap (String fromdate, String todate);
+
 }

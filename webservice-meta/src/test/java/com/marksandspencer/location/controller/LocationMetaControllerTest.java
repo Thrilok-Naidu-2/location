@@ -1,6 +1,7 @@
 package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.domain.DataIntegrityResult;
+import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 import com.marksandspencer.location.factory.LocationMetaFactory;
 import com.marksandspencer.location.handler.exception.RestResponseEntityExceptionHandler;
 import com.marksandspencer.location.service.LocationMetaService;
@@ -27,11 +28,15 @@ public class LocationMetaControllerTest {
 
 	private static final String DATA_INTEGRITY_PATH = META_SERVICE_PATH + "data/integrity";
 
+	private static final String RECONCILIATION_DATA_SAP = META_SERVICE_PATH + "data/integrity/reconciliationDataSap";
+
 	private final String startTime = "09.07.2018 06:16:37";
 
 	private final String endTime = "09.07.2018 06:20:56";
 
 	private final DataIntegrityResult defaultLocationIntegrityData = LocationMetaFactory.getLocationIntegrityData();
+
+	private final AdditionalDataSap AdditionalDataInSap = LocationMetaFactory.getAdditionalDataInSap();
 
 	private final LocationMetaService locationMetaService = mock(LocationMetaServiceImpl.class);
 
@@ -43,7 +48,9 @@ public class LocationMetaControllerTest {
 
 	private static final String LOCATION_INTEGRITY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-location-integrity-data-200.schema.json";
 
-	private static final String APPLICATION_NAME_HEADER = "Application-Name";
+    private static final String LOCATION_INTEGRITY_DATA_SAP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-location-integrity-data-sap-200.schema.json";
+
+    private static final String APPLICATION_NAME_HEADER = "Application-Name";
 
 	private static final String TEST_HEADER = "Test";
 
@@ -69,5 +76,23 @@ public class LocationMetaControllerTest {
 
 		verify(locationMetaService, times(1)).getLocationIntegrityDataForDateRange(startTime, endTime);
 	}
+
+    @Test
+    public void shouldReturnSuccessForReconciliationDataSapForDateRange() throws Exception {
+        when(locationMetaService.getAdditionalDataInSap(startTime, endTime)).thenReturn(AdditionalDataInSap);
+
+        given()
+                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .queryParam(QUERY_PARAM_START_TIME, startTime)
+                .queryParam(QUERY_PARAM_END_TIME, endTime)
+                .when()
+                .get(RECONCILIATION_DATA_SAP)
+                .then()
+                .statusCode(SC_OK)
+                .body(matchesJsonSchemaInClasspath(LOCATION_INTEGRITY_DATA_SAP_200_SCHEMA_JSON));
+
+        verify(locationMetaService, times(1)).getAdditionalDataInSap(startTime, endTime);
+    }
+
 
 }
