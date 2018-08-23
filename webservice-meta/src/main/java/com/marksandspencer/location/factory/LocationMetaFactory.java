@@ -1,26 +1,28 @@
 package com.marksandspencer.location.factory;
 
-import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.domain.LocationIntegrityData;
+import com.marksandspencer.location.domain.DataIntegrityResult;
+import com.marksandspencer.location.helper.DataReconciliationHelper;
 
 import java.time.Instant;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 
 public class LocationMetaFactory {
 
-	private static final String DEFAULT_LOCATION_ID = "5012068004376";
+	private static final String DEFAULT_ID = "DEBMAS06_0000001261205613";
+
+	public static final String DATETIME_PATTERN = "dd.MM.yyyy HH:mm:ss";
+
 
 	/**
 	 * Default Location.
 	 *
 	 * @return default mock location object
 	 */
-	public static Location getLocation() {
-		return getLocation(DEFAULT_LOCATION_ID);
+	public static DataIntegrityResult getDataIntegrityResult() {
+		return getDataIntegrityResult(DEFAULT_ID);
 	}
 
 	/**
@@ -29,11 +31,9 @@ public class LocationMetaFactory {
 	 * @return mocked location object
 	 */
 
-	private static Location getLocation(final String locationId) {
-		final Location location = new Location();
-		location.setLocationId(locationId);
-		location.setLastUpdatedSource(getFormattedTimestamp());
-		return location;
+	private static DataIntegrityResult getDataIntegrityResult(final String locationId) {
+		final DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+		return dataIntegrityResult;
 	}
 
 	private static Instant getFormattedTimestamp() {
@@ -41,41 +41,37 @@ public class LocationMetaFactory {
 	}
 
 
-	public static List<Location> getLocationIds() {
-		final List<Location> locationIdList = new ArrayList<>();
-		final Location location1 = new Location();
-		final Location location2 = new Location();
-		location1.setLocationId("5012068004376");
-		location2.setLocationId("5012068004377");
-		locationIdList.add(location1);
-		locationIdList.add(location2);
-		return locationIdList;
-	}
+	public static DataIntegrityResult getLocationIntegrityData() {
 
-	public static LocationIntegrityData getLocationIntegrityData() {
-		final String fromDateStr = "28-05-2018";
-		final String toDateStr = "29-05-2018";
-		final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-		final LocalDate dateFrom = LocalDate.parse(fromDateStr, formatter);
-		final LocalDate dateTo = LocalDate.parse(toDateStr, formatter);
-		List<String> presentInCSVnotInDB = new ArrayList<String>();
-		presentInCSVnotInDB.add("5012068004376");
-		List<String> presentInDBnotInCSV = new ArrayList<String>();
-		presentInDBnotInCSV.add("5012068004377");
-		return new LocationIntegrityData(dateFrom, dateTo, presentInCSVnotInDB, presentInDBnotInCSV, "Completed");
+		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+		final String startTimeValue = "09.07.2018 06:16:37";
+		final String endTimeValue = "09.07.2018 06:20:56";
+        final String lastUpdatedSourceValue = "13.08.2018 06:00:32";
 
-	}
+		Instant startTime = DataReconciliationHelper.getInstantForDateTime(startTimeValue, DATETIME_PATTERN);
+		Instant endTime = DataReconciliationHelper.getInstantForDateTime(endTimeValue, DATETIME_PATTERN);
+		Instant lastUpdatedSource = DataReconciliationHelper.getInstantForDateTime(lastUpdatedSourceValue, DATETIME_PATTERN);
 
-	public static LocationIntegrityData getLocationIntegrityDataStarted() {
-		final String fromDateStr = "28-05-2018";
-		final String toDateStr = "29-05-2018";
-		final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-		final LocalDate dateFrom = LocalDate.parse(fromDateStr, formatter);
-		final LocalDate dateTo = LocalDate.parse(toDateStr, formatter);
-		List<String> presentInCSVnotInDB = new ArrayList<String>();
-		List<String> presentInDBnotInCSV = new ArrayList<String>();
-		return new LocationIntegrityData(dateFrom, dateTo, presentInDBnotInCSV, presentInCSVnotInDB, "Started");
+        dataIntegrityResult.setStartTime(startTime);
+		dataIntegrityResult.setEndTime(endTime);
+		dataIntegrityResult.setLocationCountInMongo(0);
+		dataIntegrityResult.setLocationCountInSap(1);
+		dataIntegrityResult.setSapSiteCountInMongo(0);
+		dataIntegrityResult.setSapSiteCountInSap(1);
+		List<String> additionalLocationInMongo = Collections.emptyList();
+		dataIntegrityResult.setAdditionalLocationsInMongo(additionalLocationInMongo);
+		List<String> additionalLocationInSap = new ArrayList<>();
+		additionalLocationInSap.add("5012068007704");
+		dataIntegrityResult.setAdditionalLocationsInSap(additionalLocationInSap);
+		List<String> additionalSapSitesInMongo = Collections.emptyList();
+		dataIntegrityResult.setAdditionalSapSiteCountInMongo(additionalSapSitesInMongo);
+		List<String> additionalSapSiteInSap = new ArrayList<>();
+		additionalSapSiteInSap.add("0770");
+        dataIntegrityResult.setAdditionalSapSiteCountInSap(additionalSapSiteInSap);
+        dataIntegrityResult.setLastUpdatedSource(lastUpdatedSource);
+		return dataIntegrityResult;
 
 	}
+
 
 }

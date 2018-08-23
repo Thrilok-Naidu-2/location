@@ -2,35 +2,22 @@ package com.marksandspencer.location.helper;
 
 import com.google.common.collect.Iterators;
 import com.google.common.collect.PeekingIterator;
-import com.marksandspencer.utils.csv.CsvUtils;
-import org.apache.commons.lang3.StringUtils;
-import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
-import java.util.ArrayList;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAccessor;
 import java.util.Collection;
-import java.util.List;
-import java.util.Scanner;
 
 
 public class DataReconciliationHelper {
 
-	public static List<String> getCSVContents(final MultipartFile multipartFile) throws IOException {
-		final Scanner scanner;
-		scanner = new Scanner(multipartFile.getInputStream());
-		List<String> locationIds = new ArrayList<String>();
-
-
-		while (scanner.hasNext()) {
-			List<String> line = CsvUtils.parseLine(scanner.nextLine());
-			if (StringUtils.isNumeric(line.get(0))) {
-				locationIds.add(line.get(0));
-			}
-		}
-		scanner.close();
-		return locationIds;
-	}
-
+	/*
+	* This method accepts four lists as inputs.
+	* list1 and list2 will be compared for each values.
+	* results of comparison will be stored in onlyInList1 and onlyInList2
+	* */
 	public static <T extends Comparable<? super T>> void compareSortedLists(
 			Iterable<T> list1, Iterable<T> list2,
 			Collection<T> onlyInList1, Collection<T> onlyInList2) {
@@ -49,5 +36,20 @@ public class DataReconciliationHelper {
 		}
 		it1.forEachRemaining(onlyInList1::add);
 		it2.forEachRemaining(onlyInList2::add);
+	}
+
+	public static Instant getInstantForDateTime(String dateTime, String pattern) {
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
+
+		TemporalAccessor temporalAccessor = formatter.parse(dateTime);
+		LocalDateTime localDateTime = LocalDateTime.from(temporalAccessor);
+		return localDateTime.toInstant(ZoneOffset.UTC);
+	}
+
+	public static long getLongForString(String string) {
+		if (string != null && !string.isEmpty()) {
+			return Long.parseLong(string);
+		}
+		return 0L;
 	}
 }
