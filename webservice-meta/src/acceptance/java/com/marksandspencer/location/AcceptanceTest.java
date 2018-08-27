@@ -123,6 +123,6 @@ public class AcceptanceTest {
 				.get(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK);
-		verify(locationMetaService, times(1)).getAdditionalDataInSap(startTime, endTime);
+		verify(locationMetaService, times(1)).getAdditionalDataInMongo(startTime, endTime);
 	}
 }
