@@ -1,7 +1,6 @@
 package com.marksandspencer.location.repository;
 
 import com.marksandspencer.location.domain.DataIntegrityResult;
-import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
@@ -17,5 +16,5 @@ public interface LocationIntegrityDataRepository extends MongoRepository<DataInt
 
 	DataIntegrityResult findDataIntegrityResultByStartTimeAndEndTime(Instant dateFrom, Instant dateTo);
 
-    AdditionalDataSap findByStartTimeAndEndTime(Instant dateFrom, Instant dateTo);
+    <T> T findByStartTimeAndEndTime(Instant dateFrom, Instant dateTo, Class<T> type);
 }

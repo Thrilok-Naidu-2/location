@@ -1,6 +1,7 @@
 package com.marksandspencer.location.factory;
 
 import com.marksandspencer.location.domain.DataIntegrityResult;
+import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
 import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 import com.marksandspencer.location.helper.DataReconciliationHelper;
 
@@ -88,4 +89,17 @@ public class LocationMetaFactory {
 
         return new AdditionalDataSap(dataIntegrityResult.getAdditionalLocationsInSap(), dataIntegrityResult.getAdditionalSapSiteCountInSap());
     }
+
+	public static AdditionalDataMongo getAdditionalDataInMongo() {
+
+		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+		List<String> additionalSapSitesInMongo = Collections.emptyList();
+		dataIntegrityResult.setAdditionalSapSiteCountInMongo(additionalSapSitesInMongo);
+
+		List<String> additionalLocationInMongo = Collections.emptyList();
+		dataIntegrityResult.setAdditionalLocationsInMongo(additionalLocationInMongo);
+
+		return new AdditionalDataMongo(dataIntegrityResult.getAdditionalLocationsInMongo(), dataIntegrityResult.getAdditionalSapSiteCountInMongo());
+	}
+
 }

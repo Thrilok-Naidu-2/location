@@ -1,6 +1,7 @@
 package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.DataIntegrityResult;
+import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
 import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 import com.marksandspencer.location.factory.LocationMetaFactory;
 import com.marksandspencer.location.helper.DataReconciliationHelper;
@@ -41,6 +42,8 @@ public class LocationMetaServiceTest {
 
     private final AdditionalDataSap additionalDataInSap = LocationMetaFactory.getAdditionalDataInSap();
 
+    private final AdditionalDataMongo additionalDataInMongo = LocationMetaFactory.getAdditionalDataInMongo();
+
 	@Before
 	public void setup() {
 		locationMetaService = new LocationMetaServiceImpl(locationIntegrityDataRepository);
@@ -63,18 +66,31 @@ public class LocationMetaServiceTest {
 	}
 
     @Test
-    public void shouldReturnreconciliationDataSapForDateRange() throws IOException, ParseException {
+    public void shouldReturnReconciliationDataSapForDateRange() throws IOException, ParseException {
 
         Instant startTimeInstant = DataReconciliationHelper.getInstantForDateTime(startTime, DATETIME_PATTERN);
         Instant endTimeInstant = DataReconciliationHelper.getInstantForDateTime(endTime, DATETIME_PATTERN);
-        when(locationIntegrityDataRepository.findByStartTimeAndEndTime(startTimeInstant, endTimeInstant)).thenReturn(additionalDataInSap);
+        when(locationIntegrityDataRepository.findByStartTimeAndEndTime(startTimeInstant, endTimeInstant, AdditionalDataSap.class)).thenReturn(additionalDataInSap);
 
         final AdditionalDataSap result = locationMetaService.getAdditionalDataInSap(startTime, endTime);
-        verify(locationIntegrityDataRepository, times(1)).findByStartTimeAndEndTime(startTimeInstant, endTimeInstant);
+        verify(locationIntegrityDataRepository, times(1)).findByStartTimeAndEndTime(startTimeInstant, endTimeInstant, AdditionalDataSap.class);
         assertEquals(result.getAdditionalLocationsInSap(), additionalDataInSap.getAdditionalLocationsInSap());
         assertEquals(result.getAdditionalSapSiteCountInSap(), additionalDataInSap.getAdditionalSapSiteCountInSap());
 
     }
 
+	@Test
+	public void shouldReturnReconciliationDataMongoForDateRange() throws IOException, ParseException {
+
+		Instant startTimeInstant = DataReconciliationHelper.getInstantForDateTime(startTime, DATETIME_PATTERN);
+		Instant endTimeInstant = DataReconciliationHelper.getInstantForDateTime(endTime, DATETIME_PATTERN);
+		when(locationIntegrityDataRepository.findByStartTimeAndEndTime(startTimeInstant, endTimeInstant, AdditionalDataMongo.class)).thenReturn(additionalDataInMongo);
+
+		final AdditionalDataMongo result = locationMetaService.getAdditionalDataInMongo(startTime, endTime);
+		verify(locationIntegrityDataRepository, times(1)).findByStartTimeAndEndTime(startTimeInstant, endTimeInstant, AdditionalDataMongo.class);
+		assertEquals(result.getAdditionalLocationsInMongo(), additionalDataInMongo.getAdditionalLocationsInMongo());
+		assertEquals(result.getAdditionalSapSiteCountInMongo(), additionalDataInMongo.getAdditionalSapSiteCountInMongo());
+
+	}
 
 }

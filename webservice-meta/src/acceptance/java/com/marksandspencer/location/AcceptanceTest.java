@@ -58,6 +58,8 @@ public class AcceptanceTest {
 
 	private final String getReconciliationData = "data/integrity/reconciliationDataSap";
 
+    private final String reconciliationDataMongo = "data/integrity/reconciliationDataMongo";
+
 	private final String startTime = "09.07.2018 06:16:37";
 
 	private final String endTime = "09.07.2018 06:20:56";
@@ -107,4 +109,20 @@ public class AcceptanceTest {
                 .statusCode(HttpStatus.SC_OK);
         verify(locationMetaService, times(1)).getAdditionalDataInSap(startTime, endTime);
     }
+
+	@Test
+	public void shouldReturnReconciliationDataMongoForDateRange() {
+		final String path = baseUrl + port + locationMetaServiceUri + reconciliationDataMongo;
+		when(locationMetaService.getAdditionalDataInMongo(startTime, endTime)).thenReturn(LocationMetaFactory.getAdditionalDataInMongo());
+
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.queryParam(QUERY_PARAM_START_TIME, startTime)
+				.queryParam(QUERY_PARAM_END_TIME, endTime)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK);
+		verify(locationMetaService, times(1)).getAdditionalDataInSap(startTime, endTime);
+	}
 }

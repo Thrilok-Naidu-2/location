@@ -1,6 +1,7 @@
 package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.domain.DataIntegrityResult;
+import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
 import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 import com.marksandspencer.location.factory.LocationMetaFactory;
 import com.marksandspencer.location.handler.exception.RestResponseEntityExceptionHandler;
@@ -30,6 +31,8 @@ public class LocationMetaControllerTest {
 
 	private static final String RECONCILIATION_DATA_SAP = META_SERVICE_PATH + "data/integrity/reconciliationDataSap";
 
+    private static final String RECONCILIATION_DATA_MONGO = META_SERVICE_PATH + "data/integrity/reconciliationDataMongo";
+
 	private final String startTime = "09.07.2018 06:16:37";
 
 	private final String endTime = "09.07.2018 06:20:56";
@@ -37,6 +40,8 @@ public class LocationMetaControllerTest {
 	private final DataIntegrityResult defaultLocationIntegrityData = LocationMetaFactory.getLocationIntegrityData();
 
 	private final AdditionalDataSap additionalDataInSap = LocationMetaFactory.getAdditionalDataInSap();
+
+    private final AdditionalDataMongo additionalDataInMongo = LocationMetaFactory.getAdditionalDataInMongo();
 
 	private final LocationMetaService locationMetaService = mock(LocationMetaServiceImpl.class);
 
@@ -49,6 +54,8 @@ public class LocationMetaControllerTest {
 	private static final String LOCATION_INTEGRITY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-location-integrity-data-200.schema.json";
 
     private static final String LOCATION_INTEGRITY_DATA_SAP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-location-integrity-data-sap-200.schema.json";
+
+    private static final String LOCATION_INTEGRITY_DATA_MONGO_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-location-integrity-data-mongo-200.schema.json";
 
     private static final String APPLICATION_NAME_HEADER = "Application-Name";
 
@@ -94,5 +101,20 @@ public class LocationMetaControllerTest {
         verify(locationMetaService, times(1)).getAdditionalDataInSap(startTime, endTime);
     }
 
+	@Test
+	public void shouldReturnSuccessForReconciliationDataMongoForDateRange() throws Exception {
+		when(locationMetaService.getAdditionalDataInMongo(startTime, endTime)).thenReturn(additionalDataInMongo);
 
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.queryParam(QUERY_PARAM_START_TIME, startTime)
+				.queryParam(QUERY_PARAM_END_TIME, endTime)
+				.when()
+				.get(RECONCILIATION_DATA_MONGO)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(LOCATION_INTEGRITY_DATA_MONGO_200_SCHEMA_JSON));
+
+		verify(locationMetaService, times(1)).getAdditionalDataInMongo(startTime, endTime);
+	}
 }

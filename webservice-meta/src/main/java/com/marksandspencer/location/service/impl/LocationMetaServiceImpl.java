@@ -1,6 +1,7 @@
 package com.marksandspencer.location.service.impl;
 
 import com.marksandspencer.location.domain.DataIntegrityResult;
+import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
 import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 import com.marksandspencer.location.helper.DataReconciliationHelper;
 import com.marksandspencer.location.repository.LocationIntegrityDataRepository;
@@ -39,7 +40,17 @@ public class LocationMetaServiceImpl implements LocationMetaService {
 	public AdditionalDataSap getAdditionalDataInSap(String fromDate, String toDate) {
         Instant startTime = DataReconciliationHelper.getInstantForDateTime(fromDate, DATETIME_PATTERN);
         Instant endTime = DataReconciliationHelper.getInstantForDateTime(toDate, DATETIME_PATTERN);
-        return locationIntegrityDataRepository.findByStartTimeAndEndTime(startTime, endTime);	}
+		AdditionalDataSap data = locationIntegrityDataRepository.findByStartTimeAndEndTime(startTime, endTime, AdditionalDataSap.class);
+		return data;
+	}
+
+    @Override
+    public AdditionalDataMongo getAdditionalDataInMongo(String fromDate, String toDate) {
+        Instant startTime = DataReconciliationHelper.getInstantForDateTime(fromDate, DATETIME_PATTERN);
+        Instant endTime = DataReconciliationHelper.getInstantForDateTime(toDate, DATETIME_PATTERN);
+        AdditionalDataMongo data = locationIntegrityDataRepository.findByStartTimeAndEndTime(startTime, endTime, AdditionalDataMongo.class);
+        return data;
+    }
 
 }
 
