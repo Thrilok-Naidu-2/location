@@ -3,6 +3,7 @@ package com.marksandspencer.location.controller;
 import com.marksandspencer.location.domain.DataIntegrityResult;
 import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
 import com.marksandspencer.location.domain.projections.AdditionalDataSap;
+import com.marksandspencer.location.exception.ValidationException;
 import com.marksandspencer.location.factory.LocationMetaFactory;
 import com.marksandspencer.location.handler.exception.RestResponseEntityExceptionHandler;
 import com.marksandspencer.location.service.LocationMetaService;
@@ -16,6 +17,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -36,6 +38,8 @@ public class LocationMetaControllerTest {
 	private final String startTime = "09.07.2018 06:16:37";
 
 	private final String endTime = "09.07.2018 06:20:56";
+
+	private final String invalidDateTime = "09-07-2018";
 
 	private final DataIntegrityResult defaultLocationIntegrityData = LocationMetaFactory.getLocationIntegrityData();
 
@@ -117,4 +121,54 @@ public class LocationMetaControllerTest {
 
 		verify(locationMetaService, times(1)).getAdditionalDataInMongo(startTime, endTime);
 	}
+
+	@Test
+    public void shouldReturnBadRequestForLocationIntegrityDataListForDateRange() throws Exception {
+
+        when(locationMetaService.getLocationIntegrityDataForDateRange(invalidDateTime, endTime)).thenThrow(new ValidationException(invalidDateTime + " Invalid date-time format, accepts in dd.mm.yyyy HH:mm:ss format"));
+
+        given()
+                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .queryParam(QUERY_PARAM_START_TIME, invalidDateTime)
+                .queryParam(QUERY_PARAM_END_TIME, endTime)
+                .when()
+                .get(DATA_INTEGRITY_PATH)
+                .then()
+                .statusCode(SC_BAD_REQUEST);
+
+        verify(locationMetaService, times(1)).getLocationIntegrityDataForDateRange(invalidDateTime, endTime);
+    }
+
+    @Test
+    public void shouldReturnBadRequestForReconciliationDataSapForDateRange() throws Exception {
+
+        when(locationMetaService.getAdditionalDataInSap(startTime, invalidDateTime)).thenThrow(new ValidationException(invalidDateTime + " Invalid date-time format, accepts in dd.mm.yyyy HH:mm:ss format"));
+
+        given()
+                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .queryParam(QUERY_PARAM_START_TIME, startTime)
+                .queryParam(QUERY_PARAM_END_TIME, invalidDateTime)
+                .when()
+                .get(RECONCILIATION_DATA_SAP)
+                .then()
+                .statusCode(SC_BAD_REQUEST);
+
+        verify(locationMetaService, times(1)).getAdditionalDataInSap(startTime, invalidDateTime);
+    }
+
+    @Test
+    public void shouldReturnBadRequestForReconciliationDataMongoForDateRange() throws Exception {
+        when(locationMetaService.getAdditionalDataInMongo(invalidDateTime, endTime)).thenThrow(new ValidationException(invalidDateTime + " Invalid date-time format, accepts in dd.mm.yyyy HH:mm:ss format"));
+
+        given()
+                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .queryParam(QUERY_PARAM_START_TIME, invalidDateTime)
+                .queryParam(QUERY_PARAM_END_TIME, endTime)
+                .when()
+                .get(RECONCILIATION_DATA_MONGO)
+                .then()
+                .statusCode(SC_BAD_REQUEST);
+
+        verify(locationMetaService, times(1)).getAdditionalDataInMongo(invalidDateTime, endTime);
+    }
 }

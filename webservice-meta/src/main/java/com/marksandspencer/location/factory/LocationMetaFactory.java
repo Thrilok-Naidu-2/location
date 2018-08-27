@@ -7,7 +7,6 @@ import com.marksandspencer.location.helper.DataReconciliationHelper;
 
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 
@@ -60,12 +59,14 @@ public class LocationMetaFactory {
 		dataIntegrityResult.setLocationCountInSap(1);
 		dataIntegrityResult.setSapSiteCountInMongo(0);
 		dataIntegrityResult.setSapSiteCountInSap(1);
-		List<String> additionalLocationInMongo = Collections.emptyList();
+		List<String> additionalLocationInMongo = new ArrayList<>();
+		additionalLocationInMongo.add("5012068020109");
 		dataIntegrityResult.setAdditionalLocationsInMongo(additionalLocationInMongo);
 		List<String> additionalLocationInSap = new ArrayList<>();
 		additionalLocationInSap.add("5012068007704");
 		dataIntegrityResult.setAdditionalLocationsInSap(additionalLocationInSap);
-		List<String> additionalSapSitesInMongo = Collections.emptyList();
+		List<String> additionalSapSitesInMongo = new ArrayList<>();
+		additionalSapSitesInMongo.add("6101");
 		dataIntegrityResult.setAdditionalSapSiteCountInMongo(additionalSapSitesInMongo);
 		List<String> additionalSapSiteInSap = new ArrayList<>();
 		additionalSapSiteInSap.add("0770");
@@ -93,10 +94,12 @@ public class LocationMetaFactory {
 	public static AdditionalDataMongo getAdditionalDataInMongo() {
 
 		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
-		List<String> additionalSapSitesInMongo = Collections.emptyList();
+        List<String> additionalSapSitesInMongo = new ArrayList<>();
+        additionalSapSitesInMongo.add("6101");
 		dataIntegrityResult.setAdditionalSapSiteCountInMongo(additionalSapSitesInMongo);
 
-		List<String> additionalLocationInMongo = Collections.emptyList();
+        List<String> additionalLocationInMongo = new ArrayList<>();
+        additionalLocationInMongo.add("5012068020109");
 		dataIntegrityResult.setAdditionalLocationsInMongo(additionalLocationInMongo);
 
 		return new AdditionalDataMongo(dataIntegrityResult.getAdditionalLocationsInMongo(), dataIntegrityResult.getAdditionalSapSiteCountInMongo());

@@ -3,6 +3,7 @@ package com.marksandspencer.location.service;
 import com.marksandspencer.location.domain.DataIntegrityResult;
 import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
 import com.marksandspencer.location.domain.projections.AdditionalDataSap;
+import com.marksandspencer.location.exception.ValidationException;
 import com.marksandspencer.location.factory.LocationMetaFactory;
 import com.marksandspencer.location.helper.DataReconciliationHelper;
 import com.marksandspencer.location.repository.LocationIntegrityDataRepository;
@@ -35,6 +36,8 @@ public class LocationMetaServiceTest {
 	private final String startTime = "09.07.2018 06:16:37";
 
 	private final String endTime = "09.07.2018 06:20:56";
+
+    private final String invalidDateTime = "09-07-2018";
 
 	public static final String DATETIME_PATTERN = "dd.MM.yyyy HH:mm:ss";
 
@@ -92,5 +95,14 @@ public class LocationMetaServiceTest {
 		assertEquals(result.getAdditionalSapSiteCountInMongo(), additionalDataInMongo.getAdditionalSapSiteCountInMongo());
 
 	}
+
+    @Test
+    public void shouldThrowValidationExceptionForInvalidDateTime() {
+        thrown.expect(ValidationException.class);
+        thrown.expectMessage(invalidDateTime + " Invalid date-time format, accepts in dd.mm.yyyy HH:mm:ss format");
+
+        DataIntegrityResult result = locationMetaService.getLocationIntegrityDataForDateRange(invalidDateTime, endTime);
+
+    }
 
 }
