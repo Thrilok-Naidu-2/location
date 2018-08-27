@@ -7,8 +7,6 @@ import com.marksandspencer.location.exception.ValidationException;
 import com.marksandspencer.location.helper.DataReconciliationHelper;
 import com.marksandspencer.location.repository.LocationIntegrityDataRepository;
 import com.marksandspencer.location.service.LocationMetaService;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -24,10 +22,6 @@ public class LocationMetaServiceImpl implements LocationMetaService {
 
 
 	private final LocationIntegrityDataRepository locationIntegrityDataRepository;
-
-	private final Log logger = LogFactory.getLog(getClass());
-
-	private volatile boolean isAsyncOperationInvoked = false;
 
 	public LocationMetaServiceImpl(final LocationIntegrityDataRepository locationIntegrityDataRepository) {
 		this.locationIntegrityDataRepository = locationIntegrityDataRepository;
