@@ -36,7 +36,7 @@ public class LocationMetaControllerTest {
 
 	private final DataIntegrityResult defaultLocationIntegrityData = LocationMetaFactory.getLocationIntegrityData();
 
-	private final AdditionalDataSap AdditionalDataInSap = LocationMetaFactory.getAdditionalDataInSap();
+	private final AdditionalDataSap additionalDataInSap = LocationMetaFactory.getAdditionalDataInSap();
 
 	private final LocationMetaService locationMetaService = mock(LocationMetaServiceImpl.class);
 
@@ -79,7 +79,7 @@ public class LocationMetaControllerTest {
 
     @Test
     public void shouldReturnSuccessForReconciliationDataSapForDateRange() throws Exception {
-        when(locationMetaService.getAdditionalDataInSap(startTime, endTime)).thenReturn(AdditionalDataInSap);
+        when(locationMetaService.getAdditionalDataInSap(startTime, endTime)).thenReturn(additionalDataInSap);
 
         given()
                 .header(APPLICATION_NAME_HEADER, TEST_HEADER)

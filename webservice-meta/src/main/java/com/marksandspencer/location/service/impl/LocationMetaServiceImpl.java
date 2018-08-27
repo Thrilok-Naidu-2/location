@@ -1,7 +1,6 @@
 package com.marksandspencer.location.service.impl;
 
 import com.marksandspencer.location.domain.DataIntegrityResult;
-import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
 import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 import com.marksandspencer.location.helper.DataReconciliationHelper;
 import com.marksandspencer.location.repository.LocationIntegrityDataRepository;

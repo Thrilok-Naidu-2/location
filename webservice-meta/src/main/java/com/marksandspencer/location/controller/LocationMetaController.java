@@ -1,7 +1,6 @@
 package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.domain.DataIntegrityResult;
-import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
 import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 import com.marksandspencer.location.service.LocationMetaService;
 import io.swagger.annotations.ApiImplicitParam;

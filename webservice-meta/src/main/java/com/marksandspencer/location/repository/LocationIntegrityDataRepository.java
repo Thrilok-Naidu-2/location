@@ -17,5 +17,5 @@ public interface LocationIntegrityDataRepository extends MongoRepository<DataInt
 
 	DataIntegrityResult findDataIntegrityResultByStartTimeAndEndTime(Instant dateFrom, Instant dateTo);
 
-    AdditionalDataSap findByStartTimeAndEndTime (Instant dateFrom, Instant dateTo);
+    AdditionalDataSap findByStartTimeAndEndTime(Instant dateFrom, Instant dateTo);
 }

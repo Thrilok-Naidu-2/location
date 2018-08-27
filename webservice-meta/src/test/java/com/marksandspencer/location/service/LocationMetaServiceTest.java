@@ -1,7 +1,6 @@
 package com.marksandspencer.location.service;
 
 import com.marksandspencer.location.domain.DataIntegrityResult;
-import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
 import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 import com.marksandspencer.location.factory.LocationMetaFactory;
 import com.marksandspencer.location.helper.DataReconciliationHelper;
@@ -40,7 +39,7 @@ public class LocationMetaServiceTest {
 
     private final DataIntegrityResult defaultLocationIntegrityData = LocationMetaFactory.getLocationIntegrityData();
 
-    private final AdditionalDataSap AdditionalDataInSap = LocationMetaFactory.getAdditionalDataInSap();
+    private final AdditionalDataSap additionalDataInSap = LocationMetaFactory.getAdditionalDataInSap();
 
 	@Before
 	public void setup() {
@@ -68,12 +67,12 @@ public class LocationMetaServiceTest {
 
         Instant startTimeInstant = DataReconciliationHelper.getInstantForDateTime(startTime, DATETIME_PATTERN);
         Instant endTimeInstant = DataReconciliationHelper.getInstantForDateTime(endTime, DATETIME_PATTERN);
-        when(locationIntegrityDataRepository.findByStartTimeAndEndTime(startTimeInstant, endTimeInstant)).thenReturn(AdditionalDataInSap);
+        when(locationIntegrityDataRepository.findByStartTimeAndEndTime(startTimeInstant, endTimeInstant)).thenReturn(additionalDataInSap);
 
         final AdditionalDataSap result = locationMetaService.getAdditionalDataInSap(startTime, endTime);
         verify(locationIntegrityDataRepository, times(1)).findByStartTimeAndEndTime(startTimeInstant, endTimeInstant);
-        assertEquals(result.getAdditionalLocationsInSap(), AdditionalDataInSap.getAdditionalLocationsInSap());
-        assertEquals(result.getAdditionalSapSiteCountInSap(), AdditionalDataInSap.getAdditionalSapSiteCountInSap());
+        assertEquals(result.getAdditionalLocationsInSap(), additionalDataInSap.getAdditionalLocationsInSap());
+        assertEquals(result.getAdditionalSapSiteCountInSap(), additionalDataInSap.getAdditionalSapSiteCountInSap());
 
     }
 

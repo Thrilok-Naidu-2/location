@@ -1,7 +1,6 @@
 package com.marksandspencer.location.factory;
 
 import com.marksandspencer.location.domain.DataIntegrityResult;
-import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
 import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 import com.marksandspencer.location.helper.DataReconciliationHelper;
 
@@ -76,7 +75,7 @@ public class LocationMetaFactory {
 	}
 
 
-    public static AdditionalDataSap getAdditionalDataInSap () {
+    public static AdditionalDataSap getAdditionalDataInSap() {
 
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
         List<String> additionalLocationInSap = new ArrayList<>();
