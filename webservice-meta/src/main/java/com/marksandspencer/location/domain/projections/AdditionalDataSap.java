@@ -1,12 +1,10 @@
 package com.marksandspencer.location.domain.projections;
 
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
-@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class AdditionalDataSap {
 
     @JsonProperty
