@@ -1,7 +1,9 @@
 package com.marksandspencer.location.controller;
 
-import com.marksandspencer.location.domain.LocationIntegrityData;
-import com.marksandspencer.location.domain.response.LocationCountResponse;
+import com.marksandspencer.location.domain.DataIntegrityResult;
+import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
+import com.marksandspencer.location.domain.projections.AdditionalDataSap;
+import com.marksandspencer.location.exception.ValidationException;
 import com.marksandspencer.location.factory.LocationMetaFactory;
 import com.marksandspencer.location.handler.exception.RestResponseEntityExceptionHandler;
 import com.marksandspencer.location.service.LocationMetaService;
@@ -10,16 +12,13 @@ import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
 import org.junit.Test;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
-import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-import java.io.File;
-
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
-import static org.hamcrest.Matchers.equalTo;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -30,27 +29,39 @@ public class LocationMetaControllerTest {
 
 	private static final String META_SERVICE_PATH = "/api/meta/v1/";
 
-	private static final String COUNT_PATH = META_SERVICE_PATH + "count";
-
 	private static final String DATA_INTEGRITY_PATH = META_SERVICE_PATH + "data/integrity";
 
-	private final String fromDateStr = "28-05-2018";
+	private static final String RECONCILIATION_DATA_SAP = META_SERVICE_PATH + "data/integrity/reconciliationDataSap";
 
-	private final String toDateStr = "29-05-2018";
+    private static final String RECONCILIATION_DATA_MONGO = META_SERVICE_PATH + "data/integrity/reconciliationDataMongo";
 
-	private final LocationIntegrityData defaultLocationIntegrityData = LocationMetaFactory.getLocationIntegrityData();
+	private final String startTime = "09.07.2018 06:16:37";
+
+	private final String endTime = "09.07.2018 06:20:56";
+
+	private final String invalidDateTime = "09-07-2018";
+
+	private final DataIntegrityResult defaultLocationIntegrityData = LocationMetaFactory.getLocationIntegrityData();
+
+	private final AdditionalDataSap additionalDataInSap = LocationMetaFactory.getAdditionalDataInSap();
+
+    private final AdditionalDataMongo additionalDataInMongo = LocationMetaFactory.getAdditionalDataInMongo();
 
 	private final LocationMetaService locationMetaService = mock(LocationMetaServiceImpl.class);
 
-	public static final String QUERY_PARAM_FROMDATE = "fromDate";
+	public static final String QUERY_PARAM_START_TIME = "startTime";
 
-	public static final String QUERY_PARAM_TODATE = "toDate";
+	public static final String QUERY_PARAM_END_TIME = "endTime";
 
 	private static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_LOCATION_INTEGRITY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-location-integrity-data-200.schema.json";
+	private static final String LOCATION_INTEGRITY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-location-integrity-data-200.schema.json";
 
-	private static final String APPLICATION_NAME_HEADER = "Application-Name";
+    private static final String LOCATION_INTEGRITY_DATA_SAP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-location-integrity-data-sap-200.schema.json";
+
+    private static final String LOCATION_INTEGRITY_DATA_MONGO_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-location-integrity-data-mongo-200.schema.json";
+
+    private static final String APPLICATION_NAME_HEADER = "Application-Name";
 
 	private static final String TEST_HEADER = "Test";
 
@@ -61,51 +72,103 @@ public class LocationMetaControllerTest {
 	}
 
 	@Test
-	public void shouldGetLocationsCount() throws Exception {
-		when(locationMetaService.getLocationsCount()).thenReturn(new LocationCountResponse(100L));
-
-		given()
-				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
-		.when()
-				.get(COUNT_PATH)
-		.then()
-				.statusCode(SC_OK)
-				.body("count", equalTo(100));
-		verify(locationMetaService, times(1)).getLocationsCount();
-	}
-
-	@Test
-	public void shouldReturnSuccessForLocationDataIntegrityCheck() throws Exception {
-		File file = new File(Thread.currentThread().getContextClassLoader().getResource("test-data.csv").getFile());
-		MockMultipartFile firstFile = new MockMultipartFile("data", "filename.txt", "text/plain", "5012068004376".getBytes());
-		when(locationMetaService.reconcileLocationData(fromDateStr, toDateStr, firstFile)).thenReturn(defaultLocationIntegrityData);
-
-		given()
-				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
-				.multiPart(file)
-				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
-				.queryParam(QUERY_PARAM_TODATE, toDateStr)
-		.when()
-				.post(DATA_INTEGRITY_PATH)
-		.then()
-				.statusCode(SC_OK);
-	}
-
-	@Test
 	public void shouldReturnSuccessForLocationIntegrityDataListForDateRange() throws Exception {
-		when(locationMetaService.getLocationIntegrityDataForDateRange(fromDateStr, toDateStr)).thenReturn(defaultLocationIntegrityData);
+		when(locationMetaService.getLocationIntegrityDataForDateRange(startTime, endTime)).thenReturn(defaultLocationIntegrityData);
 
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
-				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
-				.queryParam(QUERY_PARAM_TODATE, toDateStr)
+				.queryParam(QUERY_PARAM_START_TIME, startTime)
+				.queryParam(QUERY_PARAM_END_TIME, endTime)
 		.when()
 				.get(DATA_INTEGRITY_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_LOCATION_INTEGRITY_DATA_200_SCHEMA_JSON));
+				.body(matchesJsonSchemaInClasspath(LOCATION_INTEGRITY_DATA_200_SCHEMA_JSON));
 
-		verify(locationMetaService, times(1)).getLocationIntegrityDataForDateRange(fromDateStr, toDateStr);
+		verify(locationMetaService, times(1)).getLocationIntegrityDataForDateRange(startTime, endTime);
 	}
 
+    @Test
+    public void shouldReturnSuccessForReconciliationDataSapForDateRange() throws Exception {
+        when(locationMetaService.getAdditionalDataInSap(startTime, endTime)).thenReturn(additionalDataInSap);
+
+        given()
+                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .queryParam(QUERY_PARAM_START_TIME, startTime)
+                .queryParam(QUERY_PARAM_END_TIME, endTime)
+                .when()
+                .get(RECONCILIATION_DATA_SAP)
+                .then()
+                .statusCode(SC_OK)
+                .body(matchesJsonSchemaInClasspath(LOCATION_INTEGRITY_DATA_SAP_200_SCHEMA_JSON));
+
+        verify(locationMetaService, times(1)).getAdditionalDataInSap(startTime, endTime);
+    }
+
+	@Test
+	public void shouldReturnSuccessForReconciliationDataMongoForDateRange() throws Exception {
+		when(locationMetaService.getAdditionalDataInMongo(startTime, endTime)).thenReturn(additionalDataInMongo);
+
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.queryParam(QUERY_PARAM_START_TIME, startTime)
+				.queryParam(QUERY_PARAM_END_TIME, endTime)
+				.when()
+				.get(RECONCILIATION_DATA_MONGO)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(LOCATION_INTEGRITY_DATA_MONGO_200_SCHEMA_JSON));
+
+		verify(locationMetaService, times(1)).getAdditionalDataInMongo(startTime, endTime);
+	}
+
+	@Test
+    public void shouldReturnBadRequestForLocationIntegrityDataListForDateRange() throws Exception {
+
+        when(locationMetaService.getLocationIntegrityDataForDateRange(invalidDateTime, endTime)).thenThrow(new ValidationException(invalidDateTime + " Invalid date-time format, accepts in dd.mm.yyyy HH:mm:ss format"));
+
+        given()
+                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .queryParam(QUERY_PARAM_START_TIME, invalidDateTime)
+                .queryParam(QUERY_PARAM_END_TIME, endTime)
+                .when()
+                .get(DATA_INTEGRITY_PATH)
+                .then()
+                .statusCode(SC_BAD_REQUEST);
+
+        verify(locationMetaService, times(1)).getLocationIntegrityDataForDateRange(invalidDateTime, endTime);
+    }
+
+    @Test
+    public void shouldReturnBadRequestForReconciliationDataSapForDateRange() throws Exception {
+
+        when(locationMetaService.getAdditionalDataInSap(startTime, invalidDateTime)).thenThrow(new ValidationException(invalidDateTime + " Invalid date-time format, accepts in dd.mm.yyyy HH:mm:ss format"));
+
+        given()
+                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .queryParam(QUERY_PARAM_START_TIME, startTime)
+                .queryParam(QUERY_PARAM_END_TIME, invalidDateTime)
+                .when()
+                .get(RECONCILIATION_DATA_SAP)
+                .then()
+                .statusCode(SC_BAD_REQUEST);
+
+        verify(locationMetaService, times(1)).getAdditionalDataInSap(startTime, invalidDateTime);
+    }
+
+    @Test
+    public void shouldReturnBadRequestForReconciliationDataMongoForDateRange() throws Exception {
+        when(locationMetaService.getAdditionalDataInMongo(invalidDateTime, endTime)).thenThrow(new ValidationException(invalidDateTime + " Invalid date-time format, accepts in dd.mm.yyyy HH:mm:ss format"));
+
+        given()
+                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .queryParam(QUERY_PARAM_START_TIME, invalidDateTime)
+                .queryParam(QUERY_PARAM_END_TIME, endTime)
+                .when()
+                .get(RECONCILIATION_DATA_MONGO)
+                .then()
+                .statusCode(SC_BAD_REQUEST);
+
+        verify(locationMetaService, times(1)).getAdditionalDataInMongo(invalidDateTime, endTime);
+    }
 }

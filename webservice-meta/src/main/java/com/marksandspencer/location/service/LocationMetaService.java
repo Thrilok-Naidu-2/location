@@ -1,38 +1,23 @@
 package com.marksandspencer.location.service;
 
-import com.marksandspencer.location.domain.LocationIntegrityData;
-import com.marksandspencer.location.domain.response.LocationCountResponse;
-import org.springframework.scheduling.annotation.AsyncResult;
-import org.springframework.web.multipart.MultipartFile;
+import com.marksandspencer.location.domain.DataIntegrityResult;
+import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
+import com.marksandspencer.location.domain.projections.AdditionalDataSap;
 
-import java.io.IOException;
-import java.text.ParseException;
 
 public interface LocationMetaService {
 
-	LocationCountResponse getLocationsCount();
-
-	/**
-	 * This method will return LocationIntegrityData after running reconciliation.
-	 * @param fromdate accepts date in dd-mm-yyyy, throws ParseException
-	 * @param todate accepts date in dd-mm-yyyy, throws ParseException
-	 * @param file multipart file, throws IOException
-	 * */
-	LocationIntegrityData reconcileLocationData(String fromdate, String todate, MultipartFile file) throws IOException, ParseException;
 
 	/**
 	 * This method will return LocationIntegrityData by searching with criteria.
-	 * @param fromdate accepts date in dd-mm-yyyy, throws ParseException
-	 * @param todate accepts date in dd-mm-yyyy, throws ParseException
+	 * @param fromdate accepts date in dd.mm.yyyy HH:mm:ss , throws ParseException
+	 * @param todate accepts date in dd.mm.yyyy HH:mm:ss, throws ParseException
 	 * */
-	LocationIntegrityData getLocationIntegrityDataForDateRange(String fromdate, String todate);
+	DataIntegrityResult getLocationIntegrityDataForDateRange(String fromdate, String todate);
 
-	/**
-	 * This method will run the reconciliation process asynchronously using ExecutorService.
-	 * @param locationIntegrityData with fromDate and toDate
-	 * @param multipartFile multipart file
-	 * */
-	AsyncResult<LocationIntegrityData> startDataIntegrityCheckAsync(LocationIntegrityData locationIntegrityData, MultipartFile multipartFile);
+    AdditionalDataSap getAdditionalDataInSap(String fromdate, String todate);
 
-	boolean isAsyncOperationInvoked();
+	AdditionalDataMongo getAdditionalDataInMongo(String fromdate, String todate);
+
+
 }

@@ -3,9 +3,11 @@ package com.marksandspencer.location.domain.response;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonRootName;
 
+
 /**
  * Used to make consistent response for json.
  */
+
 @JsonRootName(value = "message")
 public class MessageResponse {
 

@@ -1,10 +1,10 @@
 package com.marksandspencer.location.repository;
 
-import com.marksandspencer.location.domain.LocationIntegrityData;
+import com.marksandspencer.location.domain.DataIntegrityResult;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDate;
+import java.time.Instant;
 
 
 /**
@@ -12,8 +12,9 @@ import java.time.LocalDate;
  * NOTE: The @Query annotations will stop working if the attribute name changes in the database.
  */
 @Repository
-public interface LocationIntegrityDataRepository extends MongoRepository<LocationIntegrityData, String> {
+public interface LocationIntegrityDataRepository extends MongoRepository<DataIntegrityResult, String> {
 
+	DataIntegrityResult findDataIntegrityResultByStartTimeAndEndTime(Instant dateFrom, Instant dateTo);
 
-	LocationIntegrityData findByFromDateAndToDate(LocalDate dateFrom, LocalDate dateTo);
+    <T> T findByStartTimeAndEndTime(Instant dateFrom, Instant dateTo, Class<T> type);
 }

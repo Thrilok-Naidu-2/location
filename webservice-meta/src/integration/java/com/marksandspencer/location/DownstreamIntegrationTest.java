@@ -2,11 +2,9 @@ package com.marksandspencer.location;
 
 import com.marksandspencer.location.configuration.LocationConfig;
 import com.marksandspencer.location.configuration.UserConfig;
-import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.domain.LocationIntegrityData;
+import com.marksandspencer.location.domain.DataIntegrityResult;
 import com.marksandspencer.location.factory.LocationMetaFactory;
 import com.marksandspencer.location.repository.LocationIntegrityDataRepository;
-import com.marksandspencer.location.repository.LocationRepository;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -22,15 +20,12 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
-import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
@@ -43,20 +38,16 @@ public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
 
-	private static final String COUNT_PATH = "/count/";
 
 	private static final String DATA_INTEGRITY_PATH = "/data/integrity/";
 
-	private final String fromDateStr = "28-05-2018";
+	private final String startTime = "09.07.2018 06:16:37";
 
-	private final String toDateStr = "29-05-2018";
+	private final String endTime = "09.07.2018 06:20:56";
 
 	private static final String APPLICATION_NAME_HEADER = "Application-Name";
 
 	private static final String TEST_HEADER = "Test";
-
-	@Autowired
-	private LocationRepository locationRepository;
 
 	@Autowired
 	private LocationIntegrityDataRepository locationIntegrityDataRepository;
@@ -78,20 +69,12 @@ public class DownstreamIntegrationTest {
 
 	private int initialData;
 
-	private List<Location> newlyCreatedLocations;
+	private List<DataIntegrityResult> locationIntegrityData;
 
-	private List<LocationIntegrityData> locationIntegrityData;
+	private DataIntegrityResult testLocationIntegrityData = buildTestIntegrityData();
 
-	private LocationIntegrityData testLocationIntegrityData = buildTestIntegrityData();
-
-	private LocationIntegrityData buildTestIntegrityData() {
+	private DataIntegrityResult buildTestIntegrityData() {
 		return LocationMetaFactory.getLocationIntegrityData();
-	}
-
-	private Location testLocation = buildTestLocation();
-
-	private Location buildTestLocation() {
-		return LocationMetaFactory.getLocation();
 	}
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
@@ -99,11 +82,11 @@ public class DownstreamIntegrationTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
 	
-	private static final String CONTRACT_RAML_RESPONSES_GET_LOCATION_INTEGRITY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-location-integrity-data-200.schema.json";
+	private static final String LOCATION_INTEGRITY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-location-integrity-data-200.schema.json";
 
-	public static final String QUERY_PARAM_FROMDATE = "fromDate";
+	public static final String QUERY_PARAM_START_TIME = "startTime";
 
-	public static final String QUERY_PARAM_TODATE = "toDate";
+	public static final String QUERY_PARAM_END_TIME = "endTime";
 
 	/**
 	 * Pre-test method to prepare the database for the tests.
@@ -113,11 +96,6 @@ public class DownstreamIntegrationTest {
 		path = locationConfig.getEndpoint() + ":" + port + "/api/meta/v1";
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
-		newlyCreatedLocations = new ArrayList<>();
-
-		initialData = (int) locationRepository.count();
-		locationRepository.save(testLocation);
-		newlyCreatedLocations.add(testLocation);
 
 		locationIntegrityData = new ArrayList<>();
 		locationIntegrityData.add(testLocationIntegrityData);
@@ -126,21 +104,9 @@ public class DownstreamIntegrationTest {
 
 	@After
 	public void tearDown() {
-		if (newlyCreatedLocations != null && newlyCreatedLocations.size() > 0) {
-			locationRepository.delete(newlyCreatedLocations);
+		if (locationIntegrityData != null && locationIntegrityData.size() > 0) {
+			locationIntegrityDataRepository.delete(locationIntegrityData);
 		}
-	}
-
-	@Test
-	public void getLocationsCount() {
-		given()
-				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
-				.config(relaxedValidationConfig)
-		.when()
-				.get(path + COUNT_PATH)
-		.then()
-				.statusCode(200)
-				.body("count", equalTo(initialData + newlyCreatedLocations.size()));
 	}
 
 
@@ -149,52 +115,13 @@ public class DownstreamIntegrationTest {
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
-				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
-				.queryParam(QUERY_PARAM_TODATE, toDateStr)
+				.queryParam(QUERY_PARAM_START_TIME, startTime)
+				.queryParam(QUERY_PARAM_END_TIME, endTime)
 		.when()
 				.get(path + DATA_INTEGRITY_PATH)
 		.then().statusCode(HttpStatus.SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_LOCATION_INTEGRITY_DATA_200_SCHEMA_JSON));
+				.body(matchesJsonSchemaInClasspath(LOCATION_INTEGRITY_DATA_200_SCHEMA_JSON));
 	}
 
-	@Test
-	public void shouldGetInternalServerErrorByLocationIntegrityDataListForMissingQueryParam() {
-		given()
-				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
-				.config(relaxedValidationConfig)
-				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
-		.when()
-				.post(path + DATA_INTEGRITY_PATH)
-		.then()
-				.statusCode(SC_INTERNAL_SERVER_ERROR);
-
-	}
-
-	@Test
-	public void shouldPostLocationIntegrityDataListForDateRange() {
-		File file = new File(Thread.currentThread().getContextClassLoader().getResource("test-data.csv").getFile());
-		given()
-				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
-				.config(relaxedValidationConfig)
-				.multiPart(file)
-				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
-				.queryParam(QUERY_PARAM_TODATE, toDateStr)
-		.when()
-				.post(path + DATA_INTEGRITY_PATH)
-		.then().statusCode(HttpStatus.SC_OK)
-				.body("status", equalTo("Completed"));
-	}
-
-	@Test
-	public void shouldThrowErrorIfFileIsMissingPostLocationIntegrityDataListForDateRange() {
-		given()
-				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
-				.config(relaxedValidationConfig)
-				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
-				.queryParam(QUERY_PARAM_TODATE, toDateStr)
-		.when()
-				.post(path + DATA_INTEGRITY_PATH)
-		.then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR);
-	}
 
 }
