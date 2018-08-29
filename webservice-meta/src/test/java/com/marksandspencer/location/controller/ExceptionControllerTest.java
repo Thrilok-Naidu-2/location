@@ -43,6 +43,8 @@ public class ExceptionControllerTest {
 
     private static final String TEST_HEADER = "Test";
 
+    private static final String META_SERVICE_PATH = "/api/meta/gettabdata";
+
     /**
      * Pre-test method to prepare the database for the tests.
      */
@@ -77,5 +79,15 @@ public class ExceptionControllerTest {
                 .statusCode(HttpStatus.NOT_FOUND.value())
                 .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
     }
+
+    @Test()
+    public void throwsUnauthorisedUIJson() {
+        RestAssured.authentication = basic("wrong", "wrong");
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + META_SERVICE_PATH)
+                .then()
+                .statusCode(HttpStatus.UNAUTHORIZED.value())
+                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+    }
+
 
 }
