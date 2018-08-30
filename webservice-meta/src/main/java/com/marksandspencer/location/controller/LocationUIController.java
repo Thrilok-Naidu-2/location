@@ -1,19 +1,15 @@
 package com.marksandspencer.location.controller;
 
-import com.marksandspencer.location.domain.DataIntegrityResult;
-import com.marksandspencer.location.domain.projections.AdditionalDataMongo;
-import com.marksandspencer.location.domain.projections.AdditionalDataSap;
+
 import com.marksandspencer.location.exception.ValidationException;
-import com.marksandspencer.location.service.LocationMetaService;
 import com.marksandspencer.utils.domain.UiTabData;
 import com.marksandspencer.utils.raml.RamlParser;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
+
 import org.springframework.web.bind.annotation.RestController;
 
 import java.io.BufferedReader;
