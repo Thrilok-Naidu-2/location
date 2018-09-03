@@ -19,7 +19,7 @@ public class LoggerInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         final String applicationName = request.getHeader("Application-Name");
         if (StringUtils.isBlank(applicationName)) {
-            LOGGER.error("Application-Name header is missing in request headers {} for the URI {}",
+            LOGGER.warn("Application-Name header is missing in request headers {} for the URI {}",
                     request.getHeaderNames(), request.getRequestURI());
             //TODO: to be enabled once application name request header is made mandatory. Details ref. MFS-1717.
             //throw new RequestHeaderMissingException("Application Name is missing in Request Header");
