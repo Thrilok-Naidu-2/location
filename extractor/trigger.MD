@@ -8,7 +8,7 @@
 * trigger deploy to new dev cluster x2
 * wrong units for memory
 * updated jmsbridge  
-* updated gradle stack test
+* updated gradle stack test 
 * triggering concourse build  
 
 ========================================
