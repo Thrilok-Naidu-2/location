@@ -16,7 +16,7 @@
 * trigger deploy 02
 * trigger for dev cluster v3
 * triggering a build
-* trigger stack test
+* trigger stack test 
 * trigger for nexus
 * trigger build for stackTest
 * trigger build for deploy to stage
