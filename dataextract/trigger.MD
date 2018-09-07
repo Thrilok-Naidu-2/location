@@ -1,7 +1,7 @@
 ####
 - Triggering redeployment into dev and stage after tiller changes
 - triggering dataextract after changing values staging
-- triggering after changing the CPU  
+- triggering after changing the CPU   
 * trigger deploy to new cluster
 - SSL disabled for dataextract stage ingress 
 - trigger deploy to new dev cluster x2
