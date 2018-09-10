@@ -18,4 +18,4 @@
 - trigger build for deployment to stage
 - trigger build for deployment to stage
 - trigger build for deployment to stage  
-
+- deploy trigger
