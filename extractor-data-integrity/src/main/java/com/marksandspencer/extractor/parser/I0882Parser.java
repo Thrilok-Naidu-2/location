@@ -19,6 +19,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Component
 public class I0882Parser {
@@ -72,7 +73,10 @@ public class I0882Parser {
 			}
 
 			if (!CollectionUtils.isEmpty(mdHeader.getMdInterfaces())) {
-				mdHeader.getMdInterfaces().forEach(mdInterface -> dataIntegrityResults.add(parseInterfaceToDataIntegrityResult(message, mdInterface, startTime, endTime)));
+				mdHeader.getMdInterfaces().stream()
+						.map(mdInterface -> parseInterfaceToDataIntegrityResult(message, mdInterface, startTime, endTime))
+						.filter(Objects::nonNull)
+						.forEach(dataIntegrityResults::add);
 			} else {
 				throw new Exception(DataIntegrityConstants.MSG_MD_INTERFACE_IS_NULL_OR_EMPTY);
 			}
