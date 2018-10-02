@@ -9,7 +9,7 @@
 * wrong units for memory
 * updated jmsbridge  
 * updated gradle stack test  
-* triggering concourse build  
+* triggering concourse build   
 
 ========================================
 * triggering a build onto new azure concourse pipeline
