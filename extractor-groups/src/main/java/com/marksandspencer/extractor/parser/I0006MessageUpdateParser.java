@@ -130,7 +130,8 @@ public class I0006MessageUpdateParser {
                     if (!parentGroupList.isEmpty()) {
                         LocationsGroups locationsGroups = new LocationsGroups();
                         locationsGroups.setMessageId(retrieveMessageId(header));
-                        locationsGroups.setOffset(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
+                        locationsGroups.setOffsets(new ArrayList<>());
+                        locationsGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
                         locationsGroups.setIdocNumber(retrieveIdocNumber(idoc));
                         locationsGroups.setLastUpdatedSource(retrieveMessageTimestamp(header));
                         locationsGroups.setId((String) this.commonUtils.requiredFieldConversion(locationId, "id"));

@@ -32,11 +32,13 @@ public class LocationsGroups {
 
     private String messageId;
 
-    private String offset;
+    private List<String> offsets;
 
     private String idocNumber;
 
     private List<ParentGroup> parentGroups;
+
+    private List<ParentGroup> deletedParentGroups;
 
     public static class ParentGroup {
 
@@ -187,12 +189,12 @@ public class LocationsGroups {
         this.messageId = messageId;
     }
 
-    public String getOffset() {
-        return offset;
+    public List<String> getOffsets() {
+        return offsets;
     }
 
-    public void setOffset(final String offset) {
-        this.offset = offset;
+    public void setOffsets(final List<String> offsets) {
+        this.offsets = offsets;
     }
 
     public String getIdocNumber() {
@@ -209,6 +211,14 @@ public class LocationsGroups {
 
     public void setParentGroups(List<ParentGroup> parentGroups) {
         this.parentGroups = parentGroups;
+    }
+
+    public List<ParentGroup> getDeletedParentGroups() {
+        return deletedParentGroups;
+    }
+
+    public void setDeletedParentGroups(List<ParentGroup> deletedParentGroups) {
+        this.deletedParentGroups = deletedParentGroups;
     }
 
     @Override
@@ -246,7 +256,7 @@ public class LocationsGroups {
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("lastUpdated", lastUpdated)
                 .append("messageId", messageId)
-                .append("offset", offset)
+                .append("offset", offsets)
                 .append("idocNumber", idocNumber)
                 .append("parentGroups", parentGroups)
                 .toString();

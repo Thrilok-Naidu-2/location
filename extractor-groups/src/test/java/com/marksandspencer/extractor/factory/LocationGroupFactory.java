@@ -39,6 +39,8 @@ public class LocationGroupFactory {
         locationsGroups.setLastUpdatedSource(Instant.parse("2017-12-03T10:15:30.00Z"));
         locationsGroups.setLastUpdated(Instant.parse("2017-12-03T10:15:30.00Z"));
         locationsGroups.setId("0235");
+        locationsGroups.setOffsets(new ArrayList<>());
+        locationsGroups.getOffsets().add("111");
         List<LocationsGroups.ParentGroup> parentGroupList = new ArrayList(1);
         LocationsGroups.ParentGroup parentGroup = new LocationsGroups.ParentGroup();
         parentGroup.setParentGroupId(ParentGroupType.ZFDCS);
@@ -57,13 +59,13 @@ public class LocationGroupFactory {
     public static DeleteParseResultsWrapper getDeleteParseResultsWrapperWithLocationGroupAndLocationIdsToDelte() {
         DeleteParseResultsWrapper wrapper = new DeleteParseResultsWrapper();
         wrapper.getLocationGroupMasterIdList().add("ZSIR");
-        wrapper.getLocationIdList().add("0000000001904");
+        wrapper.getLocationIdParentGroupMap().put("0000000001904", null);
         return wrapper;
     }
 
     public static DeleteParseResultsWrapper getDeleteParseResultsWrapperWithInvalidLocationId() {
         DeleteParseResultsWrapper wrapper = new DeleteParseResultsWrapper();
-        wrapper.getLocationIdList().add("904");
+        wrapper.getLocationIdParentGroupMap().put("904",  null);
         return wrapper;
     }
 

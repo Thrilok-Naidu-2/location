@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.persistence.LocationGroup;
 import com.marksandspencer.extractor.domain.persistence.LocationsGroups;
 import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
+import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
 import com.marksandspencer.extractor.repository.LocationGroupMasterRepository;
 import com.marksandspencer.extractor.repository.LocationsGroupsRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
@@ -113,22 +114,66 @@ public class LocationGroupCreateUpdateHandler {
 
     private void saveLocationsGroups(LocationsGroups locationsGroups) {
         LocationsGroups existingLocationsGroups = locationsGroupsRepository.findOne(locationsGroups.getId());
-        if (existingLocationsGroups == null) {
-            logger.info("Location's group does not exist yet with id " + locationsGroups.getId());
-            locationsGroupsRepository.save(locationsGroups);
-            logger.info("Location's groups saved successfully");
-        } else {
-            logger.info("Location's groups already exist for location Id " + locationsGroups.getId());
-            Instant newTimestamp = locationsGroups.getLastUpdatedSource();
-            Instant existingTimestamp = existingLocationsGroups.getLastUpdatedSource();
-            if (isMoreRecentOrSameAsExisting(newTimestamp, existingTimestamp)) {
-                locationsGroupsRepository.save(locationsGroups);
-                logger.info("Location's groups updated successfully");
+        if (existingLocationsGroups != null) {
+            if (CollectionUtils.isEmpty(existingLocationsGroups.getDeletedParentGroups())) {
+                for (LocationsGroups.ParentGroup currentParentGroup : locationsGroups.getParentGroups()) {
+                    updateExistingLocationsParentGroups(existingLocationsGroups, currentParentGroup);
+                }
             } else {
-                logger.info("Location's groups are not the most recent. Ignoring. Existing time stamp " + existingTimestamp + " and recent time stamp"  + newTimestamp);
+                compareDeletedParentGroupsAndProcess(existingLocationsGroups, locationsGroups);
+            }
+            if (CollectionUtils.isEmpty(existingLocationsGroups.getOffsets())) {
+                locationsGroups.setOffsets(new ArrayList());
+            } else {
+                locationsGroups.setOffsets(existingLocationsGroups.getOffsets());
+            }
+            locationsGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
+            locationsGroups.setParentGroups(existingLocationsGroups.getParentGroups());
+            locationsGroups.setDeletedParentGroups(existingLocationsGroups.getDeletedParentGroups());
+        }
+        locationsGroupsRepository.save(locationsGroups);
+    }
+
+    private void compareDeletedParentGroupsAndProcess(LocationsGroups existingLocationsGroups, LocationsGroups locationsGroups) {
+        for (LocationsGroups.ParentGroup currentParentGroup : locationsGroups.getParentGroups()) {
+            LocationsGroups.ParentGroup existingMatchingDeletedParentGroup = existingLocationsGroups.getDeletedParentGroups().stream().filter(
+                    deletedParentGroup -> currentParentGroup.getParentGroupId().equals(deletedParentGroup.getParentGroupId())).findAny().orElse(null);
+            if (existingMatchingDeletedParentGroup == null) {
+                updateExistingLocationsParentGroups(existingLocationsGroups, currentParentGroup);
+            } else {
+                compareMatchingDeletedParentGroupsAndProcess(existingLocationsGroups, currentParentGroup, existingMatchingDeletedParentGroup);
             }
         }
     }
+
+    private void compareMatchingDeletedParentGroupsAndProcess(LocationsGroups existingLocationsGroups, LocationsGroups.ParentGroup currentParentGroup, LocationsGroups.ParentGroup existingMatchingDeletedParentGroup) {
+        List<LocationsGroups.ParentGroup.Group> persistableGroupList = new ArrayList<>();
+        for (LocationsGroups.ParentGroup.Group currentGroup : currentParentGroup.getGroups()) {
+            LocationsGroups.ParentGroup.Group existingMatchingDeletedGroup = existingMatchingDeletedParentGroup.getGroups().stream().filter(
+                    deletedGroup -> currentGroup.getGroupId().equals(deletedGroup.getGroupId())).findAny().orElse(null);
+            if (existingMatchingDeletedGroup == null) {
+                persistableGroupList.add(currentGroup);
+            } else {
+                existingMatchingDeletedParentGroup.getGroups().remove(existingMatchingDeletedGroup);
+            }
+        }
+        if (CollectionUtils.isNotEmpty(persistableGroupList)) {
+            currentParentGroup.setGroups(persistableGroupList);
+            updateExistingLocationsParentGroups(existingLocationsGroups, currentParentGroup);
+        }
+    }
+
+    private void updateExistingLocationsParentGroups(LocationsGroups existingLocationsGroups, LocationsGroups.ParentGroup currentParentGroup) {
+        LocationsGroups.ParentGroup existingMatchingParentGroup = existingLocationsGroups.getParentGroups().stream().filter(
+                parentGroup -> currentParentGroup.getParentGroupId().equals(parentGroup.getParentGroupId())).findAny().orElse(null);
+        if (existingMatchingParentGroup == null) {
+            existingLocationsGroups.getParentGroups().add(currentParentGroup);
+        } else {
+            existingMatchingParentGroup.getGroups().addAll(currentParentGroup.getGroups());
+        }
+
+    }
+
 
     private void processLocationGroupMaster(List<LocationGroup> locationGroupMasterMainList) {
         for (LocationGroup locationGroup : locationGroupMasterMainList) {

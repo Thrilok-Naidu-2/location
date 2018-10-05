@@ -3,16 +3,36 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.wrappers.DeleteParseResultsWrapper;
 import com.marksandspencer.helper.FileUtils;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
+import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static junit.framework.TestCase.assertTrue;
+import static org.mockito.Matchers.anyString;
+import static org.mockito.Mockito.when;
 
+@RunWith(MockitoJUnitRunner.class)
 public class I0006MessageDeletionParserTest {
 
     private static final String I0006_E1KLAHM_MESSAGES_MARKED_FOR_DELETION_XML = "messages/i0006-e1klahm-marked-for-deletion.xml";
 
     private static final String I0006_E1OCLFM_MESSAGES_MARKED_FOR_DELETION_XML = "messages/i0006-e1oclfm-marked-for-deletion.xml";
 
+    @Mock
+    private CacheLoader cacheLoader;
+
+    @Mock
+    private CommonUtils commonUtils;
+
+    @InjectMocks
     private I0006MessageDeletionParser i0006MessageDeletionParser = new I0006MessageDeletionParser(new I0006MessageValidator());
 
     private I0006Message buildI0006MessageObjectFromI006Xml(final String xmlfileName) {
@@ -20,20 +40,31 @@ public class I0006MessageDeletionParserTest {
         return (I0006Message) FileUtils.convertXmlStringToObject(fileContent, I0006Message.class);
     }
 
+    private List<GlnToSapSiteCodeCache> getCacheList() {
+        GlnToSapSiteCodeCache cache = new GlnToSapSiteCodeCache();
+        cache.setId("5012068002952");
+        cache.setValue("0295");
+        List cacheList = new ArrayList(1);
+        cacheList.add(cache);
+        return cacheList;
+    }
+
     @Test
     public void shouldCollectionLocationGroupMasterForDeletion() {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1KLAHM_MESSAGES_MARKED_FOR_DELETION_XML);
         DeleteParseResultsWrapper wrapper = i0006MessageDeletionParser.parse(message);
         assertTrue(wrapper.getLocationGroupMasterIdList().size() == 1);
-        assertTrue(wrapper.getLocationIdList().size() == 0);
+        assertTrue(wrapper.getLocationIdParentGroupMap().size() == 0);
     }
 
     @Test
     public void shouldCollectionLocationsGroupsForDeletion() {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1OCLFM_MESSAGES_MARKED_FOR_DELETION_XML);
+        when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(getCacheList());
+        when(commonUtils.requiredFieldConversion(anyString(), anyString())).thenReturn("ZFDCS");
         DeleteParseResultsWrapper wrapper = i0006MessageDeletionParser.parse(message);
         assertTrue(wrapper.getLocationGroupMasterIdList().size() == 0);
-        assertTrue(wrapper.getLocationIdList().size() == 1);
+        assertTrue(wrapper.getLocationIdParentGroupMap().size() == 1);
     }
 
 }
