@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.domain.persistence;
+package com.marksandspencer.extractor.domain.common;
 
 import com.marksandspencer.utils.logging.LoggingConstants;
 

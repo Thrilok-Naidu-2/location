@@ -33,7 +33,7 @@ public class I0006MessageDeletionParserTest {
     private CommonUtils commonUtils;
 
     @InjectMocks
-    private I0006MessageDeletionParser i0006MessageDeletionParser = new I0006MessageDeletionParser(new I0006MessageValidator());
+    private I0006MessageDeletionParser i0006MessageDeletionParser = new I0006MessageDeletionParser(new I0006MessageValidator(), new CommonUtils());
 
     private I0006Message buildI0006MessageObjectFromI006Xml(final String xmlfileName) {
         final String fileContent = FileUtils.readFile(xmlfileName);

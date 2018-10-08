@@ -4,8 +4,8 @@ import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.wrappers.DeleteParseResultsWrapper;
 import com.marksandspencer.extractor.factory.LocationGroupFactory;
 import com.marksandspencer.extractor.parser.I0006MessageDeletionParser;
-import com.marksandspencer.extractor.repository.LocationGroupMasterRepository;
-import com.marksandspencer.extractor.repository.LocationsGroupsRepository;
+import com.marksandspencer.extractor.repository.LocationGroupRepository;
+import com.marksandspencer.extractor.repository.GlnLocationGroupsRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import org.junit.Test;
@@ -31,10 +31,10 @@ public class LocationGroupDeletionHandlerTest {
     private I0006MessageDeletionParser i0006MessageDeletionParser;
 
     @Mock
-    private LocationGroupMasterRepository locationGroupMasterRepository;
+    private LocationGroupRepository locationGroupRepository;
 
     @Mock
-    private LocationsGroupsRepository locationsGroupsRepository;
+    private GlnLocationGroupsRepository glnLocationGroupsRepository;
 
     @InjectMocks
     LocationGroupDeletionHandler locationGroupDeletionHandler;
@@ -62,7 +62,7 @@ public class LocationGroupDeletionHandlerTest {
         when(i0006MessageDeletionParser.parse(anyObject())).thenReturn(wrapper);
         List<GlnToSapSiteCodeCache> cacheList = LocationGroupFactory.getGlnToSapSiteCodeCacheEntry();
         when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(cacheList);
-        doThrow(Exception.class).when(locationGroupMasterRepository).delete(anyString());
+        doThrow(Exception.class).when(locationGroupRepository).delete(anyString());
         locationGroupDeletionHandler.processMessage(new I0006Message());
     }
 
@@ -72,7 +72,7 @@ public class LocationGroupDeletionHandlerTest {
         when(i0006MessageDeletionParser.parse(anyObject())).thenReturn(wrapper);
         List<GlnToSapSiteCodeCache> cacheList = LocationGroupFactory.getGlnToSapSiteCodeCacheEntry();
         when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(cacheList);
-        doThrow(Exception.class).when(locationGroupMasterRepository).delete(anyString());
+        doThrow(Exception.class).when(locationGroupRepository).delete(anyString());
         locationGroupDeletionHandler.processMessage(new I0006Message());
     }
 }

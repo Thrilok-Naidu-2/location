@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
-import com.marksandspencer.extractor.domain.persistence.LocationsGroups;
-import com.marksandspencer.extractor.domain.persistence.ParentGroupType;
+import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
+import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import com.marksandspencer.extractor.domain.wrappers.DeleteParseResultsWrapper;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
@@ -30,13 +30,13 @@ public class I0006MessageDeletionParser {
 
     private CommonUtils commonUtils;
 
-
     @Autowired
     private CacheLoader cacheLoader;
 
     @Autowired
-    public I0006MessageDeletionParser(I0006MessageValidator i0006MessageValidator) {
+    public I0006MessageDeletionParser(I0006MessageValidator i0006MessageValidator, CommonUtils commonUtils) {
         this.i0006MessageValidator = i0006MessageValidator;
+        this.commonUtils = commonUtils;
     }
 
     public DeleteParseResultsWrapper parse(I0006Message i0006Message) {
@@ -59,7 +59,7 @@ public class I0006MessageDeletionParser {
 
     private void collectParseResultsToWrapper(I0006Message.Idoc idoc, DeleteParseResultsWrapper wrapper) {
         I0006Message.E1klahm e1klahm = idoc.getE1klahm();
-        I0006Message.E1oclfm e1oclfm = idoc.getE1oclfm();
+        I0006Message.E10clfm e1oclfm = idoc.getE10clfm();
         if (e1klahm != null) {
             wrapper.getLocationGroupMasterIdList().add(e1klahm.getClazz());
         }
@@ -77,14 +77,14 @@ public class I0006MessageDeletionParser {
                 return;
             } else {
                 String locationId = cacheEntry.getId();
-                List<LocationsGroups.ParentGroup> parentGroupList = new ArrayList<>();
+                List<GlnLocationGroups.ParentGroup> parentGroupList = new ArrayList<>();
                 for (I0006Message.E1ksskm e1ksskm : e1oclfm.getE1ksskmList()) {
                     if (e1ksskm.getZ1mdE1ksskm001() != null) {
-                        LocationsGroups.ParentGroup parentGroup = parentGroupList.stream()
+                        GlnLocationGroups.ParentGroup parentGroup = parentGroupList.stream()
                                 .filter(currentParentGroup -> (e1ksskm.getZ1mdE1ksskm001().getKlagr().equals(currentParentGroup.getParentGroupId().name())))
                                 .findFirst().orElse(null);
                         if (parentGroup == null) {
-                            parentGroup = new LocationsGroups.ParentGroup();
+                            parentGroup = new GlnLocationGroups.ParentGroup();
                             String parentGroupId = (String) this.commonUtils.requiredFieldConversion(e1ksskm.getZ1mdE1ksskm001().getKlagr(), "parentGroupId");
                             try {
                                 parentGroup.setParentGroupId(ParentGroupType.valueOf(parentGroupId));
@@ -94,14 +94,14 @@ public class I0006MessageDeletionParser {
                             parentGroup.setGroups(new ArrayList());
                             parentGroupList.add(parentGroup);
                         }
-                        LocationsGroups.ParentGroup.Group group = new LocationsGroups.ParentGroup.Group();
+                        GlnLocationGroups.ParentGroup.Group group = new GlnLocationGroups.ParentGroup.Group();
                         group.setGroupId((String) this.commonUtils.requiredFieldConversion(e1ksskm.getClazz(), "groupId"));
                         parentGroup.getGroups().add(group);
                     } else {
                         LoggingConstants.logRequiredAttributeMsg("locationGroup");
                     }
                 }
-                wrapper.getLocationIdParentGroupMap().put(e1oclfm.getObjek(), parentGroupList);
+                wrapper.getLocationIdParentGroupMap().put(locationId, parentGroupList);
             }
         } else {
             LoggingConstants.logRequiredAttributeMsg("e1klahm");
@@ -113,7 +113,7 @@ public class I0006MessageDeletionParser {
         boolean isE1klahmToDelete = false;
         boolean isE1oclfmToDelete = false;
         I0006Message.E1klahm e1klahm = idoc.getE1klahm();
-        I0006Message.E1oclfm e1oclfm = idoc.getE1oclfm();
+        I0006Message.E10clfm e1oclfm = idoc.getE10clfm();
         if (e1klahm != null && StringUtils.endsWith(e1klahm.getMsgfn(), DELETE_FLAG)) {
             isE1klahmToDelete = true;
         }

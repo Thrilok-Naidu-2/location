@@ -1,13 +1,13 @@
 package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
-import com.marksandspencer.extractor.domain.persistence.LocationsGroups;
-import com.marksandspencer.extractor.domain.persistence.ParentGroupType;
+import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
+import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import com.marksandspencer.extractor.domain.wrappers.DeleteParseResultsWrapper;
 import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
 import com.marksandspencer.extractor.parser.I0006MessageDeletionParser;
-import com.marksandspencer.extractor.repository.LocationGroupMasterRepository;
-import com.marksandspencer.extractor.repository.LocationsGroupsRepository;
+import com.marksandspencer.extractor.repository.LocationGroupRepository;
+import com.marksandspencer.extractor.repository.GlnLocationGroupsRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,65 +35,76 @@ public class LocationGroupDeletionHandler {
     private I0006MessageDeletionParser i0006MessageDeletionParser;
 
     @Autowired
-    private LocationGroupMasterRepository locationGroupMasterRepository;
+    private LocationGroupRepository locationGroupRepository;
 
     @Autowired
-    private LocationsGroupsRepository locationsGroupsRepository;
+    private GlnLocationGroupsRepository glnLocationGroupsRepository;
 
     public void processMessage(final I0006Message message) {
         DeleteParseResultsWrapper parseResultWrapper = this.i0006MessageDeletionParser.parse(message);
         List<String> locationGroupIdList = parseResultWrapper.getLocationGroupMasterIdList();
-        Map<String, List<LocationsGroups.ParentGroup>> locationIdParentGroupMap = parseResultWrapper.getLocationIdParentGroupMap();
+        Map<String, List<GlnLocationGroups.ParentGroup>> locationIdParentGroupMap = parseResultWrapper.getLocationIdParentGroupMap();
         locationIdParentGroupMap.forEach((locationId, parentGroupList) -> {
-            LocationsGroups locationsGroups = locationsGroupsRepository.findOne(locationId);
-            if (locationsGroups != null) {
-                for (LocationsGroups.ParentGroup parentGroup : parentGroupList) {
-                    deleteLocationsGroups(locationsGroups, parentGroup);
+            GlnLocationGroups glnLocationGroups = glnLocationGroupsRepository.findOne(locationId);
+            if (glnLocationGroups != null) {
+                for (GlnLocationGroups.ParentGroup parentGroup : parentGroupList) {
+                    deleteLocationsGroups(glnLocationGroups, parentGroup);
                 }
-                locationsGroups.setLastUpdated(null);
-                locationsGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
-                locationsGroupsRepository.save(locationsGroups);
+                if (CollectionUtils.isEmpty(glnLocationGroups.getParentGroups())) {
+                    glnLocationGroupsRepository.delete(locationId);
+                } else {
+                    glnLocationGroups.setLastUpdated(null);
+                    glnLocationGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
+                    glnLocationGroupsRepository.save(glnLocationGroups);
+                }
             }
         });
         locationGroupIdList.forEach(this::deleteLocationGroupMaster);
 
     }
 
-    private void deleteLocationsGroups(LocationsGroups locationsGroups, LocationsGroups.ParentGroup parentGroup) {
-        LocationsGroups.ParentGroup existingParentGroup = locationsGroups.getParentGroups().stream().filter(
+    private void deleteLocationsGroups(GlnLocationGroups glnLocationGroups, GlnLocationGroups.ParentGroup parentGroup) {
+        GlnLocationGroups.ParentGroup existingParentGroup = glnLocationGroups.getParentGroups().stream().filter(
                 currentParentGroup -> parentGroup.getParentGroupId().equals(currentParentGroup.getParentGroupId())).findAny().orElse(null);
         if (existingParentGroup == null) {
-            updateDeletedParentGroup(locationsGroups, parentGroup);
+            updateDeletedParentGroup(glnLocationGroups, parentGroup);
         } else {
-            for (LocationsGroups.ParentGroup.Group group: existingParentGroup.getGroups()) {
-                LocationsGroups.ParentGroup.Group existingGroupToDelete = existingParentGroup.getGroups().stream().filter(
+            for (GlnLocationGroups.ParentGroup.Group group: parentGroup.getGroups()) {
+                GlnLocationGroups.ParentGroup.Group existingGroupToDelete = existingParentGroup.getGroups().stream().filter(
                         currentDeletedGroup -> group.getGroupId().equals(currentDeletedGroup.getGroupId())).findAny().orElse(null);
                 if (existingGroupToDelete == null) {
-                    updateDeletedGroup(locationsGroups, parentGroup.getParentGroupId(), group);
+                    updateDeletedGroup(glnLocationGroups, parentGroup.getParentGroupId(), group);
                 } else {
                     existingParentGroup.getGroups().remove(existingGroupToDelete);
+                    cleanupEmptyParentGroup(glnLocationGroups, existingParentGroup);
                 }
             }
         }
     }
 
-    private void updateDeletedGroup(LocationsGroups existingLocationsGroups, ParentGroupType parentGroupId, LocationsGroups.ParentGroup.Group group) {
-        if (CollectionUtils.isEmpty(existingLocationsGroups.getDeletedParentGroups())) {
-            existingLocationsGroups.setDeletedParentGroups(new ArrayList<>());
-            LocationsGroups.ParentGroup newDeletedParentGroup = new LocationsGroups.ParentGroup();
+    private void cleanupEmptyParentGroup(GlnLocationGroups glnLocationGroups, GlnLocationGroups.ParentGroup existingParentGroup) {
+        if (CollectionUtils.isEmpty(existingParentGroup.getGroups())) {
+            glnLocationGroups.getParentGroups().remove(existingParentGroup);
+        }
+    }
+
+    private void updateDeletedGroup(GlnLocationGroups existingGlnLocationGroups, ParentGroupType parentGroupId, GlnLocationGroups.ParentGroup.Group group) {
+        if (CollectionUtils.isEmpty(existingGlnLocationGroups.getDeletedParentGroups())) {
+            existingGlnLocationGroups.setDeletedParentGroups(new ArrayList<>());
+            GlnLocationGroups.ParentGroup newDeletedParentGroup = new GlnLocationGroups.ParentGroup();
             newDeletedParentGroup.setParentGroupId(parentGroupId);
             newDeletedParentGroup.setGroups(new ArrayList());
             newDeletedParentGroup.getGroups().add(group);
-            existingLocationsGroups.getDeletedParentGroups().add(newDeletedParentGroup);
+            existingGlnLocationGroups.getDeletedParentGroups().add(newDeletedParentGroup);
         } else {
-            LocationsGroups.ParentGroup existingDeletedParentGroup = existingLocationsGroups.getDeletedParentGroups().stream().filter(
+            GlnLocationGroups.ParentGroup existingDeletedParentGroup = existingGlnLocationGroups.getDeletedParentGroups().stream().filter(
                     currentDeletedParentGroup -> parentGroupId.equals(currentDeletedParentGroup.getParentGroupId())).findAny().orElse(null);
             if (existingDeletedParentGroup == null) {
-                LocationsGroups.ParentGroup newDeletedParentGroup = new LocationsGroups.ParentGroup();
+                GlnLocationGroups.ParentGroup newDeletedParentGroup = new GlnLocationGroups.ParentGroup();
                 newDeletedParentGroup.setParentGroupId(parentGroupId);
                 newDeletedParentGroup.setGroups(new ArrayList());
                 newDeletedParentGroup.getGroups().add(group);
-                existingLocationsGroups.getDeletedParentGroups().add(newDeletedParentGroup);
+                existingGlnLocationGroups.getDeletedParentGroups().add(newDeletedParentGroup);
             } else {
                 existingDeletedParentGroup.getGroups().add(group);
             }
@@ -101,15 +112,15 @@ public class LocationGroupDeletionHandler {
         }
     }
 
-    private void updateDeletedParentGroup(LocationsGroups existingLocationsGroups, LocationsGroups.ParentGroup parentGroup) {
-        if (CollectionUtils.isEmpty(existingLocationsGroups.getDeletedParentGroups())) {
-            existingLocationsGroups.setDeletedParentGroups(new ArrayList<>());
-            existingLocationsGroups.getDeletedParentGroups().add(parentGroup);
+    private void updateDeletedParentGroup(GlnLocationGroups existingGlnLocationGroups, GlnLocationGroups.ParentGroup parentGroup) {
+        if (CollectionUtils.isEmpty(existingGlnLocationGroups.getDeletedParentGroups())) {
+            existingGlnLocationGroups.setDeletedParentGroups(new ArrayList<>());
+            existingGlnLocationGroups.getDeletedParentGroups().add(parentGroup);
         } else {
-            LocationsGroups.ParentGroup existingDeletedParentGroup = existingLocationsGroups.getDeletedParentGroups().stream().filter(
+            GlnLocationGroups.ParentGroup existingDeletedParentGroup = existingGlnLocationGroups.getDeletedParentGroups().stream().filter(
                     currentDeletedParentGroup -> parentGroup.getParentGroupId().equals(currentDeletedParentGroup.getParentGroupId())).findAny().orElse(null);
             if (existingDeletedParentGroup == null) {
-                existingLocationsGroups.getDeletedParentGroups().add(parentGroup);
+                existingGlnLocationGroups.getDeletedParentGroups().add(parentGroup);
             } else {
                 existingDeletedParentGroup.getGroups().addAll(parentGroup.getGroups());
             }
@@ -118,7 +129,7 @@ public class LocationGroupDeletionHandler {
 
     private void deleteLocationGroupMaster(String id) {
         try {
-            locationGroupMasterRepository.delete(id);
+            locationGroupRepository.delete(id);
         } catch (Exception e) {
             logger.error("Deletion of location group with ID: " + id + " failed", e);
         }

@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.domain.wrappers;
 
-import com.marksandspencer.extractor.domain.persistence.LocationsGroups;
+import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -11,7 +11,7 @@ public class DeleteParseResultsWrapper {
 
     private List<String> locationGroupMasterIdList;
 
-    private Map<String, List<LocationsGroups.ParentGroup>> locationIdParentGroupMap;
+    private Map<String, List<GlnLocationGroups.ParentGroup>> locationIdParentGroupMap;
 
     public DeleteParseResultsWrapper() {
         locationGroupMasterIdList = new ArrayList<>();
@@ -22,7 +22,7 @@ public class DeleteParseResultsWrapper {
         return locationGroupMasterIdList;
     }
 
-    public Map<String, List<LocationsGroups.ParentGroup>> getLocationIdParentGroupMap() {
+    public Map<String, List<GlnLocationGroups.ParentGroup>> getLocationIdParentGroupMap() {
         return locationIdParentGroupMap;
     }
 }

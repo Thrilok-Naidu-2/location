@@ -58,7 +58,7 @@ public class I0006MessageUpdateParserTest {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1KLAHM_MESSAGES_FOR_CONTENT_WITH_REQUIRED_FIELDS_XML);
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
         assertTrue(wrapper.getLocationGroupList().size() == 1);
-        assertTrue(wrapper.getLocationsGroupsList().size() == 0);
+        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
     }
 
     @Test
@@ -66,7 +66,7 @@ public class I0006MessageUpdateParserTest {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1KLAHM_MESSAGE_CONTENT_WITH_INVALID_PARENT_GROUP);
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
         assertTrue(wrapper.getLocationGroupList().size() == 0);
-        assertTrue(wrapper.getLocationsGroupsList().size() == 0);
+        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
     }
 
     @Test
@@ -74,7 +74,7 @@ public class I0006MessageUpdateParserTest {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1KLAHM_MESSAGE_CONTENT_WITHOUT_GROUP_NAME);
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
         assertTrue(wrapper.getLocationGroupList().size() == 1);
-        assertTrue(wrapper.getLocationsGroupsList().size() == 0);
+        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
         assertEquals(LoggingConstants.STRING_NOT_DEFINED, wrapper.getLocationGroupList().get(0).getGroupName());
     }
 
@@ -84,8 +84,8 @@ public class I0006MessageUpdateParserTest {
         when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(getCacheList());
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
         assertTrue(wrapper.getLocationGroupList().size() == 0);
-        assertTrue(wrapper.getLocationsGroupsList().size() == 1);
-        assertEquals("5012068002952", wrapper.getLocationsGroupsList().get(0).getId());
+        assertTrue(wrapper.getGlnLocationGroupsList().size() == 1);
+        assertEquals("5012068002952", wrapper.getGlnLocationGroupsList().get(0).getId());
     }
 
     @Test
@@ -94,7 +94,7 @@ public class I0006MessageUpdateParserTest {
         when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(new ArrayList(0));
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
         assertTrue(wrapper.getLocationGroupList().size() == 0);
-        assertTrue(wrapper.getLocationsGroupsList().size() == 0);
+        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
     }
 
     @Test
@@ -102,6 +102,6 @@ public class I0006MessageUpdateParserTest {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1OCLFM_MESSAGES_WITH_INVALID_SAPSITE_CODE_XML);
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
         assertTrue(wrapper.getLocationGroupList().size() == 0);
-        assertTrue(wrapper.getLocationsGroupsList().size() == 0);
+        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
     }
 }

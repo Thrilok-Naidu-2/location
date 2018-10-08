@@ -1,9 +1,9 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
+import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
 import com.marksandspencer.extractor.domain.persistence.LocationGroup;
-import com.marksandspencer.extractor.domain.persistence.LocationsGroups;
-import com.marksandspencer.extractor.domain.persistence.ParentGroupType;
+import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
 import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -11,6 +11,7 @@ import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,11 +28,14 @@ import java.util.List;
 @Component
 public class I0006MessageUpdateParser {
 
+    private static final String[] CREATE_UPDATE_FLAGS = {"004", "005", "009"};
+
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final CommonUtils commonUtils;
 
     private final I0006MessageValidator i0006MessageValidator;
+
 
     @Autowired
     private CacheLoader cacheLoader;
@@ -57,14 +61,15 @@ public class I0006MessageUpdateParser {
         final I0006Message.Header header = i0006Message.getHeader();
         final UpdateParseResultsWrapper wrapper = new UpdateParseResultsWrapper();
         consolidatedIdocList.stream()
-                .filter(i0006MessageValidator::isValidLocationGroup).forEach(idoc -> collectParseResultsToWrapper(header, idoc, wrapper));
+                .filter(i0006MessageValidator::isValidLocationGroup).filter(this::isLocationGroupToCreateOrUpdate)
+                .forEach(idoc -> collectParseResultsToWrapper(header, idoc, wrapper));
         return wrapper;
     }
 
     private void collectParseResultsToWrapper(I0006Message.Header header, I0006Message.Idoc idoc, UpdateParseResultsWrapper wrapper) {
         I0006Message.E1klahm e1klahm = idoc.getE1klahm();
-        I0006Message.E1oclfm e1oclfm = idoc.getE1oclfm();
-        if (e1klahm != null || e1oclfm != null) {  // insert/update of Location group
+        I0006Message.E10clfm e10clfm = idoc.getE10clfm();
+        if (e1klahm != null || e10clfm != null) {  // insert/update of Location group
             if (e1klahm != null) {
                 String parentGroupId = (String) this.commonUtils.requiredFieldConversion(e1klahm.getKlagr(), "parentGroupId");
                 ParentGroupType parentGroupType;
@@ -91,26 +96,26 @@ public class I0006MessageUpdateParser {
                 }
                 wrapper.getLocationGroupList().add(locationGroup);
             }
-            if (e1oclfm != null && CollectionUtils.isNotEmpty(e1oclfm.getE1ksskmList())) { // insert/update of Location's groups
-                int sapSiteCodeLength = StringUtils.length(e1oclfm.getObjek());
+            if (e10clfm != null && CollectionUtils.isNotEmpty(e10clfm.getE1ksskmList())) { // insert/update of Location's groups
+                int sapSiteCodeLength = StringUtils.length(e10clfm.getObjek());
                 if (sapSiteCodeLength < 4) {
                     return;
                 }
-                final String sapSiteCode = StringUtils.substring(e1oclfm.getObjek(),  - 4);
+                final String sapSiteCode = StringUtils.substring(e10clfm.getObjek(),  - 4);
                 GlnToSapSiteCodeCache cacheEntry = cacheLoader.getGlnToSapSiteCodeCacheList().stream()
                         .filter(glnToSapSiteCode -> glnToSapSiteCode.getValue().equals(sapSiteCode)).findFirst().orElse(null);
                 if (cacheEntry == null) {
                     return;
                 } else {
                     String locationId = cacheEntry.getId();
-                    List<LocationsGroups.ParentGroup> parentGroupList = new ArrayList<>(e1oclfm.getE1ksskmList().size());
-                    for (I0006Message.E1ksskm e1ksskm : e1oclfm.getE1ksskmList()) {
+                    List<GlnLocationGroups.ParentGroup> parentGroupList = new ArrayList<>(e10clfm.getE1ksskmList().size());
+                    for (I0006Message.E1ksskm e1ksskm : e10clfm.getE1ksskmList()) {
                         if (e1ksskm.getZ1mdE1ksskm001() != null) {
-                            LocationsGroups.ParentGroup parentGroup = parentGroupList.stream()
+                            GlnLocationGroups.ParentGroup parentGroup = parentGroupList.stream()
                                     .filter(currentParentGroup -> (e1ksskm.getZ1mdE1ksskm001().getKlagr().equals(currentParentGroup.getParentGroupId().name())))
                                     .findFirst().orElse(null);
                             if (parentGroup == null) {
-                                parentGroup = new LocationsGroups.ParentGroup();
+                                parentGroup = new GlnLocationGroups.ParentGroup();
                                 String parentGroupId = (String) this.commonUtils.requiredFieldConversion(e1ksskm.getZ1mdE1ksskm001().getKlagr(), "parentGroupId");
                                 try {
                                     parentGroup.setParentGroupId(ParentGroupType.valueOf(parentGroupId));
@@ -120,7 +125,7 @@ public class I0006MessageUpdateParser {
                                 parentGroup.setGroups(new ArrayList());
                                 parentGroupList.add(parentGroup);
                             }
-                            LocationsGroups.ParentGroup.Group group = new LocationsGroups.ParentGroup.Group();
+                            GlnLocationGroups.ParentGroup.Group group = new GlnLocationGroups.ParentGroup.Group();
                             group.setGroupId((String) this.commonUtils.requiredFieldConversion(e1ksskm.getClazz(), "groupId"));
                             parentGroup.getGroups().add(group);
                         } else {
@@ -128,15 +133,15 @@ public class I0006MessageUpdateParser {
                         }
                     }
                     if (!parentGroupList.isEmpty()) {
-                        LocationsGroups locationsGroups = new LocationsGroups();
-                        locationsGroups.setMessageId(retrieveMessageId(header));
-                        locationsGroups.setOffsets(new ArrayList<>());
-                        locationsGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
-                        locationsGroups.setIdocNumber(retrieveIdocNumber(idoc));
-                        locationsGroups.setLastUpdatedSource(retrieveMessageTimestamp(header));
-                        locationsGroups.setId((String) this.commonUtils.requiredFieldConversion(locationId, "id"));
-                        locationsGroups.setParentGroups(parentGroupList);
-                        wrapper.getLocationsGroupsList().add(locationsGroups);
+                        GlnLocationGroups glnLocationGroups = new GlnLocationGroups();
+                        glnLocationGroups.setMessageId(retrieveMessageId(header));
+                        glnLocationGroups.setOffsets(new ArrayList<>());
+                        glnLocationGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
+                        glnLocationGroups.setIdocNumber(retrieveIdocNumber(idoc));
+                        glnLocationGroups.setLastUpdatedSource(retrieveMessageTimestamp(header));
+                        glnLocationGroups.setId((String) this.commonUtils.requiredFieldConversion(locationId, "id"));
+                        glnLocationGroups.setParentGroups(parentGroupList);
+                        wrapper.getGlnLocationGroupsList().add(glnLocationGroups);
                     }
                 }
             }
@@ -159,5 +164,19 @@ public class I0006MessageUpdateParser {
     private String retrieveIdocNumber(final I0006Message.Idoc idoc) {
         String idocNumber =  idoc.getEdiDc40() != null ? idoc.getEdiDc40().getDocNum() : null;
         return (String) commonUtils.requiredFieldConversion(idocNumber, "IdocNumber");
+    }
+
+    private boolean isLocationGroupToCreateOrUpdate(final I0006Message.Idoc idoc) {
+        boolean isE1klahmToCreateOrUpdate = false;
+        boolean isE1oclfmToCreateOrUpdate = false;
+        I0006Message.E1klahm e1klahm = idoc.getE1klahm();
+        I0006Message.E10clfm e1oclfm = idoc.getE10clfm();
+        if (e1klahm != null && ArrayUtils.contains(CREATE_UPDATE_FLAGS, e1klahm.getMsgfn())) {
+            isE1klahmToCreateOrUpdate = true;
+        }
+        if (e1oclfm != null && ArrayUtils.contains(CREATE_UPDATE_FLAGS, e1oclfm.getMsgfn())) {
+            isE1oclfmToCreateOrUpdate = true;
+        }
+        return (isE1klahmToCreateOrUpdate || isE1oclfmToCreateOrUpdate);
     }
 }
