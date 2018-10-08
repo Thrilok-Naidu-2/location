@@ -199,7 +199,7 @@ public class LocationGroupMessageHandler {
         if (CollectionUtils.isEmpty(glnLocationGroup.getOffsets())) {
             glnLocationGroup.setOffsets(new ArrayList<>());
         }
-        glnLocationGroup.getOffsets().add((String) messageMetaData.get("offset"));
+        glnLocationGroup.getOffsets().add(String.valueOf(messageMetaData.get("offset")));
     }
 
     private void persistLocationGroupList(List<LocationGroupMessage> locationGroupMessageList, Map<String, Object> messageMetaData) {
