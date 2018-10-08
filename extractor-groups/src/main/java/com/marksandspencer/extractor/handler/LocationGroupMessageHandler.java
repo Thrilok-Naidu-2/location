@@ -85,7 +85,11 @@ public class LocationGroupMessageHandler {
             if (existingGlnLocationGroups == null) {
                 persistNewGlnLoationGroups(glnLocationGroupMessage, messageMetaData, groupIdGroupNameMap);
             } else {
-                persistUpdatedGlnLocationGroups(existingGlnLocationGroups, glnLocationGroupMessage, messageMetaData, groupIdGroupNameMap);
+                if (CollectionUtils.isEmpty(existingGlnLocationGroups.getOffsets()) || !existingGlnLocationGroups.getOffsets().contains((String) messageMetaData.get("offset"))) {
+                    persistUpdatedGlnLocationGroups(existingGlnLocationGroups, glnLocationGroupMessage, messageMetaData, groupIdGroupNameMap);
+                } else {
+                    logger.debug("This message, at offset is " + messageMetaData.get("offset") + " already processed");
+                }
             }
         }
     }
