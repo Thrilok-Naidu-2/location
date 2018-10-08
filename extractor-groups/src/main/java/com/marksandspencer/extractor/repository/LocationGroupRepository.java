@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 
 @Repository
-public interface LocationGroupMasterRepository extends MongoRepository<LocationGroup, String> {
+public interface LocationGroupRepository extends MongoRepository<LocationGroup, String> {
 }

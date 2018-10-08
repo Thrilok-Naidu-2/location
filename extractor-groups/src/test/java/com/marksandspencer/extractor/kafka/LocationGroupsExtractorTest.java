@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.handler.LocationGroupCreateUpdateHandler;
 import com.marksandspencer.extractor.handler.LocationGroupDeletionHandler;
+import com.marksandspencer.extractor.handler.LocationGroupMessageHandler;
 import com.marksandspencer.extractor.parser.I0006MessageUpdateParser;
 import com.marksandspencer.helper.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -24,6 +25,9 @@ public class LocationGroupsExtractorTest {
 
     @Mock
     private LocationGroupCreateUpdateHandler locationGroupCreateUpdateHandler;
+
+    @Mock
+    private LocationGroupMessageHandler locationGroupMessageHandler;
 
     @InjectMocks
     private LocationGroupsExtractor locationGroupsExtractor;

@@ -1,10 +1,11 @@
 package com.marksandspencer.extractor.handler;
 
+import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
 import com.marksandspencer.extractor.domain.persistence.LocationGroup;
-import com.marksandspencer.extractor.domain.persistence.LocationsGroups;
 import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
-import com.marksandspencer.extractor.repository.LocationGroupMasterRepository;
-import com.marksandspencer.extractor.repository.LocationsGroupsRepository;
+import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
+import com.marksandspencer.extractor.repository.LocationGroupRepository;
+import com.marksandspencer.extractor.repository.GlnLocationGroupsRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import org.apache.commons.collections.CollectionUtils;
 import org.slf4j.Logger;
@@ -28,37 +29,37 @@ public class LocationGroupCreateUpdateHandler {
     @Autowired
     private CacheLoader cacheLoader;
 
-    private LocationGroupMasterRepository locationGroupMasterRepository;
+    private LocationGroupRepository locationGroupRepository;
 
-    private LocationsGroupsRepository locationsGroupsRepository;
+    private GlnLocationGroupsRepository glnLocationGroupsRepository;
 
     @Autowired
-    public LocationGroupCreateUpdateHandler(LocationGroupMasterRepository locationGroupMasterRepository, LocationsGroupsRepository locationsGroupsRepository) {
-        this.locationGroupMasterRepository = locationGroupMasterRepository;
-        this.locationsGroupsRepository = locationsGroupsRepository;
+    public LocationGroupCreateUpdateHandler(LocationGroupRepository locationGroupRepository, GlnLocationGroupsRepository glnLocationGroupsRepository) {
+        this.locationGroupRepository = locationGroupRepository;
+        this.glnLocationGroupsRepository = glnLocationGroupsRepository;
     }
 
 
     public void processLocationGroupList(UpdateParseResultsWrapper parseResultsWrapper) {
         List<LocationGroup> locationGroupMasterMainList = parseResultsWrapper.getLocationGroupList();
-        List<LocationsGroups> locationsGroupsMainList = parseResultsWrapper.getLocationsGroupsList();
-        if (CollectionUtils.isNotEmpty(locationGroupMasterMainList) && CollectionUtils.isNotEmpty(locationsGroupsMainList)) {
+        List<GlnLocationGroups> glnLocationGroupsMainList = parseResultsWrapper.getGlnLocationGroupsList();
+        if (CollectionUtils.isNotEmpty(locationGroupMasterMainList) && CollectionUtils.isNotEmpty(glnLocationGroupsMainList)) {
             processLocationGroupMaster(locationGroupMasterMainList);
-            processLocationsGroupsList(locationsGroupsMainList);
+            processLocationsGroupsList(glnLocationGroupsMainList);
         } else if (CollectionUtils.isEmpty(locationGroupMasterMainList)) {
-            processLocationsGroupsList(locationsGroupsMainList);
-        } else if (CollectionUtils.isEmpty(locationsGroupsMainList)) {
+            processLocationsGroupsList(glnLocationGroupsMainList);
+        } else if (CollectionUtils.isEmpty(glnLocationGroupsMainList)) {
             processLocationGroupMaster(locationGroupMasterMainList);
             refreshLocationsGroupsList(locationGroupMasterMainList.get(0).getLastUpdatedSource());
         }
     }
 
     private void refreshLocationsGroupsList(Instant locationGroupMasterTimeStamp) {
-        List<LocationsGroups> locationsGroupsList = this.locationsGroupsRepository.findAll();
-        for (LocationsGroups locationsGroups: locationsGroupsList) {
-            if (isMoreRecentOrSameAsExisting(locationGroupMasterTimeStamp, locationsGroups.getLastUpdatedSource())) {
-                processEachLocationsGroups(locationsGroups);
-                locationsGroupsRepository.save(locationsGroups);
+        List<GlnLocationGroups> glnLocationGroupsList = this.glnLocationGroupsRepository.findAll();
+        for (GlnLocationGroups glnLocationGroups : glnLocationGroupsList) {
+            if (isMoreRecentOrSameAsExisting(locationGroupMasterTimeStamp, glnLocationGroups.getLastUpdatedSource())) {
+                processEachLocationsGroups(glnLocationGroups);
+                glnLocationGroupsRepository.save(glnLocationGroups);
             } else {
                 logger.info("Location's groups are more recent than location group master. So ignoring");
             }
@@ -66,20 +67,20 @@ public class LocationGroupCreateUpdateHandler {
         }
     }
 
-    private void processLocationsGroupsList(List<LocationsGroups> locationsGroupsMainList) {
-        for (LocationsGroups locationsGroups : locationsGroupsMainList) {
-            processEachLocationsGroups(locationsGroups);
-            saveLocationsGroups(locationsGroups);
+    private void processLocationsGroupsList(List<GlnLocationGroups> glnLocationGroupsMainList) {
+        for (GlnLocationGroups glnLocationGroups : glnLocationGroupsMainList) {
+            processEachLocationsGroups(glnLocationGroups);
+            saveLocationsGroups(glnLocationGroups);
         }
     }
 
-    private void processEachLocationsGroups(LocationsGroups locationsGroups) {
+    private void processEachLocationsGroups(GlnLocationGroups glnLocationGroups) {
         List<LocationGroup> parentUpdatedLocationGroupList = new ArrayList();
-        for (Iterator<LocationsGroups.ParentGroup> itParentGroup = locationsGroups.getParentGroups().iterator(); itParentGroup.hasNext();) {
-            LocationsGroups.ParentGroup parentGroup = itParentGroup.next();
-            for (Iterator<LocationsGroups.ParentGroup.Group> itGroups = parentGroup.getGroups().iterator(); itGroups.hasNext();) {
-                LocationsGroups.ParentGroup.Group group = itGroups.next();
-                LocationGroup masterGroup = this.locationGroupMasterRepository.findOne(group.getGroupId());
+        for (Iterator<GlnLocationGroups.ParentGroup> itParentGroup = glnLocationGroups.getParentGroups().iterator(); itParentGroup.hasNext();) {
+            GlnLocationGroups.ParentGroup parentGroup = itParentGroup.next();
+            for (Iterator<GlnLocationGroups.ParentGroup.Group> itGroups = parentGroup.getGroups().iterator(); itGroups.hasNext();) {
+                GlnLocationGroups.ParentGroup.Group group = itGroups.next();
+                LocationGroup masterGroup = this.locationGroupRepository.findOne(group.getGroupId());
                 if (masterGroup == null) {
                     group.setName("Not available");
                 } else if (masterGroup.getParentGroupId() == parentGroup.getParentGroupId()) {
@@ -95,15 +96,15 @@ public class LocationGroupCreateUpdateHandler {
         }
         if (CollectionUtils.isNotEmpty(parentUpdatedLocationGroupList)) {
             for (LocationGroup parentUpdatedLocationGroup : parentUpdatedLocationGroupList) {
-                LocationsGroups.ParentGroup matchingLocationGroup = locationsGroups.getParentGroups().stream()
+                GlnLocationGroups.ParentGroup matchingLocationGroup = glnLocationGroups.getParentGroups().stream()
                         .filter(parentGroup -> parentUpdatedLocationGroup.getParentGroupId() == parentGroup.getParentGroupId())
                         .findFirst().orElse(null);
                 if (matchingLocationGroup == null) {
-                    matchingLocationGroup = new LocationsGroups.ParentGroup();
+                    matchingLocationGroup = new GlnLocationGroups.ParentGroup();
                     matchingLocationGroup.setParentGroupId(parentUpdatedLocationGroup.getParentGroupId());
                     matchingLocationGroup.setGroups(new ArrayList());
                 }
-                LocationsGroups.ParentGroup.Group newGroup = new LocationsGroups.ParentGroup.Group();
+                GlnLocationGroups.ParentGroup.Group newGroup = new GlnLocationGroups.ParentGroup.Group();
                 newGroup.setGroupId(parentUpdatedLocationGroup.getLocationGroupId());
                 newGroup.setName(parentUpdatedLocationGroup.getGroupName());
                 matchingLocationGroup.getGroups().add(newGroup);
@@ -111,40 +112,84 @@ public class LocationGroupCreateUpdateHandler {
         }
     }
 
-    private void saveLocationsGroups(LocationsGroups locationsGroups) {
-        LocationsGroups existingLocationsGroups = locationsGroupsRepository.findOne(locationsGroups.getId());
-        if (existingLocationsGroups == null) {
-            logger.info("Location's group does not exist yet with id " + locationsGroups.getId());
-            locationsGroupsRepository.save(locationsGroups);
-            logger.info("Location's groups saved successfully");
-        } else {
-            logger.info("Location's groups already exist for location Id " + locationsGroups.getId());
-            Instant newTimestamp = locationsGroups.getLastUpdatedSource();
-            Instant existingTimestamp = existingLocationsGroups.getLastUpdatedSource();
-            if (isMoreRecentOrSameAsExisting(newTimestamp, existingTimestamp)) {
-                locationsGroupsRepository.save(locationsGroups);
-                logger.info("Location's groups updated successfully");
+    private void saveLocationsGroups(GlnLocationGroups glnLocationGroups) {
+        GlnLocationGroups existingGlnLocationGroups = glnLocationGroupsRepository.findOne(glnLocationGroups.getId());
+        if (existingGlnLocationGroups != null) {
+            if (CollectionUtils.isEmpty(existingGlnLocationGroups.getDeletedParentGroups())) {
+                for (GlnLocationGroups.ParentGroup currentParentGroup : glnLocationGroups.getParentGroups()) {
+                    updateExistingLocationsParentGroups(existingGlnLocationGroups, currentParentGroup);
+                }
             } else {
-                logger.info("Location's groups are not the most recent. Ignoring. Existing time stamp " + existingTimestamp + " and recent time stamp"  + newTimestamp);
+                compareDeletedParentGroupsAndProcess(existingGlnLocationGroups, glnLocationGroups);
+            }
+            if (CollectionUtils.isEmpty(existingGlnLocationGroups.getOffsets())) {
+                glnLocationGroups.setOffsets(new ArrayList());
+            } else {
+                glnLocationGroups.setOffsets(existingGlnLocationGroups.getOffsets());
+            }
+            glnLocationGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
+            glnLocationGroups.setParentGroups(existingGlnLocationGroups.getParentGroups());
+            glnLocationGroups.setDeletedParentGroups(existingGlnLocationGroups.getDeletedParentGroups());
+        }
+        glnLocationGroupsRepository.save(glnLocationGroups);
+    }
+
+    private void compareDeletedParentGroupsAndProcess(GlnLocationGroups existingGlnLocationGroups, GlnLocationGroups glnLocationGroups) {
+        for (GlnLocationGroups.ParentGroup currentParentGroup : glnLocationGroups.getParentGroups()) {
+            GlnLocationGroups.ParentGroup existingMatchingDeletedParentGroup = existingGlnLocationGroups.getDeletedParentGroups().stream().filter(
+                    deletedParentGroup -> currentParentGroup.getParentGroupId().equals(deletedParentGroup.getParentGroupId())).findAny().orElse(null);
+            if (existingMatchingDeletedParentGroup == null) {
+                updateExistingLocationsParentGroups(existingGlnLocationGroups, currentParentGroup);
+            } else {
+                compareMatchingDeletedParentGroupsAndProcess(existingGlnLocationGroups, currentParentGroup, existingMatchingDeletedParentGroup);
             }
         }
     }
+
+    private void compareMatchingDeletedParentGroupsAndProcess(GlnLocationGroups existingGlnLocationGroups, GlnLocationGroups.ParentGroup currentParentGroup, GlnLocationGroups.ParentGroup existingMatchingDeletedParentGroup) {
+        List<GlnLocationGroups.ParentGroup.Group> persistableGroupList = new ArrayList<>();
+        for (GlnLocationGroups.ParentGroup.Group currentGroup : currentParentGroup.getGroups()) {
+            GlnLocationGroups.ParentGroup.Group existingMatchingDeletedGroup = existingMatchingDeletedParentGroup.getGroups().stream().filter(
+                    deletedGroup -> currentGroup.getGroupId().equals(deletedGroup.getGroupId())).findAny().orElse(null);
+            if (existingMatchingDeletedGroup == null) {
+                persistableGroupList.add(currentGroup);
+            } else {
+                existingMatchingDeletedParentGroup.getGroups().remove(existingMatchingDeletedGroup);
+            }
+        }
+        if (CollectionUtils.isNotEmpty(persistableGroupList)) {
+            currentParentGroup.setGroups(persistableGroupList);
+            updateExistingLocationsParentGroups(existingGlnLocationGroups, currentParentGroup);
+        }
+    }
+
+    private void updateExistingLocationsParentGroups(GlnLocationGroups existingGlnLocationGroups, GlnLocationGroups.ParentGroup currentParentGroup) {
+        GlnLocationGroups.ParentGroup existingMatchingParentGroup = existingGlnLocationGroups.getParentGroups().stream().filter(
+                parentGroup -> currentParentGroup.getParentGroupId().equals(parentGroup.getParentGroupId())).findAny().orElse(null);
+        if (existingMatchingParentGroup == null) {
+            existingGlnLocationGroups.getParentGroups().add(currentParentGroup);
+        } else {
+            existingMatchingParentGroup.getGroups().addAll(currentParentGroup.getGroups());
+        }
+
+    }
+
 
     private void processLocationGroupMaster(List<LocationGroup> locationGroupMasterMainList) {
         for (LocationGroup locationGroup : locationGroupMasterMainList) {
             MDC.put(MDC_KEY_LOCATION_GROUP_ID, locationGroup.getLocationGroupId());
             logger.info("Processing the Location group Info.");
-            LocationGroup existingLocationGroup = locationGroupMasterRepository.findOne(locationGroup.getLocationGroupId());
+            LocationGroup existingLocationGroup = locationGroupRepository.findOne(locationGroup.getLocationGroupId());
             if (existingLocationGroup == null) {
                 logger.info("Location group does not exist yet with id " + locationGroup.getLocationGroupId());
-                locationGroupMasterRepository.save(locationGroup);
+                locationGroupRepository.save(locationGroup);
                 logger.info("Location group saved successfully");
             } else {
                 logger.info("Location group already exist.");
                 Instant newTimestamp = locationGroup.getLastUpdatedSource();
                 Instant existingTimestamp = existingLocationGroup.getLastUpdatedSource();
                 if (isMoreRecentOrSameAsExisting(newTimestamp, existingTimestamp)) {
-                    locationGroupMasterRepository.save(locationGroup);
+                    locationGroupRepository.save(locationGroup);
                     logger.info("Location group updated successfully");
                 } else {
                     logger.info("Location group is not the most recent. Ignoring. Existing time stamp " + existingTimestamp + " and recent time stamp"  + newTimestamp);

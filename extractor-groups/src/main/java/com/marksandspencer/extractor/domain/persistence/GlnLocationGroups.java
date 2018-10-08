@@ -3,6 +3,8 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.domain.common.GroupIdTime;
+import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -18,7 +20,7 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Document(collection = "#{applicationConfig.getLocationsGroupsCollectionName()}")
-public class LocationsGroups {
+public class GlnLocationGroups {
 
     @Id
     private String id;
@@ -32,15 +34,22 @@ public class LocationsGroups {
 
     private String messageId;
 
-    private String offset;
+    private List<String> offsets;
 
     private String idocNumber;
 
     private List<ParentGroup> parentGroups;
 
+    private List<ParentGroup> deletedParentGroups;
+
+    private List<GroupIdTime> deletedGroupIdTimeList;
+
+    private List<GroupIdTime> createdGroupIdTimeList;
+
     public static class ParentGroup {
 
         private ParentGroupType parentGroupId;
+
 
         private String name;
 
@@ -187,12 +196,12 @@ public class LocationsGroups {
         this.messageId = messageId;
     }
 
-    public String getOffset() {
-        return offset;
+    public List<String> getOffsets() {
+        return offsets;
     }
 
-    public void setOffset(final String offset) {
-        this.offset = offset;
+    public void setOffsets(final List<String> offsets) {
+        this.offsets = offsets;
     }
 
     public String getIdocNumber() {
@@ -211,13 +220,37 @@ public class LocationsGroups {
         this.parentGroups = parentGroups;
     }
 
+    public List<ParentGroup> getDeletedParentGroups() {
+        return deletedParentGroups;
+    }
+
+    public void setDeletedParentGroups(List<ParentGroup> deletedParentGroups) {
+        this.deletedParentGroups = deletedParentGroups;
+    }
+
+    public List<GroupIdTime> getDeletedGroupIdTimeList() {
+        return deletedGroupIdTimeList;
+    }
+
+    public void setDeletedGroupIdTimeList(List<GroupIdTime> deletedGroupIdTimeList) {
+        this.deletedGroupIdTimeList = deletedGroupIdTimeList;
+    }
+
+    public List<GroupIdTime> getCreatedGroupIdTimeList() {
+        return createdGroupIdTimeList;
+    }
+
+    public void setCreatedGroupIdTimeList(List<GroupIdTime> createdGroupIdTimeList) {
+        this.createdGroupIdTimeList = createdGroupIdTimeList;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        LocationsGroups that = (LocationsGroups) o;
+        GlnLocationGroups that = (GlnLocationGroups) o;
 
         return new EqualsBuilder()
                 .append(id, that.id)
@@ -246,7 +279,7 @@ public class LocationsGroups {
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("lastUpdated", lastUpdated)
                 .append("messageId", messageId)
-                .append("offset", offset)
+                .append("offset", offsets)
                 .append("idocNumber", idocNumber)
                 .append("parentGroups", parentGroups)
                 .toString();

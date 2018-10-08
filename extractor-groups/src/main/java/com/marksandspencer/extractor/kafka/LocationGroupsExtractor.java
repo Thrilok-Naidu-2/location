@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
 import com.marksandspencer.extractor.handler.LocationGroupCreateUpdateHandler;
 import com.marksandspencer.extractor.handler.LocationGroupDeletionHandler;
+import com.marksandspencer.extractor.handler.LocationGroupMessageHandler;
 import com.marksandspencer.extractor.parser.I0006MessageUpdateParser;
 import com.marksandspencer.helper.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -14,6 +15,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 
@@ -45,6 +48,9 @@ public class LocationGroupsExtractor {
     @Autowired
     private LocationGroupCreateUpdateHandler locationGroupCreateUpdateHandler;
 
+    @Autowired
+    private LocationGroupMessageHandler locationGroupMessageHandler;
+
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
@@ -58,17 +64,20 @@ public class LocationGroupsExtractor {
                 logger.info("STARTED: Reading message from Kafka for Location Group.");
 
                 i0006Message = (I0006Message) FileUtils.convertXmlStringToObject((String) record.value(), I0006Message.class);
+                extractMessageId(i0006Message);
+                Map<String, String> metaDataMap = new HashMap(1);
+                metaDataMap.put("offset", String.valueOf(record.offset()));
+                this.locationGroupMessageHandler.processMessage(i0006Message, metaDataMap);
 
                 logger.info("Message successfully read from Kafka ");
             } catch (Exception e) {
                 logger.info("Reading message from Kafka failed ", e);
                 throw e;
             }
-            extractMessageId(i0006Message);
 
-            locationGroupDeletionHandler.processMessage(i0006Message);
+            /*locationGroupDeletionHandler.processMessage(i0006Message);
             UpdateParseResultsWrapper parseResultsWrapper = getAllLocationsGroups(i0006Message);
-            locationGroupCreateUpdateHandler.processLocationGroupList(parseResultsWrapper);
+            locationGroupCreateUpdateHandler.processLocationGroupList(parseResultsWrapper);*/
         } finally {
             MDC.clear();
             acknowledgment.acknowledge();

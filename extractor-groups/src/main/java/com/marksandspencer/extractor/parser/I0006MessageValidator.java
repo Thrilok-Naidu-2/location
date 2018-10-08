@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
+import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import org.apache.commons.collections.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -52,7 +53,7 @@ public class I0006MessageValidator {
         boolean isE1klahmValid = true;
         boolean isE1oclfmValid = true;
         I0006Message.E1klahm e1klahm = idoc.getE1klahm();
-        I0006Message.E1oclfm e1oclfm = idoc.getE1oclfm();
+        I0006Message.E10clfm e1oclfm = idoc.getE10clfm();
         if (e1klahm != null && e1klahm.getClazz() == null) {
             isE1klahmValid = false;
             logger.error("Group id is 'null'");
@@ -69,4 +70,33 @@ public class I0006MessageValidator {
         return (isE1klahmValid && isE1oclfmValid);
     }
 
+    public boolean isValidIdoc(I0006Message.Idoc idoc) {
+        boolean isE1klahmValid = true;
+        boolean isE1oclfmValid = true;
+        I0006Message.E1klahm e1klahm = idoc.getE1klahm();
+        I0006Message.E10clfm e1oclfm = idoc.getE10clfm();
+        if (e1klahm != null && e1klahm.getClazz() == null) {
+            isE1klahmValid = false;
+            logger.error("Group id is 'null'");
+        }
+        if (e1oclfm != null && e1oclfm.getObjek() == null) {
+            logger.error("Location id is 'null'");
+            isE1oclfmValid = false;
+        }
+        if (e1klahm == null && e1oclfm == null) {
+            isE1klahmValid = false;
+            isE1oclfmValid = false;
+            logger.error("Group id and Location id are  'null'");
+        }
+        return (isE1klahmValid && isE1oclfmValid);
+    }
+
+    public ParentGroupType getValidParentGroup(String parentGroupId) {
+        try {
+            return ParentGroupType.valueOf(parentGroupId);
+        } catch (IllegalArgumentException iae) {
+            logger.debug("Ignoring Location group wiht invalid Parent Group Id" + parentGroupId);
+            return null;
+        }
+    }
 }

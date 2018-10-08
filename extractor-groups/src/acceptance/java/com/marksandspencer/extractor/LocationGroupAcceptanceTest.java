@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.persistence.LocationGroup;
 import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
-import com.marksandspencer.extractor.repository.LocationGroupMasterRepository;
+import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.helper.FileUtils;
 
 import org.junit.After;
@@ -56,7 +56,7 @@ public class LocationGroupAcceptanceTest {
     private int kafkaTimeout;
 
     @Autowired
-    private LocationGroupMasterRepository locationGroupMasterRepository;
+    private LocationGroupRepository locationGroupRepository;
 
     @Autowired
     private LocationGroupsExtractor locationGroupsExtractor;
@@ -134,7 +134,7 @@ public class LocationGroupAcceptanceTest {
     }
 
     private LocationGroup findByLocationGroupId(final String locationGroupId) {
-        return locationGroupMasterRepository.findOne(locationGroupId);
+        return locationGroupRepository.findOne(locationGroupId);
     }
 
     private void addMessage(final String fileName) {

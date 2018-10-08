@@ -1,9 +1,17 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
+import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
+import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import com.marksandspencer.extractor.domain.wrappers.DeleteParseResultsWrapper;
+import com.marksandspencer.utils.logging.LoggingConstants;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
+import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -16,11 +24,19 @@ public class I0006MessageDeletionParser {
 
     private static final String DELETE_FLAG = "003";
 
-    I0006MessageValidator i0006MessageValidator;
+    Logger logger = LoggerFactory.getLogger(getClass());
+
+    private I0006MessageValidator i0006MessageValidator;
+
+    private CommonUtils commonUtils;
 
     @Autowired
-    public I0006MessageDeletionParser(I0006MessageValidator i0006MessageValidator) {
+    private CacheLoader cacheLoader;
+
+    @Autowired
+    public I0006MessageDeletionParser(I0006MessageValidator i0006MessageValidator, CommonUtils commonUtils) {
         this.i0006MessageValidator = i0006MessageValidator;
+        this.commonUtils = commonUtils;
     }
 
     public DeleteParseResultsWrapper parse(I0006Message i0006Message) {
@@ -43,12 +59,53 @@ public class I0006MessageDeletionParser {
 
     private void collectParseResultsToWrapper(I0006Message.Idoc idoc, DeleteParseResultsWrapper wrapper) {
         I0006Message.E1klahm e1klahm = idoc.getE1klahm();
-        I0006Message.E1oclfm e1oclfm = idoc.getE1oclfm();
+        I0006Message.E10clfm e1oclfm = idoc.getE10clfm();
         if (e1klahm != null) {
             wrapper.getLocationGroupMasterIdList().add(e1klahm.getClazz());
         }
-        if (e1oclfm != null) {
-            wrapper.getLocationIdList().add(e1oclfm.getObjek());
+        if (e1oclfm != null && CollectionUtils.isNotEmpty(e1oclfm.getE1ksskmList())) { // delete of Location's groups
+            int sapSiteCodeLength = StringUtils.length(e1oclfm.getObjek());
+            if (sapSiteCodeLength < 4) {
+                logger.error("invalid sapsite code " + e1oclfm.getObjek());
+                return;
+            }
+            final String sapSiteCode = StringUtils.substring(e1oclfm.getObjek(),  - 4);
+            GlnToSapSiteCodeCache cacheEntry = cacheLoader.getGlnToSapSiteCodeCacheList().stream()
+                    .filter(glnToSapSiteCode -> glnToSapSiteCode.getValue().equals(sapSiteCode)).findFirst().orElse(null);
+            if (cacheEntry == null) {
+                logger.error("No GLN exists in cache for sap site code " + sapSiteCode);
+                return;
+            } else {
+                String locationId = cacheEntry.getId();
+                List<GlnLocationGroups.ParentGroup> parentGroupList = new ArrayList<>();
+                for (I0006Message.E1ksskm e1ksskm : e1oclfm.getE1ksskmList()) {
+                    if (e1ksskm.getZ1mdE1ksskm001() != null) {
+                        GlnLocationGroups.ParentGroup parentGroup = parentGroupList.stream()
+                                .filter(currentParentGroup -> (e1ksskm.getZ1mdE1ksskm001().getKlagr().equals(currentParentGroup.getParentGroupId().name())))
+                                .findFirst().orElse(null);
+                        if (parentGroup == null) {
+                            parentGroup = new GlnLocationGroups.ParentGroup();
+                            String parentGroupId = (String) this.commonUtils.requiredFieldConversion(e1ksskm.getZ1mdE1ksskm001().getKlagr(), "parentGroupId");
+                            try {
+                                parentGroup.setParentGroupId(ParentGroupType.valueOf(parentGroupId));
+                            } catch (IllegalArgumentException iae) {
+                                continue;
+                            }
+                            parentGroup.setGroups(new ArrayList());
+                            parentGroupList.add(parentGroup);
+                        }
+                        GlnLocationGroups.ParentGroup.Group group = new GlnLocationGroups.ParentGroup.Group();
+                        group.setGroupId((String) this.commonUtils.requiredFieldConversion(e1ksskm.getClazz(), "groupId"));
+                        parentGroup.getGroups().add(group);
+                    } else {
+                        LoggingConstants.logRequiredAttributeMsg("locationGroup");
+                    }
+                }
+                wrapper.getLocationIdParentGroupMap().put(locationId, parentGroupList);
+            }
+        } else {
+            LoggingConstants.logRequiredAttributeMsg("e1klahm");
+            LoggingConstants.logRequiredAttributeMsg("e1oclfm");
         }
     }
 
@@ -56,7 +113,7 @@ public class I0006MessageDeletionParser {
         boolean isE1klahmToDelete = false;
         boolean isE1oclfmToDelete = false;
         I0006Message.E1klahm e1klahm = idoc.getE1klahm();
-        I0006Message.E1oclfm e1oclfm = idoc.getE1oclfm();
+        I0006Message.E10clfm e1oclfm = idoc.getE10clfm();
         if (e1klahm != null && StringUtils.endsWith(e1klahm.getMsgfn(), DELETE_FLAG)) {
             isE1klahmToDelete = true;
         }
