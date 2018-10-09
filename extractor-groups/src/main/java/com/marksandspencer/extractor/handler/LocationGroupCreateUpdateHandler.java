@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
 import com.marksandspencer.extractor.domain.persistence.LocationGroup;
 import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
-import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
 import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.extractor.repository.GlnLocationGroupsRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
@@ -70,7 +69,6 @@ public class LocationGroupCreateUpdateHandler {
     private void processLocationsGroupsList(List<GlnLocationGroups> glnLocationGroupsMainList) {
         for (GlnLocationGroups glnLocationGroups : glnLocationGroupsMainList) {
             processEachLocationsGroups(glnLocationGroups);
-            saveLocationsGroups(glnLocationGroups);
         }
     }
 
@@ -112,39 +110,8 @@ public class LocationGroupCreateUpdateHandler {
         }
     }
 
-    private void saveLocationsGroups(GlnLocationGroups glnLocationGroups) {
-        GlnLocationGroups existingGlnLocationGroups = glnLocationGroupsRepository.findOne(glnLocationGroups.getId());
-        if (existingGlnLocationGroups != null) {
-            if (CollectionUtils.isEmpty(existingGlnLocationGroups.getDeletedParentGroups())) {
-                for (GlnLocationGroups.ParentGroup currentParentGroup : glnLocationGroups.getParentGroups()) {
-                    updateExistingLocationsParentGroups(existingGlnLocationGroups, currentParentGroup);
-                }
-            } else {
-                compareDeletedParentGroupsAndProcess(existingGlnLocationGroups, glnLocationGroups);
-            }
-            if (CollectionUtils.isEmpty(existingGlnLocationGroups.getOffsets())) {
-                glnLocationGroups.setOffsets(new ArrayList());
-            } else {
-                glnLocationGroups.setOffsets(existingGlnLocationGroups.getOffsets());
-            }
-            glnLocationGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
-            glnLocationGroups.setParentGroups(existingGlnLocationGroups.getParentGroups());
-            glnLocationGroups.setDeletedParentGroups(existingGlnLocationGroups.getDeletedParentGroups());
-        }
-        glnLocationGroupsRepository.save(glnLocationGroups);
-    }
 
-    private void compareDeletedParentGroupsAndProcess(GlnLocationGroups existingGlnLocationGroups, GlnLocationGroups glnLocationGroups) {
-        for (GlnLocationGroups.ParentGroup currentParentGroup : glnLocationGroups.getParentGroups()) {
-            GlnLocationGroups.ParentGroup existingMatchingDeletedParentGroup = existingGlnLocationGroups.getDeletedParentGroups().stream().filter(
-                    deletedParentGroup -> currentParentGroup.getParentGroupId().equals(deletedParentGroup.getParentGroupId())).findAny().orElse(null);
-            if (existingMatchingDeletedParentGroup == null) {
-                updateExistingLocationsParentGroups(existingGlnLocationGroups, currentParentGroup);
-            } else {
-                compareMatchingDeletedParentGroupsAndProcess(existingGlnLocationGroups, currentParentGroup, existingMatchingDeletedParentGroup);
-            }
-        }
-    }
+
 
     private void compareMatchingDeletedParentGroupsAndProcess(GlnLocationGroups existingGlnLocationGroups, GlnLocationGroups.ParentGroup currentParentGroup, GlnLocationGroups.ParentGroup existingMatchingDeletedParentGroup) {
         List<GlnLocationGroups.ParentGroup.Group> persistableGroupList = new ArrayList<>();

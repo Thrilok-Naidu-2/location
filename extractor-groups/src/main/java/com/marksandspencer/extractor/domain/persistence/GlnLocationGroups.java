@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.domain.common.GroupIdTime;
 import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
@@ -40,12 +39,6 @@ public class GlnLocationGroups {
 
     private List<ParentGroup> parentGroups;
 
-    private List<ParentGroup> deletedParentGroups;
-
-    private List<GroupIdTime> deletedGroupIdTimeList;
-
-    private List<GroupIdTime> createdGroupIdTimeList;
-
     public static class ParentGroup {
 
         private ParentGroupType parentGroupId;
@@ -61,6 +54,10 @@ public class GlnLocationGroups {
 
             private String name;
 
+            @JsonSerialize(using = CustomInstantIsoSerializer.class)
+            @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+            private Instant lastUpdatedSource;
+
             public String getGroupId() {
                 return groupId;
             }
@@ -75,6 +72,14 @@ public class GlnLocationGroups {
 
             public void setName(String name) {
                 this.name = name;
+            }
+
+            public Instant getLastUpdatedSource() {
+                return lastUpdatedSource;
+            }
+
+            public void setLastUpdatedSource(Instant lastUpdatedSource) {
+                this.lastUpdatedSource = lastUpdatedSource;
             }
 
             @Override
@@ -218,30 +223,6 @@ public class GlnLocationGroups {
 
     public void setParentGroups(List<ParentGroup> parentGroups) {
         this.parentGroups = parentGroups;
-    }
-
-    public List<ParentGroup> getDeletedParentGroups() {
-        return deletedParentGroups;
-    }
-
-    public void setDeletedParentGroups(List<ParentGroup> deletedParentGroups) {
-        this.deletedParentGroups = deletedParentGroups;
-    }
-
-    public List<GroupIdTime> getDeletedGroupIdTimeList() {
-        return deletedGroupIdTimeList;
-    }
-
-    public void setDeletedGroupIdTimeList(List<GroupIdTime> deletedGroupIdTimeList) {
-        this.deletedGroupIdTimeList = deletedGroupIdTimeList;
-    }
-
-    public List<GroupIdTime> getCreatedGroupIdTimeList() {
-        return createdGroupIdTimeList;
-    }
-
-    public void setCreatedGroupIdTimeList(List<GroupIdTime> createdGroupIdTimeList) {
-        this.createdGroupIdTimeList = createdGroupIdTimeList;
     }
 
     @Override

@@ -53,8 +53,9 @@ public class I0006MessageParser {
                     .forEach(idoc -> collectLocationGroupMessageToWrapper(idoc, messageWrapper));
         }
         if (zmdeClfmas01Ext001 != null && CollectionUtils.isNotEmpty(zmdeClfmas01Ext001.getIdocList())) {
+            Instant sourceUpdatedTime = retrieveMessageTimestamp(i0006Message.getHeader());
             zmdeClfmas01Ext001.getIdocList().stream().filter(i0006MessageValidator::isValidIdoc)
-                    .forEach(idoc -> collectGlnLocationGroupMessageToWrapper(idoc, messageWrapper));
+                    .forEach(idoc -> collectGlnLocationGroupMessageToWrapper(idoc, sourceUpdatedTime, messageWrapper));
         }
         return messageWrapper;
     }
@@ -85,7 +86,7 @@ public class I0006MessageParser {
         }
     }
 
-    private void collectGlnLocationGroupMessageToWrapper(I0006Message.Idoc idoc, MessageWrapper wrapper) {
+    private void collectGlnLocationGroupMessageToWrapper(I0006Message.Idoc idoc, Instant sourceUpdatedTime, MessageWrapper wrapper) {
         I0006Message.E10clfm e10clfm = idoc.getE10clfm();
         if (e10clfm != null && CollectionUtils.isNotEmpty(e10clfm.getE1ksskmList())) {
             GlnLocationGroupMessage gLnLocationGroupMessage = new GlnLocationGroupMessage();
@@ -94,6 +95,7 @@ public class I0006MessageParser {
             for (I0006Message.E1ksskm e1ksskm : e10clfm.getE1ksskmList()) {
                 LocationGroupMessage locationGroupMessage = new LocationGroupMessage();
                 locationGroupMessage.setLocationGroupId(e1ksskm.getClazz());
+                locationGroupMessage.setLastUpdatedSource(sourceUpdatedTime);
                 if (e1ksskm.getZ1mdE1ksskm001() != null) {
                     String parentGroupId = (String) this.commonUtils.requiredFieldConversion(e1ksskm.getZ1mdE1ksskm001().getKlagr(), "parentGroupId");
                     ParentGroupType parentGroupType = this.i0006MessageValidator.getValidParentGroup(parentGroupId);
