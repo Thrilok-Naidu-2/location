@@ -244,6 +244,7 @@ public class LocationGroupMessageHandler {
         GlnLocationGroupMessage glnLocationGroupMessage = new GlnLocationGroupMessage();
         glnLocationGroupMessage.setGln(glnLocationGroups.getId());
         glnLocationGroupMessage.setOffsets(glnLocationGroups.getOffsets());
+        glnLocationGroupMessage.setLastUpdatedSource(glnLocationGroups.getLastUpdatedSource());
         List<LocationGroupMessage> locationGroupMessageList = new ArrayList();
         for (GlnLocationGroups.ParentGroup parentGroup :glnLocationGroups.getParentGroups()) {
             for (GlnLocationGroups.ParentGroup.Group group : parentGroup.getGroups()) {
