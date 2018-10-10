@@ -4,6 +4,8 @@ import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.time.Instant;
+
 public class LocationGroupMessage {
 
     private String locationGroupId;
@@ -11,6 +13,8 @@ public class LocationGroupMessage {
     private String locationGroupName;
 
     private ParentGroupType parentGroupId;
+
+    private Instant lastUpdatedSource;
 
     private CrudOperation operation;
 
@@ -28,6 +32,14 @@ public class LocationGroupMessage {
 
     public void setLocationGroupName(String locationGroupName) {
         this.locationGroupName = locationGroupName;
+    }
+
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
+    }
+
+    public void setLastUpdatedSource(Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
     }
 
     public ParentGroupType getParentGroupId() {
