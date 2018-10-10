@@ -48,19 +48,21 @@ public class I0006MessageParser {
         I0006Message.Clsmas03 clsmas03 = i0006Message.getPayload().getClsmas03();
         I0006Message.ZmdeClfmas01Ext001 zmdeClfmas01Ext001 = i0006Message.getPayload().getZmdeClfmas01Ext001();
         MessageWrapper messageWrapper = new MessageWrapper();
+        Instant sourceUpdatedTime = retrieveMessageTimestamp(i0006Message.getHeader());
         if (clsmas03 != null && CollectionUtils.isNotEmpty(clsmas03.getIdocList())) {
             clsmas03.getIdocList().stream().filter(i0006MessageValidator::isValidIdoc)
-                    .forEach(idoc -> collectLocationGroupMessageToWrapper(idoc, messageWrapper));
+                    .forEach(idoc -> collectMessageToWrapper(idoc, sourceUpdatedTime, messageWrapper));
         }
         if (zmdeClfmas01Ext001 != null && CollectionUtils.isNotEmpty(zmdeClfmas01Ext001.getIdocList())) {
-            Instant sourceUpdatedTime = retrieveMessageTimestamp(i0006Message.getHeader());
             zmdeClfmas01Ext001.getIdocList().stream().filter(i0006MessageValidator::isValidIdoc)
                     .forEach(idoc -> collectGlnLocationGroupMessageToWrapper(idoc, sourceUpdatedTime, messageWrapper));
         }
+
+
         return messageWrapper;
     }
 
-    private void collectLocationGroupMessageToWrapper(I0006Message.Idoc idoc, MessageWrapper wrapper) {
+    private void collectMessageToWrapper(I0006Message.Idoc idoc, Instant sourceUpdatedTime, MessageWrapper wrapper) {
         I0006Message.E1klahm e1klahm = idoc.getE1klahm();
         if (e1klahm != null) {
             LocationGroupMessage locationGroupMessage = new LocationGroupMessage();
@@ -84,6 +86,7 @@ public class I0006MessageParser {
             setOperationFlag(locationGroupMessage, e1klahm.getMsgfn());
             wrapper.getLocationGroupMessageList().add(locationGroupMessage);
         }
+        collectGlnLocationGroupMessageToWrapper(idoc, sourceUpdatedTime, wrapper);
     }
 
     private void collectGlnLocationGroupMessageToWrapper(I0006Message.Idoc idoc, Instant sourceUpdatedTime, MessageWrapper wrapper) {
