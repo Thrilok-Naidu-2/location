@@ -111,6 +111,7 @@ public class I0006MessageParser {
                 locationGroupMessageList.add(locationGroupMessage);
             }
             gLnLocationGroupMessage.setLocationGroupMessageList(locationGroupMessageList);
+            gLnLocationGroupMessage.setLastUpdatedSource(sourceUpdatedTime);
             String operation = (String) this.commonUtils.requiredFieldConversion(e10clfm.getMsgfn(), "operation");
             if (DELETE_FLAG.equals(operation)) {
                 gLnLocationGroupMessage.setOperation(CrudOperation.DELETE);
