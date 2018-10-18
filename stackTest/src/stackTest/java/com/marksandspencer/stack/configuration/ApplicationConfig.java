@@ -108,16 +108,16 @@ public class ApplicationConfig {
 		return connectionFactory;
 	}
 
-	@Bean("jmsTemplate1")
-	public JmsTemplate jmsTemplate1() throws JMSException {
+	@Bean("jmsTemplateI005")
+	public JmsTemplate jmsTemplateI005() throws JMSException {
 		final JmsTemplate template = new JmsTemplate();
 		template.setConnectionFactory(connectionFactory());
 		template.setDefaultDestinationName(mqQueue);
 		return template;
 	}
 
-	@Bean("jmsTemplate2")
-	public JmsTemplate jmsTemplate2() throws JMSException {
+	@Bean("jmsTemplateI006")
+	public JmsTemplate jmsTemplateI006() throws JMSException {
 		final JmsTemplate template = new JmsTemplate();
 		template.setConnectionFactory(connectionFactory());
 		template.setDefaultDestinationName(mqQueueI006);

@@ -79,10 +79,10 @@ public class StackTest {
     private ApplicationConfig applicationConfig;
 
     @Autowired
-    private JmsTemplate jmsTemplate1;
+    private JmsTemplate jmsTemplateI005;
 
     @Autowired
-    private JmsTemplate jmsTemplate2;
+    private JmsTemplate jmsTemplateI006;
 
     @Autowired
     private LocationRepository locationRepository;
@@ -121,7 +121,7 @@ public class StackTest {
 
         assertExpectedNotInDatabase();
 
-        sendToMq();
+        sendToI005Mq();
         pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();
@@ -134,7 +134,7 @@ public class StackTest {
 
         assertExpectedNotInDatabase();
 
-        sendToMq();
+        sendToI005Mq();
         pollRequests(LOCATION_TIMES_PATH + expectedId);
 
         assertResponseAsExpected();
@@ -165,7 +165,7 @@ public class StackTest {
 
     private void sendToI006Mq() throws TransformerException {
         final String message = serialize(document);
-        jmsTemplate2.send(session -> session.createTextMessage(message));
+        jmsTemplateI006.send(session -> session.createTextMessage(message));
     }
 
     private void expectFromFile(final String fileName) {
@@ -177,9 +177,9 @@ public class StackTest {
         document = getDocumentFromFile(fileName);
     }
 
-    private void sendToMq() throws TransformerException {
+    private void sendToI005Mq() throws TransformerException {
         final String message = serialize(document);
-        jmsTemplate1.send(session -> session.createTextMessage(message));
+        jmsTemplateI005.send(session -> session.createTextMessage(message));
     }
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
