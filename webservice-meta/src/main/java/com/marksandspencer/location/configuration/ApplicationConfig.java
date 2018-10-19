@@ -3,7 +3,9 @@ package com.marksandspencer.location.configuration;
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.location.interceptor.LoggerInterceptor;
 import com.marksandspencer.location.logging.LoggingFilter;
+import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
+import com.mongodb.MongoClientURI;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
 import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
@@ -16,6 +18,7 @@ import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
@@ -45,7 +48,10 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	private String collectionName;
 
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-	private String maxConnectionIdleTimeInMs;
+	private int maxConnectionIdleTimeInMs;
+
+	@Value("${security.azureConn:false}")
+	private boolean azureConn;
 
 	public String getCollectionName() {
 		return collectionName;
@@ -72,12 +78,21 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		if (securityConfig.getAzureConn()) {
-			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-		} else {
-			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-		}
+	@Profile("!test")
+	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
+		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+	}
+
+	@Bean
+	@Profile("!test")
+	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+		return new MongoClient(mongoClientURI(databaseConfig));
+	}
+
+	@Bean
+	@Profile("test")
+	public MongoClientOptions mongoClientOptions() {
+		return MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
 	}
 
 	@Bean
