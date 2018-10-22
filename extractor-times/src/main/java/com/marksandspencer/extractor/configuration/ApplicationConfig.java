@@ -1,7 +1,9 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.utils.xstream.CommonUtils;
+import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
+import com.mongodb.MongoClientURI;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
 import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
@@ -30,6 +32,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
     @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
     private int maxConnectionIdleTimeInMs;
 
+    @Value("${security.azureConn:false}")
+    private boolean azureConn;
+
     public String getLocationTimesCollection() {
         return locationTimesCollection;
     }
@@ -39,12 +44,13 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
     }
 
     @Bean
-    public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-        if (securityConfig.getAzureConn()) {
-            return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-        } else {
-            return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-        }
+    public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
+        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+    }
+
+    @Bean
+    public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+        return new MongoClient(mongoClientURI(databaseConfig));
     }
 
     @Bean
