@@ -5,9 +5,11 @@ import com.marksandspencer.stack.configuration.ApplicationConfig;
 import com.marksandspencer.stack.configuration.DatabaseConfig;
 import com.marksandspencer.stack.configuration.MongoConfig;
 import com.marksandspencer.stack.configuration.SecurityConfig;
+import com.marksandspencer.stack.domain.LocationGroupsPlaceHolder;
 import com.marksandspencer.stack.domain.LocationPlaceholder;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.LocationRepository;
+import com.marksandspencer.stack.repository.LocationsGroupsRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.json.JSONException;
@@ -51,15 +53,23 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_TIMES = "expected_result_times.json";
 
+    private static final String EXPECTED_RESULT_GROUPS = "expected_result_groups.json";
+
     private static final String MESSAGE_XML_FILENAME = "sample-location.xml";
 
+    private static final String MESSAGE_GROUPS_XML_FILENAME = "sample-location-groups.xml";
+
     private static final String FIELD_ID = "locationId";
+
+    private static final String FIELD_LOCATION_ID_FOR_GROUPS = "ID";
 
     private static final String PATH_BASE = "/api/locations/v1/";
 
     private static final String PATH_ID = "id/";
 
     private static final String LOCATION_TIMES_PATH = "times/";
+
+    private static final String LOCATION_GROUPS_PATH = "locationgroup/";
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
@@ -70,10 +80,16 @@ public class StackTest {
     private ApplicationConfig applicationConfig;
 
     @Autowired
-    private JmsTemplate jmsTemplate;
+    private JmsTemplate jmsTemplateI005;
+
+    @Autowired
+    private JmsTemplate jmsTemplateI006;
 
     @Autowired
     private LocationRepository locationRepository;
+
+    @Autowired
+    private LocationsGroupsRepository locationsGroupsRepository;
 
     @Autowired
     private HttpUtils httpUtils;
@@ -96,6 +112,7 @@ public class StackTest {
     @After
     public void tearDown() {
         locationRepository.delete(expectedId);
+        locationsGroupsRepository.delete(expectedId);
     }
 
     @Test
@@ -105,7 +122,7 @@ public class StackTest {
 
         assertExpectedNotInDatabase();
 
-        sendToMq();
+        sendToI005Mq();
         pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();
@@ -118,12 +135,39 @@ public class StackTest {
 
         assertExpectedNotInDatabase();
 
-        sendToMq();
+        sendToI005Mq();
         pollRequests(LOCATION_TIMES_PATH + expectedId);
 
         assertResponseAsExpected();
     }
 
+    @Test
+    public void shouldGetLocationGroupWhenMessageIsPushedToMq() throws Exception {
+
+        useXmlFromFile(MESSAGE_GROUPS_XML_FILENAME);
+        expectLocationGroupDataFromFile(EXPECTED_RESULT_GROUPS);
+
+        assertExpectedNotInLocationGroupsDatabase();
+
+        sendToI006Mq();
+        pollRequests(LOCATION_GROUPS_PATH + expectedId);
+
+        assertResponseAsExpected();
+    }
+
+    private void expectLocationGroupDataFromFile(final String fileName) {
+        expected = getJsonFromFile(fileName);
+        expectedId = getLocationIdForGroups();
+    }
+
+    private String getLocationIdForGroups() {
+        return expected.get(FIELD_LOCATION_ID_FOR_GROUPS).asText();
+    }
+
+    private void sendToI006Mq() throws TransformerException {
+        final String message = serialize(document);
+        jmsTemplateI006.send(session -> session.createTextMessage(message));
+    }
 
     private void expectFromFile(final String fileName) {
         expected = getJsonFromFile(fileName);
@@ -134,9 +178,9 @@ public class StackTest {
         document = getDocumentFromFile(fileName);
     }
 
-    private void sendToMq() throws TransformerException {
+    private void sendToI005Mq() throws TransformerException {
         final String message = serialize(document);
-        jmsTemplate.send(session -> session.createTextMessage(message));
+        jmsTemplateI005.send(session -> session.createTextMessage(message));
     }
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
@@ -176,6 +220,18 @@ public class StackTest {
         }
 
         location = locationRepository.findOne(expectedId);
+        assertNull(location);
+    }
+
+    private void assertExpectedNotInLocationGroupsDatabase() {
+        LocationGroupsPlaceHolder location = locationsGroupsRepository.findOne(expectedId);
+
+        if (location != null) {
+            System.out.println("WARNING: Location '" + location.getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            locationsGroupsRepository.delete(expectedId);
+        }
+
+        location = locationsGroupsRepository.findOne(expectedId);
         assertNull(location);
     }
 
