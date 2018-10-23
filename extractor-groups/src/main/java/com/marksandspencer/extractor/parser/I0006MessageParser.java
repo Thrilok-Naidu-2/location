@@ -57,8 +57,9 @@ public class I0006MessageParser {
             zmdeClfmas01Ext001.getIdocList().stream().filter(i0006MessageValidator::isValidIdoc)
                     .forEach(idoc -> collectGlnLocationGroupMessageToWrapper(idoc, sourceUpdatedTime, messageWrapper));
         }
-
-
+        if (CollectionUtils.isEmpty(messageWrapper.getLocationGroupMessageList()) && CollectionUtils.isEmpty(messageWrapper.getGlnLocationGroupMessageList())) {
+            logger.error("The I006 message with message Id '" + retrieveMessageId(i0006Message.getHeader()) + "' and timestamp " + sourceUpdatedTime + " doesn't contain valid IDOC data to parse");
+        }
         return messageWrapper;
     }
 

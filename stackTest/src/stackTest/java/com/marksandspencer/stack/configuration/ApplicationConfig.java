@@ -38,11 +38,17 @@ public class ApplicationConfig {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+    @Value("${spring.data.mongodb.locationsGroupsCollectionName}")
+    private String locationsGroupsCollectionName;
+
 	@Value("${mq.broker}")
 	private String defaultBrokerUrl;
 
 	@Value("${mq.queue}")
 	private String mqQueue;
+
+	@Value("${mq.queueI006}")
+	private String mqQueueI006;
 
 	@Value("${mq.queueManager}")
 	private String mqQueueManager;
@@ -83,7 +89,15 @@ public class ApplicationConfig {
 		this.collectionName = collectionName;
 	}
 
-	@Bean
+    public String getLocationsGroupsCollectionName() {
+        return locationsGroupsCollectionName;
+    }
+
+    public void setLocationsGroupsCollectionName(String locationsGroupsCollectionName) {
+        this.locationsGroupsCollectionName = locationsGroupsCollectionName;
+    }
+
+    @Bean
 	public ConnectionFactory connectionFactory() throws JMSException {
 		final MQConnectionFactory connectionFactory = new MQConnectionFactory();
 		connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
@@ -94,11 +108,19 @@ public class ApplicationConfig {
 		return connectionFactory;
 	}
 
-	@Bean
-	public JmsTemplate jmsTemplate() throws JMSException {
+	@Bean("jmsTemplateI005")
+	public JmsTemplate jmsTemplateI005() throws JMSException {
 		final JmsTemplate template = new JmsTemplate();
 		template.setConnectionFactory(connectionFactory());
 		template.setDefaultDestinationName(mqQueue);
+		return template;
+	}
+
+	@Bean("jmsTemplateI006")
+	public JmsTemplate jmsTemplateI006() throws JMSException {
+		final JmsTemplate template = new JmsTemplate();
+		template.setConnectionFactory(connectionFactory());
+		template.setDefaultDestinationName(mqQueueI006);
 		return template;
 	}
 

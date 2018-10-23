@@ -19,3 +19,4 @@
 - trigger pipeline for dev build
 - trigger build in dev for stack test 
 - deploy trigger
+- trigger build to run the Stack Test

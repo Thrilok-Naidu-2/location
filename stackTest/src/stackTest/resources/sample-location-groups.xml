@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns0:MnSDocument xmlns:ns0="marksspencer.com/is/2009/schemas/envelope/">
+    <ns0:Header>
+        <MessageId>061fc87104101ed8b081bc547e8d1c35</MessageId>
+        <CreatedTimestamp>2018-09-24T16:24:11</CreatedTimestamp>
+        <SourceApplicationName>SAP</SourceApplicationName>
+        <InterfaceId>I006</InterfaceId>
+        <InterfaceName>Site Group Distribution</InterfaceName>
+        <PayloadName>Site Group Update</PayloadName>
+        <BatchMessageCount>2</BatchMessageCount>
+        <BatchRecordCount>1</BatchRecordCount>
+    </ns0:Header>
+    <ns0:Payload>
+        <ns0:CLSMAS03></ns0:CLSMAS03>
+        <ns0:ZMDE_CLFMAS01EXT001>
+            <IDOC BEGIN="">
+                <EDI_DC40 SEGMENT="">
+                    <TABNAM></TABNAM>
+                    <MANDT>400</MANDT>
+                    <DOCNUM>0000001261290180</DOCNUM>
+                    <DOCREL>731</DOCREL>
+                    <STATUS>30</STATUS>
+                    <DIRECT>1</DIRECT>
+                    <OUTMOD>4</OUTMOD>
+                    <IDOCTYP>CLFMAS01</IDOCTYP>
+                    <CIMTYP>ZMDE_CLFMAS01EXT001</CIMTYP>
+                    <MESTYP>CLFMAS</MESTYP>
+                    <SNDPOR>SAPFCJ</SNDPOR>
+                    <SNDPRT>LS</SNDPRT>
+                    <SNDPRN>FCJCLNT400</SNDPRN>
+                    <RCVPOR>SAPFQP</RCVPOR>
+                    <RCVPRT>LS</RCVPRT>
+                    <RCVPRN>FXJCLNT470</RCVPRN>
+                    <CREDAT>20180924</CREDAT>
+                    <CRETIM>162334</CRETIM>
+                    <SERIAL>20180924162334</SERIAL>
+                </EDI_DC40>
+                <E1OCLFM SEGMENT="E1OCLFM">
+                    <MSGFN>004</MSGFN>
+                    <OBTAB>BETR</OBTAB>
+                    <OBJEK>0000000038</OBJEK>
+                    <KLART>ZF9</KLART>
+                    <MAFID>O</MAFID>
+                    <OBJECT_TABLE>BETR</OBJECT_TABLE>
+                    <E1KSSKM SEGMENT="E1KSSKM">
+                        <MSGFN>004</MSGFN>
+                        <CLASS>ZFDV08</CLASS>
+                        <DATUV>00000000</DATUV>
+                        <STATU>1</STATU>
+                        <Z1MD_E1KSSKM001 SEGMENT="Z1MD_E1KSSKM001">
+                            <KLAGR>ZFIDIV</KLAGR>
+                        </Z1MD_E1KSSKM001>
+                    </E1KSSKM>
+                    <E1DATEM SEGMENT="E1DATEM">
+                        <MSGFN>004</MSGFN>
+                        <KEY_DATE>20180924</KEY_DATE>
+                    </E1DATEM>
+                </E1OCLFM>
+            </IDOC>
+        </ns0:ZMDE_CLFMAS01EXT001>
+    </ns0:Payload>
+</ns0:MnSDocument>
