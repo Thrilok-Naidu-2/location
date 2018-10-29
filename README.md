@@ -63,8 +63,8 @@ To run the Integration Tests type `./gradlew webservice:integrationTest`. These 
                       Kafka Topic  : I0005
                       SAP interface: i0005
 - Extractor-groups : Handles the logic that affect how or when a local groups are stored in the database.
-                      Kafka Topic  : I0006
-                      SAP interface: i0006
+                      Kafka Topic  : I006
+                      SAP interface: i006
 ### To Specify VM parameters in gradle 
 
 ```
