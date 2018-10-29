@@ -54,13 +54,17 @@ To run the Integration Tests type `./gradlew webservice:integrationTest`. These 
 ### Module Description
 
 - Extractor        : Extracts the required data from SAP coming through the jms bridge which is later processed and stored in Mongodb.
-                     Kafka Topic  : I0005
-                     SAP interface: i0005
+                      Kafka Topic  : I0005
+                      SAP interface: i0005
 - Data Extract     : Calls the API of the data extract required. A Json message response, with information about the status of data extraction process and the json response link is returned.
 - Webservice       : Exposes the data from Mongodb to the other enterprise service consumers.
 - Api Console      : Provides users with user interface controls and displays the webservice endpoints of the application along with schema and the sample data.
 - Extractor-times  : Focus on how the data received in XML file is proceed into a format and that is stored in to a database, and the various pieces of logic that affect how or when a location times are stored.
-- Extracotr-groups : Handles the logic that affect how or when a local groups are stored in the database.
+                      Kafka Topic  : I0005
+                      SAP interface: i0005
+- Extractor-groups : Handles the logic that affect how or when a local groups are stored in the database.
+                      Kafka Topic  : I0006
+                      SAP interface: i0006
 ### To Specify VM parameters in gradle 
 
 ```
