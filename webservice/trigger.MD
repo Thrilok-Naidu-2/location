@@ -20,3 +20,4 @@
 - trigger build in dev for stack test 
 - deploy trigger
 - trigger build to run the Stack Test
+- trigger build to run the Stack Test
