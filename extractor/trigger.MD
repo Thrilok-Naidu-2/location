@@ -26,3 +26,4 @@
 * trigger build for deploy to stage
 * trigger build for dev
 * trigger build for dev vault test
+- trigger build for blackbox removal
