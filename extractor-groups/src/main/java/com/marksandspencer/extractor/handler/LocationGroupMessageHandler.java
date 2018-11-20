@@ -108,29 +108,27 @@ public class LocationGroupMessageHandler {
                     currentLocationGroupMessage -> StringUtils.equals(locationGroupMessageToProcess.getLocationGroupId(), currentLocationGroupMessage.getLocationGroupId())).findAny().orElse(null);
             if (existingLocationGroupMessage == null) {         // Incoming location not existing
                 if (locationGroupMessageToProcess.getOperation() == CrudOperation.CREATE_UPDATE) {   // incoming operation is to create a none existing location group
-                    if (locationGroupMessageToProcess.getLastUpdatedSource().isAfter(existingGlnLocationGroupsMessage.getLastUpdatedSource())) {
+                    if (locationGroupMessageToProcess.getLastUpdatedSource().equals(existingGlnLocationGroupsMessage.getLastUpdatedSource())
+                            || locationGroupMessageToProcess.getLastUpdatedSource().isAfter(existingGlnLocationGroupsMessage.getLastUpdatedSource())) {
                         existingGlnLocationGroupsMessage.getLocationGroupMessageList().add(locationGroupMessageToProcess);
                     }
                 }
             } else {
                 if (locationGroupMessageToProcess.getOperation() == CrudOperation.DELETE) {
-                    if (locationGroupMessageToProcess.getLastUpdatedSource().isAfter(existingLocationGroupMessage.getLastUpdatedSource())) {
+                    if (locationGroupMessageToProcess.getLastUpdatedSource().equals(existingLocationGroupMessage.getLastUpdatedSource())
+                            || locationGroupMessageToProcess.getLastUpdatedSource().isAfter(existingLocationGroupMessage.getLastUpdatedSource())) {
                         existingGlnLocationGroupsMessage.getLocationGroupMessageList().remove(locationGroupMessageToProcess);
                     }
                 }
             }
-            if (CollectionUtils.isEmpty(existingGlnLocationGroupsMessage.getLocationGroupMessageList())) {
-                this.glnLocationGroupsRepository.delete(glnLocationGroupMessageToProcess.getGln());
-            } else {
-                GlnLocationGroups glnLocationGroups = hierarchizeGlnLocationGroupMesage(existingGlnLocationGroupsMessage);
-                updateGlnLocationGroupsMetaData(glnLocationGroups, messageMetaData);
-                this.glnLocationGroupsRepository.save(glnLocationGroups);
-            }
         }
-    }
-
-    private void pr1ocessNonExistingLocationGroupMessage(LocationGroupMessage locationGroupMessageToProcess, GlnLocationGroupMessage existingGlnLocationGroupsMessage, Instant createdTimeStamp) {
-
+        if (CollectionUtils.isEmpty(existingGlnLocationGroupsMessage.getLocationGroupMessageList())) {
+            this.glnLocationGroupsRepository.delete(glnLocationGroupMessageToProcess.getGln());
+        } else {
+            GlnLocationGroups glnLocationGroups = hierarchizeGlnLocationGroupMesage(existingGlnLocationGroupsMessage);
+            updateGlnLocationGroupsMetaData(glnLocationGroups, messageMetaData);
+            this.glnLocationGroupsRepository.save(glnLocationGroups);
+        }
     }
 
     private void persistNewGlnLoationGroups(GlnLocationGroupMessage glnLocationGroupMessage, Map<String, Object> messageMetaData, Map<String, String> groupIdGroupNameMap) {
