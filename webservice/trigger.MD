@@ -21,3 +21,4 @@
 - deploy trigger
 - trigger build to run the Stack Test
 - trigger build to run the Stack Test
+- trigger build for blackbox removal
