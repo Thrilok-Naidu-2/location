@@ -5,6 +5,7 @@ plugins {
 mainClassName = "com.marksandspencer.location.Application"
 
 jar {
+    enabled = true
     baseName = 'location-service-webservice'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
@@ -31,4 +32,29 @@ dependencies {
     acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
 
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
+}
+
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+
+springBoot {
+    mainClassName = 'com.marksandspencer.customerpreferences.Application'
+}
+
+bootJar {
+    enabled = false
+}
+
+test {
+    useJUnitPlatform()
+}
+
+acceptanceTest {
+    useJUnitPlatform()
+}
+
+integrationTest {
+    useJUnitPlatform()
 }
