@@ -108,17 +108,17 @@ public class LocationGroupMessageHandler {
                     currentLocationGroupMessage -> StringUtils.equals(locationGroupMessageToProcess.getLocationGroupId(), currentLocationGroupMessage.getLocationGroupId())).findAny().orElse(null);
             if (existingLocationGroupMessage == null) {         // Incoming location not existing
                 if (locationGroupMessageToProcess.getOperation() == CrudOperation.CREATE_UPDATE) {   // incoming operation is to create a none existing location group
-                    if (locationGroupMessageToProcess.getLastUpdatedSource().equals(existingGlnLocationGroupsMessage.getLastUpdatedSource())
-                            || locationGroupMessageToProcess.getLastUpdatedSource().isAfter(existingGlnLocationGroupsMessage.getLastUpdatedSource())) {
+                    if (!locationGroupMessageToProcess.getLastUpdatedSource().isBefore(existingGlnLocationGroupsMessage.getLastUpdatedSource())) {
                         existingGlnLocationGroupsMessage.getLocationGroupMessageList().add(locationGroupMessageToProcess);
                     }
                 }
             } else {
                 if (locationGroupMessageToProcess.getOperation() == CrudOperation.DELETE) {
-                    if (locationGroupMessageToProcess.getLastUpdatedSource().equals(existingLocationGroupMessage.getLastUpdatedSource())
-                            || locationGroupMessageToProcess.getLastUpdatedSource().isAfter(existingLocationGroupMessage.getLastUpdatedSource())) {
+                    if (!locationGroupMessageToProcess.getLastUpdatedSource().isBefore(existingLocationGroupMessage.getLastUpdatedSource())) {
                         existingGlnLocationGroupsMessage.getLocationGroupMessageList().remove(locationGroupMessageToProcess);
                     }
+                } else if (locationGroupMessageToProcess.getOperation() == CrudOperation.CREATE_UPDATE) {
+                    existingLocationGroupMessage.setLastUpdatedSource(locationGroupMessageToProcess.getLastUpdatedSource());
                 }
             }
         }

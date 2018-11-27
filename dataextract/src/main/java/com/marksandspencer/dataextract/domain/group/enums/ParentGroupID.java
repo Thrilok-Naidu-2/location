@@ -4,7 +4,7 @@ public enum ParentGroupID {
     ZFIDIV("FinanceDivision"),
     ZGMDIV("Division"),
     ZGMARE("Area"),
-    ZGMSOC("shapeOfChain"),
+    ZGMSOC("ShapeOfChain"),
     ZFDPE("PromotionEnds"),
     ZGMCCL("StoreClass"),
     ZFDCS("FoodsShapeOfChain"),
