@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface LocationRepository extends MongoRepository<Location, String> {
-	public Location findByLocationId(String locationId);
+	Location findByLocationId(String locationId);
 }

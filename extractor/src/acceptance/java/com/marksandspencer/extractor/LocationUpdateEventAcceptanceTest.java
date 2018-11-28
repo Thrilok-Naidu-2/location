@@ -6,30 +6,38 @@ import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.core.ProducerFactory;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import static org.mockito.Mockito.when;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
+@ExtendWith(SpringExtension.class)
+@SpringBootTest
+@DirtiesContext
+@EmbeddedKafka(topics = {"sample-topic"})
+@ActiveProfiles("test")
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class LocationUpdateEventAcceptanceTest {
+
     @Autowired
     private LocationExtractor listener;
 
@@ -39,8 +47,8 @@ public class LocationUpdateEventAcceptanceTest {
     @MockBean(name = "locationRepository")
     private LocationRepository locationRepository;
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @Autowired
+    private EmbeddedKafkaBroker embeddedKafka;
 
     @Value("${kafka.topic}")
     private String topic;
@@ -58,13 +66,16 @@ public class LocationUpdateEventAcceptanceTest {
 
     private final String mockedLocationId = getMockedLocation().getLocationId();
 
+    private KafkaTemplate<Location, String> buildKafkaTemplate() {
+        Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
+        ProducerFactory<Location, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        return new KafkaTemplate<>(pf);
+    }
 
-    @BeforeClass
-    public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        final DefaultKafkaProducerFactory<Location, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        template = new KafkaTemplate<>(pf);
+    @BeforeEach
+    public void setUp() {
+        this.template = buildKafkaTemplate();
+        this.template.setDefaultTopic(topic);
     }
 
     @Test
@@ -86,8 +97,8 @@ public class LocationUpdateEventAcceptanceTest {
         Thread.sleep(500);
     }
 
-    @AfterClass
-    public static void tearDownAfterClass() throws Exception {
+    @AfterEach
+    public void tearDown() throws Exception {
         Thread.sleep(10000);
     }
 
