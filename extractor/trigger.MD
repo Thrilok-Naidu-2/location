@@ -11,7 +11,7 @@
 * updated gradle stack test  
 * triggering concourse build   
 
-========================================
+======================================== 
 * triggering a build onto new azure concourse pipeline
 * trigger deploy 02
 * trigger for dev cluster v3
