@@ -21,7 +21,7 @@ import java.time.Instant;
  The @Field annotations are the field names in the Mongo database we want to interact with.
  */
 // This is the annotation for MongoDB
-@Document(collection = "#{applicationConfig.getLocationCollectionName()}")
+@Document(collection = "#{@applicationConfig.getLocationCollectionName()}")
 public class Location {
 
     @JsonProperty
