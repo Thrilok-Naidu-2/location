@@ -19,7 +19,7 @@ import java.net.URI;
 import java.util.List;
 
 import static com.marksandspencer.utils.files.FileUtils.readFile;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.skyscreamer.jsonassert.JSONAssert.assertEquals;
 
 public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
@@ -102,16 +102,16 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
     @Override
     protected void createTestEntities() {
         locations = LocationGroupFactory.getLocationGroups();
-        repository.save(locations);
+        repository.saveAll(locations);
         locationGroupMasterList = LocationGroupFactory.getLocationGroupMaster();
-        masterRepository.save(locationGroupMasterList);
+        masterRepository.saveAll(locationGroupMasterList);
         testEntitiy = groupingRepository.findGroupRelationShipsByParentGroupId();
     }
 
     @Override
     protected void deleteTestEntities() {
-        repository.delete(locations);
-        masterRepository.delete(locationGroupMasterList);
+        repository.deleteAll(locations);
+        masterRepository.deleteAll(locationGroupMasterList);
     }
 
     @Override

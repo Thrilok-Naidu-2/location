@@ -7,7 +7,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-@Document(collection = "#{applicationConfig.getLocationTimesCollection()}")
+@Document(collection = "#{@applicationConfig.getLocationTimesCollection()}")
 public class LocationTimes {
 
 	@Id

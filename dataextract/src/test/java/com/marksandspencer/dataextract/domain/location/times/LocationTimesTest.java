@@ -1,11 +1,11 @@
 package com.marksandspencer.dataextract.domain.location.times;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static java.time.Instant.now;
 import static java.util.Arrays.asList;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class LocationTimesTest {
 
