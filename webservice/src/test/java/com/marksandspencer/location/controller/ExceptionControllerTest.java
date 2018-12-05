@@ -10,13 +10,12 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.web.servlet.setup.StandaloneMockMvcBuilder;
-
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
@@ -60,8 +59,7 @@ public class ExceptionControllerTest {
 		RestAssured.authentication = basic("wrong", "wrong");
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/locations/v1/listing")
                 .then()
-                .statusCode(HttpStatus.UNAUTHORIZED.value())
-                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+                .statusCode(HttpStatus.UNAUTHORIZED.value());
     }
 
 

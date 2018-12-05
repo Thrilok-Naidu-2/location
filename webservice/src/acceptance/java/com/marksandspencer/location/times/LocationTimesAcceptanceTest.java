@@ -15,8 +15,8 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -100,7 +100,7 @@ public class LocationTimesAcceptanceTest {
 
 	@After
 	public void tearDown() {
-		locationTimesRepository.delete(testEntities);
+		locationTimesRepository.deleteAll(testEntities);
 	}
 
 

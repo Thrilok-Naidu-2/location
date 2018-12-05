@@ -90,7 +90,7 @@ public class LocationServiceTest {
 
         locationService.deleteByLocationId(LOCATION_ID);
 
-        verify(locationRepository, atLeastOnce()).delete(LOCATION_ID);
+        verify(locationRepository, atLeastOnce()).deleteById(LOCATION_ID);
 	}
 
 	@Test

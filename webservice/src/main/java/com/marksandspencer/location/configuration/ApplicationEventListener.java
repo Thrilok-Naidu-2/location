@@ -1,21 +1,15 @@
 package com.marksandspencer.location.configuration;
 
 
+import com.marksandspencer.location.domain.environment.ServerInfo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.EmbeddedServletContainerInitializedEvent;
+import org.springframework.boot.web.servlet.context.ServletWebServerInitializedEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
-import com.marksandspencer.location.domain.environment.ServerInfo;
-
-
-
-/**
- * Created by c2072347 on 11/04/2017.
- */
 
 @Component
-public class ApplicationEventListener implements ApplicationListener<EmbeddedServletContainerInitializedEvent> {
+public class ApplicationEventListener implements ApplicationListener<ServletWebServerInitializedEvent> {
 
     @Autowired
     ServerInfo serverInfo;
@@ -23,8 +17,8 @@ public class ApplicationEventListener implements ApplicationListener<EmbeddedSer
 
     @Override
     @EventListener
-    public void onApplicationEvent(final EmbeddedServletContainerInitializedEvent event) {
-        final int port = event.getEmbeddedServletContainer().getPort();
+    public void onApplicationEvent(final ServletWebServerInitializedEvent event) {
+        final int port = event.getWebServer().getPort();
         serverInfo.setPort(port);
     }
 }
