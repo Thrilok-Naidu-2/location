@@ -15,16 +15,18 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,9 +40,10 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-//@ActiveProfiles(profiles = "dev")
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@ActiveProfiles(profiles = "dev")
 public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
@@ -105,7 +108,7 @@ public class DownstreamIntegrationTest {
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		path = locationConfig.getEndpoint() + ":" + port + "/api/locations/";
 		final UserConfig.User user = userConfig.getUser();
@@ -126,7 +129,7 @@ public class DownstreamIntegrationTest {
 		newlyCreatedLocationGroups.add(locationGroup);
 	}
 
-	@After
+	@AfterAll
 	public void tearDown() {
 		if (newlyCreatedLocations != null && newlyCreatedLocations.size() > 0) {
 			locationRepository.deleteAll(newlyCreatedLocations);
@@ -141,7 +144,7 @@ public class DownstreamIntegrationTest {
 		}
 	}
 
-	@Ignore
+	@Disabled
 	@Test
 	public void getsLocations() {
 		given()

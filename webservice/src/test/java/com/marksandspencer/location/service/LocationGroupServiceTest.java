@@ -4,7 +4,10 @@ import com.marksandspencer.location.domain.LocationGroup;
 import com.marksandspencer.location.repository.LocationGroupRepository;
 import com.marksandspencer.location.service.impl.LocationGroupServiceImpl;
 import com.marksandspencer.location.testdata.LocationGroupFactory;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
@@ -12,6 +15,7 @@ import static org.junit.Assert.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+@ExtendWith(MockitoExtension.class)
 public class LocationGroupServiceTest {
 	
     private static final String LOCATION_GROUP_ID = "0000000001874";

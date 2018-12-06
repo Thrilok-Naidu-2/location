@@ -7,8 +7,11 @@ import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.repository.LocationRepository;
 import com.marksandspencer.location.service.impl.LocationServiceImpl;
-import org.junit.Test;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -28,6 +31,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+@ExtendWith(MockitoExtension.class)
 public class LocationServiceTest {
 	
     private static final String LOCATION_ID = "0000000178945";
@@ -86,7 +90,7 @@ public class LocationServiceTest {
 	public void shouldDeleteLocationByLocationId() {
         final LocationRepository locationRepository = mock(LocationRepository.class);
         final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-        when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
+        //when(locationRepository.findByLocationId(LOCATION_ID)).thenReturn(LocationFactory.getLocation());
 
         locationService.deleteByLocationId(LOCATION_ID);
 
