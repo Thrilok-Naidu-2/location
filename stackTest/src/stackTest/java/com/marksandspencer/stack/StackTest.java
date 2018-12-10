@@ -235,7 +235,7 @@ public class StackTest {
         }
 
         optionalLocation = locationsGroupsRepository.findById(expectedId);
-        assertThat(optionalLocation).isNull();
+        assertThat(optionalLocation).isEmpty();
     }
 
     private void assertResponseAsExpected() throws IOException, JSONException {
