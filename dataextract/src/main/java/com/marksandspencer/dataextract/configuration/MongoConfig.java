@@ -25,6 +25,7 @@ public class MongoConfig {
                 MongoClientOptions
                         .builder()
                         .sslEnabled(azureConn)
+                        .applicationName("location-service-dataextract")
                         .maxConnectionIdleTime(maxConnectionIdleTimeInMs));
     }
 
@@ -40,6 +41,7 @@ public class MongoConfig {
         return MongoClientOptions
                 .builder()
                 .sslEnabled(azureConn)
+                .applicationName("location-service-dataextract-test")
                 .maxConnectionIdleTime(maxConnectionIdleTimeInMs)
                 .build();
     }
