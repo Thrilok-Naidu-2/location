@@ -61,6 +61,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
                 MongoClientOptions
                         .builder()
                         .sslEnabled(azureConn)
+                        .applicationName("location-service-extractor")
                         .maxConnectionIdleTime(maxConnectionIdleTimeInMs));
     }
 
@@ -76,6 +77,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
         return MongoClientOptions
                 .builder()
                 .sslEnabled(azureConn)
+                .applicationName("location-service-extractor-test")
                 .maxConnectionIdleTime(maxConnectionIdleTimeInMs)
                 .build();
     }
