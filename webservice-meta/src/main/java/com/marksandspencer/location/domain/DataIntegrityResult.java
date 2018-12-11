@@ -16,7 +16,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.Instant;
 import java.util.List;
 
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class DataIntegrityResult {
 
     @JsonProperty
