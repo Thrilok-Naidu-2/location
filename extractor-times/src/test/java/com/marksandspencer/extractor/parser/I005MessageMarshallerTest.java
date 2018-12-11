@@ -2,16 +2,17 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I005Message;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static com.marksandspencer.helper.FileUtils.readFile;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class I005MessageMarshallerTest {
 
 	private static final String MESSAGE_TO_UNMARSHAL = "com/marksandspencer/extractor/parser/i005-test-message-for-marshaller.xml";
@@ -37,24 +38,26 @@ public class I005MessageMarshallerTest {
 		assertNotNull(unmarshalledMessage);
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void unmarshallingShouldFailForEmptyMessage() {
 
 		String i005MessageContent = readFile(EMPTY_MESSAGE);
 
 		when(record.value()).thenReturn(i005MessageContent);
 
-		i005MessageMarshaller.unmarshal(record);
+		assertThrows(Exception.class,
+				() -> i005MessageMarshaller.unmarshal(record));
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void unmarshallingShouldFailForNonXmlMessage() {
 
 		String i005MessageContent = readFile(NON_XML_MESSAGE);
 
 		when(record.value()).thenReturn(i005MessageContent);
 
-		i005MessageMarshaller.unmarshal(record);
+		assertThrows(Exception.class,
+				() -> i005MessageMarshaller.unmarshal(record));
 	}
 
 }
