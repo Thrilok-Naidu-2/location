@@ -8,9 +8,11 @@ import com.marksandspencer.location.factory.LocationMetaFactory;
 import com.marksandspencer.location.helper.DataReconciliationHelper;
 import com.marksandspencer.location.repository.LocationIntegrityDataRepository;
 import com.marksandspencer.location.service.impl.LocationMetaServiceImpl;
-import org.junit.Before;
+
 import org.junit.Rule;
-import org.junit.Test;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.ExpectedException;
 
 import java.io.IOException;
@@ -47,7 +49,7 @@ public class LocationMetaServiceTest {
 
     private final AdditionalDataMongo additionalDataInMongo = LocationMetaFactory.getAdditionalDataInMongo();
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		locationMetaService = new LocationMetaServiceImpl(locationIntegrityDataRepository);
 	}
