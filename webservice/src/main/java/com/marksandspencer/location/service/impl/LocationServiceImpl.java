@@ -85,7 +85,7 @@ public class LocationServiceImpl implements LocationService {
 
 	@Override
 	public void deleteByLocationId(final String locationId) {
-		locationRepository.delete(locationRepository.findByLocationId(locationId).getLocationId());
+		locationRepository.deleteById(locationId);
 	}
 
 	@Override

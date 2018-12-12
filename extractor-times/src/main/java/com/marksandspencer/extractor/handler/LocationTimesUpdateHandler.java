@@ -60,7 +60,9 @@ public class LocationTimesUpdateHandler {
      */
     private void processTradingHours(LocationTimes locationTimes) {
 
-        LocationTimes existingLocationTimes = locationTimesRepository.findOne(locationTimes.getLocationId());
+        LocationTimes existingLocationTimes = locationTimesRepository
+                .findById(locationTimes.getLocationId())
+                .orElse(null);
 
         if (existingLocationTimes == null) {
             logger.info("Location times does not exist yet.");

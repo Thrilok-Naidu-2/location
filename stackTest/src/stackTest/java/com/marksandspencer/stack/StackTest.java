@@ -13,10 +13,11 @@ import com.marksandspencer.stack.repository.LocationsGroupsRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.json.JSONException;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +25,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
@@ -33,20 +34,22 @@ import javax.xml.transform.TransformerException;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Optional;
 
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
-import static org.junit.Assert.assertNull;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertTrue;
 
 
 /**
  * Tests for the MQ -> Webservice API connection.
  */
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
@@ -104,15 +107,15 @@ public class StackTest {
 
     private HttpResponse response;
 
-    @Before
+    @BeforeEach
     public void setup() {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
     }
 
-    @After
+    @AfterAll
     public void tearDown() {
-        locationRepository.delete(expectedId);
-        locationsGroupsRepository.delete(expectedId);
+        locationRepository.deleteById(expectedId);
+        locationsGroupsRepository.deleteById(expectedId);
     }
 
     @Test
@@ -212,27 +215,27 @@ public class StackTest {
     }
 
     private void assertExpectedNotInDatabase() {
-        LocationPlaceholder location = locationRepository.findOne(expectedId);
+        Optional<LocationPlaceholder> optionalLocation = locationRepository.findById(expectedId);
 
-        if (location != null) {
-            System.out.println("WARNING: Location '" + location.getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
-            locationRepository.delete(expectedId);
+        if (optionalLocation.isPresent()) {
+            System.out.println("WARNING: Location '" + optionalLocation.get().getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            locationRepository.deleteById(expectedId);
         }
 
-        location = locationRepository.findOne(expectedId);
-        assertNull(location);
+        optionalLocation = locationRepository.findById(expectedId);
+        assertThat(optionalLocation).isEmpty();
     }
 
     private void assertExpectedNotInLocationGroupsDatabase() {
-        LocationGroupsPlaceHolder location = locationsGroupsRepository.findOne(expectedId);
+        Optional<LocationGroupsPlaceHolder> optionalLocation = locationsGroupsRepository.findById(expectedId);
 
-        if (location != null) {
-            System.out.println("WARNING: Location '" + location.getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
-            locationsGroupsRepository.delete(expectedId);
+        if (optionalLocation.isPresent()) {
+            System.out.println("WARNING: Location '" + optionalLocation.get().getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            locationsGroupsRepository.deleteById(expectedId);
         }
 
-        location = locationsGroupsRepository.findOne(expectedId);
-        assertNull(location);
+        optionalLocation = locationsGroupsRepository.findById(expectedId);
+        assertThat(optionalLocation).isEmpty();
     }
 
     private void assertResponseAsExpected() throws IOException, JSONException {

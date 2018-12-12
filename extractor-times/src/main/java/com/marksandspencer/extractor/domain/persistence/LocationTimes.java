@@ -9,7 +9,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.validation.constraints.Size;
 
-@Document(collection = "#{applicationConfig.getLocationTimesCollection()}")
+@Document(collection = "#{@applicationConfig.getLocationTimesCollection()}")
 public class LocationTimes {
 
 	@Id

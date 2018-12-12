@@ -43,13 +43,15 @@ public class LocationGroupDeletionHandler {
         List<String> locationGroupIdList = parseResultWrapper.getLocationGroupMasterIdList();
         Map<String, List<GlnLocationGroups.ParentGroup>> locationIdParentGroupMap = parseResultWrapper.getLocationIdParentGroupMap();
         locationIdParentGroupMap.forEach((locationId, parentGroupList) -> {
-            GlnLocationGroups glnLocationGroups = glnLocationGroupsRepository.findOne(locationId);
+            GlnLocationGroups glnLocationGroups = glnLocationGroupsRepository
+                    .findById(locationId)
+                    .orElse(null);
             if (glnLocationGroups != null) {
                 for (GlnLocationGroups.ParentGroup parentGroup : parentGroupList) {
                     deleteLocationsGroups(glnLocationGroups, parentGroup);
                 }
                 if (CollectionUtils.isEmpty(glnLocationGroups.getParentGroups())) {
-                    glnLocationGroupsRepository.delete(locationId);
+                    glnLocationGroupsRepository.deleteById(locationId);
                 } else {
                     glnLocationGroups.setLastUpdated(null);
                     glnLocationGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
@@ -84,7 +86,7 @@ public class LocationGroupDeletionHandler {
 
     private void deleteLocationGroupMaster(String id) {
         try {
-            locationGroupRepository.delete(id);
+            locationGroupRepository.deleteById(id);
         } catch (Exception e) {
             logger.error("Deletion of location group with ID: " + id + " failed", e);
         }

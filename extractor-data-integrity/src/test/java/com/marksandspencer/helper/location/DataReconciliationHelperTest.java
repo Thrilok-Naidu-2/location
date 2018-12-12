@@ -1,6 +1,6 @@
 package com.marksandspencer.helper.location;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.text.ParseException;
@@ -10,7 +10,8 @@ import java.util.List;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.core.Is.is;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class DataReconciliationHelperTest {
 
@@ -61,7 +62,7 @@ public class DataReconciliationHelperTest {
 	}
 
 	@Test
-	public void shouldReturnNoAdditionalRecordsData() throws IOException, ParseException {
+	public void shouldReturnNoAdditionalRecordsData() {
 		List<String> list1;
 		List<String> list2;
 		List<String> onlyInList1;
@@ -89,9 +90,13 @@ public class DataReconciliationHelperTest {
 		assertEquals(DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString(), TIMESTAMP);
 	}
 
-	@Test(expected = DateTimeParseException.class)
+	@Test
 	public void testGetInstantForDateTimeIThrowExceptionForWrongDate() {
-		assertEquals(DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString(), TIMESTAMP);
+		assertThrows(DateTimeParseException.class,
+				() -> assertEquals(DataReconciliationHelper
+							.getInstantForDateTime("11.11.2011 11.11:11",
+									DATETIME_PATTERN).toString(),
+							TIMESTAMP));
 	}
 
 	@Test

@@ -13,9 +13,9 @@ import org.springframework.beans.factory.annotation.Value;
 import java.net.URI;
 
 import static java.util.Arrays.asList;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LocationAcceptanceTest extends BaseExtractAcceptanceTests {
 
@@ -90,7 +90,7 @@ public class LocationAcceptanceTest extends BaseExtractAcceptanceTests {
 
     @Override
     protected void deleteTestEntities() {
-        locationRepository.delete(testEntity.getLocationId());
+        locationRepository.deleteById(testEntity.getLocationId());
     }
 
     @Override

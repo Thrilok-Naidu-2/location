@@ -44,7 +44,7 @@ import java.util.List;
         "priceList" ,
         "stockMaintainInd"
         })
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class Location {
 
     @JsonProperty

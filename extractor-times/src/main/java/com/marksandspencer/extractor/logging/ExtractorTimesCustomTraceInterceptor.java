@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
  * This class uses the AspectJ style to create logs of each entry/exit of a method.
  */
 @Component
-public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
+public class ExtractorTimesCustomTraceInterceptor extends CustomizableTraceInterceptor {
 
     /**
      * The default message used for writing method entry messages.
@@ -24,8 +24,8 @@ public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
      */
     @Bean
     public CustomizableTraceInterceptor customizableTraceInterceptor() {
-        final CustomizableTraceInterceptor cti = new CustomTraceInterceptor();
-        cti.setLoggerName("extractor-service-aop");
+        final CustomizableTraceInterceptor cti = new ExtractorTimesCustomTraceInterceptor();
+        cti.setLoggerName("location-service-extractor-times-aop");
         cti.setEnterMessage("Entering method: '" + PLACEHOLDER_METHOD_NAME + " of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "]");
         cti.setExitMessage("Exiting method: '" + PLACEHOLDER_METHOD_NAME + " ' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] took " + PLACEHOLDER_INVOCATION_TIME + "ms.");
         cti.setExceptionMessage("Exception thrown in method: '" + PLACEHOLDER_METHOD_NAME + "' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] gave: " + PLACEHOLDER_EXCEPTION);
@@ -51,9 +51,9 @@ public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
     @Override
     protected void writeToLog(final Log logger, final String message, final Throwable ex) {
         if (ex != null) {
-            super.defaultLogger.debug(message, ex);
+            super.defaultLogger.trace(message, ex);
         } else {
-            super.defaultLogger.debug(message);
+            super.defaultLogger.trace(message);
         }
     }
 }

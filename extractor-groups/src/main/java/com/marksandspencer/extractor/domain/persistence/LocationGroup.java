@@ -18,7 +18,7 @@ import org.springframework.data.mongodb.core.mapping.Field;
 import java.time.Instant;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@Document(collection = "#{applicationConfig.getLocationGroupMastercollectionName()}")
+@Document(collection = "#{@applicationConfig.getLocationGroupMastercollectionName()}")
 public class LocationGroup {
 
     @JsonProperty

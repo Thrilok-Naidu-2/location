@@ -1,90 +1,56 @@
-import java.nio.file.Files
-
-def lookupDockerHost() {
-    System.getenv("DOCKER_HOST") ?: "unix:///var/run/docker.sock"
-}
-
-def lookupESRegistryHost() {
-    System.getenv("DOCKER_REGISTRY_URL") ?: "registry-mainframeservices.platform.mnscorp.net"
-}
-
-def lookupDockerRegistryUser() {
-    System.getenv("DOCKER_REGISTRY_USERNAME") ?: "DOCKER_REGISTRY_USERNAME not set"
-}
-
-def lookupDockerRegistryPassword() {
-    System.getenv("DOCKER_REGISTRY_PASSWORD") ?: "DOCKER_REGISTRY_PASSWORD not set"
-}
-
-def lookupSslKeysDirectory() {
-    if (!(System.getenv("DOCKER_SUPPORT_KEY") ||
-            System.getenv("DOCKER_SUPPORT_CERT") ||
-            System.getenv("DOCKER_SUPPORT_CA"))) {
-        return null
-    }
-
-    def tempDir = Files.createTempDirectory("ssl-keys").toFile()
-    new File(tempDir, "ca.pem").with {
-        write(lookupEnvVar("DOCKER_SUPPORT_CA"))
-    }
-    new File(tempDir, "key.pem").with {
-        write(lookupEnvVar("DOCKER_SUPPORT_KEY"))
-    }
-    new File(tempDir, "cert.pem").with {
-        write(lookupEnvVar("DOCKER_SUPPORT_CERT"))
-    }
-    return tempDir
-}
-
-private String lookupEnvVar(String envVarKey) {
-    def envVar = System.getenv(envVarKey)
-    if (!envVar) {
-        throw new RuntimeException("$envVarKey env var was not set.")
-    }
-    return envVar
-}
-
-// When these plugins are used we have set them as consistent versions
 plugins {
-    id "org.springframework.boot" version "1.5.12.RELEASE"
-    id "com.marksandspencer.acceptance-test" version "1.0.2"
-    id "com.marksandspencer.integration-test" version "1.0.1"
     id "java"
-    id "com.bmuschko.docker-remote-api" version "3.0.5"
-    id "com.bmuschko.docker-java-application" version "3.0.11"
-    id "com.moowork.node" version "1.2.0"
+    id "org.springframework.boot"               version "2.1.1.RELEASE"
+    id "io.spring.dependency-management"        version "1.0.6.RELEASE"
+    id "com.marksandspencer.acceptance-test"    version "1.0.2"
+    id "com.marksandspencer.integration-test"   version "1.0.1"
+    id "com.bmuschko.docker-remote-api"         version "3.6.0"
+    id "com.bmuschko.docker-java-application"   version "3.6.0"
+    id "com.moowork.node"                       version "1.2.0"
 }
+
+def springBootVersion = '2.1.1.RELEASE'
+def prometheusVersion = '0.5.0'
+def restAssuredVersion = '3.1.1'
+
+apply from: 'gradleHelper/utils.gradle'
+
+sourceCompatibility = 1.8
 
 subprojects {
-
     repositories {
-      mavenCentral()
-      flatDir {
-          dirs "$rootDir/gradle/dependencies"
-      }
-	  maven {
-		credentials {
-			username nexusUsername
-			password nexusPassword
-		}
-		url "${nexusUrl}/repository/maven-releases/"
-	  }
+        flatDir {
+            dirs "$rootDir/gradle/dependencies"
+        }
+        maven {
+            credentials {
+                username nexusUsername
+                password nexusPassword
+            }
+            url "${nexusUrl}/repository/maven-public/"
+        }
     }
+    bootJar {
+        mainClassName = 'dummy.main.class.name'
+    }
+
 }
-def springBootVersion = '1.5.12.RELEASE'
+
 // These are all java code applications
 configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups","stackTest","extractor-data-integrity"]}){
-    // all java
     apply plugin: "application"
     apply plugin: "java"
     apply plugin: 'checkstyle'
-    apply plugin: "org.springframework.boot"
     apply plugin: "io.spring.dependency-management"
+    apply plugin: "org.springframework.boot"
 
-    // all java apps
-    sourceCompatibility = 1.8
+    dependencies {
+        compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
+    }
 
-    // all java apps
+
     checkstyle {
         configFile = rootProject.file('config/checkstyle/checkstyle.xml')
         // Change this boolean to see or not see violations in the console
@@ -110,56 +76,56 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
     }
 
     springBoot {
-        mainClass = mainClassName
+        //mainClass = mainClassName
     }
 
     bootRun {
         // This line loads all command line arguments into gradle
         systemProperties = System.properties
     }
-
-    dependencies {
-        compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
-        compile "log4j:log4j:1.2.17"
-
-        testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-    }
 }
 
 // These are all exposed java modules now
 configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups","extractor-data-integrity"]}){
-    // not stack
     apply plugin: "com.bmuschko.docker-remote-api"
     apply plugin: "com.bmuschko.docker-java-application"
-    // these are across all the java apps since concourse will call the tests even if there are none in the project
     apply plugin: "com.marksandspencer.integration-test"
     apply plugin: "com.marksandspencer.acceptance-test"
 
     // not stack
     dependencies {
-        compile "io.prometheus:simpleclient:0.0.23"
-        compile "io.prometheus:simpleclient_hotspot:0.0.23"
-        compile "io.prometheus:simpleclient_servlet:0.0.23"
-        compile "io.prometheus:simpleclient_pushgateway:0.0.23"
-        compile "io.prometheus:simpleclient_spring_boot:0.0.23"
-        compile "org.codehaus.janino:janino:3.0.7"
+        compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
+        compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
+        compile "io.micrometer:micrometer-core:1.0.6"
 
+        compile "io.prometheus:simpleclient:$prometheusVersion"
+        compile "io.prometheus:simpleclient_hotspot:$prometheusVersion"
+        compile "io.prometheus:simpleclient_servlet:$prometheusVersion"
+        compile "io.prometheus:simpleclient_pushgateway:$prometheusVersion"
+        compile "io.prometheus:simpleclient_spring_boot:$prometheusVersion"
+
+        compile "org.codehaus.janino:janino:3.0.8"
+        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
-        compile "net.logstash.logback:logstash-logback-encoder:4.8"
-        compile "ch.qos.logback:logback-access:1.2.1"
-        compile "org.javers:javers-core:3.1.0"
-        compile "com.thoughtworks.xstream:xstream:1.4.9"
-        compile "commons-collections:commons-collections:3.2"
 
-        testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
-        testCompile "io.rest-assured:json-schema-validator:3.0.2"
-        testCompile "junit:junit:4.12"
+        compile "commons-lang:commons-lang:2.6"
+        compile "commons-collections:commons-collections:3.2"
+        compile "org.apache.commons:commons-lang3:3.7"
+
+        compile "ch.qos.logback:logback-core:1.1.11"
+        compile "ch.qos.logback:logback-access:1.2.3"
+        compile "net.logstash.logback:logstash-logback-encoder:4.8"
+
+        testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+        testCompile "io.rest-assured:spring-mock-mvc:${restAssuredVersion}"
+        testCompile "io.rest-assured:json-schema-validator:${restAssuredVersion}"
+        testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
+        testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
+        testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
+        testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
+        testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
     }
 
-    // not stack
     group = "services"
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     def registry = lookupESRegistryHost();
@@ -182,20 +148,23 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
         }
     }
 
-    // not stack
     test {
         systemProperties = System.properties
     }
 
+    // not all java apps
     acceptanceTest {
         systemProperties = System.properties
     }
 
+    // not all java apps
     integrationTest {
         systemProperties = System.properties
     }
 }
-configure(subprojects.findAll {it.name in ["webservice","webservice-meta","dataextract"]}) {
+
+
+configure(subprojects.findAll { it.name in ["webservice", "dataextract", "webservice-meta"] }) {
     apply plugin: "com.moowork.node"
 
     dependencies {
@@ -252,4 +221,5 @@ configure(subprojects.findAll {it.name in ["webservice","webservice-meta","datae
     acceptanceTest.dependsOn derefSchema
     acceptanceTest.finalizedBy(cleanDerefFiles)
     jar.dependsOn derefSchema
+
 }

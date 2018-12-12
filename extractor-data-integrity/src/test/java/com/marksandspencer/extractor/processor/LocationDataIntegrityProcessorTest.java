@@ -7,15 +7,15 @@ import com.marksandspencer.extractor.factory.LocationFactory;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.helper.location.DataReconciliationHelper;
-import org.junit.BeforeClass;
-import org.junit.Test;
-
-import static org.junit.Assert.assertEquals;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 public class LocationDataIntegrityProcessorTest {
 
@@ -33,7 +33,7 @@ public class LocationDataIntegrityProcessorTest {
 
     public static I0882Message.MdInterface mdInterface ;
 
-    @BeforeClass
+    @BeforeAll
     public static void getMessage() {
         location = I0882MessageCreator.createBareMinimumI0882MessageForI0005();
         mdInterface = I0882MessageCreator.getMdInterfaceLocation(location, 0);

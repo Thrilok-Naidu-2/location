@@ -16,9 +16,9 @@ import java.util.List;
 
 import static com.marksandspencer.utils.files.FileUtils.readFile;
 import static java.util.Arrays.asList;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.skyscreamer.jsonassert.JSONAssert.assertEquals;
 
 public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
@@ -91,12 +91,12 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
     @Override
     protected void createTestEntities() {
         testEntities = LocationTimesTestDataFactory.createDefaultTestLocationTimes();
-        repository.save(testEntities);
+        repository.saveAll(testEntities);
     }
 
     @Override
     protected void deleteTestEntities() {
-        repository.delete(testEntities);
+        repository.deleteAll(testEntities);
     }
 
     @Override

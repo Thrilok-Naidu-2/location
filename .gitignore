@@ -28,6 +28,7 @@ build
 /dataextract/locations.csv
 /dataextract/out/*
 /extractor/out/*
+/extractor-groups/out/*
 /extractor-times/out/*
 /stackTest/out/*
 /webservice/out/*

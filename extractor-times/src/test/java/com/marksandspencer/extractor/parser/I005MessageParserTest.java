@@ -11,21 +11,20 @@ import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
 import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleException;
 import com.marksandspencer.extractor.exception.MessageValidationException;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_base;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_createdAt;
-import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_messageId;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_exception;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_friday;
-import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.lastUpdatedSource;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_message;
+import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_messageId;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_monday;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_saturday;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_site;
@@ -39,6 +38,7 @@ import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.base;
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.exception;
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.friday;
+import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.lastUpdatedSource;
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.locationTimes;
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.monday;
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.saturday;
@@ -50,13 +50,15 @@ import static com.marksandspencer.extractor.domain.persistence.LocationTimesFact
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.validTo;
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.wednesday;
 import static java.util.Arrays.asList;
-import static org.junit.Assert.assertEquals;
-import static org.mockito.Matchers.any;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 @SuppressWarnings({"MultipleStringLiterals"})
 public class I005MessageParserTest {
 
@@ -104,7 +106,7 @@ public class I005MessageParserTest {
 
 	private I005MessageParser i005MessageParser;
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		i005MessageParser = new I005MessageParser(i005MessageValidator, new CommonUtils());
 	}
@@ -231,7 +233,7 @@ public class I005MessageParserTest {
 		);
 	}
 
-	@Test(expected = MessageValidationException.class)
+	@Test
 	public void messageValidationException() {
 
 		givenDefaultSiteWith(
@@ -239,7 +241,8 @@ public class I005MessageParserTest {
 				siteException1()
 		);
 
-		whenMessageValidationErrorOccursDuringParsing();
+		assertThrows(MessageValidationException.class,
+				() -> whenMessageValidationErrorOccursDuringParsing());
 	}
 
 	@Test
@@ -956,8 +959,8 @@ public class I005MessageParserTest {
 
 	private void whenParsingButSite1IsInvalid() {
 		doNothing().when(i005MessageValidator).validateMessage(message);
-		when(i005MessageValidator.isValidSite(message.getPayload().getSite().get(0))).thenReturn(false);
-		when(i005MessageValidator.isValidSite(message.getPayload().getSite().get(1))).thenReturn(true);
+		doReturn(false).when(i005MessageValidator).isValidSite(message.getPayload().getSite().get(0));
+		doReturn(true).when(i005MessageValidator).isValidSite(message.getPayload().getSite().get(1));
 
 		result =  i005MessageParser.parse(message);
 	}
