@@ -1,7 +1,5 @@
 package com.marksandspencer.extractor.handler;
 
-import static com.marksandspencer.extractor.parser.I0006MessageParser.CREATED_TIMESTAMP;
-
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
 import com.marksandspencer.extractor.domain.persistence.LocationGroup;
@@ -27,6 +25,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
+import static com.marksandspencer.extractor.parser.I0006MessageParser.CREATED_TIMESTAMP;
 
 @Component
 public class LocationGroupMessageHandler {
@@ -69,7 +69,9 @@ public class LocationGroupMessageHandler {
             if (!hasReplacedSapSiteCodeWithGln(glnLocationGroupMessage)) {
                 continue;
             }
-            GlnLocationGroups existingGlnLocationGroups = glnLocationGroupsRepository.findOne(glnLocationGroupMessage.getGln());
+            GlnLocationGroups existingGlnLocationGroups = glnLocationGroupsRepository
+                    .findById(glnLocationGroupMessage.getGln())
+                    .orElse(null);
             if (existingGlnLocationGroups == null) {
                 persistNewGlnLoationGroups(glnLocationGroupMessage, messageMetaData, groupIdGroupNameMap);
             } else {
@@ -123,7 +125,7 @@ public class LocationGroupMessageHandler {
             }
         }
         if (CollectionUtils.isEmpty(existingGlnLocationGroupsMessage.getLocationGroupMessageList())) {
-            this.glnLocationGroupsRepository.delete(glnLocationGroupMessageToProcess.getGln());
+            this.glnLocationGroupsRepository.deleteById(glnLocationGroupMessageToProcess.getGln());
         } else {
             GlnLocationGroups glnLocationGroups = hierarchizeGlnLocationGroupMesage(existingGlnLocationGroupsMessage);
             updateGlnLocationGroupsMetaData(glnLocationGroups, messageMetaData);
@@ -143,7 +145,9 @@ public class LocationGroupMessageHandler {
     private String getLocationGroupNameForLocationId(Map<String, String> groupIdGroupNameMap, String groupId) {
         String locationGroupName = groupIdGroupNameMap.get(groupId);
         if (locationGroupName == null) {
-            LocationGroup locationGroup = this.locationGroupRepository.findOne(groupId);
+            LocationGroup locationGroup = this.locationGroupRepository
+                    .findById(groupId)
+                    .orElse(null);
             if (locationGroup == null) {
                 locationGroupName = "Not Available";
             } else {
@@ -259,7 +263,9 @@ public class LocationGroupMessageHandler {
     }
 
     private boolean isOutOfSequenceLocationGroupMessage(String newLocationGroupId, Instant lastUpdatedSourceOfNewLocationGroup) {
-        LocationGroup existingLocationGroup = locationGroupRepository.findOne(newLocationGroupId);
+        LocationGroup existingLocationGroup = locationGroupRepository
+                .findById(newLocationGroupId)
+                .orElse(null);
         boolean isOutofSequence;
         if (existingLocationGroup == null) {
             isOutofSequence = false;

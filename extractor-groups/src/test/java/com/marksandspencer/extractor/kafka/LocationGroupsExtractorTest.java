@@ -6,15 +6,16 @@ import com.marksandspencer.extractor.handler.LocationGroupMessageHandler;
 import com.marksandspencer.extractor.parser.I0006MessageUpdateParser;
 import com.marksandspencer.helper.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class LocationGroupsExtractorTest {
 
     @Mock
@@ -39,14 +40,15 @@ public class LocationGroupsExtractorTest {
         String message = FileUtils.readFile("messages/i0006-e1klahm-for-content-with-required-fields.xml");
         ConsumerRecord<String, String> consumerRecord = new ConsumerRecord<String, String>("I0006", 1, 12345, null, message);
         locationGroupsExtractor.listen(consumerRecord, this::acknowledgeMessage);
-        Assert.assertEquals(true, isExecutedSuccessfully);
+        assertEquals(true, isExecutedSuccessfully);
     }
 
-    @Test(expected = NullPointerException.class)
+    @Test
     public void shouldThrowNullpointerExceptionUponListen() {
         String message = null;
         ConsumerRecord<String, String> consumerRecord = new ConsumerRecord<String, String>("I0006", 1, 12345, null, message);
-        locationGroupsExtractor.listen(consumerRecord, this::acknowledgeMessage);
+        assertThrows(NullPointerException.class,
+                () -> locationGroupsExtractor.listen(consumerRecord, this::acknowledgeMessage));
     }
 
     private void acknowledgeMessage() {

@@ -4,24 +4,22 @@ import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.wrappers.DeleteParseResultsWrapper;
 import com.marksandspencer.extractor.factory.LocationGroupFactory;
 import com.marksandspencer.extractor.parser.I0006MessageDeletionParser;
-import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.extractor.repository.GlnLocationGroupsRepository;
+import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
-import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import com.mongodb.MongoSocketWriteException;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.List;
-
-import static org.mockito.Matchers.anyObject;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class LocationGroupDeletionHandlerTest {
 
     @Mock
@@ -42,37 +40,30 @@ public class LocationGroupDeletionHandlerTest {
     @Test
     public void shouldProcessParseResultswithLocationGroupIdsAndLocationIdsLists() {
         DeleteParseResultsWrapper wrapper = LocationGroupFactory.getDeleteParseResultsWrapperWithLocationGroupAndLocationIdsToDelte();
-        when(i0006MessageDeletionParser.parse(anyObject())).thenReturn(wrapper);
-        List<GlnToSapSiteCodeCache> cacheList = LocationGroupFactory.getGlnToSapSiteCodeCacheEntry();
-        when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(cacheList);
+        when(i0006MessageDeletionParser.parse(any(I0006Message.class))).thenReturn(wrapper);
         locationGroupDeletionHandler.processMessage(new I0006Message());
     }
 
     @Test
     public void shouldIgnoreParseResultsWithSapsiteCodeLengthLessthanFour() {
         DeleteParseResultsWrapper wrapper = LocationGroupFactory.getDeleteParseResultsWrapperWithInvalidLocationId();
-        when(i0006MessageDeletionParser.parse(anyObject())).thenReturn(wrapper);
+        when(i0006MessageDeletionParser.parse(any(I0006Message.class))).thenReturn(wrapper);
         locationGroupDeletionHandler.processMessage(new I0006Message());
-
     }
 
     @Test
     public void shouldThrowExcpetionOnExceptioninLocationGroupMasterDeletionFailure() {
         DeleteParseResultsWrapper wrapper = LocationGroupFactory.getDeleteParseResultsWrapperWithLocationGroupAndLocationIdsToDelte();
-        when(i0006MessageDeletionParser.parse(anyObject())).thenReturn(wrapper);
-        List<GlnToSapSiteCodeCache> cacheList = LocationGroupFactory.getGlnToSapSiteCodeCacheEntry();
-        when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(cacheList);
-        doThrow(Exception.class).when(locationGroupRepository).delete(anyString());
+        when(i0006MessageDeletionParser.parse(any(I0006Message.class))).thenReturn(wrapper);
+        doThrow(MongoSocketWriteException.class).when(locationGroupRepository).deleteById(anyString());
         locationGroupDeletionHandler.processMessage(new I0006Message());
     }
 
     @Test
     public void shouldThrowExcpetionOnExceptioninLocationsGroupsDeletionFailure() {
         DeleteParseResultsWrapper wrapper = LocationGroupFactory.getDeleteParseResultsWrapperWithLocationGroupAndLocationIdsToDelte();
-        when(i0006MessageDeletionParser.parse(anyObject())).thenReturn(wrapper);
-        List<GlnToSapSiteCodeCache> cacheList = LocationGroupFactory.getGlnToSapSiteCodeCacheEntry();
-        when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(cacheList);
-        doThrow(Exception.class).when(locationGroupRepository).delete(anyString());
+        when(i0006MessageDeletionParser.parse(any(I0006Message.class))).thenReturn(wrapper);
+        doThrow(MongoSocketWriteException.class).when(locationGroupRepository).deleteById(anyString());
         locationGroupDeletionHandler.processMessage(new I0006Message());
     }
 }

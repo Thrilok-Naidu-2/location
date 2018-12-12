@@ -78,7 +78,9 @@ public class LocationGroupCreateUpdateHandler {
             GlnLocationGroups.ParentGroup parentGroup = itParentGroup.next();
             for (Iterator<GlnLocationGroups.ParentGroup.Group> itGroups = parentGroup.getGroups().iterator(); itGroups.hasNext();) {
                 GlnLocationGroups.ParentGroup.Group group = itGroups.next();
-                LocationGroup masterGroup = this.locationGroupRepository.findOne(group.getGroupId());
+                LocationGroup masterGroup = this.locationGroupRepository
+                        .findById(group.getGroupId())
+                        .orElse(null);
                 if (masterGroup == null) {
                     group.setName("Not available");
                 } else if (masterGroup.getParentGroupId() == parentGroup.getParentGroupId()) {
@@ -146,7 +148,9 @@ public class LocationGroupCreateUpdateHandler {
         for (LocationGroup locationGroup : locationGroupMasterMainList) {
             MDC.put(MDC_KEY_LOCATION_GROUP_ID, locationGroup.getLocationGroupId());
             logger.info("Processing the Location group Info.");
-            LocationGroup existingLocationGroup = locationGroupRepository.findOne(locationGroup.getLocationGroupId());
+            LocationGroup existingLocationGroup = locationGroupRepository
+                    .findById(locationGroup.getLocationGroupId())
+                    .orElse(null);
             if (existingLocationGroup == null) {
                 logger.info("Location group does not exist yet with id " + locationGroup.getLocationGroupId());
                 locationGroupRepository.save(locationGroup);
