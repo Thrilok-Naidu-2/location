@@ -10,3 +10,4 @@
 * Trigger for nexus
 * trigger for new console version
 * Bug fix in schema
+* Bug fix in schema
