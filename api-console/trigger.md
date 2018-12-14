@@ -9,3 +9,4 @@
 * Triggering a new build
 * Trigger for nexus
 * trigger for new console version
+* Bug fix in schema
