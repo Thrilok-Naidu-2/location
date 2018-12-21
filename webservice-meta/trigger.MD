@@ -1,5 +1,10 @@
-### File to enable manual trigger
-* Trigger pipeline build
-* Trigger test pipeline build 
-* trigger pipeline build
+## File to enable manual trigger
+
+### December 2018
+- trigger for gradle change
+
+### Pre Dec 2018
+- Trigger pipeline build
+- Trigger test pipeline build 
+- trigger pipeline build
 - trigger build for blackbox removal

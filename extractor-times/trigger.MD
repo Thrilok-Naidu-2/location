@@ -1,5 +1,9 @@
-### File to facilitate manual trigger of extractor-times deployment
+## File to enable manual trigger
 
+### December 2018
+- trigger for gradle change
+
+### Pre Dec 2018
 * initial trigger
 * get new K8s config
 * trigger new build
