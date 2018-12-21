@@ -7,6 +7,8 @@ ext {
     lookupDockerRegistryPassword = this.&lookupDockerRegistryPassword
     lookupSslKeysDirectory = this.&lookupSslKeysDirectory
     getApplicationCredentials = this.&getApplicationCredentials
+    nexusUsername = "enterprise-services-botman"
+    nexusUrl = "https://nexus-mainframeservices.platform.mnscorp.net"
 }
 
 def lookupDockerHost() {

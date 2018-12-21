@@ -44,6 +44,8 @@ stackTest/build
 /extractor-times/src/main/resources/application-credentials.yml
 /extractor-groups/src/main/resources/application-credentials.yml
 /extractor-data-integrity/src/main/resources/application-credentials.yml
+gradle.properties
+
 
 /webservice/node_modules
 /webservice/deref.js

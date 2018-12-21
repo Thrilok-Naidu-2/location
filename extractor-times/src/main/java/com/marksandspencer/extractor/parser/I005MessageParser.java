@@ -50,7 +50,7 @@ public class I005MessageParser {
 	}
 
 	public List<LocationTimes> parse(I005Message i005Message) {
-		notNull(i005Message);
+		notNull(i005Message, "Message cannot be null.");
 
 		i005MessageValidator.validateMessage(i005Message);
 
