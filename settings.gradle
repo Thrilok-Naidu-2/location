@@ -1,4 +1,8 @@
+
 pluginManagement {
+
+    apply from: 'gradleHelper/utils.gradle'
+
     repositories {
         maven {
             credentials {
@@ -9,6 +13,7 @@ pluginManagement {
         }
     }
 }
+
 include 'extractor'
 include 'extractor-times'
 include 'extractor-groups'
