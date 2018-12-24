@@ -11,11 +11,11 @@
     "locationDescription": {
       "type": "string"
     },
-    "legacyShortDesc" : {
+    "legacyShortDesc": {
       "type": "string"
     },
-    "sapSiteCode" : {
-      "type":"string"
+    "sapSiteCode": {
+      "type": "string"
     }
   },
   "required": [

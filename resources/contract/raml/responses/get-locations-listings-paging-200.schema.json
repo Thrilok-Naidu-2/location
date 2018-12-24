@@ -24,7 +24,10 @@
               "type": "boolean"
             },
             "sort": {
-              "type": ["object", "null"]
+              "type": [
+                "object",
+                "null"
+              ]
             },
             "first": {
               "type": "boolean"

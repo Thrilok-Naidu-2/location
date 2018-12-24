@@ -1,37 +1,37 @@
 {
-  "locations":[
+  "locations": [
     {
-      "id":"5012068007704",
-      "groups":[
+      "id": "5012068007704",
+      "groups": [
         {
-          "groupId":"ZNYORK",
-          "parentGroupId":"ZFDPE"
+          "groupId": "ZNYORK",
+          "parentGroupId": "ZFDPE"
         },
         {
-          "groupId":"ZWOM1",
-          "parentGroupId":"ZFDPE"
+          "groupId": "ZWOM1",
+          "parentGroupId": "ZFDPE"
         }
       ]
     }
   ],
-  "groupRelationships":[
+  "groupRelationships": [
     {
-      "parentGroup":"ZFDPE",
-      "name":"PromotionEnds",
-      "groups":[
+      "parentGroup": "ZFDPE",
+      "name": "PromotionEnds",
+      "groups": [
         {
-          "id":"ZAMB1",
-          "name":"AMBIENT END 1"
+          "id": "ZAMB1",
+          "name": "AMBIENT END 1"
         }
       ]
     },
     {
-      "parentGroup":"ZGMARE",
-      "name":"Area",
-      "groups":[
+      "parentGroup": "ZGMARE",
+      "name": "Area",
+      "groups": [
         {
-          "id":"ZARE0067",
-          "name":"MERSEYSIDE, CHESHIRE & NORTH"
+          "id": "ZARE0067",
+          "name": "MERSEYSIDE, CHESHIRE & NORTH"
         }
       ]
     }

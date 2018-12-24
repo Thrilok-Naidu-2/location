@@ -1,113 +1,113 @@
 {
-	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Location Groups",
-	"type": "object",
-	"properties": {
-		"locations": {
-			"description": "List of locations attached to the store group. From SAP each location / group link is published individually. Use MSGFN to verify in delete, insert or change: 0003 is delete, 0004 and 0005 is change, 0009 is new record",
-			"type": "array",
-			"items": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"description": "GLN of the asscociated locations. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZF9 to minimum sales price",
-						"type": "string",
-						"minLength": 13,
-						"maxLength": 13
-					},
-					"groups": {
-						"type": "array",
-						"items": {
-							"type": "object",
-							"properties": {
-								"groupId": {
-									"description": "Defines the group node ID. Mapped from I0006/E1OCLFM/E1KSSKM/CLASS",
-									"type": "string",
-									"maxLength": 18
-								},
-								"parentGroupId": {
-									"description": "Defines the group node ID. Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR",
-									"type": "string",
-									"maxLength": 18
-								}
-							},
-							"required": [
-								"groupId",
-								"parentGroupId"
-							]
-						}
-					}
-				},
-				"required": [
-					"id"
-				]
-			}
-		},
-		"groupRelationships": {
-			"description": "map only defined groups. MSGFN to verify in delete, insert or change: 003 is delete, 004 and 005 is change, 009 is new record",
-			"type": "array",
-			"minItems": 1,
-			"items": {
-				"type": "object",
-				"properties": {
-					"parentGroup": {
-						"description": "I0006/E1KLAHM/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZF9 to minimum sales price",
-						"type": "string",
-						"enum": [
-							"ZFIDIV",
-							"ZGMDIV",
-							"ZGMARE",
-							"ZGMSOC",
-							"ZFDPE",
-							"ZGMCCL",
-							"ZFDCS",
-							"ZMSP",
-							"ZF9"
-						]
-					},
-					"name": {
-						"description": "name of above group, by converting the ID into the enumerated list",
-						"type": "string",
-						"enum": [
-							"FinanceDivision",
-							"Division",
-							"Area",
-							"StoreClass",
-							"ShapeOfChain",
-							"PromotionEnds",
-							"FoodsShapeOfChain",
-							"NotDefined",
-							"MinimumSalesPrice"
-						]
-					},
-					"groups": {
-						"description": "List of locations attached to the store group. From SAP each location / group link is published individually",
-						"type": "array",
-						"items": {
-							"type": "object",
-							"properties": {
-								"id": {
-									"description": "Group ID related to the parent group. I0006/E1KLAHM/CLASS",
-									"type": "string",
-									"maxLength": 18
-								},
-								"name": {
-									"description": "I0006/E1KLAHM/E1SWORM/KSCHL ,Where I0006/E1KLAHM/E1SWORM/SPRAS_ISO = \"EN\" and I0006/E1KLAHM/E1SWORM/KLPOS> = \"01\"",
-									"type": "string"
-								}
-							},
-							"required": [
-								"id",
-								"name"
-							]
-						}
-					}
-				},
-				"required": [
-					"parentGroup",
-					"name"
-				]
-			}
-		}
-	}
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "description": "Location Groups",
+  "type": "object",
+  "properties": {
+    "locations": {
+      "description": "List of locations attached to the store group. From SAP each location / group link is published individually. Use MSGFN to verify in delete, insert or change: 0003 is delete, 0004 and 0005 is change, 0009 is new record",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "GLN of the asscociated locations. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZF9 to minimum sales price",
+            "type": "string",
+            "minLength": 13,
+            "maxLength": 13
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "groupId": {
+                  "description": "Defines the group node ID. Mapped from I0006/E1OCLFM/E1KSSKM/CLASS",
+                  "type": "string",
+                  "maxLength": 18
+                },
+                "parentGroupId": {
+                  "description": "Defines the group node ID. Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR",
+                  "type": "string",
+                  "maxLength": 18
+                }
+              },
+              "required": [
+                "groupId",
+                "parentGroupId"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "groupRelationships": {
+      "description": "map only defined groups. MSGFN to verify in delete, insert or change: 003 is delete, 004 and 005 is change, 009 is new record",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "parentGroup": {
+            "description": "I0006/E1KLAHM/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZF9 to minimum sales price",
+            "type": "string",
+            "enum": [
+              "ZFIDIV",
+              "ZGMDIV",
+              "ZGMARE",
+              "ZGMSOC",
+              "ZFDPE",
+              "ZGMCCL",
+              "ZFDCS",
+              "ZMSP",
+              "ZF9"
+            ]
+          },
+          "name": {
+            "description": "name of above group, by converting the ID into the enumerated list",
+            "type": "string",
+            "enum": [
+              "FinanceDivision",
+              "Division",
+              "Area",
+              "StoreClass",
+              "ShapeOfChain",
+              "PromotionEnds",
+              "FoodsShapeOfChain",
+              "NotDefined",
+              "MinimumSalesPrice"
+            ]
+          },
+          "groups": {
+            "description": "List of locations attached to the store group. From SAP each location / group link is published individually",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "description": "Group ID related to the parent group. I0006/E1KLAHM/CLASS",
+                  "type": "string",
+                  "maxLength": 18
+                },
+                "name": {
+                  "description": "I0006/E1KLAHM/E1SWORM/KSCHL ,Where I0006/E1KLAHM/E1SWORM/SPRAS_ISO = \"EN\" and I0006/E1KLAHM/E1SWORM/KLPOS> = \"01\"",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "parentGroup",
+          "name"
+        ]
+      }
+    }
+  }
 }
