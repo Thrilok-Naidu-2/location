@@ -44,19 +44,19 @@
     "cH": false
   },
   "cHType": "ConStore",
-  "salesOrganisation" : "1000",
-  "distributionChannel" : "01",
-  "priceList" : "05",
+  "salesOrganisation": "1000",
+  "distributionChannel": "01",
+  "priceList": "05",
   "operatorID": "N0100007",
   "foodType": "tradingStore",
-  "stockMaintainInd" : [
+  "stockMaintainInd": [
     {
-      "nodeId" : "F5-F01",
-      "indicator" : true
+      "nodeId": "F5-F01",
+      "indicator": true
     },
     {
-      "nodeId" : "F5-F02",
-      "indicator" : true
+      "nodeId": "F5-F02",
+      "indicator": true
     }
   ]
 }

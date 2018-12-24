@@ -4,8 +4,8 @@
   "properties": {
     "locationTimes": {
       "type": "object",
-      "items": {
-        "$ref": "location-times.schema.json"
+      "properties": {
+        "$ref": "location-times.schema.json#/properties"
       }
     }
   }

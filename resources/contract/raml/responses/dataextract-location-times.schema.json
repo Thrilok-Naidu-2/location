@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
   "type": "array",
-      "items": {
-        "$ref": "../responses/location-times.schema.json#/properties/locationTime"
-      }
+  "items": {
+    "$ref": "../responses/location-times.schema.json#/properties/locationTime"
+  }
 }

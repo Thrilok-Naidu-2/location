@@ -46,19 +46,19 @@
         "cH": true
       },
       "cHType": "ConStore",
-      "salesOrganisation" : "1000",
-      "distributionChannel" : "01",
+      "salesOrganisation": "1000",
+      "distributionChannel": "01",
       "operatorID": "N0100007",
-      "priceList" : "05",
+      "priceList": "05",
       "foodType": "tradingStore",
-      "stockMaintainInd" : [
+      "stockMaintainInd": [
         {
-          "nodeId" : "F5-F01",
-          "indicator" : true
+          "nodeId": "F5-F01",
+          "indicator": true
         },
         {
-          "nodeId" : "F5-F02",
-          "indicator" : true
+          "nodeId": "F5-F02",
+          "indicator": true
         }
       ]
     },
@@ -108,19 +108,19 @@
         "cH": true
       },
       "cHType": "ConStore",
-      "salesOrganisation" : "1000",
-      "distributionChannel" : "01",
+      "salesOrganisation": "1000",
+      "distributionChannel": "01",
       "operatorID": "N0100007",
-      "priceList" : "05",
+      "priceList": "05",
       "foodType": "tradingStore",
-      "stockMaintainInd" : [
+      "stockMaintainInd": [
         {
-          "nodeId" : "F5-F01",
-          "indicator" : true
+          "nodeId": "F5-F01",
+          "indicator": true
         },
         {
-          "nodeId" : "F5-F02",
-          "indicator" : true
+          "nodeId": "F5-F02",
+          "indicator": true
         }
       ]
     }
