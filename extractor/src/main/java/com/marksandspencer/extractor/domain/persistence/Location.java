@@ -17,7 +17,7 @@ public class Location {
     @Id
     private String locationId;
 
-    @Indexed(name = "sapSiteCode_index")
+    @Indexed(name = "sapSiteCode_index", background = true)
     private String sapSiteCode;
 
     private LocalDate locationOpeningDate;
