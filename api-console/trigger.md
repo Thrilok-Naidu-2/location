@@ -15,3 +15,4 @@
 - trigger for new console version
 - Bug fix in schema
 - Bug fix in schema
+- to stage
