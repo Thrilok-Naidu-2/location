@@ -3,19 +3,32 @@
   "type": "object",
   "properties": {
     "locationId": {
-      "type": "string"
+      "description": "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)",
+      "type": "string",
+      "minLength": 13,
+      "maxLength": 13
     },
     "locationName": {
-      "type": "string"
+      "description": "Recognised name of Location. Mapping I005/Site/Contacts/SupplierName",
+      "type": "string",
+      "maxLength": 35
     },
     "locationDescription": {
-      "type": "string"
+      "description": "Optional description. Mapping I005/Site/Contacts/SupplierAliasName",
+      "type": "string",
+      "maxLength": 500
     },
     "legacyShortDesc": {
-      "type": "string"
+      "description": "Three char legacy depot location code - ONLY to be used by legacy. Mapping I005/Site/Customer/LastName where I005/Site/Customer/DeptNo = ZSIT and I005/Site/Customer/Role = Z2 and I005/Site/sitecategory = A.",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
     },
     "sapSiteCode": {
-      "type": "string"
+      "description": "legacy site ID from SAP for applications not able to build GLN. Mapping of I005/Site/Site",
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 4
     }
   },
   "required": [
