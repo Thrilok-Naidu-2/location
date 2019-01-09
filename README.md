@@ -21,6 +21,10 @@
 # location-service
 Service to hold the locations.
 
+## Location Service Level 2 Diagram
+
+![alt Location Service C4 Diagram](https://github.com/DigitalInnovation/services-bakery/blob/master/images/location-service-containers.plantuml.png)
+
 ## Setup
 This service uses Java, Gradle, and MongoDB.
 #### Git hooks
