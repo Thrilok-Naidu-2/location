@@ -12,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
 import java.time.Instant;
+import java.util.Optional;
 
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.locationTimes;
 import static com.marksandspencer.extractor.domain.persistence.LocationTimesFactory.tradingHours;
@@ -73,7 +74,7 @@ public class LocationTimesUpdateHandlerTest {
 
 		locationTimesUpdateHandler.processLocationTimes(null);
 
-		verify(locationTimesRepository, never()).findOne(anyString());
+		verify(locationTimesRepository, never()).findById(anyString());
 		verify(locationTimesRepository, never()).save(any(LocationTimes.class));
 	}
 
@@ -82,7 +83,7 @@ public class LocationTimesUpdateHandlerTest {
 
 		locationTimesUpdateHandler.processLocationTimes(emptyList());
 
-		verify(locationTimesRepository, never()).findOne(anyString());
+		verify(locationTimesRepository, never()).findById(anyString());
 		verify(locationTimesRepository, never()).save(any(LocationTimes.class));
 	}
 
@@ -91,11 +92,11 @@ public class LocationTimesUpdateHandlerTest {
 
 		LocationTimes locationTimes = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_NEW, MESSAGE_ID, base1, tradingHOursException1));
 
-		when(locationTimesRepository.findOne(LOCATION_ID_1)).thenReturn(null);
+		when(locationTimesRepository.findById(LOCATION_ID_1)).thenReturn(Optional.empty());
 
 		locationTimesUpdateHandler.processLocationTimes(asList(locationTimes));
 
-		verify(locationTimesRepository, times(1)).findOne(anyString());
+		verify(locationTimesRepository, times(1)).findById(anyString());
 		verify(locationTimesRepository, times(1)).save(locationTimes);
 	}
 
@@ -105,12 +106,12 @@ public class LocationTimesUpdateHandlerTest {
 		LocationTimes locationTimes1 = locationTimes(LOCATION_ID_1, tradingHours(LAST_UPDATED_SOURCE_NEW, MESSAGE_ID, base1, tradingHOursException1));
 		LocationTimes locationTimes2 = locationTimes(LOCATION_ID_2, tradingHours(LAST_UPDATED_SOURCE_NEW, MESSAGE_ID, base2, tradingHOursException2));
 
-		when(locationTimesRepository.findOne(LOCATION_ID_1)).thenReturn(null);
-		when(locationTimesRepository.findOne(LOCATION_ID_2)).thenReturn(null);
+		when(locationTimesRepository.findById(LOCATION_ID_1)).thenReturn(Optional.empty());
+		when(locationTimesRepository.findById(LOCATION_ID_2)).thenReturn(Optional.empty());
 
 		locationTimesUpdateHandler.processLocationTimes(asList(locationTimes1, locationTimes2));
 
-		verify(locationTimesRepository, times(2)).findOne(anyString());
+		verify(locationTimesRepository, times(2)).findById(anyString());
 		verify(locationTimesRepository, times(1)).save(locationTimes1);
 		verify(locationTimesRepository, times(1)).save(locationTimes2);
 	}
@@ -184,11 +185,11 @@ public class LocationTimesUpdateHandlerTest {
 	}
 
 	private void processOneLocationTimesWhenHasExistingOne(LocationTimes locationTimes, LocationTimes existingLocationTimes, String locationId) {
-		when(locationTimesRepository.findOne(locationId)).thenReturn(existingLocationTimes);
+		when(locationTimesRepository.findById(locationId)).thenReturn(Optional.of(existingLocationTimes));
 
 		locationTimesUpdateHandler.processLocationTimes(asList(locationTimes));
 
-		verify(locationTimesRepository, times(1)).findOne(anyString());
+		verify(locationTimesRepository, times(1)).findById(anyString());
 	}
 
 	private void assertExistingLocationTimesUpdatedWithNewTradingHours(LocationTimes locationTimes, LocationTimes existingLocationTimes) {

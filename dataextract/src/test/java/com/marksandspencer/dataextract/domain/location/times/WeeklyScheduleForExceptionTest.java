@@ -1,11 +1,10 @@
 package com.marksandspencer.dataextract.domain.location.times;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static java.time.LocalTime.now;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class WeeklyScheduleForExceptionTest {
 

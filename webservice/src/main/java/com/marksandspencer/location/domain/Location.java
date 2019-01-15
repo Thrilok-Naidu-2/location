@@ -52,7 +52,7 @@ import java.util.List;
         "cHType",
 		"stockMaintainInd"
         })
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class Location {
 
     @JsonProperty

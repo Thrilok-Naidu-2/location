@@ -9,8 +9,10 @@ import com.marksandspencer.location.handler.exception.RestResponseEntityExceptio
 import com.marksandspencer.location.service.LocationMetaService;
 import com.marksandspencer.location.service.impl.LocationMetaServiceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.junit.Before;
-import org.junit.Test;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -24,7 +26,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class LocationMetaControllerTest {
 
 	private static final String META_SERVICE_PATH = "/api/meta/v1/";
@@ -65,7 +67,7 @@ public class LocationMetaControllerTest {
 
 	private static final String TEST_HEADER = "Test";
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new LocationMetaController(locationMetaService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
 		RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);

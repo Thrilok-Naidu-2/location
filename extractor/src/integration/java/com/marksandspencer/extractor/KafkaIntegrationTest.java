@@ -5,21 +5,24 @@ import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
-import org.junit.After;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.core.ProducerFactory;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -30,13 +33,13 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-/**
- * Tests for the entire messaging pipeline, following a message from MQ to Kafka to MongoDB.
- */
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
+@ExtendWith(SpringExtension.class)
+@SpringBootTest
+@DirtiesContext
+@EmbeddedKafka(topics = {"sample-topic"})
+@ActiveProfiles("test")
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_SINGLE_LOCATION = "sample-location.xml";
@@ -71,32 +74,36 @@ public class KafkaIntegrationTest {
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
-    @Resource
+    @Autowired
     private LocationRepository locationRepository;
 
     @Autowired
     private LocationExtractor locationExtractor;
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @Autowired
+    private EmbeddedKafkaBroker embeddedKafka;
 
     private static KafkaTemplate<Location, String> template;
 
     private final List<LocationMessage> messages = new ArrayList<>();
 
-    @BeforeClass
-    public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        final DefaultKafkaProducerFactory<Location, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        template = new KafkaTemplate<>(pf);
+    private KafkaTemplate<Location, String> buildKafkaTemplate() {
+        Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
+        ProducerFactory<Location, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        return new KafkaTemplate<>(pf);
     }
 
-    @After
+    @BeforeEach
+    public void setUp() {
+        this.template = buildKafkaTemplate();
+        this.template.setDefaultTopic(topic);
+    }
+
+    @AfterEach
     public void tearDown() {
         final Set<String> ids = getUniqueLocationIdsFromMessages();
         for (String id : ids) {
-            locationRepository.delete(id);
+            locationRepository.deleteById(id);
         }
     }
 
@@ -267,7 +274,9 @@ public class KafkaIntegrationTest {
     }
 
     private Location findByLocationId(final String locationId) {
-        return locationRepository.findByLocationId(locationId);
+        return locationRepository
+                .findById(locationId)
+                .orElse(null);
     }
 
     private Set<String> getUniqueLocationNames(final List<Location> locations) {

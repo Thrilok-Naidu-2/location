@@ -6,6 +6,8 @@ import com.marksandspencer.location.repository.LocationTimesRepository;
 import com.marksandspencer.location.service.LocationTimesService;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class LocationTimesServiceImpl implements LocationTimesService {
 
@@ -17,11 +19,11 @@ public class LocationTimesServiceImpl implements LocationTimesService {
 
 	@Override
 	public LocationTimes getLocationTimesById(final String locationId) {
-		final LocationTimes locationTimes = locationTimesRepository.findOne(locationId);
-		if (locationTimes == null) {
+		final Optional<LocationTimes> optionalLocationTimes = locationTimesRepository.findById(locationId);
+		if (!optionalLocationTimes.isPresent()) {
 			throw new NoLocationTimesFoundException("Location Times with location id " + locationId + " could not be found.");
 		}
-		return locationTimes;
+		return optionalLocationTimes.get();
 	}
 
 }

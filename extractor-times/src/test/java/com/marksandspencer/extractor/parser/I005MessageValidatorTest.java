@@ -5,19 +5,20 @@ import com.marksandspencer.extractor.domain.kafka.I005Message.Header;
 import com.marksandspencer.extractor.domain.kafka.I005Message.Payload;
 import com.marksandspencer.extractor.domain.kafka.I005Message.Site;
 import com.marksandspencer.extractor.exception.MessageValidationException;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_header;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_message;
 import static com.marksandspencer.extractor.domain.kafka.I005MessageFactory.i005_payload;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class I005MessageValidatorTest {
 
 	private static final String INTL_LOC_NO_1 = "1000000";
@@ -45,24 +46,26 @@ public class I005MessageValidatorTest {
 		i005MessageValidator.validateMessage(message);
 	}
 
-	@Test(expected = MessageValidationException.class)
+	@Test
 	public void messageIsInvalidIfHasNoHeader() {
 
 		I005Message message = i005_message(
 				null,
 				payload());
 
-		i005MessageValidator.validateMessage(message);
+		assertThrows(MessageValidationException.class,
+				() -> i005MessageValidator.validateMessage(message));
 	}
 
-	@Test(expected = MessageValidationException.class)
+	@Test
 	public void messageIsInvalidIfHasNoPayload() {
 
 		I005Message message = i005_message(
 				header(),
 				null);
 
-		i005MessageValidator.validateMessage(message);
+		assertThrows(MessageValidationException.class,
+				() -> i005MessageValidator.validateMessage(message));
 	}
 
 	@Test

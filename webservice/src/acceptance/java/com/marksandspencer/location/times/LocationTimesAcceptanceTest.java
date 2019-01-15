@@ -11,16 +11,17 @@ import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
 import org.json.JSONException;
 import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,11 +38,12 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  * REST calls. This will be for checking the data itself is as expected.
  */
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("test")
 @DirtiesContext
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class LocationTimesAcceptanceTest {
 
 	@LocalServerPort
@@ -91,7 +93,7 @@ public class LocationTimesAcceptanceTest {
 	private List<LocationTimes> testEntities;
 
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
@@ -100,7 +102,7 @@ public class LocationTimesAcceptanceTest {
 
 	@After
 	public void tearDown() {
-		locationTimesRepository.delete(testEntities);
+		locationTimesRepository.deleteAll(testEntities);
 	}
 
 

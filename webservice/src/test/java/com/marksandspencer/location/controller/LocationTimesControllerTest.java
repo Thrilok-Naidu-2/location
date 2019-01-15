@@ -8,8 +8,11 @@ import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
 import com.mongodb.MongoException;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.apache.http.HttpStatus;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -24,6 +27,8 @@ import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class LocationTimesControllerTest {
 
 	private static final String LOCATION_PATH = "/api/locations/v1/times/";
@@ -36,7 +41,7 @@ public class LocationTimesControllerTest {
 
 	private StandaloneMockMvcBuilder mockMvcBuilder;
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		locationTimesService = mock(LocationTimesServiceImpl.class);
 		mockMvcBuilder = MockMvcBuilders.standaloneSetup(new LocationTimesController(locationTimesService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());

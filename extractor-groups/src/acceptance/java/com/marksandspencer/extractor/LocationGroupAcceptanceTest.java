@@ -4,24 +4,25 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.persistence.LocationGroup;
 import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
-import com.marksandspencer.extractor.repository.LocationGroupMasterRepository;
+import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.helper.FileUtils;
-
-import org.junit.After;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.core.ProducerFactory;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.File;
 import java.io.IOException;
@@ -34,13 +35,14 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertEquals;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
+@ExtendWith(SpringExtension.class)
+@SpringBootTest
 @DirtiesContext
+@EmbeddedKafka(topics = {"sample-topic"})
+@ActiveProfiles("test")
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class LocationGroupAcceptanceTest {
 
     private static final String MESSAGE_CONTENT_WITH_ALL_REQUIRED_FIELDS = "messages/i0006-for-content-with-required-fields.xml";
@@ -56,29 +58,33 @@ public class LocationGroupAcceptanceTest {
     private int kafkaTimeout;
 
     @Autowired
-    private LocationGroupMasterRepository locationGroupMasterRepository;
+    private LocationGroupRepository locationGroupRepository;
 
     @Autowired
     private LocationGroupsExtractor locationGroupsExtractor;
 
     private static KafkaTemplate<LocationGroup, String> template;
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @Autowired
+    public EmbeddedKafkaBroker embeddedKafka;
 
     private List<LocationGroupMessage> messages = new ArrayList<>();
 
     private List<LocationGroup> processedLocationGroupList = new ArrayList<>();
 
-    @BeforeClass
-    public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        final DefaultKafkaProducerFactory<LocationGroup, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        template = new KafkaTemplate<>(pf);
+    private KafkaTemplate<LocationGroup, String> buildKafkaTemplate() {
+        Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
+        ProducerFactory<LocationGroup, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        return new KafkaTemplate<>(pf);
     }
 
-    @After
+    @BeforeEach
+    public void setUp() {
+        this.template = buildKafkaTemplate();
+        this.template.setDefaultTopic(topic);
+    }
+
+    @AfterEach
     public void tearDown() {
 
     }
@@ -134,7 +140,9 @@ public class LocationGroupAcceptanceTest {
     }
 
     private LocationGroup findByLocationGroupId(final String locationGroupId) {
-        return locationGroupMasterRepository.findOne(locationGroupId);
+        return locationGroupRepository
+                .findById(locationGroupId)
+                .orElse(null);
     }
 
     private void addMessage(final String fileName) {

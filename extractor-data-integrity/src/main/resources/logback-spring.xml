@@ -14,7 +14,7 @@
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-    <logger name="extractor-data-integrity-service-aop" additivity="false" level="TRACE">
+    <logger name="location-service-extractor-data-integrity-aop" additivity="false" level="TRACE">
         <appender-ref ref="logstashConsoleAppender"/>
     </logger>
     <root level="INFO">

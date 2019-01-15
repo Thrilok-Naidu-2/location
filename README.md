@@ -1,28 +1,44 @@
+# location-service
+Enterprise Service for Location
 
 | Webservice: Job |  Status |
 |---|---|
-| Unit and Acceptance Test  | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service-webservice/jobs/unit-and-acceptance-test/badge)](https://ci.dachs.dog/?groups=mainframe-services)|
-| Integration Test  | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service-webservice/jobs/Integration-test/badge)](https://ci.dachs.dog/?groups=mainframe-services)  |
-| Docker Push  | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service-webservice/jobs/build-and-push-docker-image/badge)](https://ci.dachs.dog/?groups=mainframe-services)  |
-| Kubernetes Deploy  | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service-webservice/jobs/deploy-to-kube-test/badge)](https://ci.dachs.dog/?groups=mainframe-services)  |
+| Unit and Acceptance Test  | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/location-service-webservice/jobs/unit-and-acceptance-test/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices)|
+| Integration Test  | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/location-service-webservice/jobs/Integration-test/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices)  |
+| Docker Push  | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/location-service-webservice/jobs/build-and-push-docker-image/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices)  |
+| Kubernetes Deploy  | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/location-service-webservice/jobs/deploy-to-kube-dev/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices)  |
 
 ###### Pull Request Status
 | app | status|
 |---|---|
-| webservice | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service-webservice/jobs/test-prs/badge)](https://ci.dachs.dog/?groups=mainframe-services) |
-| extractor | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service-extractor/jobs/test-prs/badge)](https://ci.dachs.dog/?groups=mainframe-services) |
-| extractor-times | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service-extractor-times/jobs/test-prs/badge)](https://ci.dachs.dog/?groups=mainframe-services) |
-| dataextract | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service-dataextract/jobs/test-prs/badge)](https://ci.dachs.dog/?groups=mainframe-services) |
-
-###### Merge Status
-[![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/location-service-webservice/jobs/test-pr-merge/badge)](https://ci.dachs.dog/?groups=mainframe-services)
-
+| webservice | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/location-service-webservice/jobs/test-prs/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices) |
+| extractor | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/location-service-extractor/jobs/test-prs/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices) |
+| extractor-times | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/location-service-extractor-times/jobs/test-prs/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices) |
+| extractor-groups | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/location-service-extractor-groups/jobs/test-prs/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices) |
+| dataextract | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/location-service-dataextract/jobs/test-prs/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices) |
 
 # location-service
 Service to hold the locations.
 
+- Domain group : Location, Location Groups, Location Times
+
+#### Build Specifications
+
+| Tech | Version |
+|---|---|
+ Gradle | 4.8.1
+ Spring Boot | 2.1.1
+ Java | 8
+ Junit | 5.2
+ Spring Kafka | 2.2.0
+
+## Location Service Level 2 Diagram
+
+![alt Location Service C4 Diagram](https://github.com/DigitalInnovation/services-bakery/blob/master/images/location-service-containers.plantuml.png)
+
 ## Setup
 This service uses Java, Gradle, and MongoDB.
+
 #### Git hooks
 You need to install the git hooks found in git/hooks into your own machine.  Do this by copying the hooks into the .git/hooks folder.  
 ```
@@ -41,6 +57,15 @@ The project specific checkstyle/code style config can be found in the config fol
 ## Build & Deploy
 Kick off the build for all submodules (from the root folder) as `./gradlew <module>:build`. Example: `./gradlew webservice:build`
 
+#### Inject Nexus Password
+
+Add the nexus password from [vault](https://vault.platform.mnscorp.net/ui/vault/secrets/projects/show/mainframeservices/nexusPassword) in gradle.properties.
+```
+nexusPassword=<secret from vault>
+```
+
+It can also be injected as a command-line argument to gradle.
+
 ## Run (web service)
 To run the web service via the command line navigate to the root folder and type `./gradlew webservice:bootRun`. This script will use gradle if it is already on your machine, otherwise it will download it. The gradle task bootRun will compile, run unit tests, and start the server. You can then navigate to [http://localhost:8080](http://localhost:8080).
 
@@ -51,20 +76,36 @@ To run the Acceptance Tests type `./gradlew webservice:acceptanceTest`. These te
 <br>
 To run the Integration Tests type `./gradlew webservice:integrationTest`. These tests are for the whole system. They require a locally running MongoDb instance. The setup adds data to the database, then tests through the API that everything is as expected.
 
-### To Specify VM parameters in gradle 
+### Module Description
 
+- Extractor        : Extracts the required data from SAP coming through the jms bridge which is later processed and stored in Mongodb.
+                      Kafka Topic  : I0005
+                      SAP interface: i0005
+- Data Extract     : Calls the API of the data extract required. A Json message response, with information about the status of data extraction process and the json response link is returned.
+- Webservice       : Exposes the data from Mongodb to the other enterprise service consumers.
+- Api Console      : Provides users with user interface controls and displays the webservice endpoints of the application along with schema and the sample data.
+- Extractor-times  : Focus on how the data received in XML file is proceed into a format and that is stored in to a database, and the various pieces of logic that affect how or when a location times are stored.
+                      Kafka Topic  : I0005
+                      SAP interface: i0005
+- Extractor-groups : Handles the logic that affect how or when a local groups are stored in the database.
+                      Kafka Topic  : I006
+                      SAP interface: i006
+
+### To Specify VM parameters in gradle 
 ```
 gradle integrationTest -Dspring.profiles.active=prod --debug
 
 gradlew test integrationTest acceptanceTest -PprojVersion=1.0.0 -Dspring.profiles.active=prod dockerPushImage
-
 ```
 
 ### Endpoints
+
 - This service uses Swagger. Once the app is running navigate to [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
 - Navigate to the project root to view the basic UI.
+- See the API console for endpoints. [API-Console](http://location-service-console.prod.services.mnscorp.net)
 - For git information on the current build visit [http://localhost:8080/info](http://localhost:8080/info)
-- Concourse pipeline found [here](https://ci.dachs.dog/teams/mainframe-services/pipelines/location-service-webservice).
+- Concourse pipeline found [here](https://concourse-mainframeservices.platform.mnscorp.net/teams/mainframeservices/pipelines/location-service)
+- Concourse results for location service stack test found [here](https://concourse-mainframeservices.platform.mnscorp.net/teams/mainframeservices/pipelines/location-service-webservice/jobs/StackTest-dev)
 <hr>
 
 #### Further Information

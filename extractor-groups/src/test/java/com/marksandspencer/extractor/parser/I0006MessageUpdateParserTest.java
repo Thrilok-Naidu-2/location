@@ -7,20 +7,20 @@ import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static junit.framework.TestCase.assertEquals;
-import static junit.framework.TestCase.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class I0006MessageUpdateParserTest {
 
     private static final String I0006_E1KLAHM_MESSAGES_FOR_CONTENT_WITH_REQUIRED_FIELDS_XML = "messages/i0006-e1klahm-for-content-with-required-fields.xml";
@@ -58,7 +58,7 @@ public class I0006MessageUpdateParserTest {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1KLAHM_MESSAGES_FOR_CONTENT_WITH_REQUIRED_FIELDS_XML);
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
         assertTrue(wrapper.getLocationGroupList().size() == 1);
-        assertTrue(wrapper.getLocationsGroupsList().size() == 0);
+        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
     }
 
     @Test
@@ -66,7 +66,7 @@ public class I0006MessageUpdateParserTest {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1KLAHM_MESSAGE_CONTENT_WITH_INVALID_PARENT_GROUP);
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
         assertTrue(wrapper.getLocationGroupList().size() == 0);
-        assertTrue(wrapper.getLocationsGroupsList().size() == 0);
+        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
     }
 
     @Test
@@ -74,7 +74,7 @@ public class I0006MessageUpdateParserTest {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1KLAHM_MESSAGE_CONTENT_WITHOUT_GROUP_NAME);
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
         assertTrue(wrapper.getLocationGroupList().size() == 1);
-        assertTrue(wrapper.getLocationsGroupsList().size() == 0);
+        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
         assertEquals(LoggingConstants.STRING_NOT_DEFINED, wrapper.getLocationGroupList().get(0).getGroupName());
     }
 
@@ -84,8 +84,8 @@ public class I0006MessageUpdateParserTest {
         when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(getCacheList());
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
         assertTrue(wrapper.getLocationGroupList().size() == 0);
-        assertTrue(wrapper.getLocationsGroupsList().size() == 1);
-        assertEquals("5012068002952", wrapper.getLocationsGroupsList().get(0).getId());
+        assertTrue(wrapper.getGlnLocationGroupsList().size() == 1);
+        assertEquals("5012068002952", wrapper.getGlnLocationGroupsList().get(0).getId());
     }
 
     @Test
@@ -94,7 +94,7 @@ public class I0006MessageUpdateParserTest {
         when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(new ArrayList(0));
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
         assertTrue(wrapper.getLocationGroupList().size() == 0);
-        assertTrue(wrapper.getLocationsGroupsList().size() == 0);
+        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
     }
 
     @Test
@@ -102,6 +102,6 @@ public class I0006MessageUpdateParserTest {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1OCLFM_MESSAGES_WITH_INVALID_SAPSITE_CODE_XML);
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
         assertTrue(wrapper.getLocationGroupList().size() == 0);
-        assertTrue(wrapper.getLocationsGroupsList().size() == 0);
+        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
     }
 }

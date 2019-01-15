@@ -92,7 +92,7 @@ public class I0006Message {
         private E1klahm e1klahm;
 
         @XStreamAlias("E1OCLFM")
-        private E1oclfm e1oclfm;
+        private E10clfm e10clfm;
 
         public EdiDc40 getEdiDc40() {
             return ediDc40;
@@ -102,8 +102,8 @@ public class I0006Message {
             return e1klahm;
         }
 
-        public E1oclfm getE1oclfm() {
-            return e1oclfm;
+        public E10clfm getE10clfm() {
+            return e10clfm;
         }
     }
 
@@ -176,7 +176,31 @@ public class I0006Message {
         }
     }
 
-    public static class E1oclfm {
+    /*public static class E1oclfm {
+
+        @XStreamAlias("MSGFN")
+        private String msgfn;
+
+        @XStreamAlias("OBJEK")
+        private String objek;
+
+        @XStreamImplicit(itemFieldName = "E1KSSKM")
+        private List<E1ksskm> e1ksskmList;
+
+        public String getMsgfn() {
+            return msgfn;
+        }
+
+        public String getObjek() {
+            return objek;
+        }
+
+        public List<E1ksskm> getE1ksskmList() {
+            return e1ksskmList;
+        }
+    }*/
+
+    public static class E10clfm {
 
         @XStreamAlias("MSGFN")
         private String msgfn;
@@ -202,11 +226,18 @@ public class I0006Message {
 
     public static class E1ksskm {
 
+        @XStreamAlias("MSGFN")
+        private String msgfn;
+
         @XStreamAlias("CLASS")
         private String clazz;
 
         @XStreamAlias("Z1MD_E1KSSKM001")
         private Z1mdE1ksskm001 z1mdE1ksskm001;
+
+        public String getMsgfn() {
+            return msgfn;
+        }
 
         public String getClazz() {
             return clazz;

@@ -9,16 +9,18 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import org.apache.http.HttpStatus;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,9 +33,10 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
@@ -91,7 +94,7 @@ public class DownstreamIntegrationTest {
 	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		path = locationConfig.getEndpoint() + ":" + port + "/api/meta/v1";
 		final UserConfig.User user = userConfig.getUser();
@@ -99,13 +102,13 @@ public class DownstreamIntegrationTest {
 
 		locationIntegrityData = new ArrayList<>();
 		locationIntegrityData.add(testLocationIntegrityData);
-		locationIntegrityDataRepository.save(locationIntegrityData);
+		locationIntegrityDataRepository.saveAll(locationIntegrityData);
 	}
 
-	@After
+	@AfterAll
 	public void tearDown() {
 		if (locationIntegrityData != null && locationIntegrityData.size() > 0) {
-			locationIntegrityDataRepository.delete(locationIntegrityData);
+			locationIntegrityDataRepository.deleteAll(locationIntegrityData);
 		}
 	}
 

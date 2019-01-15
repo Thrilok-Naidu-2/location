@@ -5,14 +5,14 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.testdata.TestData;
 import com.marksandspencer.dataextract.testdata.TestDataFactory;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ExtractUtilityTest {
 
@@ -22,7 +22,7 @@ public class ExtractUtilityTest {
 
     private ExtractUtility extractUtility;
 
-    @Before
+    @BeforeEach
     public void setup() {
         extractUtility = new ExtractUtility(TEMP_DIR, TEMP_JSON_FILE_NAME);
     }

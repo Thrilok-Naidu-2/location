@@ -1,13 +1,14 @@
 {
   "credentials" : {
-    "webservice/src/main/resources/application-credentials":"location-service-webservice-credentials",
-    "webservice-meta/src/main/resources/application-credentials":"location-service-webservice-meta-credentials",
-    "dataextract/src/main/resources/application-credentials":"location-service-dataextract-credentials",
-    "extractor/src/main/resources/application-credentials":"location-service-extractor-credentials",
-    "stackTest/src/stackTest/resources/application-credentials":"location-service-stackTest-credentials",
-    "extractor-times/src/main/resources/application-credentials":"location-service-extractor-times-credentials",
-    "extractor-data-integrity/src/main/resources/application-credentials":"location-service-extractor-data-integrity-credentials"
+    "webservice/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-webservice-credentials",
+    "webservice-meta/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-webservice-meta-credentials",
+    "dataextract/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-dataextract-credentials",
+    "extractor/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-extractor-credentials",
+    "stackTest/src/stackTest/resources/application-credentials.yml":"projects/mainframeservices/location-service-stackTest-credentials",
+    "extractor-times/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-extractor-times-credentials",
+    "extractor-data-integrity/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-extractor-data-integrity-credentials"
   },
   "keys" : {
+    "gradle.properties":"projects/mainframeservices/nexusProperties"
   }
 }

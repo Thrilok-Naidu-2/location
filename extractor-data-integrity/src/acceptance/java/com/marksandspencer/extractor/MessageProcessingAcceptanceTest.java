@@ -5,21 +5,23 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import org.junit.After;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.core.ProducerFactory;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,13 +31,14 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertEquals;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("acceptanceTest")
+@ExtendWith(SpringExtension.class)
+@SpringBootTest
 @DirtiesContext
+@EmbeddedKafka(topics = {"sample-topic"})
+@ActiveProfiles("acceptanceTest")
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class MessageProcessingAcceptanceTest {
 
 	private static final String FILE_NAME_LOCATION = "sample-location.xml";
@@ -63,28 +66,31 @@ public class MessageProcessingAcceptanceTest {
 	@Autowired
 	private DataIntegrityRepository dataIntegrityRepository;
 
-
-	@ClassRule
-	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+	@Autowired
+	private EmbeddedKafkaBroker embeddedKafka;
 
 	private static KafkaTemplate<DataIntegrityResult, String> template;
 
 	private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 
-	@BeforeClass
-	public static void setUpBeforeClass() throws Exception {
-		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-		final DefaultKafkaProducerFactory<DataIntegrityResult, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-		template = new KafkaTemplate<>(pf);
+	private KafkaTemplate<DataIntegrityResult, String> buildKafkaTemplate() {
+		Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
+		ProducerFactory<DataIntegrityResult, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+		return new KafkaTemplate<>(pf);
 	}
 
-	@After
+	@BeforeEach
+	public void setUp() {
+		this.template = buildKafkaTemplate();
+		this.template.setDefaultTopic(topic);
+	}
+
+	@AfterEach
 	public void tearDown() {
 		final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
 
 		for (String id : ids) {
-			dataIntegrityRepository.delete(id);
+			dataIntegrityRepository.deleteById(id);
 		}
 	}
 
@@ -146,7 +152,7 @@ public class MessageProcessingAcceptanceTest {
 		assertEquals(2, dataIntegrityResults.get(0).getAdditionalSapSiteCountInSap().size());
 	}
 
-	private void assertNumberOfRepositoryEntries(final int expectedEntries) throws InterruptedException {
+	private void assertNumberOfRepositoryEntries(final int expectedEntries) {
 		assertThat(dataIntegrityResults.size()).isEqualTo(expectedEntries);
 	}
 
@@ -165,7 +171,7 @@ public class MessageProcessingAcceptanceTest {
 
 	private Set<String> getUniqueSourceTransactionIdsFromMessages() {
 		final List<DataIntegrityResult> results = dataIntegrityRepository.findAll();
-		return results.stream().map(result -> result.getSourceTransactionId()).collect(Collectors.toSet());
+		return results.stream().map(DataIntegrityResult::getSourceTransactionId).collect(Collectors.toSet());
 	}
 
 }

@@ -7,9 +7,9 @@
       "items": {
         "$ref": "location.schema.json"
       }
-    }},
+    }
+  },
   "required": [
     "locations"
   ]
-
 }

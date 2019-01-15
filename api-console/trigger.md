@@ -1,11 +1,18 @@
-#### Use this to trigger the build
+## File to enable manual trigger
 
-* trigger against new api-console version
-* Added grunt download to dockerfile
-* New console version was missing dependencies
-* Changed format of options
-* Trigger after npm fix
-* Trigger for production cfg change
-* Triggering a new build
-* Trigger for nexus
-* trigger for new console version
+### December 2018
+- trigger for gradle change
+
+### Pre Dec 2018
+- trigger against new api-console version
+- Added grunt download to dockerfile
+- New console version was missing dependencies
+- Changed format of options
+- Trigger after npm fix
+- Trigger for production cfg change
+- Triggering a new build
+- Trigger for nexus
+- trigger for new console version
+- Bug fix in schema
+- Bug fix in schema
+- to stage

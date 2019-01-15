@@ -1,0 +1,15 @@
+{
+  "ID" : "5012068000385",
+  "parentGroups" : [
+    {
+      "parentGroupId" : "ZFIDIV",
+      "name" : "FinanceDivision",
+      "groups" : [
+        {
+          "groupId" : "ZFDV08",
+          "name" : "Closed Stores"
+        }
+      ]
+    }
+  ]
+}

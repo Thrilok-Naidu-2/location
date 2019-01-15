@@ -1,3 +1,19 @@
+
+pluginManagement {
+
+    apply from: 'gradleHelper/utils.gradle'
+
+    repositories {
+        maven {
+            credentials {
+                username nexusUsername
+                password nexusPassword
+            }
+            url "${nexusUrl}/repository/gradle-plugins/"
+        }
+    }
+}
+
 include 'extractor'
 include 'extractor-times'
 include 'extractor-groups'

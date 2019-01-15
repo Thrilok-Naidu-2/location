@@ -7,19 +7,23 @@ import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.kafka.LocationTimesExtractor;
 import com.marksandspencer.extractor.repository.LocationTimesRepository;
 import com.marksandspencer.helper.FileUtils;
-import org.junit.After;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.core.ProducerFactory;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.File;
 import java.io.IOException;
@@ -36,14 +40,17 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertEquals;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Note: this test requires a Mongo instances running on the default port (on the machine where the test is run).
  */
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
+@ExtendWith(SpringExtension.class)
+@SpringBootTest
+@DirtiesContext
+@EmbeddedKafka(topics = {"sample-topic"})
+@ActiveProfiles("test")
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class LocationTimesExtractAcceptanceTest {
 
     private static final String MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL = "messages/i005-for-sequence-single-location-initial.xml";
@@ -119,8 +126,8 @@ public class LocationTimesExtractAcceptanceTest {
     @Autowired
     private LocationTimesExtractor locationTimesExtractor;
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @Autowired
+    private EmbeddedKafkaBroker embeddedKafka;
 
     private static KafkaTemplate<LocationTimes, String> template;
 
@@ -128,19 +135,23 @@ public class LocationTimesExtractAcceptanceTest {
 
     private List<LocationTimes> processedLocationTimes = new ArrayList<>();
 
-    @BeforeClass
-    public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        final DefaultKafkaProducerFactory<LocationTimes, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        template = new KafkaTemplate<>(pf);
+    private KafkaTemplate<LocationTimes, String> buildKafkaTemplate() {
+        Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
+        ProducerFactory<LocationTimes, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        return new KafkaTemplate<>(pf);
     }
 
-    @After
+    @BeforeEach
+    public  void setUp() {
+        this.template = buildKafkaTemplate();
+        this.template.setDefaultTopic(topic);
+    }
+
+    @AfterEach
     public void tearDown() {
         final Set<String> ids = getUniqueLocationIdsFromMessages();
         for (String id : ids) {
-            locationTimesRepository.delete(id);
+            locationTimesRepository.deleteById(id);
         }
     }
 
@@ -373,7 +384,9 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     private LocationTimes findByLocationId(final String locationId) {
-        return locationTimesRepository.findOne(locationId);
+        return locationTimesRepository
+                .findById(locationId)
+                .orElse(null);
     }
 
     private Set<LocalTime> getUniqueStartTimes(final List<LocationTimes> locationTimes) {

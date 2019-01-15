@@ -6,16 +6,19 @@ import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.repository.LocationRepository;
 import com.marksandspencer.location.service.LocationService;
 import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
 
 import java.util.List;
 
 
 @Service
 public class LocationServiceImpl implements LocationService {
+
+	Logger logger = LoggerFactory.getLogger(LocationServiceImpl.class);
 
 	private final LocationRepository locationRepository;
 
@@ -48,7 +51,12 @@ public class LocationServiceImpl implements LocationService {
 
 	@Override
 	public List<Location> getLocationById(final List<String> locationId) {
-		return locationRepository.findByLocationIdIn(locationId);
+		try {
+			return locationRepository.findByLocationIdIn(locationId);
+		} catch (Exception e) {
+			logger.warn("Exception for Location Ids : {}", locationId);
+			throw e;
+		}
 	}
 
 	@Override
@@ -62,7 +70,12 @@ public class LocationServiceImpl implements LocationService {
 
 	@Override
 	public List<Location> getLocationsBySapSiteCode(final List<String> sapSiteCodes) {
-		return locationRepository.findBySapSiteCodeIn(sapSiteCodes);
+		try {
+			return locationRepository.findBySapSiteCodeIn(sapSiteCodes);
+		} catch (Exception e) {
+			logger.warn("Exception for sapSiteCodes : {}", sapSiteCodes);
+			throw e;
+		}
 	}
 
 	@Override
@@ -72,7 +85,7 @@ public class LocationServiceImpl implements LocationService {
 
 	@Override
 	public void deleteByLocationId(final String locationId) {
-		locationRepository.delete(locationRepository.findByLocationId(locationId).getLocationId());
+		locationRepository.deleteById(locationId);
 	}
 
 	@Override

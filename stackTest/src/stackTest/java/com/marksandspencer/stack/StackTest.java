@@ -2,18 +2,22 @@ package com.marksandspencer.stack;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
+import com.marksandspencer.stack.configuration.DatabaseConfig;
 import com.marksandspencer.stack.configuration.MongoConfig;
 import com.marksandspencer.stack.configuration.SecurityConfig;
+import com.marksandspencer.stack.domain.LocationGroupsPlaceHolder;
 import com.marksandspencer.stack.domain.LocationPlaceholder;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.LocationRepository;
+import com.marksandspencer.stack.repository.LocationsGroupsRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.json.JSONException;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +25,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
@@ -30,35 +34,45 @@ import javax.xml.transform.TransformerException;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Optional;
 
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
-import static org.junit.Assert.assertNull;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertTrue;
 
 
 /**
  * Tests for the MQ -> Webservice API connection.
  */
-@RunWith(SpringRunner.class)
-@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class})
+@ExtendWith(SpringExtension.class)
+@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
     private static final String EXPECTED_RESULT_TIMES = "expected_result_times.json";
 
+    private static final String EXPECTED_RESULT_GROUPS = "expected_result_groups.json";
+
     private static final String MESSAGE_XML_FILENAME = "sample-location.xml";
 
+    private static final String MESSAGE_GROUPS_XML_FILENAME = "sample-location-groups.xml";
+
     private static final String FIELD_ID = "locationId";
+
+    private static final String FIELD_LOCATION_ID_FOR_GROUPS = "ID";
 
     private static final String PATH_BASE = "/api/locations/v1/";
 
     private static final String PATH_ID = "id/";
 
     private static final String LOCATION_TIMES_PATH = "times/";
+
+    private static final String LOCATION_GROUPS_PATH = "locationgroup/";
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
@@ -69,10 +83,16 @@ public class StackTest {
     private ApplicationConfig applicationConfig;
 
     @Autowired
-    private JmsTemplate jmsTemplate;
+    private JmsTemplate jmsTemplateI005;
+
+    @Autowired
+    private JmsTemplate jmsTemplateI006;
 
     @Autowired
     private LocationRepository locationRepository;
+
+    @Autowired
+    private LocationsGroupsRepository locationsGroupsRepository;
 
     @Autowired
     private HttpUtils httpUtils;
@@ -87,14 +107,15 @@ public class StackTest {
 
     private HttpResponse response;
 
-    @Before
+    @BeforeEach
     public void setup() {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
     }
 
-    @After
+    @AfterAll
     public void tearDown() {
-        locationRepository.delete(expectedId);
+        locationRepository.deleteById(expectedId);
+        locationsGroupsRepository.deleteById(expectedId);
     }
 
     @Test
@@ -104,7 +125,7 @@ public class StackTest {
 
         assertExpectedNotInDatabase();
 
-        sendToMq();
+        sendToI005Mq();
         pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();
@@ -117,12 +138,39 @@ public class StackTest {
 
         assertExpectedNotInDatabase();
 
-        sendToMq();
+        sendToI005Mq();
         pollRequests(LOCATION_TIMES_PATH + expectedId);
 
         assertResponseAsExpected();
     }
 
+    @Test
+    public void shouldGetLocationGroupWhenMessageIsPushedToMq() throws Exception {
+
+        useXmlFromFile(MESSAGE_GROUPS_XML_FILENAME);
+        expectLocationGroupDataFromFile(EXPECTED_RESULT_GROUPS);
+
+        assertExpectedNotInLocationGroupsDatabase();
+
+        sendToI006Mq();
+        pollRequests(LOCATION_GROUPS_PATH + expectedId);
+
+        assertResponseAsExpected();
+    }
+
+    private void expectLocationGroupDataFromFile(final String fileName) {
+        expected = getJsonFromFile(fileName);
+        expectedId = getLocationIdForGroups();
+    }
+
+    private String getLocationIdForGroups() {
+        return expected.get(FIELD_LOCATION_ID_FOR_GROUPS).asText();
+    }
+
+    private void sendToI006Mq() throws TransformerException {
+        final String message = serialize(document);
+        jmsTemplateI006.send(session -> session.createTextMessage(message));
+    }
 
     private void expectFromFile(final String fileName) {
         expected = getJsonFromFile(fileName);
@@ -133,9 +181,9 @@ public class StackTest {
         document = getDocumentFromFile(fileName);
     }
 
-    private void sendToMq() throws TransformerException {
+    private void sendToI005Mq() throws TransformerException {
         final String message = serialize(document);
-        jmsTemplate.send(session -> session.createTextMessage(message));
+        jmsTemplateI005.send(session -> session.createTextMessage(message));
     }
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
@@ -167,15 +215,27 @@ public class StackTest {
     }
 
     private void assertExpectedNotInDatabase() {
-        LocationPlaceholder location = locationRepository.findOne(expectedId);
+        Optional<LocationPlaceholder> optionalLocation = locationRepository.findById(expectedId);
 
-        if (location != null) {
-            System.out.println("WARNING: Location '" + location.getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
-            locationRepository.delete(expectedId);
+        if (optionalLocation.isPresent()) {
+            System.out.println("WARNING: Location '" + optionalLocation.get().getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            locationRepository.deleteById(expectedId);
         }
 
-        location = locationRepository.findOne(expectedId);
-        assertNull(location);
+        optionalLocation = locationRepository.findById(expectedId);
+        assertThat(optionalLocation).isEmpty();
+    }
+
+    private void assertExpectedNotInLocationGroupsDatabase() {
+        Optional<LocationGroupsPlaceHolder> optionalLocation = locationsGroupsRepository.findById(expectedId);
+
+        if (optionalLocation.isPresent()) {
+            System.out.println("WARNING: Location '" + optionalLocation.get().getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            locationsGroupsRepository.deleteById(expectedId);
+        }
+
+        optionalLocation = locationsGroupsRepository.findById(expectedId);
+        assertThat(optionalLocation).isEmpty();
     }
 
     private void assertResponseAsExpected() throws IOException, JSONException {
