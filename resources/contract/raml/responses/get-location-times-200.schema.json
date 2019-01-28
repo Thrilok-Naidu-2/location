@@ -3,10 +3,7 @@
   "type": "object",
   "properties": {
     "locationTimes": {
-      "type": "object",
-      "properties": {
-        "$ref": "location-times.schema.json#/properties"
-      }
+        "$ref": "location-times.schema.json#/properties/locationTime"
     }
   }
 }

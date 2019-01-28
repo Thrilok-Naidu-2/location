@@ -1,14 +1,18 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.testdata.TestData;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.function.Executable;
 import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
@@ -17,6 +21,7 @@ import java.util.List;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -77,6 +82,16 @@ public class DataExtractorAsyncTest {
             //nop
         }
 
+        verify(blobManager, never()).uploadFileAndWaitForCompletion(anyString() , anyInt() , anyInt());
+        verify(statusHelper, times(1)).setExtractionStatus(FAILED);
+    }
+
+    @Test
+    @DisplayName("Fail extraction if Blob Manger throws ExtractUploadConfirmationException")
+    public void shouldSetStatusFailedIfThereIsExceptionFromBlobManager() throws IOException, InterruptedException {
+        Mockito.doThrow(new ExtractUploadConfirmationException("a message")).when(blobManager).uploadFileAndWaitForCompletion(null , WAITING_TIME_MS , SLEEPING_TIME_MS);
+        Executable fullExtractorTestExecutable = () -> asyncExtractor.startFullDataExtractAsync();
+        assertThrows(NoExtractCreatedException.class, fullExtractorTestExecutable, "a message");
         verify(blobManager, never()).uploadFileAndWaitForCompletion(anyString() , anyInt() , anyInt());
         verify(statusHelper, times(1)).setExtractionStatus(FAILED);
     }
