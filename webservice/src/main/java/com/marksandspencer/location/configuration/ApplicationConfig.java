@@ -1,8 +1,7 @@
 package com.marksandspencer.location.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
-import com.marksandspencer.location.logging.LoggingFilter;
-import com.marksandspencer.location.service.EventHubService;
+import com.marksandspencer.utils.logging.LoggingFilter;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
@@ -21,12 +20,10 @@ import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
-import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
 import java.util.List;
 
@@ -55,6 +52,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${security.azureConn:false}")
 	private boolean azureConn;
 
+	@Value("${location.uuid.key:x-transaction-id}")
+	private String appUuidKey;
+
 	@Override
 	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
 		registry.addResourceHandler("/static/**").addResourceLocations("/static/").setCachePeriod(3600);
@@ -67,7 +67,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Override
 	public void addArgumentResolvers(final List<HandlerMethodArgumentResolver> argumentResolvers) {
 		final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
-		resolver.setFallbackPageable(new PageRequest(0, 7));
+		resolver.setFallbackPageable(PageRequest.of(0, 7));
 		argumentResolvers.add(resolver);
 	}
 
@@ -75,7 +75,11 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	@Profile("!test")
 	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
-		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+		return new MongoClientURI(databaseConfig.getUri(),
+				MongoClientOptions
+						.builder()
+						.sslEnabled(azureConn)
+						.maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 	}
 
 	@Bean
@@ -87,7 +91,11 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	@Profile("test")
 	public MongoClientOptions mongoClientOptions() {
-		return MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+		return MongoClientOptions
+				.builder()
+				.sslEnabled(azureConn)
+				.maxConnectionIdleTime(maxConnectionIdleTimeInMs)
+				.build();
 	}
 
 	public String getCollectionName() {
@@ -114,30 +122,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		this.locationGroupCollection = locationGroupCollection;
 	}
 
-	/**
-	 * In order to correctly return the XML from requests, the Jaxb2Marshaller needs to read the classes that have XML notation, that are creating objects.
-	 *
-	 * @return customised Jaxb2Marshaller
-	 * @throws Exception
-	 * 		if the XML is faulty
-	 */
-	@Bean
-	public static Jaxb2Marshaller jaxb2Marshaller() throws Exception {
-		final Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
-		marshaller.setPackagesToScan("com.marksandspencer.location.domain");
-		return marshaller;
-	}
-
-	@Bean(name = "templateResolver")
-	public ClassLoaderTemplateResolver getTemplateResolver() {
-		final ClassLoaderTemplateResolver templateResolver = new ClassLoaderTemplateResolver();
-		//templateResolver.setPrefix("WEB-INF/views/");
-		templateResolver.setSuffix(".html");
-		templateResolver.setTemplateMode("HTML5");
-		return templateResolver;
-	}
-
-
 	@Bean
 	public WebServerFactory servletContainer() {
 		final TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory();
@@ -150,23 +134,12 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	public FilterRegistrationBean filterBean() {
 		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-		filterRegBean.setFilter(new LoggingFilter());
+		filterRegBean.setFilter(new LoggingFilter(appUuidKey));
 		filterRegBean.addUrlPatterns("/api/locations/v1/*");
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");
 		return filterRegBean;
 	}
-
-	@Bean
-	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
-														   @Value("${eventhub.sasKeyName}") final String sasKeyName,
-														   @Value("${eventhub.storageAccountName}") final String storageAccountName,
-														   @Value("${eventhub.storageAccountKey}") final String storageAccountKey,
-														   @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
-														   @Value("${eventhub.eventHubName}") final String eventHubName) {
-		return new EventHubService(sasKey, sasKeyName, storageAccountName, storageAccountKey, nameSpaceName, eventHubName);
-	}
-
 
 	ServletRegistrationBean servletRegistrationBean() {
 		DefaultExports.initialize();

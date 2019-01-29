@@ -1,6 +1,31 @@
     usage: This resourceType should be used for any collection of items
+    post?:
+      headers:
+       x-transaction-id:
+         description: |
+           This is to trace the request/response transactions.
+         type: string
+         required: false
+         example: |
+           7CCD2B24E49147218D9514BC6E8D1FFB
+    put?:
+      headers:
+       x-transaction-id:
+         description: |
+           This is to trace the request/response transactions.
+         type: string
+         required: false
+         example: |
+           7CCD2B24E49147218D9514BC6E8D1FFB
     get?:
       headers:
+        x-transaction-id:
+          description: |
+           This is to trace the request/response transactions.
+          type: string
+          required: false
+          example: |
+           7CCD2B24E49147218D9514BC6E8D1FFB
         Application-Name:
           description: This Application-Name header is required for every request.
           example: "MTP-ORCA"
