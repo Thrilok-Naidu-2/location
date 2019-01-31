@@ -434,60 +434,60 @@ public class I005Parser {
 		return operatorId;
 	}
 
-    private boolean isValidSite(final SiteCdf.Site site) {
+	private boolean isValidSite(final SiteCdf.Site site) {
 
-        boolean validCheckSum;
-        if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
-            logger.error(
-                    "One or more mandatory parameters is missing/invalid in I005 Message. "
-                            + " intlLocNo1 is " + site.getIntlLocNo1()
-                            + " intlLocNo2 is " + site.getIntLocNo2()
-                            + " intLocNoInd is " + site.getIntLocNoInd());
-            return false;
-        } else {
-            validCheckSum = computeCheckSum(site);
-        }
-        return validCheckSum;
-    }
+		boolean validCheckSum;
+		if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
+			logger.error(
+					"One or more mandatory parameters is missing/invalid in I005 Message. "
+							+ " intlLocNo1 is " + site.getIntlLocNo1()
+							+ " intlLocNo2 is " + site.getIntLocNo2()
+							+ " intLocNoInd is " + site.getIntLocNoInd());
+			return false;
+		} else {
+			validCheckSum = computeCheckSum(site);
+		}
+		return validCheckSum;
+	}
 
-    private boolean computeCheckSum(final SiteCdf.Site site) {
-        String checkDigit;
-        String glnNumber = "";
-        boolean isCheckSumValid = false;
-        try {
-            glnNumber = site.getIntlLocNo1() + String.format("%05d", Integer.parseInt(site.getIntLocNo2()));
-            checkDigit = EAN13CheckDigit.EAN13_CHECK_DIGIT.calculate(glnNumber);
-            if (checkDigit.equals(site.getIntLocNoInd())) {
-                isCheckSumValid = true;
-            } else {
-				new Log().logTuples("Card","CheckSumFailed",
+	private boolean computeCheckSum(final SiteCdf.Site site) {
+		String checkDigit;
+		String glnNumber = "";
+		boolean isCheckSumValid = false;
+		try {
+			glnNumber = site.getIntlLocNo1() + String.format("%05d", Integer.parseInt(site.getIntLocNo2()));
+			checkDigit = EAN13CheckDigit.EAN13_CHECK_DIGIT.calculate(glnNumber);
+			if (checkDigit.equals(site.getIntLocNoInd())) {
+				isCheckSumValid = true;
+			} else {
+				new Log().logTuples("Card", "CheckSumFailed",
 						"GLN", glnNumber,
 						"ExpectedChecksum", checkDigit,
 						"GivenChecksum", site.getIntLocNoInd(),
 						"SapSiteCode", site.getSite());
 
-                logger.error("CheckSum value failed for {}. Expected - {}, given {}", glnNumber, checkDigit, site.getIntLocNoInd());
-            }
+				logger.error("CheckSum value failed for {}. Expected - {}, given {}", glnNumber, checkDigit, site.getIntLocNoInd());
+			}
 
-        } catch (CheckDigitException | NumberFormatException e) {
-            logger.error("Error while calculating check Digit for number {}", glnNumber);
-        }
+		} catch (CheckDigitException | NumberFormatException e) {
+			logger.error("Error while calculating check Digit for number {}", glnNumber);
+		}
 
-        return isCheckSumValid;
-    }
+		return isCheckSumValid;
+	}
 
 	private List<StockMaintainIndicator> retrieveStockMaintainIndicator(final SiteCdf.Site site) {
 		List<StockMaintainIndicator> stockMaintainIndicatorList = null;
-		if (! CollectionUtils.isEmpty(site.getCustomers())) {
+		if (!CollectionUtils.isEmpty(site.getCustomers())) {
 
-			stockMaintainIndicatorList =  site.getCustomers().stream()
+			stockMaintainIndicatorList = site.getCustomers().stream()
 					.map(this::setStockMaintainIndicator)
 					.collect(Collectors.toList());
 		}
 		return stockMaintainIndicatorList;
 	}
 
-	private  StockMaintainIndicator setStockMaintainIndicator(final SiteCdf.Site.Customer customer) {
+	private StockMaintainIndicator setStockMaintainIndicator(final SiteCdf.Site.Customer customer) {
 		StockMaintainIndicator stockMaintainInd = new StockMaintainIndicator();
 		stockMaintainInd.setNodeId((String) commonUtils.requiredFieldConversion(customer.getStockMaintainDeptCode(), "StockMaintainDeptCode"));
 		stockMaintainInd.setIndicator((customer.getStockMaintainInd() != null && customer.getStockMaintainInd().equalsIgnoreCase("Y")) ? true : false);
