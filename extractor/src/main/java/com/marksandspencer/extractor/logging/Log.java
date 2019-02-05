@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.logging;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.slf4j.MDC;
 
 import java.util.Arrays;
 import java.util.List;
@@ -16,6 +15,7 @@ public class Log {
 		String log = null;
 		try {
 			log = mapTuples(Arrays.asList(keysAndValues));
+			logger.info(log);
 		} catch (Exception exp) {
 			logger.error(exp.getMessage());
 		}
@@ -27,17 +27,10 @@ public class Log {
 		if (length % 2 != 0) {
 			throw new RuntimeException("mapTuples() must be called with key/value pairs");
 		}
+		String logStatement = "";
 		for (int i = 0; i < length; i += 2) {
-			MDC.put(keysAndValues.get(i), keysAndValues.get(i + 1));
+			logStatement = keysAndValues.get(i) + ":" + keysAndValues.get(i + 1) + ";  " + logStatement;
 		}
-		String dashboardName = MDC.get("Card");
-		dashboardName = dashboardName == null ? "Default Dashboard" : dashboardName;
-
-		MDC.remove("Card");
-		logger.info(dashboardName);
-		for (int i = 0; i < length; i += 2) {
-			MDC.remove(keysAndValues.get(i));
-		}
-		return dashboardName;
+		return logStatement;
 	}
 }
