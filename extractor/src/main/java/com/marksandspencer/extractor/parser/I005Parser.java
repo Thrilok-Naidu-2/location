@@ -9,7 +9,6 @@ import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.extractor.domain.persistence.StockMaintainIndicator;
 import com.marksandspencer.extractor.domain.persistence.Telephone;
-import com.marksandspencer.extractor.logging.Log;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.location.DateParserUtils;
@@ -460,12 +459,6 @@ public class I005Parser {
             if (checkDigit.equals(site.getIntLocNoInd())) {
                 isCheckSumValid = true;
             } else {
-				new Log().logTuples("Card","CheckSumFailed",
-						"GLN", glnNumber,
-						"ExpectedChecksum", checkDigit,
-						"GivenChecksum", site.getIntLocNoInd(),
-						"SapSiteCode", site.getSite());
-
                 logger.error("CheckSum value failed for {}. Expected - {}, given {}", glnNumber, checkDigit, site.getIntLocNoInd());
             }
 
