@@ -16,6 +16,7 @@
 						"maxLength": 13
 					},
 					"groups": {
+						"description": "Map only those with I0006/E1OCLFM/E1KSSKM/STATU=1, if STATU = 2, check and delete. Treat STATU = 2 is flagged for deletion (should it be sent out by SAP???)",
 						"type": "array",
 						"items": {
 							"type": "object",
@@ -44,7 +45,7 @@
 			}
 		},
 		"groupRelationships": {
-			"description": "map only defined groups. MSGFN to verify in delete, insert or change: 003 is delete, 004 and 005 is change, 009 is new record",
+			"description": "MSGFN to verify in delete, insert or change: 003 is delete, 004 and 005 is change, 009 is new record",
 			"type": "array",
 			"minItems": 1,
 			"items": {
