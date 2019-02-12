@@ -514,6 +514,10 @@
 													]
 												}
 											}
+										},
+										"reason": {
+											"description": "free text for entering the reason for the exception. Expecting the UI to use a dropdown list, that is configured centrally",
+											"type": "string"
 										}
 									},
 									"required": [
