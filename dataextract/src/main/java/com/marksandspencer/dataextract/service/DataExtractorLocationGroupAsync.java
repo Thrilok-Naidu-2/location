@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.LocationGroupInfo;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
@@ -42,12 +41,9 @@ public class DataExtractorLocationGroupAsync extends DataExtractorAsync {
 
             logger.debug("Creating JSON file for extract");
             final String jsonExtract = extractUtility.createJsonFile(locationGroupInfo);
-            try {
-                logger.debug("Uploading JSON file to blob store");
-                blobManager.uploadFileAndWaitForCompletion(jsonExtract, WAITING_TIME_MS, SLEEPING_TIME_MS);
-            } catch (ExtractUploadConfirmationException exception) {
-                logger.error(exception.getMessage(), exception);
-            }
+
+            logger.debug("Uploading JSON file to blob store");
+            blobManager.uploadFileAndWaitForCompletion(jsonExtract, WAITING_TIME_MS, SLEEPING_TIME_MS);
 
             logger.debug("Setting extract status to " + COMPLETED);
             statusHelper.setExtractionStatus(COMPLETED);
