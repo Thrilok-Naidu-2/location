@@ -3,8 +3,9 @@ package com.marksandspencer.stack.configuration;
 import com.ibm.mq.jms.MQConnectionFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
 import com.marksandspencer.stack.helper.HttpUtils;
+import org.apache.http.conn.ssl.NoopHostnameVerifier;
 import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
-import org.apache.http.conn.ssl.SSLContexts;
+import org.apache.http.ssl.SSLContexts;
 import org.apache.http.conn.ssl.TrustSelfSignedStrategy;
 import org.hibernate.validator.constraints.NotBlank;
 import org.springframework.beans.factory.annotation.Value;
@@ -146,7 +147,7 @@ public class ApplicationConfig {
 					sslcontext,
 					null,
 					null,
-					SSLConnectionSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
+					NoopHostnameVerifier.INSTANCE);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
