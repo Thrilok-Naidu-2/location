@@ -232,6 +232,9 @@ public class I0006Message {
         @XStreamAlias("CLASS")
         private String clazz;
 
+        @XStreamAlias("STATU")
+        private String statu;
+
         @XStreamAlias("Z1MD_E1KSSKM001")
         private Z1mdE1ksskm001 z1mdE1ksskm001;
 
@@ -241,6 +244,10 @@ public class I0006Message {
 
         public String getClazz() {
             return clazz;
+        }
+
+        public String getStatu() {
+            return statu;
         }
 
         public Z1mdE1ksskm001 getZ1mdE1ksskm001() {
