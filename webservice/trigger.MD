@@ -1,7 +1,7 @@
 ## File to enable manual trigger
 
-### Feb 2018
-- trigger for stack test * 2
+### Feb 2019
+- Re-trigger for stack test
 
 ### December 2018
 - trigger for gradle change
