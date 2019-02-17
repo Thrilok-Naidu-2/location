@@ -139,7 +139,8 @@ public class LocationGroupMessageHandler {
         final List<LocationGroupMessage> locationGroupMessageList =
                 glnLocationGroupMessage.getLocationGroupMessageList()
                 .stream()
-                .filter(locationGroupMessage -> locationGroupMessage.getStatus() != CrudOperation.DELETE)
+                .filter(locationGroupMessage -> (locationGroupMessage.getStatus() == CrudOperation.CREATE_UPDATE
+                        && locationGroupMessage.getOperation() != CrudOperation.DELETE))
                         .map(locationGroupMessage -> {
                             locationGroupMessage
                                     .setLocationGroupName(getLocationGroupNameForLocationId(groupIdGroupNameMap,
