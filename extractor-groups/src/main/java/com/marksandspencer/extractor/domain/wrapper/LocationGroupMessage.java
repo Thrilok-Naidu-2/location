@@ -16,6 +16,8 @@ public class LocationGroupMessage {
 
     private Instant lastUpdatedSource;
 
+    private CrudOperation status;
+
     private CrudOperation operation;
 
     public String getLocationGroupId() {
@@ -52,6 +54,14 @@ public class LocationGroupMessage {
 
     public CrudOperation getOperation() {
         return operation;
+    }
+
+    public CrudOperation getStatus() {
+        return status;
+    }
+
+    public void setStatus(CrudOperation status) {
+        this.status = status;
     }
 
     public void setOperation(CrudOperation operation) {

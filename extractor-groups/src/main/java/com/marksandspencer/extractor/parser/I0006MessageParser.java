@@ -27,6 +27,10 @@ public class I0006MessageParser {
 
     Logger logger = LoggerFactory.getLogger(getClass());
 
+    private static final String ADD_STATUS_FLAG = "1";
+
+    private static final String DELETE_STATUS_FLAG = "2";
+
     private static final String DELETE_FLAG = "003";
 
     private static final String[] CREATE_UPDATE_FLAGS = {"004", "005", "009"};
@@ -111,6 +115,7 @@ public class I0006MessageParser {
                     continue;
                 }
                 setOperationFlag(locationGroupMessage, e1ksskm.getMsgfn());
+                setStatusFlag(locationGroupMessage, e1ksskm.getStatu());
                 locationGroupMessageList.add(locationGroupMessage);
             }
             gLnLocationGroupMessage.setLocationGroupMessageList(locationGroupMessageList);
@@ -137,6 +142,15 @@ public class I0006MessageParser {
         }
     }
 
+    private void setStatusFlag(LocationGroupMessage locationGroupMessage, String statusFlag) {
+        if (DELETE_STATUS_FLAG.equals(statusFlag)) {
+            locationGroupMessage.setStatus(CrudOperation.DELETE);
+        } else if (ADD_STATUS_FLAG.equals(statusFlag)) {
+            locationGroupMessage.setStatus(CrudOperation.CREATE_UPDATE);
+        } else {
+            locationGroupMessage.setStatus(CrudOperation.UNDEFINED);
+        }
+    }
 
     public Map<String, Object> parseMetaData(I0006Message message) {
         Map<String, Object> metaDataMap = new HashMap(3);

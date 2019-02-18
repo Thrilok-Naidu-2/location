@@ -109,13 +109,15 @@ public class LocationGroupMessageHandler {
             LocationGroupMessage existingLocationGroupMessage = existingGlnLocationGroupsMessage.getLocationGroupMessageList().stream().filter(
                     currentLocationGroupMessage -> StringUtils.equals(locationGroupMessageToProcess.getLocationGroupId(), currentLocationGroupMessage.getLocationGroupId())).findAny().orElse(null);
             if (existingLocationGroupMessage == null) {         // Incoming location not existing
-                if (locationGroupMessageToProcess.getOperation() == CrudOperation.CREATE_UPDATE) {   // incoming operation is to create a none existing location group
+                if (locationGroupMessageToProcess.getOperation() == CrudOperation.CREATE_UPDATE
+                        && locationGroupMessageToProcess.getStatus() != CrudOperation.DELETE) {   // incoming operation is to create a none existing location group
                     if (!locationGroupMessageToProcess.getLastUpdatedSource().isBefore(existingGlnLocationGroupsMessage.getLastUpdatedSource())) {
                         existingGlnLocationGroupsMessage.getLocationGroupMessageList().add(locationGroupMessageToProcess);
                     }
                 }
             } else {
-                if (locationGroupMessageToProcess.getOperation() == CrudOperation.DELETE) {
+                if (locationGroupMessageToProcess.getOperation() == CrudOperation.DELETE
+                        || locationGroupMessageToProcess.getStatus() == CrudOperation.DELETE) {
                     if (!locationGroupMessageToProcess.getLastUpdatedSource().isBefore(existingLocationGroupMessage.getLastUpdatedSource())) {
                         existingGlnLocationGroupsMessage.getLocationGroupMessageList().remove(locationGroupMessageToProcess);
                     }
@@ -134,12 +136,24 @@ public class LocationGroupMessageHandler {
     }
 
     private void persistNewGlnLoationGroups(GlnLocationGroupMessage glnLocationGroupMessage, Map<String, Object> messageMetaData, Map<String, String> groupIdGroupNameMap) {
-        for (LocationGroupMessage locationGroupMessage : glnLocationGroupMessage.getLocationGroupMessageList()) {
-            locationGroupMessage.setLocationGroupName(getLocationGroupNameForLocationId(groupIdGroupNameMap, locationGroupMessage.getLocationGroupId()));
+        final List<LocationGroupMessage> locationGroupMessageList =
+                glnLocationGroupMessage.getLocationGroupMessageList()
+                .stream()
+                .filter(locationGroupMessage -> (locationGroupMessage.getStatus() == CrudOperation.CREATE_UPDATE
+                        && locationGroupMessage.getOperation() != CrudOperation.DELETE))
+                        .map(locationGroupMessage -> {
+                            locationGroupMessage
+                                    .setLocationGroupName(getLocationGroupNameForLocationId(groupIdGroupNameMap,
+                                            locationGroupMessage.getLocationGroupId()));
+                            return locationGroupMessage;
+                        })
+                .collect(Collectors.toList());
+        if (CollectionUtils.isNotEmpty(locationGroupMessageList)) {
+            glnLocationGroupMessage.setLocationGroupMessageList(locationGroupMessageList);
+            GlnLocationGroups glnLocationGroups = hierarchizeGlnLocationGroupMesage(glnLocationGroupMessage);
+            updateGlnLocationGroupsMetaData(glnLocationGroups, messageMetaData);
+            this.glnLocationGroupsRepository.save(glnLocationGroups);
         }
-        GlnLocationGroups glnLocationGroups = hierarchizeGlnLocationGroupMesage(glnLocationGroupMessage);
-        updateGlnLocationGroupsMetaData(glnLocationGroups, messageMetaData);
-        this.glnLocationGroupsRepository.save(glnLocationGroups);
     }
 
     private String getLocationGroupNameForLocationId(Map<String, String> groupIdGroupNameMap, String groupId) {
