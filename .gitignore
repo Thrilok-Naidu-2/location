@@ -61,3 +61,4 @@ gradle.properties
 /webservice-meta/package-lock.json
 /webservice-meta/package.json
 /webservice-meta/src/main/resources/application-credentials.yml
+/stackTest/src/stackTest/resources/keystore.jks
