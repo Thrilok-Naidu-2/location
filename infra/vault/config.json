@@ -10,6 +10,7 @@
     "extractor-data-integrity/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-extractor-data-integrity-credentials"
   },
   "keys" : {
-    "gradle.properties":"projects/mainframeservices/nexusProperties"
+    "gradle.properties":"projects/mainframeservices/nexusProperties",
+    "stackTest/src/stackTest/resources/keystore.jks":"projects/mainframeservices/keystore"
   }
 }
