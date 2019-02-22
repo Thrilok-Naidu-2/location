@@ -20,7 +20,7 @@ System.setProperty("sonar.host.url", "https://sonar-mainframeservices.platform.m
 System.setProperty("sonar.projectName", "location-service")
 System.setProperty("sonar.scm.disabled", "true")
 
-sourceCompatibility = 1.8
+sourceCompatibility = JavaVersion.VERSION_11
 subprojects {
     repositories {
         flatDir {
@@ -145,7 +145,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
         }
 
         javaApplication {
-            baseImage = "openjdk:8u121-jdk"
+            baseImage = "openjdk:11.0.1-jdk-slim"
             maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
             ports = [8080]
             tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
