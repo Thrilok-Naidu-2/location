@@ -55,7 +55,7 @@ public class ExtractTimeUtilsTest {
 
     @Test
     public void hasExpiredIfElapsedTimeEqualToExtractInterval() {
-        Instant currentTime = Instant.now();
+        Instant currentTime = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS);
 
