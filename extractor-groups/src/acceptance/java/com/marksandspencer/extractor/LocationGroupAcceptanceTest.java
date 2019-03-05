@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
 import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.helper.FileUtils;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -76,6 +77,12 @@ public class LocationGroupAcceptanceTest {
         Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
         ProducerFactory<LocationGroup, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         return new KafkaTemplate<>(pf);
+    }
+
+    @BeforeAll
+    public static void doFirst() {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
     }
 
     @BeforeEach
