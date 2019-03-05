@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -77,6 +78,12 @@ public class MessageProcessingAcceptanceTest {
 		Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
 		ProducerFactory<DataIntegrityResult, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
 		return new KafkaTemplate<>(pf);
+	}
+
+	@BeforeAll
+	public static void doFirst() {
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
 	}
 
 	@BeforeEach
