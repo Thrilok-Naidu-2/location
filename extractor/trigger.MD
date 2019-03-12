@@ -7,3 +7,4 @@
 - trigger build for dev vault test
 - trigger build for blackbox removal
 - Re-trigger build for blackbox removal
+- Trigger logback message size.

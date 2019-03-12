@@ -6,3 +6,4 @@
 ### Pre Dec 2018
 - trigger build for blackbox removal
 - trigger build for extractor group enum change.
+- Trigger logback message size.
