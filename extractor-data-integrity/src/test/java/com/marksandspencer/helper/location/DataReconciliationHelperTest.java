@@ -2,92 +2,38 @@ package com.marksandspencer.helper.location;
 
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
-import java.text.ParseException;
+import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
-import java.util.List;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.core.Is.is;
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class DataReconciliationHelperTest {
 
-	public static final String IDOC_NUMBER1 = "0000001643171231";
+	public static final String DATE_TIME_STRING_1 = "11.11.2011 11:11:11";
 
-	public static final String IDOC_NUMBER3 = "0000001643171331";
+	public static final String TIMESTAMP = "2011-11-11T11:11:11Z";
 
-	public static final String IDOC_NUMBER4 = "0000001643171431";
+	public static final String FLOORED_TIMESTAMP = "2011-11-11T00:00:00Z";
 
-	public static final String IDOC_NUMBER5 = "0000001643171531";
-
-	public static final String IDOC_NUMBER6 = "0000001643171631";
-
-
-	public static final String DATE_TIME_STRING_1 = "11.11.2011 00:00:00";
-
-	public static final String TIMESTAMP = "2011-11-11T00:00:00Z";
+	public static final String CEILED_TIMESTAMP = "2011-11-11T23:59:59Z";
 
 	public static final String DATETIME_PATTERN = "dd.MM.yyyy HH:mm:ss";
 
 
 	@Test
-	public void shouldReturnAdditionalRecordsFromLists() throws IOException, ParseException {
-		List<String> list1;
-		List<String> list2;
-		List<String> onlyInList1;
-		List<String> onlyInList2;
-		list1 = new ArrayList<>();
-		onlyInList1 = new ArrayList<>();
-		onlyInList2 = new ArrayList<>();
-		list1.add(IDOC_NUMBER1);
-		list1.add(IDOC_NUMBER3);
-		list1.add(IDOC_NUMBER4);
-		list1.add(IDOC_NUMBER5);
-
-		list2 = new ArrayList<>();
-		list2.add(IDOC_NUMBER1);
-		list2.add(IDOC_NUMBER3);
-		list2.add(IDOC_NUMBER4);
-		list2.add(IDOC_NUMBER6);
-		DataReconciliationHelper.compareSortedLists(list1, list2, onlyInList1, onlyInList2);
-		assertThat(onlyInList1.size(), is(1));
-		assertThat(onlyInList1.get(0), is(IDOC_NUMBER5));
-
-		assertThat(onlyInList2.size(), is(1));
-		assertThat(onlyInList2.get(0), is(IDOC_NUMBER6));
-
-	}
-
-	@Test
-	public void shouldReturnNoAdditionalRecordsData() {
-		List<String> list1;
-		List<String> list2;
-		List<String> onlyInList1;
-		List<String> onlyInList2;
-		list1 = new ArrayList<>();
-		onlyInList1 = new ArrayList<>();
-		onlyInList2 = new ArrayList<>();
-		list1.add(IDOC_NUMBER1);
-		list1.add(IDOC_NUMBER3);
-		list1.add(IDOC_NUMBER4);
-		list1.add(IDOC_NUMBER6);
-
-		list2 = new ArrayList<>();
-		list2.add(IDOC_NUMBER1);
-		list2.add(IDOC_NUMBER3);
-		list2.add(IDOC_NUMBER4);
-		list2.add(IDOC_NUMBER6);
-		DataReconciliationHelper.compareSortedLists(list1, list2, onlyInList1, onlyInList2);
-		assertThat(onlyInList1.size(), is(0));
-		assertThat(onlyInList1.size(), is(0));
-	}
-
-	@Test
 	public void testGetInstantForDateTimeIfDateTimeIsCorrectValue() {
 		assertEquals(DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString(), TIMESTAMP);
+	}
+
+	@Test
+	public void testGetRoundedInstantForDateTimeIfDateTimeIsCorrectValue() {
+		assertAll("Test Ceiling & Flooring for Time Component of DateTime Instant",
+				() -> assertEquals(DataReconciliationHelper.getRoundedInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN, LocalTime.MIN).toString(), FLOORED_TIMESTAMP, "Flooring Failed"),
+				() -> assertEquals(DataReconciliationHelper.getRoundedInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN, LocalTime.MAX).toString(), CEILED_TIMESTAMP, "Ceiling Failed")
+		);
+
 	}
 
 	@Test
