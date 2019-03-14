@@ -17,6 +17,7 @@ import org.springframework.util.CollectionUtils;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -65,8 +66,8 @@ public class I0882Parser {
 			if (!DataIntegrityConstants.ES_FRANCHISE_NAME.equals(mdHeader.getFranchiseName())) {
 				throw new Exception(DataIntegrityConstants.MSG_AS_FRANCHISE_NAME_INVALID);
 			}
-			Instant startTime = DataReconciliationHelper.getInstantForDateTime(mdHeader.getStartTime(), DATETIME_PATTERN);
-			Instant endTime = DataReconciliationHelper.getInstantForDateTime(mdHeader.getEndTime(), DATETIME_PATTERN);
+			Instant startTime = DataReconciliationHelper.getRoundedInstantForDateTime(mdHeader.getStartTime(), DATETIME_PATTERN, LocalTime.MIN);
+			Instant endTime = DataReconciliationHelper.getRoundedInstantForDateTime(mdHeader.getEndTime(), DATETIME_PATTERN, LocalTime.MAX);
 			Duration duration = Duration.between(startTime, endTime);
 			if (duration.toMillis() < 0 || duration.toDays() > DataIntegrityConstants.MAX_NO_OF_DAYS_FOR_IGNORING) {
 				throw new Exception(DataIntegrityConstants.MSG_AS_DATE_RANGE_EXCEEDS_MAXIMUM_DAYS_OR_IS_INVALID);
