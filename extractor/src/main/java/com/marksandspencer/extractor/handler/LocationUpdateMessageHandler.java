@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.domain.event.EventMetaData;
 import com.marksandspencer.extractor.domain.event.LocationUpdateEvent;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.repository.LocationRepository;
-import com.marksandspencer.location.service.EventHubService;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Change;
@@ -40,9 +39,6 @@ public class LocationUpdateMessageHandler {
 
     @Autowired
     private LocationRepository locationRepository;
-
-    @Autowired
-    private EventHubService eventHubService;
 
     public static final String pathToResource = "/api/locations/";
 
@@ -116,7 +112,6 @@ public class LocationUpdateMessageHandler {
             final ObjectNode objectNode = mapper.createObjectNode();
             objectNode.set("event" , new POJONode(event));
             final String eventString = mapper.writeValueAsString(objectNode);
-//            eventHubService.sendEvent(eventString);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -161,14 +156,6 @@ public class LocationUpdateMessageHandler {
 
     public void setLocationRepository(final LocationRepository locationRepository) {
         this.locationRepository = locationRepository;
-    }
-
-    public EventHubService getEventHubService() {
-        return eventHubService;
-    }
-
-    public void setEventHubService(final EventHubService eventHubService) {
-        this.eventHubService = eventHubService;
     }
 
     public void processLocations(final List<Location> locationList) {

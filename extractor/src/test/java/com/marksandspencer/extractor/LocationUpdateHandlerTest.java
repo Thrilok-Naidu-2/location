@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.factory.LocationFactory;
 import com.marksandspencer.extractor.handler.LocationUpdateMessageHandler;
 import com.marksandspencer.extractor.repository.LocationRepository;
-import com.marksandspencer.location.service.EventHubService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -15,9 +14,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
@@ -35,16 +32,12 @@ public class LocationUpdateHandlerTest {
 
     private LocationRepository locationRepository;
 
-    private EventHubService eventHubService;
-
     private LocationUpdateMessageHandler locationUpdateMessageHandler;
 
     @BeforeEach
     public void setUp() {
         locationRepository = mock(LocationRepository.class);
-        eventHubService = mock(EventHubService.class);
         locationUpdateMessageHandler = new LocationUpdateMessageHandler();
-        locationUpdateMessageHandler.setEventHubService(eventHubService);
         locationUpdateMessageHandler.setLocationRepository(locationRepository);
         ReflectionTestUtils.setField(locationUpdateMessageHandler, "baseUrl", baseUrl);
     }
@@ -63,29 +56,6 @@ public class LocationUpdateHandlerTest {
         final Location newLocation = LocationFactory.getLocation_001();
         locationUpdateMessageHandler.processMessageIfMoreRecentOrSameAsExisting(newLocation, existingLocation);
         verify(locationRepository , times(1)).save(newLocation );
-    }
-
-    @Test
-    public void testHandlerIfEventIsEmitted() {
-        final Location existingLocation = LocationFactory.getLocation_001();
-        final Location newLocation = LocationFactory.getLocation_001_Changed();
-        locationUpdateMessageHandler.processMessageIfMoreRecentOrSameAsExisting(newLocation , existingLocation);
-//        verify(eventHubService , times(1)).sendEvent(anyString());
-    }
-
-    @Test
-    public void testHandlerIfNoEventIsEmittedWhenValuesAreNotChanged() throws Exception {
-        final Location existingLocation = LocationFactory.getLocation_001();
-        locationUpdateMessageHandler.processMessageIfMoreRecentOrSameAsExisting(existingLocation, existingLocation);
-        verify(eventHubService, never()).sendEvent(anyString());
-    }
-
-    @Test
-    public void testHandlerIfNoEventIsEmittedWhenValuesAreOld() throws Exception {
-        final Location existingLocation = LocationFactory.getLocation_001();
-        final Location oldLocation = LocationFactory.getLocation_001_Old();
-        locationUpdateMessageHandler.processMessageIfMoreRecentOrSameAsExisting(oldLocation, existingLocation);
-        verify(eventHubService, never()).sendEvent(anyString());
     }
 
     @Test
