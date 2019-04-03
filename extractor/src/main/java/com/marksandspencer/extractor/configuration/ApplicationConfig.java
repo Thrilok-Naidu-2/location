@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.marksandspencer.location.service.EventHubService;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
@@ -41,16 +40,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
     public void setCollectionName(final String collectionName) {
         this.collectionName = collectionName;
-    }
-
-    @Bean
-    public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
-                                           @Value("${eventhub.sasKeyName}") final String sasKeyName,
-                                           @Value("${eventhub.storageAccountName}") final String storageAccountName,
-                                           @Value("${eventhub.storageAccountKey}") final String storageAccountKey,
-                                           @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
-                                           @Value("${eventhub.eventHubName}") final String eventHubName) {
-        return new EventHubService(sasKey, sasKeyName, storageAccountName, storageAccountKey, nameSpaceName, eventHubName);
     }
 
     @Bean
