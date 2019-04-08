@@ -1,0 +1,19 @@
+{
+  "name" : "location-service",
+  "displayName": "location-service",
+  "approvalType": "auto",
+  "attributes": [
+    {
+      "name": "access",
+      "value": "public"
+    }
+  ],
+  "description": "enterprise services location service",
+  "apiResources": [ "/**"],
+  "environments": [ "prod"],
+  "proxies": ["location-service"],
+  "quota": "5000",
+  "quotaInterval": "1",
+  "quotaTimeUnit": "minute",
+  "scopes": []
+}
