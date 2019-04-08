@@ -1,6 +1,0 @@
-{
-"host": "http://registry-account-01.documents.azure.com:443/api/locations/v1",
-"isEnabled": true,
-"name": "location",
-"port": 443
-}
