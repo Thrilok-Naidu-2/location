@@ -10,5 +10,6 @@ Tick when you have:
 Only after all points are checked should you merge.
 
 # Any commit
+- [ ] Jira ticket number
 - [ ] Readme updated
 - [ ] Docs including RAML updated 
