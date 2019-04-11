@@ -2,13 +2,12 @@
 title: location-service and location-dataextract-service
 version: v1
 baseUri: https://{host}/api/locations/v{apiversion} 
-#baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/location/{apiversion}
 description: This is the definition of the Location Service Domain.
 baseUriParameters:
   host:
     displayName: URI for the service
     type: string
-    enum: [ "location-service.dev.platform.mnscorp.net", "location-service-stage.dev.platform.mnscorp.net", "location-service.prod.services.mnscorp.net" ]
+    enum: [ "location-service.dev.platform.mnscorp.net", "location-service-stage.dev.platform.mnscorp.net", "location-service.prod.services.mnscorp.net","api-dev.marksandspencer.com","api.marksandspencer.com" ]
   apiversion:
     displayName: ApiVersion
     type: string
@@ -22,7 +21,17 @@ securitySchemes:
     description: |
       This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern](https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
-securedBy: [basic]
+  mns-apigee:
+    type: Pass Through
+    displayName: Apigee Tokens
+    description: When hitting the Apigee URLs this security scheme of Apigee Tokens must be used.  To get your application tokens you must have registered your app in Apigee.
+    describedBy: 
+      headers: 
+        Authorization:
+          required: true
+          pattern: "MSAuth apikey=.*, ?secretkey=.*"
+          example: "MSAuth apikey=RnCbl7, secretkey=4lqv2il"
+securedBy: [mns-apigee, basic]
 types: 
   common-error-response-json: !include common/common-error-response.schema.json
   BasicLocation:
