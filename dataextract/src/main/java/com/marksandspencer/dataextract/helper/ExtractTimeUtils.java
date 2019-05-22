@@ -11,8 +11,17 @@ public class ExtractTimeUtils {
 
     private final int estimatedTimeToCreateInSec;
 
+    private final ChronoUnit extractIntervalUnit;
+
+    private static final ChronoUnit DEFAULT_EXPIRY_TIME_UNIT = ChronoUnit.HOURS;
+
     public ExtractTimeUtils(int extractInterval, int estimatedTimeToCreateInSec) {
+        this(extractInterval, estimatedTimeToCreateInSec, DEFAULT_EXPIRY_TIME_UNIT);
+    }
+
+    public ExtractTimeUtils(final int extractInterval, final int estimatedTimeToCreateInSec, final ChronoUnit extractIntervalUnit) {
         this.extractInterval = extractInterval;
+        this.extractIntervalUnit = extractIntervalUnit;
         this.estimatedTimeToCreateInSec = estimatedTimeToCreateInSec;
     }
 
@@ -33,7 +42,7 @@ public class ExtractTimeUtils {
             return null;
         }
 
-        return createdAt.plus(extractInterval, ChronoUnit.HOURS);
+        return createdAt.plus(extractInterval, extractIntervalUnit);
     }
 
     public boolean hasExpired(Instant extractTime) {
@@ -41,8 +50,10 @@ public class ExtractTimeUtils {
 
         Instant currentTime = getCurrentTime();
 
-        return ChronoUnit.HOURS.between(extractTime, currentTime) >= extractInterval;
+        return extractIntervalUnit.between(extractTime, currentTime) >= extractInterval;
     }
 
-
+    public static ChronoUnit getExtractIntervalUnit(final String extractIntervalUnit) {
+        return ChronoUnit.valueOf(extractIntervalUnit);
+    }
 }

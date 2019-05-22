@@ -17,6 +17,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import static com.marksandspencer.dataextract.helper.ExtractTimeUtils.getExtractIntervalUnit;
+
 @Configuration
 public class LocationExtractConfig {
 
@@ -26,12 +28,13 @@ public class LocationExtractConfig {
     public static final String EXTRACT_STATUS_RECORD_NAME = "location";
 
     @Bean
-    public BlobContext locationBlobContext(@Value("${storage.blob.resourceContext.locationExtract.blobName}") final String blobName,
-												   @Value("${storage.blob.resourceContext.locationExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
-												   @Value("${storage.blob.resourceContext.locationExtract.containerName}") final String containerName,
-												   @Value("${storage.blob.resourceContext.locationExtract.extractInterval}") final int extractInterval) {
-        return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
-    }
+	public BlobContext locationBlobContext(@Value("${storage.blob.resourceContext.locationExtract.blobName}") final String blobName,
+										   @Value("${storage.blob.resourceContext.locationExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
+										   @Value("${storage.blob.resourceContext.locationExtract.containerName}") final String containerName,
+										   @Value("${storage.blob.resourceContext.locationExtract.extractInterval}") final int extractInterval,
+										   @Value("${storage.blob.resourceContext.locationExtract.extractIntervalUnit}") final String extractIntervalUnit) {
+		return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval), getExtractIntervalUnit(extractIntervalUnit));
+	}
 
     private int getAccessPolicyDuration(int extractInterval) {
         //We keep the access policy valid longer than the extract interval to avoid access problems due to system clock differences
@@ -51,8 +54,9 @@ public class LocationExtractConfig {
     @Bean
     public ExtractTimeUtils locationExtractTimeUtils(
             @Value("${storage.blob.resourceContext.locationExtract.extractInterval}") int extractInterval,
-            @Value("${storage.blob.resourceContext.locationExtract.estimatedTimeToCreateInSec}") int estimatedTimeToCreateInSec) {
-        return new ExtractTimeUtils(extractInterval, estimatedTimeToCreateInSec);
+            @Value("${storage.blob.resourceContext.locationExtract.estimatedTimeToCreateInSec}") int estimatedTimeToCreateInSec,
+            @Value("${storage.blob.resourceContext.locationGroupExtract.extractIntervalUnit}") final String extractIntervalUnit) {
+        return new ExtractTimeUtils(extractInterval, estimatedTimeToCreateInSec, getExtractIntervalUnit(extractIntervalUnit));
     }
 
     @Bean
@@ -83,5 +87,4 @@ public class LocationExtractConfig {
     public ResponseBuilder locationResponseBuilder(ExtractTimeUtils locationExtractTimeUtils, BlobManager locationBlobManager) {
         return new ResponseBuilder(locationExtractTimeUtils, locationBlobManager);
     }
-
 }
