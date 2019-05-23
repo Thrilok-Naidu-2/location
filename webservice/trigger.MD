@@ -19,3 +19,7 @@
 
 ### Feb 2019 26th 
 - trigger to push to new location blue/green pipeline
+
+### May 2019 23
+- trigger to test pipeline with kubectl version changed in dockerimage
+
