@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
+import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
@@ -33,7 +34,6 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTE
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.when;
-import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.startsWith;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -94,6 +94,8 @@ public abstract class BaseExtractAcceptanceTests {
     protected abstract String getExtractContentSchemaJson();
 
     protected abstract int getExtractInterval();
+
+    protected abstract String getExtractIntervalUnit();
 
     protected abstract int getEstimatedTimeToCreateInSec();
 
@@ -278,7 +280,7 @@ public abstract class BaseExtractAcceptanceTests {
     }
 
     protected Instant getTimeOutsideInterval() {
-        return Instant.now().minus(getExtractInterval() + 1, HOURS);
+        return Instant.now().minus(getExtractInterval() + 1, ExtractTimeUtils.getExtractIntervalUnit(getExtractIntervalUnit()));
     }
 
     protected Instant getCurrentTime() {
@@ -331,7 +333,7 @@ public abstract class BaseExtractAcceptanceTests {
         Instant createdAt = Instant.parse(created);
         Instant expiresAt = Instant.parse(expires);
 
-        assertEquals(getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
+        assertEquals(getExtractInterval(), ExtractTimeUtils.getExtractIntervalUnit(getExtractIntervalUnit()).between(createdAt, expiresAt));
     }
 
     @Test

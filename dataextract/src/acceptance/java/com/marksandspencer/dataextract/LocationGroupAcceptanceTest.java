@@ -58,6 +58,9 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
     @Value("${storage.blob.resourceContext.locationGroupExtract.blobName}")
     private String blobName;
 
+    @Value("${storage.blob.resourceContext.locationGroupExtract.extractIntervalUnit}")
+    private String extractIntervalUnit;
+
     private List<LocationGroup> locations;
 
     private List<LocationGroupMaster> locationGroupMasterList;
@@ -97,6 +100,11 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
     @Override
     protected int getEstimatedTimeToCreateInSec() {
         return estimatedTimeToCreateInSec;
+    }
+
+    @Override
+    protected String getExtractIntervalUnit() {
+        return extractIntervalUnit;
     }
 
     @Override
