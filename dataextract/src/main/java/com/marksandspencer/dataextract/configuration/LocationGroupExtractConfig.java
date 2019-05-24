@@ -19,6 +19,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import static com.marksandspencer.dataextract.helper.ExtractTimeUtils.getExtractIntervalUnit;
+
 @Configuration
 public class LocationGroupExtractConfig {
 
@@ -31,8 +33,9 @@ public class LocationGroupExtractConfig {
     public BlobContext locationGroupBlobContext(@Value("${storage.blob.resourceContext.locationGroupExtract.blobName}") final String blobName,
                                                 @Value("${storage.blob.resourceContext.locationGroupExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
                                                 @Value("${storage.blob.resourceContext.locationGroupExtract.containerName}") final String containerName,
-                                                @Value("${storage.blob.resourceContext.locationGroupExtract.extractInterval}") final int extractInterval) {
-        return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
+                                                @Value("${storage.blob.resourceContext.locationGroupExtract.extractInterval}") final int extractInterval,
+                                                @Value("${storage.blob.resourceContext.locationGroupExtract.extractIntervalUnit}") final String extractIntervalUnit) {
+        return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval), getExtractIntervalUnit(extractIntervalUnit));
     }
 
     private int getAccessPolicyDuration(int extractInterval) {
@@ -53,8 +56,9 @@ public class LocationGroupExtractConfig {
     @Bean
     public ExtractTimeUtils locationGroupExtractTimeUtils(
             @Value("${storage.blob.resourceContext.locationGroupExtract.extractInterval}") int extractInterval,
-            @Value("${storage.blob.resourceContext.locationGroupExtract.estimatedTimeToCreateInSec}") int estimatedTimeToCreateInSec) {
-        return new ExtractTimeUtils(extractInterval, estimatedTimeToCreateInSec);
+            @Value("${storage.blob.resourceContext.locationGroupExtract.estimatedTimeToCreateInSec}") int estimatedTimeToCreateInSec,
+            @Value("${storage.blob.resourceContext.locationGroupExtract.extractIntervalUnit}") final String extractIntervalUnit) {
+        return new ExtractTimeUtils(extractInterval, estimatedTimeToCreateInSec, getExtractIntervalUnit(extractIntervalUnit));
     }
 
     @Bean

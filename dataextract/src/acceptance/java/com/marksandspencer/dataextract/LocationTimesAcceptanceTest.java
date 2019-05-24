@@ -51,6 +51,9 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
     @Value("${storage.blob.resourceContext.locationTimesExtract.blobName}")
     private String blobName;
 
+    @Value("${storage.blob.resourceContext.locationTimesExtract.extractIntervalUnit}")
+    private String extractIntervalUnit;
+
     private List<LocationTimes> testEntities;
 
     @Override
@@ -81,6 +84,11 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
     @Override
     protected int getExtractInterval() {
         return extractInterval;
+    }
+
+    @Override
+    protected String getExtractIntervalUnit() {
+        return extractIntervalUnit;
     }
 
     @Override
