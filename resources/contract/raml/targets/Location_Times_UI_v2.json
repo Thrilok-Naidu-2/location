@@ -1,0 +1,159 @@
+  1 {
+  2   "definitions": {},
+  3   "$schema": "http://json-schema.org/draft-06/schema#",
+  5   "type": "object",
+  7   "required": [
+  8     "locationId",
+  9     "hourTypes"
+ 10   ],
+ 11   "properties": {
+ 12     "locationId": {
+ 14       "type": "string",
+ 		"description": "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)",
+ "minLength": 13,
+			"maxLength": 13,
+ "examples": [
+ 18         "2884567890646"
+ 19       ],
+ 20       "pattern": "^[0-9]{13}$"
+ 21     },
+ 22     "sapSiteCode": {
+ 24       "type": "string",
+ 			"description": "legacy site ID from SAP for applications not able to build GLN. Mapping of I005/Site/Site",
+ 25       "examples": [
+ 26         "1234"
+ 27       ],
+ "minLength": 4,
+			"maxLength": 4,
+ 28       "pattern": "^[0-9]{4}$"
+ 29     },
+ 30     "hourTypes": {
+ 32       "type": "array",
+ 33       "minItems": 1,
+ 34       "items": {
+ 36         "type": "object",
+ 38         "required": [
+ 39           "hourType",
+ 40           "coreHours",
+ 41           "specialHours"
+ 42         ],
+ 43         "properties": {
+ 44           "hourType": {
+ 46             "type": "string",
+ 48             "default": "Store Opening Hours",
+ 49             "examples": [
+ 50               "Store Opening Hours"
+ 51             ],
+ 52             "pattern": "^(.*)$"
+ 53           },
+ 54           "coreHours": {
+ 56             "type": "array",
+ 57             "maxItems": 7,
+ 58             "minItems": 1,
+ 59             "uniqueItems": true,
+ 60             "items": {
+ 62               "type": "object",
+ 63               "required": [
+ 64                 "day",
+ 65                 "open",
+ 66                 "close"
+ 67               ],
+ 68               "properties": {
+ 69                 "day": {
+ 71                   "type": "string",
+ 72                   "enum": [
+ 73                     "Monday",
+ 74                     "Tuesday",
+ "Wednesday", "Thursday","Friday","Saturday","Sunday"
+ 75                   ],
+ 76                   "examples": [
+ 77                     "Monday"
+ 78                   ]
+ 79                 },
+ 80                 "open": {
+ 82                   "type": "string",
+ 83                   "default": "09:00",
+ 84                   "examples": [
+ 85                     "09:00"
+ 86                   ],
+ 87                   "minLength": 5,
+ 88                   "maxLength": 5,
+ 89                   "pattern": "^[0-2][0-9]:[0-5][0-9]$",
+ 90                   "format": "time"
+ 91                 },
+ 92                 "close": {
+ 94                   "type": "string",
+ 95                   "default": "21:00",
+ 96                   "examples": [
+ 97                     "22:00"
+ 98                   ],
+ 99                   "minLength": 5,
+100                   "maxLength": 5,
+101                   "pattern": "^[0-2][0-9]:[0-5][0-9]$",
+102                   "format": "time"
+103                 }
+104               }
+105             }
+106           },
+107           "specialHours": {
+109             "type": "array",
+111             "items": {
+113               "type": "object",
+115               "required": [
+116                 "name",
+117                 "open",
+118                 "close",
+119                 "state"
+120               ],
+121               "properties": {
+122                 "name": {
+124                   "type": "string",
+125                   "examples": [
+126                     "Christmas Day"
+127                   ],
+128                   "minLength": 3,
+129                   "pattern": "^(.*)$"
+130                 },
+131                 "description": {
+133                   "type": "string",
+134                   "examples": [
+135                     "This is maintenance day"
+136                   ],
+137                   "pattern": "^(.*)$"
+138                 },
+139                 "open": {
+141                   "type": "string",
+142                   "examples": [
+143                     "2015-12-23T08:00:00Z"
+144                   ],
+145                   "pattern": "^(.*)$",
+146                   "format": "date-time"
+147                 },
+148                 "close": {
+150                   "type": "string",
+151                   "examples": [
+152                     "2015-12-23T22:00:00Z"
+153                   ],
+154                   "pattern": "^(.*)$",
+155                   "format": "date-time"
+156                 },
+157                 "state": {
+159                   "type": "string",
+160                   "enum": [
+161                     "open",
+162                     "closed"
+163                   ],
+164                   "default": "open",
+165                   "examples": [
+166                     "closed",
+167                     "open"
+168                   ]
+170                 }
+171               }
+172             }
+173           }
+174         }
+175       }
+176     }
+177   }
+178 }
