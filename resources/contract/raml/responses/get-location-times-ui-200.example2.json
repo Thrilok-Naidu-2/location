@@ -1,0 +1,115 @@
+{
+  "locationId": "100000245669",
+  "locationName": "Kensington",
+  "sapSiteCode": "4566",
+  "facilities": [],
+  "services": [
+    {
+      "serviceId": "SVC_BANK",
+      "serviceName": "M&S Bank"
+    }
+  ],
+  "hourTypes": [
+    {
+      "hourTypeId": "STORE_OPEN_HOURS",
+      "hourTypeName": "Store Opening Hours",
+      "coreHours": [
+        {
+          "day": "Sunday",
+          "open": "06:01",
+          "close": "16:31"
+        },
+        {
+          "day": "Monday",
+          "open": "06:02",
+          "close": "16:32"
+        },
+        {
+          "day": "Tuesday",
+          "open": "06:03",
+          "close": "16:33"
+        },
+        {
+          "day": "Wednesday",
+          "open": "06:04",
+          "close": "16:34"
+        },
+        {
+          "day": "Thursday",
+          "open": "06:05",
+          "close": "16:35"
+        },
+        {
+          "day": "Friday",
+          "open": "06:06",
+          "close": "16:36"
+        },
+        {
+          "day": "Saturday",
+          "open": "06:07",
+          "close": "16:37"
+        }
+      ],
+      "specialHours": [
+        {
+          "name": "Christmas Day",
+          "date": "2019-12-25",
+          "openTime": "00:00",
+          "closeTime": "23:59",
+          "state": "closed"
+        }
+      ]
+    },
+    {
+      "hourTypeId": "SVC_BANK",
+      "hourTypeName": "M&S Bank",
+      "coreHours": [
+        {
+          "day": "Sunday",
+          "open": "09:00",
+          "close": "16:30"
+        },
+        {
+          "day": "Monday",
+          "open": "09:00",
+          "close": "16:30"
+        },
+        {
+          "day": "Tuesday",
+          "open": "09:00",
+          "close": "16:30"
+        },
+        {
+          "day": "Wednesday",
+          "open": "09:00",
+          "close": "16:30"
+        },
+        {
+          "day": "Thursday",
+          "open": "09:00",
+          "close": "16:30"
+        },
+        {
+          "day": "Friday",
+          "open": "09:00",
+          "close": "16:30"
+        },
+        {
+          "day": "Saturday",
+          "open": "09:00",
+          "close": "16:30"
+        }
+      ],
+      "specialHours": [
+        {
+          "name": "Training",
+          "description": "All colleagues at Bank Training",
+          "date": "2019-11-02",
+          "openTime": "00:00",
+          "closeTime": "23:59",
+          "state": "closed"
+        }
+      ]
+    }
+  ]
+}
