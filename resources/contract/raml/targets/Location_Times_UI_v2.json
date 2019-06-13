@@ -1,159 +1,329 @@
-  1 {
-  2   "definitions": {},
-  3   "$schema": "http://json-schema.org/draft-06/schema#",
-  5   "type": "object",
-  7   "required": [
-  8     "locationId",
-  9     "hourTypes"
- 10   ],
- 11   "properties": {
- 12     "locationId": {
- 14       "type": "string",
- 		"description": "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)",
- "minLength": 13,
-			"maxLength": 13,
- "examples": [
- 18         "2884567890646"
- 19       ],
- 20       "pattern": "^[0-9]{13}$"
- 21     },
- 22     "sapSiteCode": {
- 24       "type": "string",
- 			"description": "legacy site ID from SAP for applications not able to build GLN. Mapping of I005/Site/Site",
- 25       "examples": [
- 26         "1234"
- 27       ],
- "minLength": 4,
-			"maxLength": 4,
- 28       "pattern": "^[0-9]{4}$"
- 29     },
- 30     "hourTypes": {
- 32       "type": "array",
- 33       "minItems": 1,
- 34       "items": {
- 36         "type": "object",
- 38         "required": [
- 39           "hourType",
- 40           "coreHours",
- 41           "specialHours"
- 42         ],
- 43         "properties": {
- 44           "hourType": {
- 46             "type": "string",
- 48             "default": "Store Opening Hours",
- 49             "examples": [
- 50               "Store Opening Hours"
- 51             ],
- 52             "pattern": "^(.*)$"
- 53           },
- 54           "coreHours": {
- 56             "type": "array",
- 57             "maxItems": 7,
- 58             "minItems": 1,
- 59             "uniqueItems": true,
- 60             "items": {
- 62               "type": "object",
- 63               "required": [
- 64                 "day",
- 65                 "open",
- 66                 "close"
- 67               ],
- 68               "properties": {
- 69                 "day": {
- 71                   "type": "string",
- 72                   "enum": [
- 73                     "Monday",
- 74                     "Tuesday",
- "Wednesday", "Thursday","Friday","Saturday","Sunday"
- 75                   ],
- 76                   "examples": [
- 77                     "Monday"
- 78                   ]
- 79                 },
- 80                 "open": {
- 82                   "type": "string",
- 83                   "default": "09:00",
- 84                   "examples": [
- 85                     "09:00"
- 86                   ],
- 87                   "minLength": 5,
- 88                   "maxLength": 5,
- 89                   "pattern": "^[0-2][0-9]:[0-5][0-9]$",
- 90                   "format": "time"
- 91                 },
- 92                 "close": {
- 94                   "type": "string",
- 95                   "default": "21:00",
- 96                   "examples": [
- 97                     "22:00"
- 98                   ],
- 99                   "minLength": 5,
-100                   "maxLength": 5,
-101                   "pattern": "^[0-2][0-9]:[0-5][0-9]$",
-102                   "format": "time"
-103                 }
-104               }
-105             }
-106           },
-107           "specialHours": {
-109             "type": "array",
-111             "items": {
-113               "type": "object",
-115               "required": [
-116                 "name",
-117                 "open",
-118                 "close",
-119                 "state"
-120               ],
-121               "properties": {
-122                 "name": {
-124                   "type": "string",
-125                   "examples": [
-126                     "Christmas Day"
-127                   ],
-128                   "minLength": 3,
-129                   "pattern": "^(.*)$"
-130                 },
-131                 "description": {
-133                   "type": "string",
-134                   "examples": [
-135                     "This is maintenance day"
-136                   ],
-137                   "pattern": "^(.*)$"
-138                 },
-139                 "open": {
-141                   "type": "string",
-142                   "examples": [
-143                     "2015-12-23T08:00:00Z"
-144                   ],
-145                   "pattern": "^(.*)$",
-146                   "format": "date-time"
-147                 },
-148                 "close": {
-150                   "type": "string",
-151                   "examples": [
-152                     "2015-12-23T22:00:00Z"
-153                   ],
-154                   "pattern": "^(.*)$",
-155                   "format": "date-time"
-156                 },
-157                 "state": {
-159                   "type": "string",
-160                   "enum": [
-161                     "open",
-162                     "closed"
-163                   ],
-164                   "default": "open",
-165                   "examples": [
-166                     "closed",
-167                     "open"
-168                   ]
-170                 }
-171               }
-172             }
-173           }
-174         }
-175       }
-176     }
-177   }
-178 }
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "type": "object",
+  "definitions": {
+    "location": {
+      "definitions": {
+        "locationId": {
+          "type": "string",
+          "description": "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)",
+          "minLength": 13,
+          "maxLength": 13,
+          "examples": [
+            "2884567890646"
+          ],
+          "pattern": "^[0-9]{13}$"
+        },
+        "locationName": {
+          "type": "string",
+          "description": "Recognised name of Location. Mapping I005/Site/Contacts/SupplierName",
+          "maxLength": 35,
+          "examples": [
+            "Marble Arch"
+          ]
+        },
+        "sapSiteCode": {
+          "type": "string",
+          "description": "legacy site ID from SAP for applications not able to build GLN. Mapping of I005/Site/Site",
+          "examples": [
+            "1234"
+          ],
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[0-9]{4}$"
+        },
+        "facilityId": {
+          "type": "string",
+          "enum": [
+            "FCT_CARPRK",
+            "FCT_CBYCAR",
+            "FCT_BBYCHNG",
+            "FCT_TOLT"
+          ]
+        },
+        "facilityName": {
+          "type": "string",
+          "enum": [
+            "Car parking",
+            "Collect by car",
+            "Baby changing facilities",
+            "Toilets"
+          ]
+        },
+        "serviceId": {
+          "type": "string",
+          "enum": [
+            "STORE_OPEN_HOURS",
+            "SVC_BRAFIT",
+            "SVC_CAFE",
+            "SVC_CASHMC",
+            "SVC_CLHCD",
+            "SVC_CLHO",
+            "SVC_FITRMM",
+            "SVC_FITRMW",
+            "SVC_FOOD",
+            "SVC_FPOD",
+            "SVC_HPOL",
+            "SVC_PRCO",
+            "SVC_REFUND",
+            "SVC_WCOD",
+            "SVC_WIFI",
+            "SVC_WINE",
+            "SVC_BURCHG",
+            "SVC_TAXFRSHP",
+            "SVC_BANK",
+            "SVC_TAIL",
+            "SVC_ESPBAR",
+            "SVC_BILSTFAV",
+            "SVC_HOTFOOD",
+            "SVC_KTCHN",
+            "SVC_DELIBAR",
+            "SVC_MMOS"
+          ]
+        },
+        "serviceName": {
+          "type": "string",
+          "enum": [
+            "Store Opening Hours",
+            "Bra fitting",
+            "M&S Cafe",
+            "Cash machine",
+            "Clothing & Home collection desk",
+            "Clothing & Home ordering",
+            "Fitting rooms(men)",
+            "Fitting rooms(women)",
+            "Food ordering",
+            "Flower & Plant ordering",
+            "Hamper ordering",
+            "Personalised Cake ordering",
+            "Refund & exchange",
+            "Wedding Cake ordering",
+            "Free Wi-Fi",
+            "Wine ordering",
+            "Bureau de Change",
+            "Tax free shopping",
+            "M&S Bank",
+            "Men's tailoring & alterations",
+            "Espresso Bar",
+            "Bilingual staff available",
+            "Hot Food to Go",
+            "M&S Kitchen",
+            "Deli Bar",
+            "Mens Made to Order Suits"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": ["open", "closed"],
+          "default": "open"
+        },
+        "day": {
+          "type": "string",
+          "enum": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "examples": [
+            "Monday"
+          ]
+        },
+        "time": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        }
+      }
+    }
+  },
+  "required": [
+    "locationId",
+    "locationName",
+    "facilities",
+    "services",
+    "hourTypes"
+  ],
+  "properties": {
+    "locationId": {
+      "$ref": "#/definitions/location/definitions/locationId"
+    },
+    "locationName": {
+      "$ref": "#/definitions/location/definitions/locationName"
+    },
+    "sapSiteCode": {
+      "$ref": "#/definitions/location/definitions/sapSiteCode"
+    },
+    "facilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "facilityId",
+          "facilityName"
+        ],
+        "properties": {
+          "facilityId": {
+            "$ref": "#/definitions/location/definitions/facilityId"
+          },
+          "facilityName": {
+            "$ref": "#/definitions/location/definitions/facilityName"
+          }
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": [
+          "serviceId",
+          "serviceName"
+        ],
+        "properties": {
+          "serviceId": {
+            "$ref": "#/definitions/location/definitions/serviceId"
+          },
+          "serviceName": {
+            "$ref": "#/definitions/location/definitions/serviceName"
+          }
+        }
+      }
+    },
+    "hourTypes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "hourTypeId",
+          "hourTypeName",
+          "coreHours",
+          "specialHours"
+        ],
+        "properties": {
+          "hourTypeId": {
+            "type": "string",
+            "oneOf": [
+              {
+                "$ref": "#/definitions/location/definitions/serviceId"
+              },
+              {
+                "$ref": "#/definitions/location/definitions/facilityId"
+              }
+            ],
+            "default": "STORE_OPEN_HOURS",
+            "examples": [
+              "STORE_OPEN_HOURS"
+            ]
+          },
+          "hourTypeName": {
+            "type": "string",
+            "oneOf": [
+              {
+                "$ref": "#/definitions/location/definitions/serviceName"
+              },
+              {
+                "$ref": "#/definitions/location/definitions/facilityName"
+              }
+            ],
+            "default": "Store Opening Hours",
+            "examples": [
+              "Store Opening Hours"
+            ]
+          },
+          "coreHours": {
+            "type": "array",
+            "maxItems": 7,
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "required": [
+                "day",
+                "open",
+                "close"
+              ],
+              "properties": {
+                "day": {
+                  "$ref": "#/definitions/location/definitions/day"
+                },
+                "open": {
+                  "$ref": "#/definitions/location/definitions/time",
+                  "default": "09:00",
+                  "examples": [
+                    "09:00"
+                  ]
+                },
+                "close": {
+                  "$ref": "#/definitions/location/definitions/time",
+                  "default": "21:00",
+                  "examples": [
+                    "22:00"
+                  ]
+                }
+              }
+            }
+          },
+          "specialHours": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "date",
+                "openTime",
+                "closeTime",
+                "state"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "default": "General Exception",
+                  "examples": [
+                    "Christmas Day"
+                  ],
+                  "minLength": 3
+                },
+                "description": {
+                  "type": "string",
+                  "examples": [
+                    "This is maintenance day"
+                  ]
+                },
+                "date": {
+                  "type": "string",
+                  "examples": [
+                    "2015-12-23"
+                  ],
+                  "format": "full-date"
+                },
+                "openTime": {
+                  "$ref": "#/definitions/location/definitions/time",
+                  "examples": [
+                    "08:00"
+                  ]
+                },
+                "closeTime": {
+                  "$ref": "#/definitions/location/definitions/time",
+                  "examples": [
+                    "22:00"
+                  ]
+                },
+                "state": {
+                  "$ref": "#/definitions/location/definitions/state",
+                  "default": "closed"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

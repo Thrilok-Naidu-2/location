@@ -1,0 +1,67 @@
+{
+  "locationId": "1000000004399",
+  "locationName": "Marble Arch",
+  "sapSiteCode": "0439",
+  "facilities": [],
+  "services": [],
+  "hourTypes": [
+    {
+      "hourTypeId": "STORE_OPEN_HOURS",
+      "hourTypeName": "Store Opening Hours",
+      "coreHours": [
+        {
+          "day": "Sunday",
+          "open": "06:01",
+          "close": "16:31"
+        },
+        {
+          "day": "Monday",
+          "open": "06:02",
+          "close": "16:32"
+        },
+        {
+          "day": "Tuesday",
+          "open": "06:03",
+          "close": "16:33"
+        },
+        {
+          "day": "Wednesday",
+          "open": "06:04",
+          "close": "16:34"
+        },
+        {
+          "day": "Thursday",
+          "open": "06:05",
+          "close": "16:35"
+        },
+        {
+          "day": "Friday",
+          "open": "06:06",
+          "close": "16:36"
+        },
+        {
+          "day": "Saturday",
+          "open": "06:07",
+          "close": "16:37"
+        }
+      ],
+      "specialHours": [
+        {
+          "name": "Christmas Day",
+          "date": "2019-12-25",
+          "openTime": "00:00",
+          "closeTime": "23:59",
+          "state": "closed"
+        },
+        {
+          "name": "Maintenance",
+          "description": "Mending freezer",
+          "date": "2019-10-13",
+          "openTime": "10:00",
+          "closeTime": "17:00",
+          "state": "open"
+        }
+      ]
+    }
+  ]
+}
