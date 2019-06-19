@@ -1,9 +1,5 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
   "type": "object",
-  "properties": {
-    "locationTimes": {
-      "$ref": "location-times-ui.schema.json#/properties/location"
-    }
-  }
+  "$ref": "location-times-ui.schema.json#/properties/location"
 }

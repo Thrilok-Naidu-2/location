@@ -1,8 +1,13 @@
 {
-  "locationId": "100000245669",
+  "locationId": "5012068044914",
   "locationName": "Kensington",
   "sapSiteCode": "4566",
-  "facilities": [],
+  "facilities": [
+    {
+      "facilityId": "FCT_CARPRK",
+      "facilityName": "Car parking"
+    }
+  ],
   "services": [
     {
       "serviceId": "SVC_BANK",
@@ -48,56 +53,6 @@
           "day": "Saturday",
           "open": "06:07",
           "close": "16:37"
-        }
-      ],
-      "specialHours": [
-        {
-          "name": "Christmas Day",
-          "date": "2019-12-25",
-          "openTime": "00:00",
-          "closeTime": "23:59",
-          "state": "closed"
-        }
-      ]
-    },
-    {
-      "hourTypeId": "SVC_BANK",
-      "hourTypeName": "M&S Bank",
-      "coreHours": [
-        {
-          "day": "Sunday",
-          "open": "09:00",
-          "close": "16:30"
-        },
-        {
-          "day": "Monday",
-          "open": "09:00",
-          "close": "16:30"
-        },
-        {
-          "day": "Tuesday",
-          "open": "09:00",
-          "close": "16:30"
-        },
-        {
-          "day": "Wednesday",
-          "open": "09:00",
-          "close": "16:30"
-        },
-        {
-          "day": "Thursday",
-          "open": "09:00",
-          "close": "16:30"
-        },
-        {
-          "day": "Friday",
-          "open": "09:00",
-          "close": "16:30"
-        },
-        {
-          "day": "Saturday",
-          "open": "09:00",
-          "close": "16:30"
         }
       ],
       "specialHours": [

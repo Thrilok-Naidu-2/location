@@ -5,6 +5,7 @@ import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationGroup;
 import com.marksandspencer.location.domain.location.times.LocationTimes;
+import com.marksandspencer.location.domain.location.times.ui.LocationTimesUI;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.repository.LocationGroupRepository;
 import com.marksandspencer.location.repository.LocationRepository;
@@ -48,6 +49,8 @@ public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
 
+	private static final String V2 = "v2/";
+
 	private static final String DEFAULT_LOCATION_ID = LocationFactory.DEFAULT_LOCATION_ID;
 
 	@Autowired
@@ -76,6 +79,8 @@ public class DownstreamIntegrationTest {
 
 	private final String locationTimesPath = "times/";
 
+	private final String sapSiteCodePath = "sapSiteCode/";
+
 	private int initialData;
 
 	private List<Location> newlyCreatedLocations;
@@ -88,9 +93,13 @@ public class DownstreamIntegrationTest {
 
 	private LocationTimes testLocationTimes = buildLocationTimesTestData();
 
+	private LocationTimesUI testLocationTimesUI = buildLocationTimesUITestData();
+
 	private String mockLocationId = "0000000000001";
 
 	private String mockLocationName = "Do";
+
+	private String mockSapSiteCode = "0106";
 
 	private static final String APPLICATION_NAME_HEADER = "Application-Name";
 
@@ -104,6 +113,10 @@ public class DownstreamIntegrationTest {
 
 	private LocationTimes buildLocationTimesTestData() {
 		return LocationTimesTestDataFactory.getDefaultLocationTimes();
+	}
+
+	private LocationTimesUI buildLocationTimesUITestData() {
+		return LocationTimesTestDataFactory.getDefaultLocationTimesUI();
 	}
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
@@ -150,9 +163,9 @@ public class DownstreamIntegrationTest {
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.accept(MediaType.APPLICATION_JSON_VALUE).config(relaxedValidationConfig)
-		.when()
+				.when()
 				.get(path + V1 + "listing")
-		.then()
+				.then()
 				.statusCode(200)
 				.body("locations.listing.totalElements", equalTo(initialData + 1));
 	}
@@ -162,9 +175,9 @@ public class DownstreamIntegrationTest {
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
-		.when()
+				.when()
 				.get(path + V1 + getLocationPathId + testService.getLocationId())
-		.then()
+				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-200.schema.json"));
 	}
@@ -176,9 +189,9 @@ public class DownstreamIntegrationTest {
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
 				.body("{\"locationId\":[\"" + DEFAULT_LOCATION_ID + "\",\"fakeid*!_***&&&&\"]}")
-		.when()
+				.when()
 				.post(path + V1 + "details")
-		.then()
+				.then()
 				.statusCode(200)
 				.body("locations.size()", equalTo(1))
 				.body("locations[0].locationId", equalTo(DEFAULT_LOCATION_ID));
@@ -189,11 +202,40 @@ public class DownstreamIntegrationTest {
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
-		.when()
+				.when()
 				.get(path + V1 + "search?locationId=" + mockLocationId + "&locationName=" + mockLocationName)
-		.then()
+				.then()
 				.statusCode(200);
 	}
+
+	@Test
+	public void getLocationTimesBysapSiteCode() {
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.when()
+				.get(path + V2 + sapSiteCodePath  + testLocationTimesUI.getSapSiteCode())
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/location-times-ui.schema.json"));
+	}
+
+
+	@Test
+	public void getLocationUpdate() {
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body(buildLocationTimesUITestData())
+				.when()
+				.post(path + V2 + "updateLocation/")
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/location-times-ui.schema.json"));
+
+	}
+
 
 	@Test
 	public void getLocationTimesById() {

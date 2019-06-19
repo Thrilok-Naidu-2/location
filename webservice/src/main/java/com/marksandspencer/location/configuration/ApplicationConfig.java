@@ -40,6 +40,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.locationTimesCollection}")
 	private String locationTimesCollection;
 
+	@Value("${spring.data.mongodb.locationTimesUICollection}")
+	private String locationTimesUICollection;
+
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
@@ -119,6 +122,14 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		this.locationGroupCollection = locationGroupCollection;
 	}
 
+	public String getLocationTimesUICollection() {
+		return locationTimesUICollection;
+	}
+
+	public void setLocationTimesUICollection(String locationTimesUICollection) {
+		this.locationTimesUICollection = locationTimesUICollection;
+	}
+
 	@Bean
 	public WebServerFactory servletContainer() {
 		final TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory();
@@ -132,7 +143,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	public FilterRegistrationBean filterBean() {
 		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
 		filterRegBean.setFilter(new LoggingFilter(appUuidKey));
-		filterRegBean.addUrlPatterns("/api/locations/v1/*");
+		filterRegBean.addUrlPatterns("/api/locations/*");
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");
 		return filterRegBean;
