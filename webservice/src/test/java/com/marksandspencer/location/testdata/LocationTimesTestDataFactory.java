@@ -4,6 +4,15 @@ import com.marksandspencer.location.domain.location.times.LocationTimes;
 import com.marksandspencer.location.domain.location.times.OperationalTimesSchedule;
 import com.marksandspencer.location.domain.location.times.WeeklySchedule;
 import com.marksandspencer.location.domain.location.times.WeeklyScheduleException;
+import com.marksandspencer.location.domain.location.times.ui.LocationTimesUI;
+
+
+import static com.marksandspencer.location.testdata.LocationTimesUIFactory.hourTypes;
+import static com.marksandspencer.location.testdata.LocationTimesUIFactory.facilities;
+import static com.marksandspencer.location.testdata.LocationTimesUIFactory.services;
+import static com.marksandspencer.location.testdata.LocationTimesUIFactory.locationTimesUI;
+import static com.marksandspencer.location.testdata.LocationTimesUIFactory.coreHours;
+import static com.marksandspencer.location.testdata.LocationTimesUIFactory.specialHours;
 
 import static com.marksandspencer.location.testdata.LocationTimesFactory.base;
 import static com.marksandspencer.location.testdata.LocationTimesFactory.exception;
@@ -34,6 +43,16 @@ public class LocationTimesTestDataFactory {
 
 	private static final long LOCATION_ID_BASE = 1000000004396L;
 
+	private static final String DEFAULT_LOCATION_ID1 = "1000000004399";
+
+	private static final String DEFAULT_SAP_SITE_CODE = "0439";
+
+	private static final String DEFAULT_NAME = "Marble Arch";
+
+	private static final String HOUR_TYPE_ID = "STORE_OPEN_HOURS";
+
+	private static final String HOUR_TYPE_NAME = "Store Opening Hours";
+
 	/**
 	 * create a mock list of locationTimes.
 	 * @return @link LocationTimes}
@@ -62,6 +81,27 @@ public class LocationTimesTestDataFactory {
 								saturday("08:07", "18:37"))
 				));
 	}
+
+	/**
+	 * create a mock list of locationTimes.
+	 * @return @link LocationTimes}
+	 */
+	public static LocationTimesUI getDefaultLocationTimesUI() {
+		return locationTimesUI(
+				DEFAULT_LOCATION_ID1,
+				DEFAULT_SAP_SITE_CODE,
+				DEFAULT_NAME,
+				facilities("FCT_CARPRK", "Car parking"),
+				services("SVC_BANK", "M&S Bank"),
+				hourTypes(
+						HOUR_TYPE_ID,
+						HOUR_TYPE_NAME,
+						coreHours("sunday", "06:01", "16:31"),
+						specialHours("sunday", "description test", "open", "2016-08-29", "10:30", "16:31")
+				));
+	}
+
+
 
 	public static LocationTimes createLocationTimesWithNoTradingHours() {
 		return locationTimes(locationId(1), NO_TRADING_HOURS);
@@ -170,27 +210,27 @@ public class LocationTimesTestDataFactory {
 
 	public static LocationTimes createLocationTimesWithNoExceptionStartOrEndTime() {
 		return locationTimes(
-						locationId(8),
-						tradingHours(
-								base(
-										sunday("06:01", "16:31"),
-										monday("06:02", "16:32"),
-										tuesday("06:03", "16:33"),
-										wednesday("06:04", "16:34"),
-										thursday("06:05", "16:35"),
-										friday("06:06", "16:36"),
-										saturday("06:07", "16:37")),
-								exception(
-										validFrom("2017-10-11"),
-										validTo("2017-10-17"),
-										sunday(null, "18:31"),
-										monday("08:02", null),
-										tuesday(null, "18:33"),
-										wednesday("08:04", null),
-										thursday(null, "18:35"),
-										friday("08:06", null),
-										saturday(null, "18:37"))
-						));
+				locationId(8),
+				tradingHours(
+						base(
+								sunday("06:01", "16:31"),
+								monday("06:02", "16:32"),
+								tuesday("06:03", "16:33"),
+								wednesday("06:04", "16:34"),
+								thursday("06:05", "16:35"),
+								friday("06:06", "16:36"),
+								saturday("06:07", "16:37")),
+						exception(
+								validFrom("2017-10-11"),
+								validTo("2017-10-17"),
+								sunday(null, "18:31"),
+								monday("08:02", null),
+								tuesday(null, "18:33"),
+								wednesday("08:04", null),
+								thursday(null, "18:35"),
+								friday("08:06", null),
+								saturday(null, "18:37"))
+				));
 	}
 
 	public static LocationTimes createLocationTimesWithFewDaysNotSetInException() {

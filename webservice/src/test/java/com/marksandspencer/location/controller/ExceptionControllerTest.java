@@ -3,6 +3,7 @@ package com.marksandspencer.location.controller;
 import com.marksandspencer.location.configuration.LocationConfig;
 import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.service.LocationService;
+import com.marksandspencer.location.service.LocationTimesUIService;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -41,6 +42,8 @@ public class ExceptionControllerTest {
     private String path;
 
     private LocationService locationService;
+
+    private LocationTimesUIService locationTimesUIService;
 
     private StandaloneMockMvcBuilder mockMvcBuilder;
 
@@ -89,6 +92,8 @@ public class ExceptionControllerTest {
                 .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
                 .header("Allow", containsString("GET"));
     }
+
+
 
 
 }

@@ -1,0 +1,46 @@
+package com.marksandspencer.location.controller;
+
+
+import com.marksandspencer.location.domain.location.times.ui.LocationTimesUI;
+import com.marksandspencer.location.domain.response.MessageResponse;
+import com.marksandspencer.location.service.LocationTimesUIService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+
+@RestController
+@RequestMapping(value = "/api/locations", produces = {"application/json"})
+public class LocationTimesUIController {
+
+	private final LocationTimesUIService locationTimesUIService;
+
+    public LocationTimesUIController(final LocationTimesUIService locationTimesUIService) {
+        this.locationTimesUIService = locationTimesUIService;
+    }
+
+	/**
+	 * Returns  locationTimes for the given location id.
+	 *
+	 * @param sapSiteCode the location id.
+	 * @return {@link MessageResponse} containing locationTimes detail for the given location.
+	 */
+
+
+	@RequestMapping(value = "/v2/sapSiteCode/{sapSiteCode}", method = RequestMethod.GET, produces = "application/json")
+	public ResponseEntity<LocationTimesUI> getLocationTimesBysapSiteCode(@PathVariable final String sapSiteCode) {
+		return new ResponseEntity<>(locationTimesUIService.getLocationTimesBysapSiteCode(sapSiteCode), HttpStatus.OK);
+	}
+
+
+
+	@RequestMapping(value = "/v2/updateLocation/", method = RequestMethod.POST)
+	public ResponseEntity<MessageResponse> updateLocationData(@RequestBody final LocationTimesUI locationTimesUI) {
+		return new ResponseEntity<MessageResponse>(locationTimesUIService.updateLocationData(locationTimesUI), HttpStatus.OK);
+	}
+
+
+}

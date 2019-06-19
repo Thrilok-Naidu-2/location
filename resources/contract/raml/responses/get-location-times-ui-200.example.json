@@ -2,8 +2,18 @@
   "locationId": "1000000004399",
   "locationName": "Marble Arch",
   "sapSiteCode": "0439",
-  "facilities": [],
-  "services": [],
+  "facilities": [
+    {
+      "facilityId": "FCT_CARPRK",
+      "facilityName": "Car parking"
+    }
+  ],
+  "services": [
+    {
+      "serviceId": "SVC_BANK",
+      "serviceName": "M&S Bank"
+    }
+  ],
   "hourTypes": [
     {
       "hourTypeId": "STORE_OPEN_HOURS",
@@ -48,6 +58,7 @@
       "specialHours": [
         {
           "name": "Christmas Day",
+          "description": "All colleagues at Bank Training",
           "date": "2019-12-25",
           "openTime": "00:00",
           "closeTime": "23:59",

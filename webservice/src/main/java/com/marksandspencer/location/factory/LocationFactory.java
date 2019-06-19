@@ -1,12 +1,20 @@
 package com.marksandspencer.location.factory;
 
-import com.marksandspencer.location.domain.Address;
-import com.marksandspencer.location.domain.Facilities;
 import com.marksandspencer.location.domain.Location;
+import com.marksandspencer.location.domain.Facilities;
+import com.marksandspencer.location.domain.Address;
+import com.marksandspencer.location.domain.LocationStatus;
+
 import com.marksandspencer.location.domain.LocationEnums;
 import com.marksandspencer.location.domain.LocationListing;
-import com.marksandspencer.location.domain.LocationStatus;
 import com.marksandspencer.location.domain.Telephone;
+import com.marksandspencer.location.domain.location.times.ui.FacilitiesUI;
+import com.marksandspencer.location.domain.location.times.ui.LocationTimesUI;
+import com.marksandspencer.location.domain.location.times.ui.Service;
+import com.marksandspencer.location.domain.location.times.ui.HourTypes;
+import com.marksandspencer.location.domain.location.times.ui.SpecialHours;
+import com.marksandspencer.location.domain.location.times.ui.CoreHours;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 
@@ -215,6 +223,65 @@ public class LocationFactory {
 		locations.add(location_3);
 
 		return locations;
+	}
+
+	/**
+	 * Create a mock list of locations.
+	 *
+	 * @return List {@link Location for ui}
+	 */
+	public static LocationTimesUI getLocationTimesUIBysapSiteCode() {
+
+
+
+		final LocationTimesUI locationTimesUI = new LocationTimesUI();
+		locationTimesUI.setSapSiteCode("0071");
+		locationTimesUI.setLocationId("5012068000712");
+		locationTimesUI.setLocationName("HANDFORTH");
+
+		final List<FacilitiesUI> facilitieslist = new ArrayList<FacilitiesUI>();
+		final FacilitiesUI facilities = new FacilitiesUI();
+		facilities.setFacilityId("FCT_BBYCHNG");
+		facilities.setFacilityName("Baby changing facilities");
+		facilitieslist.add(facilities);
+		locationTimesUI.setFacilities(facilitieslist);
+
+		final List<Service> servicelist = new ArrayList<Service>();
+		final Service service = new Service();
+		service.setServiceId("SVC_BURCHG");
+		service.setServiceName("Bureau de Change");
+		servicelist.add(service);
+		locationTimesUI.setServices(servicelist);
+
+		final List<HourTypes> hourTypeslist = new ArrayList<HourTypes>();
+		final HourTypes hourTypes = new HourTypes();
+		hourTypes.setHourTypeId("STORE_OPEN_HOURS");
+		hourTypes.setHourTypeName("Store Opening Hours");
+
+		final List<CoreHours> coreHourslist = new ArrayList<CoreHours>();
+		final CoreHours coreHours = new CoreHours();
+		coreHours.setDay("Thursday");
+		coreHours.setClose("08:00");
+		coreHours.setOpen("22:00");
+		coreHourslist.add(coreHours);
+		hourTypes.setCoreHours(coreHourslist);
+
+		final List<SpecialHours> specialHourslist = new ArrayList<SpecialHours>();
+		final SpecialHours specialHours = new SpecialHours();
+
+		specialHours.setDate("2016-05-30");
+		specialHours.setName("Bank Holiday");
+		specialHours.setOpenTime("08:00");
+		specialHours.setState("open");
+		specialHours.setCloseTime("20:00");
+		specialHourslist.add(specialHours);
+
+		hourTypes.setSpecialHours(specialHourslist);
+		hourTypeslist.add(hourTypes);
+		locationTimesUI.setHourTypes(hourTypeslist);
+
+
+		return locationTimesUI;
 	}
 
 	/**

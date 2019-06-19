@@ -62,6 +62,16 @@
             "M&S Bank"
           ]
         },
+        "openHoursName": {
+          "type": "string",
+          "enum": [
+            "Store Opening Hours"
+          ]
+        },
+        "openHoursId": {
+          "type": "string",
+          "enum": ["STORE_OPEN_HOURS"]
+        },
         "state": {
           "type": "string",
           "enum": [
@@ -94,15 +104,9 @@
       }
     }
   },
-  "required": [
-    "locationId",
-    "locationName",
-    "facilities",
-    "services",
-    "hourTypes"
-  ],
   "properties": {
     "location": {
+      "type": "object",
       "properties": {
         "locationId": {
           "$ref": "#/definitions/location/definitions/locationId"
@@ -172,7 +176,9 @@
                   {
                     "$ref": "#/definitions/location/definitions/facilityId"
                   },
-                  {"id": "STORE_OPEN_HOURS"}
+                  {
+                    "$ref": "#/definitions/location/definitions/openHoursId"
+                  }
                 ],
                 "default": "STORE_OPEN_HOURS",
                 "examples": [
@@ -187,6 +193,9 @@
                   },
                   {
                     "$ref": "#/definitions/location/definitions/facilityName"
+                  },
+                  {
+                    "$ref": "#/definitions/location/definitions/openHoursName"
                   }
                 ],
                 "default": "Store Opening Hours",
@@ -282,7 +291,14 @@
             }
           }
         }
-      }
+      },
+      "required": [
+        "locationId",
+        "locationName",
+        "facilities",
+        "services",
+        "hourTypes"
+      ]
     }
   }
 }
