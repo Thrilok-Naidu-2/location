@@ -22,6 +22,19 @@ public class LocationTimesUIServiceImpl implements LocationTimesUIService {
 		final LocationTimesUI locationTimes = locationTimesUIRepository.getLocationTimesBysapSiteCode(sapSiteCode);
 		if (locationTimes == null) {
 			throw new NoSapSiteCodeFoundException("sapsitecode with id " + sapSiteCode + " could not be found.");
+		} else {
+			if (locationTimes.getHourTypes().size() != 0) {
+				for (int i = 0; i < locationTimes.getHourTypes().size(); i++) {
+					if (locationTimes.getHourTypes().get(i).getHourTypeId().equals("SVC_BANK")) {
+						locationTimes.setBank(true);
+					}
+
+					if (locationTimes.getHourTypes().get(i).getHourTypeId().equals("STORE_OPEN_HOURS")) {
+						locationTimes.setStore(true);
+					}
+
+				}
+			}
 		}
 		return locationTimes;
 	}
