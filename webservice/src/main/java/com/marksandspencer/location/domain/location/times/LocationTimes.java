@@ -1,5 +1,6 @@
-package com.marksandspencer.location.domain.location.times.ui;
+package com.marksandspencer.location.domain.location.times;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -8,117 +9,47 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import java.util.List;
-
-@JsonPropertyOrder({
+@JsonPropertyOrder( {
 		"locationId",
-		"sapSiteCode",
-		"locationName",
-		"facilities",
-		"services",
-		"hourTypes"
+		"tradingHours"
          })
-@Document(collection = "#{@applicationConfig.getLocationTimesUICollection() }")
-public class LocationTimesUI {
+@Document(collection = "#{@applicationConfig.getLocationTimesCollection() }")
+public class LocationTimes {
 
 	@JsonProperty
 	@Id
 	private String locationId;
 
 	@JsonProperty
-	private String sapSiteCode;
+	@JsonInclude(JsonInclude.Include.NON_NULL)
+	private OperationalTimesSchedule tradingHours;
 
-	@JsonProperty
-	private String locationName;
-
-	@JsonProperty
-	private List<FacilitiesUI> facilities;
-
-	@JsonProperty
-	private List<Service> services;
-
-	@JsonProperty
-	private List<HourTypes> hourTypes;
-
-	private boolean isBank;
-
-	private boolean isStore;
-
-
-	public LocationTimesUI(final String locationId, final String sapSiteCode, final String locationName, final List<FacilitiesUI> facilities, final List<Service> services, final List<HourTypes> hourTypes) {
-		this.locationId = locationId;
-		this.sapSiteCode = sapSiteCode;
-		this.locationName = locationName;
-		this.facilities = facilities;
-		this.services = services;
-		this.hourTypes = hourTypes;
+	public LocationTimes() {
 	}
 
-	public LocationTimesUI() {
+	public LocationTimes(final String locationId, final OperationalTimesSchedule tradingHours) {
+		this.locationId = locationId;
+		setTradingHours(tradingHours);
 	}
 
 	public String getLocationId() {
 		return locationId;
 	}
 
-	public void setLocationId(String locationId) {
+	public void setLocationId(final String locationId) {
 		this.locationId = locationId;
 	}
 
-	public String getSapSiteCode() {
-		return sapSiteCode;
+	public OperationalTimesSchedule getTradingHours() {
+		return tradingHours;
 	}
 
-	public void setSapSiteCode(String sapSiteCode) {
-		this.sapSiteCode = sapSiteCode;
+	public void setTradingHours(final OperationalTimesSchedule tradingHours) {
+		this.tradingHours = isAnyTimeSet(tradingHours) ? tradingHours : null;
 	}
 
-	public String getLocationName() {
-		return locationName;
-	}
-
-	public void setLocationName(String locationName) {
-		this.locationName = locationName;
-	}
-
-	public List<FacilitiesUI> getFacilities() {
-		return facilities;
-	}
-
-	public void setFacilities(List<FacilitiesUI> facilities) {
-		this.facilities = facilities;
-	}
-
-	public List<Service> getServices() {
-		return services;
-	}
-
-	public void setServices(List<Service> services) {
-		this.services = services;
-	}
-
-	public List<HourTypes> getHourTypes() {
-		return hourTypes;
-	}
-
-	public void setHourTypes(List<HourTypes> hourTypes) {
-		this.hourTypes = hourTypes;
-	}
-
-	public boolean isBank() {
-		return isBank;
-	}
-
-	public void setBank(boolean bank) {
-		isBank = bank;
-	}
-
-	public boolean isStore() {
-		return isStore;
-	}
-
-	public void setStore(boolean store) {
-		isStore = store;
+	private static boolean isAnyTimeSet(final OperationalTimesSchedule tradingHours) {
+		return tradingHours != null && (tradingHours.getBase() != null || tradingHours.getExceptions() != null);
 	}
 
 	@Override
@@ -131,15 +62,11 @@ public class LocationTimesUI {
 			return false;
 		}
 
-		final LocationTimesUI that = (LocationTimesUI) o;
+		final LocationTimes that = (LocationTimes) o;
 
 		return new EqualsBuilder()
 				.append(locationId, that.locationId)
-				.append(sapSiteCode, that.sapSiteCode)
-				.append(locationName, that.locationName)
-				.append(facilities, that.facilities)
-				.append(services, that.services)
-				.append(hourTypes, that.hourTypes)
+				.append(tradingHours, that.tradingHours)
 				.isEquals();
 	}
 
@@ -147,11 +74,7 @@ public class LocationTimesUI {
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
 				.append(locationId)
-				.append(sapSiteCode)
-				.append(locationName)
-				.append(facilities)
-				.append(services)
-				.append(hourTypes)
+				.append(tradingHours)
 				.toHashCode();
 	}
 
@@ -159,11 +82,7 @@ public class LocationTimesUI {
 	public String toString() {
 		return new ToStringBuilder(this)
 				.append("locationId", locationId)
-				.append("sapSiteCode", sapSiteCode)
-				.append("locationName", locationName)
-				.append("facilities", facilities)
-				.append("services", services)
-				.append("hourTypes", hourTypes)
+				.append("tradingHours", tradingHours)
 				.toString();
 	}
 }
