@@ -40,6 +40,11 @@ public class LocationTimesUI {
 	@JsonProperty
 	private List<HourTypes> hourTypes;
 
+	private boolean isBank;
+
+	private boolean isStore;
+
+
 	public LocationTimesUI(final String locationId, final String sapSiteCode, final String locationName, final List<FacilitiesUI> facilities, final List<Service> services, final List<HourTypes> hourTypes) {
 		this.locationId = locationId;
 		this.sapSiteCode = sapSiteCode;
@@ -98,6 +103,22 @@ public class LocationTimesUI {
 
 	public void setHourTypes(List<HourTypes> hourTypes) {
 		this.hourTypes = hourTypes;
+	}
+
+	public boolean isBank() {
+		return isBank;
+	}
+
+	public void setBank(boolean bank) {
+		isBank = bank;
+	}
+
+	public boolean isStore() {
+		return isStore;
+	}
+
+	public void setStore(boolean store) {
+		isStore = store;
 	}
 
 	@Override
