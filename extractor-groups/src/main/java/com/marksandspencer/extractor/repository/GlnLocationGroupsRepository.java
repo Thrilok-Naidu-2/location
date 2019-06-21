@@ -11,6 +11,6 @@ import java.util.List;
 @Repository
 public interface GlnLocationGroupsRepository extends MongoRepository<GlnLocationGroups, String> {
 
-    @Query(value = "{parentGroups.groups : {$elemMatch : {groupId : ?0}}}")
+    @Query(value = "{parentGroups: {$elemMatch : {groups : {$elemMatch : {groupId : ?0}}}}}")
     List<GlnLocationGroups> findByGroupId(String groupId);
 }
