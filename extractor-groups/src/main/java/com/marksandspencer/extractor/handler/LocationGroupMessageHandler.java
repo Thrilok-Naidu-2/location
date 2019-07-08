@@ -94,12 +94,16 @@ public class LocationGroupMessageHandler {
         GlnToSapSiteCodeCache cacheEntry = this.cacheLoader.getGlnToSapSiteCodeCacheList().stream()
                 .filter(glnToSapSiteCode -> glnToSapSiteCode.getValue().equals(trimmedSapSiteCode)).findFirst().orElse(null);
         if (cacheEntry == null) {
-            logger.debug("No GLN found for SAP site code " + sapSiteCode);
-            return false;
-        } else {
-            glnLocationGroupMessage.setGln(cacheEntry.getId());
-            return true;
+            this.cacheLoader.refreshSapSiteCodeToGlnCache();
+            cacheEntry = this.cacheLoader.getGlnToSapSiteCodeCacheList().stream()
+                    .filter(glnToSapSiteCode -> glnToSapSiteCode.getValue().equals(trimmedSapSiteCode)).findFirst().orElse(null);
+            if (cacheEntry == null) {
+                logger.warn("No GLN found for SAP site code " + sapSiteCode);
+                return false;
+            }
         }
+        glnLocationGroupMessage.setGln(cacheEntry.getId());
+        return true;
     }
 
     private void persistUpdatedGlnLocationGroups(GlnLocationGroups existingGlnLocationGroups, GlnLocationGroupMessage glnLocationGroupMessageToProcess, Map<String, Object> messageMetaData, Map<String, String> groupIdGroupNameMap) {
