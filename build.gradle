@@ -101,8 +101,9 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
         compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
 
-        compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
         compile "io.micrometer:micrometer-core:1.0.6"
+        compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
+       
         compile group: 'org.aspectj', name: 'aspectjweaver', version: '1.9.2'
 
         compile "commons-lang:commons-lang:2.6"
