@@ -10,13 +10,13 @@
                 <levelValue>[ignore]</levelValue>
                 <thread>[ignore]</thread>
             </fieldNames>
-            <customFields>{"app": "location-service"}</customFields>
+            <customFields>{"app": "location-service-webservice-app"}</customFields>
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-   <!--<logger name="location-service-aop" additivity="false" level="TRACE">
+   <logger name="location-service-webservice-aop" additivity="false" level="TRACE">
         <appender-ref ref="logstashConsoleAppender"/>
-    </logger>-->
+    </logger>
     <root level="INFO">
         <appender-ref ref="logstashConsoleAppender"/>
     </root>
