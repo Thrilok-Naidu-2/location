@@ -34,14 +34,19 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.replicaset:}")
     private String replicaSet;
 
+    @Value("${spring.data.mongodb.isreplicaset:}")
+    private boolean isReplicaSetEnabled;
+
     private String uri;
 
     @PostConstruct
     public void setMongoUri() throws Exception {
         if (host.startsWith("localhost")) {
             this.uri = "mongodb://" + getHost();
-        } else {
+        } else if (isReplicaSetEnabled) {
             this.uri = "mongodb+srv://" + getUsername() + ":" + getPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
+        } else {
+            this.uri = "mongodb://" + getUsername() + ":" + getPassword() + "@" + getHost();
         }
     }
 
