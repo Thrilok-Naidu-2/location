@@ -23,3 +23,5 @@
 ### May 2019 23
 - trigger to test pipeline with kubectl version changed in dockerimage
 
+30th Aug 2019
+- trigger to test newrelic integration for prod issue
