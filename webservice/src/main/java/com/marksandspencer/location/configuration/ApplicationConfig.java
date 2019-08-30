@@ -130,7 +130,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	}
 
 	@Bean
-	public WebServerFactory servletContainer() {
+	public TomcatServletWebServerFactory servletContainer() {
 		final TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory();
 		final LogbackValve logbackValve = new LogbackValve();
 		logbackValve.setFilename("logback-access.xml");
