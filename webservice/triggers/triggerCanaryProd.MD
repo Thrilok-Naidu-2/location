@@ -10,3 +10,5 @@
 - Trigger canary from test job 29c9256d-38fa-44c2-b0b5-c2486e40c3c5
 - Trigger canary from test job 5e92ae60-c260-402e-8b26-4583e2b781b3
 - Manual canary from test job 5e92ae60-c260-402e-8b26-4583e2b781b3
+
+- Trigger canary from test job 4abf9a6b-8db4-475f-b2aa-db1a3d258c59
