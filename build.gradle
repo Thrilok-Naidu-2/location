@@ -105,7 +105,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
         compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
        
         compile group: 'org.aspectj', name: 'aspectjweaver', version: '1.9.2'
-
+        compile "org.codehaus.janino:janino:3.0.8"
         compile "commons-lang:commons-lang:2.6"
         compile "commons-collections:commons-collections:3.2"
         compile "org.apache.commons:commons-lang3:3.7"
