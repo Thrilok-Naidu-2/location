@@ -40,7 +40,9 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
         logger.info("Count of location updated for date range {}", fullLocationList.size());
 
         reconcileLocationId(mdInterface, startTime, endTime, dataIntegrityResult);
+        logger.info("Completed reconcileLocationId");
         reconcileSapSiteCode(mdInterface, startTime, endTime, dataIntegrityResult);
+        logger.info("Completed reconcileSapSiteCode");
 
         return dataIntegrityResult;
 
@@ -52,14 +54,21 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
     private void reconcileLocationId(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 
         final List<String> locationIdFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getLocationCode()).distinct().collect(Collectors.toList());
+        logger.info("locationIdFromSap " + locationIdFromSap.size());
         final List<LocationIdWithSapSiteCode> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
-        final List<String> locationIdFromMongo = locationIdWithSapSiteCode.stream().map(item -> item.getLocationId()).distinct().collect(Collectors.toList());
+        logger.info("locationIdWithSapSiteCode " + locationIdWithSapSiteCode.size());
 
-        dataIntegrityResult.setLocationCountInSap(locationIdFromSap.size());
-        dataIntegrityResult.setLocationCountInMongo(locationIdFromMongo.size());
-        dataIntegrityResult.setAdditionalLocationsInSap((List<String>) CollectionUtils.subtract(locationIdFromSap, locationIdFromMongo));
-        dataIntegrityResult.setAdditionalLocationsInMongo((List<String>) CollectionUtils.subtract(locationIdFromMongo, locationIdFromSap));
-
+        if (!locationIdWithSapSiteCode.isEmpty()) {
+            final List<String> locationIdFromMongo = locationIdWithSapSiteCode.stream().map(item -> item.getLocationId()).distinct().collect(Collectors.toList());
+            logger.info("locationIdFromMongo " + locationIdFromMongo.size());
+            dataIntegrityResult.setLocationCountInSap(locationIdFromSap.size());
+            dataIntegrityResult.setLocationCountInMongo(locationIdFromMongo.size());
+            if (!locationIdFromMongo.isEmpty() && !locationIdFromSap.isEmpty()) {
+                logger.info("Setting additional counts");
+                dataIntegrityResult.setAdditionalLocationsInSap((List<String>) CollectionUtils.subtract(locationIdFromSap, locationIdFromMongo));
+                dataIntegrityResult.setAdditionalLocationsInMongo((List<String>) CollectionUtils.subtract(locationIdFromMongo, locationIdFromSap));
+            }
+        }
     }
 
     /**
@@ -68,13 +77,23 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
     private void reconcileSapSiteCode(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 
         final List<String> sapSiteCodeFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getSite()).distinct().collect(Collectors.toList());
-        final List<LocationIdWithSapSiteCode> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
-        final List<String> sapSiteCodeFromMongo = locationIdWithSapSiteCode.stream().filter(item -> item.getSapSiteCode() != null).map(item -> item.getSapSiteCode()).distinct().collect(Collectors.toList());
+        logger.info("sapSiteCodeFromSap " + sapSiteCodeFromSap.size());
 
-        dataIntegrityResult.setSapSiteCountInSap(sapSiteCodeFromSap.size());
-        dataIntegrityResult.setSapSiteCountInMongo(sapSiteCodeFromMongo.size());
-        dataIntegrityResult.setAdditionalSapSiteCountInSap((List<String>) CollectionUtils.subtract(sapSiteCodeFromSap, sapSiteCodeFromMongo));
-        dataIntegrityResult.setAdditionalSapSiteCountInMongo((List<String>) CollectionUtils.subtract(sapSiteCodeFromMongo, sapSiteCodeFromSap));
+        final List<LocationIdWithSapSiteCode> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
+        logger.info("locationIdWithSapSiteCode " + locationIdWithSapSiteCode.size());
+
+        if (!locationIdWithSapSiteCode.isEmpty()) {
+            final List<String> sapSiteCodeFromMongo = locationIdWithSapSiteCode.stream().filter(item -> item.getSapSiteCode() != null).map(item -> item.getSapSiteCode()).distinct().collect(Collectors.toList());
+            logger.info("sapSiteCodeFromMongo " + sapSiteCodeFromMongo.size());
+
+            dataIntegrityResult.setSapSiteCountInSap(sapSiteCodeFromSap.size());
+            dataIntegrityResult.setSapSiteCountInMongo(sapSiteCodeFromMongo.size());
+            if (!sapSiteCodeFromSap.isEmpty() && !sapSiteCodeFromMongo.isEmpty()) {
+                logger.info("Setting additional counts");
+                dataIntegrityResult.setAdditionalSapSiteCountInSap((List<String>) CollectionUtils.subtract(sapSiteCodeFromSap, sapSiteCodeFromMongo));
+                dataIntegrityResult.setAdditionalSapSiteCountInMongo((List<String>) CollectionUtils.subtract(sapSiteCodeFromMongo, sapSiteCodeFromSap));
+            }
+        }
     }
 
 }
