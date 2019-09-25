@@ -24,6 +24,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import javax.xml.crypto.Data;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -156,6 +157,8 @@ public class MessageProcessingAcceptanceTest {
 
 
 	private void assertLocationData() {
+		DataIntegrityResult dir = dataIntegrityResults.get(0);
+		List<String> sapSiteList = dataIntegrityResults.get(0).getAdditionalSapSiteCountInSap();
 		assertEquals(2, dataIntegrityResults.get(0).getAdditionalSapSiteCountInSap().size());
 	}
 
