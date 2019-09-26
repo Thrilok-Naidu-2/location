@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.projection.LocationIdWithSapSiteCode;
 import org.springframework.data.projection.ProjectionFactory;
 import org.springframework.data.projection.SpelAwareProxyProjectionFactory;
@@ -30,5 +31,14 @@ public class LocationFactory {
 
         return locationIdWithSapSiteCodeList;
     }
+
+    public static Location buildExistingLocation() {
+        Location location = new Location();
+        location.setLocationId("5012068000361");
+        return location;
+
+    }
+
+
 
 }
