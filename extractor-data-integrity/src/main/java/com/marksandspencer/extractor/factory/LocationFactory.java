@@ -36,8 +36,10 @@ public class LocationFactory {
     public static Location buildExistingLocation() {
         Location location = new Location();
         location.setLocationId("5012068000361");
+        location.setSapSiteCode("0036");
         location.setLastUpdated(DataReconciliationHelper.getInstantForDateTime("09.07.2018 09:00:00", "dd.MM.yyyy HH:mm:ss"));
         location.setLastUpdatedSource(DataReconciliationHelper.getInstantForDateTime("09.07.2018 09:00:00", "dd.MM.yyyy HH:mm:ss"));
+
         return location;
 
     }
