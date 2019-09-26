@@ -173,7 +173,7 @@ public class MessageProcessingAcceptanceTest {
 		assertEquals(2, dataIntegrityResults.get(0).getLocationCountInSap());
 		assertEquals(0, dataIntegrityResults.get(0).getAdditionalSapSiteCountInMongo().size());
 		assertEquals(0, dataIntegrityResults.get(0).getAdditionalLocationsInMongo().size());
-		assertEquals(0, dataIntegrityResults.get(0).getAdditionalLocationsInSap().size());
+		assertEquals(1, dataIntegrityResults.get(0).getAdditionalLocationsInSap().size());
 
 		assertEquals(0, dataIntegrityResults.get(0).getAdditionalSapSiteCountInSap().size());
 	}
