@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -88,11 +89,15 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 
             dataIntegrityResult.setSapSiteCountInSap(sapSiteCodeFromSap.size());
             dataIntegrityResult.setSapSiteCountInMongo(sapSiteCodeFromMongo.size());
+            List<String> additionalSapSiteCountInSap = new ArrayList<>();
+            List<String> additionalSapSiteCountInMongo = new ArrayList<>();
             if (!sapSiteCodeFromSap.isEmpty() && !sapSiteCodeFromMongo.isEmpty()) {
                 logger.info("Setting additional counts");
-                dataIntegrityResult.setAdditionalSapSiteCountInSap((List<String>) CollectionUtils.subtract(sapSiteCodeFromSap, sapSiteCodeFromMongo));
-                dataIntegrityResult.setAdditionalSapSiteCountInMongo((List<String>) CollectionUtils.subtract(sapSiteCodeFromMongo, sapSiteCodeFromSap));
-            }
+                additionalSapSiteCountInSap = (List<String>) CollectionUtils.subtract(sapSiteCodeFromSap, sapSiteCodeFromMongo);
+                additionalSapSiteCountInMongo = (List<String>) CollectionUtils.subtract(sapSiteCodeFromMongo, sapSiteCodeFromSap);
+             }
+             dataIntegrityResult.setAdditionalSapSiteCountInSap(additionalSapSiteCountInSap);
+             dataIntegrityResult.setAdditionalSapSiteCountInMongo(additionalSapSiteCountInMongo);
         }
     }
 
