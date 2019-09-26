@@ -167,7 +167,7 @@ public class MessageProcessingAcceptanceTest {
 	private void assertLocationData() {
 		DataIntegrityResult dir = dataIntegrityResults.get(0);
 		List<String> sapSiteList = dataIntegrityResults.get(0).getAdditionalSapSiteCountInSap();
-		assertEquals(2, dataIntegrityResults.get(0).getAdditionalSapSiteCountInSap().size());
+		assertEquals(0, dataIntegrityResults.get(0).getAdditionalSapSiteCountInSap().size());
 	}
 
 	private void assertNumberOfRepositoryEntries(final int expectedEntries) {
