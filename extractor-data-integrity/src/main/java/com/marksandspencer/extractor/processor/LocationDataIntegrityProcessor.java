@@ -96,8 +96,8 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
                 additionalSapSiteCountInSap = (List<String>) CollectionUtils.subtract(sapSiteCodeFromSap, sapSiteCodeFromMongo);
                 additionalSapSiteCountInMongo = (List<String>) CollectionUtils.subtract(sapSiteCodeFromMongo, sapSiteCodeFromSap);
              }
-             dataIntegrityResult.setAdditionalSapSiteCountInSap(additionalSapSiteCountInSap);
-             dataIntegrityResult.setAdditionalSapSiteCountInMongo(additionalSapSiteCountInMongo);
+            dataIntegrityResult.setAdditionalSapSiteCountInSap(additionalSapSiteCountInSap);
+            dataIntegrityResult.setAdditionalSapSiteCountInMongo(additionalSapSiteCountInMongo);
         }
     }
 
