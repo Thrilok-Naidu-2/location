@@ -165,8 +165,6 @@ public class MessageProcessingAcceptanceTest {
 
 
 	private void assertLocationData() {
-		DataIntegrityResult dir = dataIntegrityResults.get(0);
-		List<String> sapSiteList = dataIntegrityResults.get(0).getAdditionalSapSiteCountInSap();
 		assertEquals(1, dataIntegrityResults.get(0).getSapSiteCountInMongo());
 		assertEquals(2, dataIntegrityResults.get(0).getSapSiteCountInSap());
 		assertEquals(1, dataIntegrityResults.get(0).getLocationCountInMongo());
@@ -174,7 +172,6 @@ public class MessageProcessingAcceptanceTest {
 		assertEquals(0, dataIntegrityResults.get(0).getAdditionalSapSiteCountInMongo().size());
 		assertEquals(0, dataIntegrityResults.get(0).getAdditionalLocationsInMongo().size());
 		assertEquals(1, dataIntegrityResults.get(0).getAdditionalLocationsInSap().size());
-
 		assertEquals(1, dataIntegrityResults.get(0).getAdditionalSapSiteCountInSap().size());
 	}
 
