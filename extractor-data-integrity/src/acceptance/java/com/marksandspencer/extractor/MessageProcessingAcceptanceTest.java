@@ -1,9 +1,12 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.factory.LocationFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
+import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -24,6 +27,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import javax.xml.crypto.Data;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -68,6 +72,9 @@ public class MessageProcessingAcceptanceTest {
 	private DataIntegrityRepository dataIntegrityRepository;
 
 	@Autowired
+	private LocationRepository locationRepository;
+
+	@Autowired
 	private EmbeddedKafkaBroker embeddedKafka;
 
 	private static KafkaTemplate<DataIntegrityResult, String> template;
@@ -90,6 +97,8 @@ public class MessageProcessingAcceptanceTest {
 	public void setUp() {
 		this.template = buildKafkaTemplate();
 		this.template.setDefaultTopic(topic);
+		Location location = LocationFactory.buildExistingLocation();
+		locationRepository.save(location);
 	}
 
 	@AfterEach
@@ -156,7 +165,14 @@ public class MessageProcessingAcceptanceTest {
 
 
 	private void assertLocationData() {
-		assertEquals(2, dataIntegrityResults.get(0).getAdditionalSapSiteCountInSap().size());
+		assertEquals(1, dataIntegrityResults.get(0).getSapSiteCountInMongo());
+		assertEquals(2, dataIntegrityResults.get(0).getSapSiteCountInSap());
+		assertEquals(1, dataIntegrityResults.get(0).getLocationCountInMongo());
+		assertEquals(2, dataIntegrityResults.get(0).getLocationCountInSap());
+		assertEquals(0, dataIntegrityResults.get(0).getAdditionalSapSiteCountInMongo().size());
+		assertEquals(0, dataIntegrityResults.get(0).getAdditionalLocationsInMongo().size());
+		assertEquals(1, dataIntegrityResults.get(0).getAdditionalLocationsInSap().size());
+		assertEquals(1, dataIntegrityResults.get(0).getAdditionalSapSiteCountInSap().size());
 	}
 
 	private void assertNumberOfRepositoryEntries(final int expectedEntries) {

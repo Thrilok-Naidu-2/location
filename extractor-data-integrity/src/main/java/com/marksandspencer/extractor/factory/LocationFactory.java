@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.projection.LocationIdWithSapSiteCode;
+import com.marksandspencer.helper.location.DataReconciliationHelper;
 import org.springframework.data.projection.ProjectionFactory;
 import org.springframework.data.projection.SpelAwareProxyProjectionFactory;
 
@@ -30,5 +32,18 @@ public class LocationFactory {
 
         return locationIdWithSapSiteCodeList;
     }
+
+    public static Location buildExistingLocation() {
+        Location location = new Location();
+        location.setLocationId("5012068000361");
+        location.setSapSiteCode("0036");
+        location.setLastUpdated(DataReconciliationHelper.getInstantForDateTime("09.07.2018 09:00:00", "dd.MM.yyyy HH:mm:ss"));
+        location.setLastUpdatedSource(DataReconciliationHelper.getInstantForDateTime("09.07.2018 09:00:00", "dd.MM.yyyy HH:mm:ss"));
+
+        return location;
+
+    }
+
+
 
 }
