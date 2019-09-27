@@ -55,25 +55,27 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 	private void reconcileLocationId(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 
 		final List<String> locationIdFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getLocationCode()).distinct().collect(Collectors.toList());
-		logger.info("locationIdFromSap " + locationIdFromSap.size());
+		logger.info("locationIdFromSap.. " + locationIdFromSap.size());
 		final List<LocationIdWithSapSiteCode> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
-		logger.info("locationIdWithSapSiteCode " + locationIdWithSapSiteCode.size());
+		logger.info("locationIdWithSapSiteCode.. " + locationIdWithSapSiteCode.size());
 
 		List<String> additionalLocationsInSap = new ArrayList<>();
 		List<String> additionalLocationsInMongo = new ArrayList<>();
 
 		if (!locationIdWithSapSiteCode.isEmpty()) {
 			final List<String> locationIdFromMongo = locationIdWithSapSiteCode.stream().map(item -> item.getLocationId()).distinct().collect(Collectors.toList());
-			logger.info("locationIdFromMongo " + locationIdFromMongo.size());
+			logger.info("locationIdFromMongo.. " + locationIdFromMongo.size());
 			dataIntegrityResult.setLocationCountInSap(locationIdFromSap.size());
 			dataIntegrityResult.setLocationCountInMongo(locationIdFromMongo.size());
 			if (!locationIdFromMongo.isEmpty() && !locationIdFromSap.isEmpty()) {
-				logger.info("Setting additional counts");
+				logger.info("Setting location additional counts");
 				additionalLocationsInSap = (List<String>) CollectionUtils.subtract(locationIdFromSap, locationIdFromMongo);
 				additionalLocationsInMongo = (List<String>) CollectionUtils.subtract(locationIdFromMongo, locationIdFromSap);
 
 			}
 		}
+		logger.info("additionalLocationsInSap"  + additionalLocationsInSap);
+		logger.info("additionalLocationsInMongo"  + additionalLocationsInMongo);
 		dataIntegrityResult.setAdditionalLocationsInSap(additionalLocationsInSap);
 		dataIntegrityResult.setAdditionalLocationsInMongo(additionalLocationsInMongo);
 	}
@@ -100,12 +102,14 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			dataIntegrityResult.setSapSiteCountInMongo(sapSiteCodeFromMongo.size());
 
 			if (!sapSiteCodeFromSap.isEmpty() && !sapSiteCodeFromMongo.isEmpty()) {
-				logger.info("Setting additional counts");
+				logger.info("Setting additional sapsite counts");
 				additionalSapSiteCountInSap = (List<String>) CollectionUtils.subtract(sapSiteCodeFromSap, sapSiteCodeFromMongo);
 				additionalSapSiteCountInMongo = (List<String>) CollectionUtils.subtract(sapSiteCodeFromMongo, sapSiteCodeFromSap);
 			}
 
 		}
+		logger.info("additionalSapSiteCountInSap"  + additionalSapSiteCountInSap);
+		logger.info("additionalSapSiteCountInMongo"  + additionalSapSiteCountInMongo);
 		dataIntegrityResult.setAdditionalSapSiteCountInSap(additionalSapSiteCountInSap);
 		dataIntegrityResult.setAdditionalSapSiteCountInMongo(additionalSapSiteCountInMongo);
 
