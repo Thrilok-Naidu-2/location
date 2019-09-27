@@ -54,7 +54,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 	 */
 	private void reconcileLocationId(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 
-		final List<String> locationIdFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getLocationCode()).distinct().collect(Collectors.toList());
+		final List<String> locationIdFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getLocationCode() != null ).map(item -> item.getLocationCode()).distinct().collect(Collectors.toList());
 		logger.info("locationIdFromSap.. " + locationIdFromSap.size());
 		final List<LocationIdWithSapSiteCode> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
 		logger.info("locationIdWithSapSiteCode.. " + locationIdWithSapSiteCode.size());
@@ -69,12 +69,12 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			logger.info("locationIdWithSapSiteCode one by one .. " + locationSapId.getLocationId());
 		}
 
-		if (!locationIdFromSap.isEmpty()) {
-			locationIdFromSap.removeAll(null);
-		}
-		if (!locationIdWithSapSiteCode.isEmpty()) {
-			locationIdWithSapSiteCode.removeAll(null);
-		}
+//		if (!locationIdFromSap.isEmpty()) {
+//			locationIdFromSap.removeAll(null);
+//		}
+//		if (!locationIdWithSapSiteCode.isEmpty()) {
+//			locationIdWithSapSiteCode.removeAll(null);
+//		}
 		for (String locationId : locationIdFromSap) {
 			logger.info("locationIdFromSap one by one .. " + locationId);
 		}
@@ -104,19 +104,19 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 	 */
 	private void reconcileSapSiteCode(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 
-		final List<String> sapSiteCodeFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getSite()).distinct().collect(Collectors.toList());
+		final List<String> sapSiteCodeFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getSite() != null).map(item -> item.getSite()).distinct().collect(Collectors.toList());
 		logger.info("sapSiteCodeFromSap " + sapSiteCodeFromSap.size());
 
 		final List<LocationIdWithSapSiteCode> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
 		logger.info("locationIdWithSapSiteCode " + locationIdWithSapSiteCode.size());
 
 
-		if (!sapSiteCodeFromSap.isEmpty()) {
-			sapSiteCodeFromSap.removeAll(null);
-		}
-		if (!locationIdWithSapSiteCode.isEmpty()) {
-			locationIdWithSapSiteCode.removeAll(null);
-		}
+//		if (!sapSiteCodeFromSap.isEmpty()) {
+//			sapSiteCodeFromSap.removeAll(null);
+//		}
+//		if (!locationIdWithSapSiteCode.isEmpty()) {
+//			locationIdWithSapSiteCode.removeAll(null);
+//		}
 
 		for (String sapSiteCode : sapSiteCodeFromSap) {
 			logger.info("sapSiteCode one by one .. " + sapSiteCode);
