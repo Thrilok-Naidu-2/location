@@ -63,10 +63,10 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> additionalLocationsInMongo = new ArrayList<>();
 
 		for (String locationId : locationIdFromSap) {
-			logger.info("locationIdFromSap one by one .. "+locationId);
+			logger.info("locationIdFromSap one by one .. " + locationId);
 		}
 		for (LocationIdWithSapSiteCode locationSapId : locationIdWithSapSiteCode) {
-			logger.info("locationIdWithSapSiteCode one by one .. "+locationSapId.getLocationId());
+			logger.info("locationIdWithSapSiteCode one by one .. " + locationSapId.getLocationId());
 		}
 
 		if (!locationIdWithSapSiteCode.isEmpty()) {
@@ -100,10 +100,10 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 
 
 		for (String sapSiteCode : sapSiteCodeFromSap) {
-			logger.info("sapSiteCode one by one .. "+sapSiteCode);
+			logger.info("sapSiteCode one by one .. " + sapSiteCode);
 		}
 		for (LocationIdWithSapSiteCode locationSapId : locationIdWithSapSiteCode) {
-			logger.info("locationIdWithSapSiteCode by one .. "+locationSapId.getLocationId());
+			logger.info("locationIdWithSapSiteCode by one .. " + locationSapId.getLocationId());
 		}
 
 
