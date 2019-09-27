@@ -116,9 +116,10 @@ public class MessageProcessingAcceptanceTest {
 
 		getDataIntegrityResultsList();
 
+		assertLocationData();
+
 		assertNumberOfRepositoryEntries(1);
 
-		assertLocationData();
 	}
 
 	@Test
