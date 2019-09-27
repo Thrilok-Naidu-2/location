@@ -69,6 +69,18 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			logger.info("locationIdWithSapSiteCode one by one .. " + locationSapId.getLocationId());
 		}
 
+		if (!locationIdFromSap.isEmpty()) {
+			locationIdFromSap.removeAll(null);
+		}
+		if (!locationIdWithSapSiteCode.isEmpty()) {
+			locationIdWithSapSiteCode.removeAll(null);
+		}
+		for (String locationId : locationIdFromSap) {
+			logger.info("locationIdFromSap one by one .. " + locationId);
+		}
+		for (LocationIdWithSapSiteCode locationSapId : locationIdWithSapSiteCode) {
+			logger.info("locationIdWithSapSiteCode one by one .. " + locationSapId.getLocationId());
+		}
 		if (!locationIdWithSapSiteCode.isEmpty()) {
 			final List<String> locationIdFromMongo = locationIdWithSapSiteCode.stream().map(item -> item.getLocationId()).distinct().collect(Collectors.toList());
 			logger.info("locationIdFromMongo.. " + locationIdFromMongo.size());
@@ -98,6 +110,13 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 		final List<LocationIdWithSapSiteCode> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
 		logger.info("locationIdWithSapSiteCode " + locationIdWithSapSiteCode.size());
 
+
+		if (!sapSiteCodeFromSap.isEmpty()) {
+			sapSiteCodeFromSap.removeAll(null);
+		}
+		if (!locationIdWithSapSiteCode.isEmpty()) {
+			locationIdWithSapSiteCode.removeAll(null);
+		}
 
 		for (String sapSiteCode : sapSiteCodeFromSap) {
 			logger.info("sapSiteCode one by one .. " + sapSiteCode);
