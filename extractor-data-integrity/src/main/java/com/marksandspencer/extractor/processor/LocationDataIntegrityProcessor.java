@@ -62,6 +62,13 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> additionalLocationsInSap = new ArrayList<>();
 		List<String> additionalLocationsInMongo = new ArrayList<>();
 
+		for (String locationId : locationIdFromSap) {
+			logger.info("locationIdFromSap one by one .. "+locationId);
+		}
+		for (LocationIdWithSapSiteCode locationSapId : locationIdWithSapSiteCode) {
+			logger.info("locationIdWithSapSiteCode one by one .. "+locationSapId.getLocationId());
+		}
+
 		if (!locationIdWithSapSiteCode.isEmpty()) {
 			final List<String> locationIdFromMongo = locationIdWithSapSiteCode.stream().map(item -> item.getLocationId()).distinct().collect(Collectors.toList());
 			logger.info("locationIdFromMongo.. " + locationIdFromMongo.size());
@@ -90,6 +97,16 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		final List<LocationIdWithSapSiteCode> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
 		logger.info("locationIdWithSapSiteCode " + locationIdWithSapSiteCode.size());
+
+
+		for (String sapSiteCode : sapSiteCodeFromSap) {
+			logger.info("sapSiteCode one by one .. "+sapSiteCode);
+		}
+		for (LocationIdWithSapSiteCode locationSapId : locationIdWithSapSiteCode) {
+			logger.info("locationIdWithSapSiteCode by one .. "+locationSapId.getLocationId());
+		}
+
+
 
 		List<String> additionalSapSiteCountInSap = new ArrayList<>();
 		List<String> additionalSapSiteCountInMongo = new ArrayList<>();
