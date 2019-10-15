@@ -67,6 +67,11 @@ public class I005Parser {
 
 	private Location parseLocation(SiteCdf siteCdf, SiteCdf.Site site) {
 		try {
+
+			if(!site.getSite().equals(site.getIntLocNo2())){
+				logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message" ,site.getSite(),site.getIntLocNo2());
+				return  null;
+			}
 			final Location location = new Location();
 
 			location.setLocationId(retrieveLocationId(site));
