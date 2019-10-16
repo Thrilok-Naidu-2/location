@@ -52,8 +52,8 @@ public class I005ParserTest {
 
         assertAll("Assert the location result parsed",
                 () -> assertEquals(location.getCurrencyCode(), "EUR"),
-                () -> assertEquals(location.getLocationId(), "1234567012346" ),
-                () -> assertEquals(location.getSapSiteCode(), "01234"),
+                () -> assertEquals(location.getLocationId(), "1234567012348" ),
+                () -> assertEquals(location.getSapSiteCode(), "1234"),
                 () -> assertEquals(location.getLocationDescription(), "SUPPLIER LONG DESC"),
                 () -> assertEquals(location.getLocationName(), "SUPPLIER"),
                 () -> assertEquals(location.getLocationStatus().getBlockingReason(), "OpenForDelivery"),
@@ -68,8 +68,8 @@ public class I005ParserTest {
         final List<Location> locationList = parser.parse(buildMockedSiteCdfFacilityTest());
         final Location location = locationList.get(0);
         assertThat(location.getCurrencyCode(), is("EUR"));
-        assertThat(location.getLocationId(), is("1234567012346"));
-        assertThat(location.getSapSiteCode(), is("01234"));
+        assertThat(location.getLocationId(), is("1234567012348"));
+        assertThat(location.getSapSiteCode(), is("1234"));
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC"));
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("OpenForDelivery"));
@@ -103,7 +103,7 @@ public class I005ParserTest {
 
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(2, locationList.size());
-        assertThat(locationList.get(0).getLocationId(), is("1234567012346") );
+        assertThat(locationList.get(0).getLocationId(), is("1234567012348") );
         assertThat(locationList.get(1).getLocationId(), is("7654321043210") );
     }
 
@@ -391,8 +391,15 @@ public class I005ParserTest {
     }
 
     @Test
-    public void testIfSapSiteCodeEqualsIntLocNo2(){
-
-
+    public void testIfSapSiteCodeEqualsIntLocNo2() {
+        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+        final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
+        site.setIntlLocNo1("7654321");
+        site.setIntLocNo2("04321");
+        site.setIntLocNoInd("0");
+        site.setSite("0123");
+        siteMessage.getPayload().getSite().add(site);
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertEquals(1, locationList.size());
     }
 }
