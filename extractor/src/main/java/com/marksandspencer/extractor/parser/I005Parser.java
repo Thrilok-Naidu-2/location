@@ -67,11 +67,10 @@ public class I005Parser {
 
 	private Location parseLocation(SiteCdf siteCdf, SiteCdf.Site site) {
 		try {
-
-			if(!site.getSite().equals(site.getIntLocNo2())){
-				logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message" ,site.getSite(),site.getIntLocNo2());
-				return  null;
-			}
+		    boolean isSapSiteCodeEqualsIntLocNo2 = isSapSiteCodeEqualsIntLocNo2(site.getSite(),site.getIntLocNo2());
+		    if(!isSapSiteCodeEqualsIntLocNo2){
+		        return null;
+            }
 			final Location location = new Location();
 
 			location.setLocationId(retrieveLocationId(site));
@@ -120,7 +119,16 @@ public class I005Parser {
 		}
 	}
 
-	private LocationEnums.FoodType retrievefoodType(final SiteCdf.Site site) {
+    private boolean isSapSiteCodeEqualsIntLocNo2(String site, String intLocNo2) {
+	    boolean isSapSiteCodeEqualsIntLocNo2 = true;
+	    if(!site.equals(intLocNo2)){
+            logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message" ,site,intLocNo2);
+            isSapSiteCodeEqualsIntLocNo2 = false;
+        }
+        return isSapSiteCodeEqualsIntLocNo2;
+    }
+
+    private LocationEnums.FoodType retrievefoodType(final SiteCdf.Site site) {
 		if (site.getStoreTypeCode() == null) {
 			return null;
 		}
