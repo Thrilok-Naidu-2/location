@@ -22,8 +22,8 @@ include 'webservice-meta'
 include 'dataextract'
 include 'stackTest'
 include 'extractor-data-integrity'
- include 'resources'
+// include 'resources'
 
- //We need this for the helm deployment
+// We need this for the helm deployment
 rootProject.name = 'location-service'
 
