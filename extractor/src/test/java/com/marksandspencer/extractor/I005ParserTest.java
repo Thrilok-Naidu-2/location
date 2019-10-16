@@ -53,7 +53,7 @@ public class I005ParserTest {
         assertAll("Assert the location result parsed",
                 () -> assertEquals(location.getCurrencyCode(), "EUR"),
                 () -> assertEquals(location.getLocationId(), "1234567012346" ),
-                () -> assertEquals(location.getSapSiteCode(), "0437"),
+                () -> assertEquals(location.getSapSiteCode(), "01234"),
                 () -> assertEquals(location.getLocationDescription(), "SUPPLIER LONG DESC"),
                 () -> assertEquals(location.getLocationName(), "SUPPLIER"),
                 () -> assertEquals(location.getLocationStatus().getBlockingReason(), "OpenForDelivery"),
@@ -69,7 +69,7 @@ public class I005ParserTest {
         final Location location = locationList.get(0);
         assertThat(location.getCurrencyCode(), is("EUR"));
         assertThat(location.getLocationId(), is("1234567012346"));
-        assertThat(location.getSapSiteCode(), is("0437"));
+        assertThat(location.getSapSiteCode(), is("01234"));
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC"));
         assertThat(location.getLocationName(), is("SUPPLIER"));
         assertThat(location.getLocationStatus().getBlockingReason(), is("OpenForDelivery"));
@@ -98,6 +98,7 @@ public class I005ParserTest {
         site.setIntlLocNo1("7654321");
         site.setIntLocNo2("04321");
         site.setIntLocNoInd("0");
+        site.setSite("04321");
         siteMessage.getPayload().getSite().add(site);
 
         final List<Location> locationList = parser.parse(siteMessage);
@@ -389,4 +390,9 @@ public class I005ParserTest {
         assertEquals(null, locationList.get(0).getFoodType(), "FoodType validation");
     }
 
+    @Test
+    public void testIfSapSiteCodeEqualsIntLocNo2(){
+
+
+    }
 }
