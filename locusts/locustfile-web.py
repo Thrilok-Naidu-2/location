@@ -12,7 +12,7 @@ class WebTests(TaskSet):
     def on_start(self):
         self.listing()
 
-    @task(1)
+    @task(2)
     def listing(self):
         response = lib.get_http_request(self.client, url="/api/locations/v1/listing")
         if locationIds.__len__() is 0:
@@ -25,7 +25,7 @@ class WebTests(TaskSet):
                 except KeyError:
                     continue
 
-    @task(12)
+    @task(2)
     def location_details_id(self):
         lib.get_http_request(self.client, url="/api/locations/v1/id/" + random.choice(locationIds), name="/api/locations/v1/id/[id]")
 
@@ -63,5 +63,5 @@ class WebTests(TaskSet):
 class WebsiteUser(HttpLocust):
     task_set = WebTests
     # simulated user will wait between executing each task (in ms)
-    min_wait = 3
-    max_wait = 5
+    min_wait = 1
+    max_wait = 3
