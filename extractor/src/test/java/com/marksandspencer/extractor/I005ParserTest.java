@@ -391,7 +391,7 @@ public class I005ParserTest {
     }
 
     @Test
-    public void testIfSapSiteCodeEqualsIntLocNo2() {
+    public void testSapSiteCodeNotEqualsIntLocNo2() {
         final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
         final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
         site.setIntlLocNo1("7654321");
@@ -401,5 +401,18 @@ public class I005ParserTest {
         siteMessage.getPayload().getSite().add(site);
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(1, locationList.size());
+    }
+
+    @Test
+    public void testSapSiteCodeEqualsIntLocNo2() {
+        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+        final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
+        site.setIntlLocNo1("12345670");
+        site.setIntLocNo2("1234");
+        site.setIntLocNoInd("8");
+        site.setSite("1234");
+        siteMessage.getPayload().getSite().add(site);
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertEquals(2, locationList.size());
     }
 }
