@@ -67,6 +67,7 @@ public class I005Parser {
 
 	private Location parseLocation(SiteCdf siteCdf, SiteCdf.Site site) {
 		try {
+
 			final Location location = new Location();
 
 			location.setLocationId(retrieveLocationId(site));
@@ -115,7 +116,16 @@ public class I005Parser {
 		}
 	}
 
-	private LocationEnums.FoodType retrievefoodType(final SiteCdf.Site site) {
+    private boolean isSapSiteCodeEqualsIntLocNo2(String site, String intLocNo2) {
+	    boolean isSapSiteCodeEqualsIntLocNo2 = true;
+	    if (!site.equals(intLocNo2)) {
+            logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message" , site, intLocNo2);
+            isSapSiteCodeEqualsIntLocNo2 = false;
+        }
+        return isSapSiteCodeEqualsIntLocNo2;
+    }
+
+    private LocationEnums.FoodType retrievefoodType(final SiteCdf.Site site) {
 		if (site.getStoreTypeCode() == null) {
 			return null;
 		}
@@ -435,7 +445,7 @@ public class I005Parser {
 
     private boolean isValidSite(final SiteCdf.Site site) {
 
-        boolean validCheckSum;
+        boolean validCheckSum = false;
         if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
             logger.error(
                     "One or more mandatory parameters is missing/invalid in I005 Message. "
@@ -444,7 +454,9 @@ public class I005Parser {
                             + " intLocNoInd is " + site.getIntLocNoInd());
             return false;
         } else {
-            validCheckSum = computeCheckSum(site);
+            if (isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2())) {
+                validCheckSum = computeCheckSum(site);
+            }
         }
         return validCheckSum;
     }
