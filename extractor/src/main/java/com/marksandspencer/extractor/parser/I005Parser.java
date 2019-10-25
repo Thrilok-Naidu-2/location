@@ -118,8 +118,9 @@ public class I005Parser {
 
     private boolean isSapSiteCodeEqualsIntLocNo2(String site, String intLocNo2) {
 	    boolean isSapSiteCodeEqualsIntLocNo2 = true;
-	    if (!site.equals(intLocNo2)) {
-            logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message" , site, intLocNo2);
+        logger.info("sapSiteCode {} and IntLocNo2 {}", site, intLocNo2);
+        if (site != null && intLocNo2 != null && !site.equals(intLocNo2)) {
+            logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message", site, intLocNo2);
             isSapSiteCodeEqualsIntLocNo2 = false;
         }
         return isSapSiteCodeEqualsIntLocNo2;
