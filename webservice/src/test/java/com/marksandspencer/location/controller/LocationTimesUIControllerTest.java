@@ -34,9 +34,9 @@ import static org.mockito.Mockito.when;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class LocationTimesUIControllerTest {
 
-	private static final String LOCATION_PATH = "/api/locations/v2/sapSiteCode/";
+	private static final String LOCATION_PATH = "/api/locations/v1/times/sapSiteCode/";
 
-	private static final String LOCATION_UPDATE_PATH = "/api/locations/v2/updateLocation/";
+	private static final String LOCATION_UPDATE_PATH = "/api/locations/v1/times/updateLocation/";
 
 	private final String mockedSapSiteCode = "0106";
 

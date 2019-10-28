@@ -30,14 +30,14 @@ public class LocationTimesUIController {
 	 */
 
 
-	@RequestMapping(value = "/v2/sapSiteCode/{sapSiteCode}", method = RequestMethod.GET, produces = "application/json")
+	@RequestMapping(value = "/v1/times/sapSiteCode/{sapSiteCode}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<LocationTimesUI> getLocationTimesBysapSiteCode(@PathVariable final String sapSiteCode) {
 		return new ResponseEntity<>(locationTimesUIService.getLocationTimesBysapSiteCode(sapSiteCode), HttpStatus.OK);
 	}
 
 
 
-	@RequestMapping(value = "/v2/updateLocation/", method = RequestMethod.POST)
+	@RequestMapping(value = "/v1/times/updateLocation/", method = RequestMethod.POST)
 	public ResponseEntity<MessageResponse> updateLocationData(@RequestBody final LocationTimesUI locationTimesUI) {
 		return new ResponseEntity<MessageResponse>(locationTimesUIService.updateLocationData(locationTimesUI), HttpStatus.OK);
 	}

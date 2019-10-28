@@ -60,7 +60,7 @@ public class AcceptanceTest {
 
 	private String locationServiceUri = "/api/locations/v1/";
 
-	private String locationServiceUIUri = "/api/locations/v2/sapSiteCode/";
+	private String locationServiceUIUri = "/api/locations/v1/times/sapSiteCode/";
 
 	private final String getLocationPath = "id/";
 
@@ -114,7 +114,7 @@ public class AcceptanceTest {
 
 	private static final String TEST_HEADER = "Test";
 
-	private static final String locationServiceUpdateUri = "/api/locations/v2/updateLocation/";
+	private static final String locationServiceUpdateUri = "/api/locations/v1/times/updateLocation/";
 
 	@Autowired
 	private UserConfig userConfig;
