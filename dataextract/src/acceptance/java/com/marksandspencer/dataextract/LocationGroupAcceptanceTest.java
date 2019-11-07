@@ -28,7 +28,7 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
 
     private static final String DATA_EXTRACT_PATH = "/api/locations/v1/group/dataextract";
 
-    private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
+    private static final String RESOURCE_URL_HEAD = "https://esdevdataextractblob.blob.core.windows.net";
 
     private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-expose-location-groups.schema.json";
 
