@@ -43,7 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class KafkaIntegrationTest {
 
-    private static final String FILE_NAME_SINGLE_LOCATION = "sample-location.xml";
+    private static final String FILE_NAME_SINGLE_LOCATION = "sample-location-with-same-site-IntLoctNo2.xml";
 
     private static final String FILE_NAME_SINGLE_LOCATION_UPDATED = "sample-location-updated.xml";
 

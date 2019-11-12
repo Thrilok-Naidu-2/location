@@ -214,7 +214,7 @@ public class DownstreamIntegrationTest {
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
 				.when()
-				.get(path + V2 + sapSiteCodePath  + testLocationTimesUI.getSapSiteCode())
+				.get(path + V1 + locationTimesPath + sapSiteCodePath  + testLocationTimesUI.getSapSiteCode())
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/location-times-ui.schema.json"));
@@ -229,7 +229,7 @@ public class DownstreamIntegrationTest {
 				.contentType(ContentType.JSON)
 				.body(buildLocationTimesUITestData())
 				.when()
-				.post(path + V2 + "updateLocation/")
+				.post(path + V1 + locationTimesPath + "updateLocation/")
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/location-times-ui.schema.json"));

@@ -6,10 +6,10 @@
     </ns0:Header>
     <ns0:Payload>
         <ns0:Site>
-            <IntlLocNo1>12345670</IntlLocNo1>
-            <IntLocNo2>1234</IntLocNo2>
+            <IntlLocNo1>50120680</IntlLocNo1>
+            <IntLocNo2>0439</IntLocNo2>
             <IntLocNoInd>8</IntLocNoInd>
-            <Site>1234</Site>
+            <Site>0439</Site>
             <ClosingDate>19991231</ClosingDate>
             <OpeningDate>19281128</OpeningDate>
             <SiteCat>A</SiteCat>
