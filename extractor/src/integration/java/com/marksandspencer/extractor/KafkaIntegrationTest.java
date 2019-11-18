@@ -254,7 +254,7 @@ public class KafkaIntegrationTest {
     }
 
     private String getLocationIdFromSite(final SiteCdf.Site site) {
-        return concatenateStrings(site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
+        return concatenateStrings(site.getIntlLocNo1(), String.format("%05d", Integer.parseInt(site.getIntLocNo2())), site.getIntLocNoInd());
     }
 
     private String concatenateStrings(final String... strings) {

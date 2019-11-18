@@ -116,13 +116,21 @@ public class I005Parser {
 		}
 	}
 
-    private boolean isSapSiteCodeEqualsIntLocNo2(String site, String intLocNo2) {
-	    boolean isSapSiteCodeEqualsIntLocNo2 = true;
-        logger.info("sapSiteCode {} and IntLocNo2 {}", site, intLocNo2);
-        if (site != null && intLocNo2 != null && !site.equals(intLocNo2)) {
-            logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message", site, intLocNo2);
-            isSapSiteCodeEqualsIntLocNo2 = false;
-        }
+    private boolean isSapSiteCodeEqualsIntLocNo2(String siteId, String intLocNo2) {
+	    boolean isSapSiteCodeEqualsIntLocNo2;
+        logger.info("sapSiteCode {} and IntLocNo2 {}", siteId, intLocNo2);
+        try {
+			String zeroPaddedSiteId = String.format("%05d", Integer.parseInt(siteId));
+			if (!StringUtils.equals(zeroPaddedSiteId, intLocNo2)) {
+				logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message", siteId, intLocNo2);
+				isSapSiteCodeEqualsIntLocNo2 = false;
+			} else {
+				isSapSiteCodeEqualsIntLocNo2 = true;
+			}
+		} catch (NumberFormatException nfe) {
+			logger.warn("sapSiteCode {} is invalid for the given message", siteId);
+			isSapSiteCodeEqualsIntLocNo2 = false;
+		}
         return isSapSiteCodeEqualsIntLocNo2;
     }
 
@@ -445,38 +453,38 @@ public class I005Parser {
 	}
 
     private boolean isValidSite(final SiteCdf.Site site) {
-
-        boolean validCheckSum = false;
+        boolean isValid;
         if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
-            logger.error(
-                    "One or more mandatory parameters is missing/invalid in I005 Message. "
-                            + " intlLocNo1 is " + site.getIntlLocNo1()
-                            + " intlLocNo2 is " + site.getIntLocNo2()
-                            + " intLocNoInd is " + site.getIntLocNoInd());
+			logger.warn(
+					"One or more mandatory parameters is missing/invalid in I005 Message. "
+							+ " intlLocNo1 is {} intlLocNo2 is {} intLocNoInd is {}",
+					site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
             return false;
+        } else if (isCheckSumValid(site)) {
+			isValid = isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2());
+
         } else {
-            if (isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2())) {
-                validCheckSum = computeCheckSum(site);
-            }
-        }
-        return validCheckSum;
+			isValid = false;
+		}
+        return isValid;
     }
 
-    private boolean computeCheckSum(final SiteCdf.Site site) {
+    private boolean isCheckSumValid(final SiteCdf.Site site) {
         String checkDigit;
-        String glnNumber = "";
         boolean isCheckSumValid = false;
         try {
-            glnNumber = site.getIntlLocNo1() + String.format("%05d", Integer.parseInt(site.getIntLocNo2()));
-            checkDigit = EAN13CheckDigit.EAN13_CHECK_DIGIT.calculate(glnNumber);
-            if (checkDigit.equals(site.getIntLocNoInd())) {
-                isCheckSumValid = true;
-            } else {
-                logger.error("CheckSum value failed for {}. Expected - {}, given {}", glnNumber, checkDigit, site.getIntLocNoInd());
-            }
+        	String validIntLocNo2 = String.format("%05d", Integer.parseInt(site.getIntLocNo2()));
+        	String glnNumber = site.getIntlLocNo1() + validIntLocNo2;
+        	checkDigit = EAN13CheckDigit.EAN13_CHECK_DIGIT.calculate(glnNumber);
+        	if (checkDigit.equals(site.getIntLocNoInd())) {
+        		isCheckSumValid = true;
+                site.setIntLocNo2(validIntLocNo2);
+        	} else {
+                logger.warn("EAN-13 CheckSum validation failed for GLN {} with given check digit {}. Expected check digit is - {}", glnNumber, site.getIntLocNoInd(), checkDigit);
+        	}
 
         } catch (CheckDigitException | NumberFormatException e) {
-            logger.error("Error while calculating check Digit for number {}", glnNumber);
+            logger.warn("Error while performing EAN-13 validation with check digit {} for intLocNoc1 {} and intLocNoc2 {}", site.getIntLocNoInd(), site.getIntlLocNo1(), site.getIntLocNo2());
         }
 
         return isCheckSumValid;

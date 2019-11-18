@@ -52,7 +52,7 @@ public class I005ParserTest {
 
         assertAll("Assert the location result parsed",
                 () -> assertEquals(location.getCurrencyCode(), "EUR"),
-                () -> assertEquals(location.getLocationId(), "1234567012348" ),
+                () -> assertEquals(location.getLocationId(), "1234567012346" ),
                 () -> assertEquals(location.getSapSiteCode(), "1234"),
                 () -> assertEquals(location.getLocationDescription(), "SUPPLIER LONG DESC"),
                 () -> assertEquals(location.getLocationName(), "SUPPLIER"),
@@ -68,7 +68,7 @@ public class I005ParserTest {
         final List<Location> locationList = parser.parse(buildMockedSiteCdfFacilityTest());
         final Location location = locationList.get(0);
         assertThat(location.getCurrencyCode(), is("EUR"));
-        assertThat(location.getLocationId(), is("1234567012348"));
+        assertThat(location.getLocationId(), is("1234567012346"));
         assertThat(location.getSapSiteCode(), is("1234"));
         assertThat(location.getLocationDescription(), is("SUPPLIER LONG DESC"));
         assertThat(location.getLocationName(), is("SUPPLIER"));
@@ -103,7 +103,7 @@ public class I005ParserTest {
 
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(2, locationList.size());
-        assertThat(locationList.get(0).getLocationId(), is("1234567012348") );
+        assertThat(locationList.get(0).getLocationId(), is("1234567012346") );
         assertThat(locationList.get(1).getLocationId(), is("7654321043210") );
     }
 
@@ -407,9 +407,9 @@ public class I005ParserTest {
     public void testSapSiteCodeEqualsIntLocNo2() {
         final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
         final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
-        site.setIntlLocNo1("12345670");
+        site.setIntlLocNo1("1234567");
         site.setIntLocNo2("1234");
-        site.setIntLocNoInd("8");
+        site.setIntLocNoInd("6");
         site.setSite("1234");
         siteMessage.getPayload().getSite().add(site);
         final List<Location> locationList = parser.parse(siteMessage);
