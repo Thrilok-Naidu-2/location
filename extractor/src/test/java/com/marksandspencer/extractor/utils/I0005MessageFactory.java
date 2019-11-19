@@ -112,9 +112,9 @@ public class I0005MessageFactory {
 
     private static SiteCdf.Site createBasicSite() {
         final SiteCdf.Site site = new SiteCdf.Site();
-        site.setIntlLocNo1("12345670");
-        site.setIntLocNo2("1234");
-        site.setIntLocNoInd("8");
+        site.setIntlLocNo1("1234567");
+        site.setIntLocNo2("01234");
+        site.setIntLocNoInd("6");
         site.setSite("1234");
 
         final SiteCdf.Site.SiteTypePriority  siteTypePriority = new SiteCdf.Site.SiteTypePriority();
