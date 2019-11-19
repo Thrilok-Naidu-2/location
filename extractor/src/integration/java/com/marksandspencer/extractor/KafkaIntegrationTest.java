@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
+import org.apache.commons.lang.math.NumberUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -44,6 +45,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_SINGLE_LOCATION = "sample-location-with-same-site-IntLoctNo2.xml";
+
+    private static final String FILE_NAME_WITH_INVALID_SINGLE_LOCATION = "sample-location-with-invalid-IntLoctNo2.xml";
 
     private static final String FILE_NAME_SINGLE_LOCATION_UPDATED = "sample-location-updated.xml";
 
@@ -195,6 +198,14 @@ public class KafkaIntegrationTest {
         assertNumberOfRepositoryUpdates(1);
     }
 
+    @Test
+    public void shouldNotAddInvalidLocationFromKafkaMessage() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
+        addMessageFromFile(FILE_NAME_WITH_INVALID_SINGLE_LOCATION);
+
+        assertNumberOfRepositoryUpdates(1);
+    }
+
     private void assertValuesOfLocationHeaderResponseDataForNewRecord() throws InterruptedException {
         final List<Location> locations = processMessagesIntoLocations();
         for (final Location location : locations) {
@@ -254,7 +265,13 @@ public class KafkaIntegrationTest {
     }
 
     private String getLocationIdFromSite(final SiteCdf.Site site) {
-        return concatenateStrings(site.getIntlLocNo1(), String.format("%05d", Integer.parseInt(site.getIntLocNo2())), site.getIntLocNoInd());
+        String formattedIntLocNo2;
+        if (NumberUtils.isNumber(site.getIntLocNo2())) {
+            formattedIntLocNo2 = String.format("%05d", Integer.parseInt(site.getIntLocNo2()));
+        } else {
+            formattedIntLocNo2 = site.getIntLocNo2();
+        }
+        return concatenateStrings(site.getIntlLocNo1(), formattedIntLocNo2, site.getIntLocNoInd());
     }
 
     private String concatenateStrings(final String... strings) {
@@ -287,7 +304,7 @@ public class KafkaIntegrationTest {
     }
 
     private Set<String> getUniqueLocationNames(final List<Location> locations) {
-        return locations.stream().map(location -> location.getLocationName()).collect(Collectors.toSet());
+        return locations.stream().filter(location -> location != null).map(location -> location.getLocationName()).collect(Collectors.toSet());
     }
 
     private Set<String> getUniqueLocationIdsFromMessages() {

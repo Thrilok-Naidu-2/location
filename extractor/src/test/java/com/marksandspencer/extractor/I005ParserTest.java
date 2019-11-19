@@ -108,6 +108,22 @@ public class I005ParserTest {
     }
 
     @Test
+    public void testParserTwoSitesOneWithThreeDigitSiteCodeParamsSuccess() {
+        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+        final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
+        site.setIntlLocNo1("7654321");
+        site.setIntLocNo2("0321");
+        site.setIntLocNoInd("4");
+        site.setSite("321");
+        siteMessage.getPayload().getSite().add(site);
+
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertEquals(2, locationList.size());
+        assertThat(locationList.get(0).getLocationId(), is("1234567012346") );
+        assertThat(locationList.get(1).getLocationId(), is("7654321003214") );
+    }
+
+    @Test
     public void testTelephoneIsNotSaved() {
         final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
         final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
