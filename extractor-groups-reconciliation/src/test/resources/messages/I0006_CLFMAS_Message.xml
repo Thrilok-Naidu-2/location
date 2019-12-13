@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mns:MnSDocument xmlns:mns="http://www.marksandspencer.com/common/envelope/v2">
+    <mns:Header>
+        <EnvelopeVersion>2.0</EnvelopeVersion>
+        <Language>en-GB</Language>
+        <MessageId>061fc87104111eda80acedcf96c5034f</MessageId>
+        <CreatedTimestamp>2019-11-07T14:03:54</CreatedTimestamp>
+        <SequenceId>0</SequenceId>
+        <SourceApplicationName>SAP</SourceApplicationName>
+        <InterfaceId>I006</InterfaceId>
+        <InterfaceName>Site Group Distribution</InterfaceName>
+        <PayloadName>Site Group Update</PayloadName>
+        <BatchMessageCount>2</BatchMessageCount>
+        <BatchRecordCount>1</BatchRecordCount>
+        <mns:IntegrationExtension/>
+        <mns:Filter>
+            <Level1></Level1>
+            <Level2>/SITE_GRP/SAP/I006/DH</Level2>
+        </mns:Filter>
+    </mns:Header>
+    <mns:Payload>
+        <mns:ZMDE_CLFMAS01EXT001>
+            <IDOC BEGIN="">
+                <EDI_DC40 SEGMENT="">
+                    <TABNAM/>
+                    <MANDT>400</MANDT>
+                    <DOCNUM>0000001972214663</DOCNUM>
+                    <DOCREL>731</DOCREL>
+                    <STATUS>03</STATUS>
+                    <DIRECT>1</DIRECT>
+                    <OUTMOD>4</OUTMOD>
+                    <IDOCTYP>CLFMAS01</IDOCTYP>
+                    <CIMTYP>ZMDE_CLFMAS01EXT001</CIMTYP>
+                    <MESTYP>CLFMAS</MESTYP>
+                    <SNDPOR>SAPFCJ</SNDPOR>
+                    <SNDPRT>LS</SNDPRT>
+                    <SNDPRN>FCJCLNT400</SNDPRN>
+                    <RCVPOR>SAPFQJ</RCVPOR>
+                    <RCVPRT>LS</RCVPRT>
+                    <RCVPRN>FXJCLNT470</RCVPRN>
+                    <CREDAT>20191011</CREDAT>
+                    <CRETIM>121217</CRETIM>
+                    <SERIAL>20191011121217</SERIAL>
+                </EDI_DC40>
+                <E1OCLFM SEGMENT="E1OCLFM">
+                    <MSGFN>004</MSGFN>
+                    <OBTAB>BETR</OBTAB>
+                    <OBJEK>0000000763</OBJEK>
+                    <KLART>Z01</KLART>
+                    <MAFID>O</MAFID>
+                    <OBJECT_TABLE>BETR</OBJECT_TABLE>
+                    <E1KSSKM SEGMENT="E1KSSKM">
+                        <MSGFN>004</MSGFN>
+                        <CLASS>Z50057</CLASS>
+                        <DATUV>00000000</DATUV>
+                        <STATU>1</STATU>
+                        <Z1MD_E1KSSKM001 SEGMENT="Z1MD_E1KSSKM001">
+                            <KLAGR>ZSRD</KLAGR>
+                        </Z1MD_E1KSSKM001>
+                    </E1KSSKM>
+                    <E1DATEM SEGMENT="E1DATEM">
+                        <MSGFN>004</MSGFN>
+                        <KEY_DATE>20191011</KEY_DATE>
+                    </E1DATEM>
+                </E1OCLFM>
+            </IDOC>
+        </mns:ZMDE_CLFMAS01EXT001>
+    </mns:Payload>
+</mns:MnSDocument>
