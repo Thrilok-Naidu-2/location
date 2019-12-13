@@ -62,7 +62,7 @@ public class MessageProcessingAcceptanceTest {
 
 	private static KafkaTemplate<LocationGroupsReconciliation, String> template;
 
-	private static final String CLSMAS03_MESSAGE = "messages/i0006-for-content-with-invalid-parent-group-field.xml";
+	private static final String CLSMAS03_MESSAGE = "messages/I0006_CLSMAS_Message.xml";
 
 	private static final String CLFMAS01_MESSAGE = "messages/I0006_CLFMAS_Message.xml";
 
@@ -89,20 +89,16 @@ public class MessageProcessingAcceptanceTest {
 		List<LocationGroupsReconciliation> reconciliationList = LocationGroupsReconciliationFactory.getClsmas03ReconciledList();
 		addMessageFromFile(CLSMAS03_MESSAGE);
 		List<LocationGroupsReconciliation> processedReconciliationList = getProcessedReconciliationList();
-		assertResultsIsAsExpected(processedReconciliationList, reconciliationList);
+		assertEquals(processedReconciliationList.get(0).getId(), reconciliationList.get(0).getId());
+		assertEquals(processedReconciliationList.get(1).getId(), reconciliationList.get(1).getId());
 	}
 
 	@Test
-	public void testIfClfmasIsReconciled() throws InterruptedException, ParseException {
+	public void testIfClfmas01IsReconciled() throws InterruptedException, ParseException {
 		List<LocationGroupsReconciliation> reconciliationList = LocationGroupsReconciliationFactory.getClfmas01ReconciledList();
 		addMessageFromFile(CLFMAS01_MESSAGE);
 		List<LocationGroupsReconciliation> processedReconciliationList = getProcessedReconciliationList();
-		assertResultsIsAsExpected(processedReconciliationList, reconciliationList);
-	}
-
-	public void assertResultsIsAsExpected(List<LocationGroupsReconciliation> list1, List<LocationGroupsReconciliation> list2) {
-		assertEquals(list1.get(0).getId(), list2.get(0).getId());
-		assertEquals(list1.get(0).getiDocType(), list2.get(0).getiDocType());
+		assertEquals(processedReconciliationList.get(0).getId(), reconciliationList.get(0).getId());
 	}
 
 	private List<LocationGroupsReconciliation> getProcessedReconciliationList() {

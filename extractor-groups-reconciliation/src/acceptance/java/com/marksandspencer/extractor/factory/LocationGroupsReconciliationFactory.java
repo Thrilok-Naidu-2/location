@@ -11,8 +11,10 @@ public class LocationGroupsReconciliationFactory {
 
 	public static List<LocationGroupsReconciliation> getClsmas03ReconciledList() {
 		reconciliationList = new ArrayList<>();
-		reconciliationList.add(createLocationGroupsReconciliation("0000001260978881"));
+		reconciliationList.add(createLocationGroupsReconciliation("0000001972261958"));
+		reconciliationList.add(createLocationGroupsReconciliation("0000001972261957"));
 		reconciliationList.get(0).setiDocType("CLSMAS03");
+		reconciliationList.get(1).setiDocType("CLSMAS03");
 		return reconciliationList;
 	}
 

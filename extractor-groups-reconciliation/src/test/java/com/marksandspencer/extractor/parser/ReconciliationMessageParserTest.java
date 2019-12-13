@@ -16,7 +16,7 @@ import java.util.List;
 @ExtendWith(MockitoExtension.class)
 public class ReconciliationMessageParserTest {
 
-	private static final String I006_CLSMAS03_MESSAGE = "messages/i0006-for-content-with-required-fields.xml";
+	private static final String I006_CLSMAS03_MESSAGE = "messages/I0006_CLSMAS_Message.xml";
 
 	private static final String I006_CLFMAS01_MESSAGE = "messages/I0006_CLFMAS_Message.xml";
 

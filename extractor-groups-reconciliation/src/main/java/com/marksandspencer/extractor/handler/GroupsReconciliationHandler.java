@@ -60,7 +60,7 @@ public class GroupsReconciliationHandler {
 		}
 	}
 
-	private void saveLocationGroupsReconciliation(final List<LocationGroupsReconciliation> reconciliationList) {
+	protected void saveLocationGroupsReconciliation(final List<LocationGroupsReconciliation> reconciliationList) {
 		try {
 			groupsReconciliationRepository.saveAll(reconciliationList);
 			logger.info("reconciliation is saved");
@@ -69,4 +69,11 @@ public class GroupsReconciliationHandler {
 		}
 	}
 
+	public GroupsReconciliationRepository getGroupsReconciliationRepository() {
+		return groupsReconciliationRepository;
+	}
+
+	public void setGroupsReconciliationRepository(final GroupsReconciliationRepository groupsReconciliationRepository) {
+		this.groupsReconciliationRepository = groupsReconciliationRepository;
+	}
 }
