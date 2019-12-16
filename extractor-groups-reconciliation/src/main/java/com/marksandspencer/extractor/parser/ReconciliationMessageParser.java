@@ -41,6 +41,8 @@ public class ReconciliationMessageParser {
 				.map(value -> parse(i0006Message, value.getIdocList()))
 				.orElseGet(Collections::emptyList);
 
+		logger.info("finished parsing I0006 message for reconciliation");
+
 		return ListUtils.union(clmas03ReconList, clfmas01Ext001ReconList);
 	}
 
@@ -50,6 +52,7 @@ public class ReconciliationMessageParser {
 		}
 		String messageId = retrieveMessageId(i0006Message.getHeader());
 		String offSet = MDC.get("offSet");
+
 		String interfaceId = i0006Message.getHeader().getInterfaceId();
 		List<LocationGroupsReconciliation> reconciliationList = idocList.stream()
 				.map(this::createLocationGroupsReconciliation)
