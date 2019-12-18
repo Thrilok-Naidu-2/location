@@ -8,6 +8,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Objects;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -34,6 +35,12 @@ public class LocationGroupsReconciliation {
 
 	@JsonProperty
 	private String iDocType;
+
+	@JsonProperty
+	private int countOfSplitMessages;
+
+	@JsonProperty
+	private List<String> siteId;
 
 	@JsonProperty
 	private Instant createdTimeStamp;
@@ -92,6 +99,22 @@ public class LocationGroupsReconciliation {
 
 	public void setCreatedTimeStamp(final Instant createdTimeStamp) {
 		this.createdTimeStamp = createdTimeStamp;
+	}
+
+	public int getCountOfSplitMessages() {
+		return countOfSplitMessages;
+	}
+
+	public void setCountOfSplitMessages(final int countOfSplitMessages) {
+		this.countOfSplitMessages = countOfSplitMessages;
+	}
+
+	public List<String> getSiteId() {
+		return siteId;
+	}
+
+	public void setSiteId(final List<String> siteId) {
+		this.siteId = siteId;
 	}
 
 	@Override

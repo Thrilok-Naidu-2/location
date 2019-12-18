@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.persistence.LocationGroupsReconciliation;
 import com.marksandspencer.extractor.factory.LocationGroupsReconciliationFactory;
+import com.marksandspencer.extractor.repository.GroupsReconciliationRepository;
 import com.marksandspencer.helper.FileUtils;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.jupiter.api.Assertions;
@@ -13,6 +14,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
+import static org.mockito.Mockito.mock;
+
 @ExtendWith(MockitoExtension.class)
 public class ReconciliationMessageParserTest {
 
@@ -22,9 +25,11 @@ public class ReconciliationMessageParserTest {
 
 	private ReconciliationMessageParser reconciliationMessageParser;
 
+	private final GroupsReconciliationRepository groupsReconciliationRepository = mock(GroupsReconciliationRepository.class);
+
 	@BeforeEach
 	public void setUp() {
-		reconciliationMessageParser = new ReconciliationMessageParser(new CommonUtils());
+		reconciliationMessageParser = new ReconciliationMessageParser(new CommonUtils(), groupsReconciliationRepository);
 	}
 
 	private I0006Message buildI0006MessageObjectFromI006Xml(final String xmlfileName) {
@@ -44,6 +49,11 @@ public class ReconciliationMessageParserTest {
 		I0006Message message = buildI0006MessageObjectFromI006Xml(I006_CLFMAS01_MESSAGE);
 		List<LocationGroupsReconciliation> processedReconciliationList = reconciliationMessageParser.parse(message);
 		Assertions.assertEquals(processedReconciliationList.get(0).getId(), LocationGroupsReconciliationFactory.getClfmas01ReconciledList().get(0).getId());
+	}
+
+	@Test
+	public void testIfSplitMessageCountIncremented(){
+
 	}
 
 }

@@ -39,7 +39,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
 @EmbeddedKafka(topics = {"sample-topic"})
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "kafka.referenceDataDeltaEvent.enabled=false"})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class MessageProcessingAcceptanceTest {
 
 	@Value("${kafka.topic}")
@@ -65,6 +65,8 @@ public class MessageProcessingAcceptanceTest {
 	private static final String CLSMAS03_MESSAGE = "messages/I0006_CLSMAS_Message.xml";
 
 	private static final String CLFMAS01_MESSAGE = "messages/I0006_CLFMAS_Message.xml";
+
+	private static final String CLFMAS01_MESSAGE_UPDATED = "messages/I0006_CLFMAS_Message_Updated.xml";
 
 	@BeforeAll
 	public static void setUpBeforeClass() {
@@ -101,9 +103,30 @@ public class MessageProcessingAcceptanceTest {
 		assertEquals(processedReconciliationList.get(0).getId(), reconciliationList.get(0).getId());
 	}
 
+	@Test
+	public void testIfCountIsIncreasedForSplitMessages() throws InterruptedException, ParseException{
+		List<LocationGroupsReconciliation> expectedReconciliation = LocationGroupsReconciliationFactory.getClfmas01ReconciledList();
+		addMessageFromFile(CLFMAS01_MESSAGE);
+		addMessageFromFile(CLFMAS01_MESSAGE);
+		List<LocationGroupsReconciliation> actualReconciliation = getProcessedReconciliationList();
+		assertEquals(actualReconciliation.get(0).getId(), expectedReconciliation.get(0).getId());
+		assertEquals(actualReconciliation.get(0).getCountOfSplitMessages(), expectedReconciliation.get(0).getCountOfSplitMessages());
+	}
+
+	@Test
+	public void testIfNewSiteIdIsAdded() throws InterruptedException, ParseException {
+		List<LocationGroupsReconciliation> expectedReconciliation = LocationGroupsReconciliationFactory.getClfmas01ReconciledList();
+		addMessageFromFile(CLFMAS01_MESSAGE);
+		addMessageFromFile(CLFMAS01_MESSAGE_UPDATED);
+		List<LocationGroupsReconciliation> actualReconciliation = getProcessedReconciliationList();
+		assertEquals(actualReconciliation.get(0).getId(), expectedReconciliation.get(0).getId());
+		assertEquals(actualReconciliation.get(0).getCountOfSplitMessages(), expectedReconciliation.get(0).getCountOfSplitMessages());
+		assertEquals(actualReconciliation.get(0).getSiteId().get(0), expectedReconciliation.get(0).getSiteId().get(0));
+		assertEquals(actualReconciliation.get(0).getSiteId().get(1), expectedReconciliation.get(0).getSiteId().get(1));
+	}
+
 	private List<LocationGroupsReconciliation> getProcessedReconciliationList() {
 		return groupsReconciliationRepository.findAll();
-
 	}
 
 	private void addMessageFromFile(final String fileName) throws InterruptedException, ParseException {
