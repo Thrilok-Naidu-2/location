@@ -31,12 +31,6 @@ public class ReconciliationMessageParser {
 
 	private static final String CLFMAS_IDOC_TYPE = "CLFMAS01";
 
-	private static final String ONE = "01";
-
-	private static final String LANG = "EN";
-
-	private static final String HYPHEN = "-";
-
 	@Autowired
 	private GroupsReconciliationRepository groupsReconciliationRepository;
 
@@ -68,7 +62,6 @@ public class ReconciliationMessageParser {
 		}
 		String messageId = retrieveMessageId(i0006Message.getHeader());
 		String offSet = MDC.get("offSet");
-
 		String interfaceId = i0006Message.getHeader().getInterfaceId();
 		return idocList.stream()
 				.map(this::createLocationGroupsReconciliation)
@@ -93,10 +86,10 @@ public class ReconciliationMessageParser {
 		reconciliation.setMessageType(retrieveMessageType(idoc.getEdiDc40()));
 		reconciliation.setiDocType(retrieveIdocType(idoc.getEdiDc40()));
 		reconciliation.setCountOfSplitMessages(1);
-		if ((CLFMAS_IDOC_TYPE).equals(idoc.getEdiDc40().getiDocType())) {
+		if (CLFMAS_IDOC_TYPE.equals(idoc.getEdiDc40().getiDocType())) {
 			reconciliation.setSiteId(parseSiteId(idoc));
 		}
-		if ((CLSMAS_IDOC_TYPE).equals(idoc.getEdiDc40().getiDocType())) {
+		if (CLSMAS_IDOC_TYPE.equals(idoc.getEdiDc40().getiDocType())) {
 			reconciliation.setGroupNameDescription(parseGroupNameDescription(idoc));
 		}
 		reconciliation.setCreatedTimeStamp(retrieveCreatedTimeStamp(idoc.getEdiDc40().getCreatedTimeStamp()));
@@ -126,21 +119,27 @@ public class ReconciliationMessageParser {
 		return siteList;
 	}
 
-
 	private List<String> parseGroupNameDescription(final I0006Message.Idoc idoc) {
 		return idoc.getE1klahm().getE1sworm().stream()
-				.filter(e1sworm -> e1sworm.getKlpos().equals(ONE) && e1sworm.getSprasIso().equals(LANG))
-				.map(e1sworm -> idoc.getE1klahm().getClazz() + HYPHEN + e1sworm.getKschl())
+				.filter(this::isLangEnglish)
+				.map(e1sworm -> concatGroupNameAndDescription(idoc.getE1klahm().getClazz(), e1sworm.getKschl()))
 				.collect(Collectors.toList());
 	}
 
-
 	private List<String> parseGroupNameDescription(final I0006Message.Idoc idoc, List<String> descList) {
 		return idoc.getE1klahm().getE1sworm().stream()
-				.filter(e1sworm -> e1sworm.getKlpos().equals(ONE) && e1sworm.getSprasIso().equals(LANG))
-				.map(e1sworm -> idoc.getE1klahm().getClazz() + HYPHEN + e1sworm.getKschl())
+				.filter(this::isLangEnglish)
+				.map(e1sworm -> concatGroupNameAndDescription(idoc.getE1klahm().getClazz(), e1sworm.getKschl()))
 				.filter(s -> !descList.contains(s))
 				.collect(Collectors.toList());
+	}
+
+	private boolean isLangEnglish(final I0006Message.E1sworm e1sworm) {
+		return "01".equals(e1sworm.getKlpos()) && "EN".equals(e1sworm.getSprasIso());
+	}
+
+	private String concatGroupNameAndDescription(String clazz, String desc) {
+		return clazz + "-" + desc;
 	}
 
 	private String retrieveMessageType(I0006Message.EdiDc40 ediDc40) {
