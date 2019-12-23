@@ -2,7 +2,11 @@ package com.marksandspencer.extractor.domain.persistence;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.google.gson.annotations.SerializedName;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -43,7 +47,15 @@ public class LocationGroupsReconciliation {
 	private List<String> siteId;
 
 	@JsonProperty
+	private List<String> groupNameDescription;
+
+	@JsonProperty
 	private Instant createdTimeStamp;
+
+	@JsonProperty
+	@JsonSerialize(using = CustomInstantIsoSerializer.class)
+	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+	private Instant lastUpdatedSource;
 
 	public String getId() {
 		return id;
@@ -109,12 +121,28 @@ public class LocationGroupsReconciliation {
 		this.countOfSplitMessages = countOfSplitMessages;
 	}
 
+	public List<String> getGroupNameDescription() {
+		return groupNameDescription;
+	}
+
+	public void setGroupNameDescription(final List<String> groupNameDescription) {
+		this.groupNameDescription = groupNameDescription;
+	}
+
 	public List<String> getSiteId() {
 		return siteId;
 	}
 
 	public void setSiteId(final List<String> siteId) {
 		this.siteId = siteId;
+	}
+
+	public Instant getLastUpdatedSource() {
+		return lastUpdatedSource;
+	}
+
+	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+		this.lastUpdatedSource = lastUpdatedSource;
 	}
 
 	@Override
@@ -126,18 +154,22 @@ public class LocationGroupsReconciliation {
 			return false;
 		}
 		final LocationGroupsReconciliation that = (LocationGroupsReconciliation) o;
-		return Objects.equals(getId(), that.getId())
+		return getCountOfSplitMessages() == that.getCountOfSplitMessages()
+				&& Objects.equals(getId(), that.getId())
 				&& Objects.equals(getMessageId(), that.getMessageId())
 				&& Objects.equals(getTopicName(), that.getTopicName())
 				&& Objects.equals(getOffSet(), that.getOffSet())
 				&& Objects.equals(getMessageType(), that.getMessageType())
 				&& Objects.equals(getiDocType(), that.getiDocType())
-				&& Objects.equals(getCreatedTimeStamp(), that.getCreatedTimeStamp());
+				&& Objects.equals(getSiteId(), that.getSiteId())
+				&& Objects.equals(getGroupNameDescription(), that.getGroupNameDescription())
+				&& Objects.equals(getCreatedTimeStamp(), that.getCreatedTimeStamp())
+				&& Objects.equals(getLastUpdatedSource(), that.getLastUpdatedSource());
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(getId(), getMessageId(), getTopicName(), getOffSet(), getMessageType(), getiDocType(), getCreatedTimeStamp());
+		return Objects.hash(getId(), getMessageId(), getTopicName(), getOffSet(), getMessageType(), getiDocType(), getCountOfSplitMessages(), getSiteId(), getGroupNameDescription(), getCreatedTimeStamp(), getLastUpdatedSource());
 	}
 
 	@Override
@@ -149,7 +181,11 @@ public class LocationGroupsReconciliation {
 				+ ", offSet='" + offSet + '\''
 				+ ", messageType='" + messageType + '\''
 				+ ", iDocType='" + iDocType + '\''
+				+ ", countOfSplitMessages=" + countOfSplitMessages
+				+ ", siteId=" + siteId
+				+ ", groupNameDescription=" + groupNameDescription
 				+ ", createdTimeStamp=" + createdTimeStamp
+				+ ", lastUpdatedSource=" + lastUpdatedSource
 				+ '}';
 	}
 }

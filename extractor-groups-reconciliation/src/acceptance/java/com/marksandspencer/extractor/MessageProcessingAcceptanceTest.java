@@ -36,10 +36,10 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("acceptanceTest")
 @DirtiesContext
 @EmbeddedKafka(topics = {"sample-topic"})
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@ActiveProfiles("test")
 public class MessageProcessingAcceptanceTest {
 
 	@Value("${kafka.topic}")
@@ -88,41 +88,52 @@ public class MessageProcessingAcceptanceTest {
 
 	@Test
 	public void testIfClsmas03IsReconciled() throws InterruptedException, ParseException {
-		List<LocationGroupsReconciliation> reconciliationList = LocationGroupsReconciliationFactory.getClsmas03ReconciledList();
+		List<LocationGroupsReconciliation> expectedRecon = LocationGroupsReconciliationFactory.getClsmas03ReconciledList();
 		addMessageFromFile(CLSMAS03_MESSAGE);
-		List<LocationGroupsReconciliation> processedReconciliationList = getProcessedReconciliationList();
-		assertEquals(processedReconciliationList.get(0).getId(), reconciliationList.get(0).getId());
-		assertEquals(processedReconciliationList.get(1).getId(), reconciliationList.get(1).getId());
+		List<LocationGroupsReconciliation> actualRecon = getProcessedReconciliationList();
+		assertEquals(expectedRecon.get(0).getId(), actualRecon.get(0).getId());
+		assertEquals(expectedRecon.get(1).getId(), actualRecon.get(1).getId());
 	}
 
 	@Test
 	public void testIfClfmas01IsReconciled() throws InterruptedException, ParseException {
-		List<LocationGroupsReconciliation> reconciliationList = LocationGroupsReconciliationFactory.getClfmas01ReconciledList();
+		List<LocationGroupsReconciliation> expectedRecon = LocationGroupsReconciliationFactory.getClfmas01ReconciledList();
 		addMessageFromFile(CLFMAS01_MESSAGE);
-		List<LocationGroupsReconciliation> processedReconciliationList = getProcessedReconciliationList();
-		assertEquals(processedReconciliationList.get(0).getId(), reconciliationList.get(0).getId());
+		List<LocationGroupsReconciliation> actualRecon = getProcessedReconciliationList();
+		assertEquals(expectedRecon.get(0).getId(), actualRecon.get(0).getId());
 	}
 
 	@Test
-	public void testIfCountIsIncreasedForSplitMessages() throws InterruptedException, ParseException{
-		List<LocationGroupsReconciliation> expectedReconciliation = LocationGroupsReconciliationFactory.getClfmas01ReconciledList();
+	public void testIfCountIsIncreasedForSplitMessages() throws InterruptedException, ParseException {
+		List<LocationGroupsReconciliation> expectedRecon = LocationGroupsReconciliationFactory.getClfmas01ReconciledList();
 		addMessageFromFile(CLFMAS01_MESSAGE);
 		addMessageFromFile(CLFMAS01_MESSAGE);
-		List<LocationGroupsReconciliation> actualReconciliation = getProcessedReconciliationList();
-		assertEquals(actualReconciliation.get(0).getId(), expectedReconciliation.get(0).getId());
-		assertEquals(actualReconciliation.get(0).getCountOfSplitMessages(), expectedReconciliation.get(0).getCountOfSplitMessages());
+		List<LocationGroupsReconciliation> actualRecon = getProcessedReconciliationList();
+		assertEquals(expectedRecon.get(0).getId(), actualRecon.get(0).getId());
+		assertEquals(expectedRecon.get(0).getCountOfSplitMessages(), actualRecon.get(0).getCountOfSplitMessages());
 	}
 
 	@Test
 	public void testIfNewSiteIdIsAdded() throws InterruptedException, ParseException {
-		List<LocationGroupsReconciliation> expectedReconciliation = LocationGroupsReconciliationFactory.getClfmas01ReconciledList();
+		List<LocationGroupsReconciliation> expectedRecon = LocationGroupsReconciliationFactory.getClfmas01ReconciledList();
 		addMessageFromFile(CLFMAS01_MESSAGE);
 		addMessageFromFile(CLFMAS01_MESSAGE_UPDATED);
-		List<LocationGroupsReconciliation> actualReconciliation = getProcessedReconciliationList();
-		assertEquals(actualReconciliation.get(0).getId(), expectedReconciliation.get(0).getId());
-		assertEquals(actualReconciliation.get(0).getCountOfSplitMessages(), expectedReconciliation.get(0).getCountOfSplitMessages());
-		assertEquals(actualReconciliation.get(0).getSiteId().get(0), expectedReconciliation.get(0).getSiteId().get(0));
-		assertEquals(actualReconciliation.get(0).getSiteId().get(1), expectedReconciliation.get(0).getSiteId().get(1));
+		List<LocationGroupsReconciliation> actualRecon = getProcessedReconciliationList();
+		assertEquals(expectedRecon.get(0).getId(), actualRecon.get(0).getId());
+		assertEquals(expectedRecon.get(0).getCountOfSplitMessages(), actualRecon.get(0).getCountOfSplitMessages());
+		assertEquals(expectedRecon.get(0).getSiteId().get(0), actualRecon.get(0).getSiteId().get(0));
+		assertEquals(expectedRecon.get(0).getSiteId().get(1), actualRecon.get(0).getSiteId().get(1));
+	}
+
+	@Test
+	public void testIfGroupNameDescriptionIsAddedForClsmas03() throws ParseException, InterruptedException {
+		List<LocationGroupsReconciliation> expectedRecon = LocationGroupsReconciliationFactory.getClsmas03ReconciledList();
+		addMessageFromFile(CLSMAS03_MESSAGE);
+		List<LocationGroupsReconciliation> actualRecon = getProcessedReconciliationList();
+		assertEquals(expectedRecon.get(0).getId(), actualRecon.get(0).getId());
+		assertEquals(expectedRecon.get(0).getGroupNameDescription(), actualRecon.get(0).getGroupNameDescription());
+		assertEquals(expectedRecon.get(1).getId(), actualRecon.get(1).getId());
+		assertEquals(expectedRecon.get(1).getGroupNameDescription(), actualRecon.get(1).getGroupNameDescription());
 	}
 
 	private List<LocationGroupsReconciliation> getProcessedReconciliationList() {

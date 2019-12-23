@@ -5,6 +5,8 @@ import com.marksandspencer.extractor.factory.LocationGroupsReconciliationFactory
 import com.marksandspencer.extractor.repository.GroupsReconciliationRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
@@ -12,6 +14,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
+@ExtendWith(MockitoExtension.class)
 public class GroupsReconciliationHandlerTest {
 
 	GroupsReconciliationHandler groupsReconciliationHandler = new GroupsReconciliationHandler();

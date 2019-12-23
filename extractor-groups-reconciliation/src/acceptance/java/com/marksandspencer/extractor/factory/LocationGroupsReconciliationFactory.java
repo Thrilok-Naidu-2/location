@@ -15,7 +15,9 @@ public class LocationGroupsReconciliationFactory {
 		reconciliationList.add(createLocationGroupsReconciliation("0000001972261958"));
 		reconciliationList.add(createLocationGroupsReconciliation("0000001972261957"));
 		reconciliationList.get(0).setiDocType("CLSMAS03");
+		reconciliationList.get(0).setGroupNameDescription(Arrays.asList("ZUKF12-WHSMITH Travel Shared Space"));
 		reconciliationList.get(1).setiDocType("CLSMAS03");
+		reconciliationList.get(1).setGroupNameDescription(Arrays.asList("Z50057-WH Smith Travel Shared Space Store"));
 		return reconciliationList;
 	}
 
@@ -24,7 +26,7 @@ public class LocationGroupsReconciliationFactory {
 		reconciliationList.add(createLocationGroupsReconciliation("0000001972214663"));
 		reconciliationList.get(0).setiDocType("CLFMAS01");
 		reconciliationList.get(0).setCountOfSplitMessages(2);
-		reconciliationList.get(0).setSiteId(Arrays.asList("0000000763","0000000764"));
+		reconciliationList.get(0).setSiteId(Arrays.asList("0000000763", "0000000764"));
 		return reconciliationList;
 	}
 

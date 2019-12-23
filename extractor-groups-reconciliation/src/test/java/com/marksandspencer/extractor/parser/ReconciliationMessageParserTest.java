@@ -40,20 +40,35 @@ public class ReconciliationMessageParserTest {
 	@Test
 	public void testReconciliationForClsmas03() {
 		I0006Message message = buildI0006MessageObjectFromI006Xml(I006_CLSMAS03_MESSAGE);
-		List<LocationGroupsReconciliation> processedReconciliationList = reconciliationMessageParser.parse(message);
-		Assertions.assertEquals(processedReconciliationList.get(0).getId(), LocationGroupsReconciliationFactory.getClsmas03ReconciledList().get(0).getId());
+		List<LocationGroupsReconciliation> actualRecon = reconciliationMessageParser.parse(message);
+		List<LocationGroupsReconciliation> expectedRecon = LocationGroupsReconciliationFactory.getClsmas03ReconciledList();
+		Assertions.assertEquals(expectedRecon.get(0).getId(), actualRecon.get(0).getId());
 	}
 
 	@Test
 	public void testReconciliationForClfmas01() {
 		I0006Message message = buildI0006MessageObjectFromI006Xml(I006_CLFMAS01_MESSAGE);
-		List<LocationGroupsReconciliation> processedReconciliationList = reconciliationMessageParser.parse(message);
-		Assertions.assertEquals(processedReconciliationList.get(0).getId(), LocationGroupsReconciliationFactory.getClfmas01ReconciledList().get(0).getId());
+		List<LocationGroupsReconciliation> actualRecon = reconciliationMessageParser.parse(message);
+		List<LocationGroupsReconciliation> expectedRecon = LocationGroupsReconciliationFactory.getClfmas01ReconciledList();
+		Assertions.assertEquals(expectedRecon.get(0).getId(), actualRecon.get(0).getId());
 	}
 
 	@Test
-	public void testIfSplitMessageCountIncremented(){
+	public void testIfGroupNameDescriptionIsSetForClsmas03() {
+		I0006Message message = buildI0006MessageObjectFromI006Xml(I006_CLSMAS03_MESSAGE);
+		List<LocationGroupsReconciliation> actualRecon = reconciliationMessageParser.parse(message);
+		List<LocationGroupsReconciliation> expectedRecon = LocationGroupsReconciliationFactory.getClsmas03ReconciledList();
+		Assertions.assertEquals(expectedRecon.get(0).getId(), actualRecon.get(0).getId());
+		Assertions.assertEquals(expectedRecon.get(0).getGroupNameDescription(), actualRecon.get(0).getGroupNameDescription());
+	}
 
+	@Test
+	public void testIfSiteIdIsSetForClfmas01() {
+		I0006Message message = buildI0006MessageObjectFromI006Xml(I006_CLFMAS01_MESSAGE);
+		List<LocationGroupsReconciliation> actualRecon = reconciliationMessageParser.parse(message);
+		List<LocationGroupsReconciliation> expectedRecon = LocationGroupsReconciliationFactory.getClfmas01ReconciledList();
+		Assertions.assertEquals(expectedRecon.get(0).getId(), actualRecon.get(0).getId());
+		Assertions.assertEquals(expectedRecon.get(0).getSiteId(), actualRecon.get(0).getSiteId());
 	}
 
 }

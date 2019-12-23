@@ -16,7 +16,6 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -27,6 +26,16 @@ import static java.util.Optional.ofNullable;
 public class ReconciliationMessageParser {
 
 	private CommonUtils commonUtils;
+
+	private static final String CLSMAS_IDOC_TYPE = "CLSMAS03";
+
+	private static final String CLFMAS_IDOC_TYPE = "CLFMAS01";
+
+	private static final String ONE = "01";
+
+	private static final String LANG = "EN";
+
+	private static final String HYPHEN = "-";
 
 	@Autowired
 	private GroupsReconciliationRepository groupsReconciliationRepository;
@@ -67,56 +76,71 @@ public class ReconciliationMessageParser {
 					obj.setMessageId(messageId);
 					obj.setTopicName(interfaceId);
 					obj.setOffSet(offSet);
+					obj.setLastUpdatedSource(retrieveLastUpdatedSource(i0006Message.getHeader()));
 					return obj;
 				}).collect(Collectors.toList());
 	}
 
 	private LocationGroupsReconciliation createLocationGroupsReconciliation(final I0006Message.Idoc idoc) {
-		LocationGroupsReconciliation locationGroupsReconciliation;
-		if (groupsReconciliationRepository.existsById(idoc.getEdiDc40().getDocNum())) {
-			locationGroupsReconciliation = reconcileExistingLocationGroups(idoc);
-			return locationGroupsReconciliation;
-		} else {
-			locationGroupsReconciliation = new LocationGroupsReconciliation();
-			locationGroupsReconciliation.setId(idoc.getEdiDc40().getDocNum());
-			locationGroupsReconciliation.setMessageType(retrieveMessageType(idoc.getEdiDc40()));
-			locationGroupsReconciliation.setiDocType(retrieveIdocType(idoc.getEdiDc40()));
-			locationGroupsReconciliation.setCountOfSplitMessages(1);
-			locationGroupsReconciliation.setSiteId(parseSiteId(idoc));
-			locationGroupsReconciliation.setCreatedTimeStamp(retrieveCreatedTimeStamp(idoc.getEdiDc40().getCreatedTimeStamp()));
-			return locationGroupsReconciliation;
-		}
-
+		return groupsReconciliationRepository.findById(idoc.getEdiDc40().getDocNum())
+				.map(reconciliation -> updateLocationGroupsReconciliation(idoc, reconciliation))
+				.orElseGet(() -> createNewLocationGroupsReconciliation(idoc));
 	}
 
-	private LocationGroupsReconciliation reconcileExistingLocationGroups(final I0006Message.Idoc idoc) {
-		LocationGroupsReconciliation locationGroupsReconciliation = groupsReconciliationRepository.findById(idoc.getEdiDc40().getDocNum()).get();
-		int count = locationGroupsReconciliation.getCountOfSplitMessages();
-		if (idoc.getEdiDc40().getiDocType().equals("CLSMAS03")) {
-			locationGroupsReconciliation.setCountOfSplitMessages(count + 1);
-			return locationGroupsReconciliation;
-		} else {
-			locationGroupsReconciliation.setCountOfSplitMessages(count + 1);
-			locationGroupsReconciliation.setSiteId(parseSiteId(idoc, locationGroupsReconciliation));
-			return locationGroupsReconciliation;
+	private LocationGroupsReconciliation createNewLocationGroupsReconciliation(final I0006Message.Idoc idoc) {
+		LocationGroupsReconciliation reconciliation = new LocationGroupsReconciliation();
+		reconciliation.setId(idoc.getEdiDc40().getDocNum());
+		reconciliation.setMessageType(retrieveMessageType(idoc.getEdiDc40()));
+		reconciliation.setiDocType(retrieveIdocType(idoc.getEdiDc40()));
+		reconciliation.setCountOfSplitMessages(1);
+		if ((CLFMAS_IDOC_TYPE).equals(idoc.getEdiDc40().getiDocType())) {
+			reconciliation.setSiteId(parseSiteId(idoc));
 		}
+		if ((CLSMAS_IDOC_TYPE).equals(idoc.getEdiDc40().getiDocType())) {
+			reconciliation.setGroupNameDescription(parseGroupNameDescription(idoc));
+		}
+		reconciliation.setCreatedTimeStamp(retrieveCreatedTimeStamp(idoc.getEdiDc40().getCreatedTimeStamp()));
+		return reconciliation;
+	}
+
+	private LocationGroupsReconciliation updateLocationGroupsReconciliation(final I0006Message.Idoc idoc, LocationGroupsReconciliation reconciliation) {
+		reconciliation.setCountOfSplitMessages(reconciliation.getCountOfSplitMessages() + 1);
+		if (!idoc.getEdiDc40().getiDocType().equals(CLSMAS_IDOC_TYPE)) {
+			reconciliation.setSiteId(parseSiteId(idoc, reconciliation));
+		}
+		if (idoc.getEdiDc40().getiDocType().equals(CLSMAS_IDOC_TYPE)) {
+			reconciliation.setGroupNameDescription(parseGroupNameDescription(idoc, reconciliation.getGroupNameDescription()));
+		}
+		return reconciliation;
 	}
 
 	private List<String> parseSiteId(final I0006Message.Idoc idoc) {
-		List<String> siteList = new ArrayList<>();
-		if (!idoc.getEdiDc40().getiDocType().equals("CLSMAS03")) {
-			String siteId = idoc.getE10clfm().getObjek();
-			siteList.add(siteId);
-		}
-		return siteList;
+		return Collections.singletonList(idoc.getE10clfm().getObjek());
 	}
 
-	private List<String> parseSiteId(final I0006Message.Idoc idoc, LocationGroupsReconciliation locationGroupsReconciliation) {
-		List<String> siteList = locationGroupsReconciliation.getSiteId();
+	private List<String> parseSiteId(final I0006Message.Idoc idoc, LocationGroupsReconciliation reconciliation) {
+		List<String> siteList = reconciliation.getSiteId();
 		if (!siteList.contains(idoc.getE10clfm().getObjek())) {
 			siteList.add(idoc.getE10clfm().getObjek());
 		}
 		return siteList;
+	}
+
+
+	private List<String> parseGroupNameDescription(final I0006Message.Idoc idoc) {
+		return idoc.getE1klahm().getE1sworm().stream()
+				.filter(e1sworm -> e1sworm.getKlpos().equals(ONE) && e1sworm.getSprasIso().equals(LANG))
+				.map(e1sworm -> idoc.getE1klahm().getClazz() + HYPHEN + e1sworm.getKschl())
+				.collect(Collectors.toList());
+	}
+
+
+	private List<String> parseGroupNameDescription(final I0006Message.Idoc idoc, List<String> descList) {
+		return idoc.getE1klahm().getE1sworm().stream()
+				.filter(e1sworm -> e1sworm.getKlpos().equals(ONE) && e1sworm.getSprasIso().equals(LANG))
+				.map(e1sworm -> idoc.getE1klahm().getClazz() + HYPHEN + e1sworm.getKschl())
+				.filter(s -> !descList.contains(s))
+				.collect(Collectors.toList());
 	}
 
 	private String retrieveMessageType(I0006Message.EdiDc40 ediDc40) {
@@ -135,6 +159,11 @@ public class ReconciliationMessageParser {
 	private Instant retrieveCreatedTimeStamp(String timeStamp) {
 		LocalDateTime localDateTime = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").parse(timeStamp, LocalDateTime::from);
 		return localDateTime.toInstant(ZoneOffset.UTC);
+	}
+
+	private Instant retrieveLastUpdatedSource(I0006Message.Header header) {
+		String createdAt = header != null ? header.getCreatedAt() : null;
+		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedTimestamp", Instant.class);
 	}
 
 }

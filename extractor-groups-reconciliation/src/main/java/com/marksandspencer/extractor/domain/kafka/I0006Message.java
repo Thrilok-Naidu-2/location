@@ -167,21 +167,11 @@ public class I0006Message {
 
     public static class E1klahm {
 
-        @XStreamAlias("MSGFN")
-        private String msgfn;
-
-        @XStreamAlias("KLAGR")
-        private String klagr;
-
         @XStreamAlias("CLASS")
         private String clazz;
 
         @XStreamImplicit(itemFieldName = "E1SWORM")
         private List<E1sworm> e1sworm;
-
-        public String getKlagr() {
-            return klagr;
-        }
 
         public String getClazz() {
             return clazz;
@@ -191,9 +181,6 @@ public class I0006Message {
             return e1sworm;
         }
 
-        public String getMsgfn() {
-            return msgfn;
-        }
     }
 
     public static class E1sworm {
@@ -220,91 +207,14 @@ public class I0006Message {
         }
     }
 
-    /*public static class E1oclfm {
-
-        @XStreamAlias("MSGFN")
-        private String msgfn;
-
-        @XStreamAlias("OBJEK")
-        private String objek;
-
-        @XStreamImplicit(itemFieldName = "E1KSSKM")
-        private List<E1ksskm> e1ksskmList;
-
-        public String getMsgfn() {
-            return msgfn;
-        }
-
-        public String getObjek() {
-            return objek;
-        }
-
-        public List<E1ksskm> getE1ksskmList() {
-            return e1ksskmList;
-        }
-    }*/
-
     public static class E10clfm {
 
-        @XStreamAlias("MSGFN")
-        private String msgfn;
-
         @XStreamAlias("OBJEK")
         private String objek;
-
-        @XStreamImplicit(itemFieldName = "E1KSSKM")
-        private List<E1ksskm> e1ksskmList;
-
-        public String getMsgfn() {
-            return msgfn;
-        }
 
         public String getObjek() {
             return objek;
         }
 
-        public List<E1ksskm> getE1ksskmList() {
-            return e1ksskmList;
-        }
-    }
-
-    public static class E1ksskm {
-
-        @XStreamAlias("MSGFN")
-        private String msgfn;
-
-        @XStreamAlias("CLASS")
-        private String clazz;
-
-        @XStreamAlias("STATU")
-        private String statu;
-
-        @XStreamAlias("Z1MD_E1KSSKM001")
-        private Z1mdE1ksskm001 z1mdE1ksskm001;
-
-        public String getMsgfn() {
-            return msgfn;
-        }
-
-        public String getClazz() {
-            return clazz;
-        }
-
-        public String getStatu() {
-            return statu;
-        }
-
-        public Z1mdE1ksskm001 getZ1mdE1ksskm001() {
-            return z1mdE1ksskm001;
-        }
-    }
-
-    public static class Z1mdE1ksskm001 {
-        @XStreamAlias("KLAGR")
-        private String klagr;
-
-        public String getKlagr() {
-            return klagr;
-        }
     }
 }
