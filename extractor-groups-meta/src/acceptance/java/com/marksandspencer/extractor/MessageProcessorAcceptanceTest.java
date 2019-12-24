@@ -87,7 +87,7 @@ public class MessageProcessorAcceptanceTest {
 	}
 
 	@Test
-	public void testIfClsmas03IsReconciled() throws InterruptedException, ParseException {
+	public void testIfMetaDataIsCreatedForClsmas03() throws InterruptedException, ParseException {
 		List<LocationGroupsMetaData> expectedMetaData = LocationGroupsMetaDataFactory.getClsmas03MetaDataList();
 		addMessageFromFile(CLSMAS03_MESSAGE);
 		List<LocationGroupsMetaData> actualMetaData = getProcessedMetaDataList();
@@ -96,7 +96,7 @@ public class MessageProcessorAcceptanceTest {
 	}
 
 	@Test
-	public void testIfClfmas01IsReconciled() throws InterruptedException, ParseException {
+	public void testIfMetaDataIsCreatedForClfmas01() throws InterruptedException, ParseException {
 		List<LocationGroupsMetaData> expectedMetaData = LocationGroupsMetaDataFactory.getClfmas01MetaDataList();
 		addMessageFromFile(CLFMAS01_MESSAGE);
 		List<LocationGroupsMetaData> actualMetaData = getProcessedMetaDataList();
