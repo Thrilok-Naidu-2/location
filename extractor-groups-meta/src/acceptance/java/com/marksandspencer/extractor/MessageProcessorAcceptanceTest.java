@@ -110,7 +110,6 @@ public class MessageProcessorAcceptanceTest {
 		addMessageFromFile(CLFMAS01_MESSAGE);
 		List<LocationGroupsMetaData> actualMetaData = getProcessedMetaDataList();
 		assertEquals(expectedMetaData.get(0).getId(), actualMetaData.get(0).getId());
-		assertEquals(expectedMetaData.get(0).getCountOfSplitMessages(), actualMetaData.get(0).getCountOfSplitMessages());
 	}
 
 	@Test
@@ -120,7 +119,6 @@ public class MessageProcessorAcceptanceTest {
 		addMessageFromFile(CLFMAS01_MESSAGE_UPDATED);
 		List<LocationGroupsMetaData> actualMetaData = getProcessedMetaDataList();
 		assertEquals(expectedMetaData.get(0).getId(), actualMetaData.get(0).getId());
-		assertEquals(expectedMetaData.get(0).getCountOfSplitMessages(), actualMetaData.get(0).getCountOfSplitMessages());
 		assertEquals(expectedMetaData.get(0).getSiteId().get(0), actualMetaData.get(0).getSiteId().get(0));
 		assertEquals(expectedMetaData.get(0).getSiteId().get(1), actualMetaData.get(0).getSiteId().get(1));
 	}

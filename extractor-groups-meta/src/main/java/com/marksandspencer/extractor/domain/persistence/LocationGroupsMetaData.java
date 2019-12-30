@@ -32,16 +32,13 @@ public class LocationGroupsMetaData {
 	private String topicName;
 
 	@JsonProperty
-	private String offSet;
+	private List<String> offSet;
 
 	@JsonProperty
 	private String messageType;
 
 	@JsonProperty
 	private String iDocType;
-
-	@JsonProperty
-	private int countOfSplitMessages;
 
 	@JsonProperty
 	private List<String> siteId;
@@ -81,11 +78,11 @@ public class LocationGroupsMetaData {
 		this.topicName = topicName;
 	}
 
-	public String getOffSet() {
+	public List<String> getOffSet() {
 		return offSet;
 	}
 
-	public void setOffSet(final String offSet) {
+	public void setOffSet(final List<String> offSet) {
 		this.offSet = offSet;
 	}
 
@@ -105,20 +102,12 @@ public class LocationGroupsMetaData {
 		this.iDocType = iDocType;
 	}
 
-	public Instant getCreatedTimeStamp() {
-		return createdTimeStamp;
+	public List<String> getSiteId() {
+		return siteId;
 	}
 
-	public void setCreatedTimeStamp(final Instant createdTimeStamp) {
-		this.createdTimeStamp = createdTimeStamp;
-	}
-
-	public int getCountOfSplitMessages() {
-		return countOfSplitMessages;
-	}
-
-	public void setCountOfSplitMessages(final int countOfSplitMessages) {
-		this.countOfSplitMessages = countOfSplitMessages;
+	public void setSiteId(final List<String> siteId) {
+		this.siteId = siteId;
 	}
 
 	public List<String> getGroupNameDescription() {
@@ -129,12 +118,12 @@ public class LocationGroupsMetaData {
 		this.groupNameDescription = groupNameDescription;
 	}
 
-	public List<String> getSiteId() {
-		return siteId;
+	public Instant getCreatedTimeStamp() {
+		return createdTimeStamp;
 	}
 
-	public void setSiteId(final List<String> siteId) {
-		this.siteId = siteId;
+	public void setCreatedTimeStamp(final Instant createdTimeStamp) {
+		this.createdTimeStamp = createdTimeStamp;
 	}
 
 	public Instant getLastUpdatedSource() {
@@ -154,8 +143,7 @@ public class LocationGroupsMetaData {
 			return false;
 		}
 		final LocationGroupsMetaData that = (LocationGroupsMetaData) o;
-		return getCountOfSplitMessages() == that.getCountOfSplitMessages()
-				&& Objects.equals(getId(), that.getId())
+		return Objects.equals(getId(), that.getId())
 				&& Objects.equals(getMessageId(), that.getMessageId())
 				&& Objects.equals(getTopicName(), that.getTopicName())
 				&& Objects.equals(getOffSet(), that.getOffSet())
@@ -169,7 +157,7 @@ public class LocationGroupsMetaData {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(getId(), getMessageId(), getTopicName(), getOffSet(), getMessageType(), getiDocType(), getCountOfSplitMessages(), getSiteId(), getGroupNameDescription(), getCreatedTimeStamp(), getLastUpdatedSource());
+		return Objects.hash(getId(), getMessageId(), getTopicName(), getOffSet(), getMessageType(), getiDocType(), getSiteId(), getGroupNameDescription(), getCreatedTimeStamp(), getLastUpdatedSource());
 	}
 
 	@Override
@@ -178,10 +166,9 @@ public class LocationGroupsMetaData {
 				+ "id='" + id + '\''
 				+ ", messageId='" + messageId + '\''
 				+ ", topicName='" + topicName + '\''
-				+ ", offSet='" + offSet + '\''
+				+ ", offSet=" + offSet
 				+ ", messageType='" + messageType + '\''
 				+ ", iDocType='" + iDocType + '\''
-				+ ", countOfSplitMessages=" + countOfSplitMessages
 				+ ", siteId=" + siteId
 				+ ", groupNameDescription=" + groupNameDescription
 				+ ", createdTimeStamp=" + createdTimeStamp

@@ -25,7 +25,6 @@ public class LocationGroupsMetaDataFactory {
 		metaDataList = new ArrayList<>();
 		metaDataList.add(createLocationGroupsMetaData("0000001972214663"));
 		metaDataList.get(0).setiDocType("CLFMAS01");
-		metaDataList.get(0).setCountOfSplitMessages(2);
 		metaDataList.get(0).setSiteId(Arrays.asList("0000000763", "0000000764"));
 		return metaDataList;
 	}
@@ -34,7 +33,6 @@ public class LocationGroupsMetaDataFactory {
 	public static LocationGroupsMetaData createLocationGroupsMetaData(String id) {
 		LocationGroupsMetaData locationGroupsMetaData = new LocationGroupsMetaData();
 		locationGroupsMetaData.setId(id);
-		locationGroupsMetaData.setCountOfSplitMessages(1);
 
 		return locationGroupsMetaData;
 
