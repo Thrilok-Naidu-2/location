@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
 
+import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 
 public class Listener {
@@ -33,6 +34,7 @@ public class Listener {
 	@KafkaListener(topics = "${kafka.topic}")
 	public void consumeMessage(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
 		try {
+			MDC.put("transactionId", UUID.randomUUID().toString());
 			MDC.put("offSet", String.valueOf(record.offset()));
 			locationGroupsMetaHandler.process(record);
 			acknowledgment.acknowledge();
