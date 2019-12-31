@@ -44,6 +44,7 @@ stackTest/build
 /extractor-times/src/main/resources/application-credentials.yml
 /extractor-groups/src/main/resources/application-credentials.yml
 /extractor-data-integrity/src/main/resources/application-credentials.yml
+/extractor-groups-meta/src/main/resources/application-credentials.yml
 gradle.properties
 
 
