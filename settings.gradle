@@ -23,8 +23,10 @@ include 'dataextract'
 include 'stackTest'
 include 'extractor-data-integrity'
 include 'extractor-groups-meta'
+include 'extractor-groups-data-integrity'
 // include 'resources'
 
 // We need this for the helm deployment
 rootProject.name = 'location-service'
+
 
