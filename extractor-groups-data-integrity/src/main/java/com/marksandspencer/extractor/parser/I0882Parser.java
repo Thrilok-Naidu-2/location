@@ -119,10 +119,6 @@ public class I0882Parser {
 		} catch (Exception e) {
 			logger.error("Exception occured while processing Idoc " + sourceTransactionId + e);
 			throw e;
-		} finally {
-			MDC.remove(LOGGING_FIELD_START_TIME);
-			MDC.remove(LOGGING_FIELD_END_TIME);
-			MDC.remove(INTERFACE_TYPE);
 		}
 		return dataIntegrityResult;
 	}

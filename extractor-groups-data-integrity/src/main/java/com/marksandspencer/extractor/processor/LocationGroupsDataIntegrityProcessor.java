@@ -212,15 +212,19 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
         dataIntegrityResult.setMissingIDOCsInES(missingIdocsinEs);
 
-        List<String> missingSiteIdsInES = mdInterface.getMdInterfaceItems().stream()
-                .filter(item -> item.getSite() != null)
-                .filter(item -> missingIdocsinEs.contains(item.getiDocNum()))
-                .map(I0882Message.MdInterfaceItem::getSite)
-                .distinct().collect(Collectors.toList());
+        if (!missingIdocsinEs.isEmpty()) {
 
-        List<String> missingSiteIdsinEsDistinct = (List<String>) Collections.difference(missingSiteIdsInES, siteIdsFromReconCollection);
+            List<String> missingSiteIdsInES = mdInterface.getMdInterfaceItems().stream()
+                    .filter(item -> item.getSite() != null)
+                    .filter(item -> missingIdocsinEs.contains(item.getiDocNum()))
+                    .map(I0882Message.MdInterfaceItem::getSite)
+                    .distinct().collect(Collectors.toList());
 
-        dataIntegrityResult.setMissingSiteIdsInES(missingSiteIdsinEsDistinct);
+            List<String> missingSiteIdsinEsDistinct = (List<String>) Collections.difference(missingSiteIdsInES, siteIdsFromReconCollection);
+
+            dataIntegrityResult.setMissingSiteIdsInES(missingSiteIdsinEsDistinct);
+
+        }
 
     }
 
@@ -245,18 +249,21 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
         List<String> missingIdocsinEs = (List<String>) Collections.difference(idocsFromSap, idocsInEs);
 
-
         dataIntegrityResult.setMissingIDOCsInES(missingIdocsinEs);
 
-        List<String> missingGroupNameDescriptionsInES = mdInterface.getMdInterfaceItems().stream()
-                .filter(item -> item.getClassDesc() != null)
-                .filter(item -> missingIdocsinEs.contains(item.getiDocNum()))
-                .map(I0882Message.MdInterfaceItem::getClassDesc)
-                .distinct().collect(Collectors.toList());
+        if (!missingIdocsinEs.isEmpty()) {
 
-        List<String> missingGroupNameDescriptionsInESDistinct = (List<String>) Collections.difference(missingGroupNameDescriptionsInES, classFromReconCollection);
+            List<String> missingGroupNameDescriptionsInES = mdInterface.getMdInterfaceItems().stream()
+                    .filter(item -> item.getClassDesc() != null)
+                    .filter(item -> missingIdocsinEs.contains(item.getiDocNum()))
+                    .map(I0882Message.MdInterfaceItem::getClassDesc)
+                    .distinct().collect(Collectors.toList());
 
-        dataIntegrityResult.setMissingGroupNameDescriptionInES(missingGroupNameDescriptionsInESDistinct);
+            List<String> missingGroupNameDescriptionsInESDistinct = (List<String>) Collections.difference(missingGroupNameDescriptionsInES, classFromReconCollection);
+
+            dataIntegrityResult.setMissingGroupNameDescriptionInES(missingGroupNameDescriptionsInESDistinct);
+
+        }
 
     }
 
