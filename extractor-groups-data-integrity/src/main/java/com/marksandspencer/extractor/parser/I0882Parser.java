@@ -19,6 +19,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -88,11 +89,19 @@ public class I0882Parser {
 	}
 
 	private DataIntegrityResult parseInterfaceToDataIntegrityResult(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime) {
-		DataIntegrityResult dataIntegrityResult = null;
+		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
 
 		String sourceTransactionId = getSourceTransactionId(message, mdInterface);
 		try {
 			if (DataIntegrityConstants.INTERFACE_I0006.equals(mdInterface.getInterfaceName())) {
+
+				List<String> empty = new ArrayList<>();
+
+				dataIntegrityResult.setSapManifestError("");
+				dataIntegrityResult.setOtherMinorMismatch(Arrays.asList(""));
+				dataIntegrityResult.setMissingIDOCsInES(empty);
+				dataIntegrityResult.setMissingSiteIdsInES(empty);
+				dataIntegrityResult.setMissingGroupNameDescriptionInES(empty);
 
 				if (mdInterface.getMessageType().equals("CLFMAS") && mdInterface.getIdocType().equals("CLFMAS01")) {
 					dataIntegrityResult = locationDataIntegrityProcessor.getDataintegrityResultforClfmas(message, mdInterface, startTime, endTime);
