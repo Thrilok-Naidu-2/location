@@ -1,0 +1,18 @@
+package com.marksandspencer.extractor.repository;
+
+
+import com.marksandspencer.extractor.domain.persistence.LocationGroupsMetaData;
+import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.stereotype.Repository;
+import java.time.Instant;
+import java.util.List;
+
+/**
+ * This class is the list of Mongo queries that return Location objects.
+ * NOTE: The @Query annotations will stop working if the attribute name changes in the database.
+ */
+@Repository
+public interface LocationGroupsMetaDataRepository extends MongoRepository<LocationGroupsMetaData, String> {
+
+    List<LocationGroupsMetaData> findLocationGroupsMetaDataByCreatedTimeStampBetween(Instant startTime, Instant endTime);
+}

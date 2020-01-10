@@ -89,7 +89,7 @@ configure(subprojects.findAll()){
 }
 
 // These are all exposed java modules now
-configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups","extractor-data-integrity","stackTest","extractor-groups-meta"]}){
+configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups","extractor-data-integrity","stackTest","extractor-groups-meta","extractor-groups-data-integrity"]}){
     apply plugin: "com.bmuschko.docker-remote-api"
     apply plugin: "com.bmuschko.docker-java-application"
     apply plugin: "com.marksandspencer.integration-test"
