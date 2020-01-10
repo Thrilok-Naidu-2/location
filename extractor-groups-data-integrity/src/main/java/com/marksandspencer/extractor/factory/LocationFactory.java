@@ -20,7 +20,7 @@ public class LocationFactory {
         LocalDateTime localDateTime = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").parse("20191121160014", LocalDateTime::from);
         Instant timeStamp = localDateTime.toInstant(ZoneOffset.UTC);
         metaDataList.add(createLocationGroupsMetaData("0000002637544151"));
-        metaDataList.get(0).setiDocType("CLSMAS03");
+        metaDataList.get(0).setIdocType("CLSMAS03");
         metaDataList.get(0).setGroupNameDescription(Arrays.asList("ZINT046-SFH"));
         metaDataList.get(0).setCreatedTimeStamp(timeStamp);
         return metaDataList;
@@ -31,7 +31,7 @@ public class LocationFactory {
         LocalDateTime localDateTime = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").parse("20191121160014", LocalDateTime::from);
         Instant timeStamp = localDateTime.toInstant(ZoneOffset.UTC);
         metaDataList.add(createLocationGroupsMetaData("0000002661880509"));
-        metaDataList.get(0).setiDocType("CLFMAS01");
+        metaDataList.get(0).setIdocType("CLFMAS01");
         metaDataList.get(0).setSiteId(Arrays.asList("1055"));
         metaDataList.get(0).setCreatedTimeStamp(timeStamp);
         return metaDataList;

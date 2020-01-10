@@ -38,7 +38,7 @@ public class LocationGroupsMetaData {
     private String messageType;
 
     @JsonProperty
-    private String iDocType;
+    private String idocType;
 
     @JsonProperty
     private List<String> siteId;
@@ -94,12 +94,12 @@ public class LocationGroupsMetaData {
         this.messageType = messageType;
     }
 
-    public String getiDocType() {
-        return iDocType;
+    public String getIdocType() {
+        return idocType;
     }
 
-    public void setiDocType(final String iDocType) {
-        this.iDocType = iDocType;
+    public void setIdocType(final String idocType) {
+        this.idocType = idocType;
     }
 
     public List<String> getSiteId() {
@@ -148,7 +148,7 @@ public class LocationGroupsMetaData {
                 && Objects.equals(getTopicName(), that.getTopicName())
                 && Objects.equals(getOffSet(), that.getOffSet())
                 && Objects.equals(getMessageType(), that.getMessageType())
-                && Objects.equals(getiDocType(), that.getiDocType())
+                && Objects.equals(getIdocType(), that.getIdocType())
                 && Objects.equals(getSiteId(), that.getSiteId())
                 && Objects.equals(getGroupNameDescription(), that.getGroupNameDescription())
                 && Objects.equals(getCreatedTimeStamp(), that.getCreatedTimeStamp())
@@ -157,7 +157,7 @@ public class LocationGroupsMetaData {
 
     @Override
     public int hashCode() {
-        return Objects.hash(getId(), getMessageId(), getTopicName(), getOffSet(), getMessageType(), getiDocType(), getSiteId(), getGroupNameDescription(), getCreatedTimeStamp(), getLastUpdatedSource());
+        return Objects.hash(getId(), getMessageId(), getTopicName(), getOffSet(), getMessageType(), getIdocType(), getSiteId(), getGroupNameDescription(), getCreatedTimeStamp(), getLastUpdatedSource());
     }
 
     @Override
@@ -168,7 +168,7 @@ public class LocationGroupsMetaData {
                 + ", topicName='" + topicName + '\''
                 + ", offSet=" + offSet
                 + ", messageType='" + messageType + '\''
-                + ", iDocType='" + iDocType + '\''
+                + ", idocType='" + idocType + '\''
                 + ", siteId=" + siteId
                 + ", groupNameDescription=" + groupNameDescription
                 + ", createdTimeStamp=" + createdTimeStamp

@@ -46,13 +46,13 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         reconcileIdocCount(mdInterface, startTime, endTime, dataIntegrityResult);
         logger.info("Completed reconcileIdocCount");
 
-        if (manifestErrorCheck(dataIntegrityResult)) {
+        if (!isManifestErrorSet(dataIntegrityResult)) {
 
             reconcileSiteCount(mdInterface, startTime, endTime, dataIntegrityResult);
             logger.info("Completed reconcileSiteCount");
 
         }
-        if (manifestErrorCheck(dataIntegrityResult)) {
+        if (!isManifestErrorSet(dataIntegrityResult)) {
 
             reconcileTimestamps(message, mdInterface, startTime, endTime, dataIntegrityResult);
             logger.info("Completed reconcileTimestamps");
@@ -80,13 +80,13 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         reconcileIdocCount(mdInterface, startTime, endTime, dataIntegrityResult);
         logger.info("Completed reconcileIdocCount");
 
-        if (manifestErrorCheck(dataIntegrityResult)) {
+        if (!isManifestErrorSet(dataIntegrityResult)) {
 
             reconcileClassCount(mdInterface, startTime, endTime, dataIntegrityResult);
             logger.info("Completed reconcileClassCount");
         }
 
-        if (manifestErrorCheck(dataIntegrityResult)) {
+        if (!isManifestErrorSet(dataIntegrityResult)) {
 
             reconcileTimestamps(message, mdInterface, startTime, endTime, dataIntegrityResult);
             logger.info("Completed reconcileTimestamps");
@@ -171,9 +171,9 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
                 if (mdInterfaceItem.getiDocNum().equals(item.getId())) {
 
-                    if (item.getCreatedTimeStamp().compareTo(returnTimeStampInstant(mdInterfaceItem)) != 0) {
+                    if (item.getCreatedTimeStamp().compareTo(getTimeStampInstant(mdInterfaceItem)) != 0) {
 
-                        missMatchingInstants.add("created Timestamp: manifest value: " + returnTimeStampInstant(mdInterfaceItem) + "  I0006 value: " + item.getCreatedTimeStamp());
+                        missMatchingInstants.add("created Timestamp: manifest value: " + getTimeStampInstant(mdInterfaceItem) + "  I0006 value: " + item.getCreatedTimeStamp());
 
                     }
 
@@ -387,15 +387,15 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
     }
 
 
-    private boolean manifestErrorCheck(DataIntegrityResult dataIntegrityResult) {
+    private boolean isManifestErrorSet(DataIntegrityResult dataIntegrityResult) {
 
         if (dataIntegrityResult.getSapManifestError() == null) {
-            return true;
+            return false;
         }
-        return false;
+        return true;
     }
 
-    private Instant returnTimeStampInstant(I0882Message.MdInterfaceItem mdInterfaceItem) {
+    private Instant getTimeStampInstant(I0882Message.MdInterfaceItem mdInterfaceItem) {
 
         String createdAtFromSap = mdInterfaceItem.getiDocCreationDate();
         String createdTimeFromSap = mdInterfaceItem.getiDocCreationTime();

@@ -46,7 +46,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @EmbeddedKafka(topics = {"sample-topic"})
 @ActiveProfiles("acceptanceTest")
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
-public class MessageProcessingAcceptanceTest {
+public class MessageProcessorAcceptanceTest {
 
     public static final String FILE_NAME_MDINTERFACE_MISSING = "I0882_for_I0006_without_MdInterface.xml";
 

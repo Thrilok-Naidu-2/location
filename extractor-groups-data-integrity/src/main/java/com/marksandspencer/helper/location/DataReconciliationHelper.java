@@ -26,11 +26,4 @@ public class DataReconciliationHelper {
 		LocalDateTime localDateTime = LocalDateTime.from(temporalAccessor);
 		return localDateTime.with(localTime).truncatedTo(ChronoUnit.SECONDS).toInstant(ZoneOffset.UTC);
 	}
-
-	public static long getLongForString(String string) {
-		if (string != null && !string.isEmpty()) {
-			return Long.parseLong(string);
-		}
-		return 0L;
-	}
 }

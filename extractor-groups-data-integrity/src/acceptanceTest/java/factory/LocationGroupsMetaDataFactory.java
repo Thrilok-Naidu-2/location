@@ -15,7 +15,7 @@ public class LocationGroupsMetaDataFactory {
     public static LocationGroupsMetaData getClsmas03MetaData() {
 
         LocationGroupsMetaData locationGroupsMetaData = createLocationGroupsMetaData("0000002637544151");
-        locationGroupsMetaData.setiDocType("CLSMAS03");
+        locationGroupsMetaData.setIdocType("CLSMAS03");
         locationGroupsMetaData.setOffSet(Arrays.asList("1000"));
         locationGroupsMetaData.setGroupNameDescription(Arrays.asList("ZINT046-SFH"));
         return locationGroupsMetaData;
@@ -24,7 +24,7 @@ public class LocationGroupsMetaDataFactory {
     public static LocationGroupsMetaData getClfmas01MetaData() {
 
         LocationGroupsMetaData locationGroupsMetaData = createLocationGroupsMetaData("0000002661880509");
-        locationGroupsMetaData.setiDocType("CLFMAS01");
+        locationGroupsMetaData.setIdocType("CLFMAS01");
         locationGroupsMetaData.setOffSet(Arrays.asList("1001"));
         locationGroupsMetaData.setSiteId(Arrays.asList("1055"));
         return locationGroupsMetaData;
@@ -34,7 +34,7 @@ public class LocationGroupsMetaDataFactory {
     public static LocationGroupsMetaData getClsmas03MetaDataMissingClass() {
 
         LocationGroupsMetaData locationGroupsMetaData = createLocationGroupsMetaData("0000002637544151");
-        locationGroupsMetaData.setiDocType("CLSMAS03");
+        locationGroupsMetaData.setIdocType("CLSMAS03");
         locationGroupsMetaData.setOffSet(Arrays.asList("1000"));
         return locationGroupsMetaData;
     }
@@ -43,7 +43,7 @@ public class LocationGroupsMetaDataFactory {
     public static LocationGroupsMetaData getClfmas03MetaDataMissingSite() {
 
         LocationGroupsMetaData locationGroupsMetaData = createLocationGroupsMetaData("0000002661880509");
-        locationGroupsMetaData.setiDocType("CLFMAS01");
+        locationGroupsMetaData.setIdocType("CLFMAS01");
         locationGroupsMetaData.setOffSet(Arrays.asList("1001"));
         return locationGroupsMetaData;
     }

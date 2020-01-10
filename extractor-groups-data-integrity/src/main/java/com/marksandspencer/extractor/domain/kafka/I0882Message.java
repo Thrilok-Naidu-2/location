@@ -85,26 +85,26 @@ public class I0882Message {
 	public static class FranchiseDataSet {
 
 		@XStreamAlias("IDOC")
-		private IDoc idoc;
+		private Idoc idoc;
 
-		public IDoc getIdoc() {
+		public Idoc getIdoc() {
 			return idoc;
 		}
 
-		public void setIdoc(final IDoc idoc) {
+		public void setIdoc(final Idoc idoc) {
 			this.idoc = idoc;
 		}
 	}
 
-	public static class IDoc {
+	public static class Idoc {
 
 		@XStreamAlias("EDI_DC40")
-		private IDocMetadata iDocMetadata;
+		private IdocMetaData iDocMetadata;
 
 		@XStreamAlias("Z1MD_HEADER_FP")
 		private MdHeader mdHeader;
 
-		public IDocMetadata getiDocMetadata() {
+		public IdocMetaData getiDocMetadata() {
 			return iDocMetadata;
 		}
 
@@ -116,7 +116,7 @@ public class I0882Message {
 			this.mdHeader = mdHeader;
 		}
 
-		public void setiDocMetadata(final IDocMetadata iDocMetadata) {
+		public void setiDocMetadata(final IdocMetaData iDocMetadata) {
 			this.iDocMetadata = iDocMetadata;
 
 		}
@@ -179,7 +179,7 @@ public class I0882Message {
 		private String messageType;
 
 		@XStreamAlias("IDOCTP")
-		private String iDocType;
+		private String idocType;
 
 		@XStreamAlias("CIMTYP")
 		private String cimType;
@@ -242,12 +242,12 @@ public class I0882Message {
 			this.messageType = messageType;
 		}
 
-		public String getiDocType() {
-			return iDocType;
+		public String getIdocType() {
+			return idocType;
 		}
 
-		public void setiDocType(final String iDocType) {
-			this.iDocType = iDocType;
+		public void setIdocType(final String idocType) {
+			this.idocType = idocType;
 		}
 
 		public String getCimType() {
@@ -371,7 +371,7 @@ public class I0882Message {
 		}
 	}
 
-	public static class IDocMetadata {
+	public static class IdocMetaData {
 
 		@XStreamAlias("TABNAM")
 		private String tabnam;
@@ -395,7 +395,7 @@ public class I0882Message {
 		private String outmod;
 
 		@XStreamAlias("IDOCTYP")
-		private String iDocType;
+		private String idocType;
 
 		@XStreamAlias("MESTYP")
 		private String messageType;
@@ -483,12 +483,12 @@ public class I0882Message {
 			this.outmod = outmod;
 		}
 
-		public String getiDocType() {
-			return iDocType;
+		public String getIdocType() {
+			return idocType;
 		}
 
-		public void setiDocType(final String iDocType) {
-			this.iDocType = iDocType;
+		public void setIdocType(final String idocType) {
+			this.idocType = idocType;
 		}
 
 		public String getMessageType() {

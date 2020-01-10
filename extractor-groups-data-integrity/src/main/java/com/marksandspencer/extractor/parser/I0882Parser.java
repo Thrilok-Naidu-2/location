@@ -49,7 +49,7 @@ public class I0882Parser {
 
 	private String getSourceTransactionId(final I0882Message i0882Message, final I0882Message.MdInterface mdInterface) {
 		String iDocNum = ParserUtils.getMessageIDocNumber(i0882Message);
-		String sourceTransactionId = mdInterface.getiDocType() + "_" + iDocNum;
+		String sourceTransactionId = mdInterface.getIdocType() + "_" + iDocNum;
 		return sourceTransactionId;
 	}
 
@@ -94,11 +94,11 @@ public class I0882Parser {
 		try {
 			if (DataIntegrityConstants.INTERFACE_I0006.equals(mdInterface.getInterfaceName())) {
 
-				if (mdInterface.getMessageType().equals("CLFMAS") && mdInterface.getiDocType().equals("CLFMAS01")) {
+				if (mdInterface.getMessageType().equals("CLFMAS") && mdInterface.getIdocType().equals("CLFMAS01")) {
 					dataIntegrityResult = locationDataIntegrityProcessor.getDataintegrityResultforClfmas(message, mdInterface, startTime, endTime);
 				}
 
-				if (mdInterface.getMessageType().equals("CLSMAS") && mdInterface.getiDocType().equals("CLSMAS03")) {
+				if (mdInterface.getMessageType().equals("CLSMAS") && mdInterface.getIdocType().equals("CLSMAS03")) {
 					dataIntegrityResult = locationDataIntegrityProcessor.getDataintegrityResultforClsmas(message, mdInterface, startTime, endTime);
 				}
 
@@ -110,7 +110,7 @@ public class I0882Parser {
 				dataIntegrityResult.setEndTime(endTime);
 				dataIntegrityResult.setMessageId(message.getHeader().getMessageId());
 				dataIntegrityResult.setMessageType(mdInterface.getMessageType());
-				dataIntegrityResult.setIdocType(mdInterface.getiDocType());
+				dataIntegrityResult.setIdocType(mdInterface.getIdocType());
 				logger.info("DataIntegrityResult Created");
 			}
 
