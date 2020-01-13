@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Component
 public class DataIntegrityHandler {
@@ -25,7 +26,7 @@ public class DataIntegrityHandler {
 
 	public void processMessage(final I0882Message message) {
 		final List<DataIntegrityResult> results = getDataIntegrityResultsFromMessage(message);
-		results.forEach(result -> processDataIntegrityResult(result));
+		results.stream().filter(Objects::nonNull).forEach(result -> processDataIntegrityResult(result));
 	}
 
 	public List<DataIntegrityResult> getDataIntegrityResultsFromMessage(final I0882Message message) {

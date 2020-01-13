@@ -89,12 +89,13 @@ public class I0882Parser {
 	}
 
 	private DataIntegrityResult parseInterfaceToDataIntegrityResult(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime) {
-		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+        DataIntegrityResult dataIntegrityResult = null;
 
 		String sourceTransactionId = getSourceTransactionId(message, mdInterface);
 		try {
 			if (DataIntegrityConstants.INTERFACE_I0006.equals(mdInterface.getInterfaceName())) {
 
+                dataIntegrityResult = new DataIntegrityResult();
 				List<String> empty = new ArrayList<>();
 
 				dataIntegrityResult.setSapManifestError("");
