@@ -42,8 +42,9 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
 
         List<String> defaultList = new ArrayList<>();
-        dataIntegrityResult.setSapManifestError(null);
-        dataIntegrityResult.setOtherMinorMismatch(Arrays.asList(""));
+        String emptyString = new String();
+        dataIntegrityResult.setSapManifestError(emptyString);
+        dataIntegrityResult.setOtherMinorMismatch(defaultList);
         dataIntegrityResult.setMissingIDOCsInES(defaultList);
         dataIntegrityResult.setMissingSiteIdsInES(defaultList);
 
@@ -80,10 +81,10 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
     public DataIntegrityResult getDataintegrityResultforClsmas(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime) {
 
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
-
+        String emptyString = new String();
         List<String> defaultList = new ArrayList<>();
-        dataIntegrityResult.setSapManifestError(null);
-        dataIntegrityResult.setOtherMinorMismatch(Arrays.asList(""));
+        dataIntegrityResult.setSapManifestError(emptyString);
+        dataIntegrityResult.setOtherMinorMismatch(defaultList);
         dataIntegrityResult.setMissingIDOCsInES(defaultList);
         dataIntegrityResult.setMissingGroupNameDescriptionInES(defaultList);
 
@@ -309,7 +310,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
                     missingSiteIds.add(mdInterfaceItem.getSite());
                     idocForSiteId.add(mdInterfaceItem.getiDocNum());
-                    offsets.add(item.getOffSet().stream().collect(Collectors.joining()));
+                    offsets.addAll(item.getOffSet());
                     continue;
                 }
 
@@ -322,7 +323,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
                             if (count == siteIds.size()) {
                                 missingSiteIds.add(mdInterfaceItem.getSite());
                                 idocForSiteId.add(mdInterfaceItem.getiDocNum());
-                                offsets.add(item.getOffSet().stream().collect(Collectors.joining()));
+                                offsets.addAll(item.getOffSet());
                             }
 
                         }
@@ -371,7 +372,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
                     missingClass.add(mdInterfaceItem.getClassDesc());
                     idocForClass.add(mdInterfaceItem.getiDocNum());
-                    offsets.add(item.getOffSet().stream().collect(Collectors.joining()));
+                    offsets.addAll(item.getOffSet());
                     continue;
                 }
 
@@ -384,7 +385,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
                             if (count == classes.size()) {
                                 missingClass.add(mdInterfaceItem.getClassDesc());
                                 idocForClass.add(mdInterfaceItem.getiDocNum());
-                                offsets.add(item.getOffSet().stream().collect(Collectors.joining()));
+                                offsets.addAll(item.getOffSet());
                             }
 
                         }
@@ -404,7 +405,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
     private boolean isManifestErrorSet(DataIntegrityResult dataIntegrityResult) {
 
-        if (dataIntegrityResult.getSapManifestError() == null) {
+        if (dataIntegrityResult.getSapManifestError() == null || dataIntegrityResult.getSapManifestError().isEmpty()) {
             return false;
         }
         return true;
