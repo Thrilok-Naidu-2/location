@@ -16,7 +16,10 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Component
@@ -37,6 +40,12 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
     public DataIntegrityResult getDataintegrityResultforClfmas(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime) {
 
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+
+        List<String> defaultList = new ArrayList<>();
+        dataIntegrityResult.setSapManifestError(null);
+        dataIntegrityResult.setOtherMinorMismatch(Arrays.asList(""));
+        dataIntegrityResult.setMissingIDOCsInES(defaultList);
+        dataIntegrityResult.setMissingSiteIdsInES(defaultList);
 
         logger.info("message type CLFMAS");
 
@@ -71,6 +80,12 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
     public DataIntegrityResult getDataintegrityResultforClsmas(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime) {
 
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+
+        List<String> defaultList = new ArrayList<>();
+        dataIntegrityResult.setSapManifestError(null);
+        dataIntegrityResult.setOtherMinorMismatch(Arrays.asList(""));
+        dataIntegrityResult.setMissingIDOCsInES(defaultList);
+        dataIntegrityResult.setMissingGroupNameDescriptionInES(defaultList);
 
         logger.info("message type CLSMAS");
 
@@ -276,10 +291,9 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         logger.info("reconLocation.. " + reconLocation.size());
 
         int count = 0;
-        List<String> missingSiteIds = new ArrayList<>();
         List<String> idocForSiteId = new ArrayList<>();
-        List<String> offsets = new ArrayList<>();
-
+        Set<String> missingSiteIds = new HashSet<>();
+        Set<String> offsets = new HashSet<>();
 
         for (I0882Message.MdInterfaceItem mdInterfaceItem : mdInterfaceItems) {
 
@@ -295,7 +309,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
                     missingSiteIds.add(mdInterfaceItem.getSite());
                     idocForSiteId.add(mdInterfaceItem.getiDocNum());
-                    offsets.add(item.getOffSet().stream().collect(Collectors.joining(" ")));
+                    offsets.add(item.getOffSet().stream().collect(Collectors.joining()));
                     continue;
                 }
 
@@ -308,7 +322,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
                             if (count == siteIds.size()) {
                                 missingSiteIds.add(mdInterfaceItem.getSite());
                                 idocForSiteId.add(mdInterfaceItem.getiDocNum());
-                                offsets.add(item.getOffSet().stream().collect(Collectors.joining(" ")));
+                                offsets.add(item.getOffSet().stream().collect(Collectors.joining()));
                             }
 
                         }
@@ -337,9 +351,10 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         logger.info("reconLocation.. " + reconLocation.size());
 
         int count = 0;
-        List<String> missingClass = new ArrayList<>();
+        Set<String> missingClass = new HashSet<>();
+        Set<String> offsets = new HashSet<>();
         List<String> idocForClass = new ArrayList<>();
-        List<String> offsets = new ArrayList<>();
+
 
 
         for (I0882Message.MdInterfaceItem mdInterfaceItem : mdInterfaceItems) {
@@ -356,7 +371,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
                     missingClass.add(mdInterfaceItem.getClassDesc());
                     idocForClass.add(mdInterfaceItem.getiDocNum());
-                    offsets.add(item.getOffSet().stream().collect(Collectors.joining(" ")));
+                    offsets.add(item.getOffSet().stream().collect(Collectors.joining()));
                     continue;
                 }
 
@@ -369,7 +384,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
                             if (count == classes.size()) {
                                 missingClass.add(mdInterfaceItem.getClassDesc());
                                 idocForClass.add(mdInterfaceItem.getiDocNum());
-                                offsets.add(item.getOffSet().stream().collect(Collectors.joining(" ")));
+                                offsets.add(item.getOffSet().stream().collect(Collectors.joining()));
                             }
 
                         }
