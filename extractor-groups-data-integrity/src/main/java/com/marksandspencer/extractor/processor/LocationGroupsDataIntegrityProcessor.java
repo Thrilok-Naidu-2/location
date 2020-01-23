@@ -46,6 +46,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         dataIntegrityResult.setOtherMinorMismatch(defaultList);
         dataIntegrityResult.setMissingIDOCsInES(defaultList);
         dataIntegrityResult.setMissingSiteIdsInES(defaultList);
+        dataIntegrityResult.setMissingGroupNameDescriptionInES(defaultList);
 
         logger.info("message type CLFMAS");
 
@@ -86,6 +87,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         dataIntegrityResult.setOtherMinorMismatch(defaultList);
         dataIntegrityResult.setMissingIDOCsInES(defaultList);
         dataIntegrityResult.setMissingGroupNameDescriptionInES(defaultList);
+        dataIntegrityResult.setMissingSiteIdsInES(defaultList);
 
         logger.info("message type CLSMAS");
 
