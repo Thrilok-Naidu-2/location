@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Objects;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@Document(collection = "#{@applicationConfig.getReconCollectionName()}")
+@Document(collection = "#{@applicationConfig.getLocationGroupsMetaDataCollectionName()}")
 public class LocationGroupsMetaData {
 
     @JsonProperty

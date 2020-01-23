@@ -28,11 +28,11 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	/**
 	 * This is used in the Product persistence class when setting the name of the collection in the database.
 	 */
-	@Value("${spring.data.mongodb.locationCollectionName}")
-	private String locationCollectionName;
+	@Value("${spring.data.mongodb.locationGroupsIntegrityCollectionName}")
+	private String locationGroupsIntegrityCollectionName;
 
-	@Value("${spring.data.mongodb.reconCollectionName}")
-	private String reconCollectionName;
+	@Value("${spring.data.mongodb.locationGroupsMetaDataCollectionName}")
+	private String locationGroupsMetaDataCollectionName;
 
 
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
@@ -69,20 +69,20 @@ public class ApplicationConfig implements WebMvcConfigurer {
 				.build();
 	}
 
-	public String getLocationCollectionName() {
-		return locationCollectionName;
+	public String getLocationGroupsIntegrityCollectionName() {
+		return locationGroupsIntegrityCollectionName;
 	}
 
-	public void setLocationCollectionName(String locationCollectionName) {
-		this.locationCollectionName = locationCollectionName;
+	public void setLocationGroupsIntegrityCollectionName(String locationGroupsIntegrityCollectionName) {
+		this.locationGroupsIntegrityCollectionName = locationGroupsIntegrityCollectionName;
 	}
 
-	public String getReconCollectionName() {
-		return reconCollectionName;
+	public String getLocationGroupsMetaDataCollectionName() {
+		return locationGroupsMetaDataCollectionName;
 	}
 
-	public void setReconCollectionName(String reconCollectionName) {
-		this.reconCollectionName = reconCollectionName;
+	public void setLocationGroupsMetaDataCollectionName(String locationGroupsMetaDataCollectionName) {
+		this.locationGroupsMetaDataCollectionName = locationGroupsMetaDataCollectionName;
 	}
 
 	@Bean
