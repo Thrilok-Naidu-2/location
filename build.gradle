@@ -139,7 +139,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
         }
 
         javaApplication {
-            baseImage = "registry-mainframeservices.platform.mnscorp.net/services/newrelic-openjdk:11.0.1-jdk-slim"
+            baseImage = "registry-mainframeservices.platform.mnscorp.net/services/openjdk-11.0.3:latest"
             maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
             ports = [8080]
             tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
