@@ -7,3 +7,4 @@
 - trigger build for blackbox removal
 - trigger build for extractor group enum change.
 - Trigger logback message size.
+- Trigger for MFS-4317
