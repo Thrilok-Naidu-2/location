@@ -8,3 +8,7 @@
 - Trigger test pipeline build 
 - trigger pipeline build
 - trigger build for metrics
+
+### March 2020
+
+- Trigger for new image build
