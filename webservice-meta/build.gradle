@@ -5,6 +5,13 @@ plugins {
 
 mainClassName = "com.marksandspencer.location.WebserviceApplicationMeta"
 
+repositories {
+
+    flatDir {
+        dirs "$rootDir/gradle/dependencies/mq"
+    }
+}
+
 jar {
     enabled = true
     baseName = 'location-service-webservice-meta'

@@ -4,6 +4,13 @@ plugins {
 
 mainClassName = "com.marksandspencer.extractor.DataIntegrityExtractorApplication"
 
+repositories {
+
+    flatDir {
+        dirs "$rootDir/gradle/dependencies/mq"
+    }
+}
+
 jar {
     enabled = true
     baseName = 'location-service-extractor-data-integrity'

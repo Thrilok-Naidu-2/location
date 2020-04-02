@@ -4,6 +4,13 @@ plugins {
 
 mainClassName = "com.marksandspencer.location.Application"
 
+repositories {
+
+    flatDir {
+        dirs "$rootDir/gradle/dependencies/mq"
+    }
+}
+
 jar {
     enabled = true
     baseName = 'location-service-webservice'

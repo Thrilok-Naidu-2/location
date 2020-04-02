@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.LocationGroupsMetaData;
 import com.marksandspencer.extractor.factory.LocationGroupsMetaDataFactory;
 import com.marksandspencer.extractor.kafka.Listener;
@@ -12,14 +14,10 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.core.DefaultKafkaProducerFactory;
-import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.EmbeddedKafkaBroker;
-import org.springframework.kafka.test.context.EmbeddedKafka;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -27,7 +25,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import javax.annotation.Resource;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -37,8 +34,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
-@EmbeddedKafka(topics = {"sample-topic"})
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @ActiveProfiles("test")
 public class MessageProcessorAcceptanceTest {
 
@@ -47,6 +43,12 @@ public class MessageProcessorAcceptanceTest {
 
 	@Value("${kafka.timeout}")
 	private int kafkaTimeout;
+
+	@RegisterExtension
+	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+	@RegisterExtension
+	public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
 	@Resource
 	private LocationGroupsMetaDataRepository locationGroupsMetaDataRepository;
@@ -57,10 +59,6 @@ public class MessageProcessorAcceptanceTest {
 	@Autowired
 	private Listener listener;
 
-	@Autowired
-	public EmbeddedKafkaBroker embeddedKafka;
-
-	private static KafkaTemplate<LocationGroupsMetaData, String> template;
 
 	private static final String CLSMAS03_MESSAGE = "messages/I0006_CLSMAS_Message.xml";
 
@@ -72,13 +70,13 @@ public class MessageProcessorAcceptanceTest {
 	public static void setUpBeforeClass() {
 		System.setProperty("appender", "logstashConsoleAppender");
 		System.setProperty("elasticSearchUrl", "");
+		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 	}
 
 	@BeforeEach
 	public void setUpKafka() throws Exception {
-		final Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
-		final DefaultKafkaProducerFactory<LocationGroupsMetaData, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-		template = new KafkaTemplate<>(pf);
+		KAFKA_CONTAINER_EXTENSION.createProducer();
 	}
 
 	@AfterEach
@@ -144,7 +142,7 @@ public class MessageProcessorAcceptanceTest {
 	}
 
 	private void putMessageOnKafka(final String message) throws InterruptedException {
-		template.send(topic, message);
+		KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
 		listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 		listener.resetLatch();
 	}
