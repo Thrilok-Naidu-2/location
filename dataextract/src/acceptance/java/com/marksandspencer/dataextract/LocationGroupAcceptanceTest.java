@@ -148,6 +148,8 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
         String bodyJson = blobContent.extract().body().asString();
 
         String expectedJson = readFile(EXPECTED_FORMAT);
+        System.out.println("expectedJson: " + expectedJson);
+        System.out.println("bodyJson: " + bodyJson);
         assertEquals(expectedJson, bodyJson, false);
     }
 
