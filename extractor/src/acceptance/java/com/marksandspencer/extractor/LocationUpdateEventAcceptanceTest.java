@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
 import com.marksandspencer.extractor.domain.persistence.Location;
@@ -14,6 +16,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
@@ -27,18 +30,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.core.ProducerFactory;
-import org.springframework.kafka.test.EmbeddedKafkaBroker;
-import org.springframework.kafka.test.context.EmbeddedKafka;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.util.Map;
+
 import java.util.concurrent.TimeUnit;
 
 import static org.mockito.Mockito.atLeastOnce;
@@ -48,9 +46,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@EmbeddedKafka(topics = {"sample-topic"})
 @ActiveProfiles("test")
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
 public class LocationUpdateEventAcceptanceTest {
 
@@ -63,8 +60,6 @@ public class LocationUpdateEventAcceptanceTest {
     @MockBean(name = "locationRepository")
     private LocationRepository locationRepository;
 
-    @Autowired
-    private EmbeddedKafkaBroker embeddedKafka;
 
     @Mock
     Appender<ILoggingEvent> appender;
@@ -78,6 +73,12 @@ public class LocationUpdateEventAcceptanceTest {
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
+
     private static KafkaTemplate<Location, String> template;
 
     private final String locationFileName = "sample-location.xml";
@@ -90,22 +91,18 @@ public class LocationUpdateEventAcceptanceTest {
 
     private final String mockedLocationId = getMockedLocation().getLocationId();
 
-    private KafkaTemplate<Location, String> buildKafkaTemplate() {
-        Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
-        ProducerFactory<Location, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        return new KafkaTemplate<>(pf);
-    }
 
     @BeforeAll
     public static void doFirst() {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     @BeforeEach
     public void setUp() {
-        this.template = buildKafkaTemplate();
-        this.template.setDefaultTopic(topic);
+        KAFKA_CONTAINER_EXTENSION.createProducer();
         ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory
                 .getLogger(Logger.ROOT_LOGGER_NAME);
 
@@ -173,7 +170,7 @@ public class LocationUpdateEventAcceptanceTest {
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
         Thread.sleep(5000);
-        template.send(topic, message);
+        KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
     }
 
     private Location getMockedLocation() {

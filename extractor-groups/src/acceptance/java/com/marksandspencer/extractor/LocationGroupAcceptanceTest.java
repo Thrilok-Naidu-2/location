@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.persistence.LocationGroup;
@@ -11,15 +13,10 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.core.DefaultKafkaProducerFactory;
-import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.core.ProducerFactory;
-import org.springframework.kafka.test.EmbeddedKafkaBroker;
-import org.springframework.kafka.test.context.EmbeddedKafka;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -31,7 +28,6 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -41,9 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @DirtiesContext
-@EmbeddedKafka(topics = {"sample-topic"})
 @ActiveProfiles("test")
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class LocationGroupAcceptanceTest {
 
     private static final String MESSAGE_CONTENT_WITH_ALL_REQUIRED_FIELDS = "messages/i0006-for-content-with-required-fields.xml";
@@ -64,31 +59,29 @@ public class LocationGroupAcceptanceTest {
     @Autowired
     private LocationGroupsExtractor locationGroupsExtractor;
 
-    private static KafkaTemplate<LocationGroup, String> template;
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
-    @Autowired
-    public EmbeddedKafkaBroker embeddedKafka;
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
+
 
     private List<LocationGroupMessage> messages = new ArrayList<>();
 
     private List<LocationGroup> processedLocationGroupList = new ArrayList<>();
 
-    private KafkaTemplate<LocationGroup, String> buildKafkaTemplate() {
-        Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
-        ProducerFactory<LocationGroup, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        return new KafkaTemplate<>(pf);
-    }
 
     @BeforeAll
     public static void doFirst() {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     @BeforeEach
     public void setUp() {
-        this.template = buildKafkaTemplate();
-        this.template.setDefaultTopic(topic);
+        KAFKA_CONTAINER_EXTENSION.createProducer();
     }
 
     @AfterEach
@@ -141,7 +134,7 @@ public class LocationGroupAcceptanceTest {
     }
 
     private void putMessageOnKafka(final String message) throws InterruptedException {
-        template.send(topic, message);
+        KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
         locationGroupsExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         locationGroupsExtractor.resetLatch();
     }

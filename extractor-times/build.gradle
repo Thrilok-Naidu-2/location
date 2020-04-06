@@ -4,6 +4,7 @@ plugins {
 
 mainClassName = "com.marksandspencer.extractor.Application"
 
+
 jar {
     enabled = true
     baseName = 'location-service-extractor-times'

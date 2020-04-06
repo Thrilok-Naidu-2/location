@@ -4,6 +4,7 @@ plugins {
 
 mainClassName = "com.marksandspencer.extractor.DataIntegrityExtractorApplication"
 
+
 jar {
     enabled = true
     baseName = 'location-service-extractor-data-integrity'

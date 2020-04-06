@@ -5,6 +5,7 @@ plugins {
 
 mainClassName = "com.marksandspencer.location.WebserviceApplicationMeta"
 
+
 jar {
     enabled = true
     baseName = 'location-service-webservice-meta'

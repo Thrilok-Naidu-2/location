@@ -3,6 +3,7 @@ plugins {
 }
 mainClassName = "com.marksandspencer.dataextract.Application"
 
+
 jar {
     enabled = true
     baseName = 'location-dataextract'
