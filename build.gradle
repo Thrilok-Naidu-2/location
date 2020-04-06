@@ -24,6 +24,7 @@ subprojects {
     repositories {
         flatDir {
             dirs "$rootDir/gradle/dependencies"
+            dirs "$rootDir/gradle/dependencies/mq"
         }
         maven {
             credentials {

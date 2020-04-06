@@ -3,12 +3,6 @@ plugins {
 }
 mainClassName = "com.marksandspencer.dataextract.Application"
 
-repositories {
-
-    flatDir {
-        dirs "$rootDir/gradle/dependencies/mq"
-    }
-}
 
 jar {
     enabled = true
