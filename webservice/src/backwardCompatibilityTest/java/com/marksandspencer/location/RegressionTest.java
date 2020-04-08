@@ -37,9 +37,15 @@ public class RegressionTest {
 
     private static final String GET_ALL_LOCATIONS = "/api/locations/v1/listing";
 
-    private static final String GET_ALL_PRODUCT_PACKS_BY_PRODUCT_IDS = "/api/packs/v1/ids";
+    private static final String GET_ALL_LOCATIONS_BY_LOCATION_IDS = "/api/locations/v1/ids";
 
-    private static final String BODY_POST_PRODUCT_IDS_JSON = "{\"productIds\":[\"000000000060194345\"]}";
+    private static final String GET_LOCATION_BY_SAP_SITE_CODE = "/api/locations/v1/details?sapSiteCode=2178";
+
+    private static final String GET_ALL_LOCATIONS_BY_SAP_SITE_CODES = "/api/locations/v1/details/sapSiteCodes";
+
+    private static final String BODY_POST_LOCATION_IDS_JSON = "{\"locationId\":[\"5012068021786\"]}";
+
+    private static final String BODY_POST_SAP_SITE_CODES_JSON = "{\"sapSiteCode\":[\"2178\"]}";
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
@@ -79,6 +85,9 @@ public class RegressionTest {
         Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_LOCATION_BY_LOCATION_ID);
         Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_LOCATION_BY_LOCATION_ID);
 
+        System.out.println("candidate response is:"+candidateResponse.getBody().asString());
+        System.out.println("primary response is :"+primaryResponse.getBody().asString());
+
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
     }
@@ -93,9 +102,27 @@ public class RegressionTest {
     }
 
     @Test
-    void shouldGetAllProductPacksByProductIdsBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCT_IDS_JSON).post(path + GET_ALL_PRODUCT_PACKS_BY_PRODUCT_IDS);
-        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCT_IDS_JSON).post(primaryHost + GET_ALL_PRODUCT_PACKS_BY_PRODUCT_IDS);
+    void shouldGetAllLocationsByLocationIdBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_LOCATION_IDS_JSON).post(path + GET_ALL_LOCATIONS_BY_LOCATION_IDS);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_LOCATION_IDS_JSON).post(primaryHost + GET_ALL_LOCATIONS_BY_LOCATION_IDS);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+
+    @Test
+    void shouldGetLocationBySapSiteCodeBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_LOCATION_BY_SAP_SITE_CODE);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_LOCATION_BY_SAP_SITE_CODE);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+
+    @Test
+    void shouldGetAllLocationsBySapSiteCodesBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_SAP_SITE_CODES_JSON).post(path + GET_ALL_LOCATIONS_BY_SAP_SITE_CODES);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_SAP_SITE_CODES_JSON).post(primaryHost + GET_ALL_LOCATIONS_BY_SAP_SITE_CODES);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
