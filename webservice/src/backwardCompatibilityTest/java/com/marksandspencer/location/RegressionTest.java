@@ -85,9 +85,6 @@ public class RegressionTest {
         Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_LOCATION_BY_LOCATION_ID);
         Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_LOCATION_BY_LOCATION_ID);
 
-        System.out.println("candidate response is:"+candidateResponse.getBody().asString());
-        System.out.println("primary response is :"+primaryResponse.getBody().asString());
-
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
     }
