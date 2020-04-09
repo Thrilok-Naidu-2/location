@@ -9,7 +9,7 @@ pluginManagement {
                 username nexusUsername
                 password nexusPassword
             }
-            url "${nexusUrl}/repository/gradle-plugins/"
+            url "${nexusUrl}/repository/maven-public/"
         }
     }
 }
