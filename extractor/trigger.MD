@@ -9,3 +9,4 @@
 - Re-trigger build for blackbox removal
 - Trigger logback message size.
 _ Re-rigger for MFS-4317
+ -Re-rigger for ESS-1072
