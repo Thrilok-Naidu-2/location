@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
@@ -45,6 +46,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_SINGLE_LOCATION = "sample-location-with-same-site-IntLoctNo2.xml";
+
+    private static final String FILE_NAME_LOCATION_WITH_LOCATION_TYPE = "sample-location-with-location-type.xml";
 
     private static final String FILE_NAME_WITH_INVALID_SINGLE_LOCATION = "sample-location-with-invalid-IntLoctNo2.xml";
 
@@ -204,6 +207,20 @@ public class KafkaIntegrationTest {
         addMessageFromFile(FILE_NAME_WITH_INVALID_SINGLE_LOCATION);
 
         assertNumberOfRepositoryUpdates(1);
+    }
+
+    @Test
+    public void shouldHaveLocationTypeDataFromKafkaResponse() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_LOCATION_WITH_LOCATION_TYPE);
+        assertValuesOfLocationTypeResponseDataForNewRecord();
+
+    }
+
+    private void assertValuesOfLocationTypeResponseDataForNewRecord() throws InterruptedException {
+        final List<Location> locations = processMessagesIntoLocations();
+        assertThat(locations.get(0).getLocationType()).isEqualTo(LocationEnums.LocationType.AMBIENT_ONLY_DC);
+        assertThat(locations.get(1).getLocationType()).isEqualTo(LocationEnums.LocationType.BP_STORE);
+        assertThat(locations.get(2).getLocationType()).isEqualTo(LocationEnums.LocationType.CAFE);
     }
 
     private void assertValuesOfLocationHeaderResponseDataForNewRecord() throws InterruptedException {

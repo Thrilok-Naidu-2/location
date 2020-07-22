@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums.CHType;
+import com.marksandspencer.extractor.domain.persistence.LocationEnums.LocationType;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.helper.location.DateParserUtils;
@@ -430,5 +431,102 @@ public class I005ParserTest {
         siteMessage.getPayload().getSite().add(site);
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(2, locationList.size());
+    }
+
+    private void checkLocationTypeMapping(final SiteCdf siteMessage, final String locationTypeCode, final LocationType locationType) {
+        final List<SiteCdf.Site> siteList = new ArrayList<>();
+        siteList.add(I0005MessageFactory.buildMockedSite());
+        siteMessage.getPayload().setSite(siteList);
+        siteMessage.getPayload().getSite().get(0).setLocationType(locationTypeCode);
+        final List<Location> locationList = parser.parse(siteMessage);
+        assertEquals(locationList.get(0).getLocationType(), locationType);
+        assertEquals( 1 , locationList.size(), 1);
+    }
+
+    @Test
+    public void testLocationTypeMapping() {
+        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+        siteMessage.getPayload().getSite().add(I0005MessageFactory.buildMockedSite());
+        checkLocationTypeMapping(siteMessage, "01", LocationType.AMBIENT_ONLY_DC);
+        checkLocationTypeMapping(siteMessage, "02", LocationType.BP_STORE);
+        checkLocationTypeMapping(siteMessage, "03", LocationType.CAFE);
+        checkLocationTypeMapping(siteMessage, "04", LocationType.CATERING_FACILITY);
+        checkLocationTypeMapping(siteMessage, "05", LocationType.CHILLED_AND_AMBIENT);
+        checkLocationTypeMapping(siteMessage, "06", LocationType.COMPUTER_CENTRE);
+        checkLocationTypeMapping(siteMessage, "07", LocationType.CONSOLIDATION_DC);
+        checkLocationTypeMapping(siteMessage, "08", LocationType.CONSOLIDATION_STORE);
+        checkLocationTypeMapping(siteMessage, "09", LocationType.E_COMM);
+        checkLocationTypeMapping(siteMessage, "10", LocationType.FOOD_OUTLET);
+        checkLocationTypeMapping(siteMessage, "11", LocationType.FOOD_SAMPLE);
+        checkLocationTypeMapping(siteMessage, "12", LocationType.FRN_COUNTRY);
+        checkLocationTypeMapping(siteMessage, "13", LocationType.FRN_LINE);
+        checkLocationTypeMapping(siteMessage, "14", LocationType.FRN_FOOD);
+        checkLocationTypeMapping(siteMessage, "15", LocationType.FROZEN_DC);
+        checkLocationTypeMapping(siteMessage, "16", LocationType.FULL_LINE);
+        checkLocationTypeMapping(siteMessage, "17", LocationType.HEAD_OFFICE);
+        checkLocationTypeMapping(siteMessage, "18", LocationType.HOME_STORE);
+        checkLocationTypeMapping(siteMessage, "19", LocationType.HONG_KONG_STORE);
+        checkLocationTypeMapping(siteMessage, "20", LocationType.INTERNAL_DC);
+        checkLocationTypeMapping(siteMessage, "21", LocationType.IRELAND_FULL_LINE);
+        checkLocationTypeMapping(siteMessage, "22", LocationType.IRELAND_SIMPLY_FD);
+        checkLocationTypeMapping(siteMessage, "23", LocationType.MOTO);
+        checkLocationTypeMapping(siteMessage, "24", LocationType.NDC);
+        checkLocationTypeMapping(siteMessage, "25", LocationType.OUTLET_PART);
+        checkLocationTypeMapping(siteMessage, "26", LocationType.OUTLET_STORE);
+        checkLocationTypeMapping(siteMessage, "27", LocationType.SATELLITE);
+        checkLocationTypeMapping(siteMessage, "28", LocationType.SIMPLY_FOOD);
+        checkLocationTypeMapping(siteMessage, "29", LocationType.SSP_AIR);
+        checkLocationTypeMapping(siteMessage, "30", LocationType.SSP_RAIL);
+        checkLocationTypeMapping(siteMessage, "31", LocationType.WAREHOUSE);
+        checkLocationTypeMapping(siteMessage, "32", LocationType.IT_OPERATIONS);
+        checkLocationTypeMapping(siteMessage, "33", LocationType.STORE_TEST_RIG);
+        checkLocationTypeMapping(siteMessage, "34", LocationType.MAIL_ORDER);
+        checkLocationTypeMapping(siteMessage, "35", LocationType.REGIONAL_CENTRE);
+        checkLocationTypeMapping(siteMessage, "36", LocationType.GM_SAMPLE);
+        checkLocationTypeMapping(siteMessage, "37", LocationType.TEMP_NO);
+        checkLocationTypeMapping(siteMessage, "38", LocationType.EVENT);
+        checkLocationTypeMapping(siteMessage, "39", LocationType.CLOSED);
+        checkLocationTypeMapping(siteMessage, "40", LocationType.SSP_HOSPITALS);
+        checkLocationTypeMapping(siteMessage, "41", LocationType.CHINA_STORE);
+        checkLocationTypeMapping(siteMessage, "42", LocationType.INDIA_STORE);
+        checkLocationTypeMapping(siteMessage, "43", LocationType.INTL_FRANCH);
+        checkLocationTypeMapping(siteMessage, "44", LocationType.OVERSEAS_DC);
+        checkLocationTypeMapping(siteMessage, "45", LocationType.REPROCESSOR);
+        checkLocationTypeMapping(siteMessage, "46", LocationType.DELI);
+        checkLocationTypeMapping(siteMessage, "47", LocationType.IN_STORE_CAFE);
+        checkLocationTypeMapping(siteMessage, "48", LocationType.RESTAURANT);
+        checkLocationTypeMapping(siteMessage, "49", LocationType.KITCHEN);
+        checkLocationTypeMapping(siteMessage, "50", LocationType.HOT_FOOD_MOVE);
+        checkLocationTypeMapping(siteMessage, "51", LocationType.HOT_FOOD_POD);
+        checkLocationTypeMapping(siteMessage, "52", LocationType.FRANCE);
+        checkLocationTypeMapping(siteMessage, "53", LocationType.PER_UNA_DC);
+        checkLocationTypeMapping(siteMessage, "54", LocationType.OUTLETS_ONLY_DC);
+        checkLocationTypeMapping(siteMessage, "55", LocationType.INTERNATIONAL_STORE);
+        checkLocationTypeMapping(siteMessage, "56", LocationType.NL_FULL_LINE);
+        checkLocationTypeMapping(siteMessage, "57", LocationType.WH_SMITH);
+        checkLocationTypeMapping(siteMessage, "58", LocationType.COMPASS_UK);
+        checkLocationTypeMapping(siteMessage, "59", LocationType.RELAY_FRANCE);
+        checkLocationTypeMapping(siteMessage, "60", LocationType.NS_STATIONS);
+        checkLocationTypeMapping(siteMessage, "61", LocationType.GIFT_CARD_PARTNER);
+        checkLocationTypeMapping(siteMessage, "62", LocationType.BP_NETHERLANDS);
+        checkLocationTypeMapping(siteMessage, "63", LocationType.FSV_LOCATIONS);
+        checkLocationTypeMapping(siteMessage, "65", LocationType.SFH_INVEST);
+        checkLocationTypeMapping(siteMessage, "67", LocationType.MNS_BELGIUM);
+        checkLocationTypeMapping(siteMessage, "68", LocationType.TOURVEST_INFLIGHT);
+        checkLocationTypeMapping(siteMessage, "69", LocationType.WHS_HIGH_STREET);
+        checkLocationTypeMapping(siteMessage, "70", LocationType.WHS_TRAVEL_STORES);
+        checkLocationTypeMapping(siteMessage, "71", LocationType.WHS_TRAVEL_STORES);
+        checkLocationTypeMapping(siteMessage, "99", LocationType.POS_RETAIL_REF);
+        checkLocationTypeMapping(siteMessage, "NotDefined", LocationType.NOT_DEFINED);
+    }
+
+    @Test
+    public void testLocationTypeNullCheck() {
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
+        siteCdf.getPayload().setSite(siteCdf.getPayload().getSite());
+        List<Location> locationList = parser.parse(siteCdf);
+        System.out.println(siteCdf.getPayload().getSite().get(0).getLocationType());
+        assertEquals(1, locationList.size(), 1);
+        assertEquals(null, locationList.get(0).getLocationType(), "LocationType validation");
     }
 }

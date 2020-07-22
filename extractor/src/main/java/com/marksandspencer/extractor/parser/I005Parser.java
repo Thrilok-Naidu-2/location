@@ -105,6 +105,7 @@ public class I005Parser {
 			location.setcHType(retrieveCHType(site.getSiteTypePriority()));
 			location.setStockMaintainInd(retrieveStockMaintainIndicator(site));
 			location.setFoodType(retrievefoodType(site));
+			location.setLocationType(retrieveLocationType(site));
 			return location;
 		} catch (Exception exception) {
 			logger.error("Could not parse site.", exception);
@@ -146,6 +147,13 @@ public class I005Parser {
 			return null;
 		}
 		return SiteConstants.locationTypeIdCHTypeMap.get(siteTypePriority.getLocationTypeId().trim());
+	}
+
+	private LocationEnums.LocationType retrieveLocationType(final SiteCdf.Site site) {
+		if (site.getLocationType() == null) {
+			return null;
+		}
+		return SiteConstants.locationTypeNameMap.get(site.getLocationType().trim());
 	}
 
 	private String retrievePriceList(SiteCdf.Site site) {

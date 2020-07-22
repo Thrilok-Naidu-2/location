@@ -273,4 +273,110 @@ public class LocationEnums {
             }
         }
     }
+
+    public enum LocationType {
+
+        AMBIENT_ONLY_DC("Ambient Only DC"),
+        BP_STORE("BP Store"),
+        CAFE("Cafe"),
+        CATERING_FACILITY("Catering Facility"),
+        CHILLED_AND_AMBIENT("Chilled & Ambient"),
+        COMPUTER_CENTRE("Computer Centre"),
+        CONSOLIDATION_DC("Consolidation DC"),
+        CONSOLIDATION_STORE("Consolidation Store"),
+        E_COMM("E-Comm"),
+        FOOD_OUTLET("Food Part in Outlet"),
+        FOOD_SAMPLE("Food Sample"),
+        FRN_COUNTRY("Frn Partner Country"),
+        FRN_LINE("Frn Prtn Full Line"),
+        FRN_FOOD("Frn Prtn Simply Food"),
+        FROZEN_DC("Frozen DC"),
+        FULL_LINE("Full Line"),
+        HEAD_OFFICE("Head Office"),
+        HOME_STORE("Home Store"),
+        HONG_KONG_STORE("Hong Kong Store"),
+        INTERNAL_DC("Intern'l DC (Export)"),
+        IRELAND_FULL_LINE("Ireland - Full Line"),
+        IRELAND_SIMPLY_FD("Ireland - Simply Fd"),
+        MOTO("MOTO (Simply Food)"),
+        NDC("NDC"),
+        OUTLET_PART("Outlet Part - GM"),
+        OUTLET_STORE("Outlet Store"),
+        SATELLITE("Satellite"),
+        SIMPLY_FOOD("Simply Food"),
+        SSP_AIR("SSP Air (Simply)"),
+        SSP_RAIL("SSP Rail (Simply)"),
+        WAREHOUSE("Warehouse"),
+        IT_OPERATIONS("IT Operations"),
+        STORE_TEST_RIG("Store Test Rig"),
+        MAIL_ORDER("Mail Order"),
+        REGIONAL_CENTRE("Regional Centre"),
+        GM_SAMPLE("GM Sample"),
+        TEMP_NO("Temp No. Stores Fin"),
+        EVENT("Event"),
+        CLOSED("Closed"),
+        SSP_HOSPITALS("SSP Hospitals"),
+        CHINA_STORE("China Store"),
+        INDIA_STORE("India Store"),
+        INTL_FRANCH("Intl Franch Warehous"),
+        OVERSEAS_DC("Overseas DC"),
+        REPROCESSOR("Reprocessor"),
+        DELI("Deli"),
+        IN_STORE_CAFE("In-store Cafe"),
+        RESTAURANT("Restaurant"),
+        KITCHEN("Kitchen"),
+        HOT_FOOD_MOVE("Hot Food on the Move"),
+        HOT_FOOD_POD("Hot Food on Move POD"),
+        FRANCE("France - Full Line"),
+        PER_UNA_DC("Per Una DC"),
+        OUTLETS_ONLY_DC("Outlets Only DC"),
+        INTERNATIONAL_STORE("International Store"),
+        NL_FULL_LINE("NL - Full Line"),
+        WH_SMITH("WH Smith"),
+        COMPASS_UK("Compass UK"),
+        RELAY_FRANCE("Relay France"),
+        NS_STATIONS("NS Stations"),
+        GIFT_CARD_PARTNER("Gift Card Partner"),
+        BP_NETHERLANDS("BP Netherlands"),
+        FSV_LOCATIONS("FSV Locations"),
+        SFH_INVEST("S.F.H Invest"),
+        MNS_BELGIUM("M&S Belgium"),
+        TOURVEST_INFLIGHT("Tourvest Inflight"),
+        WHS_HIGH_STREET("WH Smith High Street"),
+        WHS_TRAVEL_STORES("WHS Travel Stores"),
+        OCADO_LIMITED("Ocado Limited"),
+        POS_RETAIL_REF("POS Retail Ref"),
+        NOT_DEFINED(LocationEnums.NOT_DEFINED);
+
+        private final String value;
+
+        private static final Map<String, LocationType> CONSTANTS = new HashMap<>();
+
+        static {
+            Arrays.stream(values()).forEach(constant -> CONSTANTS.put(constant.value, constant));
+        }
+
+        LocationType(final String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        @JsonValue
+        public String value() {
+            return this.value;
+        }
+
+        public static LocationType fromValue(final String value) {
+            final LocationType constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+    }
 }
