@@ -169,6 +169,7 @@ public class LocationFactory {
 		location.setSapSiteCode("1371");
 		location.setSalesOrganisation("1000");
 		location.setDistributionChannel("0");
+		location.setLocationType(LocationEnums.LocationType.AMBIENT_ONLY_DC);
 		locations.add(location);
 
 		final Location location_1 = new Location();
@@ -186,6 +187,7 @@ public class LocationFactory {
 		location_1.setSapSiteCode("1379");
 		location_1.setSalesOrganisation("1000");
 		location_1.setDistributionChannel("0");
+		location_1.setLocationType(LocationEnums.LocationType.BP_STORE);
 		locations.add(location_1);
 
 		final Location location_2 = new Location();
@@ -203,6 +205,7 @@ public class LocationFactory {
 		location_2.setSapSiteCode("0974");
 		location_2.setSalesOrganisation("1000");
 		location_2.setDistributionChannel("0");
+		location_2.setLocationType(LocationEnums.LocationType.CAFE);
 		locations.add(location_2);
 
 		final Location location_3 = new Location();
@@ -220,6 +223,7 @@ public class LocationFactory {
 		location_3.setSapSiteCode("1178");
 		location_3.setSalesOrganisation("1000");
 		location_3.setDistributionChannel("0");
+		location_3.setLocationType(LocationEnums.LocationType.BP_NETHERLANDS);
 		locations.add(location_3);
 
 		return locations;
