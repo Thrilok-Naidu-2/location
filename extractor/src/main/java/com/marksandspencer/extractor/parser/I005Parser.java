@@ -150,10 +150,7 @@ public class I005Parser {
 	}
 
 	private LocationEnums.LocationType retrieveLocationType(final SiteCdf.Site site) {
-		if (site.getLocationType() == null) {
-			return null;
-		}
-		return SiteConstants.locationTypeNameMap.get(site.getLocationType().trim());
+		return (site.getLocationType() != null) ? SiteConstants.locationTypeNameMap.get(site.getLocationType().trim()) : null;
 	}
 
 	private String retrievePriceList(SiteCdf.Site site) {

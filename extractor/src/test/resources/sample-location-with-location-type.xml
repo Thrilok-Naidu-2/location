@@ -80,5 +80,30 @@
             </Layout>
             <LocationType>03</LocationType>
         </ns0:Site>
+        <ns0:Site>
+            <IntlLocNo1>5012068</IntlLocNo1>
+            <IntLocNo2>08475</IntLocNo2>
+            <IntLocNoInd>0</IntLocNoInd>
+            <Site>8475</Site>
+            <ClosingDate>99991231</ClosingDate>
+            <OpeningDate>19990511</OpeningDate>
+            <SiteCat>A</SiteCat>
+            <ns0:Contacts>
+                <SupplierName>BALMORAL SHOW</SupplierName>
+            </ns0:Contacts>
+            <POS>
+                <POSOutProfile>Z002</POSOutProfile>
+                <POSInProfile>Z001</POSInProfile>
+                <POSCurrency>GBP</POSCurrency>
+                <AssortListProfile>Z002</AssortListProfile>
+            </POS>
+            <Layout>
+                <SalesArea>0</SalesArea>
+                <BlockingReason>02</BlockingReason>
+                <BlockFromDate>19880101</BlockFromDate>
+                <BlockToDate>99991231</BlockToDate>
+            </Layout>
+            <LocationType>NotDefined</LocationType>
+        </ns0:Site>
     </ns0:Payload>
 </ns0:MnSDocument>

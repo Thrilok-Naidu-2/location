@@ -221,6 +221,7 @@ public class KafkaIntegrationTest {
         assertThat(locations.get(0).getLocationType()).isEqualTo(LocationEnums.LocationType.AMBIENT_ONLY_DC);
         assertThat(locations.get(1).getLocationType()).isEqualTo(LocationEnums.LocationType.BP_STORE);
         assertThat(locations.get(2).getLocationType()).isEqualTo(LocationEnums.LocationType.CAFE);
+        assertThat(locations.get(3).getLocationType()).isEqualTo(LocationEnums.LocationType.NOT_DEFINED);
     }
 
     private void assertValuesOfLocationHeaderResponseDataForNewRecord() throws InterruptedException {
