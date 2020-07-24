@@ -108,6 +108,8 @@ public abstract class BaseExtractAcceptanceTests {
 
     protected abstract void deleteTestEntities();
 
+    protected abstract void deleteAll();
+
     @Autowired
     private UserConfig userConfig;
 
@@ -122,6 +124,7 @@ public abstract class BaseExtractAcceptanceTests {
     @BeforeEach
     public void setup() {
         setAuthentication();
+        deleteAll();
         buildTestFixture();
     }
 
