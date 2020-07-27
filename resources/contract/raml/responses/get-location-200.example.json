@@ -49,6 +49,7 @@
   "priceList": "05",
   "operatorID": "N0100007",
   "foodType": "tradingStore",
+  "locationType": "Ambient Only DC",
   "stockMaintainInd": [
     {
       "nodeId": "F5-F01",

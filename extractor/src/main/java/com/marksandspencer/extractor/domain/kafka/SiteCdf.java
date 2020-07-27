@@ -69,6 +69,9 @@ public class SiteCdf {
         @XStreamAlias("StoreTypeCode")
         private String storeTypeCode;
 
+        @XStreamAlias("LocationType")
+        private String locationType;
+
         @XStreamAlias("SiteCat")
         protected String siteCat;
 
@@ -557,6 +560,14 @@ public class SiteCdf {
 
         public void setStoreTypeCode(String storeTypeCode) {
             this.storeTypeCode = storeTypeCode;
+        }
+
+        public String getLocationType() {
+            return locationType;
+        }
+
+        public void setLocationType(String locationType) {
+            this.locationType = locationType;
         }
 
         public String getSiteLongitude() {

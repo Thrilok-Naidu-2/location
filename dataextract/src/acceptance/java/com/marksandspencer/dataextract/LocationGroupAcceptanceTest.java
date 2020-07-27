@@ -123,6 +123,12 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
     }
 
     @Override
+    protected void deleteAll() {
+        repository.deleteAll();
+        masterRepository.deleteAll();
+    }
+
+    @Override
     protected void assertContentValues(ValidatableResponse blobContent) throws JSONException {
         assertContent(blobContent);
         assertFormat(blobContent);

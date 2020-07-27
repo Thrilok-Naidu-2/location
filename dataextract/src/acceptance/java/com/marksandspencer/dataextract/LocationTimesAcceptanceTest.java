@@ -108,6 +108,9 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
     }
 
     @Override
+    protected void deleteAll() { repository.deleteAll();}
+
+    @Override
     protected void assertContentValues(ValidatableResponse blobContent) throws JSONException {
         assertContent(blobContent);
         assertFormat(blobContent);

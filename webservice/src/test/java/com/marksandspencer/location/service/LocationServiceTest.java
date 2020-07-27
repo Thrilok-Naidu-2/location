@@ -221,4 +221,17 @@ public class LocationServiceTest {
 		Mockito.verify(locationRepository, times(1)).findByLocationNameAndLocationId(null, regexName, regexId);
 		assertEquals(4, locationListings.getNumberOfElements());
 	}
+
+	@Test
+	public void shouldGetLocationTypeByLocationId() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findByLocationIdIn(mockLocationIds)).thenReturn(LocationFactory.getLocationsList());
+
+		final List<Location> locationListings = locationService.getLocationById(mockLocationIds);
+		assertEquals(locationListings.get(0).getLocationType(), LocationEnums.LocationType.AMBIENT_ONLY_DC);
+		assertEquals(locationListings.get(1).getLocationType(), LocationEnums.LocationType.BP_STORE);
+		assertEquals(locationListings.get(2).getLocationType(), LocationEnums.LocationType.CAFE);
+		assertEquals(locationListings.get(3).getLocationType(), LocationEnums.LocationType.BP_NETHERLANDS);
+	}
 }
