@@ -5,6 +5,7 @@
       "sapSiteCode": "0770",
       "locationDescription": "MARBLE ARCH",
       "locationName": "MARBLE ARCH",
+      "legacyShortDesc": "077",
       "telephone": {
         "phoneNumber": "020 7935 7954",
         "phoneType": "Office1"
@@ -22,17 +23,20 @@
       "locationProfile": "MSStores",
       "locationCategory": "Store",
       "currencyCode": "GBP",
+      "language": "EN",
       "longitude": "000.09.10.W",
       "latitude": "51.30.50.N",
       "locationOpeningDate": "2008-10-27",
       "locationClosingDate": "9999-12-31",
+      "salesOrganisation": "1000",
+      "distributionChannel": "01",
+      "priceList": "05",
+      "operatorID": "N0100007",
       "locationStatus": {
         "blockingReason": "OpenForDelivery",
         "blockFromDate": "2013-10-06T23:00:00Z",
         "blockToDate": "9999-12-31T00:00:00Z"
       },
-      "language": "EN",
-      "legacyShortDesc": "077",
       "facilities": {
         "bakery": true,
         "deli": false,
@@ -46,10 +50,6 @@
         "cH": true
       },
       "cHType": "ConStore",
-      "salesOrganisation": "1000",
-      "distributionChannel": "01",
-      "operatorID": "N0100007",
-      "priceList": "05",
       "foodType": "tradingStore",
       "locationType": "Ambient Only DC",
       "stockMaintainInd": [
@@ -68,6 +68,7 @@
       "sapSiteCode": "1312",
       "locationDescription": "OATLANDS",
       "locationName": "OATLANDS HARROGATE SF",
+      "legacyShortDesc": "147",
       "telephone": {
         "phoneNumber": "01423 847548",
         "phoneType": "Office1"
@@ -90,12 +91,15 @@
       "latitude": "53.58.36.N",
       "locationOpeningDate": "2014-06-25",
       "locationClosingDate": "9999-12-31",
+      "salesOrganisation": "1000",
+      "distributionChannel": "01",
+      "priceList": "05",
+      "operatorID": "N0100007",
       "locationStatus": {
         "blockingReason": "OpenForDelivery",
         "blockFromDate": "2014-05-07T23:00:00Z",
         "blockToDate": "9999-12-31T00:00:00Z"
       },
-      "legacyShortDesc": "147",
       "facilities": {
         "bakery": true,
         "deli": true,
@@ -109,10 +113,6 @@
         "cH": true
       },
       "cHType": "ConStore",
-      "salesOrganisation": "1000",
-      "distributionChannel": "01",
-      "operatorID": "N0100007",
-      "priceList": "05",
       "foodType": "tradingStore",
       "locationType": "Ambient Only DC",
       "stockMaintainInd": [
