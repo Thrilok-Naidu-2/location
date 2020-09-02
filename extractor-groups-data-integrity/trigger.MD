@@ -2,3 +2,4 @@
 
 * Triggering new build
 * Trigger for MFS-4317
+* Trigger for ESS-1223
