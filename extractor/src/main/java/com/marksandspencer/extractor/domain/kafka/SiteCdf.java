@@ -72,6 +72,9 @@ public class SiteCdf {
         @XStreamAlias("LocationType")
         private String locationType;
 
+        @XStreamAlias("VatRegionNo")
+        private String vatRegionNo;
+
         @XStreamAlias("SiteCat")
         protected String siteCat;
 
@@ -568,6 +571,14 @@ public class SiteCdf {
 
         public void setLocationType(String locationType) {
             this.locationType = locationType;
+        }
+
+        public String getVatRegionNo() {
+            return vatRegionNo;
+        }
+
+        public void setVatRegionNo(String vatRegionNo) {
+            this.vatRegionNo = vatRegionNo;
         }
 
         public String getSiteLongitude() {

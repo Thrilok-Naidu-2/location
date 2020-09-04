@@ -36,6 +36,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -46,6 +47,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_SINGLE_LOCATION = "sample-location-with-same-site-IntLoctNo2.xml";
+
+    private static final String FILE_NAME_SAMPLE_LOCATION_WITH_VAT_REGISTRATION_NO = "sample-location-with-vatRegistrationNo.xml";
 
     private static final String FILE_NAME_LOCATION_WITH_LOCATION_TYPE = "sample-location-with-location-type.xml";
 
@@ -222,6 +225,14 @@ public class KafkaIntegrationTest {
         assertThat(locations.get(1).getLocationType()).isEqualTo(LocationEnums.LocationType.BP_STORE);
         assertThat(locations.get(2).getLocationType()).isEqualTo(LocationEnums.LocationType.CAFE);
         assertThat(locations.get(3).getLocationType()).isEqualTo(LocationEnums.LocationType.NOT_DEFINED);
+    }
+
+    @Test
+    public void shouldHaveVatRegistrationNoFromKafkaResponse() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_SAMPLE_LOCATION_WITH_VAT_REGISTRATION_NO);
+        final List<Location> locations = processMessagesIntoLocations();
+        assertEquals(locations.get(0).getVatRegistrationNo(),"GB884257978");
+        assertEquals(locations.get(1).getVatRegistrationNo(), null);
     }
 
     private void assertValuesOfLocationHeaderResponseDataForNewRecord() throws InterruptedException {
