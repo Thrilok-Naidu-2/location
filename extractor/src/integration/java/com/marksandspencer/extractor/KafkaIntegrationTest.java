@@ -235,7 +235,7 @@ public class KafkaIntegrationTest {
 
     private void assertValuesOfVatRegistrationNoResponseDataForNewRecord() throws InterruptedException {
         final List<Location> locations = processMessagesIntoLocations();
-        assertEquals(locations.get(0).getVatRegistrationNo(),"GB884257978");
+        assertEquals(locations.get(0).getVatRegistrationNo(), "GB884257978");
         assertEquals(locations.get(1).getVatRegistrationNo(), null);
     }
 
