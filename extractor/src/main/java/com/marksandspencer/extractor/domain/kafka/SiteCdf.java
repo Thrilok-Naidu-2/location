@@ -73,7 +73,7 @@ public class SiteCdf {
         private String locationType;
 
         @XStreamAlias("VatRegionNo")
-        private String vatRegionNo;
+        private String vatRegistrationNo;
 
         @XStreamAlias("SiteCat")
         protected String siteCat;
@@ -573,12 +573,12 @@ public class SiteCdf {
             this.locationType = locationType;
         }
 
-        public String getVatRegionNo() {
-            return vatRegionNo;
+        public String getVatRegistrationNo() {
+            return vatRegistrationNo;
         }
 
-        public void setVatRegionNo(String vatRegionNo) {
-            this.vatRegionNo = vatRegionNo;
+        public void setVatRegistrationNo(String vatRegistrationNo) {
+            this.vatRegistrationNo = vatRegistrationNo;
         }
 
         public String getSiteLongitude() {

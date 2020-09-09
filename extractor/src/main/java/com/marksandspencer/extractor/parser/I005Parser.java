@@ -155,7 +155,7 @@ public class I005Parser {
 	}
 
 	private String retrieveVatRegistrationNo(SiteCdf.Site site) {
-		return (site.getVatRegionNo() != null && !StringUtils.isBlank(site.getVatRegionNo())) ? site.getVatRegionNo() : null;
+		return (site.getVatRegistrationNo() != null && !StringUtils.isBlank(site.getVatRegistrationNo())) ? site.getVatRegistrationNo() : null;
 	}
 
 	private String retrievePriceList(SiteCdf.Site site) {

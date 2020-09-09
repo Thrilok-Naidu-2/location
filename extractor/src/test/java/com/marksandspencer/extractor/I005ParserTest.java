@@ -533,9 +533,9 @@ public class I005ParserTest {
     @Test
     public void testParserShouldSaveVatRegistrationNo() throws Exception {
         final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
-        siteCdf.getPayload().getSite().get(0).setVatRegionNo("GB232128892");
+        siteCdf.getPayload().getSite().get(0).setVatRegistrationNo("GB232128892");
         final List<SiteCdf> siteCdfList = new ArrayList<>();
         siteCdfList.add(siteCdf);
-        assertEquals(siteCdfList.get(0).getPayload().getSite().get(0).getVatRegionNo(), "GB232128892");
+        assertEquals(siteCdfList.get(0).getPayload().getSite().get(0).getVatRegistrationNo(), "GB232128892");
     }
 }
