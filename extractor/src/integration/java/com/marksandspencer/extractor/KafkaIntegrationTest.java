@@ -230,6 +230,10 @@ public class KafkaIntegrationTest {
     @Test
     public void shouldHaveVatRegistrationNoFromKafkaResponse() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SAMPLE_LOCATION_WITH_VAT_REGISTRATION_NO);
+        assertValuesOfVatRegistrationNoResponseDataForNewRecord();
+    }
+
+    private void assertValuesOfVatRegistrationNoResponseDataForNewRecord() throws InterruptedException {
         final List<Location> locations = processMessagesIntoLocations();
         assertEquals(locations.get(0).getVatRegistrationNo(),"GB884257978");
         assertEquals(locations.get(1).getVatRegistrationNo(), null);
