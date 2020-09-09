@@ -7,9 +7,9 @@
     <ns0:Payload>
         <ns0:Site>
             <IntlLocNo1>5012068</IntlLocNo1>
-            <IntLocNo2>00439</IntLocNo2>
-            <IntLocNoInd>0</IntLocNoInd>
-            <Site>0439</Site>
+            <IntLocNo2>07087</IntLocNo2>
+            <IntLocNoInd>6</IntLocNoInd>
+            <Site>7087</Site>
             <ClosingDate>19991231</ClosingDate>
             <OpeningDate>19281128</OpeningDate>
             <vatRegionNo>GB884257978</vatRegionNo>
@@ -33,9 +33,9 @@
         </ns0:Site>
         <ns0:Site>
             <IntlLocNo1>5012068</IntlLocNo1>
-            <IntLocNo2>02169</IntLocNo2>
-            <IntLocNoInd>4</IntLocNoInd>
-            <Site>2169</Site>
+            <IntLocNo2>01045</IntLocNo2>
+            <IntLocNoInd>2</IntLocNoInd>
+            <Site>1045</Site>
             <ClosingDate>00000000</ClosingDate>
             <OpeningDate>20171020</OpeningDate>
             <vatRegionNo></vatRegionNo>
