@@ -388,6 +388,11 @@
         "NotDefined"
       ]
     },
+    "vatRegistrationNo": {
+      "description": "Defines VAT number legally registered for the location. VAT registration number is to be specified on invoices for tax-exempt goods and services to other regions.Map from I0005/Site/VatRegionNo",
+      "type": "string",
+      "maxLength": 20
+    },
     "stockMaintainInd": {
       "description": "TACTICAL for foods - strategic should just be whether a store is stock maintained or not, and product hierarchy values should be in the product hierarchy",
       "type": "array",

@@ -83,6 +83,8 @@ public class Location {
 
     private LocationEnums.LocationType locationType;
 
+    private String vatRegistrationNo;
+
     private List<StockMaintainIndicator> stockMaintainInd;
 
     public String getLocationId() {
@@ -349,6 +351,14 @@ public class Location {
         this.locationType = locationType;
     }
 
+    public String getVatRegistrationNo() {
+        return vatRegistrationNo;
+    }
+
+    public void setVatRegistrationNo(String vatRegistrationNo) {
+        this.vatRegistrationNo = vatRegistrationNo;
+    }
+
     public List<StockMaintainIndicator> getStockMaintainInd() {
         return stockMaintainInd;
     }
@@ -388,6 +398,7 @@ public class Location {
                 .append("cHType", cHType)
                 .append("foodType", foodType)
                 .append("locationType", locationType)
+                .append("vatRegistrationNo", vatRegistrationNo)
 				.append("stockMaintainInd", stockMaintainInd)
                 .toString();
     }
