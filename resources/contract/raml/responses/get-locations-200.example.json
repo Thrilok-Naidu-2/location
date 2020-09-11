@@ -52,7 +52,6 @@
       "cHType": "ConStore",
       "foodType": "tradingStore",
       "locationType": "Ambient Only DC",
-      "vatRegistrationNo": "GB232128892",
       "stockMaintainInd": [
         {
           "nodeId": "F5-F01",
@@ -116,7 +115,6 @@
       "cHType": "ConStore",
       "foodType": "tradingStore",
       "locationType": "Ambient Only DC",
-      "vatRegistrationNo": "GB243510593",
       "stockMaintainInd": [
         {
           "nodeId": "F5-F01",

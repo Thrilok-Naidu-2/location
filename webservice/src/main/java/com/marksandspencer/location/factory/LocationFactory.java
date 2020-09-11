@@ -117,7 +117,6 @@ public class LocationFactory {
 //        locationStatus.setBlockFromDate(
 //                DateParserUtils.formatDate("19990213000000"));
 		location.setLocationStatus(locationStatus);
-		location.setVatRegistrationNo("GB884257978");
 		return location;
 	}
 
