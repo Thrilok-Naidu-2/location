@@ -358,11 +358,6 @@
 				"NotDefined"
 			]
 		},
-		"vatRegistrationNo": {
-			"description": "Defines VAT number legally registered for the location. VAT registration number is to be specified on invoices for tax-exempt goods and services to other regions.Map from I0005/Site/VatRegionNo",
-			"type": "string",
-			"maxLength": 20
-		},
 		"facilities": {
 			"description": "Defines facilities on the location such has car park, toilets, bakery etc",
 			"type": "object",

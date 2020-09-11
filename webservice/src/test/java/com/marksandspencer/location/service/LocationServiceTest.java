@@ -42,8 +42,6 @@ public class LocationServiceTest {
 
     private static final String CATEGORY = "Food - Hall";
 
-	private static final String VAT_REGISTRATION_NO = "GB884257978";
-
 	private final String mockLocationId1 = "378945";
 
 	private final String mockLocationId2 = "17281945";
@@ -70,7 +68,6 @@ public class LocationServiceTest {
         assertThat(location.getLocationId(), is(LOCATION_ID));
         assertThat(location.getLocationName(), is(NAME));
         assertThat(location.getLocationCategory(), is(LocationEnums.LocationCategory.DISTRIBUTION_CENTER));
-        assertEquals(location.getVatRegistrationNo(), VAT_REGISTRATION_NO);
     }
 
 	@Test
@@ -155,7 +152,6 @@ public class LocationServiceTest {
 		assertThat(location.getLocationId(), is(LOCATION_ID));
 		assertThat(location.getLocationName(), is(NAME));
 		assertThat(location.getLocationCategory(), is(LocationEnums.LocationCategory.DISTRIBUTION_CENTER));
-		assertEquals(location.getVatRegistrationNo(), VAT_REGISTRATION_NO);
 	}
 
 	@Test

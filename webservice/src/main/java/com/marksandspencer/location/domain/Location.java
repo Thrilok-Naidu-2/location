@@ -52,7 +52,6 @@ import java.util.List;
         "cHType",
         "foodType",
         "locationType",
-        "vatRegistrationNo",
 		"stockMaintainInd"
         })
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
@@ -145,9 +144,6 @@ public class Location {
 
     @JsonProperty
     private LocationEnums.LocationType locationType;
-
-    @JsonProperty
-    private String vatRegistrationNo;
 
     @JsonProperty
     private List<StockMaintainIndicator> stockMaintainInd;
@@ -374,14 +370,6 @@ public class Location {
         this.cHType = cHType;
     }
 
-    public String getVatRegistrationNo() {
-        return vatRegistrationNo;
-    }
-
-    public void setVatRegistrationNo(String vatRegistrationNo) {
-        this.vatRegistrationNo = vatRegistrationNo;
-    }
-
     public List<StockMaintainIndicator> getStockMaintainInd() {
 		return stockMaintainInd;
 	}
@@ -426,7 +414,6 @@ public class Location {
                 .append(cHType, location.cHType)
                 .append(foodType, location.foodType)
                 .append(locationType, location.locationType)
-                .append(vatRegistrationNo, vatRegistrationNo)
 				.append(stockMaintainInd, location.stockMaintainInd)
                 .isEquals();
     }
@@ -461,7 +448,6 @@ public class Location {
                 .append(cHType)
                 .append(foodType)
                 .append(locationType)
-                .append(vatRegistrationNo)
 				.append(stockMaintainInd)
                 .toHashCode();
     }
@@ -497,7 +483,6 @@ public class Location {
                 .append("cHType", cHType)
                 .append("foodType", foodType)
                 .append("locationType", locationType)
-                .append("vatRegistrationNo", vatRegistrationNo)
 				.append("stockMaintainInd", stockMaintainInd)
                 .toString();
     }
