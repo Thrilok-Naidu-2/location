@@ -75,6 +75,8 @@ public class AcceptanceTest {
 
 	private final String sapSiteCodes = "/sapSiteCodes";
 
+	private final String mockSalesOrganisation = "1000";
+
 	@MockBean(name = "locationService")
 	private LocationService mockLocationService;
 
@@ -184,8 +186,8 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldSearchLocations() {
-		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&locationName=" + mockLocationName;
-		when(mockLocationService.searchLocations(anyString(), anyString(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&locationName=" + mockLocationName + "&salesOrganisation=" + mockSalesOrganisation;
+		when(mockLocationService.searchLocations(anyString(), anyString(), anyString(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
 
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
@@ -196,7 +198,7 @@ public class AcceptanceTest {
 				.statusCode(HttpStatus.SC_OK)
 				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
-		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), anyObject());
+		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), anyString(), anyObject());
 	}
 
 	@Test

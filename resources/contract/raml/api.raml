@@ -108,7 +108,7 @@ traits: !include common/common-traits.yaml
             type: !include responses/get-locations-listings-paging-200.schema.json
             example: !include responses/get-locations-listings-paging-200.example.json
 /search:
-  description: search locations with either locationId and locationName and wild cards
+  description: search locations with locationId, locationName and salesOrganisation and wild cards
   type: general-types
   get:
     description: This will return a summarised paging list of all the locations and the hypermedia
@@ -124,6 +124,11 @@ traits: !include common/common-traits.yaml
         displayName: locationName
         description: Name of the location
         example: "Marble Arch"
+        required: false
+      salesOrganisation:
+        displayName: salesOrganisation
+        description: Defines the company code that the site is assigned to for accounting
+        example: "1000"
         required: false
     responses:
       200:

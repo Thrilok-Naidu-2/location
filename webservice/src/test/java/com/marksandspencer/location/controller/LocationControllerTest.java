@@ -54,6 +54,10 @@ public class LocationControllerTest {
 
 	private final String locationName = "Donnington";
 
+	private final String salesOrganisation = "6060";
+
+	private final String pageRequestPageAndSize = "&page=0&size=2";
+
 	private final String urlGetByIds = "details";
 
 	private final String listing = "listing";
@@ -181,14 +185,14 @@ public class LocationControllerTest {
 	@Test
 	public void shouldFindByLocationNameMatchesRegexAndLocationIdMatchesRegexForJson() {
 		final PageRequest pageRequest = new PageRequest(0, 2);
-		when(locationService.searchLocations(any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
+		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(mockMvcBuilder)
 				.when().get(LOCATION_PATH + "search?locationId=" + mockedLocationId + "&locationName=" + locationName + "&page=0&size=2")
 				.then().statusCode(200)
 				.assertThat().body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
-		verify(locationService, times(1)).searchLocations(mockedLocationId, locationName, pageRequest);
+		verify(locationService, times(1)).searchLocations(mockedLocationId, locationName, null, pageRequest);
 	}
 
 
@@ -206,40 +210,92 @@ public class LocationControllerTest {
 	@Test
 	public void shouldFindByLocationNameMatchesRegexForJson() {
 		final PageRequest pageRequest = new PageRequest(0, 2);
-		when(locationService.searchLocations(any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
+		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(mockMvcBuilder)
 				.when().get(LOCATION_PATH + "search?locationName=" + locationName + "&page=0&size=2")
 				.then().statusCode(200)
 				.assertThat().body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
-		verify(locationService, times(1)).searchLocations(null, locationName, pageRequest);
+		verify(locationService, times(1)).searchLocations(null, locationName, null, pageRequest);
 	}
 
 	@Test
 	public void shouldFindByLocationIdMatchesRegexForJson() {
 		final PageRequest pageRequest = new PageRequest(0, 2);
-		when(locationService.searchLocations(any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
+		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(mockMvcBuilder)
 				.when().get(LOCATION_PATH + "search?locationId=" + mockedLocationId + "&page=0&size=2")
 				.then().statusCode(200)
 				.assertThat().body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
-		verify(locationService, times(1)).searchLocations(mockedLocationId, null, pageRequest);
+		verify(locationService, times(1)).searchLocations(mockedLocationId, null, null, pageRequest);
+	}
+
+	@Test
+	public void shouldFindBySalesOrganisationMatchesRegexForJson() {
+		final PageRequest pageRequest = new PageRequest(0, 2);
+		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.standaloneSetup(mockMvcBuilder)
+				.when().get(LOCATION_PATH + "search?salesOrganisation=" + salesOrganisation + pageRequestPageAndSize)
+				.then().statusCode(200)
+				.assertThat().body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
+		verify(locationService, times(1)).searchLocations(null, null, salesOrganisation, pageRequest);
+	}
+
+	@Test
+	public void shouldFindByLocationIdAndSalesOrganisationMatchesRegexForJson() {
+		final PageRequest pageRequest = new PageRequest(0, 2);
+		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.standaloneSetup(mockMvcBuilder)
+				.when().get(LOCATION_PATH + "search?locationId=" + mockedLocationId + "&salesOrganisation=" + salesOrganisation + pageRequestPageAndSize)
+				.then().statusCode(200)
+				.assertThat().body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
+		verify(locationService, times(1)).searchLocations(mockedLocationId, null, salesOrganisation, pageRequest);
+	}
+
+	@Test
+	public void shouldFindByLocationNameAndSalesOrganisationMatchesRegexForJson() {
+		final PageRequest pageRequest = new PageRequest(0, 2);
+		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.standaloneSetup(mockMvcBuilder)
+				.when().get(LOCATION_PATH + "search?locationName=" + locationName + "&salesOrganisation=" + salesOrganisation + pageRequestPageAndSize)
+				.then().statusCode(200)
+				.assertThat().body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
+		verify(locationService, times(1)).searchLocations(null, locationName, salesOrganisation, pageRequest);
+	}
+
+	@Test
+	public void shouldFindByLocationIdAndLocationNameAndSalesOrganisationMatchesRegexForJson() {
+		final PageRequest pageRequest = new PageRequest(0, 2);
+		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.standaloneSetup(mockMvcBuilder)
+				.when().get(LOCATION_PATH + "search?locationId=" + mockedLocationId + "&locationName=" + locationName + "&salesOrganisation=" + salesOrganisation + pageRequestPageAndSize)
+				.then().statusCode(200)
+				.assertThat().body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
+		verify(locationService, times(1)).searchLocations(mockedLocationId, locationName, salesOrganisation, pageRequest);
 	}
 
 	@Test
 	public void shouldFindAllLocationsForJson() {
 		final PageRequest pageRequest = new PageRequest(0, 2);
-		when(locationService.searchLocations(any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
+		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(mockMvcBuilder)
 				.when().get(LOCATION_PATH + "search?&page=0&size=2")
 				.then().statusCode(200)
 				.assertThat().body(matchesJsonSchemaInClasspath(getLocationsListingsPaging200SchemaJson));
-		verify(locationService, times(1)).searchLocations(null, null, pageRequest);
+		verify(locationService, times(1)).searchLocations(null, null, null, pageRequest);
 	}
 
 	@Test

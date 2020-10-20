@@ -23,5 +23,5 @@ public interface LocationService {
 
 	void deleteByLocationId(final String locationId);
 
-	Page<LocationListing> searchLocations(String idRegex, String nameRegex, Pageable pageable);
+	Page<LocationListing> searchLocations(String idRegex, String nameRegex, String salesOrgRegex, Pageable pageable);
 }

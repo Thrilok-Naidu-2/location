@@ -7,14 +7,16 @@
           "locationName": "Marble Arch",
           "locationDescription": "Store",
           "legacyShortDesc": "137",
-          "sapSiteCode": "1371"
+          "sapSiteCode": "1371",
+          "salesOrganisation": "1000"
         },
         {
           "locationId": "7845589756823",
           "locationName": "Bradford NDC",
           "locationDescription": "Depot",
           "legacyShortDesc": "917",
-          "sapSiteCode": "1379"
+          "sapSiteCode": "1379",
+          "salesOrganisation": "1050"
         }
       ],
       "totalElements": 2,

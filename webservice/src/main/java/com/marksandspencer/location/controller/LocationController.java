@@ -87,11 +87,15 @@ public class LocationController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")
 					})
-	public ResponseEntity<LocationListingListWrapper> searchLocations(final Pageable pageable , @RequestParam(value = "locationId", required = false) final String idRegex, @RequestParam(value = "locationName", required = false) final String nameRegex) {
+	public ResponseEntity<LocationListingListWrapper> searchLocations(
+			final Pageable pageable ,
+			@RequestParam(value = "locationId", required = false) final String idRegex,
+			@RequestParam(value = "locationName", required = false) final String nameRegex,
+			@RequestParam(value = "salesOrganisation", required = false) final String salesOrgRegex) {
 		if (pageable.getPageSize() > maximumPageSizeForLocation) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation);
 		}
-		return new ResponseEntity(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, pageable)), HttpStatus.OK);
+		return new ResponseEntity(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, salesOrgRegex, pageable)), HttpStatus.OK);
 	}
 
     /**

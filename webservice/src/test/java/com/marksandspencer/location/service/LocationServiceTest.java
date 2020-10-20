@@ -24,7 +24,6 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
-import static org.mockito.Matchers.anyObject;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -37,6 +36,8 @@ public class LocationServiceTest {
     private static final String LOCATION_ID = "0000000178945";
 
     private static final String NAME = "Donnington";
+
+	private static final String SALES_ORGANISATION = "1000";
 
     private static final String DESCRIPTION = "London";
 
@@ -183,9 +184,9 @@ public class LocationServiceTest {
 		final String regex = "1234";
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findByLocationIdMatchesRegex(null, regex)).thenReturn(LocationFactory.getLocations());
-		final Page<LocationListing> locationListings = locationService.searchLocations(regex, null, null);
-		Mockito.verify(locationRepository, times(1)).findByLocationIdMatchesRegex(null, regex);
+		when(locationRepository.findByParamsMatchRegex(regex, null, null, null)).thenReturn(LocationFactory.getLocations());
+		final Page<LocationListing> locationListings = locationService.searchLocations(regex, null, null, null);
+		Mockito.verify(locationRepository, times(1)).findByParamsMatchRegex(regex, null, null, null);
 		assertEquals(4, locationListings.getNumberOfElements());
 	}
 
@@ -194,9 +195,9 @@ public class LocationServiceTest {
 		final String regex = "oxford circus";
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findByLocationName(null, regex)).thenReturn(LocationFactory.getLocations());
-		final Page<LocationListing> locationListings = locationService.searchLocations(null, regex, null);
-		Mockito.verify(locationRepository, times(1)).findByLocationName(null, regex);
+		when(locationRepository.findByParamsMatchRegex(null, regex, null, null)).thenReturn(LocationFactory.getLocations());
+		final Page<LocationListing> locationListings = locationService.searchLocations(null, regex, null, null);
+		Mockito.verify(locationRepository, times(1)).findByParamsMatchRegex(null, regex, null, null);
 		assertEquals(4, locationListings.getNumberOfElements());
 	}
 
@@ -204,9 +205,9 @@ public class LocationServiceTest {
 	public void shouldGetLocationListingFromSearch() {
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findAll((Pageable) anyObject())).thenReturn(LocationFactory.getLocations());
-		final Page<LocationListing> locationListings = locationService.searchLocations(null, null, null);
-		Mockito.verify(locationRepository, times(1)).findAll((Pageable) null);
+		when(locationRepository.findByParamsMatchRegex(null, null, null, null)).thenReturn(LocationFactory.getLocations());
+		final Page<LocationListing> locationListings = locationService.searchLocations(null, null, null, null);
+		Mockito.verify(locationRepository, times(1)).findByParamsMatchRegex(null, null, null, null);
 		assertEquals(4, locationListings.getNumberOfElements());
 	}
 
@@ -216,9 +217,49 @@ public class LocationServiceTest {
 		final String regexId = "1234";
 		final LocationRepository locationRepository = mock(LocationRepository.class);
 		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
-		when(locationRepository.findByLocationNameAndLocationId(null, regexName, regexId)).thenReturn(LocationFactory.getLocations());
-		final Page<LocationListing> locationListings = locationService.searchLocations(regexId, regexName, null);
-		Mockito.verify(locationRepository, times(1)).findByLocationNameAndLocationId(null, regexName, regexId);
+		when(locationRepository.findByParamsMatchRegex( regexId, regexName, null, null)).thenReturn(LocationFactory.getLocations());
+		final Page<LocationListing> locationListings = locationService.searchLocations(regexId, regexName, null, null);
+		Mockito.verify(locationRepository, times(1)).findByParamsMatchRegex( regexId, regexName, null, null);
+		assertEquals(4, locationListings.getNumberOfElements());
+	}
+
+    @Test
+    public void shouldGetLocationListingFromSalesOrganisationRegex() {
+        final LocationRepository locationRepository = mock(LocationRepository.class);
+        final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+        when(locationRepository.findByParamsMatchRegex( null, null, SALES_ORGANISATION, null)).thenReturn(LocationFactory.getLocations());
+        final Page<LocationListing> locationListings = locationService.searchLocations( null, null, SALES_ORGANISATION, null);
+        Mockito.verify(locationRepository, times(1)).findByParamsMatchRegex(null, null, SALES_ORGANISATION, null);
+        assertEquals(4, locationListings.getNumberOfElements());
+    }
+
+	@Test
+	public void shouldGetLocationListingFromLocationIdAndSalesOrganisationRegex() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findByParamsMatchRegex(LOCATION_ID, null, SALES_ORGANISATION, null)).thenReturn(LocationFactory.getLocations());
+		final Page<LocationListing> locationListings = locationService.searchLocations(LOCATION_ID, null, SALES_ORGANISATION, null);
+		Mockito.verify(locationRepository, times(1)).findByParamsMatchRegex(LOCATION_ID, null, SALES_ORGANISATION, null);
+		assertEquals(4, locationListings.getNumberOfElements());
+	}
+
+	@Test
+	public void shouldGetLocationListingFromLocationNameAndSalesOrganisationRegex() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findByParamsMatchRegex( null, NAME, SALES_ORGANISATION, null)).thenReturn(LocationFactory.getLocations());
+		final Page<LocationListing> locationListings = locationService.searchLocations( null, NAME, SALES_ORGANISATION, null);
+		Mockito.verify(locationRepository, times(1)).findByParamsMatchRegex(null, NAME, SALES_ORGANISATION, null);
+		assertEquals(4, locationListings.getNumberOfElements());
+	}
+
+	@Test
+	public void shouldGetLocationListingFromLocationIdAndLocationNameAndSalesOrganisationRegex() {
+		final LocationRepository locationRepository = mock(LocationRepository.class);
+		final LocationServiceImpl locationService = new LocationServiceImpl(locationRepository);
+		when(locationRepository.findByParamsMatchRegex(LOCATION_ID, NAME, SALES_ORGANISATION, null)).thenReturn(LocationFactory.getLocations());
+		final Page<LocationListing> locationListings = locationService.searchLocations(LOCATION_ID, NAME, SALES_ORGANISATION, null);
+		Mockito.verify(locationRepository, times(1)).findByParamsMatchRegex(LOCATION_ID, NAME, SALES_ORGANISATION, null);
 		assertEquals(4, locationListings.getNumberOfElements());
 	}
 
