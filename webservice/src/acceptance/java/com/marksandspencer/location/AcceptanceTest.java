@@ -120,6 +120,8 @@ public class AcceptanceTest {
 
 	private static final String locationServiceUpdateUri = "/api/locations/v1/times/updateLocation/";
 
+	private static final String LOCATION_ID = "locations.listing.content.locationId";
+
 	@Autowired
 	private UserConfig userConfig;
 
@@ -197,7 +199,7 @@ public class AcceptanceTest {
 				.get(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK)
-				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
 		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), anyString(), anyObject());
 	}
@@ -214,7 +216,7 @@ public class AcceptanceTest {
                 .get(path)
                 .then()
                 .statusCode(HttpStatus.SC_OK)
-                .body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+                .body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
         verify(mockLocationService, times(1)).searchLocations(anyString(), any(), any(), anyObject());
     }
@@ -231,7 +233,7 @@ public class AcceptanceTest {
 				.get(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK)
-				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
 		verify(mockLocationService, times(1)).searchLocations(any(), anyString(), any(), anyObject());
 	}
@@ -248,7 +250,7 @@ public class AcceptanceTest {
 				.get(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK)
-				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
 		verify(mockLocationService, times(1)).searchLocations(any(), any(), anyString(), anyObject());
 	}
@@ -265,7 +267,7 @@ public class AcceptanceTest {
 				.get(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK)
-				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
 		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), any(), anyObject());
 	}
@@ -282,7 +284,7 @@ public class AcceptanceTest {
 				.get(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK)
-				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
 		verify(mockLocationService, times(1)).searchLocations(anyString(), any(), anyString(), anyObject());
 	}
@@ -299,7 +301,7 @@ public class AcceptanceTest {
 				.get(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK)
-				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
 		verify(mockLocationService, times(1)).searchLocations(any(), anyString(), anyString(), anyObject());
 	}
@@ -316,7 +318,7 @@ public class AcceptanceTest {
 				.get(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK)
-				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
 		verify(mockLocationService, times(1)).searchLocations(any(), any(), any(), anyObject());
 	}
