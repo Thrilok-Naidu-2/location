@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface LocationRepository extends PagingAndSortingRepository<Location, String>, LocationRepositorySearch {
+public interface LocationRepository extends PagingAndSortingRepository<Location, String>, LocationSearchRepository {
 	Location findByLocationId(String locationId);
 
 	Location findBySapSiteCode(String sapSiteCode);
@@ -17,12 +17,4 @@ public interface LocationRepository extends PagingAndSortingRepository<Location,
 
     List<Location> findByLocationIdIn(List<String> locationId);
 
-    // Query where query condition set by two parameters
-    @Query(" { 'locationId' : ?0 }, { 'locationName' : ?1 } ")
-    Location findLocationByLocationIdAndLocationName(String locationId, String locationName);
-
-    //Find by LocationId OR LocationName
-    //This Query will check on the Id and the Name and which ever parameter it finds first it will return
-    //the resulting object .i.e it won't check all LocationIds first then the all Names.
-    Location findByLocationIdOrLocationName(String locationId, String locationName);
 }

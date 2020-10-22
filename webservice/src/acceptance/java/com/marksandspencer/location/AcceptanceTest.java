@@ -35,6 +35,7 @@ import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
@@ -185,7 +186,7 @@ public class AcceptanceTest {
 	}
 
 	@Test
-	public void shouldSearchLocations() {
+	public void shouldSearchLocationsByLocationIdAndNameAndSalesOrganisation() {
 		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&locationName=" + mockLocationName + "&salesOrganisation=" + mockSalesOrganisation;
 		when(mockLocationService.searchLocations(anyString(), anyString(), anyString(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
 
@@ -199,6 +200,125 @@ public class AcceptanceTest {
 				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
 		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), anyString(), anyObject());
+	}
+
+    @Test
+    public void shouldSearchLocationsByLocationId() {
+        final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5;
+        when(mockLocationService.searchLocations(anyString(), any(), any(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+
+        given()
+                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
+                .get(path)
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+
+        verify(mockLocationService, times(1)).searchLocations(anyString(), any(), any(), anyObject());
+    }
+
+	@Test
+	public void shouldSearchLocationsByLocationName() {
+		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationName=" + mockLocationName;
+		when(mockLocationService.searchLocations(any(), anyString(), any(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+
+		verify(mockLocationService, times(1)).searchLocations(any(), anyString(), any(), anyObject());
+	}
+
+	@Test
+	public void shouldSearchLocationsBySalesOrganisation() {
+		final String path = baseUrl + port + locationServiceUri + searchUrl + "?salesOrganisation=" + mockSalesOrganisation;
+		when(mockLocationService.searchLocations(any(), any(), anyString(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+
+		verify(mockLocationService, times(1)).searchLocations(any(), any(), anyString(), anyObject());
+	}
+
+	@Test
+	public void shouldSearchLocationsByLocationIdAndName() {
+		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&locationName=" + mockLocationName;
+		when(mockLocationService.searchLocations(anyString(), anyString(), any(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+
+		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), any(), anyObject());
+	}
+
+	@Test
+	public void shouldSearchLocationsByLocationIdAndSalesOrganisation() {
+		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&salesOrganisation=" + mockSalesOrganisation;
+		when(mockLocationService.searchLocations(anyString(), any(), anyString(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+
+		verify(mockLocationService, times(1)).searchLocations(anyString(), any(), anyString(), anyObject());
+	}
+
+	@Test
+	public void shouldSearchLocationsByLocationNameAndSalesOrganisation() {
+		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationName=" + mockLocationName + "&salesOrganisation=" + mockSalesOrganisation;
+		when(mockLocationService.searchLocations(any(), anyString(), anyString(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+
+		verify(mockLocationService, times(1)).searchLocations(any(), anyString(), anyString(), anyObject());
+	}
+
+	@Test
+	public void shouldSearchLocations() {
+		final String path = baseUrl + port + locationServiceUri + searchUrl;
+		when(mockLocationService.searchLocations(any(), any(), any(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("locations.listing.content.locationId", equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
+
+		verify(mockLocationService, times(1)).searchLocations(any(), any(), any(), anyObject());
 	}
 
 	@Test

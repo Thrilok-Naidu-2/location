@@ -13,7 +13,7 @@ import java.util.List;
 
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
-public class LocationRepositoryImpl implements LocationRepositorySearch {
+public class LocationSearchRepositoryImpl implements LocationSearchRepository {
 
     private final MongoTemplate mongoTemplate;
 
@@ -24,7 +24,7 @@ public class LocationRepositoryImpl implements LocationRepositorySearch {
     private static final String LOCATION_FIELD_SALES_ORGANISATION = "salesOrganisation";
 
     @Autowired
-    public LocationRepositoryImpl(final MongoTemplate mongoTemplate) {
+    public LocationSearchRepositoryImpl(final MongoTemplate mongoTemplate) {
         this.mongoTemplate = mongoTemplate;
     }
 
