@@ -1,7 +1,6 @@
 package com.marksandspencer.location.repository;
 
 import com.marksandspencer.location.domain.Location;
-import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
 
