@@ -48,6 +48,7 @@ public class LocationFactory {
 		list_one.setLocationDescription("Store");
 		list_one.setLegacyShortDesc("137");
 		list_one.setSapSiteCode("1371");
+		list_one.setSalesOrganisation("6060");
 		listing.add(list_one);
 
 		final LocationListing list_two = new LocationListing();
@@ -56,6 +57,7 @@ public class LocationFactory {
 		list_two.setLocationDescription("Depot");
 		list_two.setLegacyShortDesc("917");
 		list_two.setSapSiteCode("1379");
+		list_one.setSalesOrganisation("6049");
 		listing.add(list_two);
 
 		return listing;

@@ -89,17 +89,10 @@ public class LocationServiceImpl implements LocationService {
 	}
 
 	@Override
-	public Page<LocationListing> searchLocations(final String idRegex, final String nameRegex, final Pageable pageable) {
+	public Page<LocationListing> searchLocations(final String idRegex, final String nameRegex, final String salesOrgRegex, final Pageable pageable) {
 		Page<Location> pageLocation = null;
-		if (StringUtils.isNotEmpty(idRegex) && StringUtils.isNotEmpty(nameRegex)) {
-			pageLocation = locationRepository.findByLocationNameAndLocationId(pageable, nameRegex, idRegex);
-		} else if (StringUtils.isNotEmpty(nameRegex)) {
-			pageLocation = locationRepository.findByLocationName(pageable, nameRegex);
-		} else if (StringUtils.isNotEmpty(idRegex)) {
-			pageLocation = locationRepository.findByLocationIdMatchesRegex(pageable, idRegex);
-		} else {
-			pageLocation = locationRepository.findAll(pageable);
-		}
+
+		pageLocation = locationRepository.findByParamsMatchRegex(idRegex, nameRegex, salesOrgRegex, pageable);
 
 		return pageLocation.map(this::getListing);
 	}
@@ -108,6 +101,7 @@ public class LocationServiceImpl implements LocationService {
 		LocationListing listing = new LocationListing(location.getLocationId(), location.getLocationName(), location.getLocationDescription());
 		listing.setLegacyShortDesc(location.getLegacyShortDesc());
 		listing.setSapSiteCode(location.getSapSiteCode());
+		listing.setSalesOrganisation(location.getSalesOrganisation());
 		return listing;
     }
 

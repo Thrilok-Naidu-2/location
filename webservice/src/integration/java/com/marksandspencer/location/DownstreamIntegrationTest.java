@@ -99,6 +99,8 @@ public class DownstreamIntegrationTest {
 
 	private String mockLocationName = "Do";
 
+	private String mockSalesOrganisation = "1000";
+
 	private String mockSapSiteCode = "0106";
 
 	private static final String APPLICATION_NAME_HEADER = "Application-Name";
@@ -206,6 +208,18 @@ public class DownstreamIntegrationTest {
 				.get(path + V1 + "search?locationId=" + mockLocationId + "&locationName=" + mockLocationName)
 				.then()
 				.statusCode(200);
+	}
+
+	@Test
+	public void searchLocationsBySalesOrganisation() {
+		given()
+				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
+				.config(relaxedValidationConfig)
+				.when()
+				.get(path + V1 + "search?locationId=" + mockLocationId + "&locationName=" + mockLocationName + "&salesOrganisation=" + mockSalesOrganisation)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-locations-listings-paging-200.schema.json"));
 	}
 
 	@Test

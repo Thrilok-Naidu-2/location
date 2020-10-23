@@ -29,6 +29,11 @@
       "type": "string",
       "minLength": 4,
       "maxLength": 4
+    },
+    "salesOrganisation": {
+      "description": "Defines the company code that the site is assigned to for accounting. Map from I0005/Site/SalesOrg",
+      "type": "string",
+      "maxLength": 4
     }
   },
   "required": [
