@@ -17,3 +17,4 @@
 - trigger build for blackbox removal
 - Trigger logback message size.
 Trigger for MFS-4317
+* ESS-1354 Verifying dev deployment
