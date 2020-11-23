@@ -16,3 +16,4 @@
 - dev build
 - trigger for nexus
 - triggering to redeploy to stage
+* ESS-1354 Verifying dev deployment
