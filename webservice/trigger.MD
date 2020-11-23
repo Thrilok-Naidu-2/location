@@ -39,3 +39,6 @@
 
 ###Sep 2020 21
 - Trigger to build new image
+
+###Nov 2020 23
+- ESS-1354 Verifying dev deployment
