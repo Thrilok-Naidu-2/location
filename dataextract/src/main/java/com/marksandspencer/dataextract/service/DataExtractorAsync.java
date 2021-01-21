@@ -61,6 +61,9 @@ public class DataExtractorAsync<T> {
 
             logger.debug("Setting extract status to " + COMPLETED);
             statusHelper.setExtractionStatus(COMPLETED);
+
+            logger.debug("Extract uploaded. Number of documents in the extract : " + entities.size());
+
         } catch (Throwable throwable) {
             logger.error("Extraction failed for `" + statusHelper.getExtractName() + "`", throwable);
             setExtractionStatusIgnoreError(FAILED);
