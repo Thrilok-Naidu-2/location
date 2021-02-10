@@ -24,6 +24,7 @@ include 'stackTest'
 include 'extractor-data-integrity'
 include 'extractor-groups-meta'
 include 'extractor-groups-data-integrity'
+include 'event-generator-all'
 // include 'resources'
 
 // We need this for the helm deployment

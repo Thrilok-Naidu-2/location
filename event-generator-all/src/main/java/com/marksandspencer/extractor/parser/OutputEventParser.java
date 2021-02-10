@@ -1,0 +1,99 @@
+package com.marksandspencer.extractor.parser;
+
+import com.marksandspencer.extractor.domain.event.Location;
+import com.marksandspencer.extractor.domain.event.OutputEvent;
+import com.marksandspencer.extractor.domain.kafka.FullDocument;
+import com.marksandspencer.extractor.domain.kafka.InputEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+
+import static com.marksandspencer.extractor.logging.LocationConstants.TYPE;
+import static com.marksandspencer.extractor.logging.LocationConstants.SPEC_VERSION;
+import static com.marksandspencer.extractor.logging.LocationConstants.SOURCE;
+
+
+
+@Component
+public class OutputEventParser {
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    public OutputEvent parseEvent(final InputEvent inputEvent) {
+        try {
+            OutputEvent outputEvent = createOutputEvent(inputEvent);
+            return outputEvent;
+        } catch (Exception e) {
+            logger.error("Event could not be parsed", e);
+            throw e;
+        }
+    }
+
+    private OutputEvent createOutputEvent(final InputEvent inputEvent) {
+        OutputEvent outputEvent = new OutputEvent();
+
+        outputEvent.setData(createLocation(inputEvent.getFullDocument()));
+        outputEvent.setDataContentType(MediaType.APPLICATION_JSON_VALUE);
+        outputEvent.setId(inputEvent.getId().getData());
+        outputEvent.setSource(SOURCE);
+        outputEvent.setSpecVersion(SPEC_VERSION);
+        outputEvent.setSubject(SOURCE + inputEvent.getFullDocument().getLocationId());
+        if (null != inputEvent.getClusterTime()) {
+            InputEvent.ClusterTime clusterTime = inputEvent.getClusterTime();
+            Instant time = Instant.ofEpochMilli(clusterTime.getClusterTimeStamp().getT() * 1000);
+            outputEvent.setTime(time);
+        }
+        outputEvent.setIdoc(inputEvent.getFullDocument().getMessageId());
+        outputEvent.setType(TYPE);
+
+        return outputEvent;
+    }
+
+    private Location createLocation(FullDocument fullDocument) {
+
+        Location location = new Location();
+
+        location.setLocationId(fullDocument.getLocationId());
+        location.setSapSiteCode(fullDocument.getSapSiteCode());
+        location.setLocationDescription(fullDocument.getLocationDescription());
+        location.setLocationName(fullDocument.getLocationName());
+        if (null != fullDocument.getTelephone()) {
+            location.setTelephone(fullDocument.getTelephone());
+        }
+        if (null != fullDocument.getEmail()) {
+            location.setEmail(fullDocument.getEmail());
+        }
+        if (null != fullDocument.getAddress()) {
+            location.setAddress(fullDocument.getAddress());
+        }
+        location.setLocationProfile(fullDocument.getLocationProfile());
+        location.setLocationCategory(fullDocument.getLocationCategory());
+        location.setCurrencyCode(fullDocument.getCurrencyCode());
+        location.setLanguage(fullDocument.getLanguage());
+        location.setLongitude(fullDocument.getLongitude());
+        location.setLatitude(fullDocument.getLatitude());
+        location.setLocationManagerId(fullDocument.getLocationManagerId());
+        location.setLocationOpeningDate(fullDocument.getLocationOpeningDate());
+        location.setLocationOpenForDeliveriesDate(fullDocument.getLocationOpenForDeliveriesDate());
+        location.setTimeZoneOffset(fullDocument.getTimeZoneOffset());
+        if (null != fullDocument.getLocationStatus()) {
+            location.setLocationStatus(fullDocument.getLocationStatus());
+        }
+        location.setLegacyShortDesc(fullDocument.getLegacyShortDesc());
+        if (null != fullDocument.getFacilities()) {
+            location.setFacilities(fullDocument.getFacilities());
+        }
+        location.setSalesOrganisation(fullDocument.getSalesOrganisation());
+        location.setDistributionChannel(fullDocument.getDistributionChannel());
+        location.setPriceList(fullDocument.getPriceList());
+        if (null != fullDocument.getStockMaintainInd()) {
+            location.setStockMaintainInd(fullDocument.getStockMaintainInd());
+        }
+
+        return location;
+    }
+
+}
