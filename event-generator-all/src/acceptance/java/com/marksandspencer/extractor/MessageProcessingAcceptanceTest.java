@@ -145,7 +145,7 @@ public class MessageProcessingAcceptanceTest {
 
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedLocationEvent) throws InterruptedException, IOException {
         //Assert event is sent when the new message is received
-        assertNotNull(receivedLocationEvent.records(new TopicPartition(outputEventTopic, 0)).get(0), "Productpack Status Event not sent");
+        assertNotNull(receivedLocationEvent.records(new TopicPartition(outputEventTopic, 0)).get(0), "Location Event not sent");
         OutputEvent outputEvent = new ObjectMapper().readValue(receivedLocationEvent.records(new TopicPartition(outputEventTopic, 0)).get(0).value(), OutputEvent.class);
         assertStatusEventData(outputEvent);
     }
@@ -161,8 +161,8 @@ public class MessageProcessingAcceptanceTest {
 
         final JsonNode eventOutputJson = getJsonNodeFromObject(outputEvent);
 
-        OutputEvent expectedProductPackEvent = OutputEventFactory.buildOutputEvent();
-        final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedProductPackEvent);
+        OutputEvent expectedLocationEvent = OutputEventFactory.buildOutputEvent();
+        final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedLocationEvent);
 
         try {
             assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
