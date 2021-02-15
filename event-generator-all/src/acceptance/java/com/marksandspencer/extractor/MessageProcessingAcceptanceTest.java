@@ -49,7 +49,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
 @ExtendWith(SpringExtension.class)
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "appender=logstashConsoleAppender", "elasticSearchUrl="})
+@TestPropertySource(properties = {"appender=logstashConsoleAppender", "elasticSearchUrl="})
 public class MessageProcessingAcceptanceTest {
 
     private static final String SAMPLE_INPUT_EVENT = "input-event-sample.json";
