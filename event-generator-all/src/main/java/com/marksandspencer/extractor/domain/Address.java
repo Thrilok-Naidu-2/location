@@ -2,16 +2,21 @@ package com.marksandspencer.extractor.domain;
 
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Address {
 
+    @JsonProperty
     private String city;
 
+    @JsonProperty
     private String postcode;
 
+    @JsonProperty
     private String country;
 
+    @JsonProperty
     private String addressLine;
 
     public String getCity() {

@@ -1,12 +1,15 @@
 package com.marksandspencer.extractor.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Telephone {
 
+    @JsonProperty
     private String phoneNumber;
 
+    @JsonProperty
     private String phoneType;
 
     public String getPhoneNumber() {

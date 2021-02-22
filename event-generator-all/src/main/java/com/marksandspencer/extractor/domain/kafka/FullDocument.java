@@ -9,7 +9,6 @@ import com.marksandspencer.extractor.domain.StockMaintainIndicator;
 import com.marksandspencer.extractor.domain.Telephone;
 import com.marksandspencer.extractor.domain.Email;
 import com.marksandspencer.extractor.domain.Address;
-import com.marksandspencer.extractor.domain.enums.LocationEnums;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang.builder.ToStringBuilder;
 
@@ -75,10 +74,10 @@ public class FullDocument {
     private Address address;
 
     @JsonProperty
-    private LocationEnums.LocationProfile locationProfile;
+    private String locationProfile;
 
     @JsonProperty
-    private LocationEnums.LocationCategory locationCategory;
+    private String locationCategory;
 
     @JsonProperty
     private Instant lastUpdatedSource;
@@ -114,13 +113,13 @@ public class FullDocument {
     private Instant lastUpdated;
 
     @JsonProperty
-    private LocationEnums.CHType cHType;
+    private String cHType;
 
     @JsonProperty
-    private LocationEnums.FoodType foodType;
+    private String foodType;
 
     @JsonProperty
-    private LocationEnums.LocationType locationType;
+    private String locationType;
 
     @JsonProperty
     private List<StockMaintainIndicator> stockMaintainInd;
@@ -229,11 +228,11 @@ public class FullDocument {
         this.locationDescription = locationDescription;
     }
 
-    public LocationEnums.LocationCategory getLocationCategory() {
+    public String getLocationCategory() {
         return locationCategory;
     }
 
-    public void setLocationCategory(final LocationEnums.LocationCategory locationCategory) {
+    public void setLocationCategory(final String locationCategory) {
         this.locationCategory = locationCategory;
     }
 
@@ -269,11 +268,11 @@ public class FullDocument {
         this.address = address;
     }
 
-    public LocationEnums.LocationProfile getLocationProfile() {
+    public String getLocationProfile() {
         return locationProfile;
     }
 
-    public void setLocationProfile(final LocationEnums.LocationProfile locationProfile) {
+    public void setLocationProfile(String locationProfile) {
         this.locationProfile = locationProfile;
     }
 
@@ -365,27 +364,27 @@ public class FullDocument {
         this.operatorId = operatorId;
     }
 
-    public LocationEnums.CHType getcHType() {
+    public String getcHType() {
         return cHType;
     }
 
-    public void setcHType(final LocationEnums.CHType cHType) {
+    public void setcHType(final String cHType) {
         this.cHType = cHType;
     }
 
-    public LocationEnums.FoodType getFoodType() {
+    public String getFoodType() {
         return foodType;
     }
 
-    public void setFoodType(LocationEnums.FoodType foodType) {
+    public void setFoodType(String foodType) {
         this.foodType = foodType;
     }
 
-    public LocationEnums.LocationType getLocationType() {
+    public String getLocationType() {
         return locationType;
     }
 
-    public void setLocationType(LocationEnums.LocationType locationType) {
+    public void setLocationType(String locationType) {
         this.locationType = locationType;
     }
 

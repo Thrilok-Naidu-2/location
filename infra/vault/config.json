@@ -9,7 +9,8 @@
     "extractor-groups-meta/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-extractor-groups-meta-credentials",
     "extractor-times/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-extractor-times-credentials",
     "extractor-data-integrity/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-extractor-data-integrity-credentials",
-    "extractor-groups-data-integrity/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-extractor-groups-data-integrity-credentials"
+    "extractor-groups-data-integrity/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-extractor-groups-data-integrity-credentials",
+    "event-generator-all/src/main/resources/application-credentials.yml":"projects/mainframeservices/location-service-event-generator-all-credentials"
   },
   "keys" : {
     "gradle.properties":"projects/mainframeservices/nexusProperties",

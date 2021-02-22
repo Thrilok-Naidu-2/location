@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.enums.LocationEnums;
 import com.marksandspencer.extractor.domain.event.Location;
 import com.marksandspencer.extractor.domain.event.OutputEvent;
 import com.marksandspencer.extractor.domain.kafka.FullDocument;
@@ -14,7 +15,6 @@ import java.time.Instant;
 import static com.marksandspencer.extractor.logging.LocationConstants.TYPE;
 import static com.marksandspencer.extractor.logging.LocationConstants.SPEC_VERSION;
 import static com.marksandspencer.extractor.logging.LocationConstants.SOURCE;
-
 
 
 @Component
@@ -69,8 +69,12 @@ public class OutputEventParser {
         if (null != fullDocument.getAddress()) {
             location.setAddress(fullDocument.getAddress());
         }
-        location.setLocationProfile(fullDocument.getLocationProfile());
-        location.setLocationCategory(fullDocument.getLocationCategory());
+        if (null != fullDocument.getLocationProfile()) {
+            location.setLocationProfile(LocationEnums.LocationProfile.valueOf(fullDocument.getLocationProfile()));
+        }
+        if (null != fullDocument.getLocationCategory()) {
+            location.setLocationCategory(LocationEnums.LocationCategory.valueOf(fullDocument.getLocationCategory()));
+        }
         location.setCurrencyCode(fullDocument.getCurrencyCode());
         location.setLanguage(fullDocument.getLanguage());
         location.setLongitude(fullDocument.getLongitude());
@@ -89,6 +93,15 @@ public class OutputEventParser {
         location.setSalesOrganisation(fullDocument.getSalesOrganisation());
         location.setDistributionChannel(fullDocument.getDistributionChannel());
         location.setPriceList(fullDocument.getPriceList());
+        if (null != fullDocument.getcHType()) {
+            location.setcHType(LocationEnums.CHType.valueOf(fullDocument.getcHType()));
+        }
+        if (null != fullDocument.getFoodType()) {
+            location.setFoodType(LocationEnums.FoodType.valueOf(fullDocument.getFoodType()));
+        }
+        if (null != fullDocument.getLocationType()) {
+            location.setLocationType(LocationEnums.LocationType.valueOf(fullDocument.getLocationType()));
+        }
         if (null != fullDocument.getStockMaintainInd()) {
             location.setStockMaintainInd(fullDocument.getStockMaintainInd());
         }

@@ -1,28 +1,39 @@
 package com.marksandspencer.extractor.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class Facilities {
 
+    @JsonProperty
     private Boolean bakery;
 
+    @JsonProperty
     private Boolean deli;
 
+    @JsonProperty
     private Boolean patisserie;
 
+    @JsonProperty
     private Boolean coffeeShop;
 
+    @JsonProperty
     private Boolean newSellingChannel;
 
+    @JsonProperty
     private Boolean customerOrdering;
 
+    @JsonProperty
     private Boolean hotFoodSeating;
 
+    @JsonProperty
     private Boolean tillPointSales;
 
+    @JsonProperty
     private Boolean foods;
 
+    @JsonProperty
     private Boolean cH;
 
     public Boolean getBakery() {
