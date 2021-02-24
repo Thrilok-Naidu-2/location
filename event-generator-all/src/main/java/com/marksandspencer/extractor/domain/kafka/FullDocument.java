@@ -19,7 +19,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class FullDocument {
 
-    @JsonProperty
+    @JsonProperty("_id")
     private String locationId;
 
     @JsonProperty
