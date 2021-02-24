@@ -40,7 +40,7 @@ public class KafkaMessageParser {
         try {
             inputEvent = jacksonObjectMapper.readValue(json, InputEvent.class);
         } catch (Exception e) {
-            logger.error("event parsing failed");
+            logger.error("event parsing failed", e);
         }
         return inputEvent;
     }

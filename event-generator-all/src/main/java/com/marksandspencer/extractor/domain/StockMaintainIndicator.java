@@ -1,12 +1,15 @@
 package com.marksandspencer.extractor.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class StockMaintainIndicator {
 
+	@JsonProperty
 	private String nodeId;
 
+	@JsonProperty
 	private Boolean indicator;
 
 	public String getNodeId() {

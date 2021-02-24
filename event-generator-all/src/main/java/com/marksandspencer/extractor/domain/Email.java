@@ -1,11 +1,14 @@
 package com.marksandspencer.extractor.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.extractor.domain.enums.LocationEnums;
 
 public class Email {
 
+    @JsonProperty
     private String emailAddress;
 
+    @JsonProperty
     private LocationEnums.ContactLocationType emailType;
 
     public String getEmailAddress() {

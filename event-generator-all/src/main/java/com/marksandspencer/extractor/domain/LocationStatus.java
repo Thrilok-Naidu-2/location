@@ -1,7 +1,10 @@
 package com.marksandspencer.extractor.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 
 import java.time.LocalDate;
@@ -9,11 +12,16 @@ import java.time.LocalDate;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class LocationStatus {
 
+    @JsonProperty
     private String blockingReason;
 
+    @JsonProperty
+    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate blockFromDate;
 
+    @JsonProperty
+    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate blockToDate;
 
