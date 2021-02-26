@@ -92,7 +92,7 @@ configure(subprojects.findAll()){
 }
 
 // These are all exposed java modules now
-configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups","extractor-data-integrity","stackTest","extractor-groups-meta","extractor-groups-data-integrity"]}){
+configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups","extractor-data-integrity","stackTest","extractor-groups-meta","extractor-groups-data-integrity","event-generator-all"]}){
     apply plugin: "com.bmuschko.docker-remote-api"
     apply plugin: "com.bmuschko.docker-java-application"
     apply plugin: "com.marksandspencer.integration-test"
@@ -101,7 +101,6 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
     // not stack
     dependencies {
         compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
 
         compile "io.micrometer:micrometer-core:1.0.6"
@@ -170,80 +169,10 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
     }
 }
 
-configure(subprojects.findAll {it.name in ["event-generator-all"]}){
-    apply plugin: "com.bmuschko.docker-remote-api"
-    apply plugin: "com.bmuschko.docker-java-application"
-    apply plugin: "com.marksandspencer.integration-test"
-    apply plugin: "com.marksandspencer.acceptance-test"
-
-    // not stack
+configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups","extractor-data-integrity","stackTest","extractor-groups-meta","extractor-groups-data-integrity"]}){
     dependencies {
-        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
-
-        compile "io.micrometer:micrometer-core:1.0.6"
-        compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
-
-        compile group: 'org.aspectj', name: 'aspectjweaver', version: '1.9.2'
-        compile "org.codehaus.janino:janino:3.0.8"
-        compile "commons-lang:commons-lang:2.6"
-        compile "commons-collections:commons-collections:3.2"
-        compile "org.apache.commons:commons-lang3:3.7"
-
-        compile "ch.qos.logback:logback-core:1.2.3"
-        compile "ch.qos.logback:logback-access:1.2.3"
-        compile "net.logstash.logback:logstash-logback-encoder:6.1"
-
-        testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-        testCompile "io.rest-assured:spring-mock-mvc:${restAssuredVersion}"
-        testCompile "io.rest-assured:json-schema-validator:${restAssuredVersion}"
-        testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
-        testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
-        testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
+        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
         testCompile "com.marksandspencer:junit-container-extension:1.0.5"
-        testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
-        testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
-    }
-
-    group = "services"
-    project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-    def registry = lookupESRegistryHost();
-
-    // not stack
-    docker {
-        url = lookupDockerHost()
-        certPath = lookupSslKeysDirectory()
-        registryCredentials {
-            url = registry + "/v2"
-            username = lookupDockerRegistryUser()
-            password = lookupDockerRegistryPassword()
-        }
-
-        javaApplication {
-            baseImage = "registry-mainframeservices.platform.mnscorp.net/build-infra/openjdk-11.0.3:latest"
-            maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
-            ports = [8080]
-            tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
-        }
-    }
-
-    test {
-        systemProperties = System.properties
-    }
-
-    // not all java apps
-    acceptanceTest {
-        systemProperties = System.properties
-    }
-
-    // not all java apps
-    integrationTest {
-        systemProperties = System.properties
-    }
-
-    backwardCompatibilityTest {
-        systemProperties = System.properties
-        systemProperties['user.dir'] = workingDir
     }
 }
 
