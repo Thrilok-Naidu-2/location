@@ -101,12 +101,11 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
     // not stack
     dependencies {
         compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
 
         compile "io.micrometer:micrometer-core:1.0.6"
         compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
-       
+
         compile group: 'org.aspectj', name: 'aspectjweaver', version: '1.9.2'
         compile "org.codehaus.janino:janino:3.0.8"
         compile "commons-lang:commons-lang:2.6"
@@ -170,6 +169,12 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
     }
 }
 
+configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups","extractor-data-integrity","stackTest","extractor-groups-meta","extractor-groups-data-integrity"]}){
+    dependencies {
+        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
+        testCompile "com.marksandspencer:junit-container-extension:1.0.5"
+    }
+}
 
 configure(subprojects.findAll { it.name in ["webservice", "dataextract", "webservice-meta"] }) {
     apply plugin: "com.moowork.node"

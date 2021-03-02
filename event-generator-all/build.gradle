@@ -10,7 +10,7 @@ jar {
     baseName = 'location-service-event-generator-all'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Location-Service-Extractor-Send-Location-Events',
+        attributes 'Implementation-Title': 'Location-Service-Event-Generator-all',
                 'Implementation-Version': version
     }
 }
