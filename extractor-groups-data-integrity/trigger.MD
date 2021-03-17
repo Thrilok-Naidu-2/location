@@ -4,3 +4,4 @@
 * Trigger for MFS-4317
 * Trigger for ESS-1223
 * ESS-1354 Verifying dev deployment
+* Trigger for ESS-1676
