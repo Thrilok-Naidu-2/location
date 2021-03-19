@@ -2,13 +2,15 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.domain.Address;
+import com.marksandspencer.extractor.domain.Email;
 import com.marksandspencer.extractor.domain.Facilities;
 import com.marksandspencer.extractor.domain.LocationStatus;
 import com.marksandspencer.extractor.domain.StockMaintainIndicator;
 import com.marksandspencer.extractor.domain.Telephone;
-import com.marksandspencer.extractor.domain.Email;
-import com.marksandspencer.extractor.domain.Address;
+import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang.builder.ToStringBuilder;
 
@@ -26,10 +28,12 @@ public class FullDocument {
     private String sapSiteCode;
 
     @JsonProperty
+    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate locationOpeningDate;
 
     @JsonProperty
+    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate locationClosingDate;
 
@@ -43,6 +47,7 @@ public class FullDocument {
     private String language;
 
     @JsonProperty
+    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate locationOpenForDeliveriesDate;
 
