@@ -25,6 +25,8 @@ dependencies {
     implementation "org.apache.commons:commons-collections4:4.4"
     implementation "org.apache.commons:commons-lang3:3.12.0"
 
+    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
+
     acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
     acceptanceTestImplementation "io.rest-assured:rest-assured:3.3.0"
 

@@ -46,7 +46,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@DirtiesContext
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public abstract class BaseExtractAcceptanceTests {
 
@@ -353,6 +353,7 @@ public abstract class BaseExtractAcceptanceTests {
     @Test
     public void shouldValidateRamlForApiConsole() {
         final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+        System.out.println("Validation results are " + validationResults);
         assertTrue(validationResults.isEmpty());
     }
 

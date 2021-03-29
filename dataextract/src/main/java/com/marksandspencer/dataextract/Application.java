@@ -15,7 +15,6 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.handler.MappedInterceptor;
 
 import java.util.HashMap;
@@ -25,7 +24,6 @@ import java.util.Map;
 @EnableConfigurationProperties
 @EnableMongoRepositories
 @EnableAsync
-@EnableWebMvc
 public class Application {
     public static void main(final String[] args) {
         SpringApplication.run(Application.class, args);
@@ -34,7 +32,7 @@ public class Application {
     @Bean
     @Autowired
     public MappedInterceptor getMappedInterceptor(LoggerInterceptor loggerInterceptor) {
-        return new MappedInterceptor(new String[]{"/api/**/*"}, loggerInterceptor);
+        return new MappedInterceptor(new String[]{"/api/**"}, loggerInterceptor);
     }
 
     @ControllerAdvice

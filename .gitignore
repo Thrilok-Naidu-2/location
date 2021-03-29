@@ -65,3 +65,4 @@ gradle.properties
 /stackTest/src/stackTest/resources/keystore.jks
 .DS_Store
 /extractor-groups-data-integrity/src/main/resources/application-credentials.yml
+/event-generator-all/src/main/resources/application-credentials.yml
