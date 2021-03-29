@@ -64,3 +64,4 @@ gradle.properties
 /webservice-meta/src/main/resources/application-credentials.yml
 /stackTest/src/stackTest/resources/keystore.jks
 .DS_Store
+/extractor-groups-data-integrity/src/main/resources/application-credentials.yml
