@@ -81,6 +81,7 @@ public class OutputEventParser {
         location.setLatitude(fullDocument.getLatitude());
         location.setLocationManagerId(fullDocument.getLocationManagerId());
         location.setLocationOpeningDate(fullDocument.getLocationOpeningDate());
+        location.setLocationClosingDate(fullDocument.getLocationClosingDate());
         location.setLocationOpenForDeliveriesDate(fullDocument.getLocationOpenForDeliveriesDate());
         location.setTimeZoneOffset(fullDocument.getTimeZoneOffset());
         if (null != fullDocument.getLocationStatus()) {
