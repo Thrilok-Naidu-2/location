@@ -11,6 +11,7 @@ import io.restassured.config.SSLConfig;
 import org.apache.http.HttpStatus;
 
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -35,12 +36,14 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  */
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
+@ActiveProfiles("dev")
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class DownstreamIntegrationTest {
 
+	static {
+		System.setProperty("spring.data.mongodb.collectionName", "location-data-integrity-admin-test");
+	}
 	private static final String V1 = "v1/";
-
 
 	private static final String DATA_INTEGRITY_PATH = "/data/integrity/";
 
@@ -55,15 +58,14 @@ public class DownstreamIntegrationTest {
 	@Autowired
 	private LocationIntegrityDataRepository locationIntegrityDataRepository;
 
+	@Autowired
+	private MongoTemplate mongoTemplate;
 
 	@Autowired
 	private LocationConfig locationConfig;
 
 	@Autowired
 	private UserConfig userConfig;
-
-	@Autowired
-	private MongoTemplate mongoTemplate;
 
 	@LocalServerPort
 	private int port;
@@ -105,11 +107,18 @@ public class DownstreamIntegrationTest {
 		locationIntegrityDataRepository.saveAll(locationIntegrityData);
 	}
 
+	@BeforeAll
+	public static void initialzeEnvironment() {
+
+	}
+
 	@AfterAll
 	public void tearDown() {
 		if (locationIntegrityData != null && locationIntegrityData.size() > 0) {
 			locationIntegrityDataRepository.deleteAll(locationIntegrityData);
 		}
+
+		mongoTemplate.getCollection(System.getProperty("spring.data.mongodb.collectionName")).drop();
 	}
 
 

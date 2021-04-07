@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extensions.KafkaContainerExtension;
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
 import com.marksandspencer.extractor.domain.persistence.Location;
@@ -10,7 +10,6 @@ import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
-import org.junit.Assert;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -39,6 +38,8 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.concurrent.TimeUnit;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -137,7 +138,7 @@ public class LocationUpdateEventAcceptanceTest {
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
         verify(appender, atLeastOnce()).doAppend(captor.capture());
-        Assert.assertTrue(
+        assertTrue(
                 captor.getAllValues().stream()
                         .filter(event -> Level.WARN.equals(event.getLevel()))
                         .map(ILoggingEvent::getFormattedMessage)
@@ -154,7 +155,7 @@ public class LocationUpdateEventAcceptanceTest {
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
         verify(appender, atLeastOnce()).doAppend(captor.capture());
-        Assert.assertFalse(
+        assertFalse(
                 captor.getAllValues().stream()
                         .filter(event -> Level.WARN.equals(event.getLevel()))
                         .map(ILoggingEvent::getFormattedMessage)

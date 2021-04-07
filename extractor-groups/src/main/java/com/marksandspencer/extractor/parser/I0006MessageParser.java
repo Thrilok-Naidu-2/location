@@ -8,7 +8,7 @@ import com.marksandspencer.extractor.domain.wrapper.LocationGroupMessage;
 import com.marksandspencer.extractor.domain.wrapper.MessageWrapper;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;

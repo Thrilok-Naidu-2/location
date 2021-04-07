@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.Location;
-import com.marksandspencer.extractor.domain.projection.LocationIdWithSapSiteCode;
 import com.marksandspencer.helper.location.DataReconciliationHelper;
 import org.springframework.data.projection.ProjectionFactory;
 import org.springframework.data.projection.SpelAwareProxyProjectionFactory;
@@ -13,24 +12,24 @@ public class LocationFactory {
 
     static ProjectionFactory factory = new SpelAwareProxyProjectionFactory();
 
-    public static List<LocationIdWithSapSiteCode> getLocationIdWithSapCodeList() {
+    public static List<Location> getLocationIdWithSapCodeList() {
 
-        List<LocationIdWithSapSiteCode> locationIdWithSapSiteCodeList = new ArrayList<>();
-        LocationIdWithSapSiteCode locationIdWithSapSiteCode = factory.createProjection(LocationIdWithSapSiteCode.class);
-        locationIdWithSapSiteCode.setLocationId("5012068021786");
-        locationIdWithSapSiteCode.setSapSiteCode("2178");
-        locationIdWithSapSiteCodeList.add(locationIdWithSapSiteCode);
+        List<Location> locationList = new ArrayList<>();
+        Location location = new Location();
+        location.setLocationId("5012068021786");
+        location.setSapSiteCode("2178");
+        locationList.add(location);
 
-        locationIdWithSapSiteCode = factory.createProjection(LocationIdWithSapSiteCode.class);
-        locationIdWithSapSiteCode.setLocationId("5012068050311");
-        locationIdWithSapSiteCode.setSapSiteCode("5031");
-        locationIdWithSapSiteCodeList.add(locationIdWithSapSiteCode);
+        location = new Location();
+        location.setLocationId("5012068050311");
+        location.setSapSiteCode("5031");
+        locationList.add(location);
 
-        locationIdWithSapSiteCode = factory.createProjection(LocationIdWithSapSiteCode.class);
-        locationIdWithSapSiteCode.setLocationId("5012068050312");
-        locationIdWithSapSiteCodeList.add(locationIdWithSapSiteCode);
+        location = new Location();
+        location.setLocationId("5012068050312");
+        locationList.add(location);
 
-        return locationIdWithSapSiteCodeList;
+        return locationList;
     }
 
     public static Location buildExistingLocation() {

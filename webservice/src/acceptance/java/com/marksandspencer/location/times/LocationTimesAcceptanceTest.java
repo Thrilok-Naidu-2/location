@@ -1,6 +1,6 @@
 package com.marksandspencer.location.times;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.location.configuration.LocationConfig;
 import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.domain.location.times.LocationTimes;
@@ -12,7 +12,7 @@ import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
 import org.json.JSONException;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.After;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -31,7 +31,7 @@ import java.util.List;
 import static com.marksandspencer.utils.files.FileUtils.readFile;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.skyscreamer.jsonassert.JSONAssert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -109,7 +109,7 @@ public class LocationTimesAcceptanceTest {
 		testEntities = new ArrayList<>();
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() {
 		locationTimesRepository.deleteAll(testEntities);
 	}

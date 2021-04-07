@@ -6,7 +6,7 @@ import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
 import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.extractor.repository.GlnLocationGroupsRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
-import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.collections4.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
