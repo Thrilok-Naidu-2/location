@@ -6,15 +6,14 @@ import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
-import org.apache.commons.lang.math.NumberUtils;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.core.ProducerFactory;
@@ -41,7 +40,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest
 @DirtiesContext
 @EmbeddedKafka(topics = {"sample-topic"})
-@ActiveProfiles("test")
+@ActiveProfiles("integrationTest")
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class KafkaIntegrationTest {
 
@@ -90,6 +89,9 @@ public class KafkaIntegrationTest {
     @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
 
+    @Autowired
+    private MongoTemplate mongoTemplate;
+
     private static KafkaTemplate<Location, String> template;
 
     private final List<LocationMessage> messages = new ArrayList<>();
@@ -98,12 +100,6 @@ public class KafkaIntegrationTest {
         Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
         ProducerFactory<Location, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         return new KafkaTemplate<>(pf);
-    }
-
-    @BeforeAll
-    public static void doFirst() {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
     }
 
     @BeforeEach
@@ -118,6 +114,7 @@ public class KafkaIntegrationTest {
         for (String id : ids) {
             locationRepository.deleteById(id);
         }
+        locationRepository.deleteAll();
     }
 
     @Test
@@ -284,9 +281,10 @@ public class KafkaIntegrationTest {
 
     private String getLocationIdFromSite(final SiteCdf.Site site) {
         String formattedIntLocNo2;
-        if (NumberUtils.isNumber(site.getIntLocNo2())) {
-            formattedIntLocNo2 = String.format("%05d", Integer.parseInt(site.getIntLocNo2()));
-        } else {
+        try {
+            int locNo2 = Integer.parseInt(site.getIntLocNo2());
+            formattedIntLocNo2 = String.format("%05d", locNo2);
+        } catch (NumberFormatException nfe) {
             formattedIntLocNo2 = site.getIntLocNo2();
         }
         return concatenateStrings(site.getIntlLocNo1(), formattedIntLocNo2, site.getIntLocNoInd());

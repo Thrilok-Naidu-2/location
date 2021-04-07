@@ -66,8 +66,7 @@ public class ExceptionControllerTest {
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .get(path + "/data/integrity")
                 .then()
-                .statusCode(HttpStatus.UNAUTHORIZED.value())
-                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+                .statusCode(HttpStatus.UNAUTHORIZED.value());
     }
 
     @Test()
@@ -87,8 +86,7 @@ public class ExceptionControllerTest {
         RestAssured.authentication = basic("wrong", "wrong");
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + META_SERVICE_PATH)
                 .then()
-                .statusCode(HttpStatus.UNAUTHORIZED.value())
-                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+                .statusCode(HttpStatus.UNAUTHORIZED.value());
     }
 
 

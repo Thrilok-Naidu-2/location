@@ -66,3 +66,10 @@ gradle.properties
 .DS_Store
 /extractor-groups-data-integrity/src/main/resources/application-credentials.yml
 /event-generator-all/src/main/resources/application-credentials.yml
+/event-generator-all/logs/location-service-event-generator-all-app-log.log
+/extractor-data-integrity/logs/location-service-extractor-data-integrity-app-log.log
+/extractor-groups-data-integrity/logs/location-service-extractor-groups-data-integrity-app-log.log
+/extractor-groups-meta/logs/location-service-extractor-groups-meta-app-log.log
+/extractor-groups/logs/location-service-extractor-groups-app-log.log
+/extractor-times/logs/location-service-extractor-times-app-log.log
+/extractor/logs/location-service-extractor-app-log.log

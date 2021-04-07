@@ -3,9 +3,10 @@ package com.marksandspencer.location.configuration;
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.location.interceptor.LoggerInterceptor;
 import com.marksandspencer.location.logging.LoggingFilter;
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientOptions;
-import com.mongodb.MongoClientURI;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.server.WebServerFactory;
@@ -13,7 +14,6 @@ import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
@@ -23,9 +23,14 @@ import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+
 
 import java.util.List;
+
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @Configuration
 @EnableWebMvc
@@ -33,19 +38,15 @@ import java.util.List;
 @EnableSpringDataWebSupport
 @PropertySource(value = "classpath:/location.properties", ignoreResourceNotFound = true)
 @Order(0)
-public class ApplicationConfig extends WebMvcConfigurerAdapter {
+public class ApplicationConfig implements WebMvcConfigurer {
+
+	private static final String SWAGGER_HOME_PAGE = "/swagger-ui/index.html";
 
 	/**
 	 * This is used in the Location persistence class when setting the name of the collection in the database.
 	 */
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
-
-	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-	private int maxConnectionIdleTimeInMs;
-
-	@Value("${security.azureConn:false}")
-	private boolean azureConn;
 
 	public String getCollectionName() {
 		return collectionName;
@@ -65,33 +66,36 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Override
+	public void addViewControllers(ViewControllerRegistry registry) {
+		registry.addRedirectViewController("/", SWAGGER_HOME_PAGE);
+		registry.addRedirectViewController("/swagger-ui.html", SWAGGER_HOME_PAGE);
+	}
+
+	@Override
 	public void addArgumentResolvers(final List<HandlerMethodArgumentResolver> argumentResolvers) {
 		final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
-		resolver.setFallbackPageable(new PageRequest(0, 7));
+		resolver.setFallbackPageable(PageRequest.of(0, 7));
 		argumentResolvers.add(resolver);
 	}
 
 	@Bean
-	@Profile("!test")
-	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
-		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+		return MongoClientSettings
+				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+				.build();
 	}
 
 	@Bean
-	@Profile("!test")
 	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
-		return new MongoClient(mongoClientURI(databaseConfig));
+		return MongoClients.create(mongoClientSettings(databaseConfig));
 	}
 
 	@Bean
-	@Profile("test")
-	public MongoClientOptions mongoClientOptions() {
-		return MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-	}
-
-	@Bean
-	public FilterRegistrationBean filterBean() {
-		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
+	public FilterRegistrationBean<LoggingFilter> filterBean() {
+		final FilterRegistrationBean<LoggingFilter> filterRegBean = new FilterRegistrationBean<>();
 		filterRegBean.setFilter(new LoggingFilter());
 		filterRegBean.addUrlPatterns("/api/meta/*");
 		filterRegBean.setEnabled(Boolean.TRUE);

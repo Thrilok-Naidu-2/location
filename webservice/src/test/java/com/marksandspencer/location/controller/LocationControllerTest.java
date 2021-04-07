@@ -26,9 +26,8 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyList;
-import static org.mockito.Matchers.anyObject;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -79,7 +78,7 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldGetLocationListingForJson() {
-		when(locationService.getLocationListing(anyObject() )).thenReturn(LocationFactory.getLocationListPage());
+		when(locationService.getLocationListing(any() )).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
 				.when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_OK).assertThat()
@@ -96,7 +95,7 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldGetLocationListingSortedForJson() {
-		when(locationService.getLocationListing(anyObject() )).thenReturn(LocationFactory.getLocationListPage());
+		when(locationService.getLocationListing(any() )).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(mockMvcBuilder)
@@ -184,7 +183,7 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldFindByLocationNameMatchesRegexAndLocationIdMatchesRegexForJson() {
-		final PageRequest pageRequest = new PageRequest(0, 2);
+		final PageRequest pageRequest = PageRequest.of(0, 2);
 		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
@@ -209,7 +208,7 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldFindByLocationNameMatchesRegexForJson() {
-		final PageRequest pageRequest = new PageRequest(0, 2);
+		final PageRequest pageRequest = PageRequest.of(0, 2);
 		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
@@ -222,7 +221,7 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldFindByLocationIdMatchesRegexForJson() {
-		final PageRequest pageRequest = new PageRequest(0, 2);
+		final PageRequest pageRequest = PageRequest.of(0, 2);
 		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
@@ -235,7 +234,7 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldFindBySalesOrganisationMatchesRegexForJson() {
-		final PageRequest pageRequest = new PageRequest(0, 2);
+		final PageRequest pageRequest = PageRequest.of(0, 2);
 		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
@@ -248,7 +247,7 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldFindByLocationIdAndSalesOrganisationMatchesRegexForJson() {
-		final PageRequest pageRequest = new PageRequest(0, 2);
+		final PageRequest pageRequest = PageRequest.of(0, 2);
 		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
@@ -261,7 +260,7 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldFindByLocationNameAndSalesOrganisationMatchesRegexForJson() {
-		final PageRequest pageRequest = new PageRequest(0, 2);
+		final PageRequest pageRequest = PageRequest.of(0, 2);
 		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
@@ -274,7 +273,7 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldFindByLocationIdAndLocationNameAndSalesOrganisationMatchesRegexForJson() {
-		final PageRequest pageRequest = new PageRequest(0, 2);
+		final PageRequest pageRequest = PageRequest.of(0, 2);
 		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
@@ -287,7 +286,7 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldFindAllLocationsForJson() {
-		final PageRequest pageRequest = new PageRequest(0, 2);
+		final PageRequest pageRequest = PageRequest.of(0, 2);
 		when(locationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
@@ -360,7 +359,7 @@ public class LocationControllerTest {
 	@Test
 	public void shouldGetGenericInternalServerErrorFromCustomExceptionHandler() {
 		String errorMessage = "test error message that should be hidden from client but logged";
-		when(locationService.getLocationListing(anyObject() )).thenThrow(new MongoException(errorMessage));
+		when(locationService.getLocationListing(any() )).thenThrow(new MongoException(errorMessage));
 
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
@@ -372,7 +371,7 @@ public class LocationControllerTest {
 
 	@Test
 	public void shouldGetErrorFromResponseEntityExceptionHandler() {
-		when(locationService.getLocationListing(anyObject() )).thenThrow(new AsyncRequestTimeoutException());
+		when(locationService.getLocationListing(any() )).thenThrow(new AsyncRequestTimeoutException());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
 				.when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
@@ -384,7 +383,7 @@ public class LocationControllerTest {
 	@Test
 	public void shouldGetErrorWithDetailFromCustomExceptionHandler() {
 		String errorMessage = "test error message that should be returned to client in body";
-		when(locationService.getLocationListing(anyObject() )).thenThrow(new NoLocationFoundException(errorMessage));
+		when(locationService.getLocationListing(any() )).thenThrow(new NoLocationFoundException(errorMessage));
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
 				.when().get(LOCATION_PATH + listing ).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()

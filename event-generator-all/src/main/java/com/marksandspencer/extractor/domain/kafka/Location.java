@@ -11,7 +11,7 @@ import com.marksandspencer.extractor.domain.Address;
 import com.marksandspencer.extractor.domain.Email;
 import com.marksandspencer.extractor.domain.enums.LocationEnums;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
-import org.apache.commons.lang.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.time.Instant;
 import java.time.LocalDate;

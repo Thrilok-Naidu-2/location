@@ -9,12 +9,13 @@ jar {
     enabled = true
     archiveBaseName = 'location-dataextract'
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-    //archivesBaseName("location-dataextract")
-    //archiveVersion.set(project.hasProperty("projVersion") ? project["projVersion"].toString() : "1.0.0")
     manifest {
         attributes 'Implementation-Title': 'Location-DataExtract',
                 'Implementation-Version': archiveVersion
     }
+}
+acceptanceTest {
+    systemProperties = System.properties
 }
 
 dependencies {
@@ -25,34 +26,7 @@ dependencies {
     implementation "org.apache.commons:commons-collections4:4.4"
     implementation "org.apache.commons:commons-lang3:3.12.0"
 
-    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
-
     acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
     acceptanceTestImplementation "io.rest-assured:rest-assured:3.3.0"
 
-}
-
-bootRun {
-    // This line loads all command line arguments into gradle
-    systemProperties.putAll(System.properties)
-}
-
-springBoot {
-    mainClass.set("com.marksandspencer.dataextract.Application")
-}
-
-bootJar {
-    enabled = false
-}
-
-test {
-    useJUnitPlatform()
-}
-
-acceptanceTest {
-    useJUnitPlatform()
-}
-
-integrationTest {
-    useJUnitPlatform()
 }

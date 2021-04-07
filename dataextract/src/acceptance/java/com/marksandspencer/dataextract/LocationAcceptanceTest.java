@@ -102,7 +102,9 @@ public class LocationAcceptanceTest extends BaseExtractAcceptanceTests {
     }
 
     @Override
-    protected void deleteAll() { locationRepository.deleteAll();}
+    protected void deleteAll() {
+        locationRepository.deleteAll();
+    }
 
     @Override
     protected void assertContentValues(ValidatableResponse blobContent) {

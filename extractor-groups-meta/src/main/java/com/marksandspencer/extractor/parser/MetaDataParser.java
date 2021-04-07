@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.persistence.LocationGroupsMetaData;
 import com.marksandspencer.extractor.repository.LocationGroupsMetaDataRepository;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.apache.commons.collections.ListUtils;
+import org.apache.commons.collections4.ListUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;

@@ -12,7 +12,7 @@ import com.marksandspencer.extractor.domain.StockMaintainIndicator;
 import com.marksandspencer.extractor.domain.Telephone;
 import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
-import org.apache.commons.lang.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.time.Instant;
 import java.time.LocalDate;

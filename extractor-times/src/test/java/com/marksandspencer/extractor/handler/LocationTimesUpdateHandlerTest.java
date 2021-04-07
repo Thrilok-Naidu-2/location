@@ -4,12 +4,12 @@ import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
 import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleException;
 import com.marksandspencer.extractor.repository.LocationTimesRepository;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.Instant;
 import java.util.Optional;
@@ -19,16 +19,16 @@ import static com.marksandspencer.extractor.domain.persistence.LocationTimesFact
 import static java.time.Instant.parse;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertSame;
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class LocationTimesUpdateHandlerTest {
 
 	private static final String LOCATION_ID_1 = "1000000004396";

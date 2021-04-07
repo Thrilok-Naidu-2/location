@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.repository;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
 import com.marksandspencer.extractor.domain.persistence.Location;
-import com.marksandspencer.extractor.domain.projection.LocationIdWithSapSiteCode;
 import org.springframework.stereotype.Repository;
 import java.time.Instant;
 import java.util.List;
@@ -15,5 +14,5 @@ import java.util.List;
 @Repository
 public interface LocationRepository extends MongoRepository<Location, String> {
 
-    List<LocationIdWithSapSiteCode> findLocationByLastUpdatedSourceBetween(Instant startTime, Instant endTime);
+    List<Location> findLocationByLastUpdatedSourceBetween(Instant startTime, Instant endTime);
 }

@@ -9,17 +9,15 @@ import com.marksandspencer.location.helper.DataReconciliationHelper;
 import com.marksandspencer.location.repository.LocationIntegrityDataRepository;
 import com.marksandspencer.location.service.impl.LocationMetaServiceImpl;
 
-import org.junit.Rule;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.rules.ExpectedException;
 
 import java.io.IOException;
 import java.text.ParseException;
 import java.time.Instant;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -27,9 +25,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class LocationMetaServiceTest {
-
-	@Rule
-	public ExpectedException thrown = ExpectedException.none();
 
 	private LocationMetaService locationMetaService;
 
@@ -100,10 +95,8 @@ public class LocationMetaServiceTest {
 
     @Test
     public void shouldThrowValidationExceptionForInvalidDateTime() {
-        thrown.expect(ValidationException.class);
-        thrown.expectMessage(invalidDateTime + " Invalid date-time format, accepts in dd.mm.yyyy HH:mm:ss format");
+        assertThrows(ValidationException.class, () -> this.locationMetaService.getLocationIntegrityDataForDateRange(invalidDateTime, endTime));
 
-        DataIntegrityResult result = locationMetaService.getLocationIntegrityDataForDateRange(invalidDateTime, endTime);
 
     }
 

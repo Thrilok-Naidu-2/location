@@ -15,7 +15,6 @@ import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.springframework.data.annotation.Id;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -51,7 +50,6 @@ import java.util.List;
 public class Location {
 
     @JsonProperty
-    @Id
     private String locationId;
 
     @JsonProperty

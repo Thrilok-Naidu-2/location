@@ -1,12 +1,12 @@
 plugins {
-    id "java"
     id "org.springframework.boot" version "2.4.1"
-    id "io.spring.dependency-management" version "1.0.10.RELEASE"
     id "com.marksandspencer.acceptance-test" version "2.0.0"
     id "com.marksandspencer.integration-test" version "2.0.0"
     id "com.marksandspencer.backward-compatibility-test" version "2.0.0"
+    id "java"
+    id "io.spring.dependency-management" version "1.0.10.RELEASE"
+    id 'com.google.cloud.tools.jib' version '2.7.1'
     id "com.github.node-gradle.node" version "2.2.4"
-    id 'com.google.cloud.tools.jib' version "2.7.1"
     id "com.github.ManifestClasspath" version "0.1.0-RELEASE"
 }
 
@@ -33,7 +33,7 @@ subprojects {
                 username nexusUsername
                 password nexusPassword
             }
-            url "${nexusUrl}/repository/maven-public/"
+            url  "${nexusUrl}/repository/maven-releases/"
         }
     }
     bootJar {
@@ -41,18 +41,21 @@ subprojects {
     }
 
 }
+def springBootVersion = '2.4.1'
 
 // These are all java code applications
-configure(subprojects.findAll()){
+configure(subprojects.findAll {it.name in ["dataextract", "event-generator-all", "extractor","extractor-data-integrity", "extractor-groups", "extractor-groups-data-integrity", "extractor-groups-meta", "extractor-times", "stackTest", "webservice", "webservice-meta"]}){
+    // all java
     apply plugin: "application"
     apply plugin: "java"
     apply plugin: 'checkstyle'
-    apply plugin: "io.spring.dependency-management"
     apply plugin: "org.springframework.boot"
-    apply plugin: "com.marksandspencer.backward-compatibility-test"
+    apply plugin: "io.spring.dependency-management"
 
+    // all java apps
     sourceCompatibility = JavaVersion.VERSION_11
 
+    // all java apps
     checkstyle {
         configFile = rootProject.file('config/checkstyle/checkstyle.xml')
         // Change this boolean to see or not see violations in the console
@@ -99,11 +102,13 @@ configure(subprojects.findAll()){
 }
 
 // These are all exposed java modules now
-configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups","extractor-data-integrity","stackTest","extractor-groups-meta","extractor-groups-data-integrity","event-generator-all"]}){
-    apply plugin: "com.google.cloud.tools.jib"
-    apply plugin: "com.marksandspencer.acceptance-test"
+configure(subprojects.findAll {it.name in ["dataextract", "event-generator-all", "extractor","extractor-data-integrity", "extractor-groups", "extractor-groups-data-integrity", "extractor-groups-meta", "extractor-times", "webservice", "webservice-meta"]}){
+    // not stack
+    // these are across all the java apps since concourse will call the tests even if there are none in the project
     apply plugin: "com.marksandspencer.integration-test"
     apply plugin: "com.marksandspencer.backward-compatibility-test"
+    apply plugin: "com.marksandspencer.acceptance-test"
+    apply plugin: "com.google.cloud.tools.jib"
 
     repositories {
         maven {
@@ -117,13 +122,14 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
     // not stack
     dependencies {
 
-        implementation "io.micrometer:micrometer-registry-prometheus"
-
-        runtimeOnly "ch.qos.logback:logback-access:1.2.3"
+        runtimeOnly "io.micrometer:micrometer-registry-prometheus"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
+        runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 
+        acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.1"
     }
 
+    // not stack
     group = "services"
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     def registry = project.hasProperty("registry") ? project["registry"] : lookupESRegistryHost()
@@ -147,18 +153,20 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
         }
     }
 
+    // not stack
     test {
         systemProperties = System.properties
+        useJUnitPlatform()
     }
 
-    // not all java apps
     acceptanceTest {
         systemProperties = System.properties
+        useJUnitPlatform()
     }
 
-    // not all java apps
     integrationTest {
         systemProperties = System.properties
+        useJUnitPlatform()
     }
 
     backwardCompatibilityTest {
@@ -167,19 +175,16 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-
     }
 }
 
-configure(subprojects.findAll {it.name in ["extractor","webservice","webservice-meta","dataextract","extractor-times", "extractor-groups","extractor-data-integrity","stackTest","extractor-groups-meta","extractor-groups-data-integrity"]}){
-
+configure(subprojects.findAll { it.name in ["dataextract", "extractor","extractor-data-integrity", "extractor-groups", "extractor-groups-data-integrity", "extractor-groups-meta", "extractor-times", "webservice", "webservice-meta"]}) {
     dependencies {
         implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
-        acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.1"
     }
-
 }
 
-configure(subprojects.findAll { it.name in ["webservice", "dataextract", "webservice-meta"] }) {
+configure(subprojects.findAll {it.name in ["dataextract", "webservice","webservice-meta"]}) {
     apply plugin: "com.github.node-gradle.node"
 
-    npm_install{
+    npm_install {
         copy {
             from "${project.projectDir}/../api-console/deref.js"
             into "${project.projectDir}"
@@ -229,5 +234,4 @@ configure(subprojects.findAll { it.name in ["webservice", "dataextract", "webser
     acceptanceTest.dependsOn derefSchema
     acceptanceTest.finalizedBy(cleanDerefFiles)
     jar.dependsOn derefSchema
-
 }
