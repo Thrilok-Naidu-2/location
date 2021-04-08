@@ -16,7 +16,7 @@ public class OutputEvent {
     private Location data;
 
     @JsonProperty
-    private String dataContentType;
+    private String datacontenttype;
 
     @JsonProperty
     private String id;
@@ -25,7 +25,7 @@ public class OutputEvent {
     private String source;
 
     @JsonProperty
-    private String specVersion;
+    private String specversion;
 
     @JsonProperty
     private String subject;
@@ -49,12 +49,12 @@ public class OutputEvent {
         this.data = data;
     }
 
-    public String getDataContentType() {
-        return dataContentType;
+    public String getDatacontenttype() {
+        return datacontenttype;
     }
 
-    public void setDataContentType(String dataContentType) {
-        this.dataContentType = dataContentType;
+    public void setDatacontenttype(String datacontenttype) {
+        this.datacontenttype = datacontenttype;
     }
 
     public String getId() {
@@ -73,12 +73,12 @@ public class OutputEvent {
         this.source = source;
     }
 
-    public String getSpecVersion() {
-        return specVersion;
+    public String getSpecversion() {
+        return specversion;
     }
 
-    public void setSpecVersion(String specVersion) {
-        this.specVersion = specVersion;
+    public void setSpecversion(String specversion) {
+        this.specversion = specversion;
     }
 
     public String getSubject() {
@@ -123,10 +123,10 @@ public class OutputEvent {
 
         return new EqualsBuilder()
                 .append(data, that.data)
-                .append(dataContentType, that.dataContentType)
+                .append(datacontenttype, that.datacontenttype)
                 .append(id, that.id)
                 .append(source, that.source)
-                .append(specVersion, that.specVersion)
+                .append(specversion, that.specversion)
                 .append(subject, that.subject)
                 .append(time, that.time)
                 .append(idoc, that.idoc)
@@ -138,10 +138,10 @@ public class OutputEvent {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(data)
-                .append(dataContentType)
+                .append(datacontenttype)
                 .append(id)
                 .append(source)
-                .append(specVersion)
+                .append(specversion)
                 .append(subject)
                 .append(time)
                 .append(idoc)
@@ -153,10 +153,10 @@ public class OutputEvent {
     public String toString() {
         return "OutputEvent{"
                 + "data=" + data
-                + ", dataContentType='" + dataContentType + '\''
+                + ", datacontenttype='" + datacontenttype + '\''
                 + ", id='" + id + '\''
                 + ", source='" + source + '\''
-                + ", specVersion='" + specVersion + '\''
+                + ", specversion='" + specversion + '\''
                 + ", subject='" + subject + '\''
                 + ", time=" + time
                 + ", idoc='" + idoc + '\''
