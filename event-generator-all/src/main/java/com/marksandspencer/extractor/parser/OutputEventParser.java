@@ -36,10 +36,10 @@ public class OutputEventParser {
         OutputEvent outputEvent = new OutputEvent();
 
         outputEvent.setData(createLocation(inputEvent.getFullDocument()));
-        outputEvent.setDataContentType(MediaType.APPLICATION_JSON_VALUE);
+        outputEvent.setDatacontenttype(MediaType.APPLICATION_JSON_VALUE);
         outputEvent.setId(inputEvent.getId().getData());
         outputEvent.setSource(SOURCE);
-        outputEvent.setSpecVersion(SPEC_VERSION);
+        outputEvent.setSpecversion(SPEC_VERSION);
         outputEvent.setSubject(SOURCE + inputEvent.getFullDocument().getLocationId());
         if (null != inputEvent.getClusterTime()) {
             InputEvent.ClusterTime clusterTime = inputEvent.getClusterTime();
