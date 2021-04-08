@@ -15,18 +15,18 @@
 			"minLength": 4,
 			"maxLength": 4
 		},
-		"description": {
+		"locationDescription": {
 			"description": "Optional description. Mapping I005/Site/Contacts/SupplierAliasName",
 			"type": "string",
 			"maxLength": 500
 		},
-		"name": {
+		"locationName": {
 			"description": "Recognised name of Location. Mapping I005/Site/Contacts/SupplierName",
 			"type": "string",
 			"maxLength": 35
 		},
 		"legacyShortDesc": {
-			"description": "Three char legacy store location code - ONLY to be used by legacy. Mapping I005/Site/Customer/LastName where I005/Site/Customer/DeptNo = ZSIT and I005/Site/Customer/Role = Z2. 2 digits for depots, 3 for stores",
+			"description": "Three char legacy depot location code - ONLY to be used by legacy. Mapping I005/Site/Customer/LastName where I005/Site/Customer/DeptNo = ZSIT and I005/Site/Customer/Role = Z2 and I005/Site/sitecategory = A.",
 			"type": "string",
 			"minLength": 3,
 			"maxLength": 3
@@ -82,7 +82,8 @@
 			"required": [
 				"emailAddress",
 				"emailType"
-			]
+			],
+			"additionalProperties": false
 		},
 		"address": {
 			"type": "object",
@@ -102,11 +103,6 @@
 					"type": "string",
 					"maxLength": 12
 				},
-				"Region": {
-					"description": "Mapping I005/Site/Contacts/Region",
-					"type": "string",
-					"maxLength": 3
-				},
 				"country": {
 					"description": "Definition of country where characteristics apply ISO 2 digit. Mapping I005/Site/Contacts/PostalAddress/CtryCode",
 					"type": "string",
@@ -121,7 +117,7 @@
 				"country"
 			]
 		},
-		"profile": {
+		"locationProfile": {
 			"description": "Defines whether the location is Franchise or MnS. Mapping of I005/Site/SiteProfile and mapping to enum types",
 			"type": "string",
 			"enum": [
@@ -135,7 +131,7 @@
 				"NotDefined"
 			]
 		},
-		"category": {
+		"locationCategory": {
 			"description": "DistributionCentre or Store. Mapping of I005/Site/SiteCategory and mapping to enum types. A=Store, B=DistributionCentre",
 			"type": "string",
 			"enum": [
@@ -144,59 +140,62 @@
 				"NotDefined"
 			]
 		},
-		"currency": {
-			"description": "ISO currency definition 3 digits. Mapping I005/Site/POS/POSCurrency. Allowing 2 digits for 'ND' where the entry has not been defined.",
+		"currencyCode": {
+			"description": "ISO currency definition 3 digits. Mapping I005/Site/POS/POSCurrency",
 			"type": "string",
 			"minLength": 2,
 			"maxLength": 3
 		},
+		"language": {
+			"description": "Language ISO used for Communication or Description. Mapping I0005 Site.Contacts.LangKey and using mapping table M030",
+			"type": "string",
+			"minLength": 2,
+			"maxLength": 2,
+			"default": "'EN"
+		},
 		"longitude": {
-			"description": "Longitude location reference of a site or position. Longitude field is DDD.MM.SS.X, Where DDD is Degrees and can have values 00 to 180. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59.Where X is direction and can have values. E, W to represent east, and west. Mapping I005/Site/SiteLongitude",
+			"description": "Longitude location reference of a site or position. Longitude field is DDD.MM.SS.X, Where DDD is Degrees and can have values 00 to 180. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59.Where X is direction and can have values E, W to represent east, and west. Mapping I005/Site/SiteLongitude",
 			"type": "string",
 			"minLength": 11,
 			"maxLength": 18,
 			"pattern": "^([0-9]{3}.[0-9]{2}.[0-9]{2})[0-9]?.[EW]$"
 		},
 		"latitude": {
-			"description": "latitude location of the defined building. Latitude field is DD.MM.SS.X Where DD is Degrees and can have values 00 to 90. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59. Where X is direction and can have values N or S. to represent north and south. Mapping I005/Site/SiteLatitude",
+			"description": "latitude location of the defined building. Latitude field is DD.MM.SS.X Where DD is Degrees and can have values 00 to 90. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59. Where X is direction and can have values N or S to represent north and south. Mapping I005/Site/SiteLatitude",
 			"type": "string",
 			"minLength": 10,
 			"maxLength": 18,
 			"pattern": "^([0-9]{2}.[0-9]{2}.[0-9]{2})[0-9]?.[NS]$"
 		},
-		"managerId": {
-			"description": "ID of Location manager to reference against employee data. Future not provided today",
+		"locationOpeningDate": {
+			"description": "When the location is operational. Mapping of I005/Site/OpeningDate",
+			"type": "string"
+		},
+		"locationClosingDate": {
+			"description": "Closing Date. Mapping of I005/Site/ClosingDate",
+			"type": "string"
+		},
+		"salesOrganisation": {
+			"description": "Defines the company code that the site is assigned to for accounting. Map from I0005/Site/SalesOrg",
 			"type": "string",
-			"maxLength": 40
+			"maxLength": 4
+		},
+		"distributionChannel": {
+			"description": "Defines the channel within the company. We use 01 for mainchain, 02 for wholesale, 03 for ecom/direct, 04 internal distr, 05 outlet.  Map from I0005/Site/DistrChannel",
+			"type": "string",
+			"maxLength": 2
+		},
+		"priceList": {
+			"description": "Defines the price list the location is associated with. Map from first I0005/Site/ArticleGroup/ItemPriceListType in xml",
+			"type": "string",
+			"maxLength": 3
 		},
 		"operatorID": {
-			"description": "This is the operator of the site. Not well maintained in SAP ECC, and therefore optional. In the Customer segment Customer/Partner/PartnerFuncCode = 'ZO', take the value Customer/Partner/PartnerNo ",
+			"description": "This is the operator of the site. Not well maintained in SAP ECC, and therefore optional. In the Customer segment Customer/Partner/PartnerFuncCode = 'ZO', take the value Customer/Partner/PartnerNo which is a single Character. Use the single Char and M029, to find the operatorID e.g. G = N0100007 ",
 			"type": "string",
 			"maxLength": 13
 		},
-		"openingDate": {
-			"description": "When the location is operational. Mapping of I005/Site/OpeningDate",
-			"type": "string",
-			"format": "date-time"
-		},
-		"openForDeliveriesDate": {
-			"description": "When the location can start to receive stock. . Future not provided today",
-			"type": "string",
-			"format": "date-time"
-		},
-		"closingDate": {
-			"description": "Closing Date. Mapping of I005/Site/ClosingDate",
-			"type": "string",
-			"format": "date-time"
-		},
-		"timeZoneOffset": {
-			"description": "A zone offset is the difference in hours and minutes between a particular time zone and UTC (ISO 8601, format +08:00). Could be inferred from the location hierarchy - and this would override any hierarchy zone offset. Future not provided today",
-			"type": "string",
-			"minLength": 6,
-			"maxLength": 6,
-			"pattern": "^[+-][0-1][0-9]:[03]0"
-		},
-		"status": {
+		"locationStatus": {
 			"description": "The status of the site (BlockingReason in SAP)",
 			"type": "object",
 			"properties": {
@@ -214,13 +213,11 @@
 				},
 				"blockFromDate": {
 					"description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockFromDate",
-					"type": "string",
-					"format": "date-time"
+					"type": "string"
 				},
 				"blockToDate": {
 					"description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockToDate",
-					"type": "string",
-					"format": "date-time"
+					"type": "string"
 				}
 			},
 			"required": [
@@ -228,20 +225,53 @@
 			],
 			"additionalProperties": false
 		},
-		"salesOrganisation": {
-			"description": "Defines the company code that the site is assigned to for accounting. Map from I0005/Site/SalesOrg",
-			"type": "string",
-			"maxLength": 4
-		},
-		"distributionChannel": {
-			"description": "Defines the channel within the company. We use 01 for mainchain, 02 for wholesale, 03 for ecom/direct, 04 internal distr, 05 outlet.  Map from I0005/Site/DistrChannel",
-			"type": "string",
-			"maxLength": 2
-		},
-		"priceList": {
-			"description": "Defines the price list the location is associated with. Map from first I0005/Site/ArticleGroup/ItemPriceListType in xml and look up  to M031 to translate ref site to price list",
-			"type": "string",
-			"maxLength": 3
+		"facilities": {
+			"description": "Defines facilities on the location such has car park, toilets, bakery etc",
+			"type": "object",
+			"properties": {
+				"bakery": {
+					"description": "If true then the location has a bakery. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF01",
+					"type": "boolean"
+				},
+				"deli": {
+					"description": "If true then the location has a Deli. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF02",
+					"type": "boolean"
+				},
+				"patisserie": {
+					"description": "If true then the location has a Patisserie. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF03",
+					"type": "boolean"
+				},
+				"coffeeShop": {
+					"description": "If true then the location has a Coffee Shop. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF04",
+					"type": "boolean"
+				},
+				"newSellingChannel": {
+					"description": "If true then the location has a Coffee Shop. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF05",
+					"type": "boolean"
+				},
+				"customerOrdering": {
+					"description": "If true then the location has a Customer Ordering. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF06",
+					"type": "boolean"
+				},
+				"hotFoodSeating": {
+					"description": "If true then the location has a Hot Food Seating. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF07",
+					"type": "boolean"
+				},
+				"tillPointScales": {
+					"description": "If true then the location has a Till Point Scales. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF08",
+					"type": "boolean"
+				},
+				"foods": {
+					"description": "Defines if the site processes or sells foods. Mapped from I005/site/customer if one of the customer segments has DeptNo=ZSIT and Role=Z2 set to Y. True = processes/sells foods",
+					"type": "boolean",
+					"default": false
+				},
+				"cH": {
+					"description": "Defines if the site processes or sells clothing  and Home goods, If i0005/site//LocationTypeId = 0001, 0003, 0005, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016, 0017, 0020 then true. True = processes/sells Clothing & Home",
+					"type": "boolean",
+					"default": false
+				}
+			}
 		},
 		"cHType": {
 			"description": "defines the type of location for CH. Heavily A&R bias at the moment. i0005/site/SiteTypePriority/LocationTypeId.0001=3rdPartyDC\r\n0002=FsvSupplier\r\n0003=ConStore\r\n0004=DirectSupplier\r\n0005=ECommStore\r\n0006=EComDC\r\n0007=HoldingCentre\r\n0008=InternationalCMStore\r\n0009=InternationalDC\r\n0010=InternationalWholesaleStore\r\n0011=NationalDC\r\n0012=OutletDC\r\n0013=OutletStore\r\n0014=RegionalDC\r\n0015=MainchainStore\r\n0016=InternationalWholesaleAccount\r\n0017=InternationalCrossDock\r\n0018=Port\r\n0019=FoodsSite\r\n0020=InternationalHub ",
@@ -358,83 +388,6 @@
 				"NotDefined"
 			]
 		},
-		"facilities": {
-			"description": "Defines facilities on the location such has car park, toilets, bakery etc",
-			"type": "object",
-			"properties": {
-				"bakery": {
-					"description": "If true then the location has a bakery. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF01",
-					"type": "boolean"
-				},
-				"deli": {
-					"description": "If true then the location has a Deli. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF02",
-					"type": "boolean"
-				},
-				"patisserie": {
-					"description": "If true then the location has a Patisserie. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF03",
-					"type": "boolean"
-				},
-				"coffeeShop": {
-					"description": "If true then the location has a Coffee Shop. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF04",
-					"type": "boolean"
-				},
-				"newSellingChannel": {
-					"description": "If true then the location has a Coffee Shop. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF05",
-					"type": "boolean"
-				},
-				"customerOrdering": {
-					"description": "If true then the location has a Customer Ordering. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF06",
-					"type": "boolean"
-				},
-				"hotFoodSeating": {
-					"description": "If true then the location has a Hot Food Seating. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF07",
-					"type": "boolean"
-				},
-				"tillPointScales": {
-					"description": "If true then the location has a Till Point Scales. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF08",
-					"type": "boolean"
-				},
-				"foods": {
-					"description": "Defines if the site processes or sells foods. Mapped from I005/site/customer if one of the customer segments has DeptNo=ZSIT and Role=Z2 set to Y. True = processes/sells foods",
-					"type": "boolean",
-					"default": false
-				},
-				"cH": {
-					"description": "Defines if the site processes or sells clothing  and Home goods, If i0005/site/SiteTypePriority/LocationTypeId = 0001, 0003, 0005, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016, 0017, 0020 then true. True = processes/sells Clothing & Home",
-					"type": "boolean",
-					"default": false
-				},
-				"ecomDeliveries": {
-					"description": "Defines whether the site can received C&H, Food, both or neither ecom deliveries. Mapped from I0005/Site/CustOrderCollectionType where 1=Foods, 2=ClothingHome, 3=Both, 4=Neither",
-					"type": "string",
-					"enum": [
-						"Foods",
-						"ClothingHome",
-						"Both",
-						"Neither"
-					],
-					"default": "Neither"
-				},
-				"ecomChristmasDelivery": {
-					"description": "Defines if a site can accept ecom Christmas Deliveries. If value is Y then true. Mapped from I0005/Site/CFTOInd",
-					"type": "boolean",
-					"default": false
-				}
-			},
-			"required": [
-				"foods",
-				"cH",
-				"ecomDeliveries",
-				"ecomChristmasDelivery"
-			]
-		},
-		"language": {
-			"description": "Language ISO used for Communication or Description. Mapping I0005 Site.Contacts.LangKey and using mapping table M030",
-			"type": "string",
-			"minLength": 2,
-			"maxLength": 2,
-			"default": "EN"
-		},
 		"stockMaintainInd": {
 			"description": "TACTICAL for foods - strategic should just be whether a store is stock maintained or not, and product hierarchy values should be in the product hierarchy",
 			"type": "array",
@@ -460,12 +413,13 @@
 	},
 	"required": [
 		"locationId",
-		"name",
+		"locationName",
 		"address",
-		"profile",
-		"category",
-		"currency",
-		"status",
+		"locationProfile",
+		"locationCategory",
+		"currencyCode",
+		"language",
+		"locationStatus",
 		"salesOrganisation",
 		"distributionChannel"
 	]
