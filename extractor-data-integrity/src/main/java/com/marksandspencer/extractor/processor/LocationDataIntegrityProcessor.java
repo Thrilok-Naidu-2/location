@@ -2,9 +2,9 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.domain.projection.LocationIdWithSapSiteCode;
+import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.repository.LocationRepository;
-import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.collections4.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,7 +37,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
 
-		final List<LocationIdWithSapSiteCode> fullLocationList = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
+		final List<Location> fullLocationList = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
 		logger.info("Count of location updated for date range {}", fullLocationList.size());
 
 		reconcileLocationId(mdInterface, startTime, endTime, dataIntegrityResult);
@@ -56,7 +56,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		final List<String> locationIdFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getLocationCode() != null ).map(item -> item.getLocationCode()).distinct().collect(Collectors.toList());
 		logger.info("locationIdFromSap.. " + locationIdFromSap.size());
-		final List<LocationIdWithSapSiteCode> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
+		final List<Location> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
 		logger.info("locationIdWithSapSiteCode.. " + locationIdWithSapSiteCode.size());
 
 		List<String> additionalLocationsInSap = new ArrayList<>();
@@ -65,7 +65,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 		for (String locationId : locationIdFromSap) {
 			logger.info("locationIdFromSap one by one .. " + locationId);
 		}
-		for (LocationIdWithSapSiteCode locationSapId : locationIdWithSapSiteCode) {
+		for (Location locationSapId : locationIdWithSapSiteCode) {
 			logger.info("locationIdWithSapSiteCode one by one .. " + locationSapId.getLocationId());
 		}
 
@@ -78,7 +78,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 		for (String locationId : locationIdFromSap) {
 			logger.info("locationIdFromSap one by one .. " + locationId);
 		}
-		for (LocationIdWithSapSiteCode locationSapId : locationIdWithSapSiteCode) {
+		for (Location locationSapId : locationIdWithSapSiteCode) {
 			logger.info("locationIdWithSapSiteCode one by one .. " + locationSapId.getLocationId());
 		}
 		if (!locationIdWithSapSiteCode.isEmpty()) {
@@ -107,7 +107,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 		final List<String> sapSiteCodeFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getSite() != null).map(item -> item.getSite()).distinct().collect(Collectors.toList());
 		logger.info("sapSiteCodeFromSap " + sapSiteCodeFromSap.size());
 
-		final List<LocationIdWithSapSiteCode> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
+		final List<Location> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
 		logger.info("locationIdWithSapSiteCode " + locationIdWithSapSiteCode.size());
 
 
@@ -121,7 +121,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 		for (String sapSiteCode : sapSiteCodeFromSap) {
 			logger.info("sapSiteCode one by one .. " + sapSiteCode);
 		}
-		for (LocationIdWithSapSiteCode locationSapId : locationIdWithSapSiteCode) {
+		for (Location locationSapId : locationIdWithSapSiteCode) {
 			logger.info("locationIdWithSapSiteCode by one .. " + locationSapId.getLocationId());
 		}
 

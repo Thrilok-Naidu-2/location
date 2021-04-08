@@ -28,6 +28,12 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.replicaset:}")
     private String replicaSet;
 
+    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+    private int maxConnectionIdleTimeInMs;
+
+    @Value("${security.azureConn:false}")
+    private boolean azureConn;
+
     private String uri;
 
     @PostConstruct
@@ -85,5 +91,13 @@ public class DatabaseConfig {
 
     public void setReplicaSet(final String replicaSet) {
         this.replicaSet = replicaSet;
+    }
+
+    public int getMaxConnectionIdleTimeInMs() {
+        return maxConnectionIdleTimeInMs;
+    }
+
+    public boolean isAzureConn() {
+        return azureConn;
     }
 }

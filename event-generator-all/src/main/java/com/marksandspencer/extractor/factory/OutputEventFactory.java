@@ -33,11 +33,11 @@ public class OutputEventFactory {
         Location location = getLocation_001();
         OutputEvent outputEvent = new OutputEvent();
         outputEvent.setData(location);
-        outputEvent.setDataContentType(CONTENT_TYPE);
+        outputEvent.setDatacontenttype(CONTENT_TYPE);
         outputEvent.setId(ID);
         outputEvent.setIdoc(IDOC);
         outputEvent.setSource(SOURCE_PATH);
-        outputEvent.setSpecVersion("1.0");
+        outputEvent.setSpecversion("1.0");
         outputEvent.setSubject(GET_LOCATION_PATH + location.getLocationId());
         final Instant instant = Instant.parse("2021-01-20T10:57:02Z");
         outputEvent.setTime(instant);

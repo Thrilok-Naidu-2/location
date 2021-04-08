@@ -1,13 +1,13 @@
 package com.marksandspencer.location;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import com.marksandspencer.location.service.LocationTimesUIService;
-import com.marksandspencer.utils.raml.RamlValidator;
+import com.marksandspencer.test.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -34,11 +34,11 @@ import java.util.List;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.core.IsEqual.equalTo;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Matchers.anyList;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Matchers.anyObject;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -190,7 +190,7 @@ public class AcceptanceTest {
 	@Test
 	public void shouldSearchLocationsByLocationIdAndNameAndSalesOrganisation() {
 		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&locationName=" + mockLocationName + "&salesOrganisation=" + mockSalesOrganisation;
-		when(mockLocationService.searchLocations(anyString(), anyString(), anyString(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+		when(mockLocationService.searchLocations(anyString(), anyString(), anyString(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
@@ -201,13 +201,13 @@ public class AcceptanceTest {
 				.statusCode(HttpStatus.SC_OK)
 				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
-		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), anyString(), anyObject());
+		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), anyString(), any());
 	}
 
     @Test
     public void shouldSearchLocationsByLocationId() {
         final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5;
-        when(mockLocationService.searchLocations(anyString(), any(), any(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+        when(mockLocationService.searchLocations(anyString(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
         given()
                 .header(APPLICATION_NAME_HEADER, TEST_HEADER)
@@ -218,13 +218,13 @@ public class AcceptanceTest {
                 .statusCode(HttpStatus.SC_OK)
                 .body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
-        verify(mockLocationService, times(1)).searchLocations(anyString(), any(), any(), anyObject());
+        verify(mockLocationService, times(1)).searchLocations(anyString(), any(), any(), any());
     }
 
 	@Test
 	public void shouldSearchLocationsByLocationName() {
 		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationName=" + mockLocationName;
-		when(mockLocationService.searchLocations(any(), anyString(), any(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+		when(mockLocationService.searchLocations(any(), anyString(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
@@ -235,13 +235,13 @@ public class AcceptanceTest {
 				.statusCode(HttpStatus.SC_OK)
 				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
-		verify(mockLocationService, times(1)).searchLocations(any(), anyString(), any(), anyObject());
+		verify(mockLocationService, times(1)).searchLocations(any(), anyString(), any(), any());
 	}
 
 	@Test
 	public void shouldSearchLocationsBySalesOrganisation() {
 		final String path = baseUrl + port + locationServiceUri + searchUrl + "?salesOrganisation=" + mockSalesOrganisation;
-		when(mockLocationService.searchLocations(any(), any(), anyString(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+		when(mockLocationService.searchLocations(any(), any(), anyString(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
@@ -252,13 +252,13 @@ public class AcceptanceTest {
 				.statusCode(HttpStatus.SC_OK)
 				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
-		verify(mockLocationService, times(1)).searchLocations(any(), any(), anyString(), anyObject());
+		verify(mockLocationService, times(1)).searchLocations(any(), any(), anyString(), any());
 	}
 
 	@Test
 	public void shouldSearchLocationsByLocationIdAndName() {
 		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&locationName=" + mockLocationName;
-		when(mockLocationService.searchLocations(anyString(), anyString(), any(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+		when(mockLocationService.searchLocations(anyString(), anyString(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
@@ -269,13 +269,13 @@ public class AcceptanceTest {
 				.statusCode(HttpStatus.SC_OK)
 				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
-		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), any(), anyObject());
+		verify(mockLocationService, times(1)).searchLocations(anyString(), anyString(), any(), any());
 	}
 
 	@Test
 	public void shouldSearchLocationsByLocationIdAndSalesOrganisation() {
 		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&salesOrganisation=" + mockSalesOrganisation;
-		when(mockLocationService.searchLocations(anyString(), any(), anyString(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+		when(mockLocationService.searchLocations(anyString(), any(), anyString(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
@@ -286,13 +286,13 @@ public class AcceptanceTest {
 				.statusCode(HttpStatus.SC_OK)
 				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
-		verify(mockLocationService, times(1)).searchLocations(anyString(), any(), anyString(), anyObject());
+		verify(mockLocationService, times(1)).searchLocations(anyString(), any(), anyString(), any());
 	}
 
 	@Test
 	public void shouldSearchLocationsByLocationNameAndSalesOrganisation() {
 		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationName=" + mockLocationName + "&salesOrganisation=" + mockSalesOrganisation;
-		when(mockLocationService.searchLocations(any(), anyString(), anyString(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+		when(mockLocationService.searchLocations(any(), anyString(), anyString(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
@@ -303,13 +303,13 @@ public class AcceptanceTest {
 				.statusCode(HttpStatus.SC_OK)
 				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
-		verify(mockLocationService, times(1)).searchLocations(any(), anyString(), anyString(), anyObject());
+		verify(mockLocationService, times(1)).searchLocations(any(), anyString(), anyString(), any());
 	}
 
 	@Test
 	public void shouldSearchLocations() {
 		final String path = baseUrl + port + locationServiceUri + searchUrl;
-		when(mockLocationService.searchLocations(any(), any(), any(), anyObject())).thenReturn(LocationFactory.getLocationListPage());
+		when(mockLocationService.searchLocations(any(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
@@ -320,7 +320,7 @@ public class AcceptanceTest {
 				.statusCode(HttpStatus.SC_OK)
 				.body(LOCATION_ID, equalTo(Arrays.asList(mockLocationId5, mockLocationId6)));
 
-		verify(mockLocationService, times(1)).searchLocations(any(), any(), any(), anyObject());
+		verify(mockLocationService, times(1)).searchLocations(any(), any(), any(), any());
 	}
 
 	@Test

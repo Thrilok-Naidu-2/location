@@ -7,7 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.codehaus.groovy.runtime.InvokerHelper.asList;
+import static java.util.Arrays.asList;
 
 public class I0005MessageFactory {
 

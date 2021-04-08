@@ -5,16 +5,15 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import springfox.documentation.builders.ParameterBuilder;
 import springfox.documentation.builders.PathSelectors;
 import springfox.documentation.builders.RequestHandlerSelectors;
-import springfox.documentation.schema.ModelRef;
-import springfox.documentation.service.Parameter;
+import springfox.documentation.builders.RequestParameterBuilder;
+import springfox.documentation.service.RequestParameter;
 import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 
 @Configuration
@@ -32,29 +31,16 @@ public class SwaggerConfig {
 	 */
 	@Bean
 	public Docket api() {
-		return new Docket(DocumentationType.SWAGGER_2)
-				.globalOperationParameters(getOperationParameters())
+		RequestParameterBuilder requestParameterBuilder = new RequestParameterBuilder();
+		requestParameterBuilder.name(appUuidKey)
+				.description("x-transaction-id keeps track of the request/response transactions.")
+				.in("header").required(false);
+		List<RequestParameter> requestParameters = new ArrayList<>(1);
+		requestParameters.add(requestParameterBuilder.build());
+		return new Docket(DocumentationType.OAS_30).globalRequestParameters(requestParameters)
 				.select()
 				.apis(RequestHandlerSelectors.withClassAnnotation(RestController.class))
 				.paths(PathSelectors.any())
 				.build();
-	}
-
-	private List<Parameter> getOperationParameters() {
-		final Parameter applicationNameParam = new ParameterBuilder()
-				.name("Application-Name")
-				.description("Application-Name needs to be present for every request")
-				.modelRef(new ModelRef("string"))
-				.parameterType("header")
-				.required(true)
-				.build();
-		final Parameter transactionIdParam = new ParameterBuilder()
-				.name(appUuidKey)
-				.description("x-transaction-id keeps track of the request/response transactions.")
-				.modelRef(new ModelRef("string"))
-				.parameterType("header")
-				.required(false)
-				.build();
-		return Arrays.asList(applicationNameParam, transactionIdParam);
 	}
 }

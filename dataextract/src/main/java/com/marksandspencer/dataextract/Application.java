@@ -32,7 +32,7 @@ public class Application {
     @Bean
     @Autowired
     public MappedInterceptor getMappedInterceptor(LoggerInterceptor loggerInterceptor) {
-        return new MappedInterceptor(new String[]{"/api/**/*"}, loggerInterceptor);
+        return new MappedInterceptor(new String[]{"/api/**"}, loggerInterceptor);
     }
 
     @ControllerAdvice

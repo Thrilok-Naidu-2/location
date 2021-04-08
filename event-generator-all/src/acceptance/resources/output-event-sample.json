@@ -55,10 +55,10 @@
       }
     ]
   },
-  "dataContentType": "application/json",
+  "datacontenttype": "application/json",
   "id": "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004",
   "source": "/api/locations/v1/id/",
-  "specVersion": "1.0",
+  "specversion": "1.0",
   "subject": "/api/locations/v1/id/5012068007704",
   "time": "2021-01-20T10:57:02Z",
   "idoc": "432d32393bc311eb971f00001a761958",

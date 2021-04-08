@@ -1,6 +1,6 @@
 package com.marksandspencer.location;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.factory.LocationMetaFactory;
 import com.marksandspencer.location.service.LocationMetaService;

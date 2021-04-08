@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
-import io.prometheus.client.CollectorRegistry;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -17,10 +16,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @ComponentScan(value = {"com.marksandspencer.extractor"})
 @EnableScheduling
 public class ApplicationConfig implements WebMvcConfigurer {
-
-	public CollectorRegistry collectorRegistry() {
-		return CollectorRegistry.defaultRegistry;
-	}
 
 	@Override
 	public void addCorsMappings(CorsRegistry registry) {

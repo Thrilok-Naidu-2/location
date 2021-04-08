@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.domain.projection.LocationIdWithSapSiteCode;
+import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.factory.LocationFactory;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
@@ -23,7 +23,7 @@ public class LocationDataIntegrityProcessorTest {
 
     DataIntegrityProcessor locationDataIntegrityProcessor = new LocationDataIntegrityProcessor(locationRepository);
 
-    final List<LocationIdWithSapSiteCode> fullLocationList = LocationFactory.getLocationIdWithSapCodeList();
+    final List<Location> fullLocationList = LocationFactory.getLocationIdWithSapCodeList();
 
     public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("06.08.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");
 
