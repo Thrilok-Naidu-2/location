@@ -96,7 +96,7 @@ jobs:
             - git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i docker-tag/version
               -r location-service-mongowatcher-dev -c common-helm -s 'subChart/location-service'
               -d 'values/location-service/mongowatcher' -v dev -e staging -f
-              location-service-mongowatcher -m extractor -k $NEXUS_SECRET -a "$APPLICATION_CREDENTIAL"
+              location-service-mongowatcher -m mongowatcher -k $NEXUS_SECRET -a "$APPLICATION_CREDENTIAL"
               -j "$(cat git-whisks-repo/infra/helm/common-helm/values/location-service/mongowatcher/deployment.yaml)"
               -l v2 -n esi-dev
             path: bash
@@ -204,7 +204,7 @@ jobs:
             - git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i docker-tag/version
               -r location-service-mongowatcher-stage -c common-helm -s 'subChart/location-service'
               -d 'values/location-service/mongowatcher' -v stage -e staging -f
-              location-service-mongowatcher -m extractor -k $NEXUS_SECRET -a "$APPLICATION_CREDENTIAL"
+              location-service-mongowatcher -m mongowatcher -k $NEXUS_SECRET -a "$APPLICATION_CREDENTIAL"
               -j "$(cat git-whisks-repo/infra/helm/common-helm/values/location-service/mongowatcher/deployment.yaml)"
               -l v2 -n esi-stage
             path: bash
@@ -312,7 +312,7 @@ jobs:
             - git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i docker-tag/version
               -r location-service-mongowatcher-prod -c common-helm -s 'subChart/location-service'
               -d 'values/location-service/mongowatcher' -v prod -e staging -f
-              location-service-mongowatcher -m extractor -k $NEXUS_SECRET -a "$APPLICATION_CREDENTIAL"
+              location-service-mongowatcher -m mongowatcher -k $NEXUS_SECRET -a "$APPLICATION_CREDENTIAL"
               -j "$(cat git-whisks-repo/infra/helm/common-helm/values/location-service/mongowatcher/deployment.yaml)"
               -l v2 -n esi-prod
             path: bash
