@@ -371,9 +371,6 @@ resources:
 - name: git-repo
   source:
     branch: master
-    ignore_paths:
-    - mongowatcher/deployed-versions/**
-    - mongowatcher/triggers/**
     password: x-oauth-basic
     paths:
     - mongowatcher/**
