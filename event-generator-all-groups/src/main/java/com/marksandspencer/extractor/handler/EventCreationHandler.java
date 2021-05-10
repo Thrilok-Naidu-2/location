@@ -17,7 +17,7 @@ public class EventCreationHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${baseLocationGroupsUrl}")
+	@Value("${baseProductUrl}")
 	private String baseUrl;
 
 
