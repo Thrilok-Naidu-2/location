@@ -54,7 +54,6 @@ public class LocationGroupsFactory {
         parentGroup.setParentGroupId(ParentGroupID.ZFDCS);
         group.setGroupId("ZDIV24");
         group.setName("UK FRANCHISE");
-        group.setLastUpdatedSource(Instant.now());
         groupList.add(group);
         parentGroup.setGroups(groupList);
         parentGroupList.add(parentGroup);

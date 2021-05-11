@@ -35,6 +35,7 @@ public class KafkaMessageHandler {
     private void process(final RawLocationGroupsEvent rawLocationGroupsEvent) {
         if (rawLocationGroupsEvent != null && rawLocationGroupsEvent.getId() != null) {
             logWithMessageId(rawLocationGroupsEvent.getGlnLocationGroups());
+            logWithIDocNum(rawLocationGroupsEvent.getGlnLocationGroups());
             logger.info("Processing message.");
             locationGroupsHandler.processLocationGroups(rawLocationGroupsEvent);
         }

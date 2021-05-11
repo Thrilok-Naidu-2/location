@@ -1,24 +1,99 @@
 {
+  "datacontenttype":"application/json",
+  "source":"/api/locations/v1",
+  "subject":"/api/locations/v1/locationgroup/5012068007866",
+  "time":"2021-05-10T11:04:27Z",
+  "type":"enterpriseservices.locationgroups.all",
   "data":{
-    "packID":"000000020026058002DIS",
-    "productId":"000000020026058002",
-    "tradeItemFormat":"DisplayPack",
-    "quantityUnits":1,
-    "packVersion":[
+    "ID":"5012068007866",
+    "parentGroups":[
       {
-        "version":0,
-        "depth":"10",
-        "height":"20",
-        "width":"0.000",
-        "unitsOfDimension":"MMT",
-        "grossWeight":"0.000"
+        "parentGroupId":"ZGMDIV",
+        "name":"Division",
+        "groups":[
+          {
+            "groupId":"ZDIV26",
+            "name":"SOUTH"
+          }
+        ]
+      },
+      {
+        "parentGroupId":"ZGMCCL",
+        "name":"StoreClass",
+        "groups":[
+          {
+            "groupId":"ZCCL40",
+            "name":"SIMPLY FOOD"
+          }
+        ]
+      },
+      {
+        "parentGroupId":"ZGMARE",
+        "name":"Area",
+        "groups":[
+          {
+            "groupId":"ZARE0080",
+            "name":"SOUTH WALES & WEST"
+          }
+        ]
+      },
+      {
+        "parentGroupId":"ZFDCS",
+        "name":"FoodsShapeOfChain",
+        "groups":[
+          {
+            "groupId":"ZSOOT",
+            "name":"SML OUT OF TOWN"
+          }
+        ]
+      },
+      {
+        "parentGroupId":"ZFDPE",
+        "name":"PromotionEnds",
+        "groups":[
+          {
+            "groupId":"ZWOM1",
+            "name":"WINE OF MONTH"
+          },
+          {
+            "groupId":"ZCH4",
+            "name":"CHILLED END 4"
+          },
+          {
+            "groupId":"ZCH2",
+            "name":"CHILLED END 2"
+          },
+          {
+            "groupId":"ZCH1",
+            "name":"CHILLED END 1"
+          },
+          {
+            "groupId":"ZAMB3",
+            "name":"AMBIENT END 3"
+          },
+          {
+            "groupId":"ZAMB2",
+            "name":"AMBIENT END 2"
+          },
+          {
+            "groupId":"ZAMB1",
+            "name":"AMBIENT END 1"
+          },
+          {
+            "groupId":"ZSWALE",
+            "name":"SOUTH WALES"
+          },
+          {
+            "groupId":"ZEV1",
+            "name":"EVENT ZONE 1"
+          },
+          {
+            "groupId":"ZCH5",
+            "name":"CHILLED END 5"
+          }
+        ]
       }
     ]
   },
-  "datacontenttype":"application/json",
-  "source":"/api/packs/v1",
-  "specversion":"1.0",
-  "subject":"/api/packs/v1/id/000000020026058002DIS",
-  "time":"2021-01-08T19:32:41Z",
-  "type":"enterpriseservices.productpack.all"
+  "idoc":"0000001973169098"
 }

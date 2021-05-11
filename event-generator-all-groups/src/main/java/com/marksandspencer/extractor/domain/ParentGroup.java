@@ -1,16 +1,12 @@
 package com.marksandspencer.extractor.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.enums.ParentGroupID;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-import java.time.Instant;
+
 import java.util.List;
 
 public class ParentGroup {
@@ -32,11 +28,6 @@ public class ParentGroup {
         @JsonProperty
         private String name;
 
-        @JsonProperty
-        @JsonSerialize(using = CustomInstantIsoSerializer.class)
-        @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-        private Instant lastUpdatedSource;
-
         public String getGroupId() {
             return groupId;
         }
@@ -53,13 +44,6 @@ public class ParentGroup {
             this.name = name;
         }
 
-        public Instant getLastUpdatedSource() {
-            return lastUpdatedSource;
-        }
-
-        public void setLastUpdatedSource(Instant lastUpdatedSource) {
-            this.lastUpdatedSource = lastUpdatedSource;
-        }
 
         @Override
         public boolean equals(Object o) {

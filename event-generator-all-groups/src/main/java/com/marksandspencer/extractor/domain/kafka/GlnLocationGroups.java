@@ -24,16 +24,6 @@ public class GlnLocationGroups {
     private String id;
 
     @JsonProperty
-    @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    private Instant lastUpdatedSource;
-
-    @JsonProperty
-    @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    private Instant lastUpdated;
-
-    @JsonProperty
     private String messageId;
 
     @JsonProperty
@@ -53,22 +43,6 @@ public class GlnLocationGroups {
 
     public void setId(String id) {
         this.id = id;
-    }
-
-    public Instant getLastUpdatedSource() {
-        return lastUpdatedSource;
-    }
-
-    public void setLastUpdatedSource(Instant lastUpdatedSource) {
-        this.lastUpdatedSource = lastUpdatedSource;
-    }
-
-    public Instant getLastUpdated() {
-        return lastUpdated;
-    }
-
-    public void setLastUpdated(Instant lastUpdated) {
-        this.lastUpdated = lastUpdated;
     }
 
     public String getMessageId() {
@@ -113,7 +87,6 @@ public class GlnLocationGroups {
 
         return new EqualsBuilder()
                 .append(id, that.id)
-                .append(lastUpdatedSource, that.lastUpdatedSource)
                 .append(messageId, that.messageId)
                 .append(parentGroups, that.parentGroups)
                 .append(idocNumber, that.idocNumber)
@@ -124,7 +97,6 @@ public class GlnLocationGroups {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(id)
-                .append(lastUpdatedSource)
                 .append(messageId)
                 .append(parentGroups)
                 .append(idocNumber)
@@ -135,8 +107,6 @@ public class GlnLocationGroups {
     public String toString() {
         return new ToStringBuilder(this)
                 .append("id", id)
-                .append("lastUpdatedSource", lastUpdatedSource)
-                .append("lastUpdated", lastUpdated)
                 .append("messageId", messageId)
                 .append("offset", offsets)
                 .append("idocNumber", idocNumber)

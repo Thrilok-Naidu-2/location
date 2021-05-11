@@ -13,10 +13,10 @@ import java.util.List;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({"locationGroupId", "parentGroups"})
+@JsonPropertyOrder({"locationId", "parentGroups"})
 public class LocationGroup {
 
-    @JsonProperty
+    @JsonProperty("ID")
     private String locationId;
 
     @JsonProperty

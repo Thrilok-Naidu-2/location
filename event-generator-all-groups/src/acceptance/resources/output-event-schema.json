@@ -1,119 +1,126 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "properties": {
-    "data": {
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "type":"object",
+  "properties":{
+    "id":{
+      "description":"Universally unique id.",
+      "type":"string"
+    },
+    "datacontenttype":{
+      "description":"Content type of the data attribute.",
+      "type":"string",
+      "default":"application/json"
+    },
+    "source":{
+      "description":"Source API and its version",
+      "type":"string"
+    },
+    "specversion":{
+      "description":"The version of the CloudEvents specification which the event uses.",
+      "type":"string"
+    },
+    "subject":{
+      "description":"URI to the original data for which the event is generated.",
+      "type":"string"
+    },
+    "time":{
+      "description":"Timestamp of when the occurrence happened.",
+      "type":"string",
+      "format": "date-time"
+    },
+    "type":{
+      "description":"Describes the type of event",
+      "type":"string"
+    },
+    "idoc":{
+      "description":"SAP Idoc number which causes the event.",
+      "type":"string"
+    },
+    "data":{
       "type": "object",
       "properties": {
-        "packID": {
-          "type": "string"
+        "ID": {
+          "description": "GLN of the asscociated locations. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK",
+          "type": "string",
+          "minLength": 13,
+          "maxLength": 13
         },
-        "productId": {
-          "type": "string"
-        },
-        "tradeItemFormat": {
-          "type": "string"
-        },
-        "quantityUnits": {
-          "type": "integer"
-        },
-        "packVersion": {
+        "parentGroups": {
+          "description": "Retrieve only groups, where the parentGroup is  ZFIDIV, ZGMDIV, ZGMARE, ZGMSOC, ZFDPE, ZGMCCL, ZFDCS, ZFDMG",
           "type": "array",
-          "items": [
-            {
-              "type": "object",
-              "properties": {
-                "version": {
-                  "type": "integer"
-                },
-                "depth": {
-                  "type": "string"
-                },
-                "height": {
-                  "type": "string"
-                },
-                "width": {
-                  "type": "string"
-                },
-                "barcodes": {
+          "items": {
+            "type": "object",
+            "properties": {
+              "parentGroupId": {
+                "description": "Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZFDMG to minimum sales price",
+                "type": "string",
+                "enum": [
+                  "ZFIDIV",
+                  "ZGMDIV",
+                  "ZGMARE",
+                  "ZGMSOC",
+                  "ZFDPE",
+                  "ZGMCCL",
+                  "ZFDCS",
+                  "ZFDMG"
+                ]
+              },
+              "name": {
+                "description": "name of above group, by converting the ID into the enumerated list",
+                "type": "string",
+                "enum": [
+                  "FinanceDivision",
+                  "Division",
+                  "Area",
+                  "StoreClass",
+                  "ShapeOfChain",
+                  "PromotionEnds",
+                  "FoodsShapeOfChain",
+                  "NotDefined",
+                  "MinimumSalesPrice"
+                ]
+              },
+              "groups": {
+                "description": "List of groups attached to the store group. Normally the location will have one, but could be more",
+                "type": "array",
+                "minItems": 1,
+                "items": {
                   "type": "object",
                   "properties": {
-                    "outerPackGtin": {
-                      "type": "array",
-                      "items": [
-                        {
-                          "type": "string"
-                        }
-                      ]
+                    "groupId": {
+                      "description": "Defines the group node ID. Mapped from I0006/E1OCLFM/E1KSSKM/CLASS",
+                      "type": "string",
+                      "maxLength": 18
                     },
-                    "barcodeByType": {
-                      "type": "array",
-                      "items": [
-                        {
-                          "type": "object",
-                          "properties": {
-                            "barcodeType": {
-                              "type": "string"
-                            },
-                            "outerPackGtin": {
-                              "type": "string"
-                            }
-                          }
-                        }
-                      ]
+                    "name": {
+                      "description": "I0006/E1KLAHM/E1SWORM/KSCHL ,Where I0006/E1KLAHM/E1SWORM/SPRAS_ISO = \"EN\" and I0006/E1KLAHM/E1SWORM/KLPOS> = \"01\"",
+                      "type": "string"
                     }
-                  }
+                  },
+                  "required": [
+                    "groupId",
+                    "name"
+                  ]
                 }
-              },
-              "required": [
-                "version"
-              ]
-            }
-          ]
+              }
+            },
+            "required": [
+              "parentGroupId",
+              "name",
+              "groups"
+            ]
+          }
         }
       },
       "required": [
-        "packID",
-        "productId",
-        "tradeItemFormat",
-        "quantityUnits",
-        "packVersion"
+        "ID"
       ]
-    },
-    "datacontenttype": {
-      "type": "string"
-    },
-    "id": {
-      "type": "string"
-    },
-    "source": {
-      "type": "string"
-    },
-    "specversion": {
-      "type": "string"
-    },
-    "subject": {
-      "type": "string"
-    },
-    "time": {
-      "type": "string"
-    },
-    "idoc": {
-      "type": "string"
-    },
-    "type": {
-      "type": "string"
     }
   },
-  "required": [
-    "data",
-    "datacontenttype",
+  "required":[
     "id",
     "source",
     "specversion",
-    "subject",
-    "time",
-    "idoc",
     "type"
   ]
 }
