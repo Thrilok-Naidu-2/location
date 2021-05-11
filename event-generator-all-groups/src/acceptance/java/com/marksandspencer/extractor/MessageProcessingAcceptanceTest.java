@@ -59,7 +59,7 @@ public class MessageProcessingAcceptanceTest  {
 
     private static final String ID = "826099133B000000022B022C0100296E5A1004D3A1FAD931F04156B369C2B024707832463C5F6964003C35303132303638303037383636000004";
 
-    private static final String EXPECTED_LOCATION_ID = "5012068007865";
+    private static final String EXPECTED_LOCATION_ID = "5012068007866";
 
     private static final String EXPECTED_IDOC_NO = "0000001973169098";
 
