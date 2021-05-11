@@ -2,18 +2,14 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+
 
 import com.marksandspencer.extractor.domain.ParentGroup;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 
-import java.time.Instant;
 import java.util.List;
 
 

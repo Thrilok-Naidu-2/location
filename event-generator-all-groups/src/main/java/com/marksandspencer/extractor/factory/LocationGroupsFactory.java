@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.domain.enums.ParentGroupID;
 import com.marksandspencer.extractor.domain.kafka.GlnLocationGroups;
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 

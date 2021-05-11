@@ -161,7 +161,7 @@ public class MessageProcessingAcceptanceTest  {
 
     private void assertEventData(LocationGroupsEvent locationGroupsEvent) {
 
-        //System.out.println("locationGroupsEvent----------------------------------: " + locationGroupsEvent.toString());
+        System.out.println("locationGroupsEvent----------------------------------: " + locationGroupsEvent.toString());
         testOutputEventSchema(locationGroupsEvent);
         //System.out.println("after----------------------------------: ");
         assertEquals(ID, locationGroupsEvent.getId());
@@ -178,6 +178,10 @@ public class MessageProcessingAcceptanceTest  {
 
         LocationGroupsEvent expectedLocationGroupsEvent = LocationGroupsOutputEventFactory.buildOutputEvent();
         final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedLocationGroupsEvent);
+        System.out.println("eventOutputJson----------------------------------: " + eventOutputJson.toString());
+        System.out.println("expectedEventOutputfactoryJson----------------------------------: " + expectedEventOutputJson.toString());
+
+
 
         try {
             assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
