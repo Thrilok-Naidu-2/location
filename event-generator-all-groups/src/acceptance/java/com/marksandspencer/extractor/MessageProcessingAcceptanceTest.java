@@ -5,7 +5,6 @@ import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.event.LocationGroupsEvent;
 import com.marksandspencer.extractor.domain.kafka.RawLocationGroupsEvent;
-import com.marksandspencer.extractor.factory.events.LocationGroupsOutputEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.utils.files.FileUtils;
@@ -67,6 +66,8 @@ public class MessageProcessingAcceptanceTest  {
     private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
     private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
+
+    private static final String EXPECTED_EVENT = "expected-event-output.json";
 
     private static final String INVALID_OUTPUT_EVENT_SAMPLE = "output-event-sample-invalid.json";
 
@@ -178,12 +179,7 @@ public class MessageProcessingAcceptanceTest  {
 
         final JsonNode eventOutputJson = getJsonNodeFromObject(locationGroupsEvent);
 
-        LocationGroupsEvent expectedLocationGroupsEvent = LocationGroupsOutputEventFactory.buildOutputEvent();
-        final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedLocationGroupsEvent);
-        //System.out.println("eventOutputJson----------------------------------: " + eventOutputJson.toString());
-        //System.out.println("expectedEventOutputfactoryJson----------------------------------: " + expectedEventOutputJson.toString());
-
-
+        final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(EXPECTED_EVENT);
 
         try {
             assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
