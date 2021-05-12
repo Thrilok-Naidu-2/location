@@ -1,0 +1,198 @@
+package com.marksandspencer.extractor;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extractor.domain.event.LocationGroupsEvent;
+import com.marksandspencer.extractor.domain.kafka.RawLocationGroupsEvent;
+import com.marksandspencer.extractor.kafka.Listener;
+import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.utils.files.FileUtils;
+import org.apache.kafka.clients.consumer.Consumer;
+
+import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.common.TopicPartition;
+import org.json.JSONException;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
+
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+
+
+import java.io.IOException;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
+import static org.hamcrest.Matchers.not;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+
+
+@SpringBootTest(webEnvironment = RANDOM_PORT)
+@DirtiesContext
+@ExtendWith(SpringExtension.class)
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
+public class MessageProcessingAcceptanceTest  {
+
+    private static final String SAMPLE_INPUT_EVENT = "input-event-sample.json";
+
+    private static final String ID = "826099133B000000022B022C0100296E5A1004D3A1FAD931F04156B369C2B024707832463C5F6964003C35303132303638303037383636000004";
+
+    private static final String EXPECTED_LOCATION_ID = "5012068007866";
+
+    private static final String EXPECTED_IDOC_NO = "0000001973169098";
+
+    private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
+
+    private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
+
+    private static final String EXPECTED_EVENT = "expected-event-output.json";
+
+    private static final String INVALID_OUTPUT_EVENT_SAMPLE = "output-event-sample-invalid.json";
+
+
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
+
+    @Value("${kafka.source-event-topic}")
+    private String topic;
+
+    @Value("${kafka.timeout}")
+    private int kafkaTimeout;
+
+    @Value("${kafka.dest-event-topic}")
+    private String locationGroupsOutputEventTopic;
+
+    @Autowired
+    private KafkaMessageParser kafkaMessageParser;
+
+    @Autowired
+    private Listener locationGroupsListener;
+
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    private final List<RawLocationGroupsEvent> messages = new ArrayList<>();
+
+
+    @BeforeAll
+    public static void doFirst() {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+    }
+
+    @BeforeEach
+    public void setUp() {
+        KAFKA_CONTAINER_EXTENSION.createProducer();
+    }
+
+    @Test
+    public void shouldSendLocationGroupsEvent() throws Exception {
+
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(locationGroupsOutputEventTopic));
+
+        final String locationGroupsInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+        putMessageOnKafka(topic, locationGroupsInputEvent);
+        locationGroupsListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(1000);
+
+
+
+        final int giveUp = 1;
+        int noRecordsCount = 0;
+        while (true) {
+            final ConsumerRecords<String, String> receivedLocationGroupsEvent = consumer.poll(Duration.ofMillis(1000));
+
+            if (receivedLocationGroupsEvent.count() == 0) {
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    break;
+                } else {
+					continue;
+				}
+            }
+
+            assertEquals(receivedLocationGroupsEvent.isEmpty() , false);
+            pollKafkaTopicAndAssertEventData(receivedLocationGroupsEvent);
+
+            consumer.commitAsync();
+
+        }
+
+        consumer.close();
+    }
+
+    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+        Thread.sleep(5000);
+        KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
+    }
+
+
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedLocationGroupsEvent) throws InterruptedException, IOException {
+        //Assert event is sent when the new message is received
+        assertNotNull(receivedLocationGroupsEvent.records(new TopicPartition(locationGroupsOutputEventTopic, 0)).get(0), "LocationGroups Event not sent");
+        LocationGroupsEvent locationGroupsEvent = new ObjectMapper().readValue(receivedLocationGroupsEvent.records(new TopicPartition(locationGroupsOutputEventTopic, 0)).get(0).value(), LocationGroupsEvent.class);
+        assertEventData(locationGroupsEvent);
+
+    }
+
+
+    private void assertEventData(LocationGroupsEvent locationGroupsEvent) {
+
+
+        locationGroupsEvent.setIdoc(EXPECTED_IDOC_NO);
+        //System.out.println("locationGroupsEvent----------------------------------: " + locationGroupsEvent.toString());
+        testOutputEventSchema(locationGroupsEvent);
+        //System.out.println("after----------------------------------: ");
+        assertEquals(ID, locationGroupsEvent.getId());
+        assertNotNull(locationGroupsEvent.getData());
+        assertEquals(EXPECTED_LOCATION_ID, locationGroupsEvent.getData().getLocationId());
+        assertEquals(EXPECTED_IDOC_NO, locationGroupsEvent.getIdoc());
+    }
+
+
+
+    private void testOutputEventSchema(LocationGroupsEvent locationGroupsEvent) {
+
+        final JsonNode eventOutputJson = getJsonNodeFromObject(locationGroupsEvent);
+
+        final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(EXPECTED_EVENT);
+
+        try {
+            assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
+            JSONAssert.assertEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    public void testCompareInvalidOutputEventWithValidSchema() {
+        final JsonNode invalidEventOutputJson = FileUtils.getJsonFromFile(INVALID_OUTPUT_EVENT_SAMPLE);  // output event without specversion and ID
+        assertThat(invalidEventOutputJson.toString(), not(matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA)));
+
+    }
+}
