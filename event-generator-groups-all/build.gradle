@@ -8,10 +8,10 @@ mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
 jar {
     enabled = true
-    archiveBaseName = 'location-service-event-generator-all-groups'
+    archiveBaseName = 'location-service-event-generator-groups-all'
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Location-Service-Event-Generator-all-groups',
+        attributes 'Implementation-Title': 'Location-Service-Event-Generator-groups-all',
                 'Implementation-Version': archiveVersion
     }
 }
