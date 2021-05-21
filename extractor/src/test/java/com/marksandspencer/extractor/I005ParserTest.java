@@ -407,18 +407,19 @@ public class I005ParserTest {
         assertEquals(null, locationList.get(0).getFoodType(), "FoodType validation");
     }
 
-    @Test
-    public void testSapSiteCodeNotEqualsIntLocNo2() {
-        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
-        final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
-        site.setIntlLocNo1("7654321");
-        site.setIntLocNo2("04321");
-        site.setIntLocNoInd("0");
-        site.setSite("0123");
-        siteMessage.getPayload().getSite().add(site);
-        final List<Location> locationList = parser.parse(siteMessage);
-        assertEquals(1, locationList.size());
-    }
+    // Disabled this test for Project Monkey (https://jira.marksandspencer.app/browse/MFS-5533)
+//    @Test
+//    public void testSapSiteCodeNotEqualsIntLocNo2() {
+//        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+//        final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
+//        site.setIntlLocNo1("7654321");
+//        site.setIntLocNo2("04321");
+//        site.setIntLocNoInd("0");
+//        site.setSite("0123");
+//        siteMessage.getPayload().getSite().add(site);
+//        final List<Location> locationList = parser.parse(siteMessage);
+//        assertEquals(1, locationList.size());
+//    }
 
     @Test
     public void testSapSiteCodeEqualsIntLocNo2() {

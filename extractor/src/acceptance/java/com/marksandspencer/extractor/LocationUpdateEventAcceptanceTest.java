@@ -128,23 +128,23 @@ public class LocationUpdateEventAcceptanceTest {
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
     }
-
-    @Test
-    public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2() throws Exception {
-        final String logmsg = "sapSiteCode 0429 and IntLocNo2 00439 are different for the given message";
-        final String messageForLocationUpdate = FileUtils.readFile(locationFileName);
-        when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(getMockedLocation());
-        putMessageOnKafka(topic, messageForLocationUpdate);
-        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(500);
-        verify(appender, atLeastOnce()).doAppend(captor.capture());
-        assertTrue(
-                captor.getAllValues().stream()
-                        .filter(event -> Level.WARN.equals(event.getLevel()))
-                        .map(ILoggingEvent::getFormattedMessage)
-                        .anyMatch(logmsg::equals)
-        );
-    }
+    // Disabled this test for Project Monkey (https://jira.marksandspencer.app/browse/MFS-5533)
+//    @Test
+//    public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2() throws Exception {
+//        final String logmsg = "sapSiteCode 0429 and IntLocNo2 00439 are different for the given message";
+//        final String messageForLocationUpdate = FileUtils.readFile(locationFileName);
+//        when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(getMockedLocation());
+//        putMessageOnKafka(topic, messageForLocationUpdate);
+//        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+//        Thread.sleep(500);
+//        verify(appender, atLeastOnce()).doAppend(captor.capture());
+//        assertTrue(
+//                captor.getAllValues().stream()
+//                        .filter(event -> Level.WARN.equals(event.getLevel()))
+//                        .map(ILoggingEvent::getFormattedMessage)
+//                        .anyMatch(logmsg::equals)
+//        );
+//    }
 
     @Test
     public void processKafkaMessageForSapSiteCodeEqualsIntLocNo2() throws Exception {
