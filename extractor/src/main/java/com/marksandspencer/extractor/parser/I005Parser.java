@@ -117,23 +117,28 @@ public class I005Parser {
 		}
 	}
 
-    private boolean isSapSiteCodeEqualsIntLocNo2(String siteId, String intLocNo2) {
-//	    boolean isSapSiteCodeEqualsIntLocNo2;
-//        logger.info("sapSiteCode {} and IntLocNo2 {}", siteId, intLocNo2);
-//        try {
-//			String zeroPaddedSiteId = String.format("%05d", Integer.parseInt(siteId));
-//			if (!StringUtils.equals(zeroPaddedSiteId, intLocNo2)) {
-//				logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message", siteId, intLocNo2);
-//				isSapSiteCodeEqualsIntLocNo2 = false;
-//			} else {
-//				isSapSiteCodeEqualsIntLocNo2 = true;
-//			}
-//		} catch (NumberFormatException nfe) {
-//			logger.warn("sapSiteCode {} is invalid for the given message", siteId);
-//			isSapSiteCodeEqualsIntLocNo2 = false;
-//		}
-//        return isSapSiteCodeEqualsIntLocNo2;
-		return true; // Disabled this check for Project Monkey (https://jira.marksandspencer.app/browse/MFS-5533)
+    private boolean isSapSiteCodeEqualsIntLocNo2(String siteId, String intLocNo2, String salesOrg) {
+	    boolean isSapSiteCodeEqualsIntLocNo2;
+        logger.info("sapSiteCode {} and IntLocNo2 {}", siteId, intLocNo2);
+
+        if (Arrays.asList(SiteConstants.GLN_VALIDATION_EXCEPTION_SALES_ORG_ID).contains(salesOrg)) {
+        	logger.warn("SapSiteCodeIntLocNo2 validation exception for salesOrg {}", salesOrg);
+			return true;
+		}
+
+        try {
+			String zeroPaddedSiteId = String.format("%05d", Integer.parseInt(siteId));
+			if (!StringUtils.equals(zeroPaddedSiteId, intLocNo2)) {
+				logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message", siteId, intLocNo2);
+				isSapSiteCodeEqualsIntLocNo2 = false;
+			} else {
+				isSapSiteCodeEqualsIntLocNo2 = true;
+			}
+		} catch (NumberFormatException nfe) {
+			logger.warn("sapSiteCode {} is invalid for the given message", siteId);
+			isSapSiteCodeEqualsIntLocNo2 = false;
+		}
+        return isSapSiteCodeEqualsIntLocNo2;
     }
 
     private LocationEnums.FoodType retrievefoodType(final SiteCdf.Site site) {
@@ -467,7 +472,7 @@ public class I005Parser {
 					site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
             return false;
         } else if (isCheckSumValid(site)) {
-			isValid = isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2());
+			isValid = isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2(), site.getSalesOrg());
 
         } else {
 			isValid = false;
