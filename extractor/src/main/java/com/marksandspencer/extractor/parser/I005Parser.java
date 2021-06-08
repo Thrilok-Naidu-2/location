@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -45,6 +46,9 @@ public class I005Parser {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+	@Value("${location.glnvalidationexceptionsalesorgids}")
+	private String glnValidationExceptionSalesOrgId;
+
 	@Autowired
 	public I005Parser(CommonUtils commonUtils, M030Service m030Service) {
 		this.commonUtils = commonUtils;
@@ -63,6 +67,14 @@ public class I005Parser {
 					.collect(toList());
 		}
 		return locationList;
+	}
+
+	public String getGlnValidationExceptionSalesOrgId() {
+		return glnValidationExceptionSalesOrgId;
+	}
+
+	public void setGlnValidationExceptionSalesOrgId(String glnValidationExceptionSalesOrgId) {
+		this.glnValidationExceptionSalesOrgId = glnValidationExceptionSalesOrgId;
 	}
 
 	private Location parseLocation(SiteCdf siteCdf, SiteCdf.Site site) {
@@ -121,9 +133,11 @@ public class I005Parser {
 	    boolean isSapSiteCodeEqualsIntLocNo2;
         logger.info("sapSiteCode {} and IntLocNo2 {}", siteId, intLocNo2);
 
-        if (Arrays.asList(SiteConstants.GLN_VALIDATION_EXCEPTION_SALES_ORG_ID).contains(salesOrg)) {
-        	logger.warn("SapSiteCodeIntLocNo2 validation exception for salesOrg {}", salesOrg);
-			return true;
+        if (salesOrg != null) {
+			if (salesOrg.equals(getGlnValidationExceptionSalesOrgId())) {
+				logger.info("SapSiteCodeIntLocNo2 validation exception for salesOrg {}", salesOrg);
+				return true;
+			}
 		}
 
         try {

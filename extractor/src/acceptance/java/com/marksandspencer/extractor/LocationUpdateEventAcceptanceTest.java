@@ -159,7 +159,7 @@ public class LocationUpdateEventAcceptanceTest {
         verify(appender, atLeastOnce()).doAppend(captor.capture());
         assertTrue(
                 captor.getAllValues().stream()
-                        .filter(event -> Level.WARN.equals(event.getLevel()))
+                        .filter(event -> Level.INFO.equals(event.getLevel()))
                         .map(ILoggingEvent::getFormattedMessage)
                         .anyMatch(logmsg::equals)
         );

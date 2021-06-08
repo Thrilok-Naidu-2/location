@@ -46,6 +46,7 @@ public class I005ParserTest {
     @BeforeEach
     public void setUp() {
         parser = new I005Parser(new CommonUtils(), m030Service);
+        parser.setGlnValidationExceptionSalesOrgId(SALES_ORG_ID);
     }
 
     @Test

@@ -30,8 +30,6 @@ public class SiteConstants {
 
     public static final Map<String, LocationType> locationTypeNameMap;
 
-    public static final String[] GLN_VALIDATION_EXCEPTION_SALES_ORG_ID = {"4000"};
-
     static {
         final Map<String, String> blockingMap = new HashMap<String, String>();
         blockingMap.put("01", "CreationInProgress");
