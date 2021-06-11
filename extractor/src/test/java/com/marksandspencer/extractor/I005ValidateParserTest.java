@@ -3,6 +3,7 @@ package com.marksandspencer.extractor;
 
 
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
+import com.marksandspencer.extractor.configuration.LocationConfig;
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums;
@@ -45,6 +46,9 @@ public class I005ValidateParserTest {
 
     @InjectMocks
     private I005Parser i005Parser;
+
+    @Mock
+    private LocationConfig locationConfig;
 
     @Test
     public void testValidatedLocation() throws IOException, ProcessingException {

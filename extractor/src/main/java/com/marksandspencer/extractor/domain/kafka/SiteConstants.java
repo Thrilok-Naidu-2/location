@@ -155,5 +155,6 @@ public class SiteConstants {
 
         locationTypeNameMap = Collections.unmodifiableMap(locationTypeMap);
 
+
     }
 }
