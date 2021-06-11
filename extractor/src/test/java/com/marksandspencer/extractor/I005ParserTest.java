@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.configuration.LocationConfig;
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums;
@@ -17,6 +18,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -36,17 +38,19 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class I005ParserTest {
 
-    private static final String SALES_ORG_ID = "4000";
-
     @Mock
     private M030Service m030Service;
 
     private I005Parser parser;
 
+    @Mock
+    private LocationConfig locationConfig;
+
+    private static final List<String> SALE_ORG_IDS_TO_IGNORE_FOR_SITE_VALIDATION = Arrays.asList("4000");
+
     @BeforeEach
     public void setUp() {
-        parser = new I005Parser(new CommonUtils(), m030Service);
-        parser.setGlnValidationExceptionSalesOrgId(SALES_ORG_ID);
+        parser = new I005Parser(new CommonUtils(), m030Service, locationConfig);
     }
 
     @Test
@@ -439,13 +443,14 @@ public class I005ParserTest {
 
     @Test
     public void testGlnValidationExceptionBySalesOrg() {
+        when(locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation()).thenReturn(SALE_ORG_IDS_TO_IGNORE_FOR_SITE_VALIDATION);
         final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
         final SiteCdf.Site site = I0005MessageFactory.buildMockedSite();
         site.setIntlLocNo1("7654321");
         site.setIntLocNo2("04321");
         site.setIntLocNoInd("0");
         site.setSite("0123");
-        site.setSalesOrg(SALES_ORG_ID);
+        site.setSalesOrg(SALE_ORG_IDS_TO_IGNORE_FOR_SITE_VALIDATION.get(0));
         siteMessage.getPayload().getSite().add(site);
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(2, locationList.size());

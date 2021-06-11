@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.configuration.LocationConfig;
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.Address;
@@ -22,7 +23,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -46,13 +46,13 @@ public class I005Parser {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${location.glnvalidationexceptionsalesorgids}")
-	private String glnValidationExceptionSalesOrgId;
+	private LocationConfig locationConfig;
 
 	@Autowired
-	public I005Parser(CommonUtils commonUtils, M030Service m030Service) {
+	public I005Parser(CommonUtils commonUtils, M030Service m030Service, LocationConfig locationConfig) {
 		this.commonUtils = commonUtils;
 		this.m030Service = m030Service;
+		this.locationConfig = locationConfig;
 	}
 
 	public List<Location> parse(final SiteCdf siteCdf) {
@@ -67,14 +67,6 @@ public class I005Parser {
 					.collect(toList());
 		}
 		return locationList;
-	}
-
-	public String getGlnValidationExceptionSalesOrgId() {
-		return glnValidationExceptionSalesOrgId;
-	}
-
-	public void setGlnValidationExceptionSalesOrgId(String glnValidationExceptionSalesOrgId) {
-		this.glnValidationExceptionSalesOrgId = glnValidationExceptionSalesOrgId;
 	}
 
 	private Location parseLocation(SiteCdf siteCdf, SiteCdf.Site site) {
@@ -133,8 +125,8 @@ public class I005Parser {
 	    boolean isSapSiteCodeEqualsIntLocNo2;
         logger.info("sapSiteCode {} and IntLocNo2 {}", siteId, intLocNo2);
 
-        if (salesOrg != null) {
-			if (salesOrg.equals(getGlnValidationExceptionSalesOrgId())) {
+        if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation() != null) {
+			if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(salesOrg)) {
 				logger.info("SapSiteCodeIntLocNo2 validation exception for salesOrg {}", salesOrg);
 				return true;
 			}
