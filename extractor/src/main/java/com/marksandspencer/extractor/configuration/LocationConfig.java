@@ -5,6 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.Collections;
 import java.util.List;
 
 @Configuration
@@ -16,10 +17,6 @@ public class LocationConfig {
     private List<String> saleOrgIdsToIgnoreForSiteIdValidation;
 
     public List<String> getSaleOrgIdsToIgnoreForSiteIdValidation() {
-        return saleOrgIdsToIgnoreForSiteIdValidation;
-    }
-
-    public void setSaleOrgIdsToIgnoreForSiteIdValidation(List<String> saleOrgIdsToIgnoreForSiteIdValidation) {
-        this.saleOrgIdsToIgnoreForSiteIdValidation = saleOrgIdsToIgnoreForSiteIdValidation;
+        return Collections.unmodifiableList(saleOrgIdsToIgnoreForSiteIdValidation);
     }
 }
