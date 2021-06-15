@@ -1,0 +1,10 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: location-service
+  annotations:
+    github.com/project-slug: DigitalInnovation/location-service
+spec:
+  type: other
+  lifecycle: unknown
+  owner: enterprise-services
