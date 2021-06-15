@@ -3,55 +3,54 @@ kind: Component
 metadata:
   name: location-service
   description: |
-    The Price Enterprise Service encapsulates everything that is relevant to calculating the selling price that the customer pays. 
-    Prices are always effective dated, meaning that they are only valid for a definite time span.
+    The Location Enterprise Service provides the data set for subscribers that require location information.
   annotations:
-    # backstage.io/techdocs-ref: 'url:https://github.com/DigitalInnovation/price-service'
-    github.com/project-slug: DigitalInnovation/price-service
+    # backstage.io/techdocs-ref: 'url:https://github.com/DigitalInnovation/location-service'
+    github.com/project-slug: DigitalInnovation/location-service
     kafka.apache.org/consumer-groups: "esi-non-prod/priceextractor_i0020_stage_dex_test, esi-non-prod/priceextractor_stage_wholesale, esi-non-prod/price-i0020-extractor-stage-v1"
-    # 'backstage.io/kubernetes-id': price-service
+    # 'backstage.io/kubernetes-id': location-service
     pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
-    sonarqube.org/project-key: "price-service:webservice"
+    sonarqube.org/project-key: "location-service:webservice"
   tags:
     - java
     - spring-boot
   links:
-    - url: "https://github.com/DigitalInnovation/price-service"
+    - url: "https://github.com/DigitalInnovation/location-service"
       title: GitHub Repo
       icon: github
-    - url: "https://confluence.marksandspencer.app/display/SER/Price"
-      title: About Price Enterprise Service
+    - url: "https://confluence.marksandspencer.app/display/SER/Location"
+      title: About Location Enterprise Service
       icon: catalog
-    - url: "https://confluence.marksandspencer.app/display/EE/Price+Service"
+    - url: "https://confluence.marksandspencer.app/display/EE/Location"
       title: Use Cases
       icon: help
-    - url: "https://confluence.marksandspencer.app/display/EE/Price+Service+Consumers"
-      title: Price Service Consumers
+    - url: "https://confluence.marksandspencer.app/display/EE/Location+Service+Consumers"
+      title: Location Service Consumers
       icon: group
     - url: "https://confluence.marksandspencer.app/display/EE/Price+Lists"
       title: Available Price Lists
       icon: docs
-    - url: "https://price-service-console.dev.platform.mnscorp.net"
+    - url: "https://location-service-console.dev.platform.mnscorp.net"
       title: API Console
       icon: web
-    - url: "https://price-service.dev.platform.mnscorp.net/swagger-ui.html"
+    - url: "https://location-service.dev.platform.mnscorp.net/swagger-ui.html"
       title: Swagger UI
       icon: web
 spec:
   type: service
   lifecycle: production
   owner: team-data-services
-  system: price-system
+  system: location-system
   providesApis:
-    - price-webservice
+    - location-webservice
     # - price-dataextract-openapi
     # - price-events-asyncapi
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
-  name: price-webservice
-  description: The Price Webservice API
+  name: location-webservice
+  description: The Location Webservice API
 spec:
   type: openapi
   lifecycle: production
