@@ -1,7 +1,7 @@
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
-  name: price-service
+  name: location-service
   description: |
     The Price Enterprise Service encapsulates everything that is relevant to calculating the selling price that the customer pays. 
     Prices are always effective dated, meaning that they are only valid for a definite time span.
