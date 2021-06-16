@@ -21,15 +21,12 @@ metadata:
     - url: "https://confluence.marksandspencer.app/display/SER/Location"
       title: About Location Enterprise Service
       icon: catalog
-    - url: "https://confluence.marksandspencer.app/display/EE/Location"
-      title: Use Cases
-      icon: help
+    #- url: "https://confluence.marksandspencer.app/display/EE/Location"
+      #title: Use Cases
+      #icon: help
     - url: "https://confluence.marksandspencer.app/display/EE/Location+Service+Consumers"
       title: Location Service Consumers
       icon: group
-    - url: "https://confluence.marksandspencer.app/display/EE/Price+Lists"
-      title: Available Price Lists
-      icon: docs
     - url: "https://location-service-console.dev.platform.mnscorp.net"
       title: API Console
       icon: web
