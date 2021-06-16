@@ -21,3 +21,4 @@
 - to stage
 - Triggering api-console
 * ESS-1354 Verifying dev deployment
+* V2
