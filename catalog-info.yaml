@@ -2,9 +2,56 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: location-service
+  description: |
+    The Location Enterprise Service provides the data set for subscribers that require location information.
   annotations:
+    # backstage.io/techdocs-ref: 'url:https://github.com/DigitalInnovation/location-service'
     github.com/project-slug: DigitalInnovation/location-service
+    kafka.apache.org/consumer-groups: "esi-non-prod/stage_locationextractor_mfs_3761"
+    # 'backstage.io/kubernetes-id': location-service
+    pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
+    sonarqube.org/project-key: "location-service:webservice"
+  tags:
+    - java
+    - spring-boot
+  links:
+    - url: "https://github.com/DigitalInnovation/location-service"
+      title: GitHub Repo
+      icon: github
+    - url: "https://confluence.marksandspencer.app/display/SER/Location"
+      title: About Location Enterprise Service
+      icon: catalog
+    #- url: "https://confluence.marksandspencer.app/display/EE/Location"
+      #title: Use Cases
+      #icon: help
+    - url: "https://confluence.marksandspencer.app/display/EE/Location+Service+Consumers"
+      title: Location Service Consumers
+      icon: group
+    - url: "https://location-service-console.dev.platform.mnscorp.net"
+      title: API Console
+      icon: web
+    - url: "https://location-service.dev.platform.mnscorp.net/swagger-ui.html"
+      title: Swagger UI
+      icon: web
 spec:
-  type: other
-  lifecycle: unknown
+  type: service
+  lifecycle: production
+  owner: team-data-services
+  system: location-system
+  providesApis:
+    - location-webservice
+    # - location-dataextract-openapi
+    # - location-events-asyncapi
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: location-webservice
+  description: The Location Webservice API
+spec:
+  type: openapi
+  lifecycle: production
   owner: enterprise-services
+  system: location-system
+  definition:
+    $text: https://github.com/DigitalInnovation/location-service/blob/openapi-docs/stage/webservice-openapi.json
