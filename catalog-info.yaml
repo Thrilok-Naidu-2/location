@@ -3,7 +3,7 @@ kind: Component
 metadata:
   name: location-service
   description: |
-    The Location Enterprise Service provides the data set for subscribers that require location information.
+    The Location Service provides real-time APIs, Data Extracts and Events for location (site) masterdata.
   annotations:
     # backstage.io/techdocs-ref: 'url:https://github.com/DigitalInnovation/location-service'
     github.com/project-slug: DigitalInnovation/location-service
@@ -12,20 +12,20 @@ metadata:
     pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
     sonarqube.org/project-key: "location-service:webservice"
   tags:
-    - java
-    - spring-boot
+    - site
+    - customer
   links:
     - url: "https://github.com/DigitalInnovation/location-service"
       title: GitHub Repo
       icon: github
     - url: "https://confluence.marksandspencer.app/display/SER/Location"
-      title: About Location Enterprise Service
+      title: Documentaion
       icon: catalog
-    #- url: "https://confluence.marksandspencer.app/display/EE/Location"
-      #title: Use Cases
-      #icon: help
+    - url: "https://forms.office.com/Pages/ResponsePage.aspx?id=E2dcvZlzMUu-eXjy0HjlQ1srLQp0tjZMrIbVIoLv3CpUOE81MTlVR1ZXUUVBQzlRSlZKQllLQ0RLUCQlQCN0PWcu"
+      title: Onboarding Request Form
+      icon: docs
     - url: "https://confluence.marksandspencer.app/display/EE/Location+Service+Consumers"
-      title: Location Service Consumers
+      title: Service Consumers
       icon: group
     - url: "https://location-service-console.dev.platform.mnscorp.net"
       title: API Console
@@ -36,8 +36,8 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: team-data-services
-  system: location-system
+  owner: Data-Services
+  system: Location
   providesApis:
     - location-webservice
     # - location-dataextract-openapi
@@ -51,7 +51,7 @@ metadata:
 spec:
   type: openapi
   lifecycle: production
-  owner: enterprise-services
-  system: location-system
+  owner: Data-Services
+  system: Location
   definition:
     $text: https://github.com/DigitalInnovation/location-service/blob/openapi-docs/stage/webservice-openapi.json
