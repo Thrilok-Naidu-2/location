@@ -1,7 +1,6 @@
 package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.configuration.LocationConfig;
-import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.service.LocationService;
 import com.marksandspencer.location.service.LocationTimesUIService;
 import io.restassured.RestAssured;
@@ -19,7 +18,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.setup.StandaloneMockMvcBuilder;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.CoreMatchers.containsString;
@@ -32,9 +30,6 @@ public class ExceptionControllerTest {
 
     @Autowired
     private LocationConfig locationConfig;
-
-    @Autowired
-    private UserConfig userConfig;
 
     @LocalServerPort
     private int port;
@@ -55,16 +50,6 @@ public class ExceptionControllerTest {
     @BeforeEach
     public void setup() {
         path = locationConfig.getEndpoint() + ":" + port + "/api";
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
-    }
-
-    @Test()
-    public void throwsUnauthorisedJson() {
-		RestAssured.authentication = basic("wrong", "wrong");
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/locations/v1/listing")
-                .then()
-                .statusCode(HttpStatus.UNAUTHORIZED.value());
     }
 
 

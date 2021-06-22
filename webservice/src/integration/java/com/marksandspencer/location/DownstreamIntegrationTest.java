@@ -1,7 +1,6 @@
 package com.marksandspencer.location;
 
 import com.marksandspencer.location.configuration.LocationConfig;
-import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationGroup;
 import com.marksandspencer.location.domain.location.times.LocationTimes;
@@ -32,7 +31,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import java.util.ArrayList;
 import java.util.List;
 
-import static io.restassured.RestAssured.basic;
+
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.core.IsEqual.equalTo;
@@ -64,9 +63,6 @@ public class DownstreamIntegrationTest {
 
 	@Autowired
 	private LocationConfig locationConfig;
-
-	@Autowired
-	private UserConfig userConfig;
 
 	@LocalServerPort
 	private int port;
@@ -126,8 +122,6 @@ public class DownstreamIntegrationTest {
 	@BeforeEach
 	public void setup() {
 		path = locationConfig.getEndpoint() + ":" + port + "/api/locations/";
-		final UserConfig.User user = userConfig.getUser();
-		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedLocations = new ArrayList<>();
 
 		initialData = (int) locationRepository.count();

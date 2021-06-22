@@ -2,7 +2,6 @@ package com.marksandspencer.location.times;
 
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.location.configuration.LocationConfig;
-import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.domain.location.times.LocationTimes;
 import com.marksandspencer.location.repository.LocationTimesRepository;
 import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
@@ -29,7 +28,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.marksandspencer.utils.files.FileUtils.readFile;
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.skyscreamer.jsonassert.JSONAssert.assertEquals;
@@ -96,16 +94,11 @@ public class LocationTimesAcceptanceTest {
 
 	private static final String TEST_HEADER = "Test";
 
-	@Autowired
-	private UserConfig userConfig;
-
 	private List<LocationTimes> testEntities;
 
 
 	@BeforeEach
 	public void setup() {
-		final UserConfig.User user = userConfig.getUser();
-		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		testEntities = new ArrayList<>();
 	}
 

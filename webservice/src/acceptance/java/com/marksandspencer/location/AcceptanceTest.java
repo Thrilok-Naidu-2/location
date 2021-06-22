@@ -3,7 +3,6 @@ package com.marksandspencer.location;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.github.fge.jackson.JsonLoader;
-import com.marksandspencer.location.configuration.UserConfig;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import com.marksandspencer.location.service.LocationTimesUIService;
@@ -31,13 +30,11 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
-import static org.mockito.Matchers.anyObject;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -122,9 +119,6 @@ public class AcceptanceTest {
 
 	private static final String LOCATION_ID = "locations.listing.content.locationId";
 
-	@Autowired
-	private UserConfig userConfig;
-
 	@RegisterExtension
 	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
@@ -133,15 +127,6 @@ public class AcceptanceTest {
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
 	}
 
-
-	/**
-	 * Pre-test method to prepare the database for the tests.
-	 */
-	@BeforeEach
-	public void setup() {
-		final UserConfig.User user = userConfig.getUser();
-		RestAssured.authentication = basic(user.getName(), user.getPassword());
-	}
 
 	@Test
 	public void shouldGetLocation() {

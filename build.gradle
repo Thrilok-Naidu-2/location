@@ -42,6 +42,7 @@ subprojects {
 
 }
 def springBootVersion = '2.4.1'
+def newrelicVersion = '6.4.2'
 
 // These are all java code applications
 configure(subprojects.findAll {it.name in ["dataextract", "event-generator-all", "event-generator-groups-all", "extractor","extractor-data-integrity", "extractor-groups", "extractor-groups-data-integrity", "extractor-groups-meta", "extractor-times", "stackTest", "webservice", "webservice-meta"]}){
@@ -93,11 +94,12 @@ configure(subprojects.findAll {it.name in ["dataextract", "event-generator-all",
         implementation "org.springframework.boot:spring-boot-autoconfigure"
         implementation "org.springframework.boot:spring-boot-starter"
         implementation "org.springframework.boot:spring-boot-starter-actuator"
-        implementation "org.springframework.boot:spring-boot-starter-security"
         implementation "org.springframework.boot:spring-boot-starter-validation"
         implementation "org.springframework.boot:spring-boot-starter-web"
 
         testImplementation "org.springframework.boot:spring-boot-starter-test"
+
+        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
     }
 }
 
@@ -150,6 +152,9 @@ configure(subprojects.findAll {it.name in ["dataextract", "event-generator-all",
         container {
             user = '5128'
             workingDirectory = '/home/mns'
+            jvmFlags = [
+                    '-javaagent:/app/libs/newrelic-agent-' + newrelicVersion + '.jar'
+            ]
         }
     }
 
