@@ -17,7 +17,7 @@ locals {
     "Mismatch in SAP Site Code and International location Number at  ${var.service} Extractor" = {
       title       = "Mismatch in SAP Site Code and International location Number at  ${var.service} Extractor"
       widget_type = "widget_line"
-      query       = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='WARN' AND AND message LIKE 'are different for the given message' SINCE 1 day ago TIMESERIES"
+      query       = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='WARN' AND message LIKE '%are different for the given message%' SINCE 1 day ago TIMESERIES"
     }
 
 
