@@ -9,7 +9,7 @@ terraform {
 
   required_providers {
     newrelic = {
-      source = "newrelic/newrelic"
+      source  = "newrelic/newrelic"
       version = "2.21.1"
     }
     azurerm = {
@@ -22,6 +22,4 @@ terraform {
 # Configure the New Relic provider
 provider "newrelic" {
   region = "US"
-  account_id="2990960"
-  api_key="NRAK-YR7J8E12192OA9HD3RQ63OLWJP2"
 }
