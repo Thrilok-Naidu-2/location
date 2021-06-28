@@ -41,7 +41,7 @@ spec:
   providesApis:
     - location-webservice
     # - location-dataextract-openapi
-    # - location-events-asyncapi
+    - location-events-asyncapi
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
@@ -55,3 +55,16 @@ spec:
   system: Location
   definition:
     $text: https://github.com/DigitalInnovation/location-service/blob/openapi-docs/stage/webservice-openapi.json
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: location-events-asyncapi
+  description: The Location Webservice API
+spec:
+  type: asyncapi
+  lifecycle: experimental
+  owner: Data-Services
+  system: Location
+  definition:
+    $text: https://github.com/DigitalInnovation/location-service/tree/openapi-docs/stage/event-async.yaml 
