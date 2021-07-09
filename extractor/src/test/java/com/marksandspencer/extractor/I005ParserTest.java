@@ -46,7 +46,7 @@ public class I005ParserTest {
     @Mock
     private LocationConfig locationConfig;
 
-    private static final List<String> SALE_ORG_IDS_TO_IGNORE_FOR_SITE_VALIDATION = Arrays.asList("4000");
+    private static final List<String> SALE_ORG_IDS_TO_IGNORE_FOR_SITE_VALIDATION = Arrays.asList("6061");
 
     @BeforeEach
     public void setUp() {
