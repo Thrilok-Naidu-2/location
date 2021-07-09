@@ -149,7 +149,7 @@ public class LocationUpdateEventAcceptanceTest {
 
     @Test
     public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2bySalesOrg() throws Exception {
-        final String logmsg = "SapSiteCodeIntLocNo2 validation exception for salesOrg 4000";
+        final String logmsg = "SapSiteCodeIntLocNo2 validation exception for salesOrg 6061";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrg);
         when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(getMockedLocation());
         putMessageOnKafka(topic, messageForLocationUpdate);
