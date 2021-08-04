@@ -46,6 +46,20 @@ resource "pagerduty_service" "location-ext" {
   }
 }
 
+resource "pagerduty_service" "location-ext-times" {
+  name                    = var.location-ext-times-service
+  description             = "A Spring Boot Kafka consumer to enrich and transform location domain data from SAP with MongoAtlas as backend. Deployed in k8s"
+  acknowledgement_timeout = 600
+  escalation_policy       = data.pagerduty_escalation_policy.escalation_policy.id
+  alert_creation          = "create_alerts_and_incidents"
+  alert_grouping          = "time"
+  alert_grouping_timeout  = 10
+  incident_urgency_rule {
+    type    = "constant"
+    urgency = "severity_based"
+  }
+}
+
 resource "pagerduty_service" "location-jms" {
   name                    = var.location-jms-service
   description             = "A dumb bridge between a MQ queue (refer dependentService) and a kafka topic"
