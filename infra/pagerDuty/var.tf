@@ -13,3 +13,7 @@ variable "location-jms-service" {
 variable "location-ext-service" {
   type = string
 }
+
+variable "location-ext-times-service" {
+  type = string
+}
