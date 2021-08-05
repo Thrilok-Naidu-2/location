@@ -93,7 +93,7 @@ resource "pagerduty_service_dependency" "serving_location_web" {
   }
 }
 
-// ext -> web
+// ext -> dex
 resource "pagerduty_service_dependency" "serving_location_dex" {
   dependency {
     dependent_service {
@@ -102,6 +102,34 @@ resource "pagerduty_service_dependency" "serving_location_dex" {
     }
     supporting_service {
       id   = pagerduty_service.location-ext.id
+      type = "service"
+    }
+  }
+}
+
+// ext-times -> web
+resource "pagerduty_service_dependency" "serving_location_web_02" {
+  dependency {
+    dependent_service {
+      id   = pagerduty_service.location-web.id
+      type = "service"
+    }
+    supporting_service {
+      id   = pagerduty_service.location-ext-times.id
+      type = "service"
+    }
+  }
+}
+
+// ext-times -> web
+resource "pagerduty_service_dependency" "serving_location_dex_02" {
+  dependency {
+    dependent_service {
+      id   = pagerduty_service.location-dex.id
+      type = "service"
+    }
+    supporting_service {
+      id   = pagerduty_service.location-ext-times.id
       type = "service"
     }
   }
