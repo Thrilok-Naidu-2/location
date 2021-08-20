@@ -47,7 +47,7 @@ apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
   name: location-webservice
-  description: The Location Webservice API
+  description: REST APIs for Location/Site domain
 spec:
   type: openapi
   lifecycle: production
@@ -60,7 +60,7 @@ apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
   name: location-events
-  description: The Location Webservice API
+  description: Event APIs for Location/Site domain
 spec:
   type: asyncapi
   lifecycle: production
