@@ -29,7 +29,7 @@ public class KafkaMessageParser {
             I0882Message i0882Message  = unmarshal((String) record.value());
             return i0882Message;
         } catch (Exception e) {
-            logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
+            logger.error("Invalid XML. Unable to read message from Kafka.", e);
             throw e;
         }
     }

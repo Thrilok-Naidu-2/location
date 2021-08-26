@@ -27,7 +27,7 @@ public class KafkaMessageHandler {
 			logger.info("Message Parsed successfully.");
 			process(i0882Message);
 		} catch (Exception e) {
-			logger.error("Processing message failed.", e);
+			logger.error("Message processing failed.", e);
 		} finally {
 			MDC.clear();
 		}

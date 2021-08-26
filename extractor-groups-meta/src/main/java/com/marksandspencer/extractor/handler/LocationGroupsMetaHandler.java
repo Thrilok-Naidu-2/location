@@ -37,7 +37,7 @@ public class LocationGroupsMetaHandler {
 			I0006Message i0006Message = kafkaMessageParser.unmarshalI0006Message(record);
 			process(i0006Message);
 		} catch (Exception e) {
-			logger.error("Processing message failed.", e);
+			logger.error("Message processing failed.", e);
 		} finally {
 			MDC.clear();
 		}
