@@ -61,7 +61,7 @@ public class LocationGroupsExtractor {
                 MDC.put(MDC_KEY_TRANSACTION_ID, UUID.randomUUID().toString());
                 MDC.put(MDC_KEY_OFFSET, String.valueOf(record.offset()));
 
-                logger.info("STARTED: Reading message from Kafka for Location Group.");
+                logger.debug("STARTED: Reading message from Kafka for Location Group.");
 
                 i0006Message = (I0006Message) FileUtils.convertXmlStringToObject((String) record.value(), I0006Message.class);
                 extractMessageId(i0006Message);
@@ -69,9 +69,9 @@ public class LocationGroupsExtractor {
                 metaDataMap.put("offset", String.valueOf(record.offset()));
                 this.locationGroupMessageHandler.processMessage(i0006Message, metaDataMap);
 
-                logger.info("Message successfully read from Kafka ");
+                logger.debug("Message successfully read from Kafka ");
             } catch (Exception e) {
-                logger.info("Reading message from Kafka failed ", e);
+                logger.warn("Reading message from Kafka failed ", e);
                 throw e;
             }
 

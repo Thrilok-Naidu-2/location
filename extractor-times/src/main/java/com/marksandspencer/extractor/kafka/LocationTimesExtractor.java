@@ -54,7 +54,7 @@ public class LocationTimesExtractor {
             MDC.put(MDC_KEY_TRANSACTION_ID, UUID.randomUUID().toString());
             MDC.put(MDC_KEY_OFFSET, String.valueOf(record.offset()));
 
-            logger.info("STARTED: Message processing for location times.");
+            logger.debug("STARTED: Message processing for location times.");
 
             I005Message i005Message = unmarshal(record);
 
@@ -64,7 +64,7 @@ public class LocationTimesExtractor {
 
             processLocationTimes(allLocationTimes);
 
-            logger.info("FINISHED: Message processing for location times.");
+            logger.debug("FINISHED: Message processing for location times.");
 
         } finally {
             MDC.clear();
@@ -75,7 +75,7 @@ public class LocationTimesExtractor {
 
     private I005Message unmarshal(ConsumerRecord<?, ?> record) {
         try {
-            logger.info("Unmarshalling message.");
+            logger.debug("Unmarshalling message.");
             return i005MessageMarshaller.unmarshal(record);
         } catch (Exception e) {
             logger.error("Error while unmarshalling message.", e);
@@ -96,7 +96,7 @@ public class LocationTimesExtractor {
 
     private List<LocationTimes> getAllLocationTimes(I005Message i005Message) {
         try {
-            logger.info("Parsing message.");
+            logger.debug("Parsing message.");
             return i005MessageParser.parse(i005Message);
         } catch (Exception e) {
             logger.error("Error while parsing message.", e);
@@ -107,7 +107,7 @@ public class LocationTimesExtractor {
     private void processLocationTimes(List<LocationTimes> allLocationTimes) {
         try {
             int locationSize = allLocationTimes != null ? allLocationTimes.size() : 0;
-            logger.info("Processing location times for " + locationSize + " locations.");
+            logger.debug("Processing location times for " + locationSize + " locations.");
 
             locationTimesUpdateHandler.processLocationTimes(allLocationTimes);
         } catch (Exception e) {

@@ -123,11 +123,11 @@ public class I005Parser {
 
     private boolean isSapSiteCodeEqualsIntLocNo2(String siteId, String intLocNo2, String salesOrg) {
 	    boolean isSapSiteCodeEqualsIntLocNo2;
-        logger.info("sapSiteCode {} and IntLocNo2 {}", siteId, intLocNo2);
+        logger.debug("sapSiteCode {} and IntLocNo2 {}", siteId, intLocNo2);
 
         if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation() != null) {
 			if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(salesOrg)) {
-				logger.info("SapSiteCodeIntLocNo2 validation exception for salesOrg {}", salesOrg);
+				logger.debug("SapSiteCodeIntLocNo2 validation exception for salesOrg {}", salesOrg);
 				return true;
 			}
 		}
@@ -415,7 +415,7 @@ public class I005Parser {
 				if (isValidLegacyShortDescLength(customer.getLastName())) {
 					return customer.getLastName();
 				} else {
-					logger.info("Incompatible length for legacyShortDesc: " + customer.getLastName() + ". Should be 2 | 3 chars, ignoring.");
+					logger.warn("Incompatible length for legacyShortDesc: " + customer.getLastName() + ". Should be 2 | 3 chars, ignoring.");
 				}
 			}
 		}

@@ -36,7 +36,7 @@ public class KafkaMessageHandler {
 	public void process(final I0882Message message) {
 		logWithMessageId(message);
 		logWithIDocNumber(message);
-		logger.info("Processing message.");
+		logger.debug("Processing message.");
 		dataIntegrityHandler.processMessage(message);
 	}
 

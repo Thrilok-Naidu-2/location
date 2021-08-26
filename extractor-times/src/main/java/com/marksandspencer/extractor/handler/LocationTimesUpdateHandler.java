@@ -42,7 +42,7 @@ public class LocationTimesUpdateHandler {
         try {
             MDC.put(MDC_KEY_LOCATION_ID, locationTimes.getLocationId());
 
-            logger.info("Processing location times for location.");
+            logger.debug("Processing location times for location.");
 
             processTradingHours(locationTimes);
 
@@ -65,11 +65,11 @@ public class LocationTimesUpdateHandler {
                 .orElse(null);
 
         if (existingLocationTimes == null) {
-            logger.info("Location times does not exist yet.");
+            logger.debug("Location times does not exist yet.");
 
             saveLocationTimes(locationTimes);
         } else {
-            logger.info("Location times already exists.");
+            logger.debug("Location times already exists.");
 
             OperationalTimesSchedule newTradingHours = locationTimes.getTradingHours();
 
@@ -80,14 +80,14 @@ public class LocationTimesUpdateHandler {
             Instant existingTimestamp = existingTradingHours != null ? existingTradingHours.getLastUpdatedSource() : null;
 
             if (isMoreRecentOrSameAsExisting(newTimestamp, existingTimestamp)) {
-                logger.info("Updating trading hours for existing location times.");
+                logger.debug("Updating trading hours for existing location times.");
 
                 //In the future, the existing location times can have already different type of times set, therefore we set and save the trading hours on that document.
                 existingLocationTimes.setTradingHours(newTradingHours);
 
                 saveLocationTimes(existingLocationTimes);
             } else {
-                logger.info("Trading hours are not the most recent. Ignoring.");
+                logger.debug("Trading hours are not the most recent. Ignoring.");
             }
         }
     }
@@ -107,7 +107,7 @@ public class LocationTimesUpdateHandler {
         int cmp = newTimestamp.compareTo(existingTimestamp);
 
         if (cmp == 0 ) {
-            logger.info("Duplicate message. Overwriting.");
+            logger.debug("Duplicate message. Overwriting.");
         }
 
         return cmp >= 0;

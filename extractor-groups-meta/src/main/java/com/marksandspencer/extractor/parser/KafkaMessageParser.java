@@ -29,7 +29,7 @@ public class KafkaMessageParser {
             MDC.put("offset", Objects.toString(record.offset()));
             logger.info("Reading message from Kafka");
             I0006Message i0006Message = (I0006Message) FileUtils.convertXmlStringToObject((String) record.value(), I0006Message.class);
-            logger.info("Message successfully read from Kafka");
+            logger.debug("Message successfully read from Kafka");
             return i0006Message;
         } catch (Exception e) {
             logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);

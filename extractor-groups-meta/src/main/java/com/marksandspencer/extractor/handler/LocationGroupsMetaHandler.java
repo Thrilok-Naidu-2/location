@@ -45,7 +45,7 @@ public class LocationGroupsMetaHandler {
 
 	private void process(final I0006Message message) {
 		logWithMessageId(message);
-		logger.info("Processing message.");
+		logger.debug("Processing message.");
 		List<LocationGroupsMetaData> metaDataList = metaDataParser.parse(message);
 		saveLocationGroupsMetaData(metaDataList);
 	}
@@ -62,7 +62,7 @@ public class LocationGroupsMetaHandler {
 	protected void saveLocationGroupsMetaData(final List<LocationGroupsMetaData> metaDataList) {
 		try {
 			locationGroupsMetaDataRepository.saveAll(metaDataList);
-			logger.info("metaData is saved");
+			logger.debug("metaData is saved");
 		} catch (Exception e) {
 			logger.error("metaData could not be saved", e);
 		}

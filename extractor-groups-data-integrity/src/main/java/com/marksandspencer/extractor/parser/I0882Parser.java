@@ -113,7 +113,7 @@ public class I0882Parser {
 				dataIntegrityResult.setMessageId(message.getHeader().getMessageId());
 				dataIntegrityResult.setMessageType(mdInterface.getMessageType());
 				dataIntegrityResult.setIdocType(mdInterface.getIdocType());
-				logger.info("DataIntegrityResult Created");
+				logger.debug("DataIntegrityResult Created");
 			}
 
 			//do not save if interfacetype is not I0006
