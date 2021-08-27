@@ -76,7 +76,7 @@ public class I005MessageParser {
 
 			MDC.put(MDC_KEY_SITE_ID, locationId);
 
-			logger.info("Parsing location times for site.");
+			logger.debug("Parsing location times for site.");
 
 			OperationalTimesSchedule tradingHours = retrieveTradingHours(site, messageTimestamp, messageId);
 

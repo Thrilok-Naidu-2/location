@@ -50,7 +50,7 @@ public class LocationExtractor {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", String.valueOf(record.offset()));
 
-            logger.info("STARTED: Message processing for locations.");
+            logger.debug("STARTED: Message processing for locations.");
 
             SiteCdf siteCdf = unmarshal(record);
 
@@ -60,7 +60,7 @@ public class LocationExtractor {
 
             processLocations(locationList);
 
-            logger.info("FINISHED: Message processing for locations.");
+            logger.debug("FINISHED: Message processing for locations.");
 
         } finally {
             MDC.clear();
@@ -73,7 +73,7 @@ public class LocationExtractor {
     private void processLocations(final List<Location> locationList) {
         try {
             final int locationSize = (locationList != null ? locationList.size() : 0);
-            logger.info(locationSize + " locations found ");
+            logger.debug(locationSize + " locations found ");
 
             locationUpdateHandler.processLocations(locationList);
         } catch (Exception e) {
@@ -84,7 +84,7 @@ public class LocationExtractor {
 
     private List<Location> getAllLocations(final SiteCdf siteCdf) {
         try {
-            logger.info("Parsing record");
+            logger.debug("Parsing record");
             return i005Parser.parse(siteCdf);
         } catch (Exception e) {
             logger.error("Unsuccessfully parsed record ", e);
@@ -94,7 +94,7 @@ public class LocationExtractor {
 
     private SiteCdf unmarshal(ConsumerRecord<?, ?> record) {
         try {
-            logger.info("Unmarshalling message.");
+            logger.debug("Unmarshalling message.");
             return siteCdfMessageMarshaller.unmarshal(record);
         } catch (Exception e) {
             logger.error("Error while unmarshalling message.", e);

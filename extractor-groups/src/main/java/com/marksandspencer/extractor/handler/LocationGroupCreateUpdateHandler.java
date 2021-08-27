@@ -60,7 +60,7 @@ public class LocationGroupCreateUpdateHandler {
                 processEachLocationsGroups(glnLocationGroups);
                 glnLocationGroupsRepository.save(glnLocationGroups);
             } else {
-                logger.info("Location's groups are more recent than location group master. So ignoring");
+                logger.debug("Location's groups are more recent than location group master. So ignoring");
             }
 
         }
@@ -147,23 +147,23 @@ public class LocationGroupCreateUpdateHandler {
     private void processLocationGroupMaster(List<LocationGroup> locationGroupMasterMainList) {
         for (LocationGroup locationGroup : locationGroupMasterMainList) {
             MDC.put(MDC_KEY_LOCATION_GROUP_ID, locationGroup.getLocationGroupId());
-            logger.info("Processing the Location group Info.");
+            logger.debug("Processing the Location group Info.");
             LocationGroup existingLocationGroup = locationGroupRepository
                     .findById(locationGroup.getLocationGroupId())
                     .orElse(null);
             if (existingLocationGroup == null) {
-                logger.info("Location group does not exist yet with id " + locationGroup.getLocationGroupId());
+                logger.debug("Location group does not exist yet with id " + locationGroup.getLocationGroupId());
                 locationGroupRepository.save(locationGroup);
                 logger.info("Location group saved successfully");
             } else {
-                logger.info("Location group already exist.");
+                logger.debug("Location group already exist.");
                 Instant newTimestamp = locationGroup.getLastUpdatedSource();
                 Instant existingTimestamp = existingLocationGroup.getLastUpdatedSource();
                 if (isMoreRecentOrSameAsExisting(newTimestamp, existingTimestamp)) {
                     locationGroupRepository.save(locationGroup);
                     logger.info("Location group updated successfully");
                 } else {
-                    logger.info("Location group is not the most recent. Ignoring. Existing time stamp " + existingTimestamp + " and recent time stamp"  + newTimestamp);
+                    logger.debug("Location group is not the most recent. Ignoring. Existing time stamp " + existingTimestamp + " and recent time stamp"  + newTimestamp);
                 }
             }
         }
@@ -181,7 +181,7 @@ public class LocationGroupCreateUpdateHandler {
         }
         int cmp = newTimestamp.compareTo(existingTimestamp);
         if (cmp == 0 ) {
-            logger.info("Duplicate message. Overwriting.");
+            logger.debug("Duplicate message. Overwriting.");
         }
         return cmp >= 0;
     }

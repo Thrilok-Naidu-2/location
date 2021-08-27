@@ -51,7 +51,7 @@ public class LocationUpdateMessageHandler {
         if (locationIsMoreRecentOrSameAsLocation(location, existingLocation)) {
             processMessage(location, existingLocation);
         } else {
-            logger.info("Location not most recent Ignoring");
+            logger.debug("Location not most recent Ignoring");
         }
     }
 
@@ -71,17 +71,17 @@ public class LocationUpdateMessageHandler {
 
         final int cmp = locationLastUpdatedSource.compareTo(comparisonLocationLastUpdatedSource);
         if (cmp == 0 ) {
-            logger.info("Duplicate location. Overwriting");
+            logger.debug("Duplicate location. Overwriting");
         }
 
         return cmp >= 0;
     }
 
     private void processMessage(final Location location, final Location existingLocation) {
-        logger.info("Saving location.");
+        logger.debug("Saving location.");
         locationRepository.save(location);
 
-        logger.info("Processing events for location.");
+        logger.debug("Processing events for location.");
         final LocationUpdateEvent event = buildUpdateEvent(location, existingLocation);
         if (event.getEventMetaData() != null
                 && event.getEventMetaData().getChangedAttributes() != null
@@ -171,11 +171,11 @@ public class LocationUpdateMessageHandler {
             MDC.put("locationId", location.getLocationId());
             final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
             if (existingLocation == null) {
-                logger.info("Location does not exist yet");
+                logger.debug("Location does not exist yet");
                 locationRepository.save(location);
-                logger.info("New Location saved successfully");
+                logger.debug("New Location saved successfully");
             } else {
-                logger.info("Location already exists");
+                logger.debug("Location already exists");
                 processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
                 logger.info("Location updated successfully");
             }

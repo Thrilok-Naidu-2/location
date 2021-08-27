@@ -95,7 +95,7 @@ public class I0006MessageValidator {
         try {
             return ParentGroupType.valueOf(parentGroupId);
         } catch (IllegalArgumentException iae) {
-            logger.debug("Ignoring Location group wiht invalid Parent Group Id" + parentGroupId);
+            logger.info("Ignoring Location group with invalid Parent Group Id" + parentGroupId);
             return null;
         }
     }

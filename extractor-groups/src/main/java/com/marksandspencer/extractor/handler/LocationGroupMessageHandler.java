@@ -87,7 +87,7 @@ public class LocationGroupMessageHandler {
     private boolean hasReplacedSapSiteCodeWithGln(GlnLocationGroupMessage glnLocationGroupMessage) {
         final String sapSiteCode = glnLocationGroupMessage.getGln();
         if (sapSiteCode.length() < 4) {
-            logger.debug("Invalid SAP site code " + glnLocationGroupMessage.getGln());
+            logger.warn("Invalid SAP site code " + glnLocationGroupMessage.getGln());
             return false;
         }
         final String trimmedSapSiteCode = StringUtils.substring(sapSiteCode,  - 4);

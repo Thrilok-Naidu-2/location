@@ -24,7 +24,7 @@ public class KafkaMessageHandler {
 	public void process(final ConsumerRecord<?, ?> record) {
 		try {
 			I0882Message i0882Message = kafkaMessageParser.unmarshal(record);
-			logger.info("Message Parsed successfully.");
+			logger.debug("Message Parsed successfully.");
 			process(i0882Message);
 		} catch (Exception e) {
 			logger.error("Processing message failed.", e);
@@ -36,7 +36,7 @@ public class KafkaMessageHandler {
 	public void process(final I0882Message message) {
 		logWithMessageId(message);
 		logWithIDocNumber(message);
-		logger.info("Processing message.");
+		logger.debug("Processing message.");
 		dataIntegrityHandler.processMessage(message);
 	}
 
