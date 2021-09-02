@@ -123,7 +123,6 @@ public abstract class BaseExtractAcceptanceTests {
 
     @BeforeEach
     public void setup() {
-        setAuthentication();
         deleteAll();
         buildTestFixture();
     }
@@ -238,11 +237,6 @@ public abstract class BaseExtractAcceptanceTests {
         assertCreatedAndExpiryTime(completedMessage);
 
         return completedMessage;
-    }
-
-    protected void setAuthentication() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 
     protected void buildTestFixture() {
