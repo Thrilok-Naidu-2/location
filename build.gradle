@@ -11,7 +11,7 @@ plugins {
 }
 
 
-apply from: 'gradleHelper/utils.gradle'
+apply from: 'gradle/utils.gradle'
 apply plugin: "com.github.ManifestClasspath"
 
 System.setProperty("sonar.host.url", "https://sonar-mainframeservices.platform.mnscorp.net")

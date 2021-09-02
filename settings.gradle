@@ -1,7 +1,7 @@
 
 pluginManagement {
 
-    apply from: 'gradleHelper/utils.gradle'
+    apply from: 'gradle/utils.gradle'
 
     repositories {
         maven {
