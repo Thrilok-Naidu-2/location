@@ -45,11 +45,9 @@ public class I005MessageValidator {
 	public boolean isValidSite(final I005Message.Site site) {
 
 		if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
-			logger.error(
-					"One or more mandatory parameters is missing/invalid in I005 Message. "
-							+ " intlLocNo1 is " + site.getIntlLocNo1()
-							+ " intlLocNo2 is " + site.getIntLocNo2()
-							+ " intLocNoInd is " + site.getIntLocNoInd());
+			logger.info("One or more mandatory parameters is missing/invalid in I005 Message. "
+							+ "Not a site/location message. intlLocNo1 is {} intlLocNo2 is {} intLocNoInd is {}",
+					site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
 			return false;
 		}
 		return true;
