@@ -27,7 +27,7 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
 
     private static final String DATA_EXTRACT_PATH = "/api/locations/v1/times/dataextract";
 
-    private static final String RESOURCE_URL_HEAD = "https://esdevdataextractblob.blob.core.windows.net";
+    private static final String RESOURCE_URL_HEAD = "https://esecpdevdataextractblob.blob.core.windows.net";
 
     private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-location-times.schema.json";
 

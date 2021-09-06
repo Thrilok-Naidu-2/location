@@ -23,6 +23,9 @@ public class ApplicationConfig {
 	/**
 	 * This is used in the LocationTime persistence class when setting the name of the collection in the database.
 	 */
+	@Value("${spring.data.mongodb.dataExtractStatusCollectionName}")
+	private String dataExtractStatusCollectionName;
+
 	@Value("${spring.data.mongodb.locationTimesCollection}")
 	private String locationTimesCollection;
 
@@ -38,6 +41,10 @@ public class ApplicationConfig {
 
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
+	}
+
+	public String getDataExtractStatusCollectionName() {
+		return dataExtractStatusCollectionName;
 	}
 
 	public String getLocationTimesCollection() {
