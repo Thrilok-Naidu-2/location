@@ -472,7 +472,7 @@ public class I005Parser {
     private boolean isValidSite(final SiteCdf.Site site) {
         boolean isValid;
         if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
-			logger.warn(
+			logger.info(
 					"One or more mandatory parameters is missing/invalid in I005 Message. "
 							+ " intlLocNo1 is {} intlLocNo2 is {} intLocNoInd is {}",
 					site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());

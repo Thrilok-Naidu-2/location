@@ -41,12 +41,11 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
+@ActiveProfiles("acceptanceTest")
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
 public class LocationUpdateEventAcceptanceTest {
@@ -113,7 +112,6 @@ public class LocationUpdateEventAcceptanceTest {
 
     @Test
     public void processKafkaMessageForNewLocationShouldNotEmitEvents() throws Exception {
-        when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(null);
         putMessageOnKafka(topic, locationMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(300);
@@ -124,7 +122,6 @@ public class LocationUpdateEventAcceptanceTest {
     @Test
     public void processKafkaMessageForExistingLocationShouldEmitEvents() throws Exception {
         final String messageForLocationUpdate = FileUtils.readFile(updatedLocationFileName);
-        when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(getMockedLocation());
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
@@ -134,7 +131,6 @@ public class LocationUpdateEventAcceptanceTest {
     public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2() throws Exception {
         final String logmsg = "sapSiteCode 0429 and IntLocNo2 00439 are different for the given message";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileName);
-        when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(getMockedLocation());
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
@@ -151,14 +147,13 @@ public class LocationUpdateEventAcceptanceTest {
     public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2bySalesOrg() throws Exception {
         final String logmsg = "SapSiteCodeIntLocNo2 validation exception for salesOrg 6061";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrg);
-        when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(getMockedLocation());
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
         verify(appender, atLeastOnce()).doAppend(captor.capture());
         assertTrue(
                 captor.getAllValues().stream()
-                        .filter(event -> Level.INFO.equals(event.getLevel()))
+                        .filter(event -> Level.DEBUG.equals(event.getLevel()))
                         .map(ILoggingEvent::getFormattedMessage)
                         .anyMatch(logmsg::equals)
         );
@@ -168,7 +163,6 @@ public class LocationUpdateEventAcceptanceTest {
     public void processKafkaMessageForSapSiteCodeEqualsIntLocNo2() throws Exception {
         final String logmsg = "sapSiteCode 1234 and IntLocNo2 1234 are different for the given message";
         final String messageForLocationUpdate = FileUtils.readFile(validationLocationFileName);
-        when(locationRepository.findByLocationId(mockedLocationId)).thenReturn(getMockedLocation());
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
