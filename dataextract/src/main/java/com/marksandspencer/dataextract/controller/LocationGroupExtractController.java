@@ -20,7 +20,7 @@ public class LocationGroupExtractController extends AbstractExtractController {
         super(dataExtractService, responseBuilder);
     }
 
-    @RequestMapping(value = "/dataextract/group", method = RequestMethod.GET)
+    @RequestMapping(value = "/dataextract/groups", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getDataExtract()  {
         return super.getDataExtract();
     }
