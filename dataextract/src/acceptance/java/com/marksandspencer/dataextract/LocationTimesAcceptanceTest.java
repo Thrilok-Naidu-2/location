@@ -25,7 +25,7 @@ public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
 
     private static final String EXTRACT_NAME = LocationTimesExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
-    private static final String DATA_EXTRACT_PATH = "/api/locations/v1/times/dataextract";
+    private static final String DATA_EXTRACT_PATH = "/api/locations/v1/dataextract/times";
 
     private static final String RESOURCE_URL_HEAD = "https://esecpdevdataextractblob.blob.core.windows.net";
 

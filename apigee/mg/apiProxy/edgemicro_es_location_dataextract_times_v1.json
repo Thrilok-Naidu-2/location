@@ -12,7 +12,7 @@
     }
   },
   "host": "location-service-dataextract",
-  "basePath": "/api/locations/v1/times/dataextract",
+  "basePath": "/api/locations/v1/dataextract/times",
 
   "schemes": [
     "http"
