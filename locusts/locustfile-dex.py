@@ -11,11 +11,11 @@ class DexTests(TaskSet):
 
     @task(1)
     def locations_times(self):
-        lib.get_http_request(self.client, url="/api/locations/v1/times/dataextract")
+        lib.get_http_request(self.client, url="/api/locations/v1/dataextract/times")
 
     @task(1)
     def locations_groups(self):
-        lib.get_http_request(self.client, url="/api/locations/v1/group/dataextract")
+        lib.get_http_request(self.client, url="/api/locations/v1/dataextract/groups")
 
 
 class DataextractUser(HttpLocust):

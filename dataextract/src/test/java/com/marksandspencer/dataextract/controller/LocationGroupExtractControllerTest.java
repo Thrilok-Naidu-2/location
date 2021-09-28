@@ -4,7 +4,7 @@ import org.mockito.InjectMocks;
 
 public class LocationGroupExtractControllerTest extends AbstractExtractControllerTest {
 
-    private static final String LOCATION_GROUP_DATAEXTRACT_PATH = "/api/locations/v1/group/dataextract";
+    private static final String LOCATION_GROUP_DATAEXTRACT_PATH = "/api/locations/v1/dataextract/groups";
 
     @InjectMocks
     private LocationGroupExtractController locationGroupExtractController;
