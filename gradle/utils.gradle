@@ -7,7 +7,8 @@ ext {
     lookupDockerRegistryPassword = this.&lookupDockerRegistryPassword
     lookupSslKeysDirectory = this.&lookupSslKeysDirectory
     getApplicationCredentials = this.&getApplicationCredentials
-    nexusUrl = "https://nexus-mainframeservices.platform.mnscorp.net"
+    nexusUsername = "Y3344667"
+    nexusUrl = "https://nexus-etseun.shsrv.platform.mnscorp.net"
 }
 
 def lookupDockerHost() {
@@ -15,7 +16,7 @@ def lookupDockerHost() {
 }
 
 def lookupESRegistryHost() {
-    System.getenv("DOCKER_REGISTRY_URL") ?: "registry-mainframeservices.platform.mnscorp.net"
+    System.getenv("DOCKER_REGISTRY_URL") ?: "registry-etseun.shsrv.platform.mnscorp.net"
 }
 
 def lookupDockerRegistryUser() {

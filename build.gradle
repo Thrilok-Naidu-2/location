@@ -14,7 +14,7 @@ plugins {
 apply from: 'gradle/utils.gradle'
 apply plugin: "com.github.ManifestClasspath"
 
-System.setProperty("sonar.host.url", "https://sonar-mainframeservices.platform.mnscorp.net")
+System.setProperty("sonar.host.url", "https://sonar-etseun.shsrv.platform.mnscorp.net")
 //----- Security (when 'sonar.forceAuthentication' is set to 'true')
 System.setProperty("sonar.projectName", "location-service")
 System.setProperty("sonar.scm.disabled", "true")
