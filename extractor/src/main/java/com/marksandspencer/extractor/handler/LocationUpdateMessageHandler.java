@@ -80,6 +80,7 @@ public class LocationUpdateMessageHandler {
     private void processMessage(final Location location, final Location existingLocation) {
         logger.debug("Saving location.");
         locationRepository.save(location);
+        logger.info("Existing Location updated successfully");
 
         logger.debug("Processing events for location.");
         final LocationUpdateEvent event = buildUpdateEvent(location, existingLocation);
@@ -173,7 +174,7 @@ public class LocationUpdateMessageHandler {
             if (existingLocation == null) {
                 logger.debug("Location does not exist yet");
                 locationRepository.save(location);
-                logger.debug("New Location saved successfully");
+                logger.info("New Location saved successfully");
             } else {
                 logger.debug("Location already exists");
                 processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
