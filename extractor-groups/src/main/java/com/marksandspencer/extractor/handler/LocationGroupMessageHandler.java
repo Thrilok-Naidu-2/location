@@ -16,6 +16,7 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -32,6 +33,8 @@ import static com.marksandspencer.extractor.parser.I0006MessageParser.CREATED_TI
 public class LocationGroupMessageHandler {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    private static final String MDC_KEY_GLN_LOCATION_GROUP_ID = "glnlocationGroupId";
 
     private I0006MessageParser i0006MessageParser;
 
@@ -69,6 +72,7 @@ public class LocationGroupMessageHandler {
             if (!hasReplacedSapSiteCodeWithGln(glnLocationGroupMessage)) {
                 continue;
             }
+            MDC.put(MDC_KEY_GLN_LOCATION_GROUP_ID, glnLocationGroupMessage.getGln());
             GlnLocationGroups existingGlnLocationGroups = glnLocationGroupsRepository
                     .findById(glnLocationGroupMessage.getGln())
                     .orElse(null);
@@ -81,6 +85,7 @@ public class LocationGroupMessageHandler {
                     logger.debug("This message, at offset is " + messageMetaData.get("offset") + " already processed");
                 }
             }
+            MDC.remove(MDC_KEY_GLN_LOCATION_GROUP_ID);
         }
     }
 
@@ -132,10 +137,12 @@ public class LocationGroupMessageHandler {
         }
         if (CollectionUtils.isEmpty(existingGlnLocationGroupsMessage.getLocationGroupMessageList())) {
             this.glnLocationGroupsRepository.deleteById(glnLocationGroupMessageToProcess.getGln());
+            logger.info("Existing GLN Location Group deleted successfully.");
         } else {
             GlnLocationGroups glnLocationGroups = hierarchizeGlnLocationGroupMesage(existingGlnLocationGroupsMessage);
             updateGlnLocationGroupsMetaData(glnLocationGroups, messageMetaData);
             this.glnLocationGroupsRepository.save(glnLocationGroups);
+            logger.info("Existing GLN Location Group updated successfully.");
         }
     }
 
@@ -157,6 +164,7 @@ public class LocationGroupMessageHandler {
             GlnLocationGroups glnLocationGroups = hierarchizeGlnLocationGroupMesage(glnLocationGroupMessage);
             updateGlnLocationGroupsMetaData(glnLocationGroups, messageMetaData);
             this.glnLocationGroupsRepository.save(glnLocationGroups);
+            logger.info("New GLN Location Group saved successfully.");
         }
     }
 
