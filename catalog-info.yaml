@@ -64,8 +64,6 @@ kind: API
 metadata:
   name: location-events
   description: Event APIs for Location/Site domain
-  annotations:
-    mnscorp.net/apigee-mg-onboarding-creds-path: 'https://github.com/DigitalInnovation/service-whisks/blob/master/infra/apigee/edge/resources/developerAppCredentials.csv'
 spec:
   type: asyncapi
   lifecycle: production
