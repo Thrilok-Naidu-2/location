@@ -32,6 +32,7 @@ import java.util.List;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.core.IsEqual.equalTo;
+import static org.hamcrest.core.StringContains.containsString;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
@@ -72,6 +73,12 @@ public class AcceptanceTest {
 	private final String locationsIds = "ids";
 
 	private final String sapSiteCodes = "/sapSiteCodes";
+
+	private static final String message = "message";
+
+	private static final String BODY_POST_MALFORMED_PRODUCTID_JSON = "{\"sapSiteCode\": }\"X\"}";
+
+	private static final String errorMessageForMalformedJson = "JSON parse error: Unexpected character ('}' (code 125))";
 
 	private final String mockSalesOrganisation = "1000";
 
@@ -447,6 +454,16 @@ public class AcceptanceTest {
 			e.printStackTrace();
 		}
 		return null;
+	}
+
+	@Test
+	public void shouldThrowExceptionForMalformedJson() {
+		final String path = baseUrl + port + locationServiceUri + getLocationByLocationsId + sapSiteCodes ;
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.body(BODY_POST_MALFORMED_PRODUCTID_JSON)
+				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+				.body(message, containsString(errorMessageForMalformedJson))
+				.and().body(message, containsString("Info Reference:"));
 	}
 
 	@Test
