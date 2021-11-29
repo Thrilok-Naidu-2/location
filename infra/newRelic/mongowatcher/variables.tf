@@ -1,0 +1,21 @@
+variable "service"{
+    type = string
+}
+
+variable "application"{
+    type = string
+}
+
+variable "env"{
+    type = string
+}
+
+variable "jiraAuth" {
+    type = string
+    sensitive   = true
+}
+
+locals {
+    filter_service = "app='location-${var.app}-${var.env}' AND namespace_name='esi-${var.env}'"
+    filter_ext_service = "app='${var.service}-${var.application}' AND namespace_name='esi-${var.env}'"
+}

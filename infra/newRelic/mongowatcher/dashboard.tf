@@ -1,0 +1,42 @@
+# List dashboard->page->widgets
+locals {
+
+  dashboard = {
+    "Metrics" = [
+      {
+        title = "Logs from ${var.env}"
+        widget_type = "widget_line"
+        query = "FROM Log SELECT count(*) WHERE ${local.filter_service} SINCE 1 day ago TIMESERIES"
+      }
+    ]
+    "Alerts" = values(local.alerts)
+    "Event Reconciliation" = [
+      {
+        title = "Extractor mongo update count"
+        query = "FROM Log SELECT count(*) WHERE ${local.filter_ext_service} AND level='INFO' AND message IN ('New Location saved successfully', 'Existing Location updated successfully') SINCE 1 day ago"
+      },
+      {
+        title = "Mongowatcher events count"
+        query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND message LIKE 'Event with resume token%' SINCE 1 day ago"
+      },
+      {
+        title = "Location ids saved in Extractor"
+        widget_type = "widget_table"
+        query = "FROM Log SELECT locationId WHERE ${local.filter_ext_service} AND message IN ('New Location saved successfully', 'Existing Location updated successfully') ORDER BY timestamp SINCE 1 days ago"
+        column = 1
+        row = 6
+        widget_height = 3
+        widget_width = 9
+      },
+      {
+        title = "Location ids in Mongowatcher"
+        widget_type = "widget_table"
+        query = "FROM Log SELECT capture(message, r'Event with resume token [A-Z|0-9]* for document Id (?P<LocationId>\d*).*published to offset[A-Z|a-z|0-9| ]*')  WHERE ${local.filter_service} AND message LIKE 'Event with resume token%' ORDER BY timestamp ASC since 1 day ago"
+        column = 1
+        row = 6
+        widget_height = 3
+        widget_width = 9
+      }
+    ]
+  }
+}
