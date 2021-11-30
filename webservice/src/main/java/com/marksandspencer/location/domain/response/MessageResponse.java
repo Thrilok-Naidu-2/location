@@ -9,7 +9,6 @@ import javax.xml.bind.annotation.XmlValue;
 /**
  * Used to make consistent response for json or xml.
  */
-@XmlRootElement(name = "message")
 @JsonRootName(value = "message")
 public class MessageResponse {
 

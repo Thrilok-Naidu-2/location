@@ -12,6 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
@@ -34,25 +35,25 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(LocationAlreadyExistsException.class)
 	public ResponseEntity<MessageResponse> locationAlreadyExistsExceptionHandler(final LocationAlreadyExistsException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(NoLocationFoundException.class)
 	public ResponseEntity<MessageResponse> noLocationFoundExceptionHandler(final NoLocationFoundException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), HttpStatus.NOT_FOUND);
 	}
 
 	@ExceptionHandler(NoLocationTimesFoundException.class)
 	public ResponseEntity<MessageResponse> noLocationTimesFoundExceptionHandler(final NoLocationTimesFoundException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), HttpStatus.NOT_FOUND);
 	}
 
 	@ExceptionHandler(ValidationException.class)
 	public ResponseEntity<MessageResponse> validationExceptionHandler(final ValidationException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), HttpStatus.BAD_REQUEST);
 	}
 
@@ -71,6 +72,18 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		}
 		String errorRef = logError(ex);
 		return new ResponseEntity<Object>(new MessageResponse(status.getReasonPhrase() + stringLiteral + errorRef), headers, status);
+	}
+
+	@Override
+	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+		String infoRef = logInfo(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), HttpStatus.BAD_REQUEST);
+	}
+
+	private String logInfo(Exception ex) {
+		String infoRef = "Error Reference: " + UUID.randomUUID();
+		logger.info(infoRef, ex);
+		return infoRef;
 	}
 
 
