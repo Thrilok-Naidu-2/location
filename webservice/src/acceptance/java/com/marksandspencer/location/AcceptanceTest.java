@@ -463,7 +463,7 @@ public class AcceptanceTest {
 				.body(BODY_POST_MALFORMED_PRODUCTID_JSON)
 				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
 				.body(message, containsString(errorMessageForMalformedJson))
-				.and().body(message, containsString("Info Reference:"));
+				.and().body(message, containsString("Error Reference:"));
 	}
 
 	@Test
