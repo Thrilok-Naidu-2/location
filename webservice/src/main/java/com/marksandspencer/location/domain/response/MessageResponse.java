@@ -2,14 +2,11 @@ package com.marksandspencer.location.domain.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonRootName;
-
-import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlValue;
 
 /**
  * Used to make consistent response for json or xml.
  */
-@XmlRootElement(name = "message")
 @JsonRootName(value = "message")
 public class MessageResponse {
 
