@@ -16,16 +16,16 @@ locals {
         query = "FROM Log SELECT count(*) WHERE ${local.filter_ext_service} AND level='INFO' AND message IN ('New Location saved successfully', 'Existing Location updated successfully') SINCE 1 day ago"
         column = 1
         row = 1
-        widget_height = 5
-        widget_width = 6
+        widget_height = 3
+        widget_width = 3
       },
       {
         title = "Mongowatcher events count"
         query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND message LIKE 'Event with resume token%' SINCE 1 day ago"
         column = 7
         row = 1
-        widget_height = 5
-        widget_width = 6
+        widget_height = 3
+        widget_width = 3
       },
       {
         title = "Location ids saved in Extractor"
@@ -34,7 +34,7 @@ locals {
         column = 1
         row = 6
         widget_height = 3
-        widget_width = 9
+        widget_width = 6
       },
       {
         title = "Location ids in Mongowatcher"
@@ -43,7 +43,7 @@ locals {
         column = 7
         row = 6
         widget_height = 3
-        widget_width = 9
+        widget_width = 6
       }
     ]
   }
