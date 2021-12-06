@@ -1,6 +1,6 @@
 # Creating alerts
 module "alerts" {
-  source = "../modules/alerts"
+  source = "../modules/nestedqueryalerts"
   service = var.service
   application = var.application
   env = var.env
