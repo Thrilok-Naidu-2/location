@@ -22,10 +22,10 @@ public class DateParserUtils {
             try {
                 return LocalDate.parse(dateString, DateTimeFormatter.ISO_LOCAL_DATE_TIME);
             } catch (DateTimeParseException parseException) {
-                logger.error("Exception :" + parseException.getMessage());
+                logger.warn("Exception :" + parseException.getMessage());
                 return null;
             } catch (Exception exception) {
-                logger.error("Exception :" + exception.getMessage());
+                logger.warn("Exception :" + exception.getMessage());
                 return null;
             }
         }
