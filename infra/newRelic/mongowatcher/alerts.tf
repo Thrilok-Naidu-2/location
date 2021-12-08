@@ -16,7 +16,7 @@ locals {
     "Event Reconciliation Mismatch" = {
       title = "Event Reconciliation Mismatch"
       query = "SELECT count(*) as mismatch  FROM (FROM Log SELECT filter(count(*), WHERE ${local.filter_ext_service} AND level='INFO' AND message IN ('New Location saved successfully', 'Existing Location updated successfully')) as count1, filter(count(*), WHERE ${local.filter_service} AND message LIKE 'Event with resume token%') as count2  facet namespace_name) WHERE count2!=count1 SINCE 1 day ago"
-      description = "Event Reconciliation Mismatch"
+      description = "Location Event Reconciliation Mismatch"
       aggregation_window = 300
       threshold_duration = 1800
       value_function = "single_value"
