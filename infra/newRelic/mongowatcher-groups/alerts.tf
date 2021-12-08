@@ -8,7 +8,8 @@ locals {
       query = "FROM Log SELECT count(*) where ${local.filter_service} AND level='ERROR' SINCE 1 day ago"
       description = "ERROR at Mongowatcher-groups"
       channels = {
-        prod = "grp-esdataservcies@mnscorp.onmicrosoft.com"
+        dev = "gratia.panakal@mnscorp.net"
+        prod = "gratia.panakal@mnscorp.net"
       }
     }
     "Location-groups Event Reconciliation Mismatch" = {
@@ -19,7 +20,8 @@ locals {
       threshold_duration = 1800
       value_function = "single_value"
       channels = {
-        prod = "grp-esdataservcies@mnscorp.onmicrosoft.com"
+        dev = "gratia.panakal@mnscorp.net"
+        prod = "gratia.panakal@mnscorp.net"
       }
     }
   }
