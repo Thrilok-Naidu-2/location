@@ -16,6 +16,6 @@ variable "jiraAuth" {
 }
 
 locals {
-    filter_service = "app='location-${var.application}-${var.env}' AND namespace_name='esi-${var.env}'"
+    filter_service = "app='location-groups-mongowatcher-${var.env}' AND namespace_name='esi-${var.env}'"
     filter_ext_service = "app='${var.service}-extractor-groups' AND namespace_name='esi-${var.env}'"
 }
