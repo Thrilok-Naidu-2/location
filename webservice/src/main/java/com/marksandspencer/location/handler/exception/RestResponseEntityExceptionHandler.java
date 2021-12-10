@@ -82,7 +82,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	private String logInfo(Exception ex) {
 		String infoRef = "Error Reference: " + UUID.randomUUID();
-		logger.info(infoRef, ex);
+		logger.error(infoRef, ex);
 		return infoRef;
 	}
 
