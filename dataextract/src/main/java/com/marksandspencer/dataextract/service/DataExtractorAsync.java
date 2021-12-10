@@ -65,7 +65,7 @@ public class DataExtractorAsync<T> {
             logger.debug("Extract uploaded. Number of documents in the extract : " + entities.size());
 
         } catch (Throwable throwable) {
-            logger.error("Extraction failed for `" + statusHelper.getExtractName() + "`", throwable);
+            logger.warn("Extraction failed for `" + statusHelper.getExtractName() + "`", throwable);
             setExtractionStatusIgnoreError(FAILED);
 
             throw new NoExtractCreatedException(throwable.getMessage());
