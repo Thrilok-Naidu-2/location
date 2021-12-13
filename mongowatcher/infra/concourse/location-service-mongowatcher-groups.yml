@@ -115,7 +115,7 @@ jobs:
               params:
                 APPLICATION_CREDENTIAL: ((service/location-service/mongowatcher-credentials))
                 KUBECONFIG_SECRET: ((kubernetes/v2/dev/esi-dev))
-                NEXUS_SECRET: ((access/user/enterprise-services-botman.personal_access_token))
+                NEXUS_SECRET: ((access/user/Y3344667-yaccount.password))
               task: deploy-to-cluster-v2
               timeout: 10m
   - name: deploy-to-kube-stage
@@ -223,7 +223,7 @@ jobs:
               params:
                 APPLICATION_CREDENTIAL: ((service/location-service/mongowatcher-credentials))
                 KUBECONFIG_SECRET: ((kubernetes/v2/stage/esi-stage))
-                NEXUS_SECRET: ((access/user/enterprise-services-botman.personal_access_token))
+                NEXUS_SECRET: ((access/user/Y3344667-yaccount.password))
               task: deploy-to-cluster-v2
               timeout: 10m
   - name: deploy-to-kube-prod
@@ -331,7 +331,7 @@ jobs:
               params:
                 APPLICATION_CREDENTIAL: ((service/location-service/mongowatcher-credentials))
                 KUBECONFIG_SECRET: ((kubernetes/v2/prod/esi-prod))
-                NEXUS_SECRET: ((access/user/enterprise-services-botman.personal_access_token))
+                NEXUS_SECRET: ((access/user/Y3344667-yaccount.password))
               task: deploy-to-cluster-v2
               timeout: 10m
   - name: newrelic-terraform-dev
