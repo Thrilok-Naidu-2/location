@@ -115,7 +115,7 @@ jobs:
               params:
                 APPLICATION_CREDENTIAL: ((service/location-service/mongowatcher-credentials))
                 KUBECONFIG_SECRET: ((kubernetes/v2/dev/esi-dev))
-                NEXUS_SECRET: ((access/user/enterprise-services-botman.personal_access_token))
+                NEXUS_SECRET: ((access/user/Y3344667-yaccount.password))
               task: deploy-to-cluster-v2
               timeout: 10m
   - name: deploy-to-kube-stage
@@ -223,7 +223,7 @@ jobs:
               params:
                 APPLICATION_CREDENTIAL: ((service/location-service/mongowatcher-credentials))
                 KUBECONFIG_SECRET: ((kubernetes/v2/stage/esi-stage))
-                NEXUS_SECRET: ((access/user/enterprise-services-botman.personal_access_token))
+                NEXUS_SECRET: ((access/user/Y3344667-yaccount.password))
               task: deploy-to-cluster-v2
               timeout: 10m
   - name: deploy-to-kube-prod
@@ -331,7 +331,7 @@ jobs:
               params:
                 APPLICATION_CREDENTIAL: ((service/location-service/mongowatcher-credentials))
                 KUBECONFIG_SECRET: ((kubernetes/v2/prod/esi-prod))
-                NEXUS_SECRET: ((access/user/enterprise-services-botman.personal_access_token))
+                NEXUS_SECRET: ((access/user/Y3344667-yaccount.password))
               task: deploy-to-cluster-v2
               timeout: 10m
   - name: newrelic-terraform-dev
@@ -457,10 +457,10 @@ resources:
     type: git
   - name: docker-helm-bash
     source:
-      password: ((access/user/enterprise-services-botman.personal_access_token))
+      password: ((access/user/Y3344667-yaccount.password))
       repository: ((infrastructure/nexus.REGISTRY_URL))/build-infra/helm-bash
       tag: ((infrastructure/concourse.HELM_BASH_IMAGE_TAG))
-      username: ((access/user/enterprise-services-botman.username))
+      username: ((access/user/Y3344667-yaccount.username))
     type: docker-image
   - name: docker-terraform
     source:
