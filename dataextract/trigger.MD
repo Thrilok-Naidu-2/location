@@ -12,3 +12,4 @@
 - Trigger for MFS-3665
 * ESS-1354 Verifying dev deployment
 - trigger
+* Trigger for MFS-6104

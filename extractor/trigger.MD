@@ -13,3 +13,4 @@ _ Re-rigger for MFS-4317
 * ESS-1354 Verifying dev deployment
 * Trigger build
 * Trigger moving utils.gradle from gradleHelper to gradle directory
+*Trigger for MFS-6104
