@@ -82,6 +82,12 @@ public class LocationUpdateEventAcceptanceTest {
 
     private final String locationFileName = "sample-location.xml";
 
+    private final String locationFileNameWithInvalidGLN = "sample-location-with-invalid-GLN.xml";
+
+    private final String locationFileNameWithSapSiteCode = "sample-location-with-invalid-SapSiteCode.xml";
+
+    private final String locationFileNameWithInvalidCheckSum = "sample-location-with-invalid-checkSum.xml";
+
     private final String locationFileNameWithSalesOrg = "sample-location-with-salesorg.xml";
 
     private final String updatedLocationFileName = "sample-location-updated.xml";
@@ -131,6 +137,54 @@ public class LocationUpdateEventAcceptanceTest {
     public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2() throws Exception {
         final String logmsg = "sapSiteCode 0429 and IntLocNo2 00439 are different for the given message";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileName);
+        putMessageOnKafka(topic, messageForLocationUpdate);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(500);
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        assertTrue(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.WARN.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(logmsg::equals)
+        );
+    }
+
+    @Test
+    public void processKafkaMessageForInvalidGLN() throws Exception {
+        final String logmsg = "Found invalid GLN for the SapSiteCode 0429. intlLocNo1 is 0000000 intlLocNo2 is 00000 intLocNoInd is 0";
+        final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidGLN);
+        putMessageOnKafka(topic, messageForLocationUpdate);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(500);
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        assertTrue(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.WARN.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(logmsg::equals)
+        );
+    }
+
+    @Test
+    public void processKafkaMessageForInvalidSapSiteCode() throws Exception {
+        final String logmsg = "Location not saved due to invalid SapSiteCode: 2B4A";
+        final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSapSiteCode);
+        putMessageOnKafka(topic, messageForLocationUpdate);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(500);
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        assertTrue(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.INFO.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(logmsg::equals)
+        );
+    }
+
+    @Test
+    public void processKafkaMessageForInvalidCheckSum() throws Exception {
+        final String logmsg = "EAN-13 CheckSum validation failed for GLN 501206800066 with given check digit 0 for the SapSiteCode 0066. Expected check digit is - 8";
+        final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidCheckSum);
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
