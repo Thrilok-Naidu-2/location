@@ -167,7 +167,7 @@ public class LocationUpdateEventAcceptanceTest {
 
     @Test
     public void processKafkaMessageForInvalidSapSiteCode() throws Exception {
-        final String logmsg = "Location not saved due to invalid SapSiteCode: 2B4A";
+        final String logmsg = "Location not saved due to invalid SapSiteCode 2B4A";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSapSiteCode);
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
