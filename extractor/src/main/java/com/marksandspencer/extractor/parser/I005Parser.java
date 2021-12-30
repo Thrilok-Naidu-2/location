@@ -485,7 +485,7 @@ public class I005Parser {
 			}
 			return isValid;
 		} else {
-        	logger.info("Location not saved due to invalid SapSiteCode: " + site.getSite());
+        	logger.info("Location not saved due to invalid SapSiteCode {}", site.getSite());
         	return false;
 		}
     }
