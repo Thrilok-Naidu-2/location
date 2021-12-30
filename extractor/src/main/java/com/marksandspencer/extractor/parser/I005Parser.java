@@ -141,7 +141,7 @@ public class I005Parser {
 				isSapSiteCodeEqualsIntLocNo2 = true;
 			}
 		} catch (NumberFormatException nfe) {
-			logger.warn("sapSiteCode {} is invalid for the given message", siteId);
+			logger.debug("sapSiteCode {} is invalid for the given message", siteId);
 			isSapSiteCodeEqualsIntLocNo2 = false;
 		}
         return isSapSiteCodeEqualsIntLocNo2;
@@ -471,19 +471,23 @@ public class I005Parser {
 
     private boolean isValidSite(final SiteCdf.Site site) {
         boolean isValid;
-        if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
-			logger.info(
-					"One or more mandatory parameters is missing/invalid in I005 Message. "
-							+ " intlLocNo1 is {} intlLocNo2 is {} intLocNoInd is {}",
-					site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
-            return false;
-        } else if (isCheckSumValid(site)) {
-			isValid = isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2(), site.getSalesOrg());
+        if (site.getSite() != null && site.getSite().matches("\\d+")) {
+			if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
+				logger.warn(
+						"Found invalid GLN for the SapSiteCode {}. intlLocNo1 is {} intlLocNo2 is {} intLocNoInd is {}",
+						site.getSite(), site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
+				return false;
+			} else if (isCheckSumValid(site)) {
+				isValid = isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2(), site.getSalesOrg());
 
-        } else {
-			isValid = false;
+			} else {
+				isValid = false;
+			}
+			return isValid;
+		} else {
+        	logger.info("Location not saved due to invalid SapSiteCode {}", site.getSite());
+        	return false;
 		}
-        return isValid;
     }
 
     private boolean isCheckSumValid(final SiteCdf.Site site) {
@@ -497,7 +501,7 @@ public class I005Parser {
         		isCheckSumValid = true;
                 site.setIntLocNo2(validIntLocNo2);
         	} else {
-                logger.warn("EAN-13 CheckSum validation failed for GLN {} with given check digit {}. Expected check digit is - {}", glnNumber, site.getIntLocNoInd(), checkDigit);
+                logger.warn("EAN-13 CheckSum validation failed for GLN {} with given check digit {} for the SapSiteCode {}. Expected check digit is - {}", glnNumber, site.getIntLocNoInd(), site.getSite(), checkDigit);
         	}
 
         } catch (CheckDigitException | NumberFormatException e) {
