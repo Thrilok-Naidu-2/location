@@ -7,9 +7,6 @@ locals {
       title       = "ERROR at Extractor"
       widget_type = "widget_line"
       query       = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' SINCE 1 day ago TIMESERIES"
-      channels = {
-        prod = "jira"
-      }
     }
 
     "Mismatch in SAP Site Code and International location Number at  ${var.service} Extractor" = {
@@ -17,7 +14,7 @@ locals {
       widget_type = "widget_line"
       query       = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='WARN' AND message LIKE '%are different for the given message%' SINCE 1 day ago TIMESERIES"
       channels = {
-        prod = "jira"
+        prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
       }
     }
 
