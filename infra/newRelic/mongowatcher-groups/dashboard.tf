@@ -21,7 +21,7 @@ locals {
       },
       {
         title = "Groups-mongowatcher events count"
-        query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND message LIKE 'Event with resume token%' SINCE 1 day ago"
+        query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND message LIKE 'Event with id%' SINCE 1 day ago"
         column = 7
         row = 1
         widget_height = 3
@@ -39,7 +39,7 @@ locals {
       {
         title = "GLN Location Group ids in Groups-mongowatcher"
         widget_type = "widget_table"
-        query = "FROM Log SELECT capture(message, r'Event with resume token [A-Z|0-9]* for document Id (?P<glnlocationGroupId>[0-9]*).*published to offset[A-Z|a-z|0-9| ]*')  WHERE ${local.filter_service} AND message LIKE 'Event with resume token%' ORDER BY timestamp ASC since 1 day ago"
+        query = "FROM Log SELECT capture(message, r'Event with id [A-Z|0-9]* for document (?P<glnlocationGroupId>[0-9]*).*published to offset[A-Z|a-z|0-9| ]*')  WHERE ${local.filter_service} AND message LIKE 'Event with id%' ORDER BY timestamp ASC since 1 day ago"
         column = 7
         row = 6
         widget_height = 3
