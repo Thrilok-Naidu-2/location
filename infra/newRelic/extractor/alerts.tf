@@ -3,21 +3,42 @@ locals {
 
   alerts = {
 
-    "Missing ${var.service} Info" = {
-      title       = "Missing ${var.service} Info"
-      widget_type = "widget_line"
-      query       = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='WARN' AND message LIKE '%Failing attribute%' SINCE 1 day ago TIMESERIES"
-    }
     "ERROR at Extractor" = {
       title       = "ERROR at Extractor"
       widget_type = "widget_line"
       query       = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' SINCE 1 day ago TIMESERIES"
+      channels = {
+        prod = "jira"
+      }
     }
 
     "Mismatch in SAP Site Code and International location Number at  ${var.service} Extractor" = {
       title       = "Mismatch in SAP Site Code and International location Number at  ${var.service} Extractor"
       widget_type = "widget_line"
       query       = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='WARN' AND message LIKE '%are different for the given message%' SINCE 1 day ago TIMESERIES"
+      channels = {
+        prod = "jira"
+      }
+    }
+
+    "EAN-13 CheckSum validation failed" = {
+        title = "EAN-13 CheckSum validation failed"
+        widget_type = "widget_line"
+        query       = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND level='WARN' AND message LIKE 'EAN-13 CheckSum validation failed for GLN%with given check digit%for the SapSiteCode%. Expected check digit is -%' facet message SINCE 1 day ago TIMESERIES"
+        description = "{{tag.message}}"
+        channels = {
+            prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
+        }
+    }
+
+    "Invalid GLN" = {
+        title = "Invalid GLN"
+        widget_type = "widget_line"
+        query       = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND level='WARN' AND message LIKE 'Found invalid GLN for the SapSiteCode%. intlLocNo1 is%intlLocNo2 is%intLocNoInd is%' facet message SINCE 1 day ago TIMESERIES"
+        description = "{{tag.message}}"
+        channels = {
+            prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
+        }
     }
 
 
