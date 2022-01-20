@@ -95,7 +95,7 @@ resource "newrelic_alert_policy" "newrelic_pagerDuty_policy" {
 # Template for Alert condition
 resource "newrelic_nrql_alert_condition" "alert" {
   for_each = var.alerts
-  policy_id                      = try(local.emailChannels[each.key]!=""?newrelic_alert_policy.newrelic_email_policy[0].id:newrelic_alert_policy.newrelic_default_policy.id,
+  policy_id                      = try(local.emailChannels[each.key]!=""?newrelic_alert_policy.newrelic_email_policy[index(local.uniqueEmailChannels,local.emailChannels[each.key])].id:newrelic_alert_policy.newrelic_default_policy.id,
                                         try(local.jiraChannels[each.key]=="jira"?newrelic_alert_policy.newrelic_jira_policy[0].id:newrelic_alert_policy.newrelic_default_policy.id,
                                         try(local.pagerDutyChannels[each.key]=="pagerDuty"?newrelic_alert_policy.newrelic_pagerDuty_policy[0].id:newrelic_alert_policy.newrelic_default_policy.id,
                                         newrelic_alert_policy.newrelic_default_policy.id)))
@@ -103,7 +103,7 @@ resource "newrelic_nrql_alert_condition" "alert" {
   name                           = try( each.value.name, each.key)
   description                    = try( each.value.description ,try( each.value.title, "Alert from ${var.service} ${var.application} in ${var.env}"))
   enabled                        = try( each.value.enabled, true)
-  violation_time_limit_seconds   = try( each.value.violation_time_limit, try(each.value.channels[var.env]=="email"?300:2592000, 2592000))
+  violation_time_limit_seconds   = try( each.value.violation_time_limit, try(local.emailChannels[each.key]!=""?300:2592000, 2592000))
   value_function                 = try( each.value.value_function,"sum")
 
   fill_option                    = try( each.value.fill_option, "static")
