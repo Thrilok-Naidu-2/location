@@ -19,7 +19,7 @@ locals {
       threshold_duration = 1800
       value_function = "single_value"
       channels = {
-        prod = "grp-esdataservcies@mnscorp.onmicrosoft.com"
+        prod = "gratia.panakal@mnscorp.net"
       }
     }
   }
