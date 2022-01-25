@@ -180,9 +180,10 @@ public class LocationUpdateMessageHandler {
                 logger.info("New Location saved successfully");
             }
             else if(locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation())){
+                String existingGln = existingLocation.getLocationId();
                 locationRepository.delete(existingLocation);
                 locationRepository.save(location);
-                logger.warn("Warning : SapSiteCode {} exists in DB with different GLN {}", location.getSapSiteCode(), existingLocation.getLocationId() );
+                logger.warn("Warning : SapSiteCode {} exists in DB with different GLN {}", location.getSapSiteCode(),existingGln);
             }
             else {
                 logger.debug("Location already exists");
