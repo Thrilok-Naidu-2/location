@@ -90,6 +90,8 @@ public class LocationUpdateEventAcceptanceTest {
 
     private final String locationFileNameWithSalesOrg = "sample-location-with-salesorg.xml";
 
+    private final String locationFileNameWithSalesOrgNew = "sample-location-with-salesorg-new.xml";
+
     private final String updatedLocationFileName = "sample-location-updated.xml";
 
     private final String validationLocationFileName = "sample-location-with-same-site-IntLoctNo2.xml";
@@ -222,6 +224,26 @@ public class LocationUpdateEventAcceptanceTest {
         Thread.sleep(500);
         verify(appender, atLeastOnce()).doAppend(captor.capture());
         assertFalse(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.WARN.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(logmsg::equals)
+        );
+    }
+
+    @Test
+    public void processKafkaDifferentGln() throws Exception {
+        final String logmsg = "Warning : SapSiteCode 0429 exists in DB with different GLN 5012068004390";
+        final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrg);
+        putMessageOnKafka(topic, messageForLocationUpdate);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(500);
+        final String newMessageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrgNew);
+        putMessageOnKafka(topic, newMessageForLocationUpdate);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(500);
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        assertTrue(
                 captor.getAllValues().stream()
                         .filter(event -> Level.WARN.equals(event.getLevel()))
                         .map(ILoggingEvent::getFormattedMessage)

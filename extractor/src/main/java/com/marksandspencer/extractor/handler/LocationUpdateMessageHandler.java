@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.POJONode;
+import com.marksandspencer.extractor.configuration.LocationConfig;
 import com.marksandspencer.extractor.domain.event.EventMetaData;
 import com.marksandspencer.extractor.domain.event.LocationUpdateEvent;
 import com.marksandspencer.extractor.domain.persistence.Location;
@@ -39,6 +40,8 @@ public class LocationUpdateMessageHandler {
 
     @Autowired
     private LocationRepository locationRepository;
+
+    private LocationConfig locationConfig;
 
     public static final String pathToResource = "/api/locations/";
 
@@ -175,7 +178,13 @@ public class LocationUpdateMessageHandler {
                 logger.debug("Location does not exist yet");
                 locationRepository.save(location);
                 logger.info("New Location saved successfully");
-            } else {
+            }
+            else if(locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation())){
+                locationRepository.delete(existingLocation);
+                locationRepository.save(location);
+                logger.warn("Warning : SapSiteCode {} exists in DB with different GLN {}", location.getSapSiteCode(), existingLocation.getLocationId() );
+            }
+            else {
                 logger.debug("Location already exists");
                 processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
                 logger.info("Location updated successfully");
