@@ -50,6 +50,10 @@ public class LocationUpdateMessageHandler {
     @Value("${kafka.handler.baseProductUrl}")
     private String baseUrl;
 
+    public LocationUpdateMessageHandler(LocationConfig locationConfig) {
+        this.locationConfig = locationConfig;
+    }
+
     public void processMessageIfMoreRecentOrSameAsExisting(final Location location, final Location existingLocation) {
         if (locationIsMoreRecentOrSameAsLocation(location, existingLocation)) {
             processMessage(location, existingLocation);

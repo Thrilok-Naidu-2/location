@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.configuration.LocationConfig;
 import com.marksandspencer.extractor.domain.event.LocationUpdateEvent;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.factory.LocationFactory;
@@ -7,6 +8,7 @@ import com.marksandspencer.extractor.handler.LocationUpdateMessageHandler;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mock;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.Map;
@@ -34,10 +36,13 @@ public class LocationUpdateHandlerTest {
 
     private LocationUpdateMessageHandler locationUpdateMessageHandler;
 
+    @Mock
+    private LocationConfig locationConfig;
+
     @BeforeEach
     public void setUp() {
         locationRepository = mock(LocationRepository.class);
-        locationUpdateMessageHandler = new LocationUpdateMessageHandler();
+        locationUpdateMessageHandler = new LocationUpdateMessageHandler(locationConfig);
         locationUpdateMessageHandler.setLocationRepository(locationRepository);
         ReflectionTestUtils.setField(locationUpdateMessageHandler, "baseUrl", baseUrl);
     }
