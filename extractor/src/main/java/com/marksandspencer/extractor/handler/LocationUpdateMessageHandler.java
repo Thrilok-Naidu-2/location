@@ -178,18 +178,29 @@ public class LocationUpdateMessageHandler {
         try {
             MDC.put("locationId", location.getLocationId());
             final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
-            if (existingLocation == null) {
-                logger.debug("Location does not exist yet");
-                locationRepository.save(location);
-                logger.info("New Location saved successfully");
-            } else if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation())) {
-                logger.warn("Warning : SapSiteCode {} exists in DB with different GLN {}", location.getSapSiteCode(), existingLocation.getLocationId());
-                locationRepository.delete(existingLocation);
-                locationRepository.save(location);
+            final Location existingSapSiteCode = locationRepository.findBySapSiteCode(location.getSapSiteCode());
+            if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation())) {
+                if (existingSapSiteCode != null && !(existingLocation.getLocationId().equals(location.getLocationId()))) {
+                    logger.warn("Warning : SapSiteCode {} exists in DB with different GLN {}", location.getSapSiteCode(), existingLocation.getLocationId());
+                    locationRepository.delete(existingLocation);
+                    logger.info("Existing Location deleted");
+                    locationRepository.save(location);
+                    logger.info("New Location saved successfully");
+                } else if (existingSapSiteCode != null && (existingLocation.getLocationId().equals(location.getLocationId()))) {
+                    logger.debug("Location already exists");
+                    processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
+                    logger.info("Location updated successfully");
+                }
             } else {
-                logger.debug("Location already exists");
-                processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
-                logger.info("Location updated successfully");
+                if (existingLocation == null) {
+                    logger.debug("Location does not exist yet");
+                    locationRepository.save(location);
+                    logger.info("New Location saved successfully");
+                } else {
+                    logger.debug("Location already exists");
+                    processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
+                    logger.info("Location updated successfully");
+                }
             }
         } catch (Exception e) {
             logger.error("Error while processing location times for location.", e);
