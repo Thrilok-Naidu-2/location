@@ -178,9 +178,9 @@ public class LocationUpdateMessageHandler {
         try {
             MDC.put("locationId", location.getLocationId());
             final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
-            final Location existingSapSiteCode = locationRepository.findBySapSiteCode(location.getSapSiteCode());
+            // final Location existingSapSiteCode = locationRepository.findBySapSiteCode(location.getSapSiteCode());
             if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation())) {
-                if (existingSapSiteCode != null ) {
+                if (existingLocation!= null ) {
                     if (existingLocation.getLocationId().equals(location.getLocationId())) {
                         logger.debug("Location already exists");
                         processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
