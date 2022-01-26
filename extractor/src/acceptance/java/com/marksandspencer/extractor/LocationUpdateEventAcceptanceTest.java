@@ -233,7 +233,7 @@ public class LocationUpdateEventAcceptanceTest {
 
     @Test
     public void processKafkaDifferentGln() throws Exception {
-        final String logmsg = "Warning : SapSiteCode 0429 exists in DB with different GLN 5012068004390";
+        final String logmsg = "Warning : SapSiteCode exists in DB with different GLN";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrg);
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);

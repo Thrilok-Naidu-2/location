@@ -180,16 +180,18 @@ public class LocationUpdateMessageHandler {
             final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
             final Location existingSapSiteCode = locationRepository.findBySapSiteCode(location.getSapSiteCode());
             if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation())) {
-                if (existingSapSiteCode != null && !(existingLocation.getLocationId().equals(location.getLocationId()))) {
-                    logger.warn("Warning : SapSiteCode {} exists in DB with different GLN {}", location.getSapSiteCode(), existingLocation.getLocationId());
-                    locationRepository.delete(existingLocation);
-                    logger.info("Existing Location deleted");
-                    locationRepository.save(location);
-                    logger.info("New Location saved successfully");
-                } else if (existingSapSiteCode != null && (existingLocation.getLocationId().equals(location.getLocationId()))) {
-                    logger.debug("Location already exists");
-                    processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
-                    logger.info("Location updated successfully");
+                if (existingSapSiteCode != null ) {
+                    if (existingLocation.getLocationId().equals(location.getLocationId())) {
+                        logger.debug("Location already exists");
+                        processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
+                        logger.info("Location updated successfully");
+                    } else {
+                        logger.warn("Warning : SapSiteCode exists in DB with different GLN");
+                        locationRepository.delete(existingLocation);
+                        logger.info("Existing Location deleted");
+                        locationRepository.save(location);
+                        logger.info("New Location saved successfully");
+                    }
                 }
             } else {
                 if (existingLocation == null) {
