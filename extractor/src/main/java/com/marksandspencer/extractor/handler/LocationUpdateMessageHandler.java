@@ -182,6 +182,7 @@ public class LocationUpdateMessageHandler {
             if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation())) {
                 if (existingLocation!= null ) {
                     if (existingLocation.getLocationId().equals(location.getLocationId())) {
+                        logger.info("SapSiteCode exists in DB with same GLN");
                         logger.debug("Location already exists");
                         processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
                         logger.info("Location updated successfully");
