@@ -181,11 +181,11 @@ public class LocationUpdateMessageHandler {
             final Location existingSapSiteCode = locationRepository.findBySapSiteCode(location.getSapSiteCode());
             if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation())) {
                 if (existingSapSiteCode != null ) {
-                    if (existingSapSiteCode.getLocationId().equals(location.getLocationId())) {
+                    if (existingLocation.getLocationId().equals(location.getLocationId())) {
                         logger.info("SapSiteCode exists in DB with same GLN");
-                        //logger.debug("Location already exists");
-                        //processMessageIfMoreRecentOrSameAsExisting(location, existingSapSiteCode);
-                        //logger.info("Location updated successfully");
+                        logger.debug("Location already exists");
+                        processMessageIfMoreRecentOrSameAsExisting(location, existingSapSiteCode);
+                        logger.info("Location updated successfully");
                     } else {
                         logger.warn("Warning : SapSiteCode exists in DB with different GLN");
                         locationRepository.delete(existingSapSiteCode);

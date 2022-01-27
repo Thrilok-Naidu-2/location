@@ -56,10 +56,6 @@ public class LocationUpdateEventAcceptanceTest {
     @Autowired
     private I005Parser i005Parser;
 
-    @MockBean(name = "locationRepository")
-    private LocationRepository locationRepository;
-
-
     @Mock
     Appender<ILoggingEvent> appender;
 
