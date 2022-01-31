@@ -249,7 +249,7 @@ public class LocationUpdateEventAcceptanceTest {
 
     @Test
     public void processKafkaIdenticalGln() throws Exception {
-        final String logmsg = "SapSiteCode exists in DB with same GLN";
+        final String logmsg = "Location already exists";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrg);
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
@@ -261,7 +261,7 @@ public class LocationUpdateEventAcceptanceTest {
         verify(appender, atLeastOnce()).doAppend(captor.capture());
         assertTrue(
                 captor.getAllValues().stream()
-                        .filter(event -> Level.INFO.equals(event.getLevel()))
+                        .filter(event -> Level.DEBUG.equals(event.getLevel()))
                         .map(ILoggingEvent::getFormattedMessage)
                         .anyMatch(logmsg::equals)
         );
