@@ -27,10 +27,27 @@ public class LocationFactory {
 		return location;
 	}
 
+    public static Location getLocation_6061() {
+        final Location location =  new Location();
+        location.setLocationId("001");
+        location.setSapSiteCode("01");
+        location.setSalesOrganisation("6061");
+        return location;
+    }
+
+    public static Location getNewLocation_6061() {
+        final Location location =  new Location();
+        location.setLocationId("002");
+        location.setSapSiteCode("01");
+        location.setSalesOrganisation("6061");
+        return location;
+    }
+
     /**
      * The fields of Location with mock data Changed.
      * @return {@link Location}
      */
+
     public static Location getLocation_001_Changed() {
         final Location location = getLocation_001_Base();
         location.setLocationName("Donnington_NEW");

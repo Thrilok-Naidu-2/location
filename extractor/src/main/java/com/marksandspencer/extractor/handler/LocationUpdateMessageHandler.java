@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.POJONode;
+import com.marksandspencer.extractor.configuration.LocationConfig;
 import com.marksandspencer.extractor.domain.event.EventMetaData;
 import com.marksandspencer.extractor.domain.event.LocationUpdateEvent;
 import com.marksandspencer.extractor.domain.persistence.Location;
@@ -40,12 +41,18 @@ public class LocationUpdateMessageHandler {
     @Autowired
     private LocationRepository locationRepository;
 
+    private LocationConfig locationConfig;
+
     public static final String pathToResource = "/api/locations/";
 
     public static final String version = "v1/";
 
     @Value("${kafka.handler.baseProductUrl}")
     private String baseUrl;
+
+    public LocationUpdateMessageHandler(LocationConfig locationConfig) {
+        this.locationConfig = locationConfig;
+    }
 
     public void processMessageIfMoreRecentOrSameAsExisting(final Location location, final Location existingLocation) {
         if (locationIsMoreRecentOrSameAsLocation(location, existingLocation)) {
@@ -170,15 +177,36 @@ public class LocationUpdateMessageHandler {
     private void processLocation(final Location location) {
         try {
             MDC.put("locationId", location.getLocationId());
-            final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
-            if (existingLocation == null) {
-                logger.debug("Location does not exist yet");
-                locationRepository.save(location);
-                logger.info("New Location saved successfully");
+            if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation())) {
+                final Location existingLocation = locationRepository.findBySapSiteCode(location.getSapSiteCode());
+                if (existingLocation != null ) {
+                    if (existingLocation.getLocationId().equals(location.getLocationId())) {
+                        logger.debug("Location already exists");
+                        processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
+                        logger.info("Location updated successfully");
+                    } else {
+                        logger.warn("GLN of site {} updated from {} to {}, which may break downstream systems", existingLocation.getSapSiteCode(), existingLocation.getLocationId(), location.getLocationId());
+                        locationRepository.deleteById(existingLocation.getLocationId());
+                        logger.info("Existing Location deleted");
+                        locationRepository.save(location);
+                        logger.info("New Location saved successfully");
+                    }
+                } else {
+                    logger.debug("Location does not exist yet");
+                    locationRepository.save(location);
+                    logger.info("New Location saved successfully");
+                }
             } else {
-                logger.debug("Location already exists");
-                processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
-                logger.info("Location updated successfully");
+                final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
+                if (existingLocation == null) {
+                    logger.debug("Location does not exist yet");
+                    locationRepository.save(location);
+                    logger.info("New Location saved successfully");
+                } else {
+                    logger.debug("Location already exists");
+                    processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
+                    logger.info("Location updated successfully");
+                }
             }
         } catch (Exception e) {
             logger.error("Error while processing location times for location.", e);

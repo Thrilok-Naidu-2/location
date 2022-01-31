@@ -56,10 +56,6 @@ public class LocationUpdateEventAcceptanceTest {
     @Autowired
     private I005Parser i005Parser;
 
-    @MockBean(name = "locationRepository")
-    private LocationRepository locationRepository;
-
-
     @Mock
     Appender<ILoggingEvent> appender;
 
@@ -89,6 +85,8 @@ public class LocationUpdateEventAcceptanceTest {
     private final String locationFileNameWithInvalidCheckSum = "sample-location-with-invalid-checkSum.xml";
 
     private final String locationFileNameWithSalesOrg = "sample-location-with-salesorg.xml";
+
+    private final String locationFileNameWithSalesOrgNew = "sample-location-with-salesorg-new.xml";
 
     private final String updatedLocationFileName = "sample-location-updated.xml";
 
@@ -224,6 +222,46 @@ public class LocationUpdateEventAcceptanceTest {
         assertFalse(
                 captor.getAllValues().stream()
                         .filter(event -> Level.WARN.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(logmsg::equals)
+        );
+    }
+
+    @Test
+    public void processKafkaDifferentGln() throws Exception {
+        final String logmsg = "GLN of site 0429 updated from 5012068004390 to 5021897000152, which may break downstream systems";
+        final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrg);
+        putMessageOnKafka(topic, messageForLocationUpdate);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(500);
+        final String newMessageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrgNew);
+        putMessageOnKafka(topic, newMessageForLocationUpdate);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(500);
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        assertTrue(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.WARN.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(logmsg::equals)
+        );
+    }
+
+    @Test
+    public void processKafkaIdenticalGln() throws Exception {
+        final String logmsg = "Location already exists";
+        final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrg);
+        putMessageOnKafka(topic, messageForLocationUpdate);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(500);
+        final String newMessageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrg);
+        putMessageOnKafka(topic, newMessageForLocationUpdate);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(500);
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        assertTrue(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.DEBUG.equals(event.getLevel()))
                         .map(ILoggingEvent::getFormattedMessage)
                         .anyMatch(logmsg::equals)
         );
