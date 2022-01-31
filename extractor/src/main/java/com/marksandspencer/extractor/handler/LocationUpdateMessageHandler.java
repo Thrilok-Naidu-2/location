@@ -185,7 +185,7 @@ public class LocationUpdateMessageHandler {
                         processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
                         logger.info("Location updated successfully");
                     } else {
-                        logger.warn("Warning : SapSiteCode exists in DB with different GLN");
+                        logger.warn("GLN of site {} updated from {} to {}, which may break downstream systems", existingLocation.getSapSiteCode(), existingLocation.getLocationId(), location.getLocationId());
                         locationRepository.deleteById(existingLocation.getLocationId());
                         logger.info("Existing Location deleted");
                         locationRepository.save(location);
