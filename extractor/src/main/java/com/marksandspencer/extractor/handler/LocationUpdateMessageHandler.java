@@ -177,18 +177,16 @@ public class LocationUpdateMessageHandler {
     private void processLocation(final Location location) {
         try {
             MDC.put("locationId", location.getLocationId());
-            final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
-            final Location existingSapSiteCode = locationRepository.findBySapSiteCode(location.getSapSiteCode());
             if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation())) {
-                if (existingSapSiteCode != null ) {
-                    if (existingSapSiteCode.getLocationId().equals(location.getLocationId())) {
-                        logger.info("SapSiteCode exists in DB with same GLN");
+                final Location existingLocation = locationRepository.findBySapSiteCode(location.getSapSiteCode());
+                if (existingLocation != null ) {
+                    if (existingLocation.getLocationId().equals(location.getLocationId())) {
                         logger.debug("Location already exists");
-                        processMessageIfMoreRecentOrSameAsExisting(location, existingSapSiteCode);
+                        processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);
                         logger.info("Location updated successfully");
                     } else {
                         logger.warn("Warning : SapSiteCode exists in DB with different GLN");
-                        locationRepository.deleteById(existingSapSiteCode.getLocationId());
+                        locationRepository.deleteById(existingLocation.getLocationId());
                         logger.info("Existing Location deleted");
                         locationRepository.save(location);
                         logger.info("New Location saved successfully");
@@ -199,6 +197,7 @@ public class LocationUpdateMessageHandler {
                     logger.info("New Location saved successfully");
                 }
             } else {
+                final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
                 if (existingLocation == null) {
                     logger.debug("Location does not exist yet");
                     locationRepository.save(location);

@@ -72,7 +72,6 @@ public class LocationUpdateHandlerTest {
     @Test
     public void testHandlerIfNewGLNIsUpdatedInDb() {
         when(locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation()).thenReturn(SALE_ORG_IDS_TO_IGNORE_FOR_SITE_VALIDATION);
-
         final Location existingLocation = LocationFactory.getLocation_6061();
         final Location newLocation = LocationFactory.getNewLocation_6061();
         when(locationRepository.findBySapSiteCode("01")).thenReturn(existingLocation);
