@@ -74,6 +74,20 @@ resource "pagerduty_service" "location-jms" {
   }
 }
 
+resource "pagerduty_service" "location-hierarchy-jms" {
+  name                    = var.location-hierarchy-jms-service
+  description             = "A dumb bridge between a MQ queue (refer dependentService) and a kafka topic"
+  acknowledgement_timeout = 600
+  escalation_policy       = data.pagerduty_escalation_policy.escalation_policy.id
+  alert_creation          = "create_alerts_and_incidents"
+  alert_grouping          = "time"
+  alert_grouping_timeout  = 10
+  incident_urgency_rule {
+    type    = "constant"
+    urgency = "severity_based"
+  }
+}
+
 
 data "pagerduty_business_service" "es-business-service" {
   name = "Enterprise Services"
@@ -144,6 +158,20 @@ resource "pagerduty_service_dependency" "serving_location_ext" {
     }
     supporting_service {
       id   = pagerduty_service.location-jms.id
+      type = "service"
+    }
+  }
+}
+
+// ext -> jms bridge
+resource "pagerduty_service_dependency" "serving_location_ext_01" {
+  dependency {
+    dependent_service {
+      id   = pagerduty_service.location-ext.id
+      type = "service"
+    }
+    supporting_service {
+      id   = pagerduty_service.location-hierarchy-jms.id
       type = "service"
     }
   }
