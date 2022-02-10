@@ -38,6 +38,15 @@ locals {
             prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
         }
     }
+    "GLN Updated" = {
+            title = "GLN Updated"
+            widget_type = "widget_line"
+            query       = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND level='WARN' AND message LIKE 'GLN of site % updated from % to %, which may break downstream systems' facet message SINCE 1 day ago TIMESERIES"
+            description = "{{tag.message}}"
+            channels = {
+                prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
+            }
+        }
 
 
   }
