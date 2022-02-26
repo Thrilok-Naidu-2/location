@@ -1,15 +1,18 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
+import org.apache.kafka.clients.CommonClientConfigs;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerConfig;
+import org.apache.kafka.common.config.SaslConfigs;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.kafka.annotation.EnableKafka;
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
 import org.springframework.kafka.config.KafkaListenerContainerFactory;
@@ -27,6 +30,7 @@ import static org.springframework.kafka.listener.ContainerProperties.AckMode.MAN
 @Configuration
 @EnableKafka
 @ComponentScan(value = {"com.marksandspencer.extractor"})
+@Profile("!acceptanceTest")
 public class KafkaConfig {
 
     @Value("${kafka.bootstrap-server}")
@@ -43,6 +47,16 @@ public class KafkaConfig {
 
     @Value("${kafka.maxrequest-size}")
     private String maxRequestSize;
+
+    @Value("${kafka.properties.security.protocol}")
+    private String securityProtocol;
+
+    @Value("${kafka.properties.sasl.mechanism}")
+    private String saslMechanism;
+
+    @Value("${kafka.properties.sasl.jaas.config}")
+    private String jaasConfig;
+
 
     /* Consumer config */
     @Bean
@@ -73,6 +87,9 @@ public class KafkaConfig {
         propsMap.put(ConsumerConfig.HEARTBEAT_INTERVAL_MS_CONFIG, 10000);
         propsMap.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, 10);
         propsMap.put(ConsumerConfig.SESSION_TIMEOUT_MS_CONFIG, 30000);
+        propsMap.put(CommonClientConfigs.SECURITY_PROTOCOL_CONFIG, securityProtocol);
+        propsMap.put(SaslConfigs.SASL_MECHANISM, saslMechanism);
+        propsMap.put(SaslConfigs.SASL_JAAS_CONFIG, jaasConfig);
         return propsMap;
     }
 
@@ -82,11 +99,14 @@ public class KafkaConfig {
     public Map<String, Object> producerConfigs() {
         Map<String, Object> props = new HashMap<>();
         props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
+        props.put(JsonSerializer.ADD_TYPE_INFO_HEADERS, false);
         props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
         props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, JsonSerializer.class);
         props.put(ProducerConfig.ACKS_CONFIG, acknowledgement);
         props.put(ProducerConfig.MAX_REQUEST_SIZE_CONFIG, maxRequestSize);
-
+        props.put(CommonClientConfigs.SECURITY_PROTOCOL_CONFIG, securityProtocol);
+        props.put(SaslConfigs.SASL_MECHANISM, saslMechanism);
+        props.put(SaslConfigs.SASL_JAAS_CONFIG, jaasConfig);
         return props;
     }
 
