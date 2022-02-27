@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.domain.event;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.Facilities;
 import com.marksandspencer.extractor.domain.LocationStatus;
@@ -11,6 +12,7 @@ import com.marksandspencer.extractor.domain.Telephone;
 import com.marksandspencer.extractor.domain.Email;
 import com.marksandspencer.extractor.domain.Address;
 import com.marksandspencer.extractor.domain.enums.LocationEnums;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -74,6 +76,7 @@ public class Location {
 
     @JsonProperty
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate locationOpenForDeliveriesDate;
 
     @JsonProperty
