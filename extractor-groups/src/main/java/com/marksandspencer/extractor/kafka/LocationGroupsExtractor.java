@@ -52,7 +52,7 @@ public class LocationGroupsExtractor {
     private LocationGroupMessageHandler locationGroupMessageHandler;
 
 
-    @KafkaListener(topics = "${kafka.topic}")
+    @KafkaListener(id = "${kafka.group}", topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             I0006Message i0006Message = null;
