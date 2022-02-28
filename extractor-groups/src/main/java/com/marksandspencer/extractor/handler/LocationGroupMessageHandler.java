@@ -207,6 +207,7 @@ public class LocationGroupMessageHandler {
                 locationGroup.setParentGroupId(locationGroupMessage.getParentGroupId());
                 locationGroup.setGroupName(locationGroupMessage.getLocationGroupName());
                 locationGroupRepository.save(locationGroup);
+                logger.info("Location group saved successfully");
                 refreshAffectedGlnLocationGroups(locationGroup);
             }
         }
