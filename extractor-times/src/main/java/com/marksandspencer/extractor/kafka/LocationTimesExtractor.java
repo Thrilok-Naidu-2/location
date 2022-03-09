@@ -47,7 +47,7 @@ public class LocationTimesExtractor {
         this.locationTimesUpdateHandler = locationTimesUpdateHandler;
     }
 
-    @KafkaListener(topics = "${kafka.topic}")
+    @KafkaListener(id = "${kafka.group}", topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             MDC.put(MDC_KEY_MESSAGE_TYPE, I005_MESSAGE_TYPE);
