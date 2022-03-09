@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
@@ -19,6 +20,7 @@ import java.util.concurrent.CountDownLatch;
 /**
  * Note: It handles only the currently available location times source: I005 messages. It needs to be refactored according to the requirements when additional sources will be added.
  */
+@Service
 public class LocationTimesExtractor {
 
     private static final String MDC_KEY_MESSAGE_TYPE = "messageType";
