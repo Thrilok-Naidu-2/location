@@ -46,7 +46,7 @@ public class LocationExtractor {
 
     private CountDownLatch latch = new CountDownLatch(1);
 
-    @KafkaListener(id = "${kafka.group}", topics = "${kafka.topic}")
+    @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
