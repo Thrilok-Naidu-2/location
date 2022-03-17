@@ -25,7 +25,7 @@ import static org.springframework.kafka.listener.ContainerProperties.AckMode.MAN
 @Configuration
 @EnableKafka
 @ComponentScan(value = {"com.marksandspencer.extractor"})
-@Profile("!acceptanceTest")
+@Profile({"!acceptanceTest & !integrationTest"})
 public class KafkaConfig {
 
     @Value("${kafka.bootstrap-server}")
