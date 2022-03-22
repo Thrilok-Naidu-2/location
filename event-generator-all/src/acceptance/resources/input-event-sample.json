@@ -40,12 +40,9 @@
     "legacyShortDesc": "077",
     "facilities": {
       "bakery": true,
-      "deli": false,
       "patisserie": false,
       "coffeeShop": true,
-      "newSellingChannel": false,
       "customerOrdering": true,
-      "hotFoodSeating": false,
       "tillPointScales": true,
       "foods": true,
       "cH": true
@@ -54,7 +51,6 @@
     "salesOrganisation": "1000",
     "distributionChannel": "01",
     "priceList": "05",
-    "operatorID": "N0100007",
     "foodType": "tradingStore",
     "messageId" : "432d32393bc311eb971f00001a761958",
     "offset" : "4744",
