@@ -12,6 +12,7 @@
   "fullDocument":{
     "_id": "5012068007704",
     "sapSiteCode": "0770",
+    "currencyCode": "GBP",
     "locationDescription": "MARBLE ARCH",
     "locationName": "MARBLE ARCH",
     "telephone": {
@@ -26,7 +27,6 @@
     },
     "locationProfile": "MSStores",
     "locationCategory": "Store",
-    "currencyCode": "GBP",
     "longitude": "000.09.10.W",
     "latitude": "51.30.50.N",
     "locationOpeningDate": "1225065600000",
@@ -40,9 +40,12 @@
     "legacyShortDesc": "077",
     "facilities": {
       "bakery": true,
+      "deli": false,
       "patisserie": false,
       "coffeeShop": true,
+      "newSellingChannel": false,
       "customerOrdering": true,
+      "hotFoodSeating": false,
       "tillPointScales": true,
       "foods": true,
       "cH": true
