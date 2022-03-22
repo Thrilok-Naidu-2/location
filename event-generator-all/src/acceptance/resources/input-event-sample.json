@@ -10,17 +10,13 @@
     }
   },
   "fullDocument":{
-    "locationId": "5012068007704",
+    "_id": "5012068007704",
     "sapSiteCode": "0770",
     "locationDescription": "MARBLE ARCH",
     "locationName": "MARBLE ARCH",
     "telephone": {
       "phoneNumber": "020 7935 7954",
       "phoneType": "Office1"
-    },
-    "email": {
-      "emailAddress": "john.doe@gorman.com",
-      "emailType": "Office1"
     },
     "address": {
       "city": "London",
