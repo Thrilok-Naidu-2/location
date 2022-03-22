@@ -33,12 +33,12 @@
     "currencyCode": "GBP",
     "longitude": "000.09.10.W",
     "latitude": "51.30.50.N",
-    "locationOpeningDate": "2008-10-27",
-    "locationClosingDate": "9999-12-31",
+    "locationOpeningDate": "1225065600000",
+    "locationClosingDate": "253402214400000",
     "locationStatus": {
       "blockingReason": "OpenForDelivery",
-      "blockFromDate": "2013-10-06T23:00:00Z",
-      "blockToDate": "9999-12-31T00:00:00Z"
+      "blockFromDate": "1381100400000",
+      "blockToDate": "253402214400000"
     },
     "language": "EN",
     "legacyShortDesc": "077",
