@@ -414,7 +414,7 @@
         }
       },
       "required": [
-        "locationId",
+        "_id",
         "locationName",
         "address",
         "locationProfile",
