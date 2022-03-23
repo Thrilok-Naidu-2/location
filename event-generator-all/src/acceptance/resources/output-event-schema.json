@@ -1,465 +1,66 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "properties": {
-    "data": {
-      "type": "object",
-      "properties": {
-        "_id": {
-          "description": "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)",
-          "type": "string",
-          "minLength": 13,
-          "maxLength": 13
-        },
-        "sapSiteCode": {
-          "description": "legacy site ID from SAP for applications not able to build GLN. Mapping of I005/Site/Site",
-          "type": "string",
-          "minLength": 4,
-          "maxLength": 4
-        },
-        "locationDescription": {
-          "description": "Optional description. Mapping I005/Site/Contacts/SupplierAliasName",
-          "type": "string",
-          "maxLength": 500
-        },
-        "locationName": {
-          "description": "Recognised name of Location. Mapping I005/Site/Contacts/SupplierName",
-          "type": "string",
-          "maxLength": 35
-        },
-        "legacyShortDesc": {
-          "description": "Three char legacy depot location code - ONLY to be used by legacy. Mapping I005/Site/Customer/LastName where I005/Site/Customer/DeptNo = ZSIT and I005/Site/Customer/Role = Z2 and I005/Site/sitecategory = A.",
-          "type": "string",
-          "minLength": 3,
-          "maxLength": 3
-        },
-        "telephone": {
-          "type": "object",
-          "properties": {
-            "phoneNumber": {
-              "description": "Mapping I005/Site/Contacts/TelephoneNo",
-              "type": "string",
-              "maxLength": 30
-            },
-            "phoneType": {
-              "description": "Type of phone,office, home",
-              "type": "string",
-              "enum": [
-                "Office1",
-                "Office2",
-                "RegionalOffice",
-                "HeadOffice",
-                "NotDefined"
-              ],
-              "default": "Office1"
-            }
-          },
-          "required": [
-            "phoneNumber",
-            "phoneType"
-          ],
-          "additionalProperties": false
-        },
-        "email": {
-          "type": "object",
-          "properties": {
-            "emailAddress": {
-              "description": "Mapping I005/Site/Contacts/EmailID",
-              "type": "string",
-              "maxLength": 241
-            },
-            "emailType": {
-              "description": "Type of phone,office, home",
-              "type": "string",
-              "enum": [
-                "Office1",
-                "Office2",
-                "RegionalOffice",
-                "HeadOffice",
-                "NotDefined"
-              ],
-              "default": "Office1"
-            }
-          },
-          "required": [
-            "emailAddress",
-            "emailType"
-          ],
-          "additionalProperties": false
-        },
-        "address": {
-          "type": "object",
-          "properties": {
-            "addressLine": {
-              "description": "house name, number and road. Mapping I005/Site/Contacts/PostalAddress/Street",
-              "type": "string",
-              "maxLength": 40
-            },
-            "city": {
-              "description": "Mapping I005/Site/Contacts/PostalAddress/City",
-              "type": "string",
-              "maxLength": 40
-            },
-            "postcode": {
-              "description": "Mapping I005/Site/Contacts/CompanyPostalCode",
-              "type": "string",
-              "maxLength": 12
-            },
-            "country": {
-              "description": "Definition of country where characteristics apply ISO 2 digit. Mapping I005/Site/Contacts/PostalAddress/CtryCode",
-              "type": "string",
-              "minLength": 2,
-              "maxLength": 2
-            }
-          },
-          "required": [
-            "addressLine",
-            "city",
-            "postcode",
-            "country"
-          ]
-        },
-        "locationProfile": {
-          "description": "Defines whether the location is Franchise or MnS. Mapping of I005/Site/SiteProfile and mapping to enum types",
-          "type": "string",
-          "enum": [
-            "MSStores",
-            "MSDistributionCentres",
-            "PartnerStores",
-            "DummyStoresMS",
-            "DoNotUse",
-            "PartnerDC",
-            "FSVLocations",
-            "NotDefined"
-          ]
-        },
-        "locationCategory": {
-          "description": "DistributionCentre or Store. Mapping of I005/Site/SiteCategory and mapping to enum types. A=Store, B=DistributionCentre",
-          "type": "string",
-          "enum": [
-            "STORE",
-            "DistributionCenter",
-            "NotDefined"
-          ]
-        },
-        "currencyCode": {
-          "description": "ISO currency definition 3 digits. Mapping I005/Site/POS/POSCurrency",
-          "type": "string",
-          "minLength": 2,
-          "maxLength": 3
-        },
-        "language": {
-          "description": "Language ISO used for Communication or Description. Mapping I0005 Site.Contacts.LangKey and using mapping table M030",
-          "type": "string",
-          "minLength": 2,
-          "maxLength": 2,
-          "default": "'EN"
-        },
-        "longitude": {
-          "description": "Longitude location reference of a site or position. Longitude field is DDD.MM.SS.X, Where DDD is Degrees and can have values 00 to 180. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59.Where X is direction and can have values E, W to represent east, and west. Mapping I005/Site/SiteLongitude",
-          "type": "string",
-          "minLength": 11,
-          "maxLength": 18,
-          "pattern": "^([0-9]{3}.[0-9]{2}.[0-9]{2})[0-9]?.[EW]$"
-        },
-        "latitude": {
-          "description": "latitude location of the defined building. Latitude field is DD.MM.SS.X Where DD is Degrees and can have values 00 to 90. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59. Where X is direction and can have values N or S to represent north and south. Mapping I005/Site/SiteLatitude",
-          "type": "string",
-          "minLength": 10,
-          "maxLength": 18,
-          "pattern": "^([0-9]{2}.[0-9]{2}.[0-9]{2})[0-9]?.[NS]$"
-        },
-        "locationOpeningDate": {
-          "description": "When the location is operational. Mapping of I005/Site/OpeningDate",
-          "type": "string"
-        },
-        "locationClosingDate": {
-          "description": "Closing Date. Mapping of I005/Site/ClosingDate",
-          "type": "string"
-        },
-        "salesOrganisation": {
-          "description": "Defines the company code that the site is assigned to for accounting. Map from I0005/Site/SalesOrg",
-          "type": "string",
-          "maxLength": 4
-        },
-        "distributionChannel": {
-          "description": "Defines the channel within the company. We use 01 for mainchain, 02 for wholesale, 03 for ecom/direct, 04 internal distr, 05 outlet.  Map from I0005/Site/DistrChannel",
-          "type": "string",
-          "maxLength": 2
-        },
-        "priceList": {
-          "description": "Defines the price list the location is associated with. Map from first I0005/Site/ArticleGroup/ItemPriceListType in xml",
-          "type": "string",
-          "maxLength": 3
-        },
-        "operatorID": {
-          "description": "This is the operator of the site. Not well maintained in SAP ECC, and therefore optional. In the Customer segment Customer/Partner/PartnerFuncCode = 'ZO', take the value Customer/Partner/PartnerNo which is a single Character. Use the single Char and M029, to find the operatorID e.g. G = N0100007 ",
-          "type": "string",
-          "maxLength": 13
-        },
-        "locationStatus": {
-          "description": "The status of the site (BlockingReason in SAP)",
-          "type": "object",
-          "properties": {
-            "blockingReason": {
-              "description": "Mapping I005/Site/Layout/BlockingReason map to enum list",
-              "type": "string",
-              "enum": [
-                "CreationInProgress",
-                "OpenForDelivery",
-                "StockManagementApplicationLive",
-                "TemporaryClosure",
-                "SiteClosing",
-                "NotDefined"
-              ]
-            },
-            "blockFromDate": {
-              "description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockFromDate",
-              "type": "string"
-            },
-            "blockToDate": {
-              "description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockToDate",
-              "type": "string"
-            }
-          },
-          "required": [
-            "blockingReason"
-          ],
-          "additionalProperties": false
-        },
-        "facilities": {
-          "description": "Defines facilities on the location such has car park, toilets, bakery etc",
-          "type": "object",
-          "properties": {
-            "bakery": {
-              "description": "If true then the location has a bakery. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF01",
-              "type": "boolean"
-            },
-            "deli": {
-              "description": "If true then the location has a Deli. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF02",
-              "type": "boolean"
-            },
-            "patisserie": {
-              "description": "If true then the location has a Patisserie. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF03",
-              "type": "boolean"
-            },
-            "coffeeShop": {
-              "description": "If true then the location has a Coffee Shop. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF04",
-              "type": "boolean"
-            },
-            "newSellingChannel": {
-              "description": "If true then the location has a Coffee Shop. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF05",
-              "type": "boolean"
-            },
-            "customerOrdering": {
-              "description": "If true then the location has a Customer Ordering. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF06",
-              "type": "boolean"
-            },
-            "hotFoodSeating": {
-              "description": "If true then the location has a Hot Food Seating. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF07",
-              "type": "boolean"
-            },
-            "tillPointScales": {
-              "description": "If true then the location has a Till Point Scales. Mapped if any site/ArticleGroup object in I0005 contains DeptNo = ZF08",
-              "type": "boolean"
-            },
-            "foods": {
-              "description": "Defines if the site processes or sells foods. Mapped from I005/site/customer if one of the customer segments has DeptNo=ZSIT and Role=Z2 set to Y. True = processes/sells foods",
-              "type": "boolean",
-              "default": false
-            },
-            "cH": {
-              "description": "Defines if the site processes or sells clothing  and Home goods, If i0005/site//LocationTypeId = 0001, 0003, 0005, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016, 0017, 0020 then true. True = processes/sells Clothing & Home",
-              "type": "boolean",
-              "default": false
-            }
-          }
-        },
-        "cHType": {
-          "description": "defines the type of location for CH. Heavily A&R bias at the moment. i0005/site/SiteTypePriority/LocationTypeId.0001=3rdPartyDC\r\n0002=FsvSupplier\r\n0003=ConStore\r\n0004=DirectSupplier\r\n0005=ECommStore\r\n0006=EComDC\r\n0007=HoldingCentre\r\n0008=InternationalCMStore\r\n0009=InternationalDC\r\n0010=InternationalWholesaleStore\r\n0011=NationalDC\r\n0012=OutletDC\r\n0013=OutletStore\r\n0014=RegionalDC\r\n0015=MainchainStore\r\n0016=InternationalWholesaleAccount\r\n0017=InternationalCrossDock\r\n0018=Port\r\n0019=FoodsSite\r\n0020=InternationalHub ",
-          "type": "string",
-          "enum": [
-            "3rdPartyDC",
-            "FsvSupplier",
-            "CON_STORE",
-            "DirectSupplier",
-            "ECommStore",
-            "HoldingCentre",
-            "EComDC",
-            "InternationalCMStore",
-            "InternationalDC",
-            "InternationalWholesaleStore",
-            "NationalDC",
-            "OutletDC",
-            "OutletStore",
-            "RegionalDC",
-            "MAINCHAIN_STORE",
-            "InternationalWholesaleAccount",
-            "InternationalCrossDock",
-            "Port",
-            "FoodsSite",
-            "InternationalHub"
-          ]
-        },
-        "foodType": {
-          "description": "From I0005/site/StoreTypeCode - where R=tradingStore, C=nonTradingStore, B=chilledAndAmbientDC, S=frozenDC, T=longLifeDC, I=exportDC - else drop the field",
-          "type": "string",
-          "enum": [
-            "TRADING_STORE",
-            "chilledAndAmbientDC",
-            "nonTradingStore",
-            "frozenDC",
-            "longLifeDC",
-            "exportDC"
-          ]
-        },
-        "locationType": {
-          "description": "Defines the type/name of location. From I0005/site/LocationType - where 01=Ambient Only DC, 02=BP Store, 03=Cafe, 04=Catering Facility, 05=Chilled & Ambient, 06=Computer Centre, 07=Consolidation DC, 08=Consolidation Store, 09=E-Comm, 10=Food Part in Outlet, 11=Food Sample, 12=Frn Partner Country, 13=Frn Prtn Full Line, 14=Frn Prtn Simply Food, 15=Frozen DC, 16=Full Line, 17=Head Office, 18=Home Store, 19=Hong Kong Store, 20=Intern'l DC (Export), 21=Ireland - Full Line, 22=Ireland - Simply Fd, 23=MOTO (Simply Food), 24=NDC, 25=Outlet Part - GM, 26=Outlet Store, 27=Satellite, 28=Simply Food, 29=SSP Air (Simply), 30=SSP Rail (Simply), 31=Warehouse, 32=IT Operations, 33=Store Test Rig, 34=Mail Order, 35=Regional Centre, 36=GM Sample, 37=Temp No. Stores Fin, 38=Event, 39=Closed, 40=SSP Hospitals, 41=China Store, 42=India Store, 43=Intl Franch Warehous, 44=Overseas DC, 45=Reprocessor, 46=Deli, 47=In-store Cafe, 48=Restaurant, 49=Kitchen, 50=Hot Food on the Move, 51=Hot Food on Move POD, 52=France - Full Line, 53=Per Una DC, 54=Outlets Only DC, 55=International Store, 56=NL - Full Line, 57=WH Smith, 58=Compass UK, 59=Relay France, 60=NS Stations, 61=Gift Card Partner, 62=BP Netherlands, 63=FSV Locations, 65=S.F.H Invest, 67=M&S Belgium, 68=Tourvest Inflight, 69=WH Smith High Street, 70=WHS Travel Stores, 71=Ocado Limited, 99=POS Retail Ref",
-          "type": "string",
-          "enum": [
-            "TRADING_STORE",
-            "BP Store",
-            "Cafe",
-            "Catering Facility",
-            "Chilled & Ambient",
-            "Computer Centre",
-            "Consolidation DC",
-            "Consolidation Store",
-            "E-Comm",
-            "Food Part in Outlet",
-            "Food Sample",
-            "Frn Partner Country",
-            "Frn Prtn Full Line",
-            "Frn Prtn Simply Food",
-            "Frozen DC",
-            "Full Line",
-            "Head Office",
-            "Home Store",
-            "Hong Kong Store",
-            "Intern'l DC (Export)",
-            "Ireland - Full Line",
-            "Ireland - Simply Fd",
-            "MOTO (Simply Food)",
-            "NDC",
-            "Outlet Part - GM",
-            "Outlet Store",
-            "Satellite",
-            "Simply Food",
-            "SSP Air (Simply)",
-            "SSP Rail (Simply)",
-            "Warehouse",
-            "IT Operations",
-            "Store Test Rig",
-            "Mail Order",
-            "Regional Centre",
-            "GM Sample",
-            "Temp No. Stores Fin",
-            "Event",
-            "Closed",
-            "SSP Hospitals",
-            "China Store",
-            "India Store",
-            "Intl Franch Warehous",
-            "Overseas DC",
-            "Reprocessor",
-            "Deli",
-            "In-store Cafe",
-            "Restaurant",
-            "Kitchen",
-            "Hot Food on the Move",
-            "Hot Food on Move POD",
-            "France - Full Line",
-            "Per Una DC",
-            "Outlets Only DC",
-            "International Store",
-            "NL - Full Line",
-            "WH Smith",
-            "Compass UK",
-            "Relay France",
-            "NS Stations",
-            "Gift Card Partner",
-            "BP Netherlands",
-            "FSV Locations",
-            "S.F.H Invest",
-            "M&S Belgium",
-            "Tourvest Inflight",
-            "WH Smith High Street",
-            "WHS Travel Stores",
-            "Ocado Limited",
-            "POS Retail Ref",
-            "NotDefined"
-          ]
-        },
-        "stockMaintainInd": {
-          "description": "TACTICAL for foods - strategic should just be whether a store is stock maintained or not, and product hierarchy values should be in the product hierarchy",
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "nodeId": {
-                "description": "Unique ID of the node within the product hierarchy. Mapped from I0005 site/customer/StockMaintainDeptCode",
-                "type": "string",
-                "maxLength": 18
-              },
-              "indicator": {
-                "description": "True implies that stock is maintained at that node in the hierarchy. Mapped from  I0005 site/customer/StockMaintainInd. True = 'Y', else false",
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "nodeId",
-              "indicator"
-            ]
-          }
-        }
+  "data": {
+    "locationId": "5012068007704",
+    "sapSiteCode": "0770",
+    "locationDescription": "MARBLE ARCH",
+    "locationName": "MARBLE ARCH",
+    "telephone": {
+      "phoneNumber": "020 7935 7954",
+      "phoneType": "Office1"
+    },
+    "email": {
+      "emailAddress": "john.doe@gorman.com",
+      "emailType": "Office1"
+    },
+    "address": {
+      "city": "London",
+      "postcode": "W1C 1AP",
+      "country": "GB",
+      "addressLine": "458 Oxford Street"
+    },
+    "locationProfile": "MSStores",
+    "locationCategory": "Store",
+    "currencyCode": "GBP",
+    "language": "EN",
+    "longitude": "000.09.10.W",
+    "latitude": "51.30.50.N",
+    "locationOpeningDate": "2008-10-27",
+    "locationStatus": {
+      "blockingReason": "OpenForDelivery",
+      "blockFromDate": "2013-10-06",
+      "blockToDate": "9999-12-31"
+    },
+    "legacyShortDesc": "077",
+    "facilities": {
+      "bakery": true,
+      "deli": false,
+      "patisserie": false,
+      "coffeeShop": true,
+      "newSellingChannel": false,
+      "customerOrdering": true,
+      "hotFoodSeating": false,
+      "foods": true
+    },
+    "salesOrganisation": "1000",
+    "distributionChannel": "01",
+    "priceList": "05",
+    "stockMaintainInd": [
+      {
+        "nodeId": "F5-F01",
+        "indicator": true
       },
-      "required": [
-        "locationId",
-        "locationName",
-        "address",
-        "locationProfile",
-        "locationCategory",
-        "currencyCode",
-        "language",
-        "locationStatus",
-        "salesOrganisation",
-        "distributionChannel"
-      ]
-    },
-    "datacontenttype": {
-      "type": "string"
-    },
-    "id": {
-      "type": "string"
-    },
-    "source": {
-      "type": "string"
-    },
-    "specversion": {
-      "type": "string"
-    },
-    "subject": {
-      "type": "string"
-    },
-    "time": {
-      "type": "string"
-    },
-    "idoc": {
-      "type": "string"
-    },
-    "type": {
-      "type": "string"
-    }
+      {
+        "nodeId": "F5-F02",
+        "indicator": true
+      }
+    ]
   },
-  "required": [
-    "data",
-    "datacontenttype",
-    "id",
-    "source",
-    "specversion",
-    "subject",
-    "time",
-    "idoc",
-    "type"
-  ]
+  "datacontenttype": "application/json",
+  "id": "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004",
+  "source": "/api/locations/v1/id/",
+  "specversion": "1.0",
+  "subject": "/api/locations/v1/id/5012068007704",
+  "time": "2021-01-20T10:57:02Z",
+  "idoc": "432d32393bc311eb971f00001a761958",
+  "type": "enterpriseservices.location.all"
 }
