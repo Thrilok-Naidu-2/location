@@ -4,14 +4,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.event.Location;
-import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.time.Instant;
 
-public class OutputEvent {
+public class TestOutputEvent {
 
     @JsonProperty
     private Location data;
@@ -33,7 +33,7 @@ public class OutputEvent {
 
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private Instant time;
 
     @JsonProperty
@@ -120,7 +120,7 @@ public class OutputEvent {
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        OutputEvent that = (OutputEvent) o;
+        TestOutputEvent that = (TestOutputEvent) o;
 
         return new EqualsBuilder()
                 .append(data, that.data)

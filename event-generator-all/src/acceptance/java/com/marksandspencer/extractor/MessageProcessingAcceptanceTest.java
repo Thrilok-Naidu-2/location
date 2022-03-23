@@ -3,6 +3,7 @@ package com.marksandspencer.extractor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import com.marksandspencer.extractor.domain.TestOutputEvent;
 import com.marksandspencer.extractor.domain.event.OutputEvent;
 import com.marksandspencer.extractor.domain.kafka.InputEvent;
 import com.marksandspencer.extractor.factory.OutputEventFactory;
@@ -148,18 +149,18 @@ public class MessageProcessingAcceptanceTest {
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedLocationEvent) throws InterruptedException, IOException {
         //Assert event is sent when the new message is received
         assertNotNull(receivedLocationEvent.records(new TopicPartition(outputEventTopic, 0)).get(0), "Location Event not sent");
-        OutputEvent outputEvent = new ObjectMapper().readValue(receivedLocationEvent.records(new TopicPartition(outputEventTopic, 0)).get(0).value(), OutputEvent.class);
-        assertStatusEventData(outputEvent);
+        TestOutputEvent testOutputEvent = new ObjectMapper().readValue(receivedLocationEvent.records(new TopicPartition(outputEventTopic, 0)).get(0).value(), TestOutputEvent.class);
+        assertStatusEventData(testOutputEvent);
     }
 
-    private void assertStatusEventData(OutputEvent outputEvent) {
+    private void assertStatusEventData(TestOutputEvent outputEvent) {
         testOutputEventSchema(outputEvent);
         assertEquals(ID, outputEvent.getId());
         assertNotNull(outputEvent.getData());
         assertEquals(LOCATION_ID, outputEvent.getData().getLocationId());
     }
 
-    private void testOutputEventSchema(OutputEvent outputEvent) {
+    private void testOutputEventSchema(TestOutputEvent outputEvent) {
 
         final JsonNode eventOutputJson = getJsonNodeFromObject(outputEvent);
 
