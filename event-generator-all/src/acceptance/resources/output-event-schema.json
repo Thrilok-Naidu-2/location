@@ -281,7 +281,7 @@
           "enum": [
             "3rdPartyDC",
             "FsvSupplier",
-            "ConStore",
+            "CONSTORE",
             "DirectSupplier",
             "ECommStore",
             "HoldingCentre",
@@ -462,4 +462,3 @@
     "idoc",
     "type"
   ]
-}
