@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.domain;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
 import com.marksandspencer.extractor.domain.event.Location;
 import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
@@ -10,6 +11,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 
 public class OutputEvent {
 
@@ -33,7 +35,7 @@ public class OutputEvent {
 
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
+    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     private Instant time;
 
     @JsonProperty
