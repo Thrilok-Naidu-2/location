@@ -1,6 +1,6 @@
 {
   "data": {
-    "_id": "5012068007704",
+    "locationId": "5012068007704",
     "sapSiteCode": "0770",
     "locationDescription": "MARBLE ARCH",
     "locationName": "MARBLE ARCH",
@@ -18,17 +18,17 @@
       "country": "GB",
       "addressLine": "458 Oxford Street"
     },
-    "locationProfile": "M_S_STORES",
-    "locationCategory": "STORE",
+    "locationProfile": "MSStores",
+    "locationCategory": "Store",
     "currencyCode": "GBP",
     "language": "EN",
     "longitude": "000.09.10.W",
     "latitude": "51.30.50.N",
-    "locationOpeningDate": "1225065600000",
+    "locationOpeningDate": "2008-10-27",
     "locationStatus": {
       "blockingReason": "OpenForDelivery",
-      "blockFromDate": "1381017600000",
-      "blockToDate": "253402214400000"
+      "blockFromDate": "2013-10-06",
+      "blockToDate": "9999-12-31"
     },
     "legacyShortDesc": "077",
     "facilities": {
