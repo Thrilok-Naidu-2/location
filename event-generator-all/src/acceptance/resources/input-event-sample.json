@@ -1,63 +1,52 @@
 {
-  "_id":{
-    "_data":"8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004"
-  },
-  "operationType":"replace",
-  "clusterTime":{
-    "$timestamp":{
-      "t":1611140222,
-      "i":58
-    }
-  },
-  "fullDocument":{
-    "_id": "5012068007704",
-    "sapSiteCode": "0770",
+  "operationType": "replace",
+  "fullDocument": {
+    "_id": "5012068001283",
+    "sapSiteCode": "0128",
+    "locationOpeningDate": 1224720000000,
+    "locationClosingDate": 253402214400000,
     "currencyCode": "GBP",
-    "locationDescription": "MARBLE ARCH",
-    "locationName": "MARBLE ARCH",
+    "language": "EN",
+    "locationStatus": {
+      "blockingReason": "OpenForDelivery",
+      "blockFromDate": 1220918400000,
+      "blockToDate": 253402214400000
+    },
+    "locationName": "ENNISKILLEN",
+    "latitude": "54.20.37.N",
+    "longitude": "007.38.11.W",
+    "locationDescription": "ENNISKILLEN",
     "telephone": {
-      "phoneNumber": "020 7935 7954",
+      "phoneNumber": "028 6632 4649",
       "phoneType": "Office1"
     },
     "address": {
-      "city": "London",
-      "postcode": "W1C 1AP",
+      "city": "ENNISKILLEN",
+      "postcode": "BT74 6JQ",
       "country": "GB",
-      "addressLine": "458 Oxford Street"
+      "addressLine": "Unit A  Erneside Shopping Centre"
     },
-    "locationProfile": "MSStores",
-    "locationCategory": "Store",
-    "longitude": "000.09.10.W",
-    "latitude": "51.30.50.N",
-    "locationOpeningDate": "1225065600000",
-    "locationClosingDate": "253402214400000",
-    "locationStatus": {
-      "blockingReason": "OpenForDelivery",
-      "blockFromDate": "1220918400000",
-      "blockToDate": "253402214400000"
-    },
-    "language": "EN",
-    "legacyShortDesc": "077",
+    "locationProfile": "M_S_STORES",
+    "locationCategory": "STORE",
+    "lastUpdatedSource": 1647932845000,
+    "legacyShortDesc": "223",
     "facilities": {
       "bakery": true,
-      "deli": false,
-      "patisserie": false,
       "coffeeShop": true,
-      "newSellingChannel": false,
       "customerOrdering": true,
-      "hotFoodSeating": false,
-      "tillPointScales": true,
+      "tillPointSales": true,
       "foods": true,
       "cH": true
     },
-    "cHType": "ConStore",
     "salesOrganisation": "1000",
     "distributionChannel": "01",
-    "priceList": "05",
-    "foodType": "tradingStore",
-    "messageId" : "432d32393bc311eb971f00001a761958",
-    "offset" : "4744",
-    "locationType": "Ambient Only DC",
+    "priceList": "C6",
+    "messageId": "297fc6dda9af11ec90ea00001a761957",
+    "offset": "5345",
+    "lastUpdated": 1647933061091,
+    "cHType": "MAINCHAIN_STORE",
+    "foodType": "TRADING_STORE",
+    "locationType": "FULL_LINE",
     "stockMaintainInd": [
       {
         "nodeId": "F5-F01",
@@ -66,14 +55,248 @@
       {
         "nodeId": "F5-F02",
         "indicator": true
+      },
+      {
+        "nodeId": "F5-F03",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F04",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F05",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F06",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F07",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F08",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F09",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F10",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F11",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F12",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F13",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F14",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F15",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F16",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F17",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F18",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F19",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F20",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F21",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F22",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F24",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F25",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F27",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F30",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F33",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F35",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F36",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F38",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F39",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F60",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F61",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F62",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F63",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F64",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F65",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F66",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F67",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F68",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F69",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F70",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F73",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F74",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F75",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F76",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F77",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F78",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F79",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F81",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F82",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F83",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F84",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F85",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F86",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F87",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F89",
+        "indicator": true
+      },
+      {
+        "nodeId": "F5-F90",
+        "indicator": true
       }
-    ]
+    ],
+    "_class": "com.marksandspencer.extractor.domain.persistence.Location"
   },
-  "ns":{
-    "db":"dev-es-0001",
-    "coll":"Price_v3_test"
+  "ns": {
+    "db": "prod-es-0001",
+    "coll": "location-vx7"
   },
-  "documentKey":{
-    "_id":"000000000021124538"
+  "documentKey": {
+    "_id": "5012068001283"
+  },
+  "clusterTime": {
+    "$timestamp": {
+      "t": 1647933061,
+      "i": 0
+    }
+  },
+  "_id": {
+    "_data": "8262397685000000282B022C0100296E5A10043E7BE5E1B6524075819019F332F0D09F463C5F6964003C35303132303638303031323833000004"
   }
 }
