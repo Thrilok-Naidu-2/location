@@ -12,12 +12,15 @@
   "fullDocument":{
     "_id": "5012068007704",
     "sapSiteCode": "0770",
-    "currencyCode": "GBP",
     "locationDescription": "MARBLE ARCH",
     "locationName": "MARBLE ARCH",
     "telephone": {
       "phoneNumber": "020 7935 7954",
       "phoneType": "Office1"
+    },
+    "email": {
+      "emailAddress": "john.doe@gorman.com",
+      "emailType": "Office1"
     },
     "address": {
       "city": "London",
@@ -25,15 +28,16 @@
       "country": "GB",
       "addressLine": "458 Oxford Street"
     },
-    "locationProfile": "MSStores",
-    "locationCategory": "Store",
+    "locationProfile": "M_S_STORES",
+    "locationCategory": "STORE",
+    "currencyCode": "GBP",
     "longitude": "000.09.10.W",
     "latitude": "51.30.50.N",
     "locationOpeningDate": "1225065600000",
     "locationClosingDate": "253402214400000",
     "locationStatus": {
       "blockingReason": "OpenForDelivery",
-      "blockFromDate": "1381100400000",
+      "blockFromDate": "1220918400000",
       "blockToDate": "253402214400000"
     },
     "language": "EN",
@@ -50,14 +54,15 @@
       "foods": true,
       "cH": true
     },
-    "cHType": "ConStore",
+    "cHType": "CON_STORE",
     "salesOrganisation": "1000",
     "distributionChannel": "01",
     "priceList": "05",
-    "foodType": "tradingStore",
+    "operatorID": "N0100007",
+    "foodType": "TRADING_STORE",
     "messageId" : "432d32393bc311eb971f00001a761958",
     "offset" : "4744",
-    "locationType": "Ambient Only DC",
+    "locationType": "AMBIENT_ONLY_DC",
     "stockMaintainInd": [
       {
         "nodeId": "F5-F01",
