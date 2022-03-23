@@ -54,7 +54,7 @@
       "foods": true,
       "cH": true
     },
-    "cHType": "CONSTORE",
+    "cHType": "CON_STORE",
     "salesOrganisation": "1000",
     "distributionChannel": "01",
     "priceList": "05",

@@ -281,7 +281,7 @@
           "enum": [
             "3rdPartyDC",
             "FsvSupplier",
-            "CONSTORE",
+            "CON_STORE",
             "DirectSupplier",
             "ECommStore",
             "HoldingCentre",
@@ -293,7 +293,7 @@
             "OutletDC",
             "OutletStore",
             "RegionalDC",
-            "MainchainStore",
+            "MAINCHAIN_STORE",
             "InternationalWholesaleAccount",
             "InternationalCrossDock",
             "Port",
