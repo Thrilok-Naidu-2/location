@@ -305,7 +305,7 @@
           "description": "From I0005/site/StoreTypeCode - where R=tradingStore, C=nonTradingStore, B=chilledAndAmbientDC, S=frozenDC, T=longLifeDC, I=exportDC - else drop the field",
           "type": "string",
           "enum": [
-            "tradingStore",
+            "TRADING_STORE",
             "chilledAndAmbientDC",
             "nonTradingStore",
             "frozenDC",
