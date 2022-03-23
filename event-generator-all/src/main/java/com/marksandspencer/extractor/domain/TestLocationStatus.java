@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 
 import java.time.LocalDate;
@@ -16,12 +16,12 @@ public class TestLocationStatus {
     private String blockingReason;
 
     @JsonProperty
-    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate blockFromDate;
 
     @JsonProperty
-    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate blockToDate;
 
