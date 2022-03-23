@@ -169,6 +169,14 @@
           "maxLength": 18,
           "pattern": "^([0-9]{2}.[0-9]{2}.[0-9]{2})[0-9]?.[NS]$"
         },
+        "locationOpeningDate": {
+          "description": "When the location is operational. Mapping of I005/Site/OpeningDate",
+          "type": "string"
+        },
+        "locationClosingDate": {
+          "description": "Closing Date. Mapping of I005/Site/ClosingDate",
+          "type": "string"
+        },
         "salesOrganisation": {
           "description": "Defines the company code that the site is assigned to for accounting. Map from I0005/Site/SalesOrg",
           "type": "string",
@@ -188,6 +196,36 @@
           "description": "This is the operator of the site. Not well maintained in SAP ECC, and therefore optional. In the Customer segment Customer/Partner/PartnerFuncCode = 'ZO', take the value Customer/Partner/PartnerNo which is a single Character. Use the single Char and M029, to find the operatorID e.g. G = N0100007 ",
           "type": "string",
           "maxLength": 13
+        },
+        "locationStatus": {
+          "description": "The status of the site (BlockingReason in SAP)",
+          "type": "object",
+          "properties": {
+            "blockingReason": {
+              "description": "Mapping I005/Site/Layout/BlockingReason map to enum list",
+              "type": "string",
+              "enum": [
+                "CreationInProgress",
+                "OpenForDelivery",
+                "StockManagementApplicationLive",
+                "TemporaryClosure",
+                "SiteClosing",
+                "NotDefined"
+              ]
+            },
+            "blockFromDate": {
+              "description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockFromDate",
+              "type": "string"
+            },
+            "blockToDate": {
+              "description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockToDate",
+              "type": "string"
+            }
+          },
+          "required": [
+            "blockingReason"
+          ],
+          "additionalProperties": false
         },
         "facilities": {
           "description": "Defines facilities on the location such has car park, toilets, bakery etc",
@@ -424,3 +462,4 @@
     "idoc",
     "type"
   ]
+}
