@@ -5,7 +5,7 @@
     "data": {
       "type": "object",
       "properties": {
-        "locationId": {
+        "_id": {
           "description": "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)",
           "type": "string",
           "minLength": 13,
