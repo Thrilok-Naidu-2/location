@@ -18,8 +18,8 @@
       "country": "GB",
       "addressLine": "458 Oxford Street"
     },
-    "locationProfile": "MSStores",
-    "locationCategory": "Store",
+    "locationProfile": "M_S_STORES",
+    "locationCategory": "STORE",
     "currencyCode": "GBP",
     "language": "EN",
     "longitude": "000.09.10.W",
