@@ -24,11 +24,11 @@
     "language": "EN",
     "longitude": "000.09.10.W",
     "latitude": "51.30.50.N",
-    "locationOpeningDate": "2008-10-27",
+    "locationOpeningDate": "1225065600000",
     "locationStatus": {
       "blockingReason": "OpenForDelivery",
-      "blockFromDate": "2013-10-06",
-      "blockToDate": "9999-12-31"
+      "blockFromDate": "1381017600000",
+      "blockToDate": "253402214400000"
     },
     "legacyShortDesc": "077",
     "facilities": {
