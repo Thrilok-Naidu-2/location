@@ -29,7 +29,7 @@
       "addressLine": "458 Oxford Street"
     },
     "_id": "MSStores",
-    "locationCategory": "Store",
+    "locationCategory": "STORE",
     "currencyCode": "GBP",
     "longitude": "000.09.10.W",
     "latitude": "51.30.50.N",

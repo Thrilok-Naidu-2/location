@@ -137,7 +137,7 @@
           "description": "DistributionCentre or Store. Mapping of I005/Site/SiteCategory and mapping to enum types. A=Store, B=DistributionCentre",
           "type": "string",
           "enum": [
-            "Store",
+            "STORE",
             "DistributionCenter",
             "NotDefined"
           ]
