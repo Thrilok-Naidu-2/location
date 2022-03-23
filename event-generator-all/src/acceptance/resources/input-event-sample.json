@@ -33,7 +33,7 @@
     "locationClosingDate": "253402214400000",
     "locationStatus": {
       "blockingReason": "OpenForDelivery",
-      "blockFromDate": "1381100400000",
+      "blockFromDate": "1220918400000",
       "blockToDate": "253402214400000"
     },
     "language": "EN",
