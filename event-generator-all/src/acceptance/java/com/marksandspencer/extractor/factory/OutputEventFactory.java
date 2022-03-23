@@ -97,8 +97,8 @@ public class OutputEventFactory {
         return facilities;
     }
 
-    private static LocationStatus getLocationStatus() {
-        LocationStatus locationStatus = new LocationStatus();
+    private static TestLocationStatus getLocationStatus() {
+        TestLocationStatus locationStatus = new TestLocationStatus();
         locationStatus.setBlockingReason("OpenForDelivery");
         return locationStatus;
     }

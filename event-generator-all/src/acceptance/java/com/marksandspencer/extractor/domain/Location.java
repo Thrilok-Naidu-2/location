@@ -79,7 +79,7 @@ public class Location {
     private String locationManagerId;
 
     @JsonProperty
-    private LocationStatus locationStatus;
+    private TestLocationStatus locationStatus;
 
     @JsonProperty
     private String locationName;
@@ -267,11 +267,11 @@ public class Location {
         this.locationCategory = locationCategory;
     }
 
-    public LocationStatus getLocationStatus() {
+    public TestLocationStatus getLocationStatus() {
         return locationStatus;
     }
 
-    public void setLocationStatus(final LocationStatus locationStatus) {
+    public void setLocationStatus(final TestLocationStatus locationStatus) {
         this.locationStatus = locationStatus;
     }
 

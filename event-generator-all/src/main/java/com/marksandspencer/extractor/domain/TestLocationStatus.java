@@ -10,7 +10,7 @@ import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import java.time.LocalDate;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class LocationStatus {
+public class TestLocationStatus {
 
     @JsonProperty
     private String blockingReason;
