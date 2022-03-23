@@ -5,7 +5,7 @@
     "data": {
       "type": "object",
       "properties": {
-        "_id": {
+        "locationId": {
           "description": "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)",
           "type": "string",
           "minLength": 13,
@@ -123,7 +123,7 @@
           "description": "Defines whether the location is Franchise or MnS. Mapping of I005/Site/SiteProfile and mapping to enum types",
           "type": "string",
           "enum": [
-            "M_S_STORES",
+            "MSStores",
             "MSDistributionCentres",
             "PartnerStores",
             "DummyStoresMS",
@@ -137,7 +137,7 @@
           "description": "DistributionCentre or Store. Mapping of I005/Site/SiteCategory and mapping to enum types. A=Store, B=DistributionCentre",
           "type": "string",
           "enum": [
-            "STORE",
+            "Store",
             "DistributionCenter",
             "NotDefined"
           ]
@@ -169,6 +169,14 @@
           "maxLength": 18,
           "pattern": "^([0-9]{2}.[0-9]{2}.[0-9]{2})[0-9]?.[NS]$"
         },
+        "locationOpeningDate": {
+          "description": "When the location is operational. Mapping of I005/Site/OpeningDate",
+          "type": "string"
+        },
+        "locationClosingDate": {
+          "description": "Closing Date. Mapping of I005/Site/ClosingDate",
+          "type": "string"
+        },
         "salesOrganisation": {
           "description": "Defines the company code that the site is assigned to for accounting. Map from I0005/Site/SalesOrg",
           "type": "string",
@@ -188,6 +196,36 @@
           "description": "This is the operator of the site. Not well maintained in SAP ECC, and therefore optional. In the Customer segment Customer/Partner/PartnerFuncCode = 'ZO', take the value Customer/Partner/PartnerNo which is a single Character. Use the single Char and M029, to find the operatorID e.g. G = N0100007 ",
           "type": "string",
           "maxLength": 13
+        },
+        "locationStatus": {
+          "description": "The status of the site (BlockingReason in SAP)",
+          "type": "object",
+          "properties": {
+            "blockingReason": {
+              "description": "Mapping I005/Site/Layout/BlockingReason map to enum list",
+              "type": "string",
+              "enum": [
+                "CreationInProgress",
+                "OpenForDelivery",
+                "StockManagementApplicationLive",
+                "TemporaryClosure",
+                "SiteClosing",
+                "NotDefined"
+              ]
+            },
+            "blockFromDate": {
+              "description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockFromDate",
+              "type": "string"
+            },
+            "blockToDate": {
+              "description": "just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockToDate",
+              "type": "string"
+            }
+          },
+          "required": [
+            "blockingReason"
+          ],
+          "additionalProperties": false
         },
         "facilities": {
           "description": "Defines facilities on the location such has car park, toilets, bakery etc",
@@ -243,7 +281,7 @@
           "enum": [
             "3rdPartyDC",
             "FsvSupplier",
-            "CON_STORE",
+            "ConStore",
             "DirectSupplier",
             "ECommStore",
             "HoldingCentre",
@@ -255,7 +293,7 @@
             "OutletDC",
             "OutletStore",
             "RegionalDC",
-            "MAINCHAIN_STORE",
+            "MainchainStore",
             "InternationalWholesaleAccount",
             "InternationalCrossDock",
             "Port",
@@ -267,7 +305,7 @@
           "description": "From I0005/site/StoreTypeCode - where R=tradingStore, C=nonTradingStore, B=chilledAndAmbientDC, S=frozenDC, T=longLifeDC, I=exportDC - else drop the field",
           "type": "string",
           "enum": [
-            "TRADING_STORE",
+            "tradingStore",
             "chilledAndAmbientDC",
             "nonTradingStore",
             "frozenDC",
@@ -279,7 +317,7 @@
           "description": "Defines the type/name of location. From I0005/site/LocationType - where 01=Ambient Only DC, 02=BP Store, 03=Cafe, 04=Catering Facility, 05=Chilled & Ambient, 06=Computer Centre, 07=Consolidation DC, 08=Consolidation Store, 09=E-Comm, 10=Food Part in Outlet, 11=Food Sample, 12=Frn Partner Country, 13=Frn Prtn Full Line, 14=Frn Prtn Simply Food, 15=Frozen DC, 16=Full Line, 17=Head Office, 18=Home Store, 19=Hong Kong Store, 20=Intern'l DC (Export), 21=Ireland - Full Line, 22=Ireland - Simply Fd, 23=MOTO (Simply Food), 24=NDC, 25=Outlet Part - GM, 26=Outlet Store, 27=Satellite, 28=Simply Food, 29=SSP Air (Simply), 30=SSP Rail (Simply), 31=Warehouse, 32=IT Operations, 33=Store Test Rig, 34=Mail Order, 35=Regional Centre, 36=GM Sample, 37=Temp No. Stores Fin, 38=Event, 39=Closed, 40=SSP Hospitals, 41=China Store, 42=India Store, 43=Intl Franch Warehous, 44=Overseas DC, 45=Reprocessor, 46=Deli, 47=In-store Cafe, 48=Restaurant, 49=Kitchen, 50=Hot Food on the Move, 51=Hot Food on Move POD, 52=France - Full Line, 53=Per Una DC, 54=Outlets Only DC, 55=International Store, 56=NL - Full Line, 57=WH Smith, 58=Compass UK, 59=Relay France, 60=NS Stations, 61=Gift Card Partner, 62=BP Netherlands, 63=FSV Locations, 65=S.F.H Invest, 67=M&S Belgium, 68=Tourvest Inflight, 69=WH Smith High Street, 70=WHS Travel Stores, 71=Ocado Limited, 99=POS Retail Ref",
           "type": "string",
           "enum": [
-            "TRADING_STORE",
+            "Ambient Only DC",
             "BP Store",
             "Cafe",
             "Catering Facility",
@@ -376,7 +414,7 @@
         }
       },
       "required": [
-        "_id",
+        "locationId",
         "locationName",
         "address",
         "locationProfile",
@@ -424,3 +462,4 @@
     "idoc",
     "type"
   ]
+}
