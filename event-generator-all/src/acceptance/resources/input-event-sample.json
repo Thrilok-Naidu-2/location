@@ -29,8 +29,8 @@
     "locationCategory": "Store",
     "longitude": "000.09.10.W",
     "latitude": "51.30.50.N",
-    "locationOpeningDate": "1225065600000",
-    "locationClosingDate": "253402214400000",
+    "locationOpeningDate": "1225065600",
+    "locationClosingDate": "1225065600",
     "locationStatus": {
       "blockingReason": "OpenForDelivery",
       "blockFromDate": "1381100400000",
