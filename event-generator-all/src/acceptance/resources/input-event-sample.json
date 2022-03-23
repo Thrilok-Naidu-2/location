@@ -62,7 +62,7 @@
     "foodType": "TRADING_STORE",
     "messageId" : "432d32393bc311eb971f00001a761958",
     "offset" : "4744",
-    "locationType": "Ambient Only DC",
+    "locationType": "AMBIENT_ONLY_DC",
     "stockMaintainInd": [
       {
         "nodeId": "F5-F01",
