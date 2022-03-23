@@ -123,7 +123,7 @@
           "description": "Defines whether the location is Franchise or MnS. Mapping of I005/Site/SiteProfile and mapping to enum types",
           "type": "string",
           "enum": [
-            "MSStores",
+            "M_S_STORES",
             "MSDistributionCentres",
             "PartnerStores",
             "DummyStoresMS",
