@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -32,7 +33,7 @@ public class OutputEvent {
 
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private Instant time;
 
     @JsonProperty
