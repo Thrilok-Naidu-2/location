@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.Address;
 import com.marksandspencer.extractor.domain.Email;
 import com.marksandspencer.extractor.domain.Facilities;
-import com.marksandspencer.extractor.domain.TestLocationStatus;
+import com.marksandspencer.extractor.domain.LocationStatus;
 import com.marksandspencer.extractor.domain.StockMaintainIndicator;
 import com.marksandspencer.extractor.domain.Telephone;
 import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
@@ -55,7 +55,7 @@ public class FullDocument {
     private String locationManagerId;
 
     @JsonProperty
-    private TestLocationStatus locationStatus;
+    private LocationStatus locationStatus;
 
     @JsonProperty
     private String locationName;
@@ -241,11 +241,11 @@ public class FullDocument {
         this.locationCategory = locationCategory;
     }
 
-    public TestLocationStatus getLocationStatus() {
+    public LocationStatus getLocationStatus() {
         return locationStatus;
     }
 
-    public void setLocationStatus(final TestLocationStatus locationStatus) {
+    public void setLocationStatus(final LocationStatus locationStatus) {
         this.locationStatus = locationStatus;
     }
 

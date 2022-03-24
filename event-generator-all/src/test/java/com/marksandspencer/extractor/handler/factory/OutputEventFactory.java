@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.handler.factory;
 
 import com.marksandspencer.extractor.domain.Facilities;
-import com.marksandspencer.extractor.domain.TestLocationStatus;
+import com.marksandspencer.extractor.domain.LocationStatus;
 import com.marksandspencer.extractor.domain.StockMaintainIndicator;
 import com.marksandspencer.extractor.domain.Telephone;
 import com.marksandspencer.extractor.domain.Email;
@@ -102,8 +102,8 @@ public class OutputEventFactory {
         return facilities;
     }
 
-    private static TestLocationStatus getLocationStatus() {
-        TestLocationStatus locationStatus = new TestLocationStatus();
+    private static LocationStatus getLocationStatus() {
+        LocationStatus locationStatus = new LocationStatus();
         locationStatus.setBlockingReason("OpenForDelivery");
         return locationStatus;
     }
