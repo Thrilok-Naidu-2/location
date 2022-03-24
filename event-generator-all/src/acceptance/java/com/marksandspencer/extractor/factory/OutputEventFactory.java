@@ -53,6 +53,7 @@ public class OutputEventFactory {
         location.setLongitude("000.09.10.W");
         location.setLatitude("51.30.50.N");
         location.setLocationOpeningDate(LocalDate.parse("2012-12-31"));
+        location.setLocationClosingDate(LocalDate.parse("9999-12-31"));
         location.setLocationStatus(getLocationStatus());
         location.setLegacyShortDesc("077");
         location.setFacilities(getFacilities());
