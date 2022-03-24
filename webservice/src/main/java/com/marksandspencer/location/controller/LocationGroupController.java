@@ -2,6 +2,7 @@ package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.domain.LocationGroup;
 import com.marksandspencer.location.service.LocationGroupService;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +24,7 @@ public class LocationGroupController {
      * @param locationId LocationId of location.
      * @return {@link LocationGroup}
      */
+    @Operation(description = "This will return locationgroups by locationId.")
     @RequestMapping(value = "/v1/locationgroup/{locationId}", method = RequestMethod.GET, produces = "application/json")
     public ResponseEntity<LocationGroup> getLocationGroupById(@PathVariable final String locationId) {
         return new ResponseEntity<>(locationGroupService.getLocationGroupById(locationId), HttpStatus.OK);
