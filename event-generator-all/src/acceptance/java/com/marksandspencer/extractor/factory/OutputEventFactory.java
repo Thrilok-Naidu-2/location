@@ -11,7 +11,7 @@ import java.util.List;
 
 public class OutputEventFactory {
 
-    private static final String SOURCE_PATH = "/api/locations/v1";
+    private static final String SOURCE_PATH = "/api/locations/v1/id/";
 
     private static final String GET_LOCATION_PATH = "/api/locations/v1/id/";
 
@@ -29,7 +29,7 @@ public class OutputEventFactory {
         outputEvent.setDatacontenttype(CONTENT_TYPE);
         outputEvent.setId(ID);
         outputEvent.setIdoc(IDOC);
-        outputEvent.setSource(SOURCE_PATH);
+        outputEvent.setSource(SOURCE_PATH + location.getLocationId());
         outputEvent.setSpecversion("1.0");
         outputEvent.setSubject(GET_LOCATION_PATH + location.getLocationId());
         final Instant instant = Instant.parse("2021-01-20T10:57:02Z");
