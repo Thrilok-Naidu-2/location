@@ -65,8 +65,6 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
 
-    private static final String OUTPUT_EVENT_SAMPLE = "output-event-sample.json";
-
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 

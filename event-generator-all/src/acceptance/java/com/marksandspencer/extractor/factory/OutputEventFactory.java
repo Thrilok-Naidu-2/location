@@ -46,13 +46,13 @@ public class OutputEventFactory {
         location.setTelephone(getTelephone());
         location.setEmail(getEmail());
         location.setAddress(getAddress());
-        location.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
+        location.setLocationProfile(LocationEnums.LocationProfile.M_S_STORES);
         location.setLocationCategory(LocationEnums.LocationCategory.STORE);
         location.setCurrencyCode("GBP");
         location.setLanguage("EN");
         location.setLongitude("000.09.10.W");
         location.setLatitude("51.30.50.N");
-        location.setLocationOpeningDate(LocalDate.parse("2008-10-27"));
+        location.setLocationOpeningDate(LocalDate.parse("2012-12-31"));
         location.setLocationStatus(getLocationStatus());
         location.setLegacyShortDesc("077");
         location.setFacilities(getFacilities());
@@ -60,6 +60,9 @@ public class OutputEventFactory {
         location.setDistributionChannel("01");
         location.setPriceList("05");
         location.setStockMaintainInd(getStockMaintainInd());
+        location.setcHType(LocationEnums.CHType.CON_STORE);
+        location.setFoodType(LocationEnums.FoodType.TRADING_STORE);
+        location.setLocationType(LocationEnums.LocationType.AMBIENT_ONLY_DC);
 
         return location;
     }
@@ -91,12 +94,14 @@ public class OutputEventFactory {
         facilities.setCustomerOrdering(true);
         facilities.setHotFoodSeating(false);
         facilities.setFoods(true);
-
+        facilities.setCH(true);
         return facilities;
     }
 
     private static TestLocationStatus getLocationStatus() {
         TestLocationStatus locationStatus = new TestLocationStatus();
+        locationStatus.setBlockFromDate(LocalDate.parse("2008-09-09"));
+        locationStatus.setBlockToDate(LocalDate.parse("9999-12-31"));
         locationStatus.setBlockingReason("OpenForDelivery");
         return locationStatus;
     }
