@@ -13,7 +13,7 @@ import java.time.Instant;
 public class TestOutputEvent {
 
     @JsonProperty
-    private Location data;
+    private TestLocation data;
 
     @JsonProperty
     private String datacontenttype;
@@ -41,11 +41,11 @@ public class TestOutputEvent {
     @JsonProperty
     private String type;
 
-    public Location getData() {
+    public TestLocation getData() {
         return data;
     }
 
-    public void setData(Location data) {
+    public void setData(TestLocation data) {
         this.data = data;
     }
 

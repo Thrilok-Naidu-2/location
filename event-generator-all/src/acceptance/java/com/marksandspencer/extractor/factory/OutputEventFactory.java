@@ -2,8 +2,6 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.*;
 import com.marksandspencer.extractor.domain.enums.LocationEnums;
-import com.marksandspencer.extractor.domain.event.Location;
-import com.marksandspencer.extractor.domain.event.OutputEvent;
 import com.marksandspencer.utils.datetime.DateParserUtils;
 
 import java.time.Instant;
@@ -23,10 +21,10 @@ public class OutputEventFactory {
 
     private static final String ID = "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004";
 
-    public static OutputEvent buildOutputEvent() {
+    public static TestOutputEvent buildOutputEvent() {
 
-        Location location = getLocation_001();
-        OutputEvent outputEvent = new OutputEvent();
+        TestLocation location = getLocation_001();
+        TestOutputEvent outputEvent = new TestOutputEvent();
         outputEvent.setData(location);
         outputEvent.setDatacontenttype(CONTENT_TYPE);
         outputEvent.setId(ID);
@@ -40,8 +38,8 @@ public class OutputEventFactory {
         return outputEvent;
     }
 
-    public static Location getLocation_001() {
-        final Location location = getLocation_001_Base();
+    public static TestLocation getLocation_001() {
+        final TestLocation location = getLocation_001_Base();
         location.setSapSiteCode("0770");
         location.setLocationDescription("MARBLE ARCH");
         location.setLocationName("MARBLE ARCH");
@@ -97,8 +95,8 @@ public class OutputEventFactory {
         return facilities;
     }
 
-    private static LocationStatus getLocationStatus() {
-        LocationStatus locationStatus = new LocationStatus();
+    private static TestLocationStatus getLocationStatus() {
+        TestLocationStatus locationStatus = new TestLocationStatus();
         locationStatus.setBlockingReason("OpenForDelivery");
         return locationStatus;
     }
@@ -129,13 +127,12 @@ public class OutputEventFactory {
     }
 
     /**
-     * The fields of Location with mock data Changed.
+     * The fields of TestLocation with mock data Changed.
      *
-     * @return {@link com.marksandspencer.extractor.domain.kafka.Location}
      */
 
-    private static Location getLocation_001_Base() {
-        final Location location = new Location();
+    private static TestLocation getLocation_001_Base() {
+        final TestLocation location = new TestLocation();
         location.setLocationId("5012068007704");
         return location;
     }
