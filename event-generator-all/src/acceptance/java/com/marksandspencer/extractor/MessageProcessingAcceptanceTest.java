@@ -161,10 +161,8 @@ public class MessageProcessingAcceptanceTest {
     private void testOutputEventSchema(TestOutputEvent outputEvent) {
 
         final JsonNode eventOutputJson = getJsonNodeFromObject(outputEvent);
-        System.out.println("Event Output Json" + eventOutputJson);
         TestOutputEvent expectedLocationEvent = OutputEventFactory.buildOutputEvent();
         final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedLocationEvent);
-        System.out.println("Expected Event Output Json" + expectedEventOutputJson);
 
         try {
             assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
