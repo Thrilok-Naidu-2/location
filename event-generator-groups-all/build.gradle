@@ -22,6 +22,7 @@ dependencies {
     implementation "com.thoughtworks.xstream:xstream:1.4.15"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
+    implementation "io.springfox:springfox-boot-starter:3.0.0"
 
     acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
     acceptanceTestCompile "org.awaitility:awaitility:3.1.2"
