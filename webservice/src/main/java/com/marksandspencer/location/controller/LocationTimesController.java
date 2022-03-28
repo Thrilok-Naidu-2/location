@@ -3,6 +3,7 @@ package com.marksandspencer.location.controller;
 import com.marksandspencer.location.domain.location.times.LocationTimes;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.service.LocationTimesService;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,6 +27,7 @@ public class LocationTimesController {
 	 * @param locationId the location id.
 	 * @return {@link MessageResponse} containing locationTimes detail for the given location.
 	 */
+	@Operation(description = "This will return location times by locationId.")
 	@RequestMapping(value = "/v1/times/{locationId}", method = RequestMethod.GET, produces = {"application/json"})
 	public ResponseEntity<LocationTimes> getLocationTimes(@PathVariable final String locationId) {
 		final MessageResponse msg = new MessageResponse();
