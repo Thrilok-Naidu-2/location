@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.domain;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.extractor.domain.enums.ParentGroupID;
 import org.apache.commons.lang3.builder.EqualsBuilder;
-import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
