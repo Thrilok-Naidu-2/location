@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.factory;
+package com.marksandspencer.extractor.handler.factory;
 
 import com.marksandspencer.extractor.domain.kafka.FullDocument;
 import com.marksandspencer.extractor.domain.kafka.Location;

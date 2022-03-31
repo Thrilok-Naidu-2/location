@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.event.OutputEvent;
 import com.marksandspencer.extractor.domain.kafka.InputEvent;
-import com.marksandspencer.extractor.factory.InputEventFactory;
+import com.marksandspencer.extractor.handler.factory.InputEventFactory;
 import com.marksandspencer.extractor.parser.OutputEventParser;
 import org.junit.jupiter.api.Test;
 

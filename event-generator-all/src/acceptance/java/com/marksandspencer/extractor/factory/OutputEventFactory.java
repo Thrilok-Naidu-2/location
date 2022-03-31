@@ -1,14 +1,7 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.domain.Facilities;
-import com.marksandspencer.extractor.domain.LocationStatus;
-import com.marksandspencer.extractor.domain.StockMaintainIndicator;
-import com.marksandspencer.extractor.domain.Telephone;
-import com.marksandspencer.extractor.domain.Email;
-import com.marksandspencer.extractor.domain.Address;
+import com.marksandspencer.extractor.domain.*;
 import com.marksandspencer.extractor.domain.enums.LocationEnums;
-import com.marksandspencer.extractor.domain.event.Location;
-import com.marksandspencer.extractor.domain.event.OutputEvent;
 import com.marksandspencer.utils.datetime.DateParserUtils;
 
 import java.time.Instant;
@@ -18,7 +11,7 @@ import java.util.List;
 
 public class OutputEventFactory {
 
-    private static final String SOURCE_PATH = "/api/locations/v1";
+    private static final String SOURCE_PATH = "/api/locations/v1/id/";
 
     private static final String GET_LOCATION_PATH = "/api/locations/v1/id/";
 
@@ -28,10 +21,10 @@ public class OutputEventFactory {
 
     private static final String ID = "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004";
 
-    public static OutputEvent buildOutputEvent() {
+    public static TestOutputEvent buildOutputEvent() {
 
-        Location location = getLocation_001();
-        OutputEvent outputEvent = new OutputEvent();
+        TestLocation location = getLocation_001();
+        TestOutputEvent outputEvent = new TestOutputEvent();
         outputEvent.setData(location);
         outputEvent.setDatacontenttype(CONTENT_TYPE);
         outputEvent.setId(ID);
@@ -45,21 +38,22 @@ public class OutputEventFactory {
         return outputEvent;
     }
 
-    public static Location getLocation_001() {
-        final Location location = getLocation_001_Base();
+    public static TestLocation getLocation_001() {
+        final TestLocation location = getLocation_001_Base();
         location.setSapSiteCode("0770");
         location.setLocationDescription("MARBLE ARCH");
         location.setLocationName("MARBLE ARCH");
         location.setTelephone(getTelephone());
         location.setEmail(getEmail());
         location.setAddress(getAddress());
-        location.setLocationProfile(LocationEnums.LocationProfile.DUMMY_STORES_M_S);
+        location.setLocationProfile(LocationEnums.LocationProfile.M_S_STORES);
         location.setLocationCategory(LocationEnums.LocationCategory.STORE);
         location.setCurrencyCode("GBP");
         location.setLanguage("EN");
         location.setLongitude("000.09.10.W");
         location.setLatitude("51.30.50.N");
-        location.setLocationOpeningDate(LocalDate.parse("2008-10-27"));
+        location.setLocationOpeningDate(LocalDate.parse("2012-12-31"));
+        location.setLocationClosingDate(LocalDate.parse("9999-12-31"));
         location.setLocationStatus(getLocationStatus());
         location.setLegacyShortDesc("077");
         location.setFacilities(getFacilities());
@@ -67,6 +61,9 @@ public class OutputEventFactory {
         location.setDistributionChannel("01");
         location.setPriceList("05");
         location.setStockMaintainInd(getStockMaintainInd());
+        location.setcHType(LocationEnums.CHType.CON_STORE);
+        location.setFoodType(LocationEnums.FoodType.TRADING_STORE);
+        location.setLocationType(LocationEnums.LocationType.AMBIENT_ONLY_DC);
 
         return location;
     }
@@ -98,12 +95,14 @@ public class OutputEventFactory {
         facilities.setCustomerOrdering(true);
         facilities.setHotFoodSeating(false);
         facilities.setFoods(true);
-
+        facilities.setCH(true);
         return facilities;
     }
 
-    private static LocationStatus getLocationStatus() {
-        LocationStatus locationStatus = new LocationStatus();
+    private static TestLocationStatus getLocationStatus() {
+        TestLocationStatus locationStatus = new TestLocationStatus();
+        locationStatus.setBlockFromDate(LocalDate.parse("2008-09-09"));
+        locationStatus.setBlockToDate(LocalDate.parse("9999-12-31"));
         locationStatus.setBlockingReason("OpenForDelivery");
         return locationStatus;
     }
@@ -134,13 +133,12 @@ public class OutputEventFactory {
     }
 
     /**
-     * The fields of Location with mock data Changed.
+     * The fields of TestLocation with mock data Changed.
      *
-     * @return {@link com.marksandspencer.extractor.domain.kafka.Location}
      */
 
-    private static Location getLocation_001_Base() {
-        final Location location = new Location();
+    private static TestLocation getLocation_001_Base() {
+        final TestLocation location = new TestLocation();
         location.setLocationId("5012068007704");
         return location;
     }

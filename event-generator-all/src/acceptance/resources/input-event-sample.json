@@ -10,7 +10,7 @@
     }
   },
   "fullDocument":{
-    "locationId": "5012068007704",
+    "_id": "5012068007704",
     "sapSiteCode": "0770",
     "locationDescription": "MARBLE ARCH",
     "locationName": "MARBLE ARCH",
@@ -28,17 +28,17 @@
       "country": "GB",
       "addressLine": "458 Oxford Street"
     },
-    "locationProfile": "MSStores",
-    "locationCategory": "Store",
+    "locationProfile": "M_S_STORES",
+    "locationCategory": "STORE",
     "currencyCode": "GBP",
     "longitude": "000.09.10.W",
     "latitude": "51.30.50.N",
-    "locationOpeningDate": "2008-10-27",
-    "locationClosingDate": "9999-12-31",
+    "locationOpeningDate": "1356912000000",
+    "locationClosingDate": "253402214400000",
     "locationStatus": {
       "blockingReason": "OpenForDelivery",
-      "blockFromDate": "2013-10-06T23:00:00Z",
-      "blockToDate": "9999-12-31T00:00:00Z"
+      "blockFromDate": "1220918400000",
+      "blockToDate": "253402214400000"
     },
     "language": "EN",
     "legacyShortDesc": "077",
@@ -54,15 +54,15 @@
       "foods": true,
       "cH": true
     },
-    "cHType": "ConStore",
+    "cHType": "CON_STORE",
     "salesOrganisation": "1000",
     "distributionChannel": "01",
     "priceList": "05",
     "operatorID": "N0100007",
-    "foodType": "tradingStore",
+    "foodType": "TRADING_STORE",
     "messageId" : "432d32393bc311eb971f00001a761958",
     "offset" : "4744",
-    "locationType": "Ambient Only DC",
+    "locationType": "AMBIENT_ONLY_DC",
     "stockMaintainInd": [
       {
         "nodeId": "F5-F01",
