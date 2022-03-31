@@ -3,6 +3,7 @@ package com.marksandspencer.location.domain.location.times;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -17,9 +18,11 @@ import java.util.List;
 public class OperationalTimesSchedule {
 
 	@JsonProperty
+	@Schema(description = "Base times for the trading hour object")
 	private WeeklySchedule base;
 
 	@JsonProperty
+	@Schema(description = "Exception times - based on I0005/Site/TradingHoursException")
 	private List<WeeklyScheduleException> exceptions;
 
 	public WeeklySchedule getBase() {

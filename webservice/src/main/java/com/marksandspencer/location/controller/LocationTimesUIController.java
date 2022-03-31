@@ -4,6 +4,7 @@ package com.marksandspencer.location.controller;
 import com.marksandspencer.location.domain.location.times.ui.LocationTimesUI;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.service.LocationTimesUIService;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -30,13 +31,13 @@ public class LocationTimesUIController {
 	 */
 
 
+	@Operation(description = "This will return location times by sapSiteCode.")
 	@RequestMapping(value = "/v1/times/sapSiteCode/{sapSiteCode}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<LocationTimesUI> getLocationTimesBysapSiteCode(@PathVariable final String sapSiteCode) {
 		return new ResponseEntity<>(locationTimesUIService.getLocationTimesBysapSiteCode(sapSiteCode), HttpStatus.OK);
 	}
 
-
-
+	@Operation(description = "This will return location times by locationId.")
 	@RequestMapping(value = "/v1/times/updateLocation/", method = RequestMethod.POST)
 	public ResponseEntity<MessageResponse> updateLocationData(@RequestBody final LocationTimesUI locationTimesUI) {
 		return new ResponseEntity<MessageResponse>(locationTimesUIService.updateLocationData(locationTimesUI), HttpStatus.OK);

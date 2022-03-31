@@ -3,6 +3,7 @@ package com.marksandspencer.location.domain.location.times;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -18,9 +19,11 @@ public class LocationTimes {
 
 	@JsonProperty
 	@Id
+	@Schema(description = "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)")
 	private String locationId;
 
 	@JsonProperty
+	@Schema(description = "Based on I0005/Site/GoodsReceipt. Tech debt in version 2.0 and to be removed when subscribers agree")
 	@JsonInclude(JsonInclude.Include.NON_NULL)
 	private OperationalTimesSchedule tradingHours;
 

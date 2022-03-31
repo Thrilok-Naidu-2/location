@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomLocalTimeIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalTimeIsoSerializer;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -17,12 +18,14 @@ public class ScheduleTimes {
 	@JsonSerialize(using = CustomLocalTimeIsoSerializer.class)
 	@JsonDeserialize(using = CustomLocalTimeIsoDeserializer.class)
 
+	@Schema(description = "The time the store open/start of trading. ")
 	private LocalTime start;
 
 	@JsonProperty
 	@JsonSerialize(using = CustomLocalTimeIsoSerializer.class)
 	@JsonDeserialize(using = CustomLocalTimeIsoDeserializer.class)
 
+	@Schema(description = "The time the store closes/end of trading")
 	private LocalTime end;
 
 	public ScheduleTimes() {
