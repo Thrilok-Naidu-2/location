@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Basic view of the Location",
+	"description": "Basic view of the Location 13/04/2022 Added hfssFLAG and hfssDATE fields as part of High Fat Salt Sugar Regulations",
 	"type": "object",
 	"properties": {
 		"locationId": {
@@ -189,6 +189,14 @@
 			"description": "Defines the price list the location is associated with. Map from first I0005/Site/ArticleGroup/ItemPriceListType in xml",
 			"type": "string",
 			"maxLength": 3
+		},
+		"hfssFlag": {
+			"description": "Defines the HFSS Flag for the site. Mark it as Y if the flag is contains Value X. Map from first I0005/Site/HFSSFlag in xml",
+			"type": "string"
+		},
+		"hfssDate": {
+			"description": "Defines the date from which HFSS flag is being set for the site. Map from first I0005/Site/HFSSDate in xml",
+			"type": "string"
 		},
 		"operatorID": {
 			"description": "This is the operator of the site. Not well maintained in SAP ECC, and therefore optional. In the Customer segment Customer/Partner/PartnerFuncCode = 'ZO', take the value Customer/Partner/PartnerNo which is a single Character. Use the single Char and M029, to find the operatorID e.g. G = N0100007 ",
@@ -419,8 +427,8 @@
 		"locationCategory",
 		"currencyCode",
 		"language",
-		"locationStatus",
 		"salesOrganisation",
-		"distributionChannel"
+		"distributionChannel",
+		"locationStatus"
 	]
 }
