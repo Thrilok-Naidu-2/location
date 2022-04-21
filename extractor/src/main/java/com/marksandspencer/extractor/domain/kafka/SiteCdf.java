@@ -102,6 +102,12 @@ public class SiteCdf {
         @XStreamAlias("Site")
         private String site;
 
+        @XStreamAlias("HfssFlag")
+        private String hfssFlag;
+
+        @XStreamAlias("HfssDate")
+        private String hfssDate;
+
         @XStreamAlias("POS")
         private Pos pos;
 
@@ -488,6 +494,22 @@ public class SiteCdf {
 
         public void setOpeningDate(final String openingDate) {
             this.openingDate = openingDate;
+        }
+
+        public String getHfssFlag() {
+            return hfssFlag;
+        }
+
+        public void setHfssFlag(String hfssFlag) {
+            this.hfssFlag = hfssFlag;
+        }
+
+        public String getHfssDate() {
+            return hfssDate;
+        }
+
+        public void setHfssDate(String hfssDate) {
+            this.hfssDate = hfssDate;
         }
 
         public Pos getPos() {

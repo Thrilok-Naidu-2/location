@@ -68,6 +68,10 @@ public class Location {
 
     private String priceList;
 
+    private String hfssFlag;
+
+    private LocalDate hfssDate;
+
     private String messageId;
 
     private String operatorId;
@@ -357,6 +361,22 @@ public class Location {
         this.stockMaintainInd = stockMaintainInd;
     }
 
+    public String getHfssFlag() {
+        return hfssFlag;
+    }
+
+    public void setHfssFlag(String hfssFlag) {
+        this.hfssFlag = hfssFlag;
+    }
+
+    public LocalDate getHfssDate() {
+        return hfssDate;
+    }
+
+    public void setHfssDate(LocalDate hfssDate) {
+        this.hfssDate = hfssDate;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this)
@@ -384,6 +404,8 @@ public class Location {
                 .append("salesOrganisation", salesOrganisation)
                 .append("distributionChannel", distributionChannel)
                 .append("priceList", priceList)
+                .append("hfssFlag", hfssFlag)
+                .append("hfssDate", hfssDate)
                 .append("operatorId", operatorId)
                 .append("cHType", cHType)
                 .append("foodType", foodType)
