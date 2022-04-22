@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.enums.LocationEnums;
+import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -122,6 +123,14 @@ public class TestLocation {
 
     @JsonProperty
     private String priceList;
+
+    @JsonProperty
+    private String hfssFlag;
+
+    @JsonProperty
+    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate hfssDate;
 
     @JsonProperty
     private String operatorId;
@@ -371,6 +380,22 @@ public class TestLocation {
         this.stockMaintainInd = stockMaintainInd;
     }
 
+    public String getHfssFlag() {
+        return hfssFlag;
+    }
+
+    public void setHfssFlag(String hfssFlag) {
+        this.hfssFlag = hfssFlag;
+    }
+
+    public LocalDate getHfssDate() {
+        return hfssDate;
+    }
+
+    public void setHfssDate(LocalDate hfssDate) {
+        this.hfssDate = hfssDate;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -404,6 +429,8 @@ public class TestLocation {
                 .append(salesOrganisation, location.salesOrganisation)
                 .append(distributionChannel, location.distributionChannel)
                 .append(priceList, location.priceList)
+                .append(hfssFlag, location.hfssFlag)
+                .append(hfssDate, location.hfssDate)
                 .append(operatorId, location.operatorId)
                 .append(cHType, location.cHType)
                 .append(foodType, location.foodType)
@@ -438,6 +465,8 @@ public class TestLocation {
                 .append(salesOrganisation)
                 .append(distributionChannel)
                 .append(priceList)
+                .append(hfssFlag)
+                .append(hfssDate)
                 .append(operatorId)
                 .append(cHType)
                 .append(foodType)
@@ -473,6 +502,8 @@ public class TestLocation {
                 .append("salesOrganisation", salesOrganisation)
                 .append("distributionChannel", distributionChannel)
                 .append("priceList", priceList)
+                .append("hfssFlag", hfssFlag)
+                .append("hfssDate", hfssDate)
                 .append("operatorId", operatorId)
                 .append("cHType", cHType)
                 .append("foodType", foodType)
