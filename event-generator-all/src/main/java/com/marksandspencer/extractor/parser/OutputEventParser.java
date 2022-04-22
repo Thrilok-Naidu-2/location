@@ -106,6 +106,12 @@ public class OutputEventParser {
         if (null != fullDocument.getStockMaintainInd()) {
             location.setStockMaintainInd(fullDocument.getStockMaintainInd());
         }
+        if (null != fullDocument.getHfssFlag()) {
+            location.setHfssFlag(fullDocument.getHfssFlag());
+        }
+        if (null != fullDocument.getHfssDate()) {
+            location.setHfssDate(fullDocument.getHfssDate());
+        }
 
         return location;
     }

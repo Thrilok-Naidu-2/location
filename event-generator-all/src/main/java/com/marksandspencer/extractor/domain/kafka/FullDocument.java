@@ -105,6 +105,14 @@ public class FullDocument {
     @JsonProperty
     private String priceList;
 
+    @JsonProperty
+    private String hfssFlag;
+
+    @JsonProperty
+    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate hfssDate;
+
     @JsonProperty("messageId")
     private String messageId;
 
@@ -401,6 +409,22 @@ public class FullDocument {
         this.stockMaintainInd = stockMaintainInd;
     }
 
+    public String getHfssFlag() {
+        return hfssFlag;
+    }
+
+    public void setHfssFlag(String hfssFlag) {
+        this.hfssFlag = hfssFlag;
+    }
+
+    public LocalDate getHfssDate() {
+        return hfssDate;
+    }
+
+    public void setHfssDate(LocalDate hfssDate) {
+        this.hfssDate = hfssDate;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this)
@@ -428,6 +452,8 @@ public class FullDocument {
                 .append("salesOrganisation", salesOrganisation)
                 .append("distributionChannel", distributionChannel)
                 .append("priceList", priceList)
+                .append("hfssFlag", hfssFlag)
+                .append("hfssDate", hfssDate)
                 .append("operatorId", operatorId)
                 .append("cHType", cHType)
                 .append("foodType", foodType)

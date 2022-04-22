@@ -13,6 +13,8 @@
             <ClosingDate>19991231</ClosingDate>
             <OpeningDate>19281128</OpeningDate>
             <SiteCat>A</SiteCat>
+            <HfssFlag>Y</HfssFlag>
+            <HfssDate>20210719</HfssDate>
             <ns0:Contacts>
                 <SupplierName>LIVERPOOL</SupplierName>
             </ns0:Contacts>

@@ -44,6 +44,8 @@
     "salesOrganisation": "1000",
     "distributionChannel": "01",
     "priceList": "05",
+    "hfssFlag": "Y" ,
+    "hfssDate": "9999-12-31" ,
     "stockMaintainInd": [
       {
         "nodeId": "F5-F01",

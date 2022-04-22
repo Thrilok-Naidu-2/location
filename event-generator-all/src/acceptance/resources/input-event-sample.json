@@ -58,6 +58,8 @@
     "salesOrganisation": "1000",
     "distributionChannel": "01",
     "priceList": "05",
+    "hfssFlag": "Y",
+    "hfssDate": "253402214400000",
     "operatorID": "N0100007",
     "foodType": "TRADING_STORE",
     "messageId" : "432d32393bc311eb971f00001a761958",
