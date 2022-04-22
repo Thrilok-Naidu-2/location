@@ -12,7 +12,6 @@ import com.marksandspencer.extractor.domain.Telephone;
 import com.marksandspencer.extractor.domain.Email;
 import com.marksandspencer.extractor.domain.Address;
 import com.marksandspencer.extractor.domain.enums.LocationEnums;
-import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
