@@ -128,8 +128,8 @@ public class TestLocation {
     private String hfssFlag;
 
     @JsonProperty
-    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate hfssDate;
 
     @JsonProperty
