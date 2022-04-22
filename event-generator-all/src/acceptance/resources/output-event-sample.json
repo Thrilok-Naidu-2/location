@@ -25,10 +25,9 @@
     "longitude": "000.09.10.W" ,
     "latitude": "51.30.50.N" ,
     "locationOpeningDate": "2012-12-31" ,
-    "locationClosingDate": "9999-12-31" ,
     "locationStatus": {
       "blockingReason": "OpenForDelivery" ,
-      "blockFromDate": "2008-09-09" ,
+      "blockFromDate": "2013-10-06",
       "blockToDate": "9999-12-31"
     } ,
     "legacyShortDesc": "077" ,
@@ -40,9 +39,7 @@
       "newSellingChannel": false ,
       "customerOrdering": true ,
       "hotFoodSeating": false ,
-      "foods": true ,
-      "cH": true ,
-      "ch": true
+      "foods": true
     } ,
     "salesOrganisation": "1000" ,
     "distributionChannel": "01" ,
@@ -58,10 +55,7 @@
         "nodeId": "F5-F02" ,
         "indicator": true
       }
-    ] ,
-    "cHType": "ConStore" ,
-    "foodType": "tradingStore" ,
-    "locationType": "Ambient Only DC"
+    ]
   } ,
   "datacontenttype": "application/json" ,
   "id": "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004" ,
