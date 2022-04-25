@@ -197,8 +197,7 @@
 		},
 		"hfssDate": {
 			"description": "Defines the date from which HFSS flag is being set for the site. Map from I0005/Site/HFSSDate in xml",
-			"type": "string",
-			"maxLength": 8
+			"type": "string"
 		},
 		"operatorID": {
 			"description": "This is the operator of the site. Not well maintained in SAP ECC, and therefore optional. In the Customer segment Customer/Partner/PartnerFuncCode = 'ZO', take the value Customer/Partner/PartnerNo which is a single Character. Use the single Char and M029, to find the operatorID e.g. G = N0100007 ",
