@@ -62,6 +62,8 @@ public class LocationFactory {
         location.setDistributionChannel("01");
         location.setSalesOrganisation("1000");
         location.setPriceList("05");
+        location.setHfssFlag("Y");
+        location.setHfssDate(LocalDate.now());
         return location;
     }
 
