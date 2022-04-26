@@ -394,7 +394,6 @@ public class Location {
         this.hfssDate = hfssDate;
     }
 
-
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
