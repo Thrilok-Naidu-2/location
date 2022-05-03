@@ -60,6 +60,8 @@ public class OutputEventFactory {
         location.setSalesOrganisation("1000");
         location.setDistributionChannel("01");
         location.setPriceList("05");
+        location.setHfssFlag("Y");
+        location.setHfssDate(LocalDate.parse("9999-12-31"));
         location.setStockMaintainInd(getStockMaintainInd());
         location.setcHType(LocationEnums.CHType.CON_STORE);
         location.setFoodType(LocationEnums.FoodType.TRADING_STORE);

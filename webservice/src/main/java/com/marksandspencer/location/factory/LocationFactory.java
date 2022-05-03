@@ -18,6 +18,7 @@ import com.marksandspencer.location.domain.location.times.ui.CoreHours;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -119,6 +120,8 @@ public class LocationFactory {
 //        locationStatus.setBlockFromDate(
 //                DateParserUtils.formatDate("19990213000000"));
 		location.setLocationStatus(locationStatus);
+		location.setHfssFlag("Y");
+		location.setHfssDate(LocalDate.of(2022, 1, 2));
 		return location;
 	}
 

@@ -105,6 +105,12 @@ public class I005Parser {
 			location.setSalesOrganisation(commonUtils.requiredShortFieldConversion(site.getSalesOrg(), "SalesOrg"));
 			location.setDistributionChannel(commonUtils.requiredShortFieldConversion(site.getDistrChannel(), "DistrChannel"));
 			location.setPriceList(retrievePriceList(site));
+			if (site.getHfssFlag() != null) {
+				location.setHfssFlag(retrieveHfssFlag(site));
+			}
+			final LocalDate hfssDate = DateParserUtils.formatDate(site.getHfssDate());
+
+			location.setHfssDate(hfssDate);
 			location.setOperatorId(retrieveOperatorId(site));
 			location.setcHType(retrieveCHType(site.getSiteTypePriority()));
 			location.setStockMaintainInd(retrieveStockMaintainIndicator(site));
@@ -527,6 +533,17 @@ public class I005Parser {
 		stockMaintainInd.setNodeId((String) commonUtils.requiredFieldConversion(customer.getStockMaintainDeptCode(), "StockMaintainDeptCode"));
 		stockMaintainInd.setIndicator((customer.getStockMaintainInd() != null && customer.getStockMaintainInd().equalsIgnoreCase("Y")) ? true : false);
 		return stockMaintainInd;
+	}
+
+	private String retrieveHfssFlag(SiteCdf.Site site) {
+		String hfssFlag = null;
+		if (site.getHfssFlag() != null) {
+			if (StringUtils.equals(site.getHfssFlag(), "X")) {
+				hfssFlag = "Y";
+			}
+		}
+		return hfssFlag;
+
 	}
 
 }

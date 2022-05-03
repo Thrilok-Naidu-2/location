@@ -1,66 +1,68 @@
 {
   "data": {
-    "locationId": "5012068007704",
-    "sapSiteCode": "0770",
-    "locationDescription": "MARBLE ARCH",
-    "locationName": "MARBLE ARCH",
+    "locationId": "5012068007704" ,
+    "sapSiteCode": "0770" ,
+    "locationDescription": "MARBLE ARCH" ,
+    "locationName": "MARBLE ARCH" ,
     "telephone": {
-      "phoneNumber": "020 7935 7954",
+      "phoneNumber": "020 7935 7954" ,
       "phoneType": "Office1"
-    },
+    } ,
     "email": {
-      "emailAddress": "john.doe@gorman.com",
+      "emailAddress": "john.doe@gorman.com" ,
       "emailType": "Office1"
-    },
+    } ,
     "address": {
-      "city": "London",
-      "postcode": "W1C 1AP",
-      "country": "GB",
+      "city": "London" ,
+      "postcode": "W1C 1AP" ,
+      "country": "GB" ,
       "addressLine": "458 Oxford Street"
-    },
-    "locationProfile": "MSStores",
-    "locationCategory": "Store",
-    "currencyCode": "GBP",
-    "language": "EN",
-    "longitude": "000.09.10.W",
-    "latitude": "51.30.50.N",
-    "locationOpeningDate": "2012-12-31",
+    } ,
+    "locationProfile": "MSStores" ,
+    "locationCategory": "Store" ,
+    "currencyCode": "GBP" ,
+    "language": "EN" ,
+    "longitude": "000.09.10.W" ,
+    "latitude": "51.30.50.N" ,
+    "locationOpeningDate": "2012-12-31" ,
     "locationStatus": {
-      "blockingReason": "OpenForDelivery",
+      "blockingReason": "OpenForDelivery" ,
       "blockFromDate": "2013-10-06",
       "blockToDate": "9999-12-31"
-    },
-    "legacyShortDesc": "077",
+    } ,
+    "legacyShortDesc": "077" ,
     "facilities": {
-      "bakery": true,
-      "deli": false,
-      "patisserie": false,
-      "coffeeShop": true,
-      "newSellingChannel": false,
-      "customerOrdering": true,
-      "hotFoodSeating": false,
+      "bakery": true ,
+      "deli": false ,
+      "patisserie": false ,
+      "coffeeShop": true ,
+      "newSellingChannel": false ,
+      "customerOrdering": true ,
+      "hotFoodSeating": false ,
       "foods": true
-    },
-    "salesOrganisation": "1000",
-    "distributionChannel": "01",
-    "priceList": "05",
+    } ,
+    "salesOrganisation": "1000" ,
+    "distributionChannel": "01" ,
+    "priceList": "05" ,
+    "hfssFlag": "Y" ,
+    "hfssDate": "9999-12-31" ,
     "stockMaintainInd": [
       {
-        "nodeId": "F5-F01",
+        "nodeId": "F5-F01" ,
         "indicator": true
-      },
+      } ,
       {
-        "nodeId": "F5-F02",
+        "nodeId": "F5-F02" ,
         "indicator": true
       }
     ]
-  },
-  "datacontenttype": "application/json",
-  "id": "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004",
-  "source": "/api/locations/v1/id/",
-  "specversion": "1.0",
-  "subject": "/api/locations/v1/id/5012068007704",
-  "time": "2021-01-20T10:57:02Z",
-  "idoc": "432d32393bc311eb971f00001a761958",
+  } ,
+  "datacontenttype": "application/json" ,
+  "id": "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004" ,
+  "source": "/api/locations/v1/id/" ,
+  "specversion": "1.0" ,
+  "subject": "/api/locations/v1/id/5012068007704" ,
+  "time": "2021-01-20T10:57:02Z" ,
+  "idoc": "432d32393bc311eb971f00001a761958" ,
   "type": "enterpriseservices.location.all"
 }

@@ -192,6 +192,15 @@
           "type": "string",
           "maxLength": 3
         },
+        "hfssFlag": {
+          "description": "Defines HFSS Flag for the site. Mark it as Y if the flag contains Value X. Map from I0005/Site/HFSSFlag in xml" ,
+          "type": "string" ,
+          "maxLength": 1
+        } ,
+        "hfssDate": {
+          "description": "Defines the date from which HFSS flag is being set for the site. Map from I0005/Site/HFSSDate in xml" ,
+          "type": "string"
+        } ,
         "operatorID": {
           "description": "This is the operator of the site. Not well maintained in SAP ECC, and therefore optional. In the Customer segment Customer/Partner/PartnerFuncCode = 'ZO', take the value Customer/Partner/PartnerNo which is a single Character. Use the single Char and M029, to find the operatorID e.g. G = N0100007 ",
           "type": "string",
