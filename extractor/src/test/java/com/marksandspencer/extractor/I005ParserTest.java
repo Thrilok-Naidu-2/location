@@ -48,6 +48,8 @@ public class I005ParserTest {
 
     private static final List<String> SALE_ORG_IDS_TO_IGNORE_FOR_SITE_VALIDATION = Arrays.asList("6061");
 
+    private static final String INVALID_HFSS_FLAG = "Yes";
+
     @BeforeEach
     public void setUp() {
         parser = new I005Parser(new CommonUtils(), m030Service, locationConfig);
@@ -551,5 +553,27 @@ public class I005ParserTest {
         System.out.println(siteCdf.getPayload().getSite().get(0).getLocationType());
         assertEquals(1, locationList.size(), 1);
         assertEquals(null, locationList.get(0).getLocationType(), "LocationType validation");
+    }
+
+    @Test
+    public void testHfssFieldsMapping() {
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
+        final SiteCdf.Site site = siteCdf.getPayload().getSite().get(0);
+        site.setHfssFlag("X");
+        site.setHfssDate("20210719");
+        final List<Location> locationList = parser.parse(siteCdf);
+        assertEquals(locationList.get(0).getHfssFlag(), "Y" );
+        assertEquals(locationList.get(0).getHfssDate(), DateParserUtils.formatDate("20210719") );
+        assertEquals( 1 , locationList.size(), 1);
+    }
+
+    @Test
+    public void testHfssFieldsMappingForInvalidValue() {
+        final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
+        final SiteCdf.Site site = siteCdf.getPayload().getSite().get(0);
+        site.setHfssFlag(INVALID_HFSS_FLAG);
+        final List<Location> locationList = parser.parse(siteCdf);
+        assertNull(locationList.get(0).getHfssFlag());
+        assertEquals( 1 , locationList.size(), 1);
     }
 }

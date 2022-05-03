@@ -13,6 +13,7 @@ import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.helper.location.DateParserUtils;
+import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.collections4.CollectionUtils;
@@ -105,8 +106,9 @@ public class I005Parser {
 			location.setSalesOrganisation(commonUtils.requiredShortFieldConversion(site.getSalesOrg(), "SalesOrg"));
 			location.setDistributionChannel(commonUtils.requiredShortFieldConversion(site.getDistrChannel(), "DistrChannel"));
 			location.setPriceList(retrievePriceList(site));
-			location.setHfssFlag(retrieveHfssFlag(site));
-
+			if (site.getHfssFlag() != null) {
+				location.setHfssFlag(retrieveHfssFlag(site));
+			}
 			final LocalDate hfssDate = DateParserUtils.formatDate(site.getHfssDate());
 
 			location.setHfssDate(hfssDate);
@@ -539,6 +541,9 @@ public class I005Parser {
 		if (site.getHfssFlag() != null) {
 			if (StringUtils.equals(site.getHfssFlag(), "X")) {
 				hfssFlag = "Y";
+			}
+			else {
+			LoggingConstants.logRequiredAttributeMsg("HfssFlag");
 			}
 		}
 		return hfssFlag;
