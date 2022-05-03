@@ -105,7 +105,7 @@ public class I005Parser {
 			location.setSalesOrganisation(commonUtils.requiredShortFieldConversion(site.getSalesOrg(), "SalesOrg"));
 			location.setDistributionChannel(commonUtils.requiredShortFieldConversion(site.getDistrChannel(), "DistrChannel"));
 			location.setPriceList(retrievePriceList(site));
-			location.setHfssFlag(retrievehfssFlag(site));
+			location.setHfssFlag(retrieveHfssFlag(site));
 
 			final LocalDate hfssDate = DateParserUtils.formatDate(site.getHfssDate());
 
@@ -534,10 +534,12 @@ public class I005Parser {
 		return stockMaintainInd;
 	}
 
-	private String retrievehfssFlag(SiteCdf.Site site) {
+	private String retrieveHfssFlag(SiteCdf.Site site) {
 		String hfssFlag = null;
 		if (site.getHfssFlag() != null) {
-			hfssFlag = site.getHfssFlag();
+			if (StringUtils.equals(site.getHfssFlag(),"X")) {
+				hfssFlag = "Y";
+			}
 		}
 		return hfssFlag;
 
