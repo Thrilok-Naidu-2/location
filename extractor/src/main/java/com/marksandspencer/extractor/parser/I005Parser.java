@@ -537,7 +537,7 @@ public class I005Parser {
 	private String retrieveHfssFlag(SiteCdf.Site site) {
 		String hfssFlag = null;
 		if (site.getHfssFlag() != null) {
-			if (StringUtils.equals(site.getHfssFlag(),"X")) {
+			if (StringUtils.equals(site.getHfssFlag(), "X")) {
 				hfssFlag = "Y";
 			}
 		}
