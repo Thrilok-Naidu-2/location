@@ -1,2 +1,3 @@
 ### File to facilitate manual trigger of event-generator deployment
 * triggering for MFS-6104
+* triggering for MFS-6516
