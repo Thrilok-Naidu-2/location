@@ -109,7 +109,7 @@ public class LocationExtractor {
 
         if (header != null) {
             String messageId = header.getMessageId();
-            MDC.put("messageId", messageId);
+            MDC.put("sapMessageId", messageId);
         } else {
             logger.warn("Could not retrieve message ID because there is no header.");
         }
