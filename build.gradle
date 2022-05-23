@@ -41,7 +41,6 @@ subprojects {
     }
 
 }
-def springBootVersion = '2.4.13'
 def newrelicVersion = '7.7.0'
 
 // These are all java code applications
