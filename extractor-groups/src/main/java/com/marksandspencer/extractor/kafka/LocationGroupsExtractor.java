@@ -33,7 +33,7 @@ public class LocationGroupsExtractor {
 
     public static final String MDC_KEY_OFFSET = "offset";
 
-    private static final String MDC_KEY_MESSAGE_ID = "messageId";
+    private static final String MDC_KEY_MESSAGE_ID = "sapMessageId";
 
     private static final String I0006_MESSAGE_TYPE = "I0006";
 
