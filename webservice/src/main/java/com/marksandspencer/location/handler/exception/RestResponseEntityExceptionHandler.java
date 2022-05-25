@@ -92,7 +92,6 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	@Override
 	protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
 		String infoRef = logInfo(ex);
-		headers.set(HttpHeaders.ALLOW, "GET");
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), headers, HttpStatus.METHOD_NOT_ALLOWED);
 	}
 

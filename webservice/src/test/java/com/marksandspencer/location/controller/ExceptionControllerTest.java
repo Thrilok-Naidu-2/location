@@ -20,7 +20,6 @@ import org.springframework.test.web.servlet.setup.StandaloneMockMvcBuilder;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.hamcrest.CoreMatchers.containsString;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
@@ -74,8 +73,7 @@ public class ExceptionControllerTest {
     public void testNoMethodTypeJson() {
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).patch(path + "/locations/v1/id/locId")
                 .then()
-                .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
-                .header("Allow", containsString("GET"));
+                .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value());
     }
 
 
