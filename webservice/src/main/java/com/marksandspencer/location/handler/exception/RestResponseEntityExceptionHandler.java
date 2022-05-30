@@ -13,6 +13,9 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
@@ -57,6 +60,12 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), HttpStatus.BAD_REQUEST);
 	}
 
+	@Override
+		protected ResponseEntity<Object> handleMissingServletRequestParameter(MissingServletRequestParameterException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+		String errorRef = logInfo(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), HttpStatus.BAD_REQUEST);
+	}
+
 	private String logError(Exception ex) {
 		String errorRef = "Error Reference: " + UUID.randomUUID();
 		logger.error(errorRef, ex);
@@ -76,6 +85,18 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@Override
 	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+		String infoRef = logInfo(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), HttpStatus.BAD_REQUEST);
+	}
+
+	@Override
+	protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+		String infoRef = logInfo(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), headers, HttpStatus.METHOD_NOT_ALLOWED);
+	}
+
+	@Override
+	protected ResponseEntity<Object> handleHttpMediaTypeNotSupported(HttpMediaTypeNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
 		String infoRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), HttpStatus.BAD_REQUEST);
 	}
