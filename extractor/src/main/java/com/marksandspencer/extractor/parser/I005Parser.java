@@ -147,7 +147,7 @@ public class I005Parser {
 				isSapSiteCodeEqualsIntLocNo2 = true;
 			}
 		} catch (NumberFormatException nfe) {
-			logger.debug("sapSiteCode {} is invalid for the given message", siteId);
+			logger.warn("sapSiteCode {} is invalid for the given message", siteId);
 			isSapSiteCodeEqualsIntLocNo2 = false;
 		}
         return isSapSiteCodeEqualsIntLocNo2;
