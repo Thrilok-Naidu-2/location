@@ -53,7 +53,7 @@ locals {
             query       = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND level='WARN' AND message LIKE 'sapSiteCode % is invalid for the given message' facet message SINCE 1 day ago TIMESERIES"
             description = "{{tag.message}}"
             channels = {
-                prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com"
+                prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
             }
     }
     "Error while performing EAN-13 validation" = {
@@ -62,7 +62,7 @@ locals {
             query       = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND level='WARN' AND message LIKE 'Error while performing EAN-13 validation with check digit % for intLocNoc1 % and intLocNoc2 %' facet message SINCE 1 day ago TIMESERIES"
             description = "{{tag.message}}"
             channels = {
-                prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com"
+                prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
             }
         }
 
