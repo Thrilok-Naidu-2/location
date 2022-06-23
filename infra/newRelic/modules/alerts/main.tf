@@ -104,12 +104,12 @@ resource "newrelic_nrql_alert_condition" "alert" {
   description                    = try( each.value.description ,try( each.value.title, "Alert from ${var.service} ${var.application} in ${var.env}"))
   enabled                        = try( each.value.enabled, true)
   violation_time_limit_seconds   = try( each.value.violation_time_limit, try(local.emailChannels[each.key]!=""?300:2592000, 2592000))
-  value_function                 = try( each.value.value_function,"sum")
 
   fill_option                    = try( each.value.fill_option, "static")
   fill_value                     = try( each.value.fill_value, 0)
 
-  aggregation_window             = try( each.value.aggregation_window, 60)
+  aggregation_window             = try( each.value.aggregation_window, 120)
+  slide_by                       = try( each.value.slide_by, 60)
   expiration_duration            = try( each.value.threshold_duration, 120)
   open_violation_on_expiration   = try( each.value.open_violation_on_expiration, false)
   close_violations_on_expiration = try( each.value.close_violations_on_expiration, false)
