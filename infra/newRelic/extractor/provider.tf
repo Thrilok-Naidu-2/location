@@ -10,7 +10,7 @@ terraform {
   required_providers {
     newrelic = {
       source  = "newrelic/newrelic"
-      version = "2.44"
+      version = "2.21.1"
     }
     azurerm = {
       source  = "hashicorp/azurerm"
