@@ -14,3 +14,4 @@ _ Re-rigger for MFS-4317
 * Trigger build
 * Trigger moving utils.gradle from gradleHelper to gradle directory
 *Trigger for MFS-6104
+*Trigger for MFS-6378
