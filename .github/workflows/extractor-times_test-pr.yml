@@ -3,8 +3,8 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - 'extractor/**'
-      - '!extractor/deployed-versions/**'
+      - 'extractor-times/**'
+      - '!extractor-times/deployed-versions/**'
 
 env:
   SERVICE_NAME: location

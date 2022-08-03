@@ -3,8 +3,8 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - 'event-generator-all/**'
-      - '!event-generator-all/deployed-versions/**'
+      - 'event-generator-groups-all/**'
+      - '!event-generator-groups-all/deployed-versions/**'
 
 env:
   SERVICE_NAME: location
