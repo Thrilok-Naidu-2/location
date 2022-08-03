@@ -28,12 +28,12 @@ subprojects {
             dirs "$rootDir/gradle/dependencies"
             dirs "$rootDir/gradle/dependencies/mq"
         }
-        maven {
+        maven{
             credentials {
-                username nexusUsername
-                password nexusPassword
+                username repoManagerUsername
+                password repoManagerPassword
             }
-            url  "${nexusUrl}/repository/maven-releases/"
+            url  "${repoManagerUrl}/DigitalInnovation/service-whisks/"
         }
     }
     bootJar {
@@ -141,7 +141,7 @@ configure(subprojects.findAll {it.name in ["dataextract", "event-generator-all",
             image = 'gcr.io/distroless/java-debian10:11'
         }
         to {
-            image = "${registry}/${group}/${rootProject.name}-${name}"
+            image = "${registry}/${rootProject.name}-${name}"
             tags = ["${project.version}"]
             auth {
                 username = lookupDockerRegistryUser()
