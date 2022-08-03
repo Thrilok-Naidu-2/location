@@ -21,3 +21,4 @@ Trigger for MFS-4317
 * Trigger for ESS-1676
   *Trigger for MFS-5708
   * Trigger for MFS-6014
+* triggering for MFS-6378

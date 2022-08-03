@@ -11,3 +11,4 @@
 * Trigger for ESS-1676
 * Trigger for MFS-5708
 * Trigger for V2
+* triggering for MFS-6378
