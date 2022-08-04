@@ -26,9 +26,7 @@ dependencies {
     acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
     acceptanceTestCompile "org.awaitility:awaitility:3.1.2"
 
-    testCompile ("com.marksandspencer:junit-container-extension:1.0.5") {
-        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-data-mongodb'
-    }
+    testCompile ("com.marksandspencer:common-test-utils:2.0.2")
 }
 
 bootRun {
