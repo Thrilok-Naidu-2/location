@@ -2,7 +2,7 @@ name: location-service-event-generator-groups-all-cicd
 on:
   push:
     branches:
-      - MFS-6378
+      - master
     paths:
       - 'event-generator-groups-all/**'
       - '!event-generator-groups-all/deployed-versions/**'
@@ -11,11 +11,11 @@ on:
 
 
 env:
-  APP_NAME: event-generator-all
+  APP_NAME: event-generator-groups-all
   APP_TYPE: extractor
-  SERVICE_NAME: product
-  TAG_PREFIX: EVENT-GENERATOR-ALL
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EVENT_GENERATOR_ALL}}
+  SERVICE_NAME: location
+  TAG_PREFIX: EVENT-GENERATOR_GROUPS-ALL
+  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EVENT_GENERATOR_GROUPS_ALL}}
 jobs:
   initialize:
     runs-on: ubuntu-latest
@@ -264,7 +264,7 @@ jobs:
         with:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
-          ref: refs/heads/MFS-6378
+          ref: refs/heads/master
           token: ${{secrets.PAT_GITHUB}}
       - run: ls -lart
 
