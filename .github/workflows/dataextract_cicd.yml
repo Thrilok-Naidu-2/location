@@ -11,7 +11,7 @@ on:
 
 
 env:
-  SERVICE_NAME: product
+  SERVICE_NAME: location
   APP_NAME: dataextract
   APP_TYPE: dataextract
   TAG_PREFIX: DATAEXTRACT
