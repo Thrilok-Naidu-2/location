@@ -13,7 +13,7 @@ on:
 env:
   SERVICE_NAME: location
   APP_NAME: extractor-groups-data-integrity
-  APP_TYPE: extractor-groups-data-integrity
+  APP_TYPE: extractor
   TAG_PREFIX: EXTRACTOR-GROUPS-DATA-INTEGRITY
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_GROUPS_DATA_INTEGRITY}}
 
