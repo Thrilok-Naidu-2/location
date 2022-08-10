@@ -2,7 +2,7 @@ name: location-service-extractor-groups-data-integrity-cicd
 on:
   push:
     branches:
-      - master
+      - MFS-6378
     paths:
       - 'extractor-groups-data-integrity/**'
       - '!extractor-groups-data-integrity/deployed-versions/**'
@@ -11,11 +11,11 @@ on:
 
 
 env:
-  SERVICE_NAME: product
-  APP_NAME: extractor-data-integrity
-  APP_TYPE: extractor-data-integrity
-  TAG_PREFIX: EXTRACTOR-DATA-INTEGRITY
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_DATA_INTEGRITY}}
+  SERVICE_NAME: location
+  APP_NAME: extractor-groups-data-integrity
+  APP_TYPE: extractor-groups-data-integrity
+  TAG_PREFIX: EXTRACTOR-GROUPS-DATA-INTEGRITY
+  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_GROUPS_DATA_INTEGRITY}}
 
 jobs:
   initialize:

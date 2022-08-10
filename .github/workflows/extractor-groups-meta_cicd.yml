@@ -11,11 +11,11 @@ on:
 
 
 env:
-  SERVICE_NAME: product
-  APP_NAME: extractor-data-integrity
-  APP_TYPE: extractor-data-integrity
-  TAG_PREFIX: EXTRACTOR-DATA-INTEGRITY
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_DATA_INTEGRITY}}
+  SERVICE_NAME: location
+  APP_NAME: extractor-groups-meta
+  APP_TYPE: extractor-groups-meta
+  TAG_PREFIX: EXTRACTOR-GROUPS_META
+  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_GROUPS_META}}
 
 jobs:
   initialize:

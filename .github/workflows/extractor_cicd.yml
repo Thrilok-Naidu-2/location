@@ -2,7 +2,7 @@ name: location-service-extractor-cicd
 on:
   push:
     branches:
-      - master
+      - MFS-6378
     paths:
       - 'extractor/**'
       - '!extractor/deployed-versions/**'
@@ -13,7 +13,7 @@ on:
 env:
   APP_NAME: extractor
   APP_TYPE: extractor
-  SERVICE_NAME: product
+  SERVICE_NAME: location
   TAG_PREFIX: EXTRACTOR
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR}}
 jobs:
