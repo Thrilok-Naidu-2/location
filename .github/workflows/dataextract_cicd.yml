@@ -2,7 +2,7 @@ name: location-service-dataextract-cicd
 on:
   push:
     branches:
-      - master
+      - MFS-6378
     paths:
       - 'dataextract/**'
       - '!dataextract/deployed-versions/**'
