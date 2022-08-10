@@ -1,12 +1,12 @@
 package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.event.LocationGroupsEvent;
 import com.marksandspencer.extractor.domain.kafka.RawLocationGroupsEvent;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 

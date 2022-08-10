@@ -5,7 +5,7 @@ plugins {
     id "com.marksandspencer.backward-compatibility-test" version "2.0.0"
     id "java"
     id "io.spring.dependency-management" version "1.0.10.RELEASE"
-    id 'com.google.cloud.tools.jib' version '2.7.1'
+    id 'com.google.cloud.tools.jib' version '2.8.0'
     id "com.github.node-gradle.node" version "2.2.4"
     id "com.github.ManifestClasspath" version "0.1.0-RELEASE"
 }
@@ -28,12 +28,12 @@ subprojects {
             dirs "$rootDir/gradle/dependencies"
             dirs "$rootDir/gradle/dependencies/mq"
         }
-        maven {
+        maven{
             credentials {
-                username nexusUsername
-                password nexusPassword
+                username repoManagerUsername
+                password repoManagerPassword
             }
-            url  "${nexusUrl}/repository/maven-releases/"
+            url  "${repoManagerUrl}/DigitalInnovation/service-whisks/"
         }
     }
     bootJar {
@@ -141,7 +141,7 @@ configure(subprojects.findAll {it.name in ["dataextract", "event-generator-all",
             image = 'gcr.io/distroless/java-debian10:11'
         }
         to {
-            image = "${registry}/${group}/${rootProject.name}-${name}"
+            image = "${registry}/${rootProject.name}-${name}"
             tags = ["${project.version}"]
             auth {
                 username = lookupDockerRegistryUser()
