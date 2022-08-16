@@ -1,4 +1,4 @@
-ame: location-service-dataextract-deploy-stage
+name: location-service-dataextract-deploy-stage
 on:
   push:
     branches:
