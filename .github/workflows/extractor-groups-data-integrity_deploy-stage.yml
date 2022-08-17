@@ -9,7 +9,7 @@ on:
 
 env:
   SERVICE_NAME: location
-  APP_NAME: extractor-groups-data-integrity
+  APP_NAME: ext-groups-data-integrity
   APP_TYPE: extractor
   NEWRELIC_APP_NAME: location-service-extractor-groups-data-integrity-n-stage
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_GROUPS_DATA_INTEGRITY}}
