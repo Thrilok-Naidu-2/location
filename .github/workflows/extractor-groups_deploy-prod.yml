@@ -10,7 +10,7 @@ on:
 env:
   SERVICE_NAME: location
   APP_NAME: extractor-groups
-  APP_TYPE: extractor-groups
+  APP_TYPE: extractor
   NEWRELIC_APP_NAME: location-service-extractor-groups-n-prod
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_GROUPS}}
 
