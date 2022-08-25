@@ -4,7 +4,7 @@ on:
     branches:
       - master
     paths:
-      - 'event-generator-all/deployed-versions/prod.txt'
+      - 'event-generator-groups-all/deployed-versions/prod.txt'
 
 
 env:
