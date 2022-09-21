@@ -9,8 +9,8 @@ on:
 
 env:
   SERVICE_NAME: location
-  APP_NAME: jmsbridge-hierarchy
-  APP_TYPE: jmsbridge
+  APP_NAME: jmsbridge
+  APP_TYPE: jmsbridge-hierarchy
   NEWRELIC_APP_NAME: location-service-jmsbridge-hierarchy-n-prod
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_JMSBRIDGE_HIERARCHY}}
 
