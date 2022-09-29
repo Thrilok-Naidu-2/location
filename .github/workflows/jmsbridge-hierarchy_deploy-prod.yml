@@ -9,8 +9,8 @@ on:
 
 env:
   SERVICE_NAME: location
-  APP_NAME: jmsbridge
-  APP_TYPE: jmsbridge-hierarchy
+  APP_NAME: jmsbridge-hierarchy
+  APP_TYPE: jmsbridge
   NEWRELIC_APP_NAME: location-service-jmsbridge-hierarchy-n-prod
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_JMSBRIDGE_HIERARCHY}}
 
@@ -70,7 +70,7 @@ jobs:
           tar -zxvf /tmp/helm/helm-v3.2.0-linux-amd64.tar.gz --directory /tmp/helm \
           && mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
           && rm -rf /tmp/helm/
-      - name: Deployment to Primary region of locationION environment
+      - name: Deployment to Primary region of Production environment
         run: |
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}} to Primary region
           echo $APP_VERSION > /tmp/release
@@ -84,7 +84,7 @@ jobs:
           KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_PROD_PRIMARY}}
           APP_VERSION: ${{steps.get-current-version.outputs.current_version}}
 
-      - name: Deployment to Secondary/DR region of locationION environment
+      - name: Deployment to Secondary/DR region of Production environment
         run: |
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}} to DR region
           git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release  -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-prod -c common-helm \
