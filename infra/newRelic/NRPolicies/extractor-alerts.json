@@ -1,0 +1,290 @@
+{
+  "nrql_conditions": [
+    {
+      "id": 23564904,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjM1NjQ5MDQ",
+      "type": "static",
+      "name": "ERROR at Extractor",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 2592000,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) WHERE app='location-service-extractor' AND namespace_name='esi-prod' AND level='ERROR' "
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "ERROR at Extractor"
+    }
+  ]
+}
+
+
+##################################
+
+
+
+{
+"nrql_conditions": [
+{
+"id": 23671860,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjM2NzE4NjA",
+"type": "static",
+"name": "Location Event Reconciliation Mismatch",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 300,
+"terms": [
+{
+"duration": "30",
+"operator": "above",
+"threshold": "0.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "SELECT count(*) as mismatch  FROM (FROM Log SELECT filter(count(*), WHERE app='location-service-extractor' AND namespace_name='esi-prod' AND level='INFO' AND message IN ('New Location saved successfully', 'Existing Location updated successfully')) as count1, filter(count(*), WHERE app='location-mongowatcher-prod' AND namespace_name='esi-prod' AND message LIKE 'Event with id%') as count2  facet namespace_name) WHERE count2!=count1 ",
+"since_value": "1"
+},
+"signal": {
+"aggregation_window": "300",
+"evaluation_offset": "1",
+"fill_option": "static",
+"fill_value": "0.0"
+},
+"description": "Location Event Reconciliation Mismatch"
+}
+]
+}
+
+
+#############################################
+
+
+{
+"nrql_conditions": [
+{
+"id": 27055073,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjcwNTUwNzM",
+"type": "static",
+"name": "Condition for Mismatch in SAP Site Code and International location Number",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 259200,
+"terms": [
+{
+"duration": "2",
+"operator": "above",
+"threshold": "1.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "FROM Log SELECT count(message) WHERE app='location-service-extractor' AND namespace_name='esi-prod'AND level='WARN' AND message LIKE '%are different for the given message%'"
+},
+"signal": {
+"aggregation_window": "60",
+"aggregation_method": "CADENCE",
+"aggregation_delay": 120,
+"fill_option": "none"
+}
+}
+]
+}
+
+##############################################################
+
+
+{
+"nrql_conditions": [
+{
+"id": 27057114,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjcwNTcxMTQ",
+"type": "static",
+"name": "Condition for EAN-13 CheckSum validation failed",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 259200,
+"terms": [
+{
+"duration": "2",
+"operator": "above",
+"threshold": "1.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "FROM Log SELECT count(message) WHERE app='location-service-extractor' AND level='WARN' AND message LIKE 'EAN-13 CheckSum validation failed for GLN%with given check digit%for the SapSiteCode%. Expected check digit is -%'"
+},
+"signal": {
+"aggregation_window": "60",
+"aggregation_method": "CADENCE",
+"aggregation_delay": 120,
+"fill_option": "none"
+}
+}
+]
+}
+
+
+###############################################################
+
+
+
+
+
+{
+"nrql_conditions": [
+{
+"id": 27057130,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjcwNTcxMzA",
+"type": "static",
+"name": "Condition for Invalid GLN",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 259200,
+"terms": [
+{
+"duration": "2",
+"operator": "above",
+"threshold": "1.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "FROM Log SELECT count(message) WHERE app='location-service-extractor' AND level='WARN' AND message LIKE 'Found invalid GLN for the SapSiteCode%. intlLocNo1 is%intlLocNo2 is%intLocNoInd is%'"
+},
+"signal": {
+"aggregation_window": "60",
+"aggregation_method": "CADENCE",
+"aggregation_delay": 120,
+"fill_option": "none"
+}
+}
+]
+}
+
+##########################################
+
+{
+"nrql_conditions": [
+{
+"id": 27058027,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjcwNTgwMjc",
+"type": "static",
+"name": "Condition for Invalid sapSiteCode",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 259200,
+"terms": [
+{
+"duration": "2",
+"operator": "above",
+"threshold": "1.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "FROM Log SELECT count(message) WHERE app='location-service-extractor' AND level='WARN' AND message LIKE 'sapSiteCode % is invalid for the given message'"
+},
+"signal": {
+"aggregation_window": "60",
+"aggregation_method": "CADENCE",
+"aggregation_delay": 120,
+"fill_option": "none"
+}
+}
+]
+}
+
+###################################################
+
+{
+"nrql_conditions": [
+{
+"id": 27058043,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjcwNTgwNDM",
+"type": "static",
+"name": "Condition for Error while performing EAN-13 validation",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 259200,
+"terms": [
+{
+"duration": "2",
+"operator": "above",
+"threshold": "1.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "FROM Log SELECT count(message) WHERE app='location-service-extractor' AND level='WARN' AND message LIKE 'Error while performing EAN-13 validation with check digit % for intLocNoc1 % and intLocNoc2 %' "
+},
+"signal": {
+"aggregation_window": "60",
+"aggregation_method": "CADENCE",
+"aggregation_delay": 120,
+"fill_option": "none"
+}
+}
+]
+}
+
+#######################################
+
+{
+"nrql_conditions": [
+{
+"id": 27057062,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjcwNTcwNjI",
+"type": "static",
+"name": "Condition for GLN Updated",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 259200,
+"terms": [
+{
+"duration": "2",
+"operator": "above",
+"threshold": "1.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "FROM Log SELECT count(*) WHERE app='location-service-extractor' AND level='WARN' AND namespace_name = 'esi-prod' AND message LIKE 'GLN of site % updated from % to %, which may break downstream systems'"
+},
+"signal": {
+"aggregation_window": "60",
+"aggregation_method": "CADENCE",
+"aggregation_delay": 120,
+"fill_option": "none"
+}
+}
+]
+}
