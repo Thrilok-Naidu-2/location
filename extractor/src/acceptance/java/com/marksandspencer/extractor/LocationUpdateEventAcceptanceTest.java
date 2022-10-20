@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvents;
+import com.marksandspencer.extractor.repository.FilteredLocationRepository;
 import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
@@ -64,6 +65,9 @@ public class LocationUpdateEventAcceptanceTest {
     @Autowired
     private I005Parser i005Parser;
 
+    @Autowired
+    protected FilteredLocationRepository filteredLocationRepository;
+
     @Mock
     Appender<ILoggingEvent> appender;
 
@@ -105,12 +109,12 @@ public class LocationUpdateEventAcceptanceTest {
     private final String mockedLocationId = getMockedLocation().getLocationId();
 
     private void assertForFilteredEvents(String sapSiteCode, FilteredLocationEvents expected) {
-        final FilteredLocationEvents actual = findBySapsiteCode(sapSiteCode);
+        final FilteredLocationEvents actual = findBySapSiteCode(sapSiteCode);
         assertFilteredEventsHaveSameData(expected, actual);
     }
 
-    private FilteredLocationEvents findBySapsiteCode(final String sapSiteCode) {
-        return findBySapsiteCode(sapSiteCode);
+    protected FilteredLocationEvents findBySapSiteCode(final String sapSiteCode) {
+        return (FilteredLocationEvents) filteredLocationRepository.findBySapSiteCode(sapSiteCode);
     }
 
     private void assertFilteredEventsHaveSameData(final FilteredLocationEvents expectedSapSiteCode, final FilteredLocationEvents actualSapSiteCode) {
