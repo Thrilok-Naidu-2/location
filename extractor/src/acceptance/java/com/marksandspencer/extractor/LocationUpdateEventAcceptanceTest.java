@@ -104,12 +104,12 @@ public class LocationUpdateEventAcceptanceTest {
 
     private final String mockedLocationId = getMockedLocation().getLocationId();
 
-    protected void assertForFilteredEvents(String sapSiteCode, FilteredLocationEvents expected) {
+    private void assertForFilteredEvents(String sapSiteCode, FilteredLocationEvents expected) {
         final FilteredLocationEvents actual = findBySapsiteCode(sapSiteCode);
         assertFilteredEventsHaveSameData(expected, actual);
     }
 
-    protected FilteredLocationEvents findBySapsiteCode(final String sapSiteCode) {
+    private FilteredLocationEvents findBySapsiteCode(final String sapSiteCode) {
         return findBySapsiteCode(sapSiteCode);
     }
 
