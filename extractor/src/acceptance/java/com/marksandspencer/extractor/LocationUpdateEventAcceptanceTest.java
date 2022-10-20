@@ -42,10 +42,12 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.within;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.atLeastOnce;
@@ -119,7 +121,7 @@ public class LocationUpdateEventAcceptanceTest {
 
     private void assertFilteredEventsHaveSameData(final FilteredLocationEvents expectedSapSiteCode, final FilteredLocationEvents actualSapSiteCode) {
         final Javers javers = JaversBuilder.javers()
-                .registerEntity(new EntityDefinition(FilteredLocationEvents.class, "sapSiteCode"))
+                .registerEntity(new EntityDefinition(FilteredLocationEvents.class, "sapSiteCode", Arrays.asList("lastUpdated")))
                 .build();
 
         final Diff diff = javers.compare(expectedSapSiteCode, actualSapSiteCode);
