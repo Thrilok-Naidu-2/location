@@ -114,7 +114,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     protected FilteredLocationEvents findBySapSiteCode(final String sapSiteCode) {
-        return (FilteredLocationEvents) filteredLocationRepository.findBySapSiteCode(sapSiteCode);
+        return filteredLocationRepository.findBySapSiteCode(sapSiteCode);
     }
 
     private void assertFilteredEventsHaveSameData(final FilteredLocationEvents expectedSapSiteCode, final FilteredLocationEvents actualSapSiteCode) {
