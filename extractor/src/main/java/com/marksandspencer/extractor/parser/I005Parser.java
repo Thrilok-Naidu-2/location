@@ -3,7 +3,14 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.configuration.LocationConfig;
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
-import com.marksandspencer.extractor.domain.persistence.*;
+import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvents;
+import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.domain.persistence.LocationEnums;
+import com.marksandspencer.extractor.domain.persistence.Address;
+import com.marksandspencer.extractor.domain.persistence.Facilities;
+import com.marksandspencer.extractor.domain.persistence.LocationStatus;
+import com.marksandspencer.extractor.domain.persistence.StockMaintainIndicator;
+import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
 import com.marksandspencer.extractor.repository.FilteredLocationRepository;
@@ -46,8 +53,6 @@ public class I005Parser {
 
 	@Value("${shouldSaveFilteredLocations}")
 	private boolean shouldSaveFilteredLocations;
-
-	//final List<FilteredLocationEvents> filteredLocationList = new ArrayList<>();
 
 	@Autowired
 	private FilteredLocationRepository filteredLocationRepository ;
@@ -149,6 +154,7 @@ public class I005Parser {
 				logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message", siteId, intLocNo2);
 				isSapSiteCodeEqualsIntLocNo2 = false;
 				filteredLocationEvents.setSapSiteCode(zeroPaddedSiteId);
+				filteredLocationEvents.setLastUpdated(Instant.now());
 				filteredLocationEvents.setFilteredReason("sapSiteCode and IntLocNo2 are different for the given message");
 				filteredLocationRepository.save(filteredLocationEvents);
 			} else {
@@ -493,6 +499,7 @@ public class I005Parser {
 						site.getSite(), site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
 				if (shouldSaveFilteredLocations) {
 					filteredLocationEvents.setSapSiteCode(site.getSite());
+					filteredLocationEvents.setLastUpdated(Instant.now());
 					filteredLocationEvents.setFilteredReason("Found invalid GLN for the SapSiteCode");
 					filteredLocationRepository.save(filteredLocationEvents);
 				}
@@ -503,11 +510,12 @@ public class I005Parser {
 				isValid = false;
 				if (shouldSaveFilteredLocations) {
 					filteredLocationEvents.setSapSiteCode(site.getSite());
+					filteredLocationEvents.setLastUpdated(Instant.now());
 					filteredLocationEvents.setFilteredReason("EAN-13 CheckSum validation failed");
 					filteredLocationRepository.save(filteredLocationEvents);
 				}
 			}
-				return isValid;
+			return isValid;
 
 		} else {
 			logger.info("Location not saved due to invalid SapSiteCode {}", site.getSite());

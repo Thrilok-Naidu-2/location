@@ -2,8 +2,10 @@ package com.marksandspencer.extractor.utils;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
+import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvents;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,6 +20,39 @@ public class I0005MessageFactory {
     public static final String NOT_DEFINED_VALUE = "NotDefined";
 
     public static final String NOT_DEFINED_LAST_UPDATED_SOURCE = "1970-01-01T00:00:00";
+
+    public static final String SAP_SITE_CODE = "0429";
+
+    public static final String SAP_SITE_CODE_1 = "0429";
+
+    public static final String SAP_SITE_CODE_2 = "2B4A";
+
+    public static FilteredLocationEvents buildFilteredLocationEvents() {
+        FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
+        filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE);
+        filteredLocationEvents.setLastUpdated(Instant.now());
+        filteredLocationEvents.setFilteredReason("sapSiteCode and IntLocNo2 are different for the given message");
+        return filteredLocationEvents;
+
+    }
+
+    public static FilteredLocationEvents buildFilteredLocationEvents1() {
+        FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
+        filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE_1);
+        filteredLocationEvents.setLastUpdated(Instant.now());
+        filteredLocationEvents.setFilteredReason("Found invalid GLN for the SapSiteCode 0429");
+        return filteredLocationEvents;
+
+    }
+
+    public static FilteredLocationEvents buildFilteredLocationEvents2() {
+        FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
+        filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE_2);
+        filteredLocationEvents.setLastUpdated(Instant.now());
+        filteredLocationEvents.setFilteredReason("EAN-13 CheckSum validation failed for GLN 501206800066 with given check digit");
+        return filteredLocationEvents;
+
+    }
 
     public static SiteCdf buildMockedSiteCdfFacilityTest() {
         final SiteCdf siteCdf = new SiteCdf();

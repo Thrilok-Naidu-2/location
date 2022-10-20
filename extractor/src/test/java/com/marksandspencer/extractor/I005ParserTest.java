@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums.CHType;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums.LocationType;
 import com.marksandspencer.extractor.parser.I005Parser;
+import com.marksandspencer.extractor.repository.FilteredLocationRepository;
 import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.helper.location.DateParserUtils;
 import com.marksandspencer.utils.middleware.service.M030Service;
@@ -46,13 +47,16 @@ public class I005ParserTest {
     @Mock
     private LocationConfig locationConfig;
 
+    @Mock
+    private FilteredLocationRepository filteredLocationRepository;
+
     private static final List<String> SALE_ORG_IDS_TO_IGNORE_FOR_SITE_VALIDATION = Arrays.asList("6061");
 
     private static final String INVALID_HFSS_FLAG = "Yes";
 
     @BeforeEach
     public void setUp() {
-        parser = new I005Parser(new CommonUtils(), m030Service, locationConfig);
+        parser = new I005Parser(new CommonUtils(), m030Service, locationConfig, filteredLocationRepository);
     }
 
     @Test
