@@ -153,10 +153,12 @@ public class I005Parser {
 			if (!StringUtils.equals(zeroPaddedSiteId, intLocNo2)) {
 				logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message", siteId, intLocNo2);
 				isSapSiteCodeEqualsIntLocNo2 = false;
-				filteredLocationEvents.setSapSiteCode(zeroPaddedSiteId);
-				filteredLocationEvents.setLastUpdated(Instant.now());
-				filteredLocationEvents.setFilteredReason("sapSiteCode and IntLocNo2 are different for the given message");
-				filteredLocationRepository.save(filteredLocationEvents);
+				if (shouldSaveFilteredLocations) {
+					filteredLocationEvents.setSapSiteCode(zeroPaddedSiteId);
+					filteredLocationEvents.setLastUpdated(Instant.now());
+					filteredLocationEvents.setFilteredReason("sapSiteCode and IntLocNo2 are different for the given message");
+					filteredLocationRepository.save(filteredLocationEvents);
+				}
 			} else {
 				isSapSiteCodeEqualsIntLocNo2 = true;
 			}
