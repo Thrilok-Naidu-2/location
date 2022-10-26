@@ -23,11 +23,10 @@ public class I0005MessageFactory {
 
     public static final String SAP_SITE_CODE = "0429";
 
-    public static final String SAP_SITE_CODE_1 = "0429";
-
     public static final String SAP_SITE_CODE_2 = "2B4A";
 
-    public static FilteredLocationEvents buildFilteredLocationEvents() {
+
+    public static FilteredLocationEvents buildFilteredLocationEventsForSapSiteCodeNotEqualsIntLocNo2() {
         FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
         filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE);
         filteredLocationEvents.setLastUpdated(Instant.now());
@@ -38,9 +37,9 @@ public class I0005MessageFactory {
 
     public static FilteredLocationEvents buildFilteredLocationEvents1() {
         FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
-        filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE_1);
+        filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE);
         filteredLocationEvents.setLastUpdated(Instant.now());
-        filteredLocationEvents.setFilteredReason("Found invalid GLN for the SapSiteCode 0429");
+        filteredLocationEvents.setFilteredReason("Found invalid GLN for the SapSiteCode");
         return filteredLocationEvents;
 
     }

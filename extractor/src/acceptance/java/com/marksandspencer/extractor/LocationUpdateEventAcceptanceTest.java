@@ -11,7 +11,6 @@ import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.parser.I005Parser;
-import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
@@ -35,19 +34,16 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.within;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.atLeastOnce;
@@ -123,10 +119,12 @@ public class LocationUpdateEventAcceptanceTest {
         final Javers javers = JaversBuilder.javers()
                 .registerEntity(new EntityDefinition(FilteredLocationEvents.class, "sapSiteCode", Arrays.asList("lastUpdated")))
                 .build();
-
+        System.out.println("expectedSapsitecode = "+ expectedSapSiteCode);
+        System.out.println("actualSapSiteCode = " + actualSapSiteCode);
         final Diff diff = javers.compare(expectedSapSiteCode, actualSapSiteCode);
         assertThat(diff.getChanges()).hasSize(0);
     }
+
 
     @BeforeAll
     public static void doFirst() {
@@ -166,7 +164,7 @@ public class LocationUpdateEventAcceptanceTest {
     public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2() throws Exception {
         final String logmsg = "sapSiteCode 0429 and IntLocNo2 00439 are different for the given message";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileName);
-        FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEvents();
+        FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForSapSiteCodeNotEqualsIntLocNo2();
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
