@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvents;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums;
+import org.junit.jupiter.api.AfterEach;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -23,7 +24,7 @@ public class I0005MessageFactory {
 
     public static final String SAP_SITE_CODE = "0429";
 
-    public static final String SAP_SITE_CODE_2 = "2B4A";
+    public static final String SAP_SITE_CODE_1 = "2B4A";
 
 
     public static FilteredLocationEvents buildFilteredLocationEventsForSapSiteCodeNotEqualsIntLocNo2() {
@@ -44,11 +45,11 @@ public class I0005MessageFactory {
 
     }
 
-    public static FilteredLocationEvents buildFilteredLocationEvents2() {
+    public static FilteredLocationEvents buildFilteredLocationEventsForInvalidCheckSum() {
         FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
-        filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE_2);
+        filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE_1);
         filteredLocationEvents.setLastUpdated(Instant.now());
-        filteredLocationEvents.setFilteredReason("EAN-13 CheckSum validation failed for GLN 501206800066 with given check digit");
+        filteredLocationEvents.setFilteredReason("EAN-13 CheckSum validation failed");
         return filteredLocationEvents;
 
     }

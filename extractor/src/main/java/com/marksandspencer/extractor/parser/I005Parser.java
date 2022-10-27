@@ -502,7 +502,7 @@ public class I005Parser {
 				if (shouldSaveFilteredLocations) {
 					filteredLocationEvents.setSapSiteCode(site.getSite());
 					filteredLocationEvents.setLastUpdated(Instant.now());
-					filteredLocationEvents.setFilteredReason("Found invalid GLN for the SapSiteCode");
+					filteredLocationEvents.setFilteredReason("Found invalid GLN for the SapSiteCode");// use constants
 					filteredLocationRepository.save(filteredLocationEvents);
 				}
 				return false;

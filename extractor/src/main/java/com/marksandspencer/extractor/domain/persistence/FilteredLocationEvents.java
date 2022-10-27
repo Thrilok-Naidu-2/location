@@ -40,7 +40,7 @@ public class FilteredLocationEvents {
     }
 
     public String getFilteredReason() {
-        return filteredReason;
+        return this.filteredReason;
     }
 
     public void setFilteredReason(String filteredReason) {

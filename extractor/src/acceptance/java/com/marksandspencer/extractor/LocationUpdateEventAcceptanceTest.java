@@ -78,6 +78,7 @@ public class LocationUpdateEventAcceptanceTest {
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
+
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
@@ -117,7 +118,7 @@ public class LocationUpdateEventAcceptanceTest {
 
     private void assertFilteredEventsHaveSameData(final FilteredLocationEvents expectedSapSiteCode, final FilteredLocationEvents actualSapSiteCode) {
         final Javers javers = JaversBuilder.javers()
-                .registerEntity(new EntityDefinition(FilteredLocationEvents.class, "sapSiteCode", Arrays.asList("lastUpdated")))
+                .registerEntity(new EntityDefinition(FilteredLocationEvents.class, "sapSiteCode", Arrays.asList("lastUpdated","filteredReason")))
                 .build();
         System.out.println("expectedSapsitecode = "+ expectedSapSiteCode);
         System.out.println("actualSapSiteCode = " + actualSapSiteCode);
@@ -142,6 +143,15 @@ public class LocationUpdateEventAcceptanceTest {
 
         logger.addAppender(appender);
     }
+
+   /* @AfterEach
+    public void teardown() {
+        filteredLocationRepository.deleteById(I0005MessageFactory.SAP_SITE_CODE);
+        filteredLocationRepository.deleteById(I0005MessageFactory.SAP_SITE_CODE_2);
+        filteredLocationRepository.deleteById(I0005MessageFactory.buildFilteredLocationEvents1().getFilteredReason());
+        filteredLocationRepository.deleteById(I0005MessageFactory.buildFilteredLocationEvents2().getFilteredReason());
+        filteredLocationRepository.deleteById(I0005MessageFactory.buildFilteredLocationEventsForSapSiteCodeNotEqualsIntLocNo2().getFilteredReason());
+    }*/
 
     @Test
     public void processKafkaMessageForNewLocationShouldNotEmitEvents() throws Exception {
@@ -212,23 +222,24 @@ public class LocationUpdateEventAcceptanceTest {
         );
     }
 
-    @Test
-    public void processKafkaMessageForInvalidCheckSum() throws Exception {
-        final String logmsg = "EAN-13 CheckSum validation failed for GLN 501206800066 with given check digit 0 for the SapSiteCode 0066. Expected check digit is - 8";
-        final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidCheckSum);
-        FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEvents2();
-        putMessageOnKafka(topic, messageForLocationUpdate);
-        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(500);
-        verify(appender, atLeastOnce()).doAppend(captor.capture());
-        assertTrue(
-                captor.getAllValues().stream()
-                        .filter(event -> Level.WARN.equals(event.getLevel()))
-                        .map(ILoggingEvent::getFormattedMessage)
-                        .anyMatch(logmsg::equals)
-        );
-        assertForFilteredEvents(I0005MessageFactory.SAP_SITE_CODE, expected);
-    }
+   @Test
+   public void processKafkaMessageForInvalidCheckSum() throws Exception {
+       final String logmsg = "EAN-13 CheckSum validation failed for GLN 501206800066 with given check digit 0 for the SapSiteCode 0066. Expected check digit is - 8";
+       final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidCheckSum);
+       FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForInvalidCheckSum();
+       putMessageOnKafka(topic, messageForLocationUpdate);
+       listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+       Thread.sleep(500);
+       verify(appender, atLeastOnce()).doAppend(captor.capture());
+       assertTrue(
+               captor.getAllValues().stream()
+                       .filter(event -> Level.WARN.equals(event.getLevel()))
+                       .map(ILoggingEvent::getFormattedMessage)
+                       .anyMatch(logmsg::equals)
+       );
+       assertForFilteredEvents(I0005MessageFactory.SAP_SITE_CODE_1, expected);
+   }
+
 
     @Test
     public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2bySalesOrg() throws Exception {
