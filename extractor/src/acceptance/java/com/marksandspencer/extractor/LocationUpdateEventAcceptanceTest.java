@@ -144,15 +144,6 @@ public class LocationUpdateEventAcceptanceTest {
         logger.addAppender(appender);
     }
 
-   /* @AfterEach
-    public void teardown() {
-        filteredLocationRepository.deleteById(I0005MessageFactory.SAP_SITE_CODE);
-        filteredLocationRepository.deleteById(I0005MessageFactory.SAP_SITE_CODE_2);
-        filteredLocationRepository.deleteById(I0005MessageFactory.buildFilteredLocationEvents1().getFilteredReason());
-        filteredLocationRepository.deleteById(I0005MessageFactory.buildFilteredLocationEvents2().getFilteredReason());
-        filteredLocationRepository.deleteById(I0005MessageFactory.buildFilteredLocationEventsForSapSiteCodeNotEqualsIntLocNo2().getFilteredReason());
-    }*/
-
     @Test
     public void processKafkaMessageForNewLocationShouldNotEmitEvents() throws Exception {
         putMessageOnKafka(topic, locationMessage);
@@ -192,7 +183,7 @@ public class LocationUpdateEventAcceptanceTest {
     public void processKafkaMessageForInvalidGLN() throws Exception {
         final String logmsg = "Found invalid GLN for the SapSiteCode 0429. intlLocNo1 is 0000000 intlLocNo2 is 00000 intLocNoInd is 0";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidGLN);
-        FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEvents1();
+        FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForInvalidGLN();
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);

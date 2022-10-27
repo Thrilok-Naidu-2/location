@@ -24,7 +24,7 @@ public class I0005MessageFactory {
 
     public static final String SAP_SITE_CODE = "0429";
 
-    public static final String SAP_SITE_CODE_1 = "2B4A";
+    public static final String SAP_SITE_CODE_1 = "0066";
 
 
     public static FilteredLocationEvents buildFilteredLocationEventsForSapSiteCodeNotEqualsIntLocNo2() {
@@ -36,7 +36,7 @@ public class I0005MessageFactory {
 
     }
 
-    public static FilteredLocationEvents buildFilteredLocationEvents1() {
+    public static FilteredLocationEvents buildFilteredLocationEventsForInvalidGLN() {
         FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
         filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE);
         filteredLocationEvents.setLastUpdated(Instant.now());
