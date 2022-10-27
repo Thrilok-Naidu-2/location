@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
 import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvents;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums;
-import org.junit.jupiter.api.AfterEach;
 
 import java.time.Instant;
 import java.util.ArrayList;

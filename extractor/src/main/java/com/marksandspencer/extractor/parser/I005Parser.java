@@ -51,6 +51,12 @@ public class I005Parser {
 
 	private LocationConfig locationConfig;
 
+	private static final String INVALID_GLN = "Found invalid GLN for the SapSiteCode";
+
+	private static final String EA13_VALIDATION = "EAN-13 CheckSum validation failed";
+
+	private static final String SET_MESSAGE = "sapSiteCode and IntLocNo2 are different for the given message";
+
 	@Value("${shouldSaveFilteredLocations}")
 	private boolean shouldSaveFilteredLocations;
 
@@ -156,7 +162,7 @@ public class I005Parser {
 				if (shouldSaveFilteredLocations) {
 					filteredLocationEvents.setSapSiteCode(zeroPaddedSiteId);
 					filteredLocationEvents.setLastUpdated(Instant.now());
-					filteredLocationEvents.setFilteredReason("sapSiteCode and IntLocNo2 are different for the given message");
+					filteredLocationEvents.setFilteredReason(SET_MESSAGE);
 					filteredLocationRepository.save(filteredLocationEvents);
 				}
 			} else {
@@ -502,7 +508,7 @@ public class I005Parser {
 				if (shouldSaveFilteredLocations) {
 					filteredLocationEvents.setSapSiteCode(site.getSite());
 					filteredLocationEvents.setLastUpdated(Instant.now());
-					filteredLocationEvents.setFilteredReason("Found invalid GLN for the SapSiteCode");// use constants
+					filteredLocationEvents.setFilteredReason(INVALID_GLN);
 					filteredLocationRepository.save(filteredLocationEvents);
 				}
 				return false;
@@ -513,7 +519,7 @@ public class I005Parser {
 				if (shouldSaveFilteredLocations) {
 					filteredLocationEvents.setSapSiteCode(site.getSite());
 					filteredLocationEvents.setLastUpdated(Instant.now());
-					filteredLocationEvents.setFilteredReason("EAN-13 CheckSum validation failed");
+					filteredLocationEvents.setFilteredReason(EA13_VALIDATION);
 					filteredLocationRepository.save(filteredLocationEvents);
 				}
 			}
