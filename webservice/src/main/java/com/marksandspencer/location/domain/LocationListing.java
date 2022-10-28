@@ -16,7 +16,8 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 		"locationDescription",
 		"legacyShortDesc",
 		"sapSiteCode",
-        "salesOrganisation"
+        "salesOrganisation",
+        "locationType"
 		})
 @JsonRootName(value = "listing")
 public class LocationListing {
@@ -38,6 +39,9 @@ public class LocationListing {
 
     @JsonProperty
     private String salesOrganisation;
+
+    @JsonProperty
+    private LocationEnums.LocationType locationType;
 
 	public LocationListing() {
 	}
@@ -96,6 +100,14 @@ public class LocationListing {
         this.salesOrganisation = salesOrganisation;
     }
 
+    public LocationEnums.LocationType getLocationType() {
+        return locationType;
+    }
+
+    public void setLocationType(LocationEnums.LocationType locationType) {
+        this.locationType = locationType;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -122,7 +134,10 @@ public class LocationListing {
         if (getSalesOrganisation() != null ? !getSalesOrganisation().equals(that.getSalesOrganisation()) : that.getSalesOrganisation() != null) {
             return false;
         }
-        return getSapSiteCode() != null ? getSapSiteCode().equals(that.getSapSiteCode()) : that.getSapSiteCode() == null;
+        if (getSapSiteCode() != null ? !getSapSiteCode().equals(that.getSapSiteCode()) : that.getSapSiteCode() != null) {
+            return false;
+        }
+        return getLocationType() != null ? getLocationType().equals(that.getLocationType()) : that.getLocationType() == null;
     }
 
     @Override
@@ -133,6 +148,7 @@ public class LocationListing {
         result = 31 * result + (getLegacyShortDesc() != null ? getLegacyShortDesc().hashCode() : 0);
         result = 31 * result + (getSapSiteCode() != null ? getSapSiteCode().hashCode() : 0);
         result = 31 * result + (getSalesOrganisation() != null ? getSalesOrganisation().hashCode() : 0);
+        result = 31 * result + (getLocationType() != null ? getLocationType().hashCode() : 0);
         return result;
     }
 
@@ -145,6 +161,7 @@ public class LocationListing {
                 + ", legacyShortDesc='" + legacyShortDesc + '\''
                 + ", sapSiteCode='" + sapSiteCode + '\''
                 + ", salesOrganisation='" + salesOrganisation + '\''
+                + ", locationType='" + locationType + '\''
                 + '}';
     }
 }

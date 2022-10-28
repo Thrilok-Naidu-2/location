@@ -8,7 +8,8 @@
           "locationDescription": "Store",
           "legacyShortDesc": "137",
           "sapSiteCode": "1371",
-          "salesOrganisation": "1000"
+          "salesOrganisation": "1000",
+          "locationType": "In-store Cafe"
         },
         {
           "locationId": "7845589756823",
@@ -16,7 +17,8 @@
           "locationDescription": "Depot",
           "legacyShortDesc": "917",
           "sapSiteCode": "1379",
-          "salesOrganisation": "1050"
+          "salesOrganisation": "1050",
+          "locationType": "Full Line"
         }
       ],
       "totalElements": 2,
