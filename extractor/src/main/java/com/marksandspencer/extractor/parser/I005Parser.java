@@ -51,11 +51,13 @@ public class I005Parser {
 
 	private LocationConfig locationConfig;
 
-	private static final String INVALID_GLN = "Found invalid GLN for the SapSiteCode";
+	private static final String SAP_SITE_INVALID_GLN = "Found invalid GLN for the SapSiteCode";
 
-	private static final String EA13_VALIDATION = "EAN-13 CheckSum validation failed";
+	private static final String SAP_SITE_EA13_VALIDATION_FAILED = "EAN-13 CheckSum validation failed";
 
-	private static final String SET_MESSAGE = "sapSiteCode and IntLocNo2 are different for the given message";
+	private static final String  SAP_SITE_INTLOC_DIFFERENT = "sapSiteCode and IntLocNo2 are different for the given message";
+
+	private List<FilteredLocationEvents> filteredLocationEventsList = new ArrayList<>();
 
 	@Value("${shouldSaveFilteredLocations}")
 	private boolean shouldSaveFilteredLocations;
@@ -81,6 +83,9 @@ public class I005Parser {
 					.map(site -> parseLocation(siteCdf, site))
 					.filter(Objects::nonNull)
 					.collect(toList());
+		}
+		if (shouldSaveFilteredLocations) {
+			filteredLocationRepository.saveAll(filteredLocationEventsList);
 		}
 		return locationList;
 	}
@@ -159,12 +164,11 @@ public class I005Parser {
 			if (!StringUtils.equals(zeroPaddedSiteId, intLocNo2)) {
 				logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message", siteId, intLocNo2);
 				isSapSiteCodeEqualsIntLocNo2 = false;
-				if (shouldSaveFilteredLocations) {
-					filteredLocationEvents.setSapSiteCode(zeroPaddedSiteId);
-					filteredLocationEvents.setLastUpdated(Instant.now());
-					filteredLocationEvents.setFilteredReason(SET_MESSAGE);
-					filteredLocationRepository.save(filteredLocationEvents);
-				}
+				filteredLocationEvents.setSapSiteCode(zeroPaddedSiteId);
+				filteredLocationEvents.setLastUpdated(Instant.now());
+				filteredLocationEvents.setFilteredReason(SAP_SITE_INTLOC_DIFFERENT);
+				filteredLocationEventsList.add(filteredLocationEvents);
+
 			} else {
 				isSapSiteCodeEqualsIntLocNo2 = true;
 			}
@@ -505,23 +509,21 @@ public class I005Parser {
 				logger.warn(
 						"Found invalid GLN for the SapSiteCode {}. intlLocNo1 is {} intlLocNo2 is {} intLocNoInd is {}",
 						site.getSite(), site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
-				if (shouldSaveFilteredLocations) {
-					filteredLocationEvents.setSapSiteCode(site.getSite());
-					filteredLocationEvents.setLastUpdated(Instant.now());
-					filteredLocationEvents.setFilteredReason(INVALID_GLN);
-					filteredLocationRepository.save(filteredLocationEvents);
-				}
+				filteredLocationEvents.setSapSiteCode(site.getSite());
+				filteredLocationEvents.setLastUpdated(Instant.now());
+				filteredLocationEvents.setFilteredReason(SAP_SITE_INVALID_GLN)	;
+				filteredLocationEventsList.add(filteredLocationEvents);
+
 				return false;
 			} else if (isCheckSumValid(site)) {
 				isValid = isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2(), site.getSalesOrg(), filteredLocationEvents);
 			} else {
 				isValid = false;
-				if (shouldSaveFilteredLocations) {
-					filteredLocationEvents.setSapSiteCode(site.getSite());
-					filteredLocationEvents.setLastUpdated(Instant.now());
-					filteredLocationEvents.setFilteredReason(EA13_VALIDATION);
-					filteredLocationRepository.save(filteredLocationEvents);
-				}
+				filteredLocationEvents.setSapSiteCode(site.getSite());
+				filteredLocationEvents.setLastUpdated(Instant.now());
+				filteredLocationEvents.setFilteredReason(SAP_SITE_EA13_VALIDATION_FAILED);
+				filteredLocationEventsList.add(filteredLocationEvents);
+
 			}
 			return isValid;
 
