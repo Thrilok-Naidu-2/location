@@ -102,6 +102,7 @@ public class LocationServiceImpl implements LocationService {
 		listing.setLegacyShortDesc(location.getLegacyShortDesc());
 		listing.setSapSiteCode(location.getSapSiteCode());
 		listing.setSalesOrganisation(location.getSalesOrganisation());
+		listing.setLocationType(location.getLocationType());
 		return listing;
     }
 
