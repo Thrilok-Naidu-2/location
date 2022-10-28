@@ -1,5 +1,8 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvents;
+import com.marksandspencer.extractor.repository.FilteredLocationRepository;
+import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import ch.qos.logback.classic.spi.ILoggingEvent;
@@ -8,8 +11,11 @@ import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.parser.I005Parser;
-import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.helper.FileUtils;
+import org.javers.core.Javers;
+import org.javers.core.JaversBuilder;
+import org.javers.core.diff.Diff;
+import org.javers.core.metamodel.clazz.EntityDefinition;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,15 +34,16 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.atLeastOnce;
@@ -56,6 +63,9 @@ public class LocationUpdateEventAcceptanceTest {
     @Autowired
     private I005Parser i005Parser;
 
+    @Autowired
+    protected FilteredLocationRepository filteredLocationRepository;
+
     @Mock
     Appender<ILoggingEvent> appender;
 
@@ -67,6 +77,7 @@ public class LocationUpdateEventAcceptanceTest {
 
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
+
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
@@ -95,6 +106,23 @@ public class LocationUpdateEventAcceptanceTest {
     private final String locationMessage = FileUtils.readFile(locationFileName);
 
     private final String mockedLocationId = getMockedLocation().getLocationId();
+
+    private void assertForFilteredEvents(String sapSiteCode, FilteredLocationEvents expected) {
+        final FilteredLocationEvents actual = findBySapSiteCode(sapSiteCode);
+        assertFilteredEventsHaveSameData(expected, actual);
+    }
+
+    protected FilteredLocationEvents findBySapSiteCode(final String sapSiteCode) {
+        return filteredLocationRepository.findBySapSiteCode(sapSiteCode);
+    }
+
+    private void assertFilteredEventsHaveSameData(final FilteredLocationEvents expectedSapSiteCode, final FilteredLocationEvents actualSapSiteCode) {
+        final Javers javers = JaversBuilder.javers()
+                .registerEntity(new EntityDefinition(FilteredLocationEvents.class, "sapSiteCode", Arrays.asList("lastUpdated","filteredReason")))
+                .build();
+        final Diff diff = javers.compare(expectedSapSiteCode, actualSapSiteCode);
+        assertThat(diff.getChanges()).hasSize(0);
+    }
 
 
     @BeforeAll
@@ -135,6 +163,7 @@ public class LocationUpdateEventAcceptanceTest {
     public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2() throws Exception {
         final String logmsg = "sapSiteCode 0429 and IntLocNo2 00439 are different for the given message";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileName);
+        FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForSapSiteCodeNotEqualsIntLocNo2();
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
@@ -145,12 +174,14 @@ public class LocationUpdateEventAcceptanceTest {
                         .map(ILoggingEvent::getFormattedMessage)
                         .anyMatch(logmsg::equals)
         );
+        assertForFilteredEvents(I0005MessageFactory.SAP_SITE_CODE, expected);
     }
 
     @Test
     public void processKafkaMessageForInvalidGLN() throws Exception {
         final String logmsg = "Found invalid GLN for the SapSiteCode 0429. intlLocNo1 is 0000000 intlLocNo2 is 00000 intLocNoInd is 0";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidGLN);
+        FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForInvalidGLN();
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
@@ -161,6 +192,7 @@ public class LocationUpdateEventAcceptanceTest {
                         .map(ILoggingEvent::getFormattedMessage)
                         .anyMatch(logmsg::equals)
         );
+        assertForFilteredEvents(I0005MessageFactory.SAP_SITE_CODE, expected);
     }
 
     @Test
@@ -179,21 +211,24 @@ public class LocationUpdateEventAcceptanceTest {
         );
     }
 
-    @Test
-    public void processKafkaMessageForInvalidCheckSum() throws Exception {
-        final String logmsg = "EAN-13 CheckSum validation failed for GLN 501206800066 with given check digit 0 for the SapSiteCode 0066. Expected check digit is - 8";
-        final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidCheckSum);
-        putMessageOnKafka(topic, messageForLocationUpdate);
-        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(500);
-        verify(appender, atLeastOnce()).doAppend(captor.capture());
-        assertTrue(
-                captor.getAllValues().stream()
-                        .filter(event -> Level.WARN.equals(event.getLevel()))
-                        .map(ILoggingEvent::getFormattedMessage)
-                        .anyMatch(logmsg::equals)
-        );
-    }
+   @Test
+   public void processKafkaMessageForInvalidCheckSum() throws Exception {
+       final String logmsg = "EAN-13 CheckSum validation failed for GLN 501206800066 with given check digit 0 for the SapSiteCode 0066. Expected check digit is - 8";
+       final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidCheckSum);
+       FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForInvalidCheckSum();
+       putMessageOnKafka(topic, messageForLocationUpdate);
+       listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+       Thread.sleep(500);
+       verify(appender, atLeastOnce()).doAppend(captor.capture());
+       assertTrue(
+               captor.getAllValues().stream()
+                       .filter(event -> Level.WARN.equals(event.getLevel()))
+                       .map(ILoggingEvent::getFormattedMessage)
+                       .anyMatch(logmsg::equals)
+       );
+       assertForFilteredEvents(I0005MessageFactory.SAP_SITE_CODE_1, expected);
+   }
+
 
     @Test
     public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2bySalesOrg() throws Exception {

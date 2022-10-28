@@ -3,15 +3,17 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.configuration.LocationConfig;
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
-import com.marksandspencer.extractor.domain.persistence.Address;
-import com.marksandspencer.extractor.domain.persistence.Facilities;
+import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvents;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums;
+import com.marksandspencer.extractor.domain.persistence.Address;
+import com.marksandspencer.extractor.domain.persistence.Facilities;
 import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.extractor.domain.persistence.StockMaintainIndicator;
 import com.marksandspencer.extractor.domain.persistence.Telephone;
 import com.marksandspencer.extractor.parser.utils.LatitudeUtils;
 import com.marksandspencer.extractor.parser.utils.LongitudeUtils;
+import com.marksandspencer.extractor.repository.FilteredLocationRepository;
 import com.marksandspencer.helper.location.DateParserUtils;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
@@ -23,6 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -48,11 +51,26 @@ public class I005Parser {
 
 	private LocationConfig locationConfig;
 
+	private static final String SAP_SITE_INVALID_GLN = "Found invalid GLN for the SapSiteCode";
+
+	private static final String SAP_SITE_EA13_VALIDATION_FAILED = "EAN-13 CheckSum validation failed";
+
+	private static final String  SAP_SITE_INTLOC_DIFFERENT = "sapSiteCode and IntLocNo2 are different for the given message";
+
+	private List<FilteredLocationEvents> filteredLocationEventsList = new ArrayList<>();
+
+	@Value("${shouldSaveFilteredLocations}")
+	private boolean shouldSaveFilteredLocations;
+
 	@Autowired
-	public I005Parser(CommonUtils commonUtils, M030Service m030Service, LocationConfig locationConfig) {
+	private FilteredLocationRepository filteredLocationRepository ;
+
+	@Autowired
+	public I005Parser(CommonUtils commonUtils, M030Service m030Service, LocationConfig locationConfig, FilteredLocationRepository filteredLocationRepository) {
 		this.commonUtils = commonUtils;
 		this.m030Service = m030Service;
 		this.locationConfig = locationConfig;
+		this.filteredLocationRepository = filteredLocationRepository;
 	}
 
 	public List<Location> parse(final SiteCdf siteCdf) {
@@ -65,6 +83,9 @@ public class I005Parser {
 					.map(site -> parseLocation(siteCdf, site))
 					.filter(Objects::nonNull)
 					.collect(toList());
+		}
+		if (shouldSaveFilteredLocations) {
+			filteredLocationRepository.saveAll(filteredLocationEventsList);
 		}
 		return locationList;
 	}
@@ -127,7 +148,7 @@ public class I005Parser {
 		}
 	}
 
-    private boolean isSapSiteCodeEqualsIntLocNo2(String siteId, String intLocNo2, String salesOrg) {
+    private boolean isSapSiteCodeEqualsIntLocNo2(String siteId, String intLocNo2, String salesOrg, FilteredLocationEvents filteredLocationEvents) {
 	    boolean isSapSiteCodeEqualsIntLocNo2;
         logger.debug("sapSiteCode {} and IntLocNo2 {}", siteId, intLocNo2);
 
@@ -143,6 +164,11 @@ public class I005Parser {
 			if (!StringUtils.equals(zeroPaddedSiteId, intLocNo2)) {
 				logger.warn("sapSiteCode {} and IntLocNo2 {} are different for the given message", siteId, intLocNo2);
 				isSapSiteCodeEqualsIntLocNo2 = false;
+				filteredLocationEvents.setSapSiteCode(zeroPaddedSiteId);
+				filteredLocationEvents.setLastUpdated(Instant.now());
+				filteredLocationEvents.setFilteredReason(SAP_SITE_INTLOC_DIFFERENT);
+				filteredLocationEventsList.add(filteredLocationEvents);
+
 			} else {
 				isSapSiteCodeEqualsIntLocNo2 = true;
 			}
@@ -475,26 +501,38 @@ public class I005Parser {
 		return operatorId;
 	}
 
-    private boolean isValidSite(final SiteCdf.Site site) {
-        boolean isValid;
-        if (site.getSite() != null && site.getSite().matches("\\d+")) {
+    private  boolean isValidSite(final SiteCdf.Site site) {
+		boolean isValid;
+		FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
+		if (site.getSite() != null && site.getSite().matches("\\d+")) {
 			if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
 				logger.warn(
 						"Found invalid GLN for the SapSiteCode {}. intlLocNo1 is {} intlLocNo2 is {} intLocNoInd is {}",
 						site.getSite(), site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
+				filteredLocationEvents.setSapSiteCode(site.getSite());
+				filteredLocationEvents.setLastUpdated(Instant.now());
+				filteredLocationEvents.setFilteredReason(SAP_SITE_INVALID_GLN)	;
+				filteredLocationEventsList.add(filteredLocationEvents);
+
 				return false;
 			} else if (isCheckSumValid(site)) {
-				isValid = isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2(), site.getSalesOrg());
-
+				isValid = isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2(), site.getSalesOrg(), filteredLocationEvents);
 			} else {
 				isValid = false;
+				filteredLocationEvents.setSapSiteCode(site.getSite());
+				filteredLocationEvents.setLastUpdated(Instant.now());
+				filteredLocationEvents.setFilteredReason(SAP_SITE_EA13_VALIDATION_FAILED);
+				filteredLocationEventsList.add(filteredLocationEvents);
+
 			}
 			return isValid;
+
 		} else {
-        	logger.info("Location not saved due to invalid SapSiteCode {}", site.getSite());
-        	return false;
+			logger.info("Location not saved due to invalid SapSiteCode {}", site.getSite());
+			return false;
 		}
-    }
+	}
+
 
     private boolean isCheckSumValid(final SiteCdf.Site site) {
         String checkDigit;

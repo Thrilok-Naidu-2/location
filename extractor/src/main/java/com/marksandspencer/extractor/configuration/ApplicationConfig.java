@@ -31,6 +31,17 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
 
+    @Value("${spring.data.mongodb.filteredLocationEventsCollectionName}")
+    private String filteredLocationEventsCollectionName;
+
+    public String getFilteredLocationEventsCollectionName() {
+        return filteredLocationEventsCollectionName;
+    }
+
+    public void setFilteredLocationEventsCollectionName(String filteredLocationEventsCollectionName) {
+        this.filteredLocationEventsCollectionName = filteredLocationEventsCollectionName;
+    }
+
     public String getCollectionName() {
         return collectionName;
     }

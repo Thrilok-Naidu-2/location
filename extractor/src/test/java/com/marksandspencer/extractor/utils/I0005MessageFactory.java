@@ -2,8 +2,10 @@ package com.marksandspencer.extractor.utils;
 
 import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.extractor.domain.kafka.SiteConstants;
+import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvents;
 import com.marksandspencer.extractor.domain.persistence.LocationEnums;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,6 +20,43 @@ public class I0005MessageFactory {
     public static final String NOT_DEFINED_VALUE = "NotDefined";
 
     public static final String NOT_DEFINED_LAST_UPDATED_SOURCE = "1970-01-01T00:00:00";
+
+    public static final String SAP_SITE_CODE = "0429";
+
+    public static final String SAP_SITE_CODE_1 = "0066";
+
+    public static final String SAP_SITE_NOT_EQUALS_INTL_LOC2 = "sapSiteCode and IntLocNo2 are different for the given message";
+
+    public static final String INVALID_GLN = "Found invalid GLN for the SapSiteCode";
+
+    public static final String EA13_VALIDATION_FAILURE = "EAN-13 CheckSum validation failed";
+
+    public static FilteredLocationEvents buildFilteredLocationEventsForSapSiteCodeNotEqualsIntLocNo2() {
+        FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
+        filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE);
+        filteredLocationEvents.setLastUpdated(Instant.now());
+        filteredLocationEvents.setFilteredReason(SAP_SITE_NOT_EQUALS_INTL_LOC2);
+        return filteredLocationEvents;
+
+    }
+
+    public static FilteredLocationEvents buildFilteredLocationEventsForInvalidGLN() {
+        FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
+        filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE);
+        filteredLocationEvents.setLastUpdated(Instant.now());
+        filteredLocationEvents.setFilteredReason(INVALID_GLN);
+        return filteredLocationEvents;
+
+    }
+
+    public static FilteredLocationEvents buildFilteredLocationEventsForInvalidCheckSum() {
+        FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
+        filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE_1);
+        filteredLocationEvents.setLastUpdated(Instant.now());
+        filteredLocationEvents.setFilteredReason(EA13_VALIDATION_FAILURE);
+        return filteredLocationEvents;
+
+    }
 
     public static SiteCdf buildMockedSiteCdfFacilityTest() {
         final SiteCdf siteCdf = new SiteCdf();
