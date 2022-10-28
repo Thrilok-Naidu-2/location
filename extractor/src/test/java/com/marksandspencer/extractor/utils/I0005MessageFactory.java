@@ -25,12 +25,17 @@ public class I0005MessageFactory {
 
     public static final String SAP_SITE_CODE_1 = "0066";
 
+    public static final String SAP_SITE_NOT_EQUALS_INTL_LOC2 = "sapSiteCode and IntLocNo2 are different for the given message";
+
+    public static final String INVALID_GLN = "Found invalid GLN for the SapSiteCode";
+
+    public static final String EA13_VALIDATION_FAILURE = "EAN-13 CheckSum validation failed";
 
     public static FilteredLocationEvents buildFilteredLocationEventsForSapSiteCodeNotEqualsIntLocNo2() {
         FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
         filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE);
         filteredLocationEvents.setLastUpdated(Instant.now());
-        filteredLocationEvents.setFilteredReason("sapSiteCode and IntLocNo2 are different for the given message");
+        filteredLocationEvents.setFilteredReason(SAP_SITE_NOT_EQUALS_INTL_LOC2);
         return filteredLocationEvents;
 
     }
@@ -39,7 +44,7 @@ public class I0005MessageFactory {
         FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
         filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE);
         filteredLocationEvents.setLastUpdated(Instant.now());
-        filteredLocationEvents.setFilteredReason("Found invalid GLN for the SapSiteCode");
+        filteredLocationEvents.setFilteredReason(INVALID_GLN);
         return filteredLocationEvents;
 
     }
@@ -48,7 +53,7 @@ public class I0005MessageFactory {
         FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
         filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE_1);
         filteredLocationEvents.setLastUpdated(Instant.now());
-        filteredLocationEvents.setFilteredReason("EAN-13 CheckSum validation failed");
+        filteredLocationEvents.setFilteredReason(EA13_VALIDATION_FAILURE);
         return filteredLocationEvents;
 
     }
