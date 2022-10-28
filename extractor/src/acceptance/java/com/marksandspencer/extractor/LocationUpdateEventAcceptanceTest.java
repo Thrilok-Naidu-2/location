@@ -120,8 +120,6 @@ public class LocationUpdateEventAcceptanceTest {
         final Javers javers = JaversBuilder.javers()
                 .registerEntity(new EntityDefinition(FilteredLocationEvents.class, "sapSiteCode", Arrays.asList("lastUpdated","filteredReason")))
                 .build();
-        System.out.println("expectedSapsitecode = "+ expectedSapSiteCode);
-        System.out.println("actualSapSiteCode = " + actualSapSiteCode);
         final Diff diff = javers.compare(expectedSapSiteCode, actualSapSiteCode);
         assertThat(diff.getChanges()).hasSize(0);
     }
