@@ -34,6 +34,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.locationCollectionName}")
 	private String locationCollectionName;
 
+	@Value("${spring.data.mongodb.filteredLocationCollectionName}")
+	private String filteredLocationCollectionName;
+
 
 
 	@Bean
@@ -58,6 +61,14 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	public void setLocationCollectionName(String locationCollectionName) {
 		this.locationCollectionName = locationCollectionName;
+	}
+
+	public String getFilteredLocationCollectionName() {
+		return filteredLocationCollectionName;
+	}
+
+	public void setFilteredLocationCollectionName(String filteredLocationCollectionName) {
+		this.filteredLocationCollectionName = filteredLocationCollectionName;
 	}
 
 	@Bean

@@ -1,10 +1,12 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvent;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.helper.location.DataReconciliationHelper;
 import org.springframework.data.projection.ProjectionFactory;
 import org.springframework.data.projection.SpelAwareProxyProjectionFactory;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,5 +46,13 @@ public class LocationFactory {
     }
 
 
+    public static List<FilteredLocationEvent> getFilteredLocationIdWithSapCodeList() {
+        List<FilteredLocationEvent> filteredLocationList = new ArrayList<>();
+        FilteredLocationEvent filteredLocation = new FilteredLocationEvent();
+        filteredLocation.setSapSiteCode("0066");
+        filteredLocation.setLastUpdated(Instant.parse("2022-10-26T09:10:15.186Z"));
+        filteredLocationList.add(filteredLocation);
+        return filteredLocationList;
 
+    }
 }

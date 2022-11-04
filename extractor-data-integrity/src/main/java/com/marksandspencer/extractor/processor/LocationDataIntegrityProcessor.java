@@ -2,13 +2,17 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvent;
 import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.kafka.ksql.LocationFullDocEventPullQuery;
+import com.marksandspencer.extractor.repository.FilteredLocationEventRepository;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import org.apache.commons.collections4.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -23,9 +27,28 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 	@Autowired
 	LocationRepository locationRepository;
 
-	public LocationDataIntegrityProcessor(final LocationRepository locationRepository) {
-		this.locationRepository = locationRepository;
+	@Value("${location.dataintegrity.shouldEnableEventStreamRecon:}")
+	private boolean shouldEnableEventStreamRecon;
+
+	public void setShouldEnableEventStreamRecon(boolean shouldEnableEventStreamRecon) {
+		this.shouldEnableEventStreamRecon = shouldEnableEventStreamRecon;
 	}
+
+	@Autowired
+	LocationFullDocEventPullQuery locationFullDocEventPullQuery;
+
+	@Autowired
+	FilteredLocationEventRepository filteredLocationEventRepository;
+
+	public LocationDataIntegrityProcessor(LocationRepository locationRepository, LocationFullDocEventPullQuery locationFullDocEventPullQuery, FilteredLocationEventRepository filteredLocationEventRepository) {
+		this.locationRepository = locationRepository;
+		this.locationFullDocEventPullQuery = locationFullDocEventPullQuery;
+		this.filteredLocationEventRepository = filteredLocationEventRepository;
+	}
+
+//	public LocationDataIntegrityProcessor(final LocationRepository locationRepository) {
+//		this.locationRepository = locationRepository;
+//	}
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -129,6 +152,8 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		List<String> additionalSapSiteCountInSap = new ArrayList<>();
 		List<String> additionalSapSiteCountInMongo = new ArrayList<>();
+		List<String> missingLocationEvents = new ArrayList<>();
+		List<FilteredLocationEvent> filteredLocationeventsList = new ArrayList<>();
 
 		if (!locationIdWithSapSiteCode.isEmpty()) {
 			final List<String> sapSiteCodeFromMongo = locationIdWithSapSiteCode.stream().filter(item -> item.getSapSiteCode() != null).map(item -> item.getSapSiteCode()).distinct().collect(Collectors.toList());
@@ -144,11 +169,33 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			}
 
 		}
+
+		if (shouldEnableEventStreamRecon) {
+			long windowStart = startTime.toEpochMilli();
+			long windowEnd = endTime.toEpochMilli();
+			List<String> streamData = locationFullDocEventPullQuery.getLocationFullDocEvents(windowStart, windowEnd);
+			logger.info("streamData::"  + streamData);
+			filteredLocationeventsList = filteredLocationEventRepository.findLocationByLastUpdatedBetween(startTime, endTime);
+			logger.info("filteredLocationEvents"  + filteredLocationeventsList);
+			missingLocationEvents = retrieveMissingLocationEventsInEs(sapSiteCodeFromSap, streamData, filteredLocationeventsList);
+			logger.info("missingLocationEvents"  + missingLocationEvents);
+			dataIntegrityResult.setMissingLocationEvents(missingLocationEvents);
+
+		}
 		logger.debug("additionalSapSiteCountInSap"  + additionalSapSiteCountInSap);
 		logger.debug("additionalSapSiteCountInMongo"  + additionalSapSiteCountInMongo);
 		dataIntegrityResult.setAdditionalSapSiteCountInSap(additionalSapSiteCountInSap);
 		dataIntegrityResult.setAdditionalSapSiteCountInMongo(additionalSapSiteCountInMongo);
 
+	}
+
+	private List<String> retrieveMissingLocationEventsInEs(List<String> sapSiteCodeFromSap, List<String> streamData, List<FilteredLocationEvent> filteredLocationeventsList) {
+		List<String> missingLocationEventsInEs = new ArrayList<>();
+		sapSiteCodeFromSap.removeAll(streamData);
+		sapSiteCodeFromSap.removeAll(filteredLocationeventsList.stream().map(sapsite -> sapsite.getSapSiteCode()).distinct().collect(Collectors.toList()));
+		missingLocationEventsInEs = sapSiteCodeFromSap;
+		logger.debug("Missing Location Event Ids : " + missingLocationEventsInEs);
+		return missingLocationEventsInEs;
 	}
 
 }
