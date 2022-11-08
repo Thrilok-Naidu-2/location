@@ -3,12 +3,14 @@ package com.marksandspencer.extractor.processor;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.LocationGroupsMetaData;
+import com.marksandspencer.extractor.kafka.ksql.LocationGroupsFullDocEventPullQuery;
 import com.marksandspencer.extractor.repository.LocationGroupsMetaDataRepository;
 import org.javers.common.collections.Collections;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -33,6 +35,12 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
     }
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    @Value("${location.dataintegrity.shouldEnableEventStreamRecon:false}")
+	private boolean shouldEnableEventStreamRecon;
+
+    @Autowired
+    LocationGroupsFullDocEventPullQuery locationGroupsFullDocEventPullQuery;
 
 
     @Override
@@ -72,8 +80,25 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
             reconcileMissingSite(mdInterface, startTime, endTime, dataIntegrityResult);
             logger.debug("Completed reconcileMissingSite");
+
+            if (shouldEnableEventStreamRecon) {
+                reconcileMissingLocationGroupEvents(mdInterface, startTime, endTime, dataIntegrityResult);
+                logger.debug("Completed reconcileMissingLocationGroupEvents");
+            }
         }
         return dataIntegrityResult;
+
+    }
+
+    private void reconcileMissingLocationGroupEvents(I0882Message.MdInterface mdInterface, Instant startTime, Instant endTime, DataIntegrityResult dataIntegrityResult) {
+
+			long windowStart = startTime.toEpochMilli();
+			long windowEnd = endTime.toEpochMilli();
+			List<String> streamData = locationGroupsFullDocEventPullQuery.getLocationGroupsFullDocEvents(windowStart, windowEnd);
+            List<String> siteIdFromEvents = streamData.stream().map(glnString -> glnString.substring(glnString.length() - 6, glnString.length() - 1)).collect(Collectors.toList());
+			final List<String> sitesFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getSite() != null).map(item -> item.getSite()).distinct().collect(Collectors.toList());
+            List<String> missingSiteIdsinEsDistinct = (List<String>) Collections.difference(siteIdFromEvents, sitesFromSap);
+            dataIntegrityResult.setMissingLocationGroupEvents(missingSiteIdsinEsDistinct);
 
     }
 

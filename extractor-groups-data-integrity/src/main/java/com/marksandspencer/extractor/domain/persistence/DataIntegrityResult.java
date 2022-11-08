@@ -63,6 +63,12 @@ public class DataIntegrityResult {
     @JsonProperty
     private List<String> otherMinorMismatch;
 
+    @JsonProperty
+    private List<String> missingLocationGroupEvents;
+
+    @JsonProperty
+    private String offset;
+
     public Instant getStartTime() {
         return startTime;
     }
@@ -175,6 +181,22 @@ public class DataIntegrityResult {
         this.otherMinorMismatch = otherMinorMismatch;
     }
 
+    public List<String> getMissingLocationGroupEvents() {
+        return missingLocationGroupEvents;
+    }
+
+    public void setMissingLocationGroupEvents(List<String> missingLocationGroupEvents) {
+        this.missingLocationGroupEvents = missingLocationGroupEvents;
+    }
+
+    public String getOffset() {
+        return offset;
+    }
+
+    public void setOffset(String offset) {
+        this.offset = offset;
+    }
+
     @Override
     public String toString() {
         return "DataIntegrityResult{"
@@ -192,6 +214,8 @@ public class DataIntegrityResult {
                 + ", missingSiteIdsInES=" + missingSiteIdsInES
                 + ", missingGroupNameDescriptionInES=" + missingGroupNameDescriptionInES
                 + ", otherMinorMismatch=" + otherMinorMismatch
+                + ", missingLocationGroupEvents=" + missingLocationGroupEvents
+                + ", offset=" + offset
                 + '}';
     }
 }
