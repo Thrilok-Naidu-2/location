@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.LocationGroupsMetaData;
 import com.marksandspencer.extractor.kafka.ksql.LocationGroupsFullDocEventPullQuery;
 import com.marksandspencer.extractor.repository.LocationGroupsMetaDataRepository;
-import com.marksandspencer.helper.location.ParserUtils;
 import org.javers.common.collections.Collections;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

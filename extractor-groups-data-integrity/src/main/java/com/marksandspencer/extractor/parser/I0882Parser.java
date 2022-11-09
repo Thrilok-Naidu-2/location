@@ -129,14 +129,14 @@ public class I0882Parser {
 
 	private void logIfMissingLocationGroupOccurs(DataIntegrityResult dataIntegrityResult) {
 		String sourceTransactionId = dataIntegrityResult.getSourceTransactionId();
-		if (!CollectionUtils.isEmpty(dataIntegrityResult.getMissingLocationGroupEvents())){
+		if (!CollectionUtils.isEmpty(dataIntegrityResult.getMissingLocationGroupEvents())) {
 			logger.warn("Missing Location Group Events in :" + sourceTransactionId);
 		}
-		if(!CollectionUtils.isEmpty(dataIntegrityResult.getMissingIDOCsInES())){
-			if(!CollectionUtils.isEmpty(dataIntegrityResult.getMissingSiteIdsInES())){
+		if (!CollectionUtils.isEmpty(dataIntegrityResult.getMissingIDOCsInES())) {
+			if (!CollectionUtils.isEmpty(dataIntegrityResult.getMissingSiteIdsInES())) {
 				logger.warn("Missing Site Ids in :" + sourceTransactionId);
 			}
-			if(!CollectionUtils.isEmpty(dataIntegrityResult.getMissingGroupNameDescriptionInES())){
+			if (!CollectionUtils.isEmpty(dataIntegrityResult.getMissingGroupNameDescriptionInES())) {
 				logger.warn("Missing Group Name Description In ES in :" + sourceTransactionId);
 			}
 		}
