@@ -1,17 +1,23 @@
 package com.marksandspencer.extractor.processor;
 
+import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvent;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.factory.LocationFactory;
-import com.marksandspencer.extractor.kafka.ksql.LocationFullDocEventPullQuery;
+import com.marksandspencer.extractor.kafka.ksql.LocationEventKsqlRepo;
 import com.marksandspencer.extractor.repository.FilteredLocationEventRepository;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.helper.location.DataReconciliationHelper;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
 
 import java.time.Instant;
 import java.util.Arrays;
@@ -21,17 +27,27 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+
+
+
+@ExtendWith(MockitoExtension.class)
 public class LocationDataIntegrityProcessorTest {
 
+    @Mock
     private final LocationRepository locationRepository = mock(LocationRepository.class);
 
-    private final LocationFullDocEventPullQuery locationFullDocEventPullQuery = mock(LocationFullDocEventPullQuery.class);
+    @Mock
+    private final LocationEventKsqlRepo locationEventKsqlRepo = mock(LocationEventKsqlRepo.class);
 
+    @Mock
     private final FilteredLocationEventRepository filteredLocationEventRepository = mock(FilteredLocationEventRepository.class);
 
-//    DataIntegrityProcessor locationDataIntegrityProcessor = new LocationDataIntegrityProcessor(locationRepository);
+    @Mock
+    private final ApplicationConfig applicationConfig = mock(ApplicationConfig.class);
 
-    LocationDataIntegrityProcessor locationDataIntegrityProcess = new LocationDataIntegrityProcessor(locationRepository, locationFullDocEventPullQuery, filteredLocationEventRepository);
+    @InjectMocks
+    private LocationDataIntegrityProcessor locationDataIntegrityProcess;
+
 
     final List<Location> fullLocationList = LocationFactory.getLocationIdWithSapCodeList();
 
@@ -59,9 +75,9 @@ public class LocationDataIntegrityProcessorTest {
 
     @Test
     public void testGetDataIntegrityResult() throws Exception {
-        locationDataIntegrityProcess.setShouldEnableEventStreamRecon(true);
+        when(applicationConfig.isShouldEnableEventStreamRecon()).thenReturn(true);
         when(locationRepository.findLocationByLastUpdatedSourceBetween( startTime, endTime)).thenReturn(fullLocationList);
-        when(locationFullDocEventPullQuery.getLocationFullDocEvents( startTime.toEpochMilli(), endTime.toEpochMilli())).thenReturn(streamDataMap);
+        when(locationEventKsqlRepo.getLocationFullDocEvents( startTime.toEpochMilli(), endTime.toEpochMilli())).thenReturn(streamDataMap);
         when(filteredLocationEventRepository.findLocationByLastUpdatedBetween( startTime, endTime)).thenReturn(filteredLocationeventsList);
 
 
@@ -82,9 +98,9 @@ public class LocationDataIntegrityProcessorTest {
 
     @Test
     public void testGetDataIntegrityResultWithNoMissingEvents() throws Exception {
-        locationDataIntegrityProcess.setShouldEnableEventStreamRecon(true);
+        when(applicationConfig.isShouldEnableEventStreamRecon()).thenReturn(true);
         when(locationRepository.findLocationByLastUpdatedSourceBetween( startTime, endTime)).thenReturn(fullLocationList);
-        when(locationFullDocEventPullQuery.getLocationFullDocEvents( startTime.toEpochMilli(), endTime.toEpochMilli())).thenReturn(streamDataMap1);
+        when(locationEventKsqlRepo.getLocationFullDocEvents( startTime.toEpochMilli(), endTime.toEpochMilli())).thenReturn(streamDataMap1);
         when(filteredLocationEventRepository.findLocationByLastUpdatedBetween( startTime, endTime)).thenReturn(filteredLocationeventsList);
 
 

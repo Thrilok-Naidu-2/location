@@ -37,7 +37,12 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.filteredLocationCollectionName}")
 	private String filteredLocationCollectionName;
 
+	@Value("${Location.dataintegrity.shouldEnableEventStreamRecon:false}")
+	private boolean shouldEnableEventStreamRecon;
 
+	public boolean isShouldEnableEventStreamRecon() {
+		return shouldEnableEventStreamRecon;
+	}
 
 	@Bean
 	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
