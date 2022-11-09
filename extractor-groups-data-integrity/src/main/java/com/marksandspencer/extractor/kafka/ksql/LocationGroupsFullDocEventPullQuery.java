@@ -21,7 +21,7 @@ public class LocationGroupsFullDocEventPullQuery {
     @Value("${ksqlDB.locationGroupsFullDocumentEventStream}")
     private String locationGroupsFullDocumentEventStream;
 
-    public static final String PULL_QUERY_SQL_1 = "SELECT ID FROM ";
+    public static final String PULL_QUERY_SQL_1 = "SELECT GLN FROM ";
 
     public static final String PULL_QUERY_SQL_2 = " WHERE ROWTIME > ";
 
@@ -29,7 +29,7 @@ public class LocationGroupsFullDocEventPullQuery {
 
     public static final String PULL_QUERY_SQL_4 = ";";
 
-    public static final String LOCATION_GROUPS_ID = "ID";
+    public static final String LOCATION_GROUPS_ID = "GLN";
 
     @Autowired
     Client ksqlDbClient;

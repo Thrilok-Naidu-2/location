@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.LocationGroupsMetaData;
 import com.marksandspencer.extractor.kafka.ksql.LocationGroupsFullDocEventPullQuery;
 import com.marksandspencer.extractor.repository.LocationGroupsMetaDataRepository;
+import com.marksandspencer.helper.location.ParserUtils;
 import org.javers.common.collections.Collections;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -92,14 +93,17 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
     private void reconcileMissingLocationGroupEvents(I0882Message.MdInterface mdInterface, Instant startTime, Instant endTime, DataIntegrityResult dataIntegrityResult) {
 
-			long windowStart = startTime.toEpochMilli();
-			long windowEnd = endTime.toEpochMilli();
-			List<String> streamData = locationGroupsFullDocEventPullQuery.getLocationGroupsFullDocEvents(windowStart, windowEnd);
-            List<String> siteIdFromEvents = streamData.stream().map(glnString -> glnString.substring(glnString.length() - 6, glnString.length() - 1)).collect(Collectors.toList());
-			final List<String> sitesFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getSite() != null).map(item -> item.getSite()).distinct().collect(Collectors.toList());
-            List<String> missingSiteIdsinEsDistinct = (List<String>) Collections.difference(siteIdFromEvents, sitesFromSap);
+        long windowStart = startTime.toEpochMilli();
+        long windowEnd = endTime.toEpochMilli();
+        List<String> streamData = locationGroupsFullDocEventPullQuery.getLocationGroupsFullDocEvents(windowStart, windowEnd);
+        try {
+            List<String> siteIdFromEvents = streamData.stream().map(glnString -> glnString.substring(glnString.length() - 5, glnString.length() - 1)).collect(Collectors.toList());
+            final List<String> sitesFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getSite() != null).map(item -> item.getSite()).distinct().collect(Collectors.toList());
+            List<String> missingSiteIdsinEsDistinct = (List<String>) Collections.difference(sitesFromSap, siteIdFromEvents);
             dataIntegrityResult.setMissingLocationGroupEvents(missingSiteIdsinEsDistinct);
-
+        } catch (Exception e) {
+            logger.error("Event recon failed", e);
+        }
     }
 
     @Override
