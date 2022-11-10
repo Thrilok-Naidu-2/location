@@ -101,7 +101,7 @@ public class LocationGroupFullDocEventPullQueryIntegrationTest {
 
 
     @Test
-    public void shouldAddOneDataIntegrityResultsForProductFromKafkaMessageAndKsqlStream() throws Exception {
+    public void shouldAddOneDataIntegrityResultsFromKafkaMessageAndKsqlStream() throws Exception {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_LOCATION_GROUP);
@@ -111,7 +111,7 @@ public class LocationGroupFullDocEventPullQueryIntegrationTest {
     }
 
     @Test
-    public void shouldAddOneDataIntegrityResultsForMissingSupplierEvent() throws Exception {
+    public void shouldAddOneDataIntegrityResultsForMissingLocationGroupEvent() throws Exception {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_MISSING_LOCATION_GROUP);
