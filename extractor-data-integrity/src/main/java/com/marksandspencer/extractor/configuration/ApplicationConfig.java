@@ -34,7 +34,15 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.locationCollectionName}")
 	private String locationCollectionName;
 
+	@Value("${spring.data.mongodb.filteredLocationCollectionName}")
+	private String filteredLocationCollectionName;
 
+	@Value("${location.dataintegrity.shouldEnableEventStreamRecon:false}")
+	private boolean shouldEnableEventStreamRecon;
+
+	public boolean isShouldEnableEventStreamRecon() {
+		return shouldEnableEventStreamRecon;
+	}
 
 	@Bean
 	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
@@ -58,6 +66,14 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	public void setLocationCollectionName(String locationCollectionName) {
 		this.locationCollectionName = locationCollectionName;
+	}
+
+	public String getFilteredLocationCollectionName() {
+		return filteredLocationCollectionName;
+	}
+
+	public void setFilteredLocationCollectionName(String filteredLocationCollectionName) {
+		this.filteredLocationCollectionName = filteredLocationCollectionName;
 	}
 
 	@Bean

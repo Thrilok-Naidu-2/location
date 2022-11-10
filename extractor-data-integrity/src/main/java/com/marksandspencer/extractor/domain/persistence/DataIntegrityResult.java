@@ -68,6 +68,9 @@ public class DataIntegrityResult {
 	private Instant lastUpdated;
 
 	@JsonProperty
+	private List<String> missingLocationEvents;
+
+	@JsonProperty
 	@LastModifiedDate
 	@Indexed(name = "lastUpdatedSource_1")
 	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
@@ -186,6 +189,14 @@ public class DataIntegrityResult {
 		this.additionalSapSiteCountInMongo = additionalSapSiteCountInMongo;
 	}
 
+	public List<String> getMissingLocationEvents() {
+		return missingLocationEvents;
+	}
+
+	public void setMissingLocationEvents(List<String> missingLocationEvents) {
+		this.missingLocationEvents = missingLocationEvents;
+	}
+
 	@Override
 	public String toString() {
 		return "DataIntegrityResult{"
@@ -203,6 +214,7 @@ public class DataIntegrityResult {
 				+ ", additionalLocationsInMongo=" + additionalLocationsInMongo
 				+ ", additionalSapSiteCountInSap=" + additionalSapSiteCountInSap
 				+ ", additionalSapSiteCountInMongo=" + additionalSapSiteCountInMongo
+				+ ", missingLocationEvents=" + missingLocationEvents
 				+ '}';
 	}
 }

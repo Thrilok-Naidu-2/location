@@ -1,0 +1,15 @@
+//DDL for streams that were created for Location event recon
+CREATE STREAM LOCATION_EVENTS (
+        ID STRING,
+        DATA STRUCT<SAPSITECODE STRING>
+        ) WITH (KAFKA_TOPIC='gts-es-ds-location-full_doc_events', KEY_FORMAT='KAFKA', VALUE_FORMAT='JSON');
+
+
+CREATE STREAM LOCATION_FULL_DOC_EVENTS_STREAM
+        AS SELECT  SE.ID ID,
+                   SE.DATA->SAPSITECODE SAPSITECODE
+                   FROM LOCATION_EVENTS SE EMIT CHANGES;
+//Above stream got created in prod with
+//WITH (KAFKA_TOPIC='pksqlc-mz8qwSUPPLIER_FULL_DOC_EVENTS_STREAM',
+//        PARTITIONS=1,
+//       REPLICAS=3)
