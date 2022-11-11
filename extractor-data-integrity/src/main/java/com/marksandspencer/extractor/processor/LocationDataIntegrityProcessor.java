@@ -1,8 +1,12 @@
 package com.marksandspencer.extractor.processor;
 
+import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvent;
 import com.marksandspencer.extractor.domain.persistence.Location;
+import com.marksandspencer.extractor.kafka.ksql.LocationEventKsqlRepo;
+import com.marksandspencer.extractor.repository.FilteredLocationEventRepository;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import org.apache.commons.collections4.CollectionUtils;
 import org.slf4j.Logger;
@@ -23,8 +27,20 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 	@Autowired
 	LocationRepository locationRepository;
 
-	public LocationDataIntegrityProcessor(final LocationRepository locationRepository) {
+	@Autowired
+	ApplicationConfig applicationConfig;
+
+	@Autowired
+	LocationEventKsqlRepo locationEventKsqlRepo;
+
+	@Autowired
+	FilteredLocationEventRepository filteredLocationEventRepository;
+
+	public LocationDataIntegrityProcessor(LocationRepository locationRepository, LocationEventKsqlRepo locationEventKsqlRepo, FilteredLocationEventRepository filteredLocationEventRepository, ApplicationConfig applicationConfig) {
 		this.locationRepository = locationRepository;
+		this.locationEventKsqlRepo = locationEventKsqlRepo;
+		this.filteredLocationEventRepository = filteredLocationEventRepository;
+		this.applicationConfig = applicationConfig;
 	}
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -130,6 +146,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> additionalSapSiteCountInSap = new ArrayList<>();
 		List<String> additionalSapSiteCountInMongo = new ArrayList<>();
 
+
 		if (!locationIdWithSapSiteCode.isEmpty()) {
 			final List<String> sapSiteCodeFromMongo = locationIdWithSapSiteCode.stream().filter(item -> item.getSapSiteCode() != null).map(item -> item.getSapSiteCode()).distinct().collect(Collectors.toList());
 			logger.debug("sapSiteCodeFromMongo " + sapSiteCodeFromMongo.size());
@@ -144,11 +161,35 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			}
 
 		}
+
+		if ((applicationConfig.isShouldEnableEventStreamRecon())) {
+			long windowStart = startTime.toEpochMilli();
+			long windowEnd = endTime.toEpochMilli();
+			List<String> streamData = locationEventKsqlRepo.getLocationFullDocEvents(windowStart, windowEnd);
+			logger.debug("streamData::"  + streamData);
+			List<String> missingLocationEvents = new ArrayList<>();
+			List<FilteredLocationEvent> filteredLocationeventsList = new ArrayList<>();
+			filteredLocationeventsList = filteredLocationEventRepository.findLocationByLastUpdatedBetween(startTime, endTime);
+			logger.debug("filteredLocationEvents"  + filteredLocationeventsList);
+			missingLocationEvents = retrieveMissingLocationEventsInEs(sapSiteCodeFromSap, streamData, filteredLocationeventsList);
+			logger.debug("missingLocationEvents"  + missingLocationEvents);
+			dataIntegrityResult.setMissingLocationEvents(missingLocationEvents);
+
+		}
 		logger.debug("additionalSapSiteCountInSap"  + additionalSapSiteCountInSap);
 		logger.debug("additionalSapSiteCountInMongo"  + additionalSapSiteCountInMongo);
 		dataIntegrityResult.setAdditionalSapSiteCountInSap(additionalSapSiteCountInSap);
 		dataIntegrityResult.setAdditionalSapSiteCountInMongo(additionalSapSiteCountInMongo);
 
+	}
+
+	private List<String> retrieveMissingLocationEventsInEs(List<String> sapSiteCodeFromSap, List<String> streamData, List<FilteredLocationEvent> filteredLocationeventsList) {
+		List<String> missingLocationEventsInEs = new ArrayList<>();
+		sapSiteCodeFromSap.removeAll(streamData);
+		sapSiteCodeFromSap.removeAll(filteredLocationeventsList.stream().map(sapsite -> sapsite.getSapSiteCode()).distinct().collect(Collectors.toList()));
+		missingLocationEventsInEs = sapSiteCodeFromSap;
+		logger.debug("Missing Location Event Ids : " + missingLocationEventsInEs);
+		return missingLocationEventsInEs;
 	}
 
 }
