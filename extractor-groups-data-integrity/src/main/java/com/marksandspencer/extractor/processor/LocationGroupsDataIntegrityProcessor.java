@@ -1,9 +1,10 @@
 package com.marksandspencer.extractor.processor;
 
+import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.LocationGroupsMetaData;
-import com.marksandspencer.extractor.kafka.ksql.LocationGroupsFullDocEventPullQuery;
+import com.marksandspencer.extractor.kafka.ksql.LocationGroupsFullDocEventPullQueryRepository;
 import com.marksandspencer.extractor.repository.LocationGroupsMetaDataRepository;
 import org.javers.common.collections.Collections;
 import org.slf4j.Logger;
@@ -36,17 +37,18 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    @Value("${location.dataintegrity.shouldEnableEventStreamRecon:false}")
-	private boolean shouldEnableEventStreamRecon;
+    @Autowired
+    ApplicationConfig applicationConfig;
 
     @Autowired
-    LocationGroupsFullDocEventPullQuery locationGroupsFullDocEventPullQuery;
+    LocationGroupsFullDocEventPullQueryRepository locationGroupsFullDocEventPullQueryRepository;
 
 
     @Override
     public DataIntegrityResult getDataintegrityResultforClfmas(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime) {
 
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+        boolean shouldEnableEventStreamRecon = applicationConfig.isShouldEnableEventStreamRecon();
 
         List<String> defaultList = new ArrayList<>();
         String emptyString = new String();
@@ -94,7 +96,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
         long windowStart = startTime.toEpochMilli();
         long windowEnd = endTime.toEpochMilli();
-        List<String> streamData = locationGroupsFullDocEventPullQuery.getLocationGroupsFullDocEvents(windowStart, windowEnd);
+        List<String> streamData = locationGroupsFullDocEventPullQueryRepository.getLocationGroupsFullDocEvents(windowStart, windowEnd);
         try {
             List<String> siteIdFromEvents = streamData.stream().map(glnString -> glnString.substring(glnString.length() - 5, glnString.length() - 1)).collect(Collectors.toList());
             final List<String> sitesFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getSite() != null).map(item -> item.getSite()).distinct().collect(Collectors.toList());

@@ -16,7 +16,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
 @Component
-public class LocationGroupsFullDocEventPullQuery {
+public class LocationGroupsFullDocEventPullQueryRepository {
 
     @Value("${ksqlDB.locationGroupsFullDocumentEventStream}")
     private String locationGroupsFullDocumentEventStream;
