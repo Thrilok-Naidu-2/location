@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.processor;
 
+import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.LocationGroupsMetaData;
@@ -21,7 +22,9 @@ public class LocationGroupsDataIntegrityProcessorTest {
 
     private final LocationGroupsMetaDataRepository locationGroupsMetaDataRepository = mock(LocationGroupsMetaDataRepository.class);
 
-    DataIntegrityProcessor locationDataIntegrityProcessor = new LocationGroupsDataIntegrityProcessor(locationGroupsMetaDataRepository);
+    private final ApplicationConfig applicationConfig = mock(ApplicationConfig.class);
+
+    DataIntegrityProcessor locationDataIntegrityProcessor = new LocationGroupsDataIntegrityProcessor(locationGroupsMetaDataRepository, applicationConfig);
 
     final List<LocationGroupsMetaData> locationListforClfmas = LocationFactory.getClfmas01MetaDataList();
 

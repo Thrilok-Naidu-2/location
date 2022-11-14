@@ -30,8 +30,9 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
     @Autowired
     LocationGroupsMetaDataRepository locationGroupsMetaDataRepository;
 
-    public LocationGroupsDataIntegrityProcessor(final LocationGroupsMetaDataRepository locationGroupsMetaDataRepository) {
+    public LocationGroupsDataIntegrityProcessor(final LocationGroupsMetaDataRepository locationGroupsMetaDataRepository, final ApplicationConfig applicationConfig) {
         this.locationGroupsMetaDataRepository = locationGroupsMetaDataRepository;
+        this.applicationConfig = applicationConfig;
     }
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
