@@ -37,6 +37,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.locationGroupsMetaDataCollectionName}")
 	private String locationGroupsMetaDataCollectionName;
 
+	@Value("${location.dataintegrity.shouldEnableEventStreamRecon:false}")
+	private boolean shouldEnableEventStreamRecon;
+
 	@Bean
 	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
 		return MongoClientSettings
@@ -67,6 +70,14 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	public void setLocationGroupsMetaDataCollectionName(String locationGroupsMetaDataCollectionName) {
 		this.locationGroupsMetaDataCollectionName = locationGroupsMetaDataCollectionName;
+	}
+
+	public boolean isShouldEnableEventStreamRecon() {
+		return shouldEnableEventStreamRecon;
+	}
+
+	public void setShouldEnableEventStreamRecon(boolean shouldEnableEventStreamRecon) {
+		this.shouldEnableEventStreamRecon = shouldEnableEventStreamRecon;
 	}
 
 	@Bean

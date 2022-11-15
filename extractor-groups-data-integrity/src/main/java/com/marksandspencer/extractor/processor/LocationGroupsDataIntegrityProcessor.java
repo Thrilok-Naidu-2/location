@@ -1,8 +1,10 @@
 package com.marksandspencer.extractor.processor;
 
+import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.LocationGroupsMetaData;
+import com.marksandspencer.extractor.kafka.ksql.LocationGroupsFullDocEventPullQueryRepository;
 import com.marksandspencer.extractor.repository.LocationGroupsMetaDataRepository;
 import org.javers.common.collections.Collections;
 import org.slf4j.Logger;
@@ -28,17 +30,25 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
     @Autowired
     LocationGroupsMetaDataRepository locationGroupsMetaDataRepository;
 
-    public LocationGroupsDataIntegrityProcessor(final LocationGroupsMetaDataRepository locationGroupsMetaDataRepository) {
+    public LocationGroupsDataIntegrityProcessor(final LocationGroupsMetaDataRepository locationGroupsMetaDataRepository, final ApplicationConfig applicationConfig) {
         this.locationGroupsMetaDataRepository = locationGroupsMetaDataRepository;
+        this.applicationConfig = applicationConfig;
     }
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    @Autowired
+    ApplicationConfig applicationConfig;
+
+    @Autowired
+    LocationGroupsFullDocEventPullQueryRepository locationGroupsFullDocEventPullQueryRepository;
 
 
     @Override
     public DataIntegrityResult getDataintegrityResultforClfmas(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime) {
 
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+        boolean shouldEnableEventStreamRecon = applicationConfig.isShouldEnableEventStreamRecon();
 
         List<String> defaultList = new ArrayList<>();
         String emptyString = new String();
@@ -72,9 +82,29 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
             reconcileMissingSite(mdInterface, startTime, endTime, dataIntegrityResult);
             logger.debug("Completed reconcileMissingSite");
+
+            if (shouldEnableEventStreamRecon) {
+                reconcileMissingLocationGroupEvents(mdInterface, startTime, endTime, dataIntegrityResult);
+                logger.debug("Completed reconcileMissingLocationGroupEvents");
+            }
         }
         return dataIntegrityResult;
 
+    }
+
+    private void reconcileMissingLocationGroupEvents(I0882Message.MdInterface mdInterface, Instant startTime, Instant endTime, DataIntegrityResult dataIntegrityResult) {
+
+        long windowStart = startTime.toEpochMilli();
+        long windowEnd = endTime.toEpochMilli();
+        List<String> streamData = locationGroupsFullDocEventPullQueryRepository.getLocationGroupsFullDocEvents(windowStart, windowEnd);
+        try {
+            List<String> siteIdFromEvents = streamData.stream().map(glnString -> glnString.substring(glnString.length() - 5, glnString.length() - 1)).collect(Collectors.toList());
+            final List<String> sitesFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getSite() != null).map(item -> item.getSite()).distinct().collect(Collectors.toList());
+            List<String> missingSiteIdsinEsDistinct = (List<String>) Collections.difference(sitesFromSap, siteIdFromEvents);
+            dataIntegrityResult.setMissingLocationGroupEvents(missingSiteIdsinEsDistinct);
+        } catch (Exception e) {
+            logger.error("Event recon failed", e);
+        }
     }
 
     @Override
