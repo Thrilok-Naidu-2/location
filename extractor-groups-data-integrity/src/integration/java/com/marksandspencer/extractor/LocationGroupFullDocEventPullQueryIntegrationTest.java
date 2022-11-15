@@ -55,6 +55,9 @@ public class LocationGroupFullDocEventPullQueryIntegrationTest {
 	@Value("${kafka.timeout}")
 	private int kafkaTimeout;
 
+	@Value("${ksqlDB.locationGroupsFullDocumentEventStream}")
+	private String locationGroupsFullDocumentEventStream;
+
 	@Autowired
 	private Listener listener;
 
@@ -139,7 +142,7 @@ public class LocationGroupFullDocEventPullQueryIntegrationTest {
 	private CompletableFuture<Void> insert(Collection<KsqlObject> rows) {
 		return CompletableFuture.allOf(
 				rows.stream()
-						.map(row -> client.insertInto("LOCATION_GROUP_FULL_DOC_EVENTS_STREAM", row))
+						.map(row -> client.insertInto(locationGroupsFullDocumentEventStream, row))
 						.toArray(CompletableFuture[]::new)
 		);
 	}
