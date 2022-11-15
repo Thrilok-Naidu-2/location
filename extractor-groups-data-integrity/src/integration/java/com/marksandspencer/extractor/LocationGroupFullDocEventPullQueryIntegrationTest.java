@@ -102,7 +102,6 @@ public class LocationGroupFullDocEventPullQueryIntegrationTest {
 		template.setDefaultTopic(topic);
 	}
 
-
     @Test
     public void shouldAddOneDataIntegrityResultsFromKafkaMessageAndKsqlStream() throws Exception {
 
