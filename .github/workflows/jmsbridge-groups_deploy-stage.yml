@@ -1,18 +1,18 @@
-name: location-service-jmsbridge-hierarchy-deploy-stage
+name: location-service-jmsbridge-groups-deploy-stage
 on:
   push:
     branches:
       - master
     paths:
-      - 'jmsbridge-hierarchy/deployed-versions/stage.txt'
+      - 'jmsbridge-groups/deployed-versions/stage.txt'
 
 
 env:
   SERVICE_NAME: location
   SERVICE_TYPE: jmsbridge
-  APP_NAME: jmsbridge-hierarchy
+  APP_NAME: jmsbridge-groups
   APP_TYPE: jmsbridge
-  NEWRELIC_APP_NAME: location-service-jmsbridge-hierarchy-n-stage
+  NEWRELIC_APP_NAME: location-service-jmsbridge-groups-n-stage
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_JMSBRIDGE_HIERARCHY}}
 
 jobs:

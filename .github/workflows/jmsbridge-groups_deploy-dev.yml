@@ -1,15 +1,15 @@
-name: location-service-jmsbridge-hierarchy-deploy-dev
+name: location-service-jmsbridge-groups-deploy-dev
 on:
   push:
     branches:
       - master
     paths:
-      - 'jmsbridge-hierarchy/deployed-versions/dev.txt'
+      - 'jmsbridge-groups/deployed-versions/dev.txt'
 
 
 env:
   SERVICE_NAME: location
-  APP_NAME: jmsbridge-hierarchy
+  APP_NAME: jmsbridge-groups
   APP_TYPE: jmsbridge
   TAG_PREFIX: JMSBRIDGE
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_JMSBRIDGE_HIERARCHY}}
