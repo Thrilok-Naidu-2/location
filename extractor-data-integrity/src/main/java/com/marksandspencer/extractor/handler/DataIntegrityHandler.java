@@ -34,7 +34,7 @@ public class DataIntegrityHandler {
 			dataIntegrityResults = i0882Parser.parseMessageToDataIntegrityResult(message);
 			logger.debug("Successfully parsed record for saving");
 		} catch (Exception e) {
-			logger.error("Parsing failed", e);
+			logger.warn("Parsing failed", e);
 		}
 		return dataIntegrityResults;
 	}
@@ -44,7 +44,7 @@ public class DataIntegrityHandler {
 			dataIntegrityRepository.save(result);
 			logger.info("Successfully saved record");
 		} catch (Exception e) {
-			logger.error("Save Failed", e);
+			logger.warn("Save Failed", e);
 		}
 	}
 
