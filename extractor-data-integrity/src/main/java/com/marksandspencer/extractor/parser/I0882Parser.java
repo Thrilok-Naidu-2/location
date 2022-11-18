@@ -12,6 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
@@ -33,6 +34,8 @@ public class I0882Parser {
 
 	private static final String INTERFACE_TYPE = "interfaceType";
 
+	private static final String NOT_VALID_INTERFACE_FOR_LOCATION = "Ignoring message as interface type is not valid for location, ";
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
@@ -41,6 +44,9 @@ public class I0882Parser {
 	@Autowired
 	@Qualifier("LocationDataIntegrityProcessor")
 	DataIntegrityProcessor locationDataIntegrityProcessor;
+
+	@Value("${location.dataintegrity.shouldEnableEventStreamRecon:false}")
+	private boolean shouldEnableEventStreamRecon;
 
 	private Instant getLastUpdatedSource(final I0882Message i0882Message) {
 		String createdAt = i0882Message.getHeader() != null ? i0882Message.getHeader().getCreatedAt() : null;
@@ -102,11 +108,17 @@ public class I0882Parser {
 				dataIntegrityResult.setEndTime(endTime);
 				dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
 				dataIntegrityResult.setOffset(MDC.get("offset"));
+				if (!CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalLocationsInSap())) {
+					logger.warn("Missing Location IDocs: " + sourceTransactionId);
+				}
+				if (shouldEnableEventStreamRecon & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingLocationEvents())) {
+					logger.warn("Missing Location Events : " + sourceTransactionId);
+				}
 				logger.info("DataIntegrityResult Created");
+			} else {
+				//Do not save if interfacetype is not of Location, i.e. (I0005)
+				logger.warn(NOT_VALID_INTERFACE_FOR_LOCATION, mdInterface.getInterfaceName());
 			}
-
-			//do not save if interfacetype is not I0005
-
 		} catch (Exception e) {
 			logger.error("Exception occured while processing Idoc " + sourceTransactionId + e);
 			throw e;
