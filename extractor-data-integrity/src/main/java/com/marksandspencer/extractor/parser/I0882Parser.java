@@ -108,7 +108,7 @@ public class I0882Parser {
 				dataIntegrityResult.setEndTime(endTime);
 				dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
 				dataIntegrityResult.setOffset(MDC.get("offset"));
-				if (!CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalSapSiteCountInSap())) {
+				if (!CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalLocationsInSap())) {
 					logger.warn("Missing Location IDocs: " + sourceTransactionId);
 				}
 				if (shouldEnableEventStreamRecon & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingLocationEvents())) {
