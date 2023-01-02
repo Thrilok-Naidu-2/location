@@ -58,7 +58,7 @@ public class MqPrimaryConfig {
 
 
     @Bean("jmsTemplateI005")
-    public JmsTemplate jmsTemplate1(SSLContext sslContext) throws JMSException {
+    public JmsTemplate jmsTemplateI005(SSLContext sslContext) throws JMSException {
         final JmsTemplate template = new JmsTemplate();
         template.setConnectionFactory(mqQueueConnectionFactory1(sslContext));
         template.setDefaultDestinationName(queue);
@@ -66,10 +66,10 @@ public class MqPrimaryConfig {
     }
 
     @Bean("jmsTemplateI006")
-    public JmsTemplate jmsTemplate2(SSLContext sslContext) throws JMSException {
+    public JmsTemplate jmsTemplateI006(SSLContext sslContext) throws JMSException {
         final JmsTemplate template = new JmsTemplate();
         template.setConnectionFactory(mqQueueConnectionFactory1(sslContext));
-        template.setDefaultDestinationName(queue);
+        template.setDefaultDestinationName(queueI006);
         return template;
     }
 
