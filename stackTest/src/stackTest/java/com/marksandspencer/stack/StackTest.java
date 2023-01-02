@@ -99,9 +99,6 @@ public class StackTest {
     private JmsTemplate jmsTemplateI005;
 
     @Autowired
-    private MQQueueConnectionFactory mqQueueConnectionFactory;
-
-    @Autowired
     private JmsTemplate jmsTemplateI006;
 
     @Autowired
