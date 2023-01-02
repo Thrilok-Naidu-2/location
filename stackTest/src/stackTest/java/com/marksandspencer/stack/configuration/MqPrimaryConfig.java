@@ -28,6 +28,9 @@ public class MqPrimaryConfig {
     @Value("${mq.queue}")
     private String queue;
 
+    @Value("${mq.queueI006}")
+    private String queueI006;
+
     @Value("${mq.queue-manager}")
     private String queueManager;
 
@@ -54,8 +57,16 @@ public class MqPrimaryConfig {
     }
 
 
-    @Bean("jmsTemplate")
+    @Bean("jmsTemplateI005")
     public JmsTemplate jmsTemplate1(SSLContext sslContext) throws JMSException {
+        final JmsTemplate template = new JmsTemplate();
+        template.setConnectionFactory(mqQueueConnectionFactory1(sslContext));
+        template.setDefaultDestinationName(queue);
+        return template;
+    }
+
+    @Bean("jmsTemplateI006")
+    public JmsTemplate jmsTemplate2(SSLContext sslContext) throws JMSException {
         final JmsTemplate template = new JmsTemplate();
         template.setConnectionFactory(mqQueueConnectionFactory1(sslContext));
         template.setDefaultDestinationName(queue);
