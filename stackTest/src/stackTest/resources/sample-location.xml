@@ -3,22 +3,38 @@
     <mns:Header>
         <EnvelopeVersion>2.0</EnvelopeVersion>
         <Language>en-GB</Language>
-        <MessageId>AGOlUk-2hc_32WL7aDOxShZ-x01C</MessageId>
-        <CreatedTimestamp>2022-12-23T07:00:58</CreatedTimestamp>
+        <MessageId>AGOwTrxnOXYuGz9iwF4lEUULjEVj</MessageId>
+        <CreatedTimestamp>2022-12-31T15:00:07</CreatedTimestamp>
         <SequenceId>0</SequenceId>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I005</InterfaceId>
         <InterfaceName>Site Master Distribution</InterfaceName>
         <PayloadName>Site Update</PayloadName>
         <BatchMessageCount>1</BatchMessageCount>
-        <BatchRecordCount>1</BatchRecordCount>
+        <BatchRecordCount>4</BatchRecordCount>
         <mns:IntegrationExtension>
             <SiteExtension>
-                <MasterRecDelInd>03</MasterRecDelInd>
+                <MasterRecDelInd>02</MasterRecDelInd>
                 <TransactionType Segment="E1KNA1M">005</TransactionType>
                 <TransactionType Segment="Z1MD_E1KNA1M001">005</TransactionType>
                 <TransactionType Segment="Z1MD_E1KNA1M006">005</TransactionType>
                 <TransactionType Segment="E1WRF1M">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M002">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M004">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M004">005</TransactionType>
                 <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
                 <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
                 <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
@@ -47,14 +63,44 @@
                 <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
                 <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
                 <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
-                <TransactionType Segment="Z1MD_E1KNA1M008">005</TransactionType>
-                <TransactionType Segment="Z1MD_E1KNA1M008">005</TransactionType>
-                <TransactionType Segment="Z1MD_E1KNA1M008">005</TransactionType>
-                <TransactionType Segment="Z1MD_E1KNA1M008">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
+                <TransactionType Segment="Z1MD_E1KNA1M005">005</TransactionType>
                 <TransactionType Segment="Z1MD_E1KNA1M009"/>
                 <TransactionType Segment="Z1MD_E1KNA1M007">005</TransactionType>
                 <TransactionType Segment="Z1MD_E1KNA1M007">005</TransactionType>
-                <TransactionType Segment="Z1MD_E1KNA1M007">005</TransactionType>
+                <TransactionType Segment="E1WRF3M">005</TransactionType>
+                <TransactionType Segment="E1WRF3M">005</TransactionType>
+                <TransactionType Segment="E1WRF4M">005</TransactionType>
+                <TransactionType Segment="E1WRF4M">005</TransactionType>
+                <TransactionType Segment="E1WRF4M">005</TransactionType>
+                <TransactionType Segment="E1KNVKM">005</TransactionType>
+                <TransactionType Segment="E1KNVKM">005</TransactionType>
                 <TransactionType Segment="E1KNVKM">005</TransactionType>
                 <TransactionType Segment="E1KNVPM">005</TransactionType>
                 <TransactionType Segment="E1KNVPM">005</TransactionType>
@@ -68,11 +114,6 @@
                 <TransactionType Segment="E1KNVPM">005</TransactionType>
                 <TransactionType Segment="E1KNVPM">005</TransactionType>
                 <TransactionType Segment="E1KNVPM">005</TransactionType>
-                <TransactionType Segment="E1KNVPM">005</TransactionType>
-                <TransactionType Segment="E1KNVPM">005</TransactionType>
-                <TransactionType Segment="E1KNVPM">005</TransactionType>
-                <TransactionType Segment="E1KNVPM">005</TransactionType>
-            </SiteExtension>
         </mns:IntegrationExtension>
         <mns:Filter>
             <Level1></Level1>
@@ -81,831 +122,1114 @@
     </mns:Header>
     <mns:Payload>
         <mns:Site>
-            <SiteNo></SiteNo>
-            <Site>5652</Site>
-            <Owner>P1167878</Owner>
+            <SiteNo>0000000868</SiteNo>
+            <Site>0868</Site>
+            <AutoDASInd>2</AutoDASInd>
+            <SiteLatitude>513017N</SiteLatitude>
+            <SiteLongitude>0000509W</SiteLongitude>
+            <Owner>C2838410</Owner>
             <IntlLocNo1>5012068</IntlLocNo1>
-            <IntLocNo2>05652</IntLocNo2>
+            <IntLocNo2>00868</IntLocNo2>
             <IntLocNoInd>8</IntLocNoInd>
+            <CustOrderCollectionType>4</CustOrderCollectionType>
+            <CSSMStoreflag>X</CSSMStoreflag>
             <ClosingDate>99991231</ClosingDate>
-            <OpeningDate>19880101</OpeningDate>
-            <DivisionID>DIV_UNASGN</DivisionID>
-            <AreaID>RE_UNASGND</AreaID>
-            <DeliveryStatus/>
-            <StoreTypeCode>B</StoreTypeCode>
-            <LocationTypeName>Chilled &amp; Ambient</LocationTypeName>
-            <AreaDesc>Region Unassigned</AreaDesc>
-            <StoreClass>CCL_UNASGN</StoreClass>
-            <SiteProfile>Z002</SiteProfile>
-            <SiteCat>B</SiteCat>
-            <LocationType>05</LocationType>
-            <SalesOrg>1000</SalesOrg>
-            <DistrChannel>04</DistrChannel>
+            <OpeningDate>20180629</OpeningDate>
+            <DivisionCode>ZFDV03</DivisionCode>
+            <DivisionID>ZDIV07</DivisionID>
+            <AreaID>ZARE0037</AreaID>
+            <MainCtrySite>N</MainCtrySite>
+            <DeliveryStatus Sun="1" Mon="1" Tue="1" Wed="1" Thu="1" Fri="1" Sat="1"/>
+            <StoreTypeCode>R</StoreTypeCode>
+            <StoreReportSeqNo>LL3</StoreReportSeqNo>
+            <LocationTypeName>SSP Rail (Simply)</LocationTypeName>
+            <VatRegionNo>GB884257978</VatRegionNo>
+            <DivisionDesc>UK Franchise</DivisionDesc>
+            <AreaDesc>RAILWAY STATIONS</AreaDesc>
+            <StoreClass>ZCCL26</StoreClass>
+            <SiteProfile>Z003</SiteProfile>
+            <SiteCat>A</SiteCat>
+            <LocationType>30</LocationType>
+            <SalesOrg>6001</SalesOrg>
+            <DistrChannel>01</DistrChannel>
             <AccountGrp>Z007</AccountGrp>
-            <CustomerNumber>0000005652</CustomerNumber>
+            <CustomerNumber>0000000868</CustomerNumber>
             <MessageFunc>005</MessageFunc>
+            <HfssFlag>X</HfssFlag>
+            <HfssDate>20220901</HfssDate>
             <ArticleGroup>
+                <DeptNo>ZF00</DeptNo>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <DeptNo>ZF01</DeptNo>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <DeptNo>ZF08</DeptNo>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
@@ -921,377 +1245,504 @@
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
+                <AssortmentLength>0000000000000</AssortmentLength>
+            </ArticleGroup>
+            <ArticleGroup>
+                <ItemPriceListType>19</ItemPriceListType>
                 <AssortmentLength>0000000000000</AssortmentLength>
             </ArticleGroup>
             <Organisation>
                 <SalesOrg>1000</SalesOrg>
-                <DistrChannel>01</DistrChannel>
+                <DistrChannel>02</DistrChannel>
                 <Division>01</Division>
                 <Currency>GBP</Currency>
             </Organisation>
@@ -1302,43 +1753,70 @@
                 <Currency>GBP</Currency>
             </Organisation>
             <Organisation>
-                <SalesOrg>1000</SalesOrg>
-                <DistrChannel>04</DistrChannel>
-                <Division>01</Division>
-                <Currency>GBP</Currency>
-            </Organisation>
-            <Organisation>
-                <SalesOrg>1000</SalesOrg>
-                <DistrChannel>05</DistrChannel>
+                <SalesOrg>6001</SalesOrg>
+                <DistrChannel>01</DistrChannel>
                 <Division>01</Division>
                 <Currency>GBP</Currency>
             </Organisation>
             <DistributionChannel>
-                <SalesOrg>1000</SalesOrg>
-                <DistrChannel>02</DistrChannel>
-                <DistrChannelDesc>Wholesale</DistrChannelDesc>
-            </DistributionChannel>
-            <DistributionChannel>
+                <SalesOffice>0868</SalesOffice>
                 <SalesOrg>1000</SalesOrg>
                 <DistrChannel>03</DistrChannel>
                 <DistrChannelDesc>Direct</DistrChannelDesc>
             </DistributionChannel>
             <DistributionChannel>
-                <SalesOrg>1000</SalesOrg>
-                <DistrChannel>04</DistrChannel>
-                <DistrChannelDesc>Internal Distrib.</DistrChannelDesc>
+                <SalesOffice>0868</SalesOffice>
+                <SalesOrg>6001</SalesOrg>
+                <DistrChannel>01</DistrChannel>
+                <DistrChannelDesc>Retail</DistrChannelDesc>
             </DistributionChannel>
             <GoodsReceipt>
                 <Validity>
-                    <Sunday MorningFrom="000000" Noon="235900"/>
-                    <Monday MorningFrom="000000" Noon="235900"/>
-                    <Tuesday MorningFrom="000000" Noon="235900"/>
-                    <Wednesday MorningFrom="000000" Noon="235900"/>
-                    <Thursday MorningFrom="000000" Noon="235900"/>
-                    <Friday MorningFrom="000000" Noon="235900"/>
-                    <Saturday MorningFrom="000000" Noon="235900"/>
+                    <Sunday MorningFrom="080000" Noon="230000"/>
+                    <Monday MorningFrom="070000" Noon="235900"/>
+                    <Tuesday MorningFrom="070000" Noon="235900"/>
+                    <Wednesday MorningFrom="070000" Noon="235900"/>
+                    <Thursday MorningFrom="070000" Noon="235900"/>
+                    <Friday MorningFrom="070000" Noon="235900"/>
+                    <Saturday MorningFrom="070000" Noon="235900"/>
                 </Validity>
             </GoodsReceipt>
+            <TradingHoursException>
+                <ValidFromDate>20221231</ValidFromDate>
+                <ValidToDate>20221231</ValidToDate>
+                <Validity>
+                    <Sunday/>
+                    <Monday/>
+                    <Tuesday/>
+                    <Wednesday/>
+                    <Thursday/>
+                    <Friday/>
+                    <Saturday MorningFrom="070000" Noon="230000"/>
+                </Validity>
+            </TradingHoursException>
+            <TradingHoursException>
+                <ValidFromDate>20230105</ValidFromDate>
+                <ValidToDate>20230105</ValidToDate>
+                <Validity>
+                    <Sunday/>
+                    <Monday/>
+                    <Tuesday/>
+                    <Wednesday/>
+                    <Thursday MorningFrom="000000" Noon="000000"/>
+                    <Friday/>
+                    <Saturday/>
+                </Validity>
+            </TradingHoursException>
+            <DeliveryStatusException>
+                <ValidFromDate>20230101</ValidFromDate>
+                <ValidToDate>20230101</ValidToDate>
+                <DeliveryStatus>N</DeliveryStatus>
+            </DeliveryStatusException>
+            <DeliveryStatusException>
+                <ValidFromDate>20230105</ValidFromDate>
+                <ValidToDate>20230105</ValidToDate>
+                <DeliveryStatus>N</DeliveryStatus>
+            </DeliveryStatusException>
             <Listing>
                 <ListingConditionInd>X</ListingConditionInd>
                 <SubseqListingInd>2</SubseqListingInd>
@@ -1348,357 +1826,724 @@
                 <IncrementTime>0</IncrementTime>
             </Purchasing>
             <POS>
-                <POSInProfile>Z007</POSInProfile>
+                <POSOutProfile>Z002</POSOutProfile>
+                <POSInProfile>Z003</POSInProfile>
                 <POSCurrency>GBP</POSCurrency>
+                <AssortListProfile>Z002</AssortListProfile>
             </POS>
             <Layout>
                 <SalesArea>0</SalesArea>
-                <BlockingReason>03</BlockingReason>
-                <BlockFromDate>19880101</BlockFromDate>
+                <BlockingReason>02</BlockingReason>
+                <BlockFromDate>20180425</BlockFromDate>
                 <BlockToDate>99991231</BlockToDate>
             </Layout>
             <Customer>
-                <PaymentTerms>0001</PaymentTerms>
-                <DepartureCountry>CZ</DepartureCountry>
+                <CompanyCode>1000</CompanyCode>
+                <ReconAccNo>0000230060</ReconAccNo>
+                <DepartureCountry>CN</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
                 <PartnerFuncCode>AG</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <CustNo>0000000868</CustNo>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>A</DeliveryMethod>
+                <PriceListType>86</PriceListType>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
                 <DeptNo>ZSIT</DeptNo>
                 <Role>Z2</Role>
-                <LastName>BR</LastName>
+                <LastName>ALK</LastName>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
                 <StockMaintainDeptCode>F5-F01</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
                 <AccountGrp>Z007</AccountGrp>
-                <Partner>
-                    <PartnerFuncCode>BA</PartnerFuncCode>
-                    <PurchasingOrg>1000</PurchasingOrg>
-                </Partner>
-                <Partner>
-                    <PurchasingOrg>1000</PurchasingOrg>
-                </Partner>
-                <Partner>
-                    <PurchasingOrg>1000</PurchasingOrg>
-                </Partner>
-                <Partner>
-                    <PurchasingOrg>1000</PurchasingOrg>
-                </Partner>
             </Customer>
             <Customer>
-                <DepartureCountry>GB</DepartureCountry>
+                <ReconAccNo>0000230060</ReconAccNo>
+                <DepartureCountry>CZ</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
                 <PartnerFuncCode>RE</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <CustNo>0000020366</CustNo>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>B</DeliveryMethod>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z1</Role>
+                <LastName>1CE0</LastName>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
+                <StockMaintainDeptCode>F5-F02</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>FI</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <PartnerFuncCode>RG</PartnerFuncCode>
+                <CustNo>0000020366</CustNo>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>C</DeliveryMethod>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z8</Role>
+                <LastName>0868</LastName>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
                 <StockMaintainDeptCode>F5-F03</StockMaintainDeptCode>
-                <StockMaintainInd/>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
                 <AccountGrp>Z007</AccountGrp>
-                <Partner>
-                    <PartnerFuncCode>LF</PartnerFuncCode>
-                </Partner>
             </Customer>
             <Customer>
-                <DepartureCountry>HK</DepartureCountry>
-                <PartnerFuncCode>RG</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <DepartureCountry>FR</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <PartnerFuncCode>WE</PartnerFuncCode>
+                <CustNo>0000000868</CustNo>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>D</DeliveryMethod>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
                 <StockMaintainDeptCode>F5-F04</StockMaintainDeptCode>
-                <StockMaintainInd/>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
                 <AccountGrp>Z007</AccountGrp>
-                <Partner>
-                    <PartnerFuncCode>WL</PartnerFuncCode>
-                </Partner>
             </Customer>
             <Customer>
-                <DepartureCountry>IE</DepartureCountry>
-                <PartnerFuncCode>WE</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <DepartureCountry>GB</DepartureCountry>
+                <TaxClassificationInd>1</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>F</DeliveryMethod>
+                <SupplyingSite>5568</SupplyingSite>
+                <LifeCaptureInd/>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
                 <StockMaintainDeptCode>F5-F05</StockMaintainDeptCode>
-                <StockMaintainInd>N</StockMaintainInd>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
                 <AccountGrp>Z007</AccountGrp>
-                <Partner>
-                    <PartnerFuncCode>Z1</PartnerFuncCode>
-                </Partner>
             </Customer>
             <Customer>
-                <DepartureCountry>SG</DepartureCountry>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <DepartureCountry>GG</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>G</DeliveryMethod>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
                 <StockMaintainDeptCode>F5-F06</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
-                <AccountGrp>Z007</AccountGrp>
-            </Customer>
-            <Customer>
-                <DepartureCountry>CZ</DepartureCountry>
-                <PartnerFuncCode>AG</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F07</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
-                <AccountGrp>Z007</AccountGrp>
-            </Customer>
-            <Customer>
-                <DepartureCountry>GB</DepartureCountry>
-                <PartnerFuncCode>RE</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F08</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
                 <DepartureCountry>HK</DepartureCountry>
-                <PartnerFuncCode>RG</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F09</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>H</DeliveryMethod>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
+                <StockMaintainDeptCode>F5-F07</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
                 <DepartureCountry>IE</DepartureCountry>
-                <PartnerFuncCode>WE</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>L</DeliveryMethod>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
+                <StockMaintainDeptCode>F5-F08</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>IN</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>R</DeliveryMethod>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
+                <StockMaintainDeptCode>F5-F09</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>IN</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>S</DeliveryMethod>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
                 <StockMaintainDeptCode>F5-F10</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>IN</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>T</DeliveryMethod>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
+                <StockMaintainDeptCode>F5-F11</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>IN</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>W</DeliveryMethod>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
+                <StockMaintainDeptCode>F5-F12</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>LK</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>X</DeliveryMethod>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
+                <StockMaintainDeptCode>F5-F13</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>MY</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <DeliveryMethod>Y</DeliveryMethod>
+                <SupplyingSite>5652</SupplyingSite>
+                <LifeCaptureInd/>
+                <ValidFromDate>20180401</ValidFromDate>
+                <ValidToDate>99991231</ValidToDate>
+                <SupplySiteDeptCode/>
+                <StockMaintainDeptCode>F5-F14</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <RDCCode/>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>NL</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F15</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>NO</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F16</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>RO</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F17</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
                 <DepartureCountry>SG</DepartureCountry>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F11</StockMaintainDeptCode>
-                <StockMaintainInd/>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F18</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
-                <DepartureCountry>CN</DepartureCountry>
-                <PartnerFuncCode>AG</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F12</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
-                <AccountGrp>Z007</AccountGrp>
-            </Customer>
-            <Customer>
-                <DepartureCountry>CZ</DepartureCountry>
-                <PartnerFuncCode>RE</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F13</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
-                <AccountGrp>Z007</AccountGrp>
-            </Customer>
-            <Customer>
-                <DepartureCountry>GB</DepartureCountry>
-                <PartnerFuncCode>RG</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F15</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
-                <AccountGrp>Z007</AccountGrp>
-            </Customer>
-            <Customer>
-                <DepartureCountry>HK</DepartureCountry>
-                <PartnerFuncCode>WE</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F16</StockMaintainDeptCode>
-                <StockMaintainInd>N</StockMaintainInd>
-                <AccountGrp>Z007</AccountGrp>
-            </Customer>
-            <Customer>
-                <DepartureCountry>IE</DepartureCountry>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F17</StockMaintainDeptCode>
-                <StockMaintainInd/>
-                <AccountGrp>Z007</AccountGrp>
-            </Customer>
-            <Customer>
-                <DepartureCountry>IN</DepartureCountry>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <DepartureCountry>TR</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
                 <StockMaintainDeptCode>F5-F19</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
-                <DepartureCountry>IN</DepartureCountry>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <DepartureCountry>VN</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
                 <StockMaintainDeptCode>F5-F20</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
-                <DepartureCountry>IN</DepartureCountry>
-                <ChangeStartDate>20160218</ChangeStartDate>
+                <DepartureCountry>ZA</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
                 <LifeCaptureInd/>
                 <StockMaintainDeptCode>F5-F21</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
-                <DepartureCountry>IN</DepartureCountry>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <DepartureCountry>CZ</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <PartnerFuncCode>AG</PartnerFuncCode>
+                <CustNo>0000000868</CustNo>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
                 <StockMaintainDeptCode>F5-F22</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
-                <AccountGrp>Z007</AccountGrp>
-            </Customer>
-            <Customer>
-                <DepartureCountry>SG</DepartureCountry>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F24</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
                 <DepartureCountry>GB</DepartureCountry>
-                <PartnerFuncCode>AG</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F30</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
+                <TaxClassificationInd>1</TaxClassificationInd>
+                <PartnerFuncCode>RE</PartnerFuncCode>
+                <CustNo>0000000868</CustNo>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F23</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>GG</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <PartnerFuncCode>RG</PartnerFuncCode>
+                <CustNo>0000000868</CustNo>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F24</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>HK</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <PartnerFuncCode>WE</PartnerFuncCode>
+                <CustNo>0000000868</CustNo>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F25</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
                 <DepartureCountry>IE</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F27</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>SG</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F30</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>GB</DepartureCountry>
+                <TaxClassificationInd>1</TaxClassificationInd>
+                <PartnerFuncCode>AG</PartnerFuncCode>
+                <CustNo>0000000868</CustNo>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F33</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <DepartureCountry>IE</DepartureCountry>
+                <TaxClassificationInd>0</TaxClassificationInd>
                 <PartnerFuncCode>RE</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F35</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
+                <CustNo>0000000868</CustNo>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F34</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
                 <PartnerFuncCode>RG</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
-                <StockMaintainDeptCode>F5-F38</StockMaintainDeptCode>
-                <StockMaintainInd/>
+                <CustNo>0000000868</CustNo>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F35</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
                 <PartnerFuncCode>WE</PartnerFuncCode>
-                <CustNo>0000005652</CustNo>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <CustNo>0000000868</CustNo>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F36</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F38</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F39</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F44</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F60</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
                 <StockMaintainDeptCode>F5-F61</StockMaintainDeptCode>
-                <StockMaintainInd/>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
                 <StockMaintainDeptCode>F5-F62</StockMaintainDeptCode>
-                <StockMaintainInd/>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
                 <StockMaintainDeptCode>F5-F63</StockMaintainDeptCode>
-                <StockMaintainInd/>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
-                <ChangeStartDate>20160218</ChangeStartDate>
-                <LifeCaptureInd>1</LifeCaptureInd>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
                 <StockMaintainDeptCode>F5-F64</StockMaintainDeptCode>
-                <StockMaintainInd/>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <Customer>
-                <ChangeStartDate>20160218</ChangeStartDate>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F65</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F66</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F67</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F68</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F69</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F70</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F73</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F74</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F75</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F76</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F77</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F78</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F79</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F88</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
                 <LifeCaptureInd/>
                 <StockMaintainDeptCode>F5-F90</StockMaintainDeptCode>
-                <StockMaintainInd>F</StockMaintainInd>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F93</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
+                <AccountGrp>Z007</AccountGrp>
+            </Customer>
+            <Customer>
+                <ChangeStartDate>20200504</ChangeStartDate>
+                <LifeCaptureInd/>
+                <StockMaintainDeptCode>F5-F98</StockMaintainDeptCode>
+                <StockMaintainInd>Y</StockMaintainInd>
                 <AccountGrp>Z007</AccountGrp>
             </Customer>
             <SupplySite>
-                <DCValidFromDate/>
-                <DCValidToDate/>
+                <DCValidFromDate>20180407</DCValidFromDate>
+                <DCValidToDate>99991231</DCValidToDate>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
                 <AltDeptNo>F6-F01C</AltDeptNo>
+                <StoreSiteCode>5568</StoreSiteCode>
+                <StoreSiteDeptNo>ZSIT</StoreSiteDeptNo>
+                <StoreSiteRole>Z1</StoreSiteRole>
             </SupplySite>
             <SupplySite>
+                <StoreSiteCode>SA</StoreSiteCode>
+                <StoreSiteDeptNo>ZSIT</StoreSiteDeptNo>
+                <StoreSiteRole>Z2</StoreSiteRole>
+                <DCValidFromDate>20180407</DCValidFromDate>
+                <DCValidToDate>99991231</DCValidToDate>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
+                <AltDeptNo>F6-F02F</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <StoreSiteCode>Bhoopathy</StoreSiteCode>
+                <StoreSiteDeptNo>ZSIT</StoreSiteDeptNo>
+                <StoreSiteRole>Z5</StoreSiteRole>
                 <DCValidFromDate/>
                 <DCValidToDate/>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
                 <AltDeptNo>F6-F03C</AltDeptNo>
             </SupplySite>
             <SupplySite>
+                <StoreSiteCode>BR</StoreSiteCode>
+                <StoreSiteDeptNo>ZSIT</StoreSiteDeptNo>
+                <StoreSiteRole>Z2</StoreSiteRole>
                 <DCValidFromDate/>
                 <DCValidToDate/>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
                 <AltDeptNo>F6-F04C</AltDeptNo>
             </SupplySite>
             <SupplySite>
                 <DCValidFromDate/>
                 <DCValidToDate/>
+                <DepotSiteCode>5568</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z1</Role>
                 <AltDeptNo>F6-F05C</AltDeptNo>
             </SupplySite>
             <SupplySite>
+                <DepotSiteCode>SA</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
                 <DCValidFromDate/>
                 <DCValidToDate/>
                 <AltDeptNo>F6-F06C</AltDeptNo>
             </SupplySite>
             <SupplySite>
+                <DepotSiteCode>Bhoopathy</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z5</Role>
                 <DCValidFromDate/>
                 <DCValidToDate/>
                 <AltDeptNo>F6-F07C</AltDeptNo>
             </SupplySite>
             <SupplySite>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
                 <DCValidFromDate/>
                 <DCValidToDate/>
                 <AltDeptNo>F6-F08C</AltDeptNo>
             </SupplySite>
             <SupplySite>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
                 <DCValidFromDate/>
                 <DCValidToDate/>
                 <AltDeptNo>F6-F09A</AltDeptNo>
             </SupplySite>
             <SupplySite>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
                 <DCValidFromDate/>
                 <DCValidToDate/>
                 <AltDeptNo>F6-F10A</AltDeptNo>
             </SupplySite>
             <SupplySite>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
                 <DCValidFromDate/>
                 <DCValidToDate/>
                 <AltDeptNo>F6-F11C</AltDeptNo>
             </SupplySite>
             <SupplySite>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
                 <DCValidFromDate/>
                 <DCValidToDate/>
                 <AltDeptNo>F6-F12A</AltDeptNo>
             </SupplySite>
             <SupplySite>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
                 <DCValidFromDate/>
                 <DCValidToDate/>
                 <AltDeptNo>F6-F13A</AltDeptNo>
             </SupplySite>
             <SupplySite>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F14A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
                 <DCValidFromDate/>
                 <DCValidToDate/>
                 <AltDeptNo>F6-F15C</AltDeptNo>
             </SupplySite>
             <SupplySite>
+                <DepotSiteCode>BR</DepotSiteCode>
+                <DeptNo>ZSIT</DeptNo>
+                <Role>Z2</Role>
                 <DCValidFromDate/>
                 <DCValidToDate/>
                 <AltDeptNo>F6-F16C</AltDeptNo>
@@ -1707,6 +2552,11 @@
                 <DCValidFromDate/>
                 <DCValidToDate/>
                 <AltDeptNo>F6-F17C</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F18A</AltDeptNo>
             </SupplySite>
             <SupplySite>
                 <DCValidFromDate/>
@@ -1731,7 +2581,22 @@
             <SupplySite>
                 <DCValidFromDate/>
                 <DCValidToDate/>
+                <AltDeptNo>F6-F23A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
                 <AltDeptNo>F6-F24C</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F25C</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F27A</AltDeptNo>
             </SupplySite>
             <SupplySite>
                 <DCValidFromDate/>
@@ -1741,12 +2606,42 @@
             <SupplySite>
                 <DCValidFromDate/>
                 <DCValidToDate/>
+                <AltDeptNo>F6-F33A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F34A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
                 <AltDeptNo>F6-F35A</AltDeptNo>
             </SupplySite>
             <SupplySite>
                 <DCValidFromDate/>
                 <DCValidToDate/>
+                <AltDeptNo>F6-F36A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
                 <AltDeptNo>F6-F38C</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F39A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F44A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F60C</AltDeptNo>
             </SupplySite>
             <SupplySite>
                 <DCValidFromDate/>
@@ -1771,24 +2666,105 @@
             <SupplySite>
                 <DCValidFromDate/>
                 <DCValidToDate/>
+                <AltDeptNo>F6-F65C</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F66A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F67C</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F68C</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F69C</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F70A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F73C</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F74A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F75A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F76A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F77A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F78A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F79A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F88A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
                 <AltDeptNo>F6-F90C</AltDeptNo>
             </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F93A</AltDeptNo>
+            </SupplySite>
+            <SupplySite>
+                <DCValidFromDate/>
+                <DCValidToDate/>
+                <AltDeptNo>F6-F98A</AltDeptNo>
+            </SupplySite>
             <SiteTypePriority>
-                <LocationTypeId>0019</LocationTypeId>
-                <LocationTypeDesc>Foods Site</LocationTypeDesc>
-                <LocationPriorityId>0000</LocationPriorityId>
+                <LocationTypeId>0015</LocationTypeId>
+                <LocationTypeDesc>Mainchain Store</LocationTypeDesc>
+                <LocationPriorityId>0041</LocationPriorityId>
+                <LocationPriorityDesc>Main Chain/CMI 1</LocationPriorityDesc>
             </SiteTypePriority>
             <mns:Contacts>
-                <SupplierName>123ERSHAM GIST DEPOT</SupplierName>
-                <PartnerName2>FAVERSHAM GIST DEPOT</PartnerName2>
-                <SupplierAliasName>FAVERSHAM GIST DEPOT</SupplierAliasName>
-                <PriSearchTerm>FAVERSHAM</PriSearchTerm>
-                <CompanyPostalCode>ME13 7TW</CompanyPostalCode>
-                <TelephoneNo>01795594200</TelephoneNo>
+                <SupplierName>LONDON BRIDGE SSP</SupplierName>
+                <PartnerName2>LONDON BRIDGE WESTERN ARCADE ARCHES</PartnerName2>
+                <SupplierAliasName>LDN BRIDGE SSP</SupplierAliasName>
+                <PriSearchTerm>LDN BRIDGE</PriSearchTerm>
+                <LangKey>E</LangKey>
+                <CompanyPostalCode>SE1 9SP</CompanyPostalCode>
+                <TelephoneNo>0207 403 6845</TelephoneNo>
                 <PostalAddress>
-                    <Street>Script6123</Street>
-                    <City>Faversham</City>
-                    <Region>KE</Region>
+                    <Street>LONDON BRIDGE STATION, UNIT 115</Street>
+                    <City>LONDON</City>
                     <CtryCode>GB</CtryCode>
                     <CtryName>United Kingdom</CtryName>
                 </PostalAddress>
