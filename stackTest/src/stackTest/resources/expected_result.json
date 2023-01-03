@@ -1,268 +1,98 @@
 {
-  "locationId": "5012068008688",
-  "sapSiteCode": "0868",
-  "locationDescription": "LDN BRIDGE SSP",
-  "locationName": "LONDON BRIDGE SSP",
-  "legacyShortDesc": "ALK",
+  "locationId": "5012068052537",
+  "sapSiteCode": "5253",
+  "locationDescription": "KINGS CHELT HOME FD",
+  "locationName": "KINGSDITCH CHELTENHAM HOME FD",
   "telephone": {
-    "phoneNumber": "0207 403 6845",
+    "phoneNumber": "01242 529823",
     "phoneType": "Office1"
   },
   "address": {
-    "city": "LONDON",
-    "postcode": "SE1 9SP",
+    "city": "Tewkesbury Road Cheltenham",
+    "postcode": "GL51 9PG",
     "country": "GB",
-    "addressLine": "LONDON BRIDGE STATION, UNIT 115"
+    "addressLine": "Unit 7 Kingsditch Retail Park"
   },
   "locationProfile": "PartnerStores",
   "locationCategory": "Store",
-  "currencyCode": "GBP",
+  "currencyCode": "INR",
   "language": "EN",
-  "longitude": "000.05.09.W",
-  "latitude": "51.30.16.N",
-  "locationOpeningDate": "2018-06-29",
+  "locationOpeningDate": "2011-06-15",
   "locationClosingDate": "9999-12-31",
-  "salesOrganisation": "6001",
-  "distributionChannel": "01",
-  "priceList": "19",
   "locationStatus": {
     "blockingReason": "OpenForDelivery",
-    "blockFromDate": "2018-04-25T00:00:00Z",
+    "blockFromDate": "2013-06-30T00:00:00Z",
     "blockToDate": "9999-12-31T00:00:00Z"
   },
   "facilities": {
-    "bakery": true,
-    "tillPointSales": true,
-    "foods": true,
+    "foods": false,
     "cH": true
   },
-  "cHType": "MainchainStore",
-  "foodType": "tradingStore",
-  "locationType": "SSP Rail (Simply)",
+  "salesOrganisation": "7041",
+  "distributionChannel": "01",
+  "priceList": "41",
+  "cHType": "InternationalWholesaleStore",
   "stockMaintainInd": [
     {
-      "nodeId": "F5-F01",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F02",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F03",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F04",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F05",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F06",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F07",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F08",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F09",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F10",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F11",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F12",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F13",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F14",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     },
     {
-      "nodeId": "F5-F15",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F16",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F17",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F18",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F19",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F20",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F21",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F22",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F23",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F24",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F25",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F27",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F30",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F33",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F34",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F35",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F36",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F38",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F39",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F44",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F60",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F61",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F62",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F63",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F64",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F65",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F66",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F67",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F68",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F69",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F70",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F73",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F74",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F75",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F76",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F77",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F78",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F79",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F88",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F90",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F93",
-      "indicator": true
-    },
-    {
-      "nodeId": "F5-F98",
-      "indicator": true
+      "nodeId": "NotDefined",
+      "indicator": false
     }
-  ]
+  ],
+  "foodType": "tradingStore"
 }

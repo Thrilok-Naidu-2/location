@@ -1,34 +1,33 @@
-{
-  "locationId": "5012068008688",
+{ "locationId": "5012068052537",
   "tradingHours": {
     "base": {
       "sunday": {
-        "start": "08:00",
-        "end": "18:00"
+        "start": null,
+        "end": null
       },
       "monday": {
-        "start": "07:00",
-        "end": "20:00"
+        "start": null,
+        "end": null
       },
       "tuesday": {
-        "start": "07:00",
-        "end": "20:00"
+        "start": null,
+        "end": null
       },
       "wednesday": {
-        "start": "07:00",
-        "end": "20:00"
+        "start": null,
+        "end": null
       },
       "thursday": {
-        "start": "07:00",
-        "end": "20:00"
+        "start": null,
+        "end": null
       },
       "friday": {
-        "start": "07:00",
-        "end": "20:00"
+        "start": null,
+        "end": null
       },
       "saturday": {
-        "start": "08:00",
-        "end": "20:00"
+        "start": null,
+        "end": null
       }
     }
   }
