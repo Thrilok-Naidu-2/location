@@ -208,6 +208,7 @@ public class StackTest {
         Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
 
         System.out.println("Asleep");
+        response = null;
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
             logger.info("Inside while loop1");
             sendRequest(path);
