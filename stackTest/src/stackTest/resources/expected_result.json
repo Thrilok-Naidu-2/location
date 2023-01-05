@@ -19,6 +19,9 @@
   "language": "EN",
   "locationOpeningDate": "2011-06-15",
   "locationClosingDate": "9999-12-31",
+  "salesOrganisation": "7041",
+  "distributionChannel": "01",
+  "priceList": "41",
   "locationStatus": {
     "blockingReason": "OpenForDelivery",
     "blockFromDate": "2013-06-30T00:00:00Z",
@@ -28,10 +31,9 @@
     "foods": false,
     "cH": true
   },
-  "salesOrganisation": "7041",
-  "distributionChannel": "01",
-  "priceList": "41",
   "cHType": "InternationalWholesaleStore",
+  "foodType": "tradingStore",
+  "locationType": "India Store",
   "stockMaintainInd": [
     {
       "nodeId": "NotDefined",
@@ -93,6 +95,5 @@
       "nodeId": "NotDefined",
       "indicator": false
     }
-  ],
-  "foodType": "tradingStore"
+  ]
 }
