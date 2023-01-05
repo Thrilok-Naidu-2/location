@@ -27,6 +27,7 @@ public class HttpUtils {
     public HttpUtils() {}
 
     public HttpResponse sendRequest(final String url) throws AuthenticationException, IOException {
+        System.out.println(url);
         final HttpUriRequest request = buildRequest(url);
         final CloseableHttpClient client = buildClient();
         return client.execute(request);
