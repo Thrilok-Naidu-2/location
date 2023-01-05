@@ -19,6 +19,8 @@ import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -88,6 +90,8 @@ public class StackTest {
     private static final String LOCATION_GROUPS_PATH = "locationgroup/";
 
     private static final int POLLING_INTERVAL_MS = 1000;
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Value("${wait.time}")
     private int waitTime;
@@ -205,9 +209,11 @@ public class StackTest {
 
         System.out.println("Asleep");
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
+            logger.info("Inside while loop1");
             sendRequest(path);
             Thread.sleep(POLLING_INTERVAL_MS);
         }
+        logger.info("Inside while loop2");
         System.out.println("Awake");
     }
 
