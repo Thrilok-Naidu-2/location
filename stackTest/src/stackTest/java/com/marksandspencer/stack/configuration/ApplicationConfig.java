@@ -23,8 +23,6 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
-@EnableWebMvc
-@EnableCaching
 @EnableAutoConfiguration
 @EnableMongoRepositories(basePackages = "com.marksandspencer.stack.repository")
 @EnableMongoAuditing
