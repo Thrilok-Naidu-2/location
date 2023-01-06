@@ -37,24 +37,6 @@ public class ApplicationConfig {
     @Value("${spring.data.mongodb.locationsGroupsCollectionName}")
     private String locationsGroupsCollectionName;
 
-//	@Value("${mq.broker}")
-//	private String defaultBrokerUrl;
-//
-//	@Value("${mq.queue}")
-//	private String mqQueue;
-//
-//	@Value("${mq.queueI006}")
-//	private String mqQueueI006;
-//
-//	@Value("${mq.queueManager}")
-//	private String mqQueueManager;
-//
-//	@Value("${mq.channel}")
-//	private String mqChannel;
-//
-//	@Value("${mq.port}")
-//	private int mqPort;
-
 	@Value("${location.endpoint}")
 	private String endpoint;
 
@@ -138,59 +120,4 @@ public class ApplicationConfig {
 	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
 		return MongoClients.create(mongoClientSettings(databaseConfig));
 	}
-//    @Bean
-//	public ConnectionFactory connectionFactory() throws JMSException {
-//		final MQConnectionFactory connectionFactory = new MQConnectionFactory();
-//		connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-//		connectionFactory.setHostName(defaultBrokerUrl);
-//		connectionFactory.setPort(mqPort);
-//		connectionFactory.setChannel(mqChannel);
-//		connectionFactory.setQueueManager(mqQueueManager);
-//		return connectionFactory;
-//	}
-//
-//	@Bean("jmsTemplateI005")
-//	public JmsTemplate jmsTemplateI005() throws JMSException {
-//		final JmsTemplate template = new JmsTemplate();
-//		template.setConnectionFactory(connectionFactory());
-//		template.setDefaultDestinationName(mqQueue);
-//		return template;
-//	}
-//
-//	@Bean("jmsTemplateI006")
-//	public JmsTemplate jmsTemplateI006() throws JMSException {
-//		final JmsTemplate template = new JmsTemplate();
-//		template.setConnectionFactory(connectionFactory());
-//		template.setDefaultDestinationName(mqQueueI006);
-//		return template;
-//	}
-//
-//	@Bean
-//	public HttpUtils httpUtils() {
-//		return new HttpUtils();
-//	}
-//
-//	@Bean
-//	public SSLConnectionSocketFactory sslConnectionSocketFactory() {
-//		SSLConnectionSocketFactory sslsf = null;
-//		try {
-//			final KeyStore keyStore = KeyStore.getInstance(KeyStore.getDefaultType());
-//			final URL keyStoreUrl = ApplicationConfig.class.getClassLoader().getResource(FILENAME_KEYSTORE);
-//			final InputStream keyStoreInput = new FileInputStream(new File(keyStoreUrl.getFile()));
-//			keyStore.load(keyStoreInput, keystorePasswd.toCharArray());
-//			// Trust own CA and all self-signed certs
-//			final SSLContext sslcontext = SSLContexts.custom()
-//					.loadTrustMaterial(keyStore,
-//							new TrustSelfSignedStrategy())
-//					.build();
-//			sslsf = new SSLConnectionSocketFactory(
-//					sslcontext,
-//					null,
-//					null,
-//					NoopHostnameVerifier.INSTANCE);
-//		} catch (Exception e) {
-//			e.printStackTrace();
-//		}
-//		return sslsf;
-//	}
 }
