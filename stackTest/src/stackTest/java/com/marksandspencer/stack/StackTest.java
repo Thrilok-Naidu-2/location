@@ -91,8 +91,6 @@ public class StackTest {
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
     @Value("${wait.time}")
     private int waitTime;
 
@@ -210,11 +208,9 @@ public class StackTest {
         System.out.println("Asleep");
         response = null;
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
-            logger.info("Inside while loop1");
             sendRequest(path);
             Thread.sleep(POLLING_INTERVAL_MS);
         }
-        logger.info("Inside while loop2");
         System.out.println("Awake");
     }
 
