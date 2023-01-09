@@ -1,27 +1,15 @@
 package com.marksandspencer.stack.configuration;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.data.web.config.EnableSpringDataWebSupport;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-
 import javax.annotation.PostConstruct;
-import javax.validation.constraints.NotNull;
 
-/**
- * Created by 1556292 on 10/18/2018.
- */
-@EnableSpringDataWebSupport
-@EnableWebMvc
-@ComponentScan
 @Configuration("DatabaseConfig")
 public class DatabaseConfig {
 
     @Value("${spring.data.mongodb.host}")
     private String host;
 
-    @NotNull
     @Value("${spring.data.mongodb.database}")
     private String database;
 
@@ -31,60 +19,62 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.password:}")
     private String password;
 
-    @Value("${spring.data.mongodb.replicaset:}")
+    @Value("${spring.data.mongodb.replicaSet:}")
     private String replicaSet;
+
+    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+    private long maxConnectionIdleTimeInMs;
+
+    @Value("${security.azureConn:false}")
+    private boolean azureConn;
+
+    public String getUri() {
+        return uri;
+    }
 
     private String uri;
 
+    public void setUri(final String uri) {
+        this.uri = uri;
+    }
+
     @PostConstruct
-    public void setMongoUri() throws Exception {
-        if (host.startsWith("localhost")) {
+    public void generateMongoUri() {
+        if (this.host.contains("localhost")) {
             this.uri = "mongodb://" + getHost();
         } else {
-            this.uri = "mongodb+srv://" + getUsername() + ":" + getPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
+            this.uri = "mongodb+srv://"
+                    + getUsername() + ":"
+                    + getPassword() + "@"
+                    + getHost() + "/?replicaSet="
+                    + getReplicaSet();
         }
     }
 
     public String getHost() {
         return host;
     }
-
     public void setHost(final String host) {
         this.host = host;
     }
-
     public String getDatabase() {
         return database;
     }
-
     public void setDatabase(final String database) {
         this.database = database;
     }
-
     public String getUsername() {
         return username;
     }
-
     public void setUsername(final String username) {
         this.username = username;
     }
-
     public String getPassword() {
         return password;
     }
-
     public void setPassword(final String password) {
         this.password = password;
     }
-
-    public String getUri() {
-        return this.uri;
-    }
-
-    public void setUri(final String uri) {
-        this.uri = uri;
-    }
-
     public String getReplicaSet() {
         return replicaSet;
     }
@@ -92,4 +82,13 @@ public class DatabaseConfig {
     public void setReplicaSet(final String replicaSet) {
         this.replicaSet = replicaSet;
     }
+
+    public long getMaxConnectionIdleTimeInMs() {
+        return maxConnectionIdleTimeInMs;
+    }
+
+    public boolean isAzureConn() {
+        return azureConn;
+    }
+
 }

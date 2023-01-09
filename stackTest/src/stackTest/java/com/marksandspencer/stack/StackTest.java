@@ -3,8 +3,7 @@ package com.marksandspencer.stack;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
 import com.marksandspencer.stack.configuration.DatabaseConfig;
-import com.marksandspencer.stack.configuration.MongoConfig;
-import com.marksandspencer.stack.configuration.SecurityConfig;
+import com.marksandspencer.stack.configuration.MqPrimaryConfig;
 import com.marksandspencer.stack.domain.LocationGroupsPlaceHolder;
 import com.marksandspencer.stack.domain.LocationPlaceholder;
 import com.marksandspencer.stack.helper.HttpUtils;
@@ -20,6 +19,8 @@ import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -28,6 +29,7 @@ import org.springframework.jms.core.JmsTemplate;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
+import com.ibm.mq.jms.MQQueueConnectionFactory;
 
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
@@ -41,15 +43,28 @@ import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.test.annotation.DirtiesContext;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 
 /**
  * Tests for the MQ -> Webservice API connection.
  */
 @ExtendWith(SpringExtension.class)
-@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
+@DirtiesContext
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@SpringBootTest(classes = {ApplicationConfig.class, DatabaseConfig.class, MqPrimaryConfig.class})
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
@@ -112,7 +127,7 @@ public class StackTest {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
     }
 
-    @AfterAll
+    @AfterEach
     public void tearDown() {
         locationRepository.deleteById(expectedId);
         locationsGroupsRepository.deleteById(expectedId);
@@ -191,6 +206,7 @@ public class StackTest {
         Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
 
         System.out.println("Asleep");
+        response = null;
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
             sendRequest(path);
             Thread.sleep(POLLING_INTERVAL_MS);
