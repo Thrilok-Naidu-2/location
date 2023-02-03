@@ -177,7 +177,7 @@ public class LocationUpdateMessageHandler {
     private void processLocation(final Location location) {
         try {
             MDC.put("locationId", location.getLocationId());
-            if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation())) {
+            if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation()) || locationConfig.getLocationTypeToIgnoreForSiteIdValidation().contains(location.getLocationType())) {
                 final Location existingLocation = locationRepository.findBySapSiteCode(location.getSapSiteCode());
                 if (existingLocation != null ) {
                     if (existingLocation.getLocationId().equals(location.getLocationId())) {

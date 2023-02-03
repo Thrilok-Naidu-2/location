@@ -148,14 +148,23 @@ public class I005Parser {
 		}
 	}
 
-    private boolean isSapSiteCodeEqualsIntLocNo2(String siteId, String intLocNo2, String salesOrg, FilteredLocationEvents filteredLocationEvents) {
+    private boolean isSapSiteCodeEqualsIntLocNo2(String siteId, String intLocNo2, String salesOrg, String locationType, FilteredLocationEvents filteredLocationEvents) {
 	    boolean isSapSiteCodeEqualsIntLocNo2;
         logger.debug("sapSiteCode {} and IntLocNo2 {}", siteId, intLocNo2);
 
-        if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation() != null) {
+		List<String> saleOrgIdsToIgnoreForSiteIdValidation = locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation();
+		if (saleOrgIdsToIgnoreForSiteIdValidation != null) {
 			if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(salesOrg)) {
 				logger.debug("SapSiteCodeIntLocNo2 validation exception for salesOrg {}", salesOrg);
 				return true;
+			}
+		}
+
+		List<String> locationTypeToIgnoreForSiteIdValidation = locationConfig.getLocationTypeToIgnoreForSiteIdValidation();
+		if (locationTypeToIgnoreForSiteIdValidation != null) {
+        	if (locationConfig.getLocationTypeToIgnoreForSiteIdValidation().contains(locationType)) {
+        		logger.debug("SapSiteCodeIntLocNo2 validation exception for locationType {}", locationType);
+        		return true;
 			}
 		}
 
@@ -504,6 +513,7 @@ public class I005Parser {
     private  boolean isValidSite(final SiteCdf.Site site) {
 		boolean isValid;
 		FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
+		//"\\d+" matches whether the site is number instead of string
 		if (site.getSite() != null && site.getSite().matches("\\d+")) {
 			if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
 				logger.warn(
@@ -516,7 +526,7 @@ public class I005Parser {
 
 				return false;
 			} else if (isCheckSumValid(site)) {
-				isValid = isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2(), site.getSalesOrg(), filteredLocationEvents);
+				isValid = isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2(), site.getSalesOrg(), site.getLocationType(), filteredLocationEvents);
 			} else {
 				isValid = false;
 				filteredLocationEvents.setSapSiteCode(site.getSite());
@@ -538,6 +548,7 @@ public class I005Parser {
         String checkDigit;
         boolean isCheckSumValid = false;
         try {
+        	// %05d The given string should be length of 5 if its below 5 then it adds remaining length of zero's to the left
         	String validIntLocNo2 = String.format("%05d", Integer.parseInt(site.getIntLocNo2()));
         	String glnNumber = site.getIntlLocNo1() + validIntLocNo2;
         	checkDigit = EAN13CheckDigit.EAN13_CHECK_DIGIT.calculate(glnNumber);
