@@ -103,6 +103,8 @@ public class LocationUpdateEventAcceptanceTest {
 
     private final String validationLocationFileName = "sample-location-with-same-site-IntLoctNo2.xml";
 
+    private final String validLocationTypeForRelaxation = "sample-location-with-valid-locationtype.xml";
+
     private final String locationMessage = FileUtils.readFile(locationFileName);
 
     private final String mockedLocationId = getMockedLocation().getLocationId();
@@ -260,6 +262,23 @@ public class LocationUpdateEventAcceptanceTest {
                         .map(ILoggingEvent::getFormattedMessage)
                         .anyMatch(logmsg::equals)
         );
+    }
+
+    @Test
+    public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2byLocationType() throws Exception {
+        final String logmsg = "SapSiteCodeIntLocNo2 validation exception for locationType 07";
+        final String messageForLocationUpdate = FileUtils.readFile(validLocationTypeForRelaxation);
+        putMessageOnKafka(topic, messageForLocationUpdate);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(500);
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        assertTrue(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.DEBUG.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(logmsg::equals)
+        );
+
     }
 
     @Test
