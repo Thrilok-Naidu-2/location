@@ -18,19 +18,19 @@ public class LocationTimesHandlerTest {
 	private final EventCreationHandler eventCreationHandler = mock(EventCreationHandler.class);
 
 
-	private final LocationGroupsHandler locationGroupsHandler = new LocationGroupsHandler();
+	private final LocatioTimessHandler locatioTimessHandler = new LocatioTimessHandler();
 
 
 	@BeforeEach
 	public void before() {
-		locationGroupsHandler.setEventCreationHandler(eventCreationHandler);
+		locatioTimessHandler.setEventCreationHandler(eventCreationHandler);
 	}
 
 	@Test
-	public void testHandlerIfLocationGroupsEventHandlerIsInvoked() throws Exception {
+	public void testHandlerIfLocationTimesEventHandlerIsInvoked() throws Exception {
 
 
-		locationGroupsHandler.processLocationTimes(EVENTINPUT);
+		locatioTimessHandler.processLocationTimes(EVENTINPUT);
 
 		verify(eventCreationHandler, times(1)).process(any(), any());
 	}

@@ -10,13 +10,13 @@
                 <levelValue>[ignore]</levelValue>
                 <thread>[ignore]</thread>
             </fieldNames>
-            <customFields>{"app": "location-groups-event-generator-all"}</customFields>
+            <customFields>{"app": "location-times-event-generator-all"}</customFields>
         </encoder>
     </appender>
 
 
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-    <logger name="location-groups-event-generator-all-aop" additivity="false" level="trace">
+    <logger name="location-times-event-generator-all-aop" additivity="false" level="trace">
         <appender-ref ref="logstashConsoleAppender"/>
     </logger>
     <root level="INFO">

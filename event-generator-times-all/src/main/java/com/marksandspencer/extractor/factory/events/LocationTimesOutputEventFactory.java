@@ -11,7 +11,7 @@ public class LocationTimesOutputEventFactory {
 
     private static final String SOURCE_PATH = "/api/locations/v1/times";
 
-    private static final String GET_LOCATION_GROUPS_PATH = "/api/locations/v1/times";
+    private static final String GET_LOCATION_TIMES_PATH = "/api/locations/v1/times";
 
     private static final String CONTENT_TYPE = "application/json";
 
@@ -29,7 +29,7 @@ public class LocationTimesOutputEventFactory {
         locationTimesEvent.setIdoc(IDOC);
         locationTimesEvent.setSource(SOURCE_PATH);
         locationTimesEvent.setSpecversion("1.0");
-        locationTimesEvent.setSubject(GET_LOCATION_GROUPS_PATH + locationTimes.getLocationId());
+        locationTimesEvent.setSubject(GET_LOCATION_TIMES_PATH + locationTimes.getLocationId());
         final Instant instant = Instant.parse("2021-01-20T10:57:02Z");
         locationTimesEvent.setTime(instant);
         locationTimesEvent.setType("enterpriseservices.locationtimes.all");

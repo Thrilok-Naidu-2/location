@@ -16,14 +16,14 @@ public class KafkaMessageHandler {
     private KafkaMessageParser kafkaMessageParser;
 
     @Autowired
-    private LocationGroupsHandler locationGroupsHandler;
+    private LocatioTimessHandler locatioTimessHandler;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public void process(final ConsumerRecord<?, ?> record) {
         try {
-            RawLocationTimesEvent rawLocationGroupsEvent = kafkaMessageParser.unmarshal(record);
-            process(rawLocationGroupsEvent);
+            RawLocationTimesEvent rawLocationTimesEvent = kafkaMessageParser.unmarshal(record);
+            process(rawLocationTimesEvent);
         } catch (Exception e) {
             logger.error("Processing message failed.", e);
         } finally {
@@ -31,10 +31,10 @@ public class KafkaMessageHandler {
         }
     }
 
-    private void process(final RawLocationTimesEvent rawLocationGroupsEvent) {
-        if (rawLocationGroupsEvent != null && rawLocationGroupsEvent.getId() != null) {
+    private void process(final RawLocationTimesEvent rawLocationTimesEvent) {
+        if (rawLocationTimesEvent != null && rawLocationTimesEvent.getId() != null) {
             logger.info("Processing message.");
-            locationGroupsHandler.processLocationTimes(rawLocationGroupsEvent);
+            locatioTimessHandler.processLocationTimes(rawLocationTimesEvent);
         }
     }
 

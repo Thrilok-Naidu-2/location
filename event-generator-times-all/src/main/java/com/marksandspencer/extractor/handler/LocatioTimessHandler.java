@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-public class LocationGroupsHandler {
+public class LocatioTimessHandler {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
