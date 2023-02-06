@@ -38,82 +38,271 @@
     },
     "data":{
       "type": "object",
-      "properties": {
-        "ID": {
-          "description": "GLN of the asscociated locations. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK",
+       "properties": {
+        "locationId": {
+          "description": "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd)",
           "type": "string",
           "minLength": 13,
           "maxLength": 13
         },
-        "parentGroups": {
-          "description": "Retrieve only groups, where the parentGroup is  ZFIDIV, ZGMDIV, ZGMARE, ZGMSOC, ZFDPE, ZGMCCL, ZFDCS, ZFDMG",
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "parentGroupId": {
-                "description": "Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZFDMG to minimum sales price",
-                "type": "string",
-                "enum": [
-                  "ZFIDIV",
-                  "ZGMDIV",
-                  "ZGMARE",
-                  "ZGMSOC",
-                  "ZFDPE",
-                  "ZGMCCL",
-                  "ZFDCS",
-                  "ZFDMG"
-                ]
-              },
-              "name": {
-                "description": "name of above group, by converting the ID into the enumerated list",
-                "type": "string",
-                "enum": [
-                  "FinanceDivision",
-                  "Division",
-                  "Area",
-                  "StoreClass",
-                  "ShapeOfChain",
-                  "PromotionEnds",
-                  "FoodsShapeOfChain",
-                  "NotDefined",
-                  "MinimumSalesPrice"
-                ]
-              },
-              "groups": {
-                "description": "List of groups attached to the store group. Normally the location will have one, but could be more",
-                "type": "array",
-                "minItems": 1,
-                "items": {
+        "tradingHours": {
+          "description": "based on I0005/Site/GoodsReceipt",
+          "type": "object",
+          "properties": {
+            "base": {
+              "description": "base times for the trading hour object",
+              "type": "object",
+              "properties": {
+                "sunday": {
                   "type": "object",
                   "properties": {
-                    "groupId": {
-                      "description": "Defines the group node ID. Mapped from I0006/E1OCLFM/E1KSSKM/CLASS",
-                      "type": "string",
-                      "maxLength": 18
+                    "start": {
+                      "$ref": "#/definitions/start"
                     },
-                    "name": {
-                      "description": "I0006/E1KLAHM/E1SWORM/KSCHL ,Where I0006/E1KLAHM/E1SWORM/SPRAS_ISO = \"EN\" and I0006/E1KLAHM/E1SWORM/KLPOS> = \"01\"",
-                      "type": "string"
+                    "end": {
+                      "$ref": "#/definitions/end"
                     }
                   },
                   "required": [
-                    "groupId",
-                    "name"
+                    "start",
+                    "end"
+                  ]
+                },
+                "monday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
+                },
+                "tuesday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
+                },
+                "wednesday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
+                },
+                "thursday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
+                },
+                "friday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
+                },
+                "saturday": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "$ref": "#/definitions/start"
+                    },
+                    "end": {
+                      "$ref": "#/definitions/end"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
                   ]
                 }
-              }
+              },
+              "required": [
+                "sunday",
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday"
+              ]
             },
-            "required": [
-              "parentGroupId",
-              "name",
-              "groups"
-            ]
+            "exceptions": {
+              "description": "exception times - based on I0005/Site/TradingHoursException",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "validFrom": {
+                    "type": "string"
+                  },
+                  "validTo": {
+                    "type": "string"
+                  },
+                  "exception": {
+                    "type": "object",
+                    "properties": {
+                      "sunday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
+                      },
+                      "monday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
+                      },
+                      "tuesday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
+                      },
+                      "wednesday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
+                      },
+                      "thursday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
+                      },
+                      "friday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
+                      },
+                      "saturday": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "$ref": "#/definitions/start"
+                          },
+                          "end": {
+                            "$ref": "#/definitions/end"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "validFrom",
+                  "validTo"
+                ]
+              }
+            }
           }
         }
       },
       "required": [
-        "ID"
+        "locationId"
       ]
     }
   },
@@ -122,5 +311,29 @@
     "source",
     "specversion",
     "type"
-  ]
+  ],
+  "definitions": {
+        "start": {
+          "oneOf": [
+            {
+              "type": "null"
+            } ,
+            {
+              "type": "string" ,
+              "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+            }
+          ]
+        } ,
+        "end": {
+          "oneOf": [
+            {
+              "type": "null"
+            } ,
+            {
+              "type": "string" ,
+              "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+            }
+          ]
+        }
+      }
 }

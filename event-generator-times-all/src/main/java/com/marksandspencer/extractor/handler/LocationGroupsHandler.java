@@ -1,12 +1,10 @@
 package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.event.LocationTimes;
-
-
+import com.marksandspencer.extractor.domain.event.OperationalTimesSchedule;
 import com.marksandspencer.extractor.domain.kafka.RawLocationTimesEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -20,7 +18,7 @@ public class LocationGroupsHandler {
     private EventCreationHandler eventCreationHandler;
 
 
-    protected void processLocationGroups(final RawLocationTimesEvent rawLocationTimesEvent) {
+    protected void processLocationTimes(final RawLocationTimesEvent rawLocationTimesEvent) {
 
         LocationTimes locationTimes = mapLocationTimes(rawLocationTimesEvent.getLocationTimes());
 
@@ -45,10 +43,17 @@ public class LocationGroupsHandler {
 
             locationTimes.setLocationId(fullDocument.getLocationId());
 
-            locationTimes.setTradingHours(fullDocument.getTradingHours());
+            locationTimes.setTradingHours(mapTradingHours(fullDocument.getTradingHours()));
 
         }
         return locationTimes;
+    }
+
+    private OperationalTimesSchedule mapTradingHours(com.marksandspencer.extractor.domain.OperationalTimesSchedule tradingHours) {
+        OperationalTimesSchedule operationalTimesSchedule = new OperationalTimesSchedule();
+        operationalTimesSchedule.setBase(tradingHours.getBase());
+        operationalTimesSchedule.setExceptions(tradingHours.getExceptions());
+        return operationalTimesSchedule;
     }
 
 }

@@ -1,9 +1,9 @@
 {
-  "operationType": "insert" ,
+  "operationType": "replace" ,
   "fullDocument": {
-    "_id": "5012068004377" ,
+    "_id": "5012068004376" ,
     "tradingHours": {
-      "lastUpdated": 1673277409806 ,
+      "lastUpdated": 1673277409801 ,
       "lastUpdatedSource": 1673276419000 ,
       "messageId": "AGO8LhELHa2NI3F7x7TgrYOYxOxR" ,
       "base": {
@@ -66,15 +66,15 @@
     "coll": "LocationTimes_v2"
   } ,
   "documentKey": {
-    "_id": "5012068004377"
+    "_id": "5012068004376"
   } ,
   "clusterTime": {
     "$timestamp": {
-      "t": 1673863053 ,
+      "t": 1675335603 ,
       "i": 0
     }
   } ,
   "_id": {
-    "_data": "8263C51F8D000000012B022C0100296E5A1004ED4AEBACEF02435B95C9F214FF914FBB463C5F6964003C35303132303638303034333737000004"
+    "_data": "8263DB97B3000000012B022C0100296E5A1004ED4AEBACEF02435B95C9F214FF914FBB463C5F6964003C35303132303638303034333736000004"
   }
 }

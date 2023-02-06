@@ -25,9 +25,9 @@ public class EventCreationHandler {
 	private final KafkaMessageSender kafkaMessageSender;
 
 
-	private static final String SOURCE_PATH = "/api/locationstimes/v1";
+	private static final String SOURCE_PATH = "/api/locations/v1/times";
 
-	private static final String GET_LOCATION_TIMES_PATH = "/api/locations/v1/locationtimes/";
+	private static final String GET_LOCATION_TIMES_PATH = "/api/locations/v1/times/";
 
 	private static final String CONTENT_TYPE = "application/json";
 
@@ -38,7 +38,7 @@ public class EventCreationHandler {
 		this.kafkaMessageSender = kafkaMessageSender;
 	}
 
-	public void process(final RawLocationTimesEvent rawLocationTimesEvent, com.marksandspencer.extractor.domain.event.LocationTimes locationTimes) {
+	public void process(final RawLocationTimesEvent rawLocationTimesEvent, LocationTimes locationTimes) {
 
 		final LocationTimesEvent locationTimesEvent = buildEvent(rawLocationTimesEvent, locationTimes);
 		try {

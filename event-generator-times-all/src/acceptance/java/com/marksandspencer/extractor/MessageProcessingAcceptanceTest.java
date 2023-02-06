@@ -2,36 +2,29 @@ package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.extractor.domain.event.LocationGroupsEvent;
-import com.marksandspencer.extractor.domain.kafka.RawLocationGroupsEvent;
+import com.marksandspencer.extractor.domain.event.LocationTimesEvent;
+import com.marksandspencer.extractor.domain.kafka.RawLocationTimesEvent;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
-
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
-import org.json.JSONException;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-
-import org.skyscreamer.jsonassert.JSONAssert;
-import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-
 
 import java.io.IOException;
 import java.time.Duration;
@@ -41,12 +34,11 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
-import static org.hamcrest.Matchers.not;
-
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
@@ -55,7 +47,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("acceptanceTest")
 @ExtendWith(SpringExtension.class)
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
-public class MessageProcessingAcceptanceTest  {
+public class MessageProcessingAcceptanceTest {
 
     private static final String SAMPLE_INPUT_EVENT = "input-event-sample.json";
 
@@ -84,18 +76,18 @@ public class MessageProcessingAcceptanceTest  {
     private int kafkaTimeout;
 
     @Value("${kafka.dest-event-topic}")
-    private String locationGroupsOutputEventTopic;
+    private String locationTimesOutputEventTopic;
 
     @Autowired
     private KafkaMessageParser kafkaMessageParser;
 
     @Autowired
-    private Listener locationGroupsListener;
+    private Listener locationTimesListener;
 
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private final List<RawLocationGroupsEvent> messages = new ArrayList<>();
+    private final List<RawLocationTimesEvent> messages = new ArrayList<>();
 
 
     @BeforeAll
@@ -111,14 +103,14 @@ public class MessageProcessingAcceptanceTest  {
     }
 
     @Test
-    public void shouldSendLocationGroupsEvent() throws Exception {
+    public void shouldSendLocationTimesEvent() throws Exception {
 
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(locationGroupsOutputEventTopic));
+        consumer.subscribe(Collections.singletonList(locationTimesOutputEventTopic));
 
-        final String locationGroupsInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-        putMessageOnKafka(topic, locationGroupsInputEvent);
-        locationGroupsListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        final String locationTimesInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+        putMessageOnKafka(topic, locationTimesInputEvent);
+        locationTimesListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
 
 
@@ -126,9 +118,9 @@ public class MessageProcessingAcceptanceTest  {
         final int giveUp = 1;
         int noRecordsCount = 0;
         while (true) {
-            final ConsumerRecords<String, String> receivedLocationGroupsEvent = consumer.poll(Duration.ofMillis(1000));
+            final ConsumerRecords<String, String> receivedLocationTimesEvent = consumer.poll(Duration.ofMillis(1000));
 
-            if (receivedLocationGroupsEvent.count() == 0) {
+            if (receivedLocationTimesEvent.count() == 0) {
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
                     break;
@@ -137,8 +129,8 @@ public class MessageProcessingAcceptanceTest  {
 				}
             }
 
-            assertEquals(receivedLocationGroupsEvent.isEmpty() , false);
-            pollKafkaTopicAndAssertEventData(receivedLocationGroupsEvent);
+            assertEquals(receivedLocationTimesEvent.isEmpty() , false);
+            pollKafkaTopicAndAssertEventData(receivedLocationTimesEvent);
 
             consumer.commitAsync();
 
@@ -153,33 +145,31 @@ public class MessageProcessingAcceptanceTest  {
     }
 
 
-    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedLocationGroupsEvent) throws InterruptedException, IOException {
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedLocationTimesEvent) throws InterruptedException, IOException {
         //Assert event is sent when the new message is received
-        assertNotNull(receivedLocationGroupsEvent.records(new TopicPartition(locationGroupsOutputEventTopic, 0)).get(0), "LocationGroups Event not sent");
-        LocationGroupsEvent locationGroupsEvent = new ObjectMapper().readValue(receivedLocationGroupsEvent.records(new TopicPartition(locationGroupsOutputEventTopic, 0)).get(0).value(), LocationGroupsEvent.class);
-        assertEventData(locationGroupsEvent);
+        assertNotNull(receivedLocationTimesEvent.records(new TopicPartition(locationTimesOutputEventTopic, 0)).get(0), "LocationTimes Event not sent");
+        LocationTimesEvent locationTimesEvent = new ObjectMapper().readValue(receivedLocationTimesEvent.records(new TopicPartition(locationTimesOutputEventTopic, 0)).get(0).value(), LocationTimesEvent.class);
+        assertEventData(locationTimesEvent);
 
     }
 
 
-    private void assertEventData(LocationGroupsEvent locationGroupsEvent) {
+    private void assertEventData(LocationTimesEvent locationTimesEvent) {
 
 
-        locationGroupsEvent.setIdoc(EXPECTED_IDOC_NO);
-        //System.out.println("locationGroupsEvent----------------------------------: " + locationGroupsEvent.toString());
-        testOutputEventSchema(locationGroupsEvent);
-        //System.out.println("after----------------------------------: ");
-        assertEquals(ID, locationGroupsEvent.getId());
-        assertNotNull(locationGroupsEvent.getData());
-        assertEquals(EXPECTED_LOCATION_ID, locationGroupsEvent.getData().getLocationId());
-        assertEquals(EXPECTED_IDOC_NO, locationGroupsEvent.getIdoc());
+        locationTimesEvent.setIdoc(EXPECTED_IDOC_NO);
+        testOutputEventSchema(locationTimesEvent);
+        assertEquals(ID, locationTimesEvent.getId());
+        assertNotNull(locationTimesEvent.getData());
+        assertEquals(EXPECTED_LOCATION_ID, locationTimesEvent.getData().getLocationId());
+        assertEquals(EXPECTED_IDOC_NO, locationTimesEvent.getIdoc());
     }
 
 
 
-    private void testOutputEventSchema(LocationGroupsEvent locationGroupsEvent) {
+    private void testOutputEventSchema(LocationTimesEvent locationTimesEvent) {
 
-        final JsonNode eventOutputJson = getJsonNodeFromObject(locationGroupsEvent);
+        final JsonNode eventOutputJson = getJsonNodeFromObject(locationTimesEvent);
 
         final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(EXPECTED_EVENT);
 

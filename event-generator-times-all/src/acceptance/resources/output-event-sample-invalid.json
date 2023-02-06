@@ -1,99 +1,66 @@
 {
-  "datacontenttype":"application/json",
-  "source":"/api/locations/v1",
-  "subject":"/api/locations/v1/locationgroup/5012068007866",
-  "time":"2021-05-10T11:04:27Z",
-  "type":"enterpriseservices.locationgroups.all",
-  "data":{
-    "ID":"5012068007866",
-    "parentGroups":[
-      {
-        "parentGroupId":"ZGMDIV",
-        "name":"Division",
-        "groups":[
-          {
-            "groupId":"ZDIV26",
-            "name":"SOUTH"
-          }
-        ]
+  "id": "8263DB97B3000000012B022C0100296E5A1004ED4AEBACEF02435B95C9F214FF914FBB463C5F6964003C35303132303638303034333736000004",
+  "datacontenttype": "application/json",
+  "source": "/api/locations/v1/times",
+  "specversion": "1.0",
+  "time": "2023-02-02T11:00:03Z",
+  "type": "enterpriseservices.locationtimes.all",
+  "idoc": "AGO8LhELHa2NI3F7x7TgrYOYxOxR",
+  "data": {
+    "locationId": "5012068004376",
+    "tradingHours": {
+      "base": {
+        "sunday": {
+          "start": "11:00",
+          "end": "17:00"
+        },
+        "monday": {
+          "start": "09:00",
+          "end": "20:00"
+        },
+        "tuesday": {
+          "start": "09:00",
+          "end": "20:00"
+        },
+        "wednesday": {
+          "start": "09:00",
+          "end": "20:00"
+        },
+        "thursday": {
+          "start": "09:00",
+          "end": "20:00"
+        },
+        "friday": {
+          "start": "08:30",
+          "end": "20:00"
+        },
+        "saturday": {
+          "start": "08:30",
+          "end": "19:00"
+        }
       },
-      {
-        "parentGroupId":"ZGMCCL",
-        "name":"StoreClass",
-        "groups":[
-          {
-            "groupId":"ZCCL40",
-            "name":"SIMPLY FOOD"
+      "exceptions": [
+        {
+          "validFrom": "2023-04-09",
+          "validTo": "2023-04-09",
+          "exception": {
+            "sunday": {
+              "start": "00:00",
+              "end": "00:00"
+            }
           }
-        ]
-      },
-      {
-        "parentGroupId":"ZGMARE",
-        "name":"Area",
-        "groups":[
-          {
-            "groupId":"ZARE0080",
-            "name":"SOUTH WALES & WEST"
+        },
+        {
+          "validFrom": "2024-03-31",
+          "validTo": "2024-03-31",
+          "exception": {
+            "sunday": {
+              "start": "00:00",
+              "end": "00:00"
+            }
           }
-        ]
-      },
-      {
-        "parentGroupId":"ZFDCS",
-        "name":"FoodsShapeOfChain",
-        "groups":[
-          {
-            "groupId":"ZSOOT",
-            "name":"SML OUT OF TOWN"
-          }
-        ]
-      },
-      {
-        "parentGroupId":"ZFDPE",
-        "name":"PromotionEnds",
-        "groups":[
-          {
-            "groupId":"ZWOM1",
-            "name":"WINE OF MONTH"
-          },
-          {
-            "groupId":"ZCH4",
-            "name":"CHILLED END 4"
-          },
-          {
-            "groupId":"ZCH2",
-            "name":"CHILLED END 2"
-          },
-          {
-            "groupId":"ZCH1",
-            "name":"CHILLED END 1"
-          },
-          {
-            "groupId":"ZAMB3",
-            "name":"AMBIENT END 3"
-          },
-          {
-            "groupId":"ZAMB2",
-            "name":"AMBIENT END 2"
-          },
-          {
-            "groupId":"ZAMB1",
-            "name":"AMBIENT END 1"
-          },
-          {
-            "groupId":"ZSWALE",
-            "name":"SOUTH WALES"
-          },
-          {
-            "groupId":"ZEV1",
-            "name":"EVENT ZONE 1"
-          },
-          {
-            "groupId":"ZCH5",
-            "name":"CHILLED END 5"
-          }
-        ]
-      }
-    ]
-  },
-  "idoc":"0000001973169098"
+        }
+      ]
+    }
+  }
 }

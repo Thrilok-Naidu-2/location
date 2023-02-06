@@ -16,8 +16,8 @@ import java.util.Objects;
 		"subject",
 		"time",
 		"type",
-		"data",
-		"idoc"
+		"idoc",
+		"data"
 		})
 
 public class LocationTimesEvent {

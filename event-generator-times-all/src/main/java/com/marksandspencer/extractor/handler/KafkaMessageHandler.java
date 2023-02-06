@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.kafka.LocationTimes;
 import com.marksandspencer.extractor.domain.kafka.RawLocationTimesEvent;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -35,7 +34,7 @@ public class KafkaMessageHandler {
     private void process(final RawLocationTimesEvent rawLocationGroupsEvent) {
         if (rawLocationGroupsEvent != null && rawLocationGroupsEvent.getId() != null) {
             logger.info("Processing message.");
-            locationGroupsHandler.processLocationGroups(rawLocationGroupsEvent);
+            locationGroupsHandler.processLocationTimes(rawLocationGroupsEvent);
         }
     }
 

@@ -3,23 +3,22 @@ package com.marksandspencer.extractor.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.utils.CustomEpochMilliLocalDateDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.extractor.helper.CustomEpochMilliLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-import java.time.Instant;
 import java.time.LocalDate;
 
 public class WeeklyScheduleException {
 
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	@JsonDeserialize(using = CustomEpochMilliLocalDateDeserializer.class)
+	@JsonDeserialize(using = CustomEpochMilliLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate validFrom;
 
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	@JsonDeserialize(using = CustomEpochMilliLocalDateDeserializer.class)
+	@JsonDeserialize(using = CustomEpochMilliLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate validTo;
 
 	@JsonInclude(JsonInclude.Include.NON_NULL)
