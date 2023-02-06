@@ -171,11 +171,9 @@ public class MessageProcessingAcceptanceTest {
 
         final JsonNode eventOutputJson = getJsonNodeFromObject(locationTimesEvent);
 
-        final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(EXPECTED_EVENT);
 
         try {
             assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
-//            JSONAssert.assertEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
         } catch (Exception e) {
             e.printStackTrace();
         }
