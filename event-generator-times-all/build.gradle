@@ -1,0 +1,50 @@
+//location-Service-gradle
+plugins {
+    id "org.sonarqube" version "3.0"
+}
+
+mainClassName = "com.marksandspencer.extractor.ExtractorTimesApplication"
+
+
+jar {
+    enabled = true
+    archiveBaseName = 'location-service-event-generator-times-all'
+    archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes 'Implementation-Title': 'Location-Service-Event-Generator-times-all',
+                'Implementation-Version': archiveVersion
+    }
+}
+
+dependencies {
+
+    implementation "com.marksandspencer:common-utils:1.9.3"
+    implementation "com.thoughtworks.xstream:xstream:1.4.15"
+    implementation "org.apache.commons:commons-lang3"
+    implementation "org.springframework.kafka:spring-kafka"
+
+    acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
+    acceptanceTestCompile "org.awaitility:awaitility:3.1.2"
+
+}
+
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+
+bootJar {
+    enabled = false
+}
+
+test {
+    useJUnitPlatform()
+}
+
+acceptanceTest {
+    useJUnitPlatform()
+}
+
+integrationTest {
+    useJUnitPlatform()
+}
