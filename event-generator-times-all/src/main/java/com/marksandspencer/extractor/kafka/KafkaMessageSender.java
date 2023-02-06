@@ -27,18 +27,18 @@ public class KafkaMessageSender {
 		this.kafkaProducer = kafkaProducer;
 	}
 
-	public LocationTimesEvent sendMessage(final LocationTimesEvent locationGroupsEvent) throws Exception {
+	public LocationTimesEvent sendMessage(final LocationTimesEvent locationTimesEvent) throws Exception {
 		try {
-			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", locationGroupsEvent, topic);
-			Future<RecordMetadata> record = kafkaProducer.send(new ProducerRecord(topic, locationGroupsEvent));
+			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", locationTimesEvent, topic);
+			Future<RecordMetadata> record = kafkaProducer.send(new ProducerRecord(topic, locationTimesEvent));
 			RecordMetadata messageMetaData = record.get();
 			logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
-			logger.info("event generated successfully for locationGroup Id: " + locationGroupsEvent.getData().getLocationId() + ", IDoc no: " + locationGroupsEvent.getIdoc() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
+			logger.info("event generated successfully for locationTimes Id: " + locationTimesEvent.getData().getLocationId() + ", IDoc no: " + locationTimesEvent.getIdoc() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
 			kafkaProducer.flush();
 		} catch (Exception exception) {
-			logger.error("Kafka event generation failed for locationGroup Id: " + locationGroupsEvent.getData().getLocationId() + ", IDoc no: " + locationGroupsEvent.getIdoc() + " with exception: " + exception.getMessage());
+			logger.error("Kafka event generation failed for locationTimes Id: " + locationTimesEvent.getData().getLocationId() + ", IDoc no: " + locationTimesEvent.getIdoc() + " with exception: " + exception.getMessage());
 			throw exception;
 		}
-		return locationGroupsEvent;
+		return locationTimesEvent;
 	}
 }

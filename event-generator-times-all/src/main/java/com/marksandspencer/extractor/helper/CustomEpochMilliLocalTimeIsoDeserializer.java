@@ -16,7 +16,6 @@ public class CustomEpochMilliLocalTimeIsoDeserializer extends JsonDeserializer<L
     public LocalTime deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
         JsonNode node = (JsonNode) p.getCodec().readTree(p);
         String text = node.asText();
-        System.out.println("here");
         return Instant.ofEpochMilli(Long.valueOf(text)).atZone(ZoneId.of("UTC")).toLocalTime();
     }
 }

@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extractor.domain.TestLocationTimesEvent;
 import com.marksandspencer.extractor.domain.event.LocationTimesEvent;
 import com.marksandspencer.extractor.domain.kafka.RawLocationTimesEvent;
 import com.marksandspencer.extractor.kafka.Listener;
@@ -22,6 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.annotation.TestAnnotationUtils;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -148,13 +150,13 @@ public class MessageProcessingAcceptanceTest {
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedLocationTimesEvent) throws InterruptedException, IOException {
         //Assert event is sent when the new message is received
         assertNotNull(receivedLocationTimesEvent.records(new TopicPartition(locationTimesOutputEventTopic, 0)).get(0), "LocationTimes Event not sent");
-        LocationTimesEvent locationTimesEvent = new ObjectMapper().readValue(receivedLocationTimesEvent.records(new TopicPartition(locationTimesOutputEventTopic, 0)).get(0).value(), LocationTimesEvent.class);
+        TestLocationTimesEvent locationTimesEvent = new ObjectMapper().readValue(receivedLocationTimesEvent.records(new TopicPartition(locationTimesOutputEventTopic, 0)).get(0).value(), TestLocationTimesEvent.class);
         assertEventData(locationTimesEvent);
 
     }
 
 
-    private void assertEventData(LocationTimesEvent locationTimesEvent) {
+    private void assertEventData(TestLocationTimesEvent locationTimesEvent) {
 
 
         locationTimesEvent.setIdoc(EXPECTED_IDOC_NO);
@@ -167,7 +169,7 @@ public class MessageProcessingAcceptanceTest {
 
 
 
-    private void testOutputEventSchema(LocationTimesEvent locationTimesEvent) {
+    private void testOutputEventSchema(TestLocationTimesEvent locationTimesEvent) {
 
         final JsonNode eventOutputJson = getJsonNodeFromObject(locationTimesEvent);
 
