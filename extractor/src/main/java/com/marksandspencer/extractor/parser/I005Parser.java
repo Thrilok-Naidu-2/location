@@ -153,19 +153,15 @@ public class I005Parser {
         logger.debug("sapSiteCode {} and IntLocNo2 {}", siteId, intLocNo2);
 
 		List<String> saleOrgIdsToIgnoreForSiteIdValidation = locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation();
-		if (saleOrgIdsToIgnoreForSiteIdValidation != null) {
-			if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(salesOrg)) {
-				logger.debug("SapSiteCodeIntLocNo2 validation exception for salesOrg {}", salesOrg);
-				return true;
-			}
+		if (saleOrgIdsToIgnoreForSiteIdValidation != null && locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(salesOrg)) {
+			logger.debug("SapSiteCodeIntLocNo2 validation exception for salesOrg {}", salesOrg);
+			return true;
 		}
 
 		List<String> locationTypeToIgnoreForSiteIdValidation = locationConfig.getLocationTypeToIgnoreForSiteIdValidation();
-		if (locationTypeToIgnoreForSiteIdValidation != null) {
-        	if (locationConfig.getLocationTypeToIgnoreForSiteIdValidation().contains(locationType)) {
-        		logger.debug("SapSiteCodeIntLocNo2 validation exception for locationType {}", locationType);
-        		return true;
-			}
+		if (locationTypeToIgnoreForSiteIdValidation != null && locationConfig.getLocationTypeToIgnoreForSiteIdValidation().contains(locationType)) {
+			logger.debug("SapSiteCodeIntLocNo2 validation exception for locationType {}", locationType);
+			return true;
 		}
 
         try {
