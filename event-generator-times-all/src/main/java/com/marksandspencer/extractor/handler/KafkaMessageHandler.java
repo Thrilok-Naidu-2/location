@@ -16,7 +16,7 @@ public class KafkaMessageHandler {
     private KafkaMessageParser kafkaMessageParser;
 
     @Autowired
-    private LocatioTimessHandler locatioTimessHandler;
+    private LocationTimesHandler locationTimesHandler;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -34,7 +34,7 @@ public class KafkaMessageHandler {
     private void process(final RawLocationTimesEvent rawLocationTimesEvent) {
         if (rawLocationTimesEvent != null && rawLocationTimesEvent.getId() != null) {
             logger.info("Processing message.");
-            locatioTimessHandler.processLocationTimes(rawLocationTimesEvent);
+            locationTimesHandler.processLocationTimes(rawLocationTimesEvent);
         }
     }
 
