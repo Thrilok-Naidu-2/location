@@ -25,7 +25,7 @@ public class EventCreationHandler {
 	private final KafkaMessageSender kafkaMessageSender;
 
 
-	private static final String SOURCE_PATH = "/api/locations/v1/";
+	private static final String SOURCE_PATH = "/api/locations/v1";
 
 	private static final String GET_LOCATION_TIMES_PATH = "/api/locations/v1/times/";
 

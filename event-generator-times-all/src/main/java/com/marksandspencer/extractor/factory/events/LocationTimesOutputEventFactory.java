@@ -9,7 +9,7 @@ import java.time.Instant;
 
 public class LocationTimesOutputEventFactory {
 
-    private static final String SOURCE_PATH = "/api/locations/v1/times";
+    private static final String SOURCE_PATH = "/api/locations/v1";
 
     private static final String GET_LOCATION_TIMES_PATH = "/api/locations/v1/times";
 
