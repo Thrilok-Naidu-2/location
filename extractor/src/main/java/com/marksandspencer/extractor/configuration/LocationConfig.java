@@ -16,7 +16,15 @@ public class LocationConfig {
     @Value("#{'${location.saleOrgIdsToIgnoreForSiteIdValidation}'.split(',')}")
     private List<String> saleOrgIdsToIgnoreForSiteIdValidation;
 
+    @Value("#{'${location.locationTypeToIgnoreForSiteIdValidation}'.split(',')}")
+    private List<String> locationTypeToIgnoreForSiteIdValidation;
+
+
     public List<String> getSaleOrgIdsToIgnoreForSiteIdValidation() {
         return Collections.unmodifiableList(saleOrgIdsToIgnoreForSiteIdValidation);
+    }
+
+    public List<String> getLocationTypeToIgnoreForSiteIdValidation() {
+        return Collections.unmodifiableList(locationTypeToIgnoreForSiteIdValidation);
     }
 }
