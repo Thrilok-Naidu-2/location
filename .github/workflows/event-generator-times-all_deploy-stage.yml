@@ -1,18 +1,18 @@
-name: location-service-event-generator-groups-all-deploy-stage
+name: location-service-event-generator-times-all-deploy-stage
 on:
   push:
     branches:
       - master
     paths:
-      - 'event-generator-groups-all/deployed-versions/stage.txt'
+      - 'event-generator-times-all/deployed-versions/stage.txt'
 
 
 env:
   SERVICE_NAME: location
-  APP_NAME: event-generator-groups-all
+  APP_NAME: event-generator-times-all
   APP_TYPE: extractor
-  NEWRELIC_APP_NAME: location-service-event-generator-groups-all-n-stage
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EVENT_GENERATOR_GROUPS_ALL}}
+  NEWRELIC_APP_NAME: location-service-event-generator-times-all-n-stage
+  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EVENT_GENERATOR_TIMES_ALL}}
 
 
 jobs:
