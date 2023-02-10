@@ -1,0 +1,80 @@
+{
+  "operationType": "replace" ,
+  "fullDocument": {
+    "_id": "5012068004376" ,
+    "tradingHours": {
+      "lastUpdated": 1673277409801 ,
+      "lastUpdatedSource": 1673276419000 ,
+      "messageId": "AGO8LhELHa2NI3F7x7TgrYOYxOxR" ,
+      "base": {
+        "sunday": {
+          "start": 1673262000000 ,
+          "end": 1673283600000
+        } ,
+        "monday": {
+          "start": 1673254800000 ,
+          "end": 1673294400000
+        } ,
+        "tuesday": {
+          "start": 1673254800000 ,
+          "end": 1673294400000
+        } ,
+        "wednesday": {
+          "start": 1673254800000 ,
+          "end": 1673294400000
+        } ,
+        "thursday": {
+          "start": 1673254800000 ,
+          "end": 1673294400000
+        } ,
+        "friday": {
+          "start": 1673253000000 ,
+          "end": 1673294400000
+        } ,
+        "saturday": {
+          "start": 1673253000000 ,
+          "end": 1673290800000
+        }
+      } ,
+      "exceptions": [
+        {
+          "validFrom": 1680998400000 ,
+          "validTo": 1680998400000 ,
+          "exception": {
+            "sunday": {
+              "start": 1673222400000 ,
+              "end": 1673222400000
+            }
+          }
+        } ,
+        {
+          "validFrom": 1711843200000 ,
+          "validTo": 1711843200000 ,
+          "exception": {
+            "sunday": {
+              "start": 1673222400000 ,
+              "end": 1673222400000
+            }
+          }
+        }
+      ]
+    } ,
+    "_class": "com.marksandspencer.extractor.domain.persistence.LocationTimes"
+  } ,
+  "ns": {
+    "db": "dev-es-0001" ,
+    "coll": "LocationTimes_v2"
+  } ,
+  "documentKey": {
+    "_id": "5012068004376"
+  } ,
+  "clusterTime": {
+    "$timestamp": {
+      "t": 1675335603 ,
+      "i": 0
+    }
+  } ,
+  "_id": {
+    "_data": "8263DB97B3000000012B022C0100296E5A1004ED4AEBACEF02435B95C9F214FF914FBB463C5F6964003C35303132303638303034333736000004"
+  }
+}

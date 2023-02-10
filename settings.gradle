@@ -44,6 +44,7 @@ include 'extractor-groups-meta'
 include 'extractor-groups-data-integrity'
 include 'event-generator-all'
 include 'event-generator-groups-all'
+include 'event-generator-times-all'
 // include 'resources'
 
 // We need this for the helm deployment

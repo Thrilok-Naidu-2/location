@@ -1,0 +1,65 @@
+{
+  "datacontenttype": "application/json",
+  "source": "/api/locations/v1/times",
+  "specversion": "1.0",
+  "subject": "/api/locations/v1/times/5012068004376",
+  "time": "2023-02-02T11:00:03Z",
+  "type": "enterpriseservices.locationtimes.all",
+  "data": {
+    "locationId": "5012068004376",
+    "tradingHours": {
+      "base": {
+        "sunday": {
+          "start": "11:00",
+          "end": "17:00"
+        },
+        "monday": {
+          "start": "09:00",
+          "end": "20:00"
+        },
+        "tuesday": {
+          "start": "09:00",
+          "end": "20:00"
+        },
+        "wednesday": {
+          "start": "09:00",
+          "end": "20:00"
+        },
+        "thursday": {
+          "start": "09:00",
+          "end": "20:00"
+        },
+        "friday": {
+          "start": "08:30",
+          "end": "20:00"
+        },
+        "saturday": {
+          "start": "08:30",
+          "end": "19:00"
+        }
+      },
+      "exceptions": [
+        {
+          "validFrom": "2023-04-09",
+          "validTo": "2023-04-09",
+          "exception": {
+            "sunday": {
+              "start": "00:00",
+              "end": "00:00"
+            }
+          }
+        },
+        {
+          "validFrom": "2024-03-31",
+          "validTo": "2024-03-31",
+          "exception": {
+            "sunday": {
+              "start": "00:00",
+              "end": "00:00"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
