@@ -17,6 +17,9 @@ public class FilteredLocationEvent {
     private String sapSiteCode;
 
     @JsonProperty
+    private String filteredReason;
+
+    @JsonProperty
     private Instant lastUpdated;
 
     public String getSapSiteCode() {
@@ -25,6 +28,14 @@ public class FilteredLocationEvent {
 
     public void setSapSiteCode(String sapSiteCode) {
         this.sapSiteCode = sapSiteCode;
+    }
+
+    public String getFilteredReason() {
+        return filteredReason;
+    }
+
+    public void setFilteredReason(String filteredReason) {
+        this.filteredReason = filteredReason;
     }
 
     public Instant getLastUpdated() {

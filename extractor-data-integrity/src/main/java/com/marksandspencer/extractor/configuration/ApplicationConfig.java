@@ -40,8 +40,15 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${location.dataintegrity.shouldEnableEventStreamRecon:false}")
 	private boolean shouldEnableEventStreamRecon;
 
+	@Value("${location.dataintegrity.shouldEnableTimesEventStreamRecon:false}")
+	private boolean shouldEnableTimesEventStreamRecon;
+
 	public boolean isShouldEnableEventStreamRecon() {
 		return shouldEnableEventStreamRecon;
+	}
+
+	public boolean isShouldEnableTimesEventStreamRecon() {
+		return shouldEnableTimesEventStreamRecon;
 	}
 
 	@Bean
