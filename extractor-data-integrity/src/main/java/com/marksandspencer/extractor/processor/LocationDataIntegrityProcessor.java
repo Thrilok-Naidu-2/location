@@ -219,7 +219,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> missingLocationEventsInEs = new ArrayList<>();
 		locationIdFromSap.removeAll(streamData);
 		for (String sapId : filteredLocationeventsList.stream().filter(filteredLocationEvent -> filteredLocationEvent.getFilteredReason().equals(SAP_SITE_INVALID_GLN)).map(FilteredLocationEvent::getSapSiteCode).distinct().collect(Collectors.toList())) {
-			locationIdFromSap = locationIdFromSap.stream().filter(locationId -> !locationId.substring(locationId.length()-5 , locationId.length()-1 ).equals(sapId)).collect(Collectors.toList());
+			locationIdFromSap = locationIdFromSap.stream().filter(locationId -> !locationId.substring(locationId.length() - 5 , locationId.length() - 1 ).equals(sapId)).collect(Collectors.toList());
 		}
 		missingLocationEventsInEs = locationIdFromSap;
 		logger.debug("Missing Location Event Ids : " + missingLocationEventsInEs);
