@@ -43,6 +43,7 @@ spec:
     - location-webservice
     # - location-dataextract-openapi
     - location-events
+    - location-group-events
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
@@ -71,3 +72,16 @@ spec:
   system: Location
   definition:
     $text: https://github.com/DigitalInnovation/location-service/tree/openapi-docs/stage/event-async.yaml 
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: location-group-events
+  description: Event APIs for Location Group/Site domain
+spec:
+  type: asyncapi
+  lifecycle: production
+  owner: Data-Services
+  system: Location
+  definition:
+    $text: https://github.com/DigitalInnovation/location-service/blob/openapi-docs/stage/location-group-events.yaml
