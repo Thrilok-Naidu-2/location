@@ -221,9 +221,10 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> filteredLocationTimesEventMatchingReason = filteredLocationeventsList.stream().filter(filteredLocationEvent -> filteredLocationEvent.getFilteredReason().equals(SAP_SITE_INVALID_GLN)).map(FilteredLocationEvent::getSapSiteCode).distinct().collect(Collectors.toList());
 		for (String sapId : filteredLocationTimesEventMatchingReason) {
 			try {
-				locationIdFromSap = locationIdFromSap.stream().filter(locationId -> !locationId.substring(locationId.length()-5 , locationId.length()-1 ).equals(sapId)).collect(Collectors.toList());
+				locationIdFromSap = locationIdFromSap.stream().filter(locationId -> !locationId.substring(locationId.length() - 5, locationId.length() - 1).equals(sapId)).collect(Collectors.toList());
 			} catch (Exception e) {
-				logger.error("Error on filtering stream in times recon " + e.getMessage());			}
+				logger.error("Error on filtering stream in times recon " + e.getMessage());
+			}
 		}
 		missingLocationEventsInEs = locationIdFromSap;
 		logger.debug("Missing Location Event Ids : " + missingLocationEventsInEs);
