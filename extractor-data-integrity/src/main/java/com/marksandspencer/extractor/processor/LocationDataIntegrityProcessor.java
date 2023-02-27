@@ -129,7 +129,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			logger.debug("filteredLocationEvents"  + filteredLocationeventsList);
 			missingLocationEvents = retrieveMissingLocationTimesEventsInEs(locationIdFromSap, streamData, filteredLocationeventsList);
 			logger.debug("missingLocationEvents"  + missingLocationEvents);
-			dataIntegrityResult.setMissingLocationEvents(missingLocationEvents);
+			dataIntegrityResult.setMissingLocationTimesEvents(missingLocationEvents);
 
 		}
 		logger.debug("additionalLocationsInSap"  + additionalLocationsInSap);
@@ -218,8 +218,12 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 	private List<String> retrieveMissingLocationTimesEventsInEs(List<String> locationIdFromSap, List<String> streamData, List<FilteredLocationEvent> filteredLocationeventsList) {
 		List<String> missingLocationEventsInEs = new ArrayList<>();
 		locationIdFromSap.removeAll(streamData);
-		for (String sapId : filteredLocationeventsList.stream().filter(filteredLocationEvent -> filteredLocationEvent.getFilteredReason().equals(SAP_SITE_INVALID_GLN)).map(FilteredLocationEvent::getSapSiteCode).distinct().collect(Collectors.toList())) {
-			locationIdFromSap = locationIdFromSap.stream().filter(locationId -> !locationId.substring(locationId.length()-5 , locationId.length()-1 ).equals(sapId)).collect(Collectors.toList());
+		List<String> filteredLocationTimesEventMatchingReason = filteredLocationeventsList.stream().filter(filteredLocationEvent -> filteredLocationEvent.getFilteredReason().equals(SAP_SITE_INVALID_GLN)).map(FilteredLocationEvent::getSapSiteCode).distinct().collect(Collectors.toList());
+		for (String sapId : filteredLocationTimesEventMatchingReason) {
+			try {
+				locationIdFromSap = locationIdFromSap.stream().filter(locationId -> !locationId.substring(locationId.length()-5 , locationId.length()-1 ).equals(sapId)).collect(Collectors.toList());
+			} catch (Exception e) {
+				logger.error("Error on filtering stream in times recon " + e.getMessage());			}
 		}
 		missingLocationEventsInEs = locationIdFromSap;
 		logger.debug("Missing Location Event Ids : " + missingLocationEventsInEs);

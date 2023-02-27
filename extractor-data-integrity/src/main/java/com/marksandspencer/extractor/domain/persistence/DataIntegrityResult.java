@@ -71,6 +71,9 @@ public class DataIntegrityResult {
 	private List<String> missingLocationEvents;
 
 	@JsonProperty
+	private List<String> missingLocationTimesEvents;
+
+	@JsonProperty
 	@LastModifiedDate
 	@Indexed(name = "lastUpdatedSource_1")
 	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
@@ -159,6 +162,14 @@ public class DataIntegrityResult {
 
 	public List<String> getAdditionalLocationsInSap() {
 		return additionalLocationsInSap;
+	}
+
+	public List<String> getMissingLocationTimesEvents() {
+		return missingLocationTimesEvents;
+	}
+
+	public void setMissingLocationTimesEvents(List<String> missingLocationTimesEvents) {
+		this.missingLocationTimesEvents = missingLocationTimesEvents;
 	}
 
 	public void setAdditionalLocationsInSap(List<String> additionalLocationsInSap) {
