@@ -218,6 +218,9 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 	private List<String> retrieveMissingLocationTimesEventsInEs(List<String> locationIdFromSap, List<String> streamData, List<FilteredLocationEvent> filteredLocationeventsList) {
 		List<String> missingLocationEventsInEs = new ArrayList<>();
 		locationIdFromSap.removeAll(streamData);
+		//Only one filtering condition is present in extractor times. Same scenario  was already considered for
+		//filtered event collection for location ,so same filtered collection can be used here and pick only the documents
+		//which has matching filteringReason.
 		List<String> filteredLocationTimesEventMatchingReason = filteredLocationeventsList.stream().filter(filteredLocationEvent -> filteredLocationEvent.getFilteredReason().equals(SAP_SITE_INVALID_GLN)).map(FilteredLocationEvent::getSapSiteCode).distinct().collect(Collectors.toList());
 		for (String sapId : filteredLocationTimesEventMatchingReason) {
 			try {
