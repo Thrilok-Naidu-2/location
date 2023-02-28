@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.constants.DataIntegrityConstants;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
@@ -45,8 +46,8 @@ public class I0882Parser {
 	@Qualifier("LocationDataIntegrityProcessor")
 	DataIntegrityProcessor locationDataIntegrityProcessor;
 
-	@Value("${location.dataintegrity.shouldEnableEventStreamRecon:false}")
-	private boolean shouldEnableEventStreamRecon;
+	@Autowired
+	ApplicationConfig applicationConfig;
 
 	private Instant getLastUpdatedSource(final I0882Message i0882Message) {
 		String createdAt = i0882Message.getHeader() != null ? i0882Message.getHeader().getCreatedAt() : null;
@@ -111,8 +112,11 @@ public class I0882Parser {
 				if (!CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalLocationsInSap())) {
 					logger.warn("Missing Location IDocs: " + sourceTransactionId);
 				}
-				if (shouldEnableEventStreamRecon & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingLocationEvents())) {
+				if (applicationConfig.isShouldEnableEventStreamRecon() & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingLocationEvents())) {
 					logger.warn("Missing Location Events : " + sourceTransactionId);
+				}
+				if (applicationConfig.isShouldEnableTimesEventStreamRecon() & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingLocationTimesEvents())) {
+					logger.warn("Missing Location Times Events : " + sourceTransactionId);
 				}
 				logger.info("DataIntegrityResult Created");
 			} else {

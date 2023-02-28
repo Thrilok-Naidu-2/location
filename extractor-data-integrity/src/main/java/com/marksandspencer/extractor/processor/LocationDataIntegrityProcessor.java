@@ -123,13 +123,13 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			long windowEnd = endTime.toEpochMilli();
 			List<String> streamData = locationTimesEventKsqlRepo.getLocationTimesFullDocEvents(windowStart, windowEnd);
 			logger.debug("streamData::"  + streamData);
-			List<String> missingLocationEvents = new ArrayList<>();
-			List<FilteredLocationEvent> filteredLocationeventsList = new ArrayList<>();
-			filteredLocationeventsList = filteredLocationEventRepository.findLocationByLastUpdatedBetween(startTime, endTime);
-			logger.debug("filteredLocationEvents"  + filteredLocationeventsList);
-			missingLocationEvents = retrieveMissingLocationTimesEventsInEs(locationIdFromSap, streamData, filteredLocationeventsList);
-			logger.debug("missingLocationEvents"  + missingLocationEvents);
-			dataIntegrityResult.setMissingLocationTimesEvents(missingLocationEvents);
+			List<String> missingLocationTimesEvents = new ArrayList<>();
+			List<FilteredLocationEvent> filteredLocationEventsList = new ArrayList<>();
+			filteredLocationEventsList = filteredLocationEventRepository.findLocationByLastUpdatedBetween(startTime, endTime);
+			logger.debug("filteredLocationTimesEvents"  + filteredLocationEventsList);
+			missingLocationTimesEvents = retrieveMissingLocationTimesEventsInEs(locationIdFromSap, streamData, filteredLocationEventsList);
+			logger.debug("missingLocationTimesEvents"  + missingLocationTimesEvents);
+			dataIntegrityResult.setMissingLocationTimesEvents(missingLocationTimesEvents);
 
 		}
 		logger.debug("additionalLocationsInSap"  + additionalLocationsInSap);
@@ -230,7 +230,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			}
 		}
 		missingLocationEventsInEs = locationIdFromSap;
-		logger.debug("Missing Location Event Ids : " + missingLocationEventsInEs);
+		logger.debug("Missing Location Times Event Ids : " + missingLocationEventsInEs);
 		return missingLocationEventsInEs;
 	}
 
