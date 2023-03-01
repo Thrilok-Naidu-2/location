@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.factory.DataIntegrityResultFactory;
@@ -26,7 +27,9 @@ public class I0882ParserTest {
 
     private final CommonUtils commonUtils = mock(CommonUtils.class);
 
-    private final I0882Parser i0882Parser = new I0882Parser(commonUtils, locationIntegrityProcessor);
+    private final ApplicationConfig applicationConfig = mock(ApplicationConfig.class);
+
+    private final I0882Parser i0882Parser = new I0882Parser(commonUtils, locationIntegrityProcessor, applicationConfig);
 
     final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsList();
 

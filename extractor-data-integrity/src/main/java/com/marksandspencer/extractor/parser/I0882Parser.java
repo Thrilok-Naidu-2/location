@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.constants.DataIntegrityConstants;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
@@ -12,7 +13,6 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
@@ -45,8 +45,8 @@ public class I0882Parser {
 	@Qualifier("LocationDataIntegrityProcessor")
 	DataIntegrityProcessor locationDataIntegrityProcessor;
 
-	@Value("${location.dataintegrity.shouldEnableEventStreamRecon:false}")
-	private boolean shouldEnableEventStreamRecon;
+	@Autowired
+	ApplicationConfig applicationConfig;
 
 	private Instant getLastUpdatedSource(final I0882Message i0882Message) {
 		String createdAt = i0882Message.getHeader() != null ? i0882Message.getHeader().getCreatedAt() : null;
@@ -111,8 +111,11 @@ public class I0882Parser {
 				if (!CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalLocationsInSap())) {
 					logger.warn("Missing Location IDocs: " + sourceTransactionId);
 				}
-				if (shouldEnableEventStreamRecon & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingLocationEvents())) {
+				if (applicationConfig.isShouldEnableEventStreamRecon() & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingLocationEvents())) {
 					logger.warn("Missing Location Events : " + sourceTransactionId);
+				}
+				if (applicationConfig.isShouldEnableTimesEventStreamRecon() & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingLocationTimesEvents())) {
+					logger.warn("Missing Location Times Events : " + sourceTransactionId);
 				}
 				logger.info("DataIntegrityResult Created");
 			} else {
@@ -130,9 +133,10 @@ public class I0882Parser {
 		return dataIntegrityResult;
 	}
 
-	public I0882Parser(final CommonUtils commonUtils, final DataIntegrityProcessor locationDataIntegrityProcessor) {
+	public I0882Parser(final CommonUtils commonUtils, final DataIntegrityProcessor locationDataIntegrityProcessor, final ApplicationConfig applicationConfig) {
 		this.commonUtils = commonUtils;
 		this.locationDataIntegrityProcessor = locationDataIntegrityProcessor;
+		this.applicationConfig = applicationConfig;
 	}
 
 }

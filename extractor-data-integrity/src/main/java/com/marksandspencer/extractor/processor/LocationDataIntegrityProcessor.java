@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvent;
 import com.marksandspencer.extractor.domain.persistence.Location;
 import com.marksandspencer.extractor.kafka.ksql.LocationEventKsqlRepo;
+import com.marksandspencer.extractor.kafka.ksql.LocationTimesEventKsqlRepo;
 import com.marksandspencer.extractor.repository.FilteredLocationEventRepository;
 import com.marksandspencer.extractor.repository.LocationRepository;
 import org.apache.commons.collections4.CollectionUtils;
@@ -34,16 +35,23 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 	LocationEventKsqlRepo locationEventKsqlRepo;
 
 	@Autowired
+	LocationTimesEventKsqlRepo locationTimesEventKsqlRepo;
+
+	@Autowired
 	FilteredLocationEventRepository filteredLocationEventRepository;
 
-	public LocationDataIntegrityProcessor(LocationRepository locationRepository, LocationEventKsqlRepo locationEventKsqlRepo, FilteredLocationEventRepository filteredLocationEventRepository, ApplicationConfig applicationConfig) {
+	public LocationDataIntegrityProcessor(LocationRepository locationRepository, LocationEventKsqlRepo locationEventKsqlRepo, LocationTimesEventKsqlRepo locationTimesEventKsqlRepo, FilteredLocationEventRepository filteredLocationEventRepository, ApplicationConfig applicationConfig) {
 		this.locationRepository = locationRepository;
 		this.locationEventKsqlRepo = locationEventKsqlRepo;
+		this.locationTimesEventKsqlRepo = locationTimesEventKsqlRepo;
 		this.filteredLocationEventRepository = filteredLocationEventRepository;
 		this.applicationConfig = applicationConfig;
 	}
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	private static final String SAP_SITE_INVALID_GLN = "Found invalid GLN for the SapSiteCode";
+
 
 	/**
 	 * For Location Interface, location id and sap site code will be fetched from Mongo and compared with I0882 data.
@@ -108,6 +116,21 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 				additionalLocationsInMongo = (List<String>) CollectionUtils.subtract(locationIdFromMongo, locationIdFromSap);
 
 			}
+		}
+
+		if ((applicationConfig.isShouldEnableTimesEventStreamRecon())) {
+			long windowStart = startTime.toEpochMilli();
+			long windowEnd = endTime.toEpochMilli();
+			List<String> streamData = locationTimesEventKsqlRepo.getLocationTimesFullDocEvents(windowStart, windowEnd);
+			logger.debug("streamData::"  + streamData);
+			List<String> missingLocationTimesEvents = new ArrayList<>();
+			List<FilteredLocationEvent> filteredLocationEventsList = new ArrayList<>();
+			filteredLocationEventsList = filteredLocationEventRepository.findLocationByLastUpdatedBetween(startTime, endTime);
+			logger.debug("filteredLocationTimesEvents"  + filteredLocationEventsList);
+			missingLocationTimesEvents = retrieveMissingLocationTimesEventsInEs(locationIdFromSap, streamData, filteredLocationEventsList);
+			logger.debug("missingLocationTimesEvents"  + missingLocationTimesEvents);
+			dataIntegrityResult.setMissingLocationTimesEvents(missingLocationTimesEvents);
+
 		}
 		logger.debug("additionalLocationsInSap"  + additionalLocationsInSap);
 		logger.debug("additionalLocationsInMongo"  + additionalLocationsInMongo);
@@ -189,6 +212,25 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 		sapSiteCodeFromSap.removeAll(filteredLocationeventsList.stream().map(sapsite -> sapsite.getSapSiteCode()).distinct().collect(Collectors.toList()));
 		missingLocationEventsInEs = sapSiteCodeFromSap;
 		logger.debug("Missing Location Event Ids : " + missingLocationEventsInEs);
+		return missingLocationEventsInEs;
+	}
+
+	private List<String> retrieveMissingLocationTimesEventsInEs(List<String> locationIdFromSap, List<String> streamData, List<FilteredLocationEvent> filteredLocationeventsList) {
+		List<String> missingLocationEventsInEs = new ArrayList<>();
+		locationIdFromSap.removeAll(streamData);
+		//Only one filtering condition is present in extractor times. Same scenario  was already considered for
+		//filtered event collection for location ,so same filtered collection can be used here and pick only the documents
+		//which has matching filteringReason.
+		List<String> filteredLocationTimesEventMatchingReason = filteredLocationeventsList.stream().filter(filteredLocationEvent -> filteredLocationEvent.getFilteredReason().equals(SAP_SITE_INVALID_GLN)).map(FilteredLocationEvent::getSapSiteCode).distinct().collect(Collectors.toList());
+		for (String sapId : filteredLocationTimesEventMatchingReason) {
+			try {
+				locationIdFromSap = locationIdFromSap.stream().filter(locationId -> !locationId.substring(locationId.length() - 5, locationId.length() - 1).equals(sapId)).collect(Collectors.toList());
+			} catch (Exception e) {
+				logger.error("Error on filtering stream in times recon " + e.getMessage());
+			}
+		}
+		missingLocationEventsInEs = locationIdFromSap;
+		logger.debug("Missing Location Times Event Ids : " + missingLocationEventsInEs);
 		return missingLocationEventsInEs;
 	}
 

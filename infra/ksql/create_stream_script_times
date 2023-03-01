@@ -1,0 +1,15 @@
+//DDL for streams that were created for Location Times event recon
+CREATE STREAM LOCATION_TIMES_EVENTS (
+        ID STRING,
+        DATA STRUCT<LOCATIONID STRING>
+        ) WITH (KAFKA_TOPIC='gts-es-ds-a2030-location_times-full_doc_events', KEY_FORMAT='KAFKA', VALUE_FORMAT='JSON');
+
+
+CREATE STREAM LOCATION_TIMES_FULL_DOC_EVENTS_STREAM
+        AS SELECT  SE.ID ID,
+                   SE.DATA->LOCATIONID LOCATIONID
+                   FROM LOCATION_TIMES_EVENTS SE EMIT CHANGES;
+//Above stream got created in prod with
+//WITH (KAFKA_TOPIC='pksqlc-mz8qwSUPPLIER_FULL_DOC_EVENTS_STREAM',
+//        PARTITIONS=1,
+//       REPLICAS=3)
