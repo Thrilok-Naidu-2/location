@@ -133,9 +133,10 @@ public class I0882Parser {
 		return dataIntegrityResult;
 	}
 
-	public I0882Parser(final CommonUtils commonUtils, final DataIntegrityProcessor locationDataIntegrityProcessor) {
+	public I0882Parser(final CommonUtils commonUtils, final DataIntegrityProcessor locationDataIntegrityProcessor, final ApplicationConfig applicationConfig) {
 		this.commonUtils = commonUtils;
 		this.locationDataIntegrityProcessor = locationDataIntegrityProcessor;
+		this.applicationConfig = applicationConfig;
 	}
 
 }
