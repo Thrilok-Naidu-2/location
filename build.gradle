@@ -14,7 +14,7 @@ plugins {
 apply from: 'gradle/utils.gradle'
 apply plugin: "com.github.ManifestClasspath"
 
-System.setProperty("sonar.host.url", "https://sonar-etseun.shsrv.platform.mnscorp.net")
+System.setProperty("sonar.host.url", "https://sonarcloud.io")
 //----- Security (when 'sonar.forceAuthentication' is set to 'true')
 System.setProperty("sonar.projectName", "location-service")
 System.setProperty("sonar.scm.disabled", "true")
@@ -138,7 +138,7 @@ configure(subprojects.findAll {it.name in ["dataextract", "event-generator-all",
     // not stack
     jib {
         from {
-            image = 'gcr.io/distroless/java-debian10:11'
+            image = 'gcr.io/distroless/java11-debian11:latest'
         }
         to {
             image = "${registry}/${rootProject.name}-${name}"
