@@ -14,8 +14,6 @@ plugins {
 apply from: 'gradle/utils.gradle'
 apply plugin: "com.github.ManifestClasspath"
 
-
-
 sourceCompatibility = JavaVersion.VERSION_11
 subprojects {
     repositories {
