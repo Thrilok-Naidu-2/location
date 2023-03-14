@@ -13,4 +13,3 @@ Trigger for MFS-6104
 * triggering new build
 * triggering new build
 * triggering new build
-* triggering new build
