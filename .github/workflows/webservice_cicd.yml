@@ -17,6 +17,7 @@ env:
   APP_NAME: webservice
   APP_TYPE: webservice
   TAG_PREFIX: WEBSERVICE
+  STACKTEST_APP_NAME: stackTest
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_WEBSERVICE}}
 
 jobs:
@@ -125,7 +126,7 @@ jobs:
             ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports.tar
   #  #==========================================================================================
   sonar-quality-gates:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     needs: [initialize, integration-test]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
