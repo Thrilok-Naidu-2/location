@@ -17,6 +17,7 @@ env:
   APP_NAME: webservice
   APP_TYPE: webservice
   TAG_PREFIX: WEBSERVICE
+  STACKTEST_APP_NAME: stackTest
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_WEBSERVICE}}
 
 jobs:
