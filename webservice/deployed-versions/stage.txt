@@ -2,7 +2,7 @@
 # Modifying this file will trigger a redeployment of the app in stage. Proceed with caution.
 # Nb If you wish to re-deploy for a javaopts are change then put a comment in this file. This will re-deploy the same tag with the new java opts
 # Previous tag: 
-# 2.0.19
+# 2.0.20
 #
 # Deploy tag:
-2.0.20
+2.0.26
