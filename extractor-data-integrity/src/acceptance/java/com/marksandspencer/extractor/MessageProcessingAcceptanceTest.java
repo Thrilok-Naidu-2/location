@@ -112,7 +112,6 @@ public class MessageProcessingAcceptanceTest {
 		KAFKA_CONTAINER_EXTENSION.createProducer();
 		Location location = LocationFactory.buildExistingLocation();
 		locationRepository.save(location);
-		dataIntegrityRepository.save(createDataIntegrityResultForScheduler());
 	}
 
 	@AfterEach
@@ -176,6 +175,7 @@ public class MessageProcessingAcceptanceTest {
 
 	@Test
 	public void testDataIntegrityScheduler() {
+		dataIntegrityRepository.save(createDataIntegrityResultForScheduler());
 		Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
 		List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findByLastUpdatedLessThan(purgeLimit);
 		assertEquals(1, dataIntegrityResultsList.size());
