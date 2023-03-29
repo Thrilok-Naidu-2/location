@@ -90,10 +90,6 @@ public class MessageProcessingAcceptanceTest {
 
 	private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 
-	@BeforeEach
-	public void setup() {
-		dataIntegrityRepository.save(createDataIntegrityResultForScheduler());
-	}
 
 	private DataIntegrityResult createDataIntegrityResultForScheduler() {
 		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
@@ -116,6 +112,7 @@ public class MessageProcessingAcceptanceTest {
 		KAFKA_CONTAINER_EXTENSION.createProducer();
 		Location location = LocationFactory.buildExistingLocation();
 		locationRepository.save(location);
+		dataIntegrityRepository.save(createDataIntegrityResultForScheduler());
 	}
 
 	@AfterEach
