@@ -16,10 +16,7 @@ import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.javers.core.metamodel.clazz.EntityDefinition;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.mockito.ArgumentCaptor;
@@ -40,7 +37,14 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAccessor;
 import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -71,6 +75,12 @@ public class LocationUpdateEventAcceptanceTest {
 
     @Captor
     ArgumentCaptor<ILoggingEvent> captor;
+
+    @Value("${scheduler.timezone}")
+    private String timeZone;
+
+    @Value("${scheduler.retentionPeriod}")
+    private long retentionPeriod;
 
     @Value("${kafka.topic}")
     private String topic;
@@ -109,6 +119,12 @@ public class LocationUpdateEventAcceptanceTest {
 
     private final String mockedLocationId = getMockedLocation().getLocationId();
 
+    public static  final String SAPSITECODE = "1477";
+
+    public static final Instant LAST_UPDATED = getInstantForDateTime("12.10.2018 08:36:03", "dd.MM.yyyy HH:mm:ss");
+
+    public static final String FILTERED_REASON = "Found invalid GLN for the SapSiteCode";
+
     private void assertForFilteredEvents(String sapSiteCode, FilteredLocationEvents expected) {
         final FilteredLocationEvents actual = findBySapSiteCode(sapSiteCode);
         assertFilteredEventsHaveSameData(expected, actual);
@@ -142,6 +158,22 @@ public class LocationUpdateEventAcceptanceTest {
                 .getLogger(Logger.ROOT_LOGGER_NAME);
 
         logger.addAppender(appender);
+        filteredLocationRepository.save(createFilteredLocationDataForScheduler());
+    }
+
+    private FilteredLocationEvents createFilteredLocationDataForScheduler() {
+        FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
+        filteredLocationEvents.setSapSiteCode(SAPSITECODE);
+        filteredLocationEvents.setLastUpdated(LAST_UPDATED);
+        filteredLocationEvents.setFilteredReason(FILTERED_REASON);
+        return filteredLocationEvents;
+    }
+
+    @Test
+    public void testPromotionReconScheduler() {
+        Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
+        List<FilteredLocationEvents> filteredLocationEventsList = filteredLocationRepository.findByLastUpdatedLessThan(purgeLimit);
+        Assertions.assertEquals(1, filteredLocationEventsList.size());
     }
 
     @Test
@@ -343,6 +375,14 @@ public class LocationUpdateEventAcceptanceTest {
         location.setLanguage("EN");
         location.setOperatorId("N0100007");
         return location;
+    }
+
+    public static Instant getInstantForDateTime(String dateTime, String pattern) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
+
+        TemporalAccessor temporalAccessor = formatter.parse(dateTime);
+        LocalDateTime localDateTime = LocalDateTime.from(temporalAccessor);
+        return localDateTime.toInstant(ZoneOffset.UTC);
     }
 
 }
