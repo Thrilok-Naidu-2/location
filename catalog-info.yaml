@@ -34,6 +34,9 @@ metadata:
     - url: "https://location-service.dev.platform.mnscorp.net/swagger-ui.html"
       title: Swagger UI
       icon: web
+    - url: "https://confluence.marksandspencer.app/display/EE/ES+Location+Service"
+      title: I005 Message Filtering Conditions
+      icon: web
 spec:
   type: service
   lifecycle: production
