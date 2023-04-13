@@ -11,6 +11,7 @@ public enum ParentGroupType {
     ZGMCCL("StoreClass"),
     ZFDCS("FoodsShapeOfChain"),
     ZFDMG("MinimumSalesPrice"),
+    ZFDDRS("DRSScheme"),
     NOTDEF(LoggingConstants.STRING_NOT_DEFINED);
 
     private String parentGourpName;
