@@ -9,6 +9,7 @@ public enum ParentGroupID {
     ZGMCCL("StoreClass"),
     ZFDCS("FoodsShapeOfChain"),
     ZFDMG("MinimumSalesPrice"),
+    ZFDDRS("DRSScheme"),
     NOTDEF("NotDefined");
 
 

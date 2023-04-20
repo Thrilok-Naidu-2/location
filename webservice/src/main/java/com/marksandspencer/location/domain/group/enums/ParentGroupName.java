@@ -11,6 +11,7 @@ public enum ParentGroupName {
     PromotionEnds,
     FoodsShapeOfChain,
     MinimumSalesPrice,
+    DRSScheme,
     NotDefined;
 
     @Override
