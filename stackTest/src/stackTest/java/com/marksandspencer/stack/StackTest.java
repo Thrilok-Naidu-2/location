@@ -266,6 +266,7 @@ public class StackTest {
     private void assertResponseFieldsAsExpected() throws IOException, JSONException {
         final JsonNode json = getJsonFromHttpResponse(response);
         //  No extra attributes, and non-strict array ordering
+        System.out.println("expected : "+expected.toString()+ "json "+json.toString());
         JSONAssert.assertEquals(expected.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
