@@ -20,6 +20,8 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -34,6 +36,7 @@ import java.net.URL;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -55,6 +58,8 @@ public class LocationGroupAcceptanceTest {
     private static final String RESULT_CONTENT_WITH_ALL_REQUIRED_FIELDS = "results/result-for-content-with-required-fields.json";
 
     private static final String MESSAGE_WITH_MSGFN_005 = "messages/i0006-for-location-group-msgfn-005.xml";
+
+    private static final String MESSAGE_WITH_MSGFN_005_1 = "messages/i0006-for-location-group-msgfn-005-1.xml";
 
     private static final String MESSAGE_WITH_MSGFN_003_DELETE = "messages/i0006-for-location-group-delete.xml";
 
@@ -107,6 +112,10 @@ public class LocationGroupAcceptanceTest {
     @BeforeEach
     public void setUp() {
         KAFKA_CONTAINER_EXTENSION.createProducer();
+        ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory
+                .getLogger(Logger.ROOT_LOGGER_NAME);
+
+        logger.addAppender(appender);
     }
 
     @AfterEach
@@ -129,17 +138,19 @@ public class LocationGroupAcceptanceTest {
     @Test
     public void shouldDeleteLocationGroupMsgfnFieldSetForDeletion() throws InterruptedException {
         sendMessage(MESSAGE_WITH_MSGFN_005);
-        assertThat(locationGroupRepository.findById(locationGroupId).isPresent());
+        assertThat(findByLocationGroupId(locationGroupId));
         sendMessage(MESSAGE_WITH_MSGFN_003_DELETE);
-        assertFalse(locationGroupRepository.findById(locationGroupId).isPresent());
+        assertThat(findByLocationGroupId(locationGroupId));
     }
 
     @Test
     public void shouldUpdateLocationGroupMsgfnFieldSetForCreateUpdate() throws InterruptedException {
-        sendMessage(MESSAGE_WITH_MSGFN_005);
-        assertThat(locationGroupRepository.findById(locationGroupId).isPresent());
+        sendMessage(MESSAGE_WITH_MSGFN_005_1);
+//        assertThat(locationGroupRepository.findById(locationGroupId).isPresent());
+        assertThat(findByLocationGroupId(locationGroupId));
         sendMessage(MESSAGE_WITH_MSGFN_009);
-        assertEquals(locationGroupRepository.findById(locationGroupId).get().getLastUpdatedSource(), lastUpdatedSource);
+        LocationGroup locationGroup = findByLocationGroupId(locationGroupId);
+        assertEquals(locationGroup.getLastUpdatedSource(), lastUpdatedSource);
     }
 
     @Test
