@@ -211,6 +211,7 @@ public class LocationGroupMessageHandler {
                     locationGroupRepository.save(locationGroup);
                     logger.info("Location group saved successfully");
                     refreshAffectedGlnLocationGroups(locationGroup);
+
                 }
                 else if(locationGroupMessage.getOperation() == CrudOperation.DELETE) {
                     locationGroupRepository.deleteById(locationGroupMessage.getLocationGroupId());
