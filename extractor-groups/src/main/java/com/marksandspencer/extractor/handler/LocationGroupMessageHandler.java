@@ -13,7 +13,6 @@ import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import org.apache.commons.collections4.CollectionUtils;
-import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -212,13 +211,12 @@ public class LocationGroupMessageHandler {
                     logger.info("Location group saved successfully");
                     refreshAffectedGlnLocationGroups(locationGroup);
 
-                }
-                else if(locationGroupMessage.getOperation() == CrudOperation.DELETE) {
+                } else if (locationGroupMessage.getOperation() == CrudOperation.DELETE) {
                     locationGroupRepository.deleteById(locationGroupMessage.getLocationGroupId());
                     logger.info("locationGroup is deleted {}", locationGroupMessage.getLocationGroupId());
-                }
-                else
+                } else {
                     logger.warn("Not a valid operationType - {}", locationGroupMessage.getOperation());
+                }
             }
         }
     }
