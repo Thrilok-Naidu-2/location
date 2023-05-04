@@ -138,17 +138,22 @@ public class LocationGroupAcceptanceTest {
     @Test
     public void shouldDeleteLocationGroupMsgfnFieldSetForDeletion() throws InterruptedException {
         sendMessage(MESSAGE_WITH_MSGFN_005);
-        assertThat(findByLocationGroupId(locationGroupId));
+        Thread.sleep(1000);
+        assertTrue(findByLocationGroupId(locationGroupId) != null);
         sendMessage(MESSAGE_WITH_MSGFN_003_DELETE);
-        assertThat(findByLocationGroupId(locationGroupId));
+        Thread.sleep(1000);
+        assertTrue(findByLocationGroupId(locationGroupId) == null);
     }
 
     @Test
     public void shouldUpdateLocationGroupMsgfnFieldSetForCreateUpdate() throws InterruptedException {
         sendMessage(MESSAGE_WITH_MSGFN_005_1);
+        Thread.sleep(1000);
 //        assertThat(locationGroupRepository.findById(locationGroupId).isPresent());
+        LocationGroup locationGroup1 = findByLocationGroupId(locationGroupId);
         assertThat(findByLocationGroupId(locationGroupId));
         sendMessage(MESSAGE_WITH_MSGFN_009);
+        Thread.sleep(1000);
         LocationGroup locationGroup = findByLocationGroupId(locationGroupId);
         assertEquals(locationGroup.getLastUpdatedSource(), lastUpdatedSource);
     }
