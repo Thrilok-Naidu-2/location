@@ -139,23 +139,29 @@ public class LocationGroupAcceptanceTest {
     public void shouldDeleteLocationGroupMsgfnFieldSetForDeletion() throws InterruptedException {
         sendMessage(MESSAGE_WITH_MSGFN_005);
         Thread.sleep(3000);
-        assertTrue(findByLocationGroupId(locationGroupId) != null);
+        LocationGroup locationGroup = locationGroupRepository.findByLocationGroupId(locationGroupId);
+        LocationGroup locationGroup1 = locationGroupRepository.findById(locationGroupId).get();
+        System.out.println(locationGroup1);
+        List <LocationGroup> locationGroups = locationGroupRepository.findAll();
+
+        assertTrue(locationGroupRepository.findById(locationGroupId).isPresent());
         sendMessage(MESSAGE_WITH_MSGFN_003_DELETE);
         Thread.sleep(3000);
-        assertTrue(findByLocationGroupId(locationGroupId) == null);
+        assertTrue(locationGroupRepository.findById(locationGroupId).isEmpty());
     }
 
     @Test
     public void shouldUpdateLocationGroupMsgfnFieldSetForCreateUpdate() throws InterruptedException {
         sendMessage(MESSAGE_WITH_MSGFN_005_1);
         Thread.sleep(3000);
-//        assertThat(locationGroupRepository.findById(locationGroupId).isPresent());
-        LocationGroup locationGroup1 = findByLocationGroupId(locationGroupId);
-        assertThat(findByLocationGroupId(locationGroupId));
+        assertTrue(locationGroupRepository.findById(locationGroupId).isPresent());
+//        LocationGroup locationGroup1 = findByLocationGroupId(locationGroupId);
+//        assertThat(findByLocationGroupId(locationGroupId));
         sendMessage(MESSAGE_WITH_MSGFN_009);
         Thread.sleep(3000);
-        LocationGroup locationGroup = findByLocationGroupId(locationGroupId);
-        assertEquals(locationGroup.getLastUpdatedSource(), lastUpdatedSource);
+        assertEquals(locationGroupRepository.findById(locationGroupId).get().getLastUpdatedSource(), lastUpdatedSource);
+//        LocationGroup locationGroup = findByLocationGroupId(locationGroupId);
+//        assertEquals(locationGroup.getLastUpdatedSource(), lastUpdatedSource);
     }
 
     @Test
