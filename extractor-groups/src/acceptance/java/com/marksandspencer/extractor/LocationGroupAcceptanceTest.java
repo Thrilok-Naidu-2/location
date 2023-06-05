@@ -139,7 +139,7 @@ public class LocationGroupAcceptanceTest {
     public void shouldDeleteLocationGroupMsgfnFieldSetForDeletion() throws InterruptedException {
         sendMessage(MESSAGE_WITH_MSGFN_005);
         Thread.sleep(3000);
-        LocationGroup locationGroup = locationGroupRepository.findByLocationGroupId(locationGroupId);
+//        LocationGroup locationGroup = locationGroupRepository.findByLocationGroupId(locationGroupId);
         LocationGroup locationGroup1 = locationGroupRepository.findById(locationGroupId).get();
         System.out.println(locationGroup1);
         List <LocationGroup> locationGroups = locationGroupRepository.findAll();
