@@ -151,7 +151,7 @@ public class LocationGroupAcceptanceTest {
         Thread.sleep(3000);
 //        assertThat(locationGroupRepository.findById(locationGroupId).isPresent());
         LocationGroup locationGroup1 = findByLocationGroupId(locationGroupId);
-        assertThat(findByLocationGroupId(locationGroupId));
+        assertTrue(findByLocationGroupId(locationGroupId) != null);
         sendMessage(MESSAGE_WITH_MSGFN_009);
         Thread.sleep(3000);
         LocationGroup locationGroup = findByLocationGroupId(locationGroupId);
