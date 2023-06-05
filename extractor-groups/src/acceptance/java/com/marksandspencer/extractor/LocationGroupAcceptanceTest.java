@@ -143,7 +143,6 @@ public class LocationGroupAcceptanceTest {
         LocationGroup locationGroup1 = locationGroupRepository.findById(locationGroupId).get();
         System.out.println(locationGroup1);
         List <LocationGroup> locationGroups = locationGroupRepository.findAll();
-
         assertTrue(locationGroupRepository.findById(locationGroupId).isPresent());
         sendMessage(MESSAGE_WITH_MSGFN_003_DELETE);
         Thread.sleep(3000);
