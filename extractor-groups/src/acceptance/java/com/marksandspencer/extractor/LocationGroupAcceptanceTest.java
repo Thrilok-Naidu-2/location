@@ -67,7 +67,7 @@ public class LocationGroupAcceptanceTest {
 
     private static final String MESSAGE_WITH_MSGFN_UNDEFINED = "messages/i0006-for-location-group-msgfn-undefined.xml";
 
-    private static final String locationGroupId = "ZORI";
+    private static final String locationGroupId = "ZROI";
 
     private static final Instant lastUpdatedSource = Instant.parse("2023-05-03T12:00:00Z");
 
