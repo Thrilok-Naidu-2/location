@@ -140,12 +140,6 @@ public class LocationGroupAcceptanceTest {
         sendMessage(MESSAGE_WITH_MSGFN_005);
         Thread.sleep(3000);
         Optional<LocationGroup> locationGroup = locationGroupRepository.findById(locationGroupId);
-//        List<LocationGroup> locationGroup1 = locationGroupRepository.findAll();
-        System.out.println(locationGroup.get());
-//        List <LocationGroup> locationGroups = locationGroupRepository.findAll();
-//        assertTrue(locationGroupRepository.findById(locationGroupId).isPresent());
-//        boolean b = locationGroup1.stream().anyMatch(locationGroup -> locationGroup.getLocationGroupId().equals(locationGroupId));
-//        assertTrue(b);
         assertTrue(locationGroup.get().getLocationGroupId().equals(locationGroupId));
         sendMessage(MESSAGE_WITH_MSGFN_003_DELETE);
         Thread.sleep(3000);
@@ -156,17 +150,11 @@ public class LocationGroupAcceptanceTest {
     public void shouldUpdateLocationGroupMsgfnFieldSetForCreateUpdate() throws InterruptedException {
         sendMessage(MESSAGE_WITH_MSGFN_005_1);
         Thread.sleep(3000);
-        assertThat(locationGroupRepository.findById(locationGroupId).isPresent());
-        LocationGroup locationGroup1 = findByLocationGroupId(locationGroupId);
-        assertTrue(findByLocationGroupId(locationGroupId) != null);
         assertTrue(locationGroupRepository.findById(locationGroupId).isPresent());
-//        LocationGroup locationGroup1 = findByLocationGroupId(locationGroupId);
-//        assertThat(findByLocationGroupId(locationGroupId));
-       sendMessage(MESSAGE_WITH_MSGFN_009);
+        sendMessage(MESSAGE_WITH_MSGFN_009);
         Thread.sleep(3000);
+        assertTrue(locationGroupRepository.findById(locationGroupId).isPresent());
         assertEquals(locationGroupRepository.findById(locationGroupId).get().getLastUpdatedSource(), lastUpdatedSource);
-//        LocationGroup locationGroup = findByLocationGroupId(locationGroupId);
-//        assertEquals(locationGroup.getLastUpdatedSource(), lastUpdatedSource);
     }
 
     @Test
