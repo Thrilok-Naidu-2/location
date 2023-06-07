@@ -21,7 +21,9 @@ import java.time.Instant;
 @Document(collection = "#{@applicationConfig.getLocationGroupMastercollectionName()}")
 public class LocationGroup {
 
+    @JsonProperty
     @Id
+    @Field(value = "_id")
     private String locationGroupId;
 
     @JsonProperty
