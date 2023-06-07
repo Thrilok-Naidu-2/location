@@ -139,13 +139,14 @@ public class LocationGroupAcceptanceTest {
     public void shouldDeleteLocationGroupMsgfnFieldSetForDeletion() throws InterruptedException {
         sendMessage(MESSAGE_WITH_MSGFN_005);
         Thread.sleep(3000);
-//        LocationGroup locationGroup = locationGroupRepository.findByLocationGroupId(locationGroupId);
-        List<LocationGroup> locationGroup1 = locationGroupRepository.findAll();
-        System.out.println(locationGroup1);
+        Optional<LocationGroup> locationGroup = locationGroupRepository.findById(locationGroupId);
+//        List<LocationGroup> locationGroup1 = locationGroupRepository.findAll();
+        System.out.println(locationGroup.get());
 //        List <LocationGroup> locationGroups = locationGroupRepository.findAll();
 //        assertTrue(locationGroupRepository.findById(locationGroupId).isPresent());
-        boolean b = locationGroup1.stream().anyMatch(locationGroup -> locationGroup.getLocationGroupId().equals(locationGroupId));
-        assertTrue(b);
+//        boolean b = locationGroup1.stream().anyMatch(locationGroup -> locationGroup.getLocationGroupId().equals(locationGroupId));
+//        assertTrue(b);
+        assertTrue(locationGroup.get().getLocationGroupId().equals(locationGroupId));
         sendMessage(MESSAGE_WITH_MSGFN_003_DELETE);
         Thread.sleep(3000);
         assertTrue(locationGroupRepository.findById(locationGroupId).isEmpty());
