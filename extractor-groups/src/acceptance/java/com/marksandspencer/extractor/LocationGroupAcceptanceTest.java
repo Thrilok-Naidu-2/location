@@ -140,10 +140,12 @@ public class LocationGroupAcceptanceTest {
         sendMessage(MESSAGE_WITH_MSGFN_005);
         Thread.sleep(3000);
 //        LocationGroup locationGroup = locationGroupRepository.findByLocationGroupId(locationGroupId);
-        LocationGroup locationGroup1 = locationGroupRepository.findById(locationGroupId).get();
+        List<LocationGroup> locationGroup1 = locationGroupRepository.findAll();
         System.out.println(locationGroup1);
-        List <LocationGroup> locationGroups = locationGroupRepository.findAll();
-        assertTrue(locationGroupRepository.findById(locationGroupId).isPresent());
+//        List <LocationGroup> locationGroups = locationGroupRepository.findAll();
+//        assertTrue(locationGroupRepository.findById(locationGroupId).isPresent());
+        boolean b = locationGroup1.stream().anyMatch(locationGroup -> locationGroup.getLocationGroupId().equals(locationGroupId));
+        assertTrue(b);
         sendMessage(MESSAGE_WITH_MSGFN_003_DELETE);
         Thread.sleep(3000);
         assertTrue(locationGroupRepository.findById(locationGroupId).isEmpty());
