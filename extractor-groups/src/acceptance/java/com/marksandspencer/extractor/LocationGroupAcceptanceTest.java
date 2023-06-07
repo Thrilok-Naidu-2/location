@@ -69,6 +69,8 @@ public class LocationGroupAcceptanceTest {
 
     private static final String locationGroupId = "ZROI";
 
+    private static final String locationGroupId1 = "ZSIR";
+
     private static final Instant lastUpdatedSource = Instant.parse("2023-05-03T12:00:00Z");
 
     @Mock
@@ -150,11 +152,11 @@ public class LocationGroupAcceptanceTest {
     public void shouldUpdateLocationGroupMsgfnFieldSetForCreateUpdate() throws InterruptedException {
         sendMessage(MESSAGE_WITH_MSGFN_005_1);
         Thread.sleep(3000);
-        assertTrue(locationGroupRepository.findById(locationGroupId).isPresent());
+        assertTrue(locationGroupRepository.findById(locationGroupId1).isPresent());
         sendMessage(MESSAGE_WITH_MSGFN_009);
         Thread.sleep(3000);
-        assertTrue(locationGroupRepository.findById(locationGroupId).isPresent());
-        assertEquals(locationGroupRepository.findById(locationGroupId).get().getLastUpdatedSource(), lastUpdatedSource);
+        assertTrue(locationGroupRepository.findById(locationGroupId1).isPresent());
+        assertEquals(locationGroupRepository.findById(locationGroupId1).get().getLastUpdatedSource(), lastUpdatedSource);
     }
 
     @Test
