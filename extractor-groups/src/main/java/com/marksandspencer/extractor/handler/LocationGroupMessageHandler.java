@@ -201,14 +201,22 @@ public class LocationGroupMessageHandler {
     private void persistLocationGroupList(List<LocationGroupMessage> locationGroupMessageList, Map<String, Object> messageMetaData) {
         for (LocationGroupMessage locationGroupMessage : locationGroupMessageList) {
             if (!isOutOfSequenceLocationGroupMessage(locationGroupMessage.getLocationGroupId(), (Instant) messageMetaData.get(CREATED_TIMESTAMP))) {
-                LocationGroup locationGroup = new LocationGroup();
-                updateLocationGroupMetaData(locationGroup, messageMetaData);
-                locationGroup.setLocationGroupId(locationGroupMessage.getLocationGroupId());
-                locationGroup.setParentGroupId(locationGroupMessage.getParentGroupId());
-                locationGroup.setGroupName(locationGroupMessage.getLocationGroupName());
-                locationGroupRepository.save(locationGroup);
-                logger.info("Location group saved successfully");
-                refreshAffectedGlnLocationGroups(locationGroup);
+                if (locationGroupMessage.getOperation() == CrudOperation.CREATE_UPDATE) {
+                    LocationGroup locationGroup = new LocationGroup();
+                    updateLocationGroupMetaData(locationGroup, messageMetaData);
+                    locationGroup.setLocationGroupId(locationGroupMessage.getLocationGroupId());
+                    locationGroup.setParentGroupId(locationGroupMessage.getParentGroupId());
+                    locationGroup.setGroupName(locationGroupMessage.getLocationGroupName());
+                    locationGroupRepository.save(locationGroup);
+                    logger.info("Location group saved successfully");
+                    refreshAffectedGlnLocationGroups(locationGroup);
+
+                } else if (locationGroupMessage.getOperation() == CrudOperation.DELETE) {
+                    locationGroupRepository.deleteById(locationGroupMessage.getLocationGroupId());
+                    logger.info("locationGroup is deleted {}", locationGroupMessage.getLocationGroupId());
+                } else {
+                    logger.warn("Not a valid operationType - {}", locationGroupMessage.getOperation());
+                }
             }
         }
     }

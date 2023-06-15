@@ -1,5 +1,8 @@
 package com.marksandspencer.extractor;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.Appender;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -14,6 +17,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
+import org.mockito.Mock;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -25,13 +33,17 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.verify;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -44,6 +56,28 @@ public class LocationGroupAcceptanceTest {
     private static final String MESSAGE_CONTENT_WITH_INVALID_PARENT_GROUP = "messages/i0006-for-content-with-invalid-parent-group-field.xml";
 
     private static final String RESULT_CONTENT_WITH_ALL_REQUIRED_FIELDS = "results/result-for-content-with-required-fields.json";
+
+    private static final String MESSAGE_WITH_MSGFN_005 = "messages/i0006-for-location-group-msgfn-005.xml";
+
+    private static final String MESSAGE_WITH_MSGFN_005_1 = "messages/i0006-for-location-group-msgfn-005-1.xml";
+
+    private static final String MESSAGE_WITH_MSGFN_003_DELETE = "messages/i0006-for-location-group-delete.xml";
+
+    private static final String MESSAGE_WITH_MSGFN_009 = "messages/i0006-for-location-group-msgfn-009.xml";
+
+    private static final String MESSAGE_WITH_MSGFN_UNDEFINED = "messages/i0006-for-location-group-msgfn-undefined.xml";
+
+    private static final String locationGroupId = "ZROI";
+
+    private static final String locationGroupId1 = "ZSIR";
+
+    private static final Instant lastUpdatedSource = Instant.parse("2023-05-03T12:00:00Z");
+
+    @Mock
+    Appender<ILoggingEvent> appender;
+
+    @Captor
+    ArgumentCaptor<ILoggingEvent> captor;
 
     @Value("${kafka.topic}")
     private String topic;
@@ -80,11 +114,15 @@ public class LocationGroupAcceptanceTest {
     @BeforeEach
     public void setUp() {
         KAFKA_CONTAINER_EXTENSION.createProducer();
+        ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory
+                .getLogger(Logger.ROOT_LOGGER_NAME);
+
+        logger.addAppender(appender);
     }
 
     @AfterEach
     public void tearDown() {
-
+        locationGroupRepository.deleteAll();
     }
 
     @Test
@@ -99,6 +137,40 @@ public class LocationGroupAcceptanceTest {
         assertStoredLocationGroupIsAs(null);
     }
 
+    @Test
+    public void shouldDeleteLocationGroupMsgfnFieldSetForDeletion() throws InterruptedException {
+        sendMessage(MESSAGE_WITH_MSGFN_005);
+        Thread.sleep(3000);
+        Optional<LocationGroup> locationGroup = locationGroupRepository.findById(locationGroupId);
+        assertTrue(locationGroup.get().getLocationGroupId().equals(locationGroupId));
+        sendMessage(MESSAGE_WITH_MSGFN_003_DELETE);
+        Thread.sleep(3000);
+        assertTrue(locationGroupRepository.findById(locationGroupId).isEmpty());
+    }
+
+    @Test
+    public void shouldUpdateLocationGroupMsgfnFieldSetForCreateUpdate() throws InterruptedException {
+        sendMessage(MESSAGE_WITH_MSGFN_005_1);
+        Thread.sleep(3000);
+        assertTrue(locationGroupRepository.findById(locationGroupId1).isPresent());
+        sendMessage(MESSAGE_WITH_MSGFN_009);
+        Thread.sleep(3000);
+        assertTrue(locationGroupRepository.findById(locationGroupId1).isPresent());
+        assertEquals(locationGroupRepository.findById(locationGroupId1).get().getLastUpdatedSource(), lastUpdatedSource);
+    }
+
+    @Test
+    public void assertionOfLogWhenMsgfnIsUndefined() throws InterruptedException {
+        sendMessage(MESSAGE_WITH_MSGFN_UNDEFINED);
+        String logmsg = "Not a valid operationType - UNDEFINED";
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        assertTrue(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.WARN.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(logmsg::equals)
+        );
+    }
 
     private void assertStoredLocationGroupIsAs(String jsonFileName) throws URISyntaxException, IOException {
         LocationGroup result = getSingleResult();
