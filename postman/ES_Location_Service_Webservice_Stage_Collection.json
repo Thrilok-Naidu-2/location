@@ -1,0 +1,352 @@
+{
+	"info": {
+		"_postman_id": "a9bbaa10-f8f5-4dd7-b885-9f5cfab0e5be",
+		"name": "ES_Location_Service_Webservice_Stage",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28649600"
+	},
+	"item": [
+		{
+			"name": "GET_getSapCodeLocation",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "****************************",
+						"type": "text"
+					},
+					{
+						"key": "",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"url": {
+					"raw": "https://location-service-stage-eun.ies.apps.mnscorpdev.net/api/locations/v1/details?sapSiteCode=0264",
+					"protocol": "https",
+					"host": [
+						"location-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"locations",
+						"v1",
+						"details"
+					],
+					"query": [
+						{
+							"key": "sapSiteCode",
+							"value": "0264"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST_getLocations",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "******************************",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"locationId\": [\r\n    \"5012068002648\"\r\n  ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://location-service-stage-eun.ies.apps.mnscorpdev.net/api/locations/v1/details?sapSiteCode=0264",
+					"protocol": "https",
+					"host": [
+						"location-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"locations",
+						"v1",
+						"details"
+					],
+					"query": [
+						{
+							"key": "sapSiteCode",
+							"value": "0264"
+						},
+						{
+							"key": "",
+							"value": "",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST_getSapCodeLocations",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "************************************",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"sapSiteCode\": [\r\n    \"0264\"\r\n  ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://location-service-stage-eun.ies.apps.mnscorpdev.net/api/locations/v1/details/sapSiteCode",
+					"protocol": "https",
+					"host": [
+						"location-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"locations",
+						"v1",
+						"details",
+						"sapSiteCode"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET_getLocationByLocationId",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "*********************************",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://location-service-stage-eun.ies.apps.mnscorpdev.net/api/locations/v1/id/5012068002648",
+					"protocol": "https",
+					"host": [
+						"location-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"locations",
+						"v1",
+						"id",
+						"5012068002648"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST_getLocations",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "**************************************",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"locationId\": [\r\n    \"5012068002648\"\r\n  ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://location-service-stage-eun.ies.apps.mnscorpdev.net/api/locations/v1/ids",
+					"protocol": "https",
+					"host": [
+						"location-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"locations",
+						"v1",
+						"ids"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET_getAllLocations",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "************************************",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://location-service-stage-eun.ies.apps.mnscorpdev.net/api/locations/v1/listing",
+					"protocol": "https",
+					"host": [
+						"location-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"locations",
+						"v1",
+						"listing"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET_searchLocations",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "****************************************",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://location-service-stage-eun.ies.apps.mnscorpdev.net/api/locations/v1/search",
+					"protocol": "https",
+					"host": [
+						"location-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"locations",
+						"v1",
+						"search"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET_getLocationGroupById",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "******************************************",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://location-service-stage-eun.ies.apps.mnscorpdev.net/api/locations/v1/locationgroup/5012068002754",
+					"protocol": "https",
+					"host": [
+						"location-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"locations",
+						"v1",
+						"locationgroup",
+						"5012068002754"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET_getLocationTimes",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "******************************************",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://location-service-stage-eun.ies.apps.mnscorpdev.net/api/locations/v1/times/5012068002754",
+					"protocol": "https",
+					"host": [
+						"location-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"locations",
+						"v1",
+						"times",
+						"5012068002754"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
