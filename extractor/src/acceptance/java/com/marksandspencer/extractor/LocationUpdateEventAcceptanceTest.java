@@ -16,7 +16,11 @@ import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.javers.core.metamodel.clazz.EntityDefinition;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.mockito.ArgumentCaptor;
@@ -119,7 +123,7 @@ public class LocationUpdateEventAcceptanceTest {
 
     private final String mockedLocationId = getMockedLocation().getLocationId();
 
-    public static  final String SAPSITECODE = "1477";
+    public static final String SAPSITECODE = "1477";
 
     public static final Instant LAST_UPDATED = getInstantForDateTime("12.10.2018 08:36:03", "dd.MM.yyyy HH:mm:ss");
 
@@ -136,7 +140,7 @@ public class LocationUpdateEventAcceptanceTest {
 
     private void assertFilteredEventsHaveSameData(final FilteredLocationEvents expectedSapSiteCode, final FilteredLocationEvents actualSapSiteCode) {
         final Javers javers = JaversBuilder.javers()
-                .registerEntity(new EntityDefinition(FilteredLocationEvents.class, "sapSiteCode", Arrays.asList("lastUpdated","filteredReason")))
+                .registerEntity(new EntityDefinition(FilteredLocationEvents.class, "sapSiteCode", Arrays.asList("lastUpdated", "filteredReason")))
                 .build();
         final Diff diff = javers.compare(expectedSapSiteCode, actualSapSiteCode);
         assertThat(diff.getChanges()).hasSize(0);
@@ -182,7 +186,6 @@ public class LocationUpdateEventAcceptanceTest {
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(300);
     }
-
 
 
     @Test
@@ -245,23 +248,23 @@ public class LocationUpdateEventAcceptanceTest {
         );
     }
 
-   @Test
-   public void processKafkaMessageForInvalidCheckSum() throws Exception {
-       final String logmsg = "EAN-13 CheckSum validation failed for GLN 501206800066 with given check digit 0 for the SapSiteCode 0066. Expected check digit is - 8";
-       final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidCheckSum);
-       FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForInvalidCheckSum();
-       putMessageOnKafka(topic, messageForLocationUpdate);
-       listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-       Thread.sleep(500);
-       verify(appender, atLeastOnce()).doAppend(captor.capture());
-       assertTrue(
-               captor.getAllValues().stream()
-                       .filter(event -> Level.WARN.equals(event.getLevel()))
-                       .map(ILoggingEvent::getFormattedMessage)
-                       .anyMatch(logmsg::equals)
-       );
-       assertForFilteredEvents(I0005MessageFactory.SAP_SITE_CODE_1, expected);
-   }
+    @Test
+    public void processKafkaMessageForInvalidCheckSum() throws Exception {
+        final String logmsg = "EAN-13 CheckSum validation failed for GLN 501206800066 with given check digit 0 for the SapSiteCode 0066. Expected check digit is - 8";
+        final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidCheckSum);
+        FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForInvalidCheckSum();
+        putMessageOnKafka(topic, messageForLocationUpdate);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(500);
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        assertTrue(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.WARN.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(logmsg::equals)
+        );
+        assertForFilteredEvents(I0005MessageFactory.SAP_SITE_CODE_1, expected);
+    }
 
 
     @Test

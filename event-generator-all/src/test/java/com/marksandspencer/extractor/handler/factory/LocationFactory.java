@@ -3,13 +3,10 @@ package com.marksandspencer.extractor.handler.factory;
 import com.marksandspencer.extractor.domain.kafka.FullDocument;
 import com.marksandspencer.extractor.domain.kafka.Location;
 import com.marksandspencer.utils.datetime.DateParserUtils;
-import com.thoughtworks.xstream.converters.time.LocalDateTimeConverter;
 
 import java.time.Instant;
 
 public class LocationFactory {
-
-    private static LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
 
     private static final Instant LAST_UPDATED_SOURCE = convertStringToInstant("2017-02-17T14:24:13");
 

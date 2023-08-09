@@ -1,6 +1,14 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.domain.*;
+import com.marksandspencer.extractor.domain.TestLocationStatus;
+import com.marksandspencer.extractor.domain.Facilities;
+import com.marksandspencer.extractor.domain.StockMaintainIndicator;
+import com.marksandspencer.extractor.domain.TestLocation;
+import com.marksandspencer.extractor.domain.TestOutputEvent;
+import com.marksandspencer.extractor.domain.Address;
+import com.marksandspencer.extractor.domain.Email;
+import com.marksandspencer.extractor.domain.Telephone;
+
 import com.marksandspencer.extractor.domain.enums.LocationEnums;
 import com.marksandspencer.utils.datetime.DateParserUtils;
 

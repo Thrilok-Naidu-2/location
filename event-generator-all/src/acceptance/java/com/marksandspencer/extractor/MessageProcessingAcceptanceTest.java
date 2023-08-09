@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import com.marksandspencer.extractor.domain.TestOutputEvent;
-import com.marksandspencer.extractor.domain.event.OutputEvent;
 import com.marksandspencer.extractor.domain.kafka.InputEvent;
 import com.marksandspencer.extractor.factory.OutputEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
@@ -122,7 +121,7 @@ public class MessageProcessingAcceptanceTest {
             if (receivedLocationEvent.count() == 0) {
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
-                   break;
+                    break;
                 } else {
                     continue;
                 }

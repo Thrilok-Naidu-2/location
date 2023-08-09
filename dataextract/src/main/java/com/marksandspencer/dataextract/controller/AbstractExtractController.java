@@ -6,7 +6,9 @@ import com.marksandspencer.dataextract.exception.RequestHeaderMissingException;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -25,6 +27,8 @@ public abstract class AbstractExtractController {
     protected final DataExtractService dataExtractService;
 
     protected final ResponseBuilder responseBuilder;
+
+    HttpHeaders headers = new HttpHeaders();
 
     protected AbstractExtractController(
             DataExtractService dataExtractService,
@@ -46,12 +50,12 @@ public abstract class AbstractExtractController {
     @ExceptionHandler(Throwable.class)
     public ResponseEntity<DataExtractResponse> genericExceptionHandler(Throwable throwable) {
         UUID uuid = UUID.randomUUID();
-
+        headers.setContentType(MediaType.APPLICATION_JSON);
         logger.error("Caught by generic exception handler. Reference: " + uuid, throwable);
 
         DataExtractResponse dataExtractResponse = responseBuilder.createErrorReponse(ERROR_MESSAGE_HEAD + uuid);
 
-        return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
+        return new ResponseEntity<>(dataExtractResponse, headers, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     @ExceptionHandler({ RequestHeaderMissingException.class})
@@ -59,12 +63,13 @@ public abstract class AbstractExtractController {
     @ResponseBody
     public ResponseEntity<DataExtractResponse> handleApplicationHeaderMissing(RequestHeaderMissingException exception) {
         UUID uuid = UUID.randomUUID();
+        headers.setContentType(MediaType.APPLICATION_JSON);
 
         logger.info(APPLICATION_NAME_MISSING + uuid, exception);
 
         DataExtractResponse dataExtractResponse = responseBuilder.createErrorReponse(APPLICATION_NAME_MISSING);
 
-        return new ResponseEntity<>(dataExtractResponse, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(dataExtractResponse, headers, HttpStatus.BAD_REQUEST);
     }
 
 }

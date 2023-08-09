@@ -5,10 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import com.marksandspencer.location.domain.Location;
-
-import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
 import java.util.List;
 
 /**
@@ -20,13 +16,6 @@ import java.util.List;
         "locations"
         })
 @JsonRootName(value = "locations")
-@XmlType(propOrder = {
-		"locations"
-		})
-// the below two lines put a wrapper around the json
-//@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
-//@JsonTypeName("locations")
-@XmlRootElement(name = "locations")
 public class LocationListWrapper {
 
     @JsonProperty("locations")
@@ -39,7 +28,6 @@ public class LocationListWrapper {
         this.locations = locations;
     }
 
-	@XmlElement(name = "location")
     public List<Location> getLocations() {
         return locations;
     }

@@ -47,7 +47,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @ActiveProfiles("test")
-@EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
+@EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = {"listeners=PLAINTEXT://localhost:9092", "port=9092"})
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class LocationEventKsqlRepoIntegrationTest {
 
@@ -65,7 +65,6 @@ public class LocationEventKsqlRepoIntegrationTest {
 
     @Autowired
     Client client;
-
 
 
     private static KafkaTemplate<DataIntegrityResult, String> template;
@@ -89,16 +88,16 @@ public class LocationEventKsqlRepoIntegrationTest {
     public void setUpData() throws ExecutionException, InterruptedException {
 
         List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put("sapsitecode", "0036").put("id","1"),
-                new KsqlObject().put("sapsitecode", "0037").put("id","2"),
-                new KsqlObject().put("sapsitecode", "2178").put("id","3"));
+                new KsqlObject().put("sapsitecode", "0036").put("id", "1"),
+                new KsqlObject().put("sapsitecode", "0037").put("id", "2"),
+                new KsqlObject().put("sapsitecode", "2178").put("id", "3"));
         insert(rows).join();
         Thread.sleep(5000);
 
     }
 
     @BeforeEach
-    public void setUp(){
+    public void setUp() {
         template = buildKafkaTemplate();
         template.setDefaultTopic(topic);
     }
@@ -109,8 +108,8 @@ public class LocationEventKsqlRepoIntegrationTest {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_LOCATION);
-        dataIntegrityResults=dataIntegrityRepository.findAll();
-        assertEquals(0,dataIntegrityResults.get(0).getMissingLocationEvents().size());
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        assertEquals(0, dataIntegrityResults.get(0).getMissingLocationEvents().size());
 
     }
 
@@ -119,9 +118,9 @@ public class LocationEventKsqlRepoIntegrationTest {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_MISSING_LOCATION);
-        dataIntegrityResults=dataIntegrityRepository.findAll();
-        assertEquals(1,dataIntegrityResults.get(0).getMissingLocationEvents().size());
-        assertEquals("2580",dataIntegrityResults.get(0).getMissingLocationEvents().get(0));
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        assertEquals(1, dataIntegrityResults.get(0).getMissingLocationEvents().size());
+        assertEquals("2580", dataIntegrityResults.get(0).getMissingLocationEvents().get(0));
 
     }
 

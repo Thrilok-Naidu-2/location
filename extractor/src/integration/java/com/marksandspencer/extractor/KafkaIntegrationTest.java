@@ -92,6 +92,7 @@ public class KafkaIntegrationTest {
     @Autowired
     private MongoTemplate mongoTemplate;
 
+
     private static KafkaTemplate<Location, String> template;
 
     private final List<LocationMessage> messages = new ArrayList<>();

@@ -2,10 +2,6 @@ package com.marksandspencer.location.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.utils.logging.LoggingFilter;
-import com.mongodb.ConnectionString;
-import com.mongodb.MongoClientSettings;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoClients;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -22,7 +18,6 @@ import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.util.List;
 
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @Configuration
 @EnableWebMvc
@@ -63,21 +58,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
 		resolver.setFallbackPageable(PageRequest.of(0, 7));
 		argumentResolvers.add(resolver);
-	}
-
-	@Bean
-	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
-		return MongoClientSettings
-				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
-				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
-				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
-						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
-				.build();
-	}
-
-	@Bean
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
-		return MongoClients.create(mongoClientSettings(databaseConfig));
 	}
 
 	public String getCollectionName() {

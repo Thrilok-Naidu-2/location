@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.domain;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.helper.CustomEpochMilliLocalTimeIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalTimeIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalTimeIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;

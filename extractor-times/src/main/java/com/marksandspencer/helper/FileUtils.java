@@ -2,6 +2,7 @@ package com.marksandspencer.helper;
 
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
+import com.thoughtworks.xstream.security.NoTypePermission;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -42,6 +43,8 @@ public class FileUtils {
         final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
+        xStream.addPermission(NoTypePermission.NONE); //forbid everything
+		xStream.allowTypes(new Class[]{className});
         if (isClassAliasNeeded) {
             xStream.alias(classAliasName, className);
         }

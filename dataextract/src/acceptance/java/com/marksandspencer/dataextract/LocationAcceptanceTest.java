@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.dataextract.configuration.LocationConfig;
 import com.marksandspencer.dataextract.configuration.LocationExtractConfig;
 import com.marksandspencer.dataextract.domain.Location;
 import com.marksandspencer.dataextract.repository.LocationRepository;
@@ -10,7 +9,6 @@ import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 
-import java.net.URI;
 
 import static java.util.Arrays.asList;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -27,8 +25,6 @@ public class LocationAcceptanceTest extends BaseExtractAcceptanceTests {
 
     private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-locations.schema.json";
 
-    @Autowired
-    private LocationConfig locationConfig;
 
     @Autowired
     private LocationRepository locationRepository;
@@ -60,10 +56,6 @@ public class LocationAcceptanceTest extends BaseExtractAcceptanceTests {
         return DATA_EXTRACT_PATH;
     }
 
-    @Override
-    protected URI getBaseUrl() {
-        return locationConfig.getEndpoint();
-    }
 
     @Override
     protected String getResourceUrlHead() {

@@ -9,7 +9,6 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.marksandspencer.location.domain.LocationListing;
 import org.springframework.data.domain.PageImpl;
 
-import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  * This is a class to create a list of LocationListing objects.
@@ -23,7 +22,6 @@ import javax.xml.bind.annotation.XmlRootElement;
 // the below two lines put a wrapper around the json
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
 @JsonTypeName("locations")
-@XmlRootElement(name = "locations")
 public class LocationListingListWrapper {
 
 	@JsonProperty("listing")

@@ -15,8 +15,9 @@ import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.service.LocationService;
 import com.marksandspencer.location.exception.ValidationException;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -32,6 +33,8 @@ import org.springframework.beans.factory.annotation.Value;
 import javax.validation.Valid;
 import java.io.IOException;
 import java.net.URL;
+
+import static io.swagger.v3.oas.annotations.enums.ParameterIn.QUERY;
 
 @RestController
 @RequestMapping(value = "/api/locations", produces = {"application/json"})
@@ -55,13 +58,13 @@ public class LocationController {
      * @param pageable what to sort by and order in which to sort .i.e asc or dsc.
      * @return {@link LocationListingListWrapper}
      */
-	@ApiImplicitParams({
-			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
-					value = "Results page you want to retrieve (0..N)"),
-			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-					value = "Number of records per page."),
-			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-					value = "Sorting criteria in the format: property(,asc|desc). "
+	@Parameters( {
+			@Parameter(name = "page", schema = @Schema(implementation = Integer.class), in = QUERY,
+					description  = "Results page you want to retrieve (0..N)"),
+			@Parameter(name = "size", schema = @Schema(implementation = Integer.class), in = QUERY,
+					description  = "Number of records per page."),
+			@Parameter(name = "sort", schema = @Schema(implementation = String.class), in = QUERY,
+					description  = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET,  produces = {"application/json"})
@@ -77,13 +80,13 @@ public class LocationController {
 	 * @return {@link LocationListingListWrapper}
 	 */
 	@RequestMapping(value = "/v1/search", method = RequestMethod.GET, produces = "application/json")
-	@ApiImplicitParams({
-			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
-					value = "Results page you want to retrieve (0..N)"),
-			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-					value = "Number of records per page."),
-			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-					value = "Sorting criteria in the format: property(,asc|desc). "
+	@Parameters( {
+			@Parameter(name = "page", schema = @Schema(implementation = Integer.class), in = QUERY,
+					description  = "Results page you want to retrieve (0..N)"),
+			@Parameter(name = "size", schema = @Schema(implementation = Integer.class), in = QUERY,
+					description  = "Number of records per page."),
+			@Parameter(name = "sort", schema = @Schema(implementation = String.class), in = QUERY,
+					description  = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")
 					})

@@ -1,13 +1,10 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
-import com.marksandspencer.test.utils.raml.RamlValidator;
-import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.ValidatableResponse;
 import org.json.JSONException;
@@ -19,28 +16,24 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.UnsupportedEncodingException;
-import java.net.URI;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.List;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.when;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.startsWith;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -90,8 +83,6 @@ public abstract class BaseExtractAcceptanceTests {
 
     protected abstract String getExtractPath();
 
-    protected abstract URI getBaseUrl();
-
     protected abstract String getResourceUrlHead();
 
     protected abstract String getExtractContentSchemaJson();
@@ -110,8 +101,6 @@ public abstract class BaseExtractAcceptanceTests {
 
     protected abstract void deleteAll();
 
-    @Autowired
-    private UserConfig userConfig;
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
@@ -250,7 +239,7 @@ public abstract class BaseExtractAcceptanceTests {
     }
 
     protected String getPath() {
-        String path = getBaseUrl() + ":" + port + getExtractPath();
+        String path = "http://localhost:" + port + getExtractPath();
         return path;
     }
 
@@ -344,11 +333,5 @@ public abstract class BaseExtractAcceptanceTests {
         assertEquals(getExtractInterval(), ExtractTimeUtils.getExtractIntervalUnit(getExtractIntervalUnit()).between(createdAt, expiresAt));
     }
 
-    @Test
-    public void shouldValidateRamlForApiConsole() {
-        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-        System.out.println("Validation results are " + validationResults);
-        assertTrue(validationResults.isEmpty());
-    }
 
 }

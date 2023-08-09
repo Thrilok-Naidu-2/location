@@ -9,7 +9,11 @@ import com.marksandspencer.extractor.repository.FilteredLocationEventRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.KsqlObject;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -44,7 +48,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @ActiveProfiles("test")
-@EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
+@EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = {"listeners=PLAINTEXT://localhost:9092", "port=9092"})
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class LocationTimesEventKsqlRepoIntegrationTest {
 
@@ -65,7 +69,6 @@ public class LocationTimesEventKsqlRepoIntegrationTest {
 
     @Autowired
     Client client;
-
 
 
     private static KafkaTemplate<DataIntegrityResult, String> template;
@@ -91,9 +94,9 @@ public class LocationTimesEventKsqlRepoIntegrationTest {
     public void setUpData() throws ExecutionException, InterruptedException {
 
         List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put("locationid", "5012068007704").put("id","1"),
-                new KsqlObject().put("locationid", "5012068014771").put("id","2"),
-                new KsqlObject().put("locationid", "5012068014795").put("id","3"));
+                new KsqlObject().put("locationid", "5012068007704").put("id", "1"),
+                new KsqlObject().put("locationid", "5012068014771").put("id", "2"),
+                new KsqlObject().put("locationid", "5012068014795").put("id", "3"));
         insert(rows).join();
         Thread.sleep(5000);
 
@@ -106,7 +109,7 @@ public class LocationTimesEventKsqlRepoIntegrationTest {
     }
 
     @BeforeEach
-    public void setUp(){
+    public void setUp() {
         template = buildKafkaTemplate();
         template.setDefaultTopic(topic);
     }
@@ -117,8 +120,8 @@ public class LocationTimesEventKsqlRepoIntegrationTest {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_LOCATION);
-        dataIntegrityResults=dataIntegrityRepository.findAll();
-        assertEquals(0,dataIntegrityResults.get(0).getMissingLocationTimesEvents().size());
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        assertEquals(0, dataIntegrityResults.get(0).getMissingLocationTimesEvents().size());
 
     }
 
@@ -127,9 +130,9 @@ public class LocationTimesEventKsqlRepoIntegrationTest {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_MISSING_LOCATION);
-        dataIntegrityResults=dataIntegrityRepository.findAll();
-        assertEquals(1,dataIntegrityResults.get(0).getMissingLocationTimesEvents().size());
-        assertEquals("5012068013795",dataIntegrityResults.get(0).getMissingLocationTimesEvents().get(0));
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        assertEquals(1, dataIntegrityResults.get(0).getMissingLocationTimesEvents().size());
+        assertEquals("5012068013795", dataIntegrityResults.get(0).getMissingLocationTimesEvents().get(0));
 
     }
 

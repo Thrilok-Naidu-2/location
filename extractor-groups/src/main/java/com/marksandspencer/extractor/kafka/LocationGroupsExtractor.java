@@ -14,6 +14,7 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
+import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -23,6 +24,8 @@ import java.util.concurrent.CountDownLatch;
 /**
  * Created by 1267671 on 4/25/2018.
  */
+
+@Service
 public class LocationGroupsExtractor {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());

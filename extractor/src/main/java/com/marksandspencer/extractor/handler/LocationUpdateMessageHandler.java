@@ -43,6 +43,9 @@ public class LocationUpdateMessageHandler {
 
     private LocationConfig locationConfig;
 
+    @Autowired
+    private ObjectMapper mapper;
+
     public static final String pathToResource = "/api/locations/";
 
     public static final String version = "v1/";
@@ -115,7 +118,6 @@ public class LocationUpdateMessageHandler {
     }
 
     private void emitUpdateEvent(final LocationUpdateEvent event) {
-        final ObjectMapper mapper = new ObjectMapper();
         try {
             final ObjectNode objectNode = mapper.createObjectNode();
             objectNode.set("event" , new POJONode(event));

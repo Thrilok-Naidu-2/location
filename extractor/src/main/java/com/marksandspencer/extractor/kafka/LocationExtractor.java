@@ -13,13 +13,13 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 
-@Service
+@Component
 public class LocationExtractor {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -46,7 +46,7 @@ public class LocationExtractor {
 
     private CountDownLatch latch = new CountDownLatch(1);
 
-    @KafkaListener(topics = "${kafka.topic}")
+    @KafkaListener(id = "${kafka.group}", topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());

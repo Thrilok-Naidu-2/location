@@ -46,7 +46,7 @@ public class ExtractTimeUtils {
     }
 
     public boolean hasExpired(Instant extractTime) {
-        notNull(extractTime);
+        notNull(extractTime, "extractTime must not be null");
 
         Instant currentTime = getCurrentTime();
 

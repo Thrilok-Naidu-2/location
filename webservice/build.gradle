@@ -1,5 +1,6 @@
 plugins {
-    id "org.sonarqube" version "3.0"
+    id "com.marksandspencer.acceptance-test"
+    id "com.marksandspencer.integration-test"
 }
 
 mainClassName = "com.marksandspencer.location.Application"
@@ -7,31 +8,36 @@ mainClassName = "com.marksandspencer.location.Application"
 
 jar {
     enabled = true
-    archiveBaseName = 'location-service-webservice'
+    archiveBaseName = "location-service-webservice"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Location-Service-Webservice',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "Location-Service-Webservice",
+                "Implementation-Version": archiveVersion
     }
 }
 
+
 dependencies {
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
 
     implementation "ch.qos.logback:logback-access"
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
-    implementation "com.marksandspencer:common-utils:1.4.2"
-    implementation "com.thoughtworks.xstream:xstream:1.4.15"
-    implementation "io.springfox:springfox-boot-starter:3.0.0"
-    implementation "javax.xml.bind:jaxb-api:2.3.1"
+    implementation "com.marksandspencer:common-utils:2.7.13"
+    implementation 'org.springdoc:springdoc-openapi-webmvc-core:1.7.0'
+    implementation 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.0'
     implementation "org.apache.commons:commons-lang3"
 
     runtimeOnly "com.fasterxml.jackson.core:jackson-core"
     runtimeOnly "org.codehaus.janino:janino"
 
-    testImplementation "io.rest-assured:json-schema-validator:3.3.0"
-    testImplementation "io.rest-assured:spring-mock-mvc:3.3.0"
+    testImplementation 'io.rest-assured:json-schema-validator'
+    testImplementation 'io.rest-assured:rest-assured'
+    testImplementation "io.rest-assured:spring-mock-mvc"
 
-    backwardCompatibilityTestImplementation "com.marksandspencer:common-test-utils:2.0.2"
+
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
+
 
 }
 
@@ -49,12 +55,17 @@ test {
 }
 
 acceptanceTest {
+    systemProperties = System.properties
     useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
 
 integrationTest {
+    systemProperties = System.properties
     useJUnitPlatform()
+    checkstyleIntegrationTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
+    integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
 }
-backwardCompatibilityTest {
-    useJUnitPlatform()
-} 

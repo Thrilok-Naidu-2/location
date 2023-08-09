@@ -5,6 +5,7 @@ import com.marksandspencer.helper.location.ParserUtils;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.security.NoTypePermission;
 
 public class I0882MessageCreator {
 
@@ -19,7 +20,13 @@ public class I0882MessageCreator {
 
 
 
-	public static XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
+	public static XStream xStream;
+
+	static {
+		xStream = XStreamFactory.buildXStream(I0882Message.class);
+		xStream.addPermission(NoTypePermission.NONE); //forbid everything
+		xStream.allowTypes(new Class[]{I0882Message.class});
+	}
 
 	public static I0882Message createBareMinimumI0882MessageForI0006() {
 		String xml = FileUtils.readFile(FILE_NAME_SAMPLE);

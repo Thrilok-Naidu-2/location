@@ -7,9 +7,6 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
-
 /**
  * Part of the Location object.
  */
@@ -20,13 +17,6 @@ import javax.xml.bind.annotation.XmlType;
         "country",
         "addressLine"
         })
-@XmlType(propOrder = {
-        "city",
-        "postcode",
-        "country",
-        "addressLine"
-        })
-@XmlRootElement(name = "address")
 @Document(collection = "Address")
 public class Address {
 

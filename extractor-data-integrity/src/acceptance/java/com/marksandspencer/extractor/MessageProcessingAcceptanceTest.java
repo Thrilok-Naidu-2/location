@@ -69,6 +69,9 @@ public class MessageProcessingAcceptanceTest {
 	@Value("${scheduler.retentionPeriod}")
 	private long retentionPeriod;
 
+	@Value("${location.testProcessingTriesCount:}")
+	private int giveUp;
+
 	@Autowired
 	private KafkaMessageParser kafkaMessageParser;
 
@@ -127,6 +130,7 @@ public class MessageProcessingAcceptanceTest {
 	public void shouldAddTwoDataIntegrityResultsForLocationFromKafka() throws InterruptedException {
 		addMessageToKafkaFromFile(FILE_NAME_LOCATION);
 
+
 		getDataIntegrityResultsList();
 
 		assertLocationData();
@@ -182,7 +186,19 @@ public class MessageProcessingAcceptanceTest {
 	}
 
 	private void getDataIntegrityResultsList() {
-		dataIntegrityResults = dataIntegrityRepository.findAll();
+		int tries = 0;
+		while (tries < giveUp) {
+			if (dataIntegrityRepository.findAll().size() != 0) {
+				dataIntegrityResults = dataIntegrityRepository.findAll();
+			} else {
+				try {
+					Thread.sleep(10000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+			}
+			tries++;
+		}
 	}
 
 
@@ -211,6 +227,7 @@ public class MessageProcessingAcceptanceTest {
 		KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
 		locationExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 		locationExtractor.resetLatch();
+		Thread.sleep(4000);
 	}
 
 

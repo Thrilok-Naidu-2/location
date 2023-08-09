@@ -5,9 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
-
 import org.apache.commons.lang3.builder.EqualsBuilder;
 
 
@@ -16,11 +13,6 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
         "phoneNumber",
         "phoneType"
         })
-@XmlType(propOrder = {
-        "phoneNumber",
-        "phoneType"
-        })
-@XmlRootElement(name = "telephone")
 public class Telephone {
     @JsonProperty
     private String phoneNumber;

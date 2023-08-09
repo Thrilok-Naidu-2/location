@@ -1,30 +1,32 @@
 //location-Service-gradle
 plugins {
-    id "org.sonarqube" version "3.0"
+    id "com.marksandspencer.acceptance-test"
 }
 
-mainClassName = "com.marksandspencer.extractor.ExtractorTimesApplication"
+mainClassName = "com.marksandspencer.extractor.EventGeneratorApplication"
 
 
 jar {
     enabled = true
-    archiveBaseName = 'location-service-event-generator-times-all'
+    archiveBaseName = "location-service-event-generator-times-all"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Location-Service-Event-Generator-times-all',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "Location-Service-Event-Generator-times-all",
+                "Implementation-Version": archiveVersion
     }
 }
 
 dependencies {
 
-    implementation "com.marksandspencer:common-utils:1.9.3"
-    implementation "com.thoughtworks.xstream:xstream:1.4.15"
+    implementation "com.marksandspencer:common-utils:2.7.13"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
+    implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind'
 
-    acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
-    acceptanceTestCompile "org.awaitility:awaitility:3.1.2"
+    runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
+
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
+    acceptanceTestImplementation "io.rest-assured:json-schema-validator"
 
 }
 
@@ -42,9 +44,9 @@ test {
 }
 
 acceptanceTest {
+    systemProperties = System.properties
     useJUnitPlatform()
-}
-
-integrationTest {
-    useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }

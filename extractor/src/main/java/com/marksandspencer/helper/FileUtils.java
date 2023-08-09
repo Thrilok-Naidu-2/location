@@ -44,6 +44,7 @@ public class FileUtils {
         final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
+        xStream.allowTypes(new Class[]{className});
         if (isClassAliasNeeded) {
             xStream.alias(classAliasName, className);
         }

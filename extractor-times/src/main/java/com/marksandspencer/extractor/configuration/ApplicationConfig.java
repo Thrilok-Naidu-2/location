@@ -10,17 +10,13 @@ import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.mongodb.config.EnableMongoAuditing;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
-@EnableWebMvc
 @EnableCaching
 @EnableMongoAuditing
 @Configuration
-public class ApplicationConfig implements WebMvcConfigurer {
+public class ApplicationConfig  {
 
     /**
      * This is used in the LocationTime persistence class when setting the name of the collection in the database.
@@ -52,13 +48,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
         return MongoClients.create(mongoClientSettings(databaseConfig));
     }
 
-    @Override
-    public void addCorsMappings(CorsRegistry registry) {
-        registry
-                .addMapping("/**")
-                .allowedOrigins("*")
-                .allowedMethods("GET", "POST");
-    }
+
 
     @Bean
     CommonUtils commonUtils() {

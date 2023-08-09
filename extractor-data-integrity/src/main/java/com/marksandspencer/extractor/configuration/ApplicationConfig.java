@@ -3,30 +3,22 @@ package com.marksandspencer.extractor.configuration;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
-import com.mongodb.ConnectionString;
-import com.mongodb.MongoClientSettings;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoClients;
 import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.security.NoTypePermission;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.FilterType;
 import org.springframework.data.mongodb.config.EnableMongoAuditing;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
 
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
-@EnableWebMvc
-@EnableCaching
 @EnableMongoAuditing
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
-public class ApplicationConfig implements WebMvcConfigurer {
+@EnableMongoRepositories(basePackages = "com.marksandspencer.extractor.repository")
+@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
+public class ApplicationConfig  {
 
 	/**
 	 * This is used in the Product persistence class when setting the name of the collection in the database.
@@ -51,21 +43,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		return shouldEnableTimesEventStreamRecon;
 	}
 
-	@Bean
-	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
-		return MongoClientSettings
-				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
-				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
-				.applicationName("location-service-extractor-data-integrity")
-				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
-						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
-				.build();
-	}
-
-	@Bean
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
-		return MongoClients.create(mongoClientSettings(databaseConfig));
-	}
 
 	public String getLocationCollectionName() {
 		return locationCollectionName;
@@ -85,15 +62,10 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	@Bean
 	public XStream i0882XStream() {
-		return XStreamFactory.buildXStream(I0882Message.class);
-	}
-
-	@Override
-	public void addCorsMappings(CorsRegistry registry) {
-		registry
-				.addMapping("/**")
-				.allowedOrigins("*")
-				.allowedMethods("GET", "POST");
+		XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
+		xStream.addPermission(NoTypePermission.NONE); //forbid everything
+		xStream.allowTypes(new Class[]{I0882Message.class});
+		return xStream;
 	}
 
 	@Bean

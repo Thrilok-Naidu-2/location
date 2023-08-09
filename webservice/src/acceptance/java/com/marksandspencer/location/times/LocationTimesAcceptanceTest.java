@@ -5,7 +5,6 @@ import com.marksandspencer.location.configuration.LocationConfig;
 import com.marksandspencer.location.domain.location.times.LocationTimes;
 import com.marksandspencer.location.repository.LocationTimesRepository;
 import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
-import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;

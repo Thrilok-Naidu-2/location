@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.dataextract.configuration.LocationConfig;
 import com.marksandspencer.dataextract.configuration.LocationGroupExtractConfig;
 import com.marksandspencer.dataextract.domain.LocationGroup;
 import com.marksandspencer.dataextract.domain.LocationGroupInfo;
@@ -15,7 +14,6 @@ import org.json.JSONException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 
-import java.net.URI;
 import java.util.List;
 
 import static com.marksandspencer.utils.files.FileUtils.readFile;
@@ -34,8 +32,6 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
 
     private static final String EXPECTED_FORMAT = "com/marksandspencer/dataextract/expectedLocationGroupDataExtract.json";
 
-    @Autowired
-    private LocationConfig locationConfig;
 
     @Autowired
     private LocationGroupRepository repository;
@@ -75,11 +71,6 @@ public class LocationGroupAcceptanceTest extends BaseExtractAcceptanceTests {
     @Override
     protected String getExtractPath() {
         return DATA_EXTRACT_PATH;
-    }
-
-    @Override
-    protected URI getBaseUrl() {
-        return locationConfig.getEndpoint();
     }
 
     @Override

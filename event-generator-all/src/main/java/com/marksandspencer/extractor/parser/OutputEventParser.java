@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.domain.kafka.FullDocument;
 import com.marksandspencer.extractor.domain.kafka.InputEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -21,6 +20,8 @@ import static com.marksandspencer.extractor.logging.LocationConstants.SOURCE;
 public class OutputEventParser {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    private static final String CONTENT_TYPE = "application/json";
 
     public OutputEvent parseEvent(final InputEvent inputEvent) {
         try {
@@ -36,7 +37,7 @@ public class OutputEventParser {
         OutputEvent outputEvent = new OutputEvent();
 
         outputEvent.setData(createLocation(inputEvent.getFullDocument()));
-        outputEvent.setDatacontenttype(MediaType.APPLICATION_JSON_VALUE);
+        outputEvent.setDatacontenttype(CONTENT_TYPE);
         outputEvent.setId(inputEvent.getId().getData());
         outputEvent.setSource(SOURCE);
         outputEvent.setSpecversion(SPEC_VERSION);
