@@ -144,7 +144,7 @@ jobs:
 
   build-and-push-image:
     runs-on: es-selfhosted
-    needs: [initialize, integration-test]
+    needs: [initialize, unit-and-acceptance-test]
     outputs:
       LATEST_VERSION: ${{steps.bump-version-file.outputs.bumped_version}}
 
