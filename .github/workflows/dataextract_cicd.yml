@@ -3,7 +3,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     branches:
-      - story/MFS-7683
+      - master
     paths:
       - 'dataextract/**'
       - '!dataextract/deployed-versions/**'
