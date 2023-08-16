@@ -1,7 +1,6 @@
 name: location-service-dataextract-cicd
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
+  push:
     branches:
       - master
     paths:
