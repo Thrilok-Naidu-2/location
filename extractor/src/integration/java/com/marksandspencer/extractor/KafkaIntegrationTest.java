@@ -41,7 +41,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DirtiesContext
 @EmbeddedKafka(topics = {"sample-topic"})
 @ActiveProfiles("integrationTest")
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
 public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_SINGLE_LOCATION = "sample-location-with-same-site-IntLoctNo2.xml";

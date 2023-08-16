@@ -105,7 +105,7 @@ jobs:
   #  #==========================================================================================
   sonar-quality-gates:
     runs-on: es-selfhosted
-    needs: [initialize, integration-test]
+    needs: [initialize, unit-and-acceptance-test]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
@@ -339,8 +339,8 @@ jobs:
           location: /tmp/helm
       - run: |
           tar -zxvf /tmp/helm/helm-v3.2.0-linux-amd64.tar.gz --directory /tmp/helm \
-          && mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
-          && rm -rf /tmp/helm/
+          && sudo mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
+          && sudo rm -rf /tmp/helm/
       - name: Deployment to DEV environment
         run: |
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}}
