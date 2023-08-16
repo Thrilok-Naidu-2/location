@@ -155,7 +155,7 @@ jobs:
           sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
-          keyvault: ets-eun-nprod-keyv-0010
+          keyvault: ets-eun-nprod-keyv-0013
           secret_keys: gh-registry-url
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
@@ -244,7 +244,7 @@ jobs:
           sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
-          keyvault: ets-eun-nprod-keyv-0010
+          keyvault: ets-eun-nprod-keyv-0013
           secret_keys: gh-registry-url
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
