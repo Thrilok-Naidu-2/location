@@ -12,7 +12,6 @@ env:
   APP_NAME: event-generator-times-all
   APP_TYPE: extractor
   NEWRELIC_APP_NAME: location-service-event-generator-times-all-n-prod
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EVENT_GENERATOR_TIMES_ALL}}
 
 jobs:
   deploy-to-kube-prod:
