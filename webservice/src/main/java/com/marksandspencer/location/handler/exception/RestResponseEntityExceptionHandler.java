@@ -24,6 +24,7 @@ import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.util.WebUtils;
 
+import java.time.Instant;
 import java.util.HashMap;
 import java.util.UUID;
 
@@ -119,8 +120,11 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	@Override
 	protected ResponseEntity<Object> handleNoHandlerFoundException(NoHandlerFoundException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
 		HashMap<String, String> response = new HashMap<>();
+		response.put("timestamp", String.valueOf(Instant.now().toEpochMilli()));
         response.put("status", "404");
-        response.put("message", "no match found");
+        response.put("message", "");
+        response.put("error", "Not Found");
+        response.put("path", ex.getRequestURL());
         headers.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<>(response, headers, HttpStatus.NOT_FOUND);
 	}
