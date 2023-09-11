@@ -121,16 +121,20 @@ public class MessageProcessingAcceptanceTest {
             if (receivedLocationEvent.count() == 0) {
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
+                    System.out.println("Failing the testcase as there are no records polled from consumer");
+                    assertEquals(false , receivedLocationEvent.isEmpty());
                     break;
                 } else {
                     continue;
                 }
             }
+            if (receivedLocationEvent.count() > 0) {
+                assertEquals(receivedLocationEvent.isEmpty(), false);
+                pollKafkaTopicAndAssertEventData(receivedLocationEvent);
 
-            assertEquals(receivedLocationEvent.isEmpty(), false);
-            pollKafkaTopicAndAssertEventData(receivedLocationEvent);
-
-            consumer.commitAsync();
+                consumer.commitAsync();
+                break;
+            }
 
         }
 

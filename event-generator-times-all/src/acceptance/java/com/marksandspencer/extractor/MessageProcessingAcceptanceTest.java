@@ -51,11 +51,11 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String SAMPLE_INPUT_EVENT = "input-event-sample.json";
 
-    private static final String ID = "826099133B000000022B022C0100296E5A1004D3A1FAD931F04156B369C2B024707832463C5F6964003C35303132303638303037383636000004";
+    private static final String ID = "8263DB97B3000000012B022C0100296E5A1004ED4AEBACEF02435B95C9F214FF914FBB463C5F6964003C35303132303638303034333736000004";
 
-    private static final String EXPECTED_LOCATION_ID = "5012068007866";
+    private static final String EXPECTED_LOCATION_ID = "5012068004376";
 
-    private static final String EXPECTED_IDOC_NO = "0000001973169098";
+    private static final String EXPECTED_IDOC_NO = "AGO8LhELHa2NI3F7x7TgrYOYxOxR";
 
     private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
@@ -115,7 +115,7 @@ public class MessageProcessingAcceptanceTest {
 
 
 
-        final int giveUp = 1;
+        final int giveUp = 10;
         int noRecordsCount = 0;
         while (true) {
             final ConsumerRecords<String, String> receivedLocationTimesEvent = consumer.poll(Duration.ofMillis(1000));
@@ -123,17 +123,20 @@ public class MessageProcessingAcceptanceTest {
             if (receivedLocationTimesEvent.count() == 0) {
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
+                    System.out.println("Failing the testcase as there are no records polled from consumer");
+                    assertEquals(false , receivedLocationTimesEvent.isEmpty());
                     break;
                 } else {
 					continue;
 				}
             }
+            if (receivedLocationTimesEvent.count() > 0) {
+                assertEquals(receivedLocationTimesEvent.isEmpty(), false);
+                pollKafkaTopicAndAssertEventData(receivedLocationTimesEvent);
 
-            assertEquals(receivedLocationTimesEvent.isEmpty() , false);
-            pollKafkaTopicAndAssertEventData(receivedLocationTimesEvent);
-
-            consumer.commitAsync();
-
+                consumer.commitAsync();
+                break;
+            }
         }
 
         consumer.close();
@@ -157,7 +160,6 @@ public class MessageProcessingAcceptanceTest {
     private void assertEventData(TestLocationTimesEvent locationTimesEvent) {
 
 
-        locationTimesEvent.setIdoc(EXPECTED_IDOC_NO);
         testOutputEventSchema(locationTimesEvent);
         assertEquals(ID, locationTimesEvent.getId());
         assertNotNull(locationTimesEvent.getData());

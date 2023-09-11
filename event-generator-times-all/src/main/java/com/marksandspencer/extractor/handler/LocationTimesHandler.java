@@ -35,7 +35,8 @@ public class LocationTimesHandler {
     }
 
 
-    public LocationTimes mapLocationTimes(com.marksandspencer.extractor.domain.kafka.LocationTimes fullDocument) {
+    public LocationTimes mapLocationTimes(com.marksandspencer.extractor.domain.kafka.LocationTimes
+                                                  fullDocument) {
 
         LocationTimes locationTimes = new LocationTimes();
 

@@ -11,7 +11,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.time.LocalDate;
 
-public class WeeklyScheduleException {
+public class WeeklyScheduleExceptionTest {
 
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -22,12 +22,12 @@ public class WeeklyScheduleException {
 	private LocalDate validTo;
 
 	@JsonInclude(JsonInclude.Include.NON_NULL)
-	private WeeklyScheduleForException exception;
+	private WeeklyScheduleForExceptionTest exception;
 
-	public WeeklyScheduleException() {
+	public WeeklyScheduleExceptionTest() {
 	}
 
-	public WeeklyScheduleException(final LocalDate validFrom, final LocalDate validTo, final WeeklyScheduleForException exception) {
+	public WeeklyScheduleExceptionTest(final LocalDate validFrom, final LocalDate validTo, final WeeklyScheduleForExceptionTest exception) {
 		this.validFrom = validFrom;
 		this.validTo = validTo;
 		setException(exception);
@@ -49,15 +49,15 @@ public class WeeklyScheduleException {
 		this.validTo = validTo;
 	}
 
-	public WeeklyScheduleForException getException() {
+	public WeeklyScheduleForExceptionTest getException() {
 		return exception;
 	}
 
-	public void setException(final WeeklyScheduleForException exception) {
+	public void setException(final WeeklyScheduleForExceptionTest exception) {
 		this.exception = isAnyDaySet(exception) ? exception : null;
 	}
 
-	private static boolean isAnyDaySet(final WeeklyScheduleForException exception) {
+	private static boolean isAnyDaySet(final WeeklyScheduleForExceptionTest exception) {
 		return exception != null && (exception.getSunday() != null || exception.getMonday() != null || exception.getTuesday() != null || exception.getWednesday() != null || exception.getThursday() != null || exception.getFriday() != null || exception.getSaturday() != null);
 	}
 
@@ -71,7 +71,7 @@ public class WeeklyScheduleException {
 			return false;
 		}
 
-		final WeeklyScheduleException that = (WeeklyScheduleException) o;
+		final WeeklyScheduleExceptionTest that = (WeeklyScheduleExceptionTest) o;
 
 		return new EqualsBuilder()
 				.append(validFrom, that.validFrom)

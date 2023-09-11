@@ -4,26 +4,26 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-public class WeeklySchedule {
+public class WeeklyScheduleTest {
 
-	private ScheduleTimes sunday;
+	private ScheduleTimesTest sunday;
 
-	private ScheduleTimes monday;
+	private ScheduleTimesTest monday;
 
-	private ScheduleTimes tuesday;
+	private ScheduleTimesTest tuesday;
 
-	private ScheduleTimes wednesday;
+	private ScheduleTimesTest wednesday;
 
-	private ScheduleTimes thursday;
+	private ScheduleTimesTest thursday;
 
-	private ScheduleTimes friday;
+	private ScheduleTimesTest friday;
 
-	private ScheduleTimes saturday;
+	private ScheduleTimesTest saturday;
 
-	public WeeklySchedule() {
+	public WeeklyScheduleTest() {
 	}
 
-	public WeeklySchedule(final ScheduleTimes sunday, final ScheduleTimes monday, final ScheduleTimes tuesday, final ScheduleTimes wednesday, final ScheduleTimes thursday, final ScheduleTimes friday, final ScheduleTimes saturday) {
+	public WeeklyScheduleTest(final ScheduleTimesTest sunday, final ScheduleTimesTest monday, final ScheduleTimesTest tuesday, final ScheduleTimesTest wednesday, final ScheduleTimesTest thursday, final ScheduleTimesTest friday, final ScheduleTimesTest saturday) {
 		this.sunday = sunday;
 		this.monday = monday;
 		this.tuesday = tuesday;
@@ -33,59 +33,59 @@ public class WeeklySchedule {
 		this.saturday = saturday;
 	}
 
-	public ScheduleTimes getSunday() {
+	public ScheduleTimesTest getSunday() {
 		return sunday;
 	}
 
-	public void setSunday(final ScheduleTimes sunday) {
+	public void setSunday(final ScheduleTimesTest sunday) {
 		this.sunday = sunday;
 	}
 
-	public ScheduleTimes getMonday() {
+	public ScheduleTimesTest getMonday() {
 		return monday;
 	}
 
-	public void setMonday(final ScheduleTimes monday) {
+	public void setMonday(final ScheduleTimesTest monday) {
 		this.monday = monday;
 	}
 
-	public ScheduleTimes getTuesday() {
+	public ScheduleTimesTest getTuesday() {
 		return tuesday;
 	}
 
-	public void setTuesday(final ScheduleTimes tuesday) {
+	public void setTuesday(final ScheduleTimesTest tuesday) {
 		this.tuesday = tuesday;
 	}
 
-	public ScheduleTimes getWednesday() {
+	public ScheduleTimesTest getWednesday() {
 		return wednesday;
 	}
 
-	public void setWednesday(final ScheduleTimes wednesday) {
+	public void setWednesday(final ScheduleTimesTest wednesday) {
 		this.wednesday = wednesday;
 	}
 
-	public ScheduleTimes getThursday() {
+	public ScheduleTimesTest getThursday() {
 		return thursday;
 	}
 
-	public void setThursday(final ScheduleTimes thursday) {
+	public void setThursday(final ScheduleTimesTest thursday) {
 		this.thursday = thursday;
 	}
 
-	public ScheduleTimes getFriday() {
+	public ScheduleTimesTest getFriday() {
 		return friday;
 	}
 
-	public void setFriday(final ScheduleTimes friday) {
+	public void setFriday(final ScheduleTimesTest friday) {
 		this.friday = friday;
 	}
 
-	public ScheduleTimes getSaturday() {
+	public ScheduleTimesTest getSaturday() {
 		return saturday;
 	}
 
-	public void setSaturday(final ScheduleTimes saturday) {
+	public void setSaturday(final ScheduleTimesTest saturday) {
 		this.saturday = saturday;
 	}
 
@@ -99,7 +99,7 @@ public class WeeklySchedule {
 			return false;
 		}
 
-		final WeeklySchedule that = (WeeklySchedule) o;
+		final WeeklyScheduleTest that = (WeeklyScheduleTest) o;
 
 		return new EqualsBuilder()
 				.append(sunday, that.sunday)

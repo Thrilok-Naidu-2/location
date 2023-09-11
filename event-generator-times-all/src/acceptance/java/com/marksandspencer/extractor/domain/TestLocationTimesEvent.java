@@ -38,16 +38,16 @@ public class TestLocationTimesEvent {
 
 	private String type;
 
-	private LocationTimes data;
+	private LocationTimesTest data;
 
 	private String idoc;
 
 
-	public LocationTimes getData() {
+	public LocationTimesTest getData() {
 		return data;
 	}
 
-	public void setData(LocationTimes data) {
+	public void setData(LocationTimesTest data) {
 		this.data = data;
 	}
 

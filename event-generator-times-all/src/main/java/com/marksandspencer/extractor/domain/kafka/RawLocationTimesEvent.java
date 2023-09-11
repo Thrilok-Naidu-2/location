@@ -3,8 +3,8 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.marksandspencer.extractor.domain.ClusterTime;
 import com.marksandspencer.extractor.domain.Id;
+import com.marksandspencer.extractor.domain.ClusterTime;
 
 import java.util.Objects;
 

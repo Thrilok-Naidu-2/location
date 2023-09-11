@@ -6,18 +6,18 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-public class LocationTimes {
+public class LocationTimesTest {
 
 	@JsonProperty
 	private String locationId;
 
 	@JsonInclude(JsonInclude.Include.NON_NULL)
-	private OperationalTimesSchedule tradingHours;
+	private OperationalTimesScheduleTest tradingHours;
 
-	public LocationTimes() {
+	public LocationTimesTest() {
 	}
 
-	public LocationTimes(final String locationId, final OperationalTimesSchedule tradingHours) {
+	public LocationTimesTest(final String locationId, final OperationalTimesScheduleTest tradingHours) {
 		this.locationId = locationId;
 		setTradingHours(tradingHours);
 	}
@@ -30,15 +30,15 @@ public class LocationTimes {
 		this.locationId = locationId;
 	}
 
-	public OperationalTimesSchedule getTradingHours() {
+	public OperationalTimesScheduleTest getTradingHours() {
 		return tradingHours;
 	}
 
-	public void setTradingHours(final OperationalTimesSchedule tradingHours) {
+	public void setTradingHours(final OperationalTimesScheduleTest tradingHours) {
 		this.tradingHours = isAnyTimeSet(tradingHours) ? tradingHours : null;
 	}
 
-	private static boolean isAnyTimeSet(final OperationalTimesSchedule tradingHours) {
+	private static boolean isAnyTimeSet(final OperationalTimesScheduleTest tradingHours) {
 		return tradingHours != null && (tradingHours.getBase() != null || tradingHours.getExceptions() != null);
 	}
 
@@ -52,7 +52,7 @@ public class LocationTimes {
 			return false;
 		}
 
-		final LocationTimes that = (LocationTimes) o;
+		final LocationTimesTest that = (LocationTimesTest) o;
 
 		return new EqualsBuilder()
 				.append(locationId, that.locationId)

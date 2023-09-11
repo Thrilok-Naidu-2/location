@@ -11,7 +11,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.time.LocalTime;
 
-public class ScheduleTimes {
+public class ScheduleTimesTest {
 
 
 	@JsonProperty
@@ -25,9 +25,12 @@ public class ScheduleTimes {
 	private LocalTime end;
 
 
-	public ScheduleTimes(final LocalTime start, final LocalTime end) {
+	public ScheduleTimesTest(final LocalTime start, final LocalTime end) {
 		this.start = start;
 		this.end = end;
+	}
+
+	public ScheduleTimesTest() {
 	}
 
 	public LocalTime getStart() {
@@ -56,7 +59,7 @@ public class ScheduleTimes {
 			return false;
 		}
 
-		final ScheduleTimes that = (ScheduleTimes) o;
+		final ScheduleTimesTest that = (ScheduleTimesTest) o;
 
 		return new EqualsBuilder()
 				.append(start, that.start)

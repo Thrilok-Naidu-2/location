@@ -2,8 +2,8 @@ package com.marksandspencer.extractor.domain.event;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.marksandspencer.extractor.domain.WeeklySchedule;
 import com.marksandspencer.extractor.domain.WeeklyScheduleException;
+import com.marksandspencer.extractor.domain.WeeklySchedule;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;

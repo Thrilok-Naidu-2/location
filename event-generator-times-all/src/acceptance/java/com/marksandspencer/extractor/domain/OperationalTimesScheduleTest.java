@@ -10,24 +10,24 @@ import java.time.Instant;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class OperationalTimesSchedule {
+public class OperationalTimesScheduleTest {
 
 	//lastUpdated is not needed to be sent to the client atm
 	@JsonIgnore
 	private Instant lastUpdated;
 
-	private WeeklySchedule base;
+	private WeeklyScheduleTest base;
 
-	private List<WeeklyScheduleException> exceptions;
+	private List<WeeklyScheduleExceptionTest> exceptions;
 
-	public WeeklySchedule getBase() {
+	public WeeklyScheduleTest getBase() {
 		return base;
 	}
 
-	public OperationalTimesSchedule() {
+	public OperationalTimesScheduleTest() {
 	}
 
-	public OperationalTimesSchedule(final Instant lastUpdated, final WeeklySchedule base, final List<WeeklyScheduleException> exceptions) {
+	public OperationalTimesScheduleTest(final Instant lastUpdated, final WeeklyScheduleTest base, final List<WeeklyScheduleExceptionTest> exceptions) {
 		this.lastUpdated = lastUpdated;
 		this.base = base;
 		this.exceptions = exceptions;
@@ -41,15 +41,15 @@ public class OperationalTimesSchedule {
 		this.lastUpdated = lastUpdated;
 	}
 
-	public void setBase(final WeeklySchedule base) {
+	public void setBase(final WeeklyScheduleTest base) {
 		this.base = base;
 	}
 
-	public List<WeeklyScheduleException> getExceptions() {
+	public List<WeeklyScheduleExceptionTest> getExceptions() {
 		return exceptions;
 	}
 
-	public void setExceptions(final List<WeeklyScheduleException> exceptions) {
+	public void setExceptions(final List<WeeklyScheduleExceptionTest> exceptions) {
 		this.exceptions = exceptions;
 	}
 
@@ -64,7 +64,7 @@ public class OperationalTimesSchedule {
 			return false;
 		}
 
-		final OperationalTimesSchedule that = (OperationalTimesSchedule) o;
+		final OperationalTimesScheduleTest that = (OperationalTimesScheduleTest) o;
 
 		return new EqualsBuilder()
 				.append(lastUpdated, that.lastUpdated)

@@ -120,7 +120,7 @@ public class MessageProcessingAcceptanceTest  {
 
 
 
-        final int giveUp = 1;
+        final int giveUp = 10;
         int noRecordsCount = 0;
         while (true) {
             final ConsumerRecords<String, String> receivedLocationGroupsEvent = consumer.poll(Duration.ofMillis(1000));
@@ -128,17 +128,21 @@ public class MessageProcessingAcceptanceTest  {
             if (receivedLocationGroupsEvent.count() == 0) {
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
+                    System.out.println("Failing the testcase as there are no records polled from consumer");
+                    assertEquals(false , receivedLocationGroupsEvent.isEmpty());
                     break;
                 } else {
 					continue;
 				}
             }
+            if (receivedLocationGroupsEvent.count() > 0) {
 
-            assertEquals(receivedLocationGroupsEvent.isEmpty() , false);
-            pollKafkaTopicAndAssertEventData(receivedLocationGroupsEvent);
+                assertEquals(receivedLocationGroupsEvent.isEmpty(), false);
+                pollKafkaTopicAndAssertEventData(receivedLocationGroupsEvent);
 
-            consumer.commitAsync();
-
+                consumer.commitAsync();
+                break;
+            }
         }
 
         consumer.close();
