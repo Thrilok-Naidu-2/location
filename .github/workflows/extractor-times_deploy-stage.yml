@@ -15,7 +15,7 @@ env:
 
 jobs:
   deploy-to-kube-stage:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     environment: stage
     outputs:
       VERSION_TO_DEPLOY: ${{steps.get-deploy-version.outputs.current_version}}
