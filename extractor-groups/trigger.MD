@@ -19,6 +19,6 @@
 * triggering new build
 * triggering new build
 * Confluent migration trigger
-
+* Exposing source topic to consumers 
 
 
