@@ -15,6 +15,7 @@ import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.service.LocationService;
 import com.marksandspencer.location.exception.ValidationException;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -58,6 +59,7 @@ public class LocationController {
      * @param pageable what to sort by and order in which to sort .i.e asc or dsc.
      * @return {@link LocationListingListWrapper}
      */
+	@Operation(summary = "This will return all Location")
 	@Parameters( {
 			@Parameter(name = "page", schema = @Schema(implementation = Integer.class), in = QUERY,
 					description  = "Results page you want to retrieve (0..N)"),
@@ -79,6 +81,7 @@ public class LocationController {
 	 * Search Location.
 	 * @return {@link LocationListingListWrapper}
 	 */
+	@Operation(summary = "This will return Location Details")
 	@RequestMapping(value = "/v1/search", method = RequestMethod.GET, produces = "application/json")
 	@Parameters( {
 			@Parameter(name = "page", schema = @Schema(implementation = Integer.class), in = QUERY,
@@ -106,6 +109,7 @@ public class LocationController {
      * @param locationId LocationId of location.
      * @return {@link Location}
      */
+	@Operation(summary = "This will return Location details by locationId")
 	@RequestMapping(value = "/v1/id/{locationId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<Location> getLocationByLocationId(@PathVariable final String locationId) {
 		return new ResponseEntity<>(locationService.getLocationById(locationId), HttpStatus.OK);
@@ -117,6 +121,7 @@ public class LocationController {
 	 * @param locationIds the location ids.
 	 * @return {@link MessageResponse} containing locations detail for the given location.
 	 */
+	@Operation(summary = "This will return Location details by locationId")
 	@RequestMapping(value = {"/v1/details", "v1/ids"}, method = RequestMethod.POST , consumes = {"application/json"},  produces = {"application/json"})
 	public ResponseEntity getLocations(@Valid @RequestBody final LocationIds locationIds) {
 		final MessageResponse msg = new MessageResponse();
@@ -144,6 +149,7 @@ public class LocationController {
 	 * @return {@link MessageResponse} containing locations detail for the given location.
 	 */
 
+	@Operation(summary = "This will return Location details by sapSiteCode")
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET, produces = {"application/json"})
 	public ResponseEntity getSapCodeLocation(@RequestParam(value = "sapSiteCode", required = true) final String sapSiteCode) {
 	    if (sapSiteCode.length() == 4) {
@@ -161,6 +167,7 @@ public class LocationController {
 	 * @param sapSiteCodes the sapSiteCode ids.
 	 * @return {@link MessageResponse} containing locations detail for the given location.
 	 */
+	@Operation(summary = "This will return Location details by sapSiteCode or sapSiteCodes")
 	@RequestMapping(value = {"/v1/details/sapSiteCode", "/v1/details/sapSiteCodes"}, method = RequestMethod.POST , consumes = {"application/json"},  produces = {"application/json"})
 	public ResponseEntity getSapCodeLocations(@Valid @RequestBody final SapSiteCodes sapSiteCodes) {
 		final MessageResponse msg = new MessageResponse();
