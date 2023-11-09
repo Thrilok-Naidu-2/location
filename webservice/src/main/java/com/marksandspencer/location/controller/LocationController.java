@@ -59,7 +59,7 @@ public class LocationController {
      * @param pageable what to sort by and order in which to sort .i.e asc or dsc.
      * @return {@link LocationListingListWrapper}
      */
-	@Operation(summary = "This will return all Location")
+	@Operation(summary = "This will return entire Location details available in ES location collection")
 	@Parameters( {
 			@Parameter(name = "page", schema = @Schema(implementation = Integer.class), in = QUERY,
 					description  = "Results page you want to retrieve (0..N)"),
@@ -81,7 +81,7 @@ public class LocationController {
 	 * Search Location.
 	 * @return {@link LocationListingListWrapper}
 	 */
-	@Operation(summary = "This will return Location Details")
+	@Operation(summary = "This will return Location Details based on the Location Id(GLN) provided")
 	@RequestMapping(value = "/v1/search", method = RequestMethod.GET, produces = "application/json")
 	@Parameters( {
 			@Parameter(name = "page", schema = @Schema(implementation = Integer.class), in = QUERY,
