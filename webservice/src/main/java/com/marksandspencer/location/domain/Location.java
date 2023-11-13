@@ -106,11 +106,13 @@ public class Location {
     private String locationName;
 
     @JsonProperty
-    @Schema(description = "Latitude location of the defined building. Latitude field is DD.MM.SS.X Where DD is Degrees and can have values 00 to 90. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59. Where X is direction and can have values N or S to represent north and south. Mapping I005/Site/SiteLatitude")
+    @Schema(description = "Latitude location of the defined building. Latitude field is DD.MM.SS.X Where DD is Degrees and can have values 00 to 90. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59."
+            + " Where X is direction and can have values N or S to represent north and south. Mapping I005/Site/SiteLatitude")
     private String latitude;
 
     @JsonProperty
-    @Schema(description = "Longitude location reference of a site or position. Longitude field is DDD.MM.SS.X, Where DDD is Degrees and can have values 00 to 180. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59.Where X is direction and can have values E, W to represent east, and west. Mapping I005/Site/SiteLongitude")
+    @Schema(description = "Longitude location reference of a site or position. Longitude field is DDD.MM.SS.X, Where DDD is Degrees and can have values 00 to 180. Where MM is minutes and can have values 00 to 59. Where SS is seconds and can have values 00 to 59."
+            + "Where X is direction and can have values E, W to represent east, and west. Mapping I005/Site/SiteLongitude")
     private String longitude;
 
     @JsonProperty
@@ -168,25 +170,25 @@ public class Location {
     private String operatorId;
 
     @JsonProperty
-    @Schema(description = "defines the type of location for CH. Heavily A&R bias at the moment. i0005/site/SiteTypePriority/LocationTypeId.0001=3rdPartyDC\n" +
-            "0002=FsvSupplier\n" +
-            "0003=ConStore\n" +
-            "0004=DirectSupplier\n" +
-            "0005=ECommStore\n" +
-            "0006=EComDC\n" +
-            "0007=HoldingCentre\n" +
-            "0008=InternationalCMStore\n" +
-            "0009=InternationalDC\n" +
-            "0010=InternationalWholesaleStore\n" +
-            "0011=NationalDC\n" +
-            "0012=OutletDC\n" +
-            "0013=OutletStore\n" +
-            "0014=RegionalDC\n" +
-            "0015=MainchainStore\n" +
-            "0016=InternationalWholesaleAccount\n" +
-            "0017=InternationalCrossDock\n" +
-            "0018=Port\n" +
-            "0019=FoodsSite\n" +
+    @Schema(description = "defines the type of location for CH. Heavily A&R bias at the moment. i0005/site/SiteTypePriority/LocationTypeId.0001=3rdPartyDC"
+            + "0002=FsvSupplier" +
+            "0003=ConStore" +
+            "0004=DirectSupplier" +
+            "0005=ECommStore" +
+            "0006=EComDC" +
+            "0007=HoldingCentre" +
+            "0008=InternationalCMStore" +
+            "0009=InternationalDC" +
+            "0010=InternationalWholesaleStore" +
+            "0011=NationalDC" +
+            "0012=OutletDC" +
+            "0013=OutletStore" +
+            "0014=RegionalDC" +
+            "0015=MainchainStore" +
+            "0016=InternationalWholesaleAccount" +
+            "0017=InternationalCrossDock" +
+            "0018=Port" +
+            "0019=FoodsSite" +
             "0020=InternationalHub ")
     private LocationEnums.CHType cHType;
 
