@@ -166,30 +166,14 @@ public class Location {
     private LocalDate hfssDate;
 
     @JsonProperty
-    @Schema(description = "This is the operator of the site. Not well maintained in SAP ECC, and therefore optional. In the Customer segment Customer/Partner/PartnerFuncCode = 'ZO', take the value Customer/Partner/PartnerNo which is a single Character. Use the single Char and M029, to find the operatorID e.g. G = N0100007 ")
+    @Schema(description = "This is the operator of the site. Not well maintained in SAP ECC, and therefore optional. In the Customer segment Customer/Partner/PartnerFuncCode = 'ZO', take the value Customer/Partner/PartnerNo which is a single Character."
+            + "Use the single Char and M029, to find the operatorID e.g. G = N0100007 ")
     private String operatorId;
 
     @JsonProperty
-    @Schema(description = "defines the type of location for CH. Heavily A&R bias at the moment. i0005/site/SiteTypePriority/LocationTypeId.0001=3rdPartyDC"
-            + "0002=FsvSupplier" +
-            "0003=ConStore" +
-            "0004=DirectSupplier" +
-            "0005=ECommStore" +
-            "0006=EComDC" +
-            "0007=HoldingCentre" +
-            "0008=InternationalCMStore" +
-            "0009=InternationalDC" +
-            "0010=InternationalWholesaleStore" +
-            "0011=NationalDC" +
-            "0012=OutletDC" +
-            "0013=OutletStore" +
-            "0014=RegionalDC" +
-            "0015=MainchainStore" +
-            "0016=InternationalWholesaleAccount" +
-            "0017=InternationalCrossDock" +
-            "0018=Port" +
-            "0019=FoodsSite" +
-            "0020=InternationalHub ")
+    @Schema(description = "defines the type of location for CH. Heavily A&R bias at the moment. i0005/site/SiteTypePriority/LocationTypeId."
+            + "0001=3rdPartyDC, 0002=FsvSupplier, 0003=ConStore, 0004=DirectSupplier, 0005=ECommStore, 0006=EComDC, 0007=HoldingCentre, 0008=InternationalCMStore"
+            + "0009=InternationalDC, 0010=InternationalWholesaleStore, 0011=NationalDC, 0012=OutletDC, 0013=OutletStore, 0014=RegionalDC, 0015=MainchainStore, 0016=InternationalWholesaleAccount, 0017=InternationalCrossDock, 0018=Port, 0019=FoodsSite, 0020=InternationalHub ")
     private LocationEnums.CHType cHType;
 
     @JsonProperty
@@ -197,7 +181,11 @@ public class Location {
     private LocationEnums.FoodType foodType;
 
     @JsonProperty
-    @Schema(description = "Defines the type/name of location. From I0005/site/LocationType - where 01=Ambient Only DC, 02=BP Store, 03=Cafe, 04=Catering Facility, 05=Chilled & Ambient, 06=Computer Centre, 07=Consolidation DC, 08=Consolidation Store, 09=E-Comm, 10=Food Part in Outlet, 11=Food Sample, 12=Frn Partner Country, 13=Frn Prtn Full Line, 14=Frn Prtn Simply Food, 15=Frozen DC, 16=Full Line, 17=Head Office, 18=Home Store, 19=Hong Kong Store, 20=Intern'l DC (Export), 21=Ireland - Full Line, 22=Ireland - Simply Fd, 23=MOTO (Simply Food), 24=NDC, 25=Outlet Part - GM, 26=Outlet Store, 27=Satellite, 28=Simply Food, 29=SSP Air (Simply), 30=SSP Rail (Simply), 31=Warehouse, 32=IT Operations, 33=Store Test Rig, 34=Mail Order, 35=Regional Centre, 36=GM Sample, 37=Temp No. Stores Fin, 38=Event, 39=Closed, 40=SSP Hospitals, 41=China Store, 42=India Store, 43=Intl Franch Warehous, 44=Overseas DC, 45=Reprocessor, 46=Deli, 47=In-store Cafe, 48=Restaurant, 49=Kitchen, 50=Hot Food on the Move, 51=Hot Food on Move POD, 52=France - Full Line, 53=Per Una DC, 54=Outlets Only DC, 55=International Store, 56=NL - Full Line, 57=WH Smith, 58=Compass UK, 59=Relay France, 60=NS Stations, 61=Gift Card Partner, 62=BP Netherlands, 63=FSV Locations, 65=S.F.H Invest, 67=M&S Belgium, 68=Tourvest Inflight, 69=WH Smith High Street, 70=WHS Travel Stores, 71=Ocado Limited, 99=POS Retail Ref")
+    @Schema(description = "Defines the type/name of location. From I0005/site/LocationType - where 01=Ambient Only DC, 02=BP Store, 03=Cafe, 04=Catering Facility, 05=Chilled & Ambient, 06=Computer Centre, 07=Consolidation DC, 08=Consolidation Store, 09=E-Comm, 10=Food Part in Outlet,"
+            + "11=Food Sample, 12=Frn Partner Country, 13=Frn Prtn Full Line, 14=Frn Prtn Simply Food, 15=Frozen DC, 16=Full Line, 17=Head Office, 18=Home Store, 19=Hong Kong Store, 20=Intern'l DC (Export), 21=Ireland - Full Line, 22=Ireland - Simply Fd, 23=MOTO (Simply Food), 24=NDC,"
+            + "25=Outlet Part - GM, 26=Outlet Store, 27=Satellite, 28=Simply Food, 29=SSP Air (Simply), 30=SSP Rail (Simply), 31=Warehouse, 32=IT Operations, 33=Store Test Rig, 34=Mail Order, 35=Regional Centre, 36=GM Sample, 37=Temp No. Stores Fin, 38=Event, 39=Closed, 40=SSP Hospitals,"
+            + "41=China Store, 42=India Store, 43=Intl Franch Warehous, 44=Overseas DC, 45=Reprocessor, 46=Deli, 47=In-store Cafe, 48=Restaurant, 49=Kitchen, 50=Hot Food on the Move, 51=Hot Food on Move POD, 52=France - Full Line, 53=Per Una DC, 54=Outlets Only DC, 55=International Store,"
+            + "56=NL - Full Line, 57=WH Smith, 58=Compass UK, 59=Relay France, 60=NS Stations, 61=Gift Card Partner, 62=BP Netherlands, 63=FSV Locations, 65=S.F.H Invest, 67=M&S Belgium, 68=Tourvest Inflight, 69=WH Smith High Street, 70=WHS Travel Stores, 71=Ocado Limited, 99=POS Retail Ref")
     private LocationEnums.LocationType locationType;
 
     @JsonProperty
