@@ -3,6 +3,7 @@ package com.marksandspencer.location.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -15,9 +16,11 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
         })
 public class Telephone {
     @JsonProperty
+    @Schema(description = "Mapping I005/Site/Contacts/TelephoneNo")
     private String phoneNumber;
 
     @JsonProperty
+    @Schema(description = "Type of phone,office, home")
     private String phoneType;
 
     public String getPhoneNumber() {

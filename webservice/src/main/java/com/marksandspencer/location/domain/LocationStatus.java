@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -24,13 +25,16 @@ import java.time.Instant;
 public class LocationStatus {
 
     @JsonProperty
+    @Schema(description = "Mapping I005/Site/Layout/BlockingReason map to enum list")
     private String blockingReason;
 
     @JsonProperty
+    @Schema(description = "Just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockFromDate")
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     private Instant blockFromDate;
 
     @JsonProperty
+    @Schema(description = "Just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockToDate")
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     private Instant blockToDate;
 
