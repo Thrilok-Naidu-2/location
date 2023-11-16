@@ -3,6 +3,8 @@ package com.marksandspencer.location.domain.wrappers.request;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.List;
 
 /**
@@ -16,6 +18,7 @@ import java.util.List;
 public class SapSiteCodes {
 
     @JsonProperty("sapSiteCode")
+    @Schema(description = "Legacy site ID from SAP for applications not able to build GLN. Mapping of I005/Site/Site")
     private List<String> sapSiteCode;
 
     public List<String> getSapSiteCode() {

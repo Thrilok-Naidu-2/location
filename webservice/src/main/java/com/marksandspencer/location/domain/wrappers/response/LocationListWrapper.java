@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import com.marksandspencer.location.domain.Location;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.List;
 
 /**
@@ -19,6 +21,7 @@ import java.util.List;
 public class LocationListWrapper {
 
     @JsonProperty("locations")
+    @Schema(description = "List of locations attached to the store group. From SAP each location / group link is published individually. Use MSGFN to verify in delete, insert or change: 0003 is delete, 0004 and 0005 is change, 0009 is new record")
     private List<Location> locations;
 
     public LocationListWrapper() {
