@@ -27,7 +27,7 @@ public class LocationTimesController {
 	 * @param locationId the location id.
 	 * @return {@link MessageResponse} containing locationTimes detail for the given location.
 	 */
-	@Operation(description = "This will return location times by locationId.")
+	@Operation(summary = "This will return location times by locationId.")
 	@RequestMapping(value = "/v1/times/{locationId}", method = RequestMethod.GET, produces = {"application/json"})
 	public ResponseEntity<LocationTimes> getLocationTimes(@PathVariable final String locationId) {
 		final MessageResponse msg = new MessageResponse();

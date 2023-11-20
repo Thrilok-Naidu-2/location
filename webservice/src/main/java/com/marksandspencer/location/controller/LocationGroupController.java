@@ -24,7 +24,7 @@ public class LocationGroupController {
      * @param locationId LocationId of location.
      * @return {@link LocationGroup}
      */
-    @Operation(description = "This will return locationgroups by locationId.")
+    @Operation(summary = "This will return locationgroups by locationId.")
     @RequestMapping(value = "/v1/locationgroup/{locationId}", method = RequestMethod.GET, produces = "application/json")
     public ResponseEntity<LocationGroup> getLocationGroupById(@PathVariable final String locationId) {
         return new ResponseEntity<>(locationGroupService.getLocationGroupById(locationId), HttpStatus.OK);
