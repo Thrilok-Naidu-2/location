@@ -48,7 +48,6 @@
 * triggering new build
 * triggering new build
 * triggering new build
-* triggering for AKV update
 
 
 
