@@ -26,13 +26,16 @@ public class LocationFactory {
 
 	public static final String DEFAULT_LOCATION_ID = "0000000178945";
 
-	private static final String WAREHOUSE = "Warehouse";
-
 	private static final String LONDON = "London";
 
 	private static final String DEPOT = "Depot";
 
-	private static final String ACTIVE = "Active";
+	private static final String DONNINGTON = "Donnington";
+
+	private static final String MANCHESTER = "Manchester";
+
+	private LocationFactory() {
+	}
 
 	/**
 	 * Create a mock list of locations.
@@ -56,7 +59,7 @@ public class LocationFactory {
 		final LocationListing list_two = new LocationListing();
 		list_two.setLocationId("0000000007845");
 		list_two.setLocationName("Bradford NDC");
-		list_two.setLocationDescription("Depot");
+		list_two.setLocationDescription(DEPOT);
 		list_two.setLegacyShortDesc("917");
 		list_two.setSapSiteCode("1379");
 		list_one.setSalesOrganisation("6049");
@@ -84,7 +87,7 @@ public class LocationFactory {
 		final Location location = new Location();
 		location.setLocationId(DEFAULT_LOCATION_ID);
 		location.setSapSiteCode("0123");
-		location.setLocationName("Donnington");
+		location.setLocationName(DONNINGTON);
 		location.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
 
 		final Telephone telephone = new Telephone();
@@ -92,15 +95,11 @@ public class LocationFactory {
 		telephone.setPhoneType("Office1");
 		location.setTelephone(telephone);
 
-//        location.setLocationClosingDate(
-//                DateParserUtils.formatDate("19990424000000"));
-//        location.setLocationOpeningDate(
-//                DateParserUtils.formatDate("19990312000000"));
 		location.setSalesOrganisation("1000");
 		location.setDistributionChannel("0");
 		location.setCurrencyCode("GBP");
 		location.setLanguage("EN");
-		location.setLocationDescription("Manchester");
+		location.setLocationDescription(MANCHESTER);
 		location.setLocationProfile(LocationEnums.LocationProfile.DO_NOT_USE);
 
 		final Facilities facilities = new Facilities();
@@ -112,15 +111,11 @@ public class LocationFactory {
 		address.setAddressLine("12 Road Street");
 		address.setPostcode("M2 3FG");
 		address.setCountry("UK");
-		address.setCity("Manchester");
+		address.setCity(MANCHESTER);
 		location.setAddress(address);
 
 		final LocationStatus locationStatus = new LocationStatus();
 		locationStatus.setBlockingReason("TemporaryClosure");
-//        locationStatus.setBlockToDate(
-//                DateParserUtils.formatDate("19990312000000"));
-//        locationStatus.setBlockFromDate(
-//                DateParserUtils.formatDate("19990213000000"));
 		location.setLocationStatus(locationStatus);
 		location.setHfssFlag("Y");
 		location.setHfssDate(LocalDate.of(2022, 1, 2));
@@ -135,7 +130,7 @@ public class LocationFactory {
 	public static Location getLocationForListing() {
 		final Location service = new Location();
 		service.setLocationId(DEFAULT_LOCATION_ID);
-		service.setLocationName("Donnington");
+		service.setLocationName(DONNINGTON);
 		service.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
 		service.setLocationStatus(new LocationStatus());
 		service.setLocationDescription(LONDON);
@@ -154,7 +149,7 @@ public class LocationFactory {
 		address.setAddressLine("12 Road Street");
 		address.setPostcode("M2 3FG");
 		address.setCountry("UK");
-		address.setCity("Manchester");
+		address.setCity(MANCHESTER);
 		final Telephone telephone = new Telephone();
 		telephone.setPhoneNumber("01304234234");
 		telephone.setPhoneType("Office1");
@@ -216,7 +211,7 @@ public class LocationFactory {
 		locations.add(location_2);
 
 		final Location location_3 = new Location();
-		location_3.setLocationName("Donnington");
+		location_3.setLocationName(DONNINGTON);
 		location_3.setLocationId("0198099998900");
 		location_3.setLocationDescription(LONDON);
 		location_3.setLocationCategory(LocationEnums.LocationCategory.DISTRIBUTION_CENTER);
