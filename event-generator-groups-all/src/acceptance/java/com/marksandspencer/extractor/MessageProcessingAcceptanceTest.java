@@ -140,8 +140,9 @@ public class MessageProcessingAcceptanceTest {
             exception.printStackTrace();
             Thread.currentThread().interrupt();
         } finally {
-            if (consumer != null)
+            if (consumer != null) {
                 consumer.close();
+            }
         }
     }
 
