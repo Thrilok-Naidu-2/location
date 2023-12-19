@@ -9,8 +9,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class SiteCdfMessageMarshaller {
 
-	public SiteCdf unmarshal(ConsumerRecord<?, ?> record) {
-		SiteCdf i005Message = (SiteCdf) FileUtils.convertXmlStringToObject((String) record.value(), SiteCdf.class);
+	public SiteCdf unmarshal(ConsumerRecord<?, ?> consumerRecord) {
+
+		SiteCdf i005Message = (SiteCdf) FileUtils.convertXmlStringToObject((String) consumerRecord.value(), SiteCdf.class);
 
 		if (i005Message == null) {
 			throw new MarshallingException("Unmarshalling returned null.");

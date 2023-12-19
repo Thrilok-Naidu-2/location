@@ -81,7 +81,7 @@ public class MetaDataParser {
 	}
 
 	private LocationGroupsMetaData createNewLocationGroupsMetaData(final I0006Message.Idoc idoc, String offSet) {
-		logger.debug("creating new metadata for IDoc : " + idoc.getEdiDc40().getDocNum());
+		logger.debug("creating new metadata for IDoc : {}", idoc.getEdiDc40().getDocNum());
 		LocationGroupsMetaData metaData = new LocationGroupsMetaData();
 		metaData.setId(idoc.getEdiDc40().getDocNum());
 		metaData.setMessageType(retrieveMessageType(idoc.getEdiDc40()));
@@ -94,12 +94,12 @@ public class MetaDataParser {
 			metaData.setGroupNameDescription(parseGroupNameDescription(idoc));
 		}
 		metaData.setCreatedTimeStamp(retrieveCreatedTimeStamp(idoc.getEdiDc40().getCreatedTimeStamp()));
-		logger.debug("Finished creating new metadata for IDoc : " + idoc.getEdiDc40().getDocNum());
+		logger.debug("Finished creating new metadata for IDoc : {}", idoc.getEdiDc40().getDocNum());
 		return metaData;
 	}
 
 	private LocationGroupsMetaData updateLocationGroupsMetaData(final I0006Message.Idoc idoc, LocationGroupsMetaData metaData, String offSet) {
-		logger.debug("updating metadata for IDoc : " + idoc.getEdiDc40().getDocNum());
+		logger.debug("updating metadata for IDoc : {}", idoc.getEdiDc40().getDocNum());
 		List<String> offSetList = metaData.getOffSet();
 		offSetList.add(offSet);
 		metaData.setOffSet(offSetList);
@@ -109,7 +109,7 @@ public class MetaDataParser {
 		if (idoc.getEdiDc40().getiDocType().equals(CLSMAS_IDOC_TYPE)) {
 			metaData.setGroupNameDescription(parseGroupNameDescription(idoc, metaData.getGroupNameDescription()));
 		}
-		logger.debug("Finished updating metadata for IDoc : " + idoc.getEdiDc40().getDocNum());
+		logger.debug("Finished updating metadata for IDoc : {}", idoc.getEdiDc40().getDocNum());
 		return metaData;
 	}
 

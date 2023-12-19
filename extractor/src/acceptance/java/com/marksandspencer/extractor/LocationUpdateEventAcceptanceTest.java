@@ -7,8 +7,6 @@ import com.marksandspencer.test.utils.extensions.services.containers.KafkaContai
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
-import com.marksandspencer.extractor.domain.persistence.Location;
-import com.marksandspencer.extractor.domain.persistence.LocationStatus;
 import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.parser.I005Parser;
 import com.marksandspencer.helper.FileUtils;
@@ -35,12 +33,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.io.IOException;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -99,8 +97,6 @@ public class LocationUpdateEventAcceptanceTest {
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
-    private static KafkaTemplate<Location, String> template;
-
     private final String locationFileName = "sample-location.xml";
 
     private final String locationFileNameWithInvalidGLN = "sample-location-with-invalid-GLN.xml";
@@ -121,13 +117,14 @@ public class LocationUpdateEventAcceptanceTest {
 
     private final String locationMessage = FileUtils.readFile(locationFileName);
 
-    private final String mockedLocationId = getMockedLocation().getLocationId();
-
     public static final String SAPSITECODE = "1477";
 
     public static final Instant LAST_UPDATED = getInstantForDateTime("12.10.2018 08:36:03", "dd.MM.yyyy HH:mm:ss");
 
     public static final String FILTERED_REASON = "Found invalid GLN for the SapSiteCode";
+
+    public LocationUpdateEventAcceptanceTest() throws IOException {
+    }
 
     private void assertForFilteredEvents(String sapSiteCode, FilteredLocationEvents expected) {
         final FilteredLocationEvents actual = findBySapSiteCode(sapSiteCode);
@@ -181,7 +178,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
-    public void processKafkaMessageForNewLocationShouldNotEmitEvents() throws Exception {
+    public void processKafkaMessageForNewLocationShouldNotEmitEvents() throws InterruptedException {
         putMessageOnKafka(topic, locationMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(300);
@@ -189,7 +186,7 @@ public class LocationUpdateEventAcceptanceTest {
 
 
     @Test
-    public void processKafkaMessageForExistingLocationShouldEmitEvents() throws Exception {
+    public void processKafkaMessageForExistingLocationShouldEmitEvents() throws InterruptedException, IOException {
         final String messageForLocationUpdate = FileUtils.readFile(updatedLocationFileName);
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
@@ -197,7 +194,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
-    public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2() throws Exception {
+    public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2() throws InterruptedException, IOException {
         final String logmsg = "sapSiteCode 0429 and IntLocNo2 00439 are different for the given message";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileName);
         FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForSapSiteCodeNotEqualsIntLocNo2();
@@ -215,7 +212,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
-    public void processKafkaMessageForInvalidGLN() throws Exception {
+    public void processKafkaMessageForInvalidGLN() throws InterruptedException, IOException {
         final String logmsg = "Found invalid GLN for the SapSiteCode 0429. intlLocNo1 is 0000000 intlLocNo2 is 00000 intLocNoInd is 0";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidGLN);
         FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForInvalidGLN();
@@ -233,7 +230,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
-    public void processKafkaMessageForInvalidSapSiteCode() throws Exception {
+    public void processKafkaMessageForInvalidSapSiteCode() throws InterruptedException, IOException {
         final String logmsg = "Location not saved due to invalid SapSiteCode 2B4A";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSapSiteCode);
         putMessageOnKafka(topic, messageForLocationUpdate);
@@ -249,7 +246,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
-    public void processKafkaMessageForInvalidCheckSum() throws Exception {
+    public void processKafkaMessageForInvalidCheckSum() throws InterruptedException, IOException {
         final String logmsg = "EAN-13 CheckSum validation failed for GLN 501206800066 with given check digit 0 for the SapSiteCode 0066. Expected check digit is - 8";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidCheckSum);
         FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForInvalidCheckSum();
@@ -268,7 +265,7 @@ public class LocationUpdateEventAcceptanceTest {
 
 
     @Test
-    public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2bySalesOrg() throws Exception {
+    public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2bySalesOrg() throws InterruptedException, IOException {
         final String logmsg = "SapSiteCodeIntLocNo2 validation exception for salesOrg 6061";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrg);
         putMessageOnKafka(topic, messageForLocationUpdate);
@@ -284,7 +281,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
-    public void processKafkaMessageForSapSiteCodeEqualsIntLocNo2() throws Exception {
+    public void processKafkaMessageForSapSiteCodeEqualsIntLocNo2() throws InterruptedException, IOException {
         final String logmsg = "sapSiteCode 1234 and IntLocNo2 1234 are different for the given message";
         final String messageForLocationUpdate = FileUtils.readFile(validationLocationFileName);
         putMessageOnKafka(topic, messageForLocationUpdate);
@@ -300,7 +297,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
-    public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2byLocationType() throws Exception {
+    public void processKafkaMessageForSapSiteCodeNotEqualsIntLocNo2byLocationType() throws InterruptedException, IOException {
         final String logmsg = "SapSiteCodeIntLocNo2 validation exception for locationType 07";
         final String messageForLocationUpdate = FileUtils.readFile(validLocationTypeForRelaxation);
         putMessageOnKafka(topic, messageForLocationUpdate);
@@ -317,7 +314,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
-    public void processKafkaDifferentGln() throws Exception {
+    public void processKafkaDifferentGln() throws InterruptedException, IOException {
         final String logmsg = "GLN of site 0429 updated from 5012068004390 to 5021897000152, which may break downstream systems";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrg);
         putMessageOnKafka(topic, messageForLocationUpdate);
@@ -337,7 +334,7 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
-    public void processKafkaIdenticalGln() throws Exception {
+    public void processKafkaIdenticalGln() throws InterruptedException, IOException {
         final String logmsg = "Location already exists";
         final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithSalesOrg);
         putMessageOnKafka(topic, messageForLocationUpdate);
@@ -358,26 +355,13 @@ public class LocationUpdateEventAcceptanceTest {
 
 
     @AfterEach
-    public void tearDown() throws Exception {
+    public void tearDown() throws InterruptedException {
         Thread.sleep(10000);
     }
 
-    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+    private void putMessageOnKafka(final String topic, final String message) throws InterruptedException {
         Thread.sleep(5000);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
-    }
-
-    private Location getMockedLocation() {
-        final Location location = new Location();
-        location.setLocationDescription("LIVERPOOL");
-        location.setLocationId("5012068004396");
-        location.setSapSiteCode("0439");
-        location.setLocationName("LIVERPOOL");
-        location.setLocationStatus(new LocationStatus());
-        location.setCurrencyCode("GBP");
-        location.setLanguage("EN");
-        location.setOperatorId("N0100007");
-        return location;
     }
 
     public static Instant getInstantForDateTime(String dateTime, String pattern) {

@@ -46,8 +46,9 @@ public class LocationEventKsqlRepo {
             streamDataMap = streamData.stream().map(row -> row.asObject()).map(obj1 -> obj1.getString(SAPSITE_CODE)).collect(Collectors.toList());
         } catch (Exception e) {
             logger.error("Event recon failed", e);
+            Thread.currentThread().interrupt();
         }
-        logger.info("streamDataMap size:" + streamDataMap.size());
+        logger.info("streamDataMap size: {}", streamDataMap.size());
         return streamDataMap;
     }
 

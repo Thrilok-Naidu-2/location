@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
-import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleException;
+import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleExceptionLocation;
 import com.marksandspencer.extractor.repository.LocationTimesRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -41,7 +41,7 @@ public class LocationTimesUpdateHandlerTest {
 
 	private static final String MESSAGE_ID = "58A21E99F2840C30E10080000A9020E8";
 
-	private static final WeeklyScheduleException NO_EXCEPTION = null;
+	private static final WeeklyScheduleExceptionLocation NO_EXCEPTION = null;
 
 	private static final boolean NEW_WINS = true;
 
@@ -57,10 +57,10 @@ public class LocationTimesUpdateHandlerTest {
 	private WeeklySchedule base2;
 
 	@Mock
-	private WeeklyScheduleException tradingHOursException1;
+	private WeeklyScheduleExceptionLocation tradingHOursException1;
 
 	@Mock
-	private WeeklyScheduleException tradingHOursException2;
+	private WeeklyScheduleExceptionLocation tradingHOursException2;
 
 	@Mock
 	private LocationTimesRepository locationTimesRepository;

@@ -38,7 +38,7 @@ public class EventCreationHandler {
 
 		final LocationGroupsEvent locationGroupsEvent = buildEvent(rawLocationGroupsEvent, locationGroup);
 		try {
-			logger.info("Sending LocationGroups Event to Kafka :" + locationGroupsEvent.toString());
+			logger.info("Sending LocationGroups Event to Kafka : {}", locationGroupsEvent);
 			kafkaMessageSender.sendMessage(locationGroupsEvent);
 		} catch (Exception e) {
 			logger.error("Error occurred while sending Event.");

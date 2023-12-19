@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.event.Location;
 import com.marksandspencer.extractor.domain.event.OutputEvent;
 import com.marksandspencer.extractor.domain.kafka.FullDocument;
 import com.marksandspencer.extractor.domain.kafka.InputEvent;
+import com.marksandspencer.extractor.exception.ParseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -29,7 +30,7 @@ public class OutputEventParser {
             return outputEvent;
         } catch (Exception e) {
             logger.error("Event could not be parsed", e);
-            throw e;
+            throw new ParseException("Event could not be parsed");
         }
     }
 

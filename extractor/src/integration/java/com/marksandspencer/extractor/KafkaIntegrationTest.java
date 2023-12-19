@@ -25,6 +25,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -93,7 +94,7 @@ public class KafkaIntegrationTest {
     private MongoTemplate mongoTemplate;
 
 
-    private static KafkaTemplate<Location, String> template;
+    private KafkaTemplate<Location, String> template;
 
     private final List<LocationMessage> messages = new ArrayList<>();
 
@@ -119,14 +120,14 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldAddLocationFromKafkaMessage() throws InterruptedException {
+    public void shouldAddLocationFromKafkaMessage() throws InterruptedException, FileNotFoundException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
 
         assertNumberOfRepositoryUpdates(1);
     }
 
     @Test
-    public void shouldUpdateLocationFromKafkaMessage() throws InterruptedException {
+    public void shouldUpdateLocationFromKafkaMessage() throws InterruptedException, FileNotFoundException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_UPDATED);
 
@@ -134,14 +135,14 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void putMultipleSitesOnKafkaSuccess() throws InterruptedException {
+    public void putMultipleSitesOnKafkaSuccess() throws InterruptedException, FileNotFoundException {
         addMessageFromFile(FILE_NAME_THREE_LOCATIONS);
 
         assertNumberOfRepositoryUpdates(3);
     }
 
     @Test
-    public void shouldOnlyUpdateLocationsWithOldTimestampFromKafkaMessage() throws InterruptedException {
+    public void shouldOnlyUpdateLocationsWithOldTimestampFromKafkaMessage() throws InterruptedException, FileNotFoundException {
         addMessageFromFile(FILE_NAME_THREE_LOCATIONS);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_UPDATED);
         addMessageFromFile(FILE_NAME_THREE_LOCATIONS_UPDATED);
@@ -150,7 +151,7 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldNotUpdateOutdatedLocationFromKafkaMessage() throws InterruptedException {
+    public void shouldNotUpdateOutdatedLocationFromKafkaMessage() throws InterruptedException, FileNotFoundException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_OUTDATED);
 
@@ -158,7 +159,7 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldUpdateDuplicateLocationFromKafkaMessage() throws InterruptedException {
+    public void shouldUpdateDuplicateLocationFromKafkaMessage() throws InterruptedException, FileNotFoundException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_DUPLICATE_TIMESTAMP);
 
@@ -166,7 +167,7 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldHaveLocationHeaderDataFromKafkaResponseForNewLocation() throws InterruptedException {
+    public void shouldHaveLocationHeaderDataFromKafkaResponseForNewLocation() throws InterruptedException, FileNotFoundException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         assertNumberOfRepositoryUpdates(1);
         assertValuesOfLocationHeaderResponseDataForNewRecord();
@@ -174,7 +175,7 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldHaveLocationHeaderDataFromKafkaResponseForUpdatedLocation() throws InterruptedException {
+    public void shouldHaveLocationHeaderDataFromKafkaResponseForUpdatedLocation() throws InterruptedException, FileNotFoundException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION_UPDATED);
 
@@ -184,7 +185,7 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldHaveDefaultValuesForLocationHeaderMissingDataFromKafka() throws InterruptedException {
+    public void shouldHaveDefaultValuesForLocationHeaderMissingDataFromKafka() throws InterruptedException, FileNotFoundException {
         addMessageFromFile(FILE_NAME_LOCATION_MISSING_HEADER);
 
         assertNumberOfRepositoryUpdates(1);
@@ -193,14 +194,14 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldAddLocationFromKafkaMessageWithCustomer() throws InterruptedException {
+    public void shouldAddLocationFromKafkaMessageWithCustomer() throws InterruptedException, FileNotFoundException {
         addMessageFromFile(FILE_NAME_LOCATION_WITH_CUSTOMER_AND_STOCK_IND);
 
         assertNumberOfRepositoryUpdates(1);
     }
 
     @Test
-    public void shouldNotAddInvalidLocationFromKafkaMessage() throws InterruptedException {
+    public void shouldNotAddInvalidLocationFromKafkaMessage() throws InterruptedException, FileNotFoundException {
         addMessageFromFile(FILE_NAME_SINGLE_LOCATION);
         addMessageFromFile(FILE_NAME_WITH_INVALID_SINGLE_LOCATION);
 
@@ -208,7 +209,7 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldHaveLocationTypeDataFromKafkaResponse() throws InterruptedException {
+    public void shouldHaveLocationTypeDataFromKafkaResponse() throws InterruptedException, FileNotFoundException {
         addMessageFromFile(FILE_NAME_LOCATION_WITH_LOCATION_TYPE);
         assertValuesOfLocationTypeResponseDataForNewRecord();
 
@@ -260,12 +261,12 @@ public class KafkaIntegrationTest {
         assertThat(uniqueLocationNames.size()).isEqualTo(expectedUpdates);
     }
 
-    private void addMessageFromFile(final String fileName) {
+    private void addMessageFromFile(final String fileName) throws FileNotFoundException {
         final LocationMessage message = buildLocationMessageFromFile(fileName);
         messages.add(message);
     }
 
-    private LocationMessage buildLocationMessageFromFile(final String fileName) {
+    private LocationMessage buildLocationMessageFromFile(final String fileName) throws FileNotFoundException {
         final String fileContents = FileUtils.readFile(fileName);
         final SiteCdf siteCdf = getSiteCdfFromMessage(fileContents);
         final List<String> locationIds = getLocationIdsFromSites(siteCdf.getPayload().getSite());

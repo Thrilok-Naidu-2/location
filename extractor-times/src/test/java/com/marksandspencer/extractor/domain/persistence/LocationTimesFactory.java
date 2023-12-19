@@ -15,7 +15,7 @@ public class LocationTimesFactory {
 		return new LocationTimes(locationId, tradingHours);
 	}
 
-	public static OperationalTimesSchedule tradingHours(Instant lastUpdatedSource, String messageId, WeeklySchedule base, WeeklyScheduleException... exceptions) {
+	public static OperationalTimesSchedule tradingHours(Instant lastUpdatedSource, String messageId, WeeklySchedule base, WeeklyScheduleExceptionLocation... exceptions) {
 		return new OperationalTimesSchedule(lastUpdatedSource, messageId, base, asNoNullsList(exceptions));
 	}
 
@@ -27,8 +27,8 @@ public class LocationTimesFactory {
 		return new WeeklySchedule(sunday, monday, tuesday, wednesday, thursday, friday, saturday);
 	}
 
-	public static WeeklyScheduleException exception(LocalDate validFrom, LocalDate validTo, ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
-		return new WeeklyScheduleException(validFrom, validTo, new WeeklySchedule(sunday, monday, tuesday, wednesday, thursday, friday, saturday));
+	public static WeeklyScheduleExceptionLocation exception(LocalDate validFrom, LocalDate validTo, ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
+		return new WeeklyScheduleExceptionLocation(validFrom, validTo, new WeeklySchedule(sunday, monday, tuesday, wednesday, thursday, friday, saturday));
 	}
 
 	public static LocalDate validFrom(String validFrom) {

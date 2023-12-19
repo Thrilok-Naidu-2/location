@@ -105,17 +105,17 @@ public class I005Message {
         private GoodsReceipt goodsReceipt;
 
         @XStreamImplicit(itemFieldName = "TradingHoursException")
-        private List<TradingHoursException> tradingHoursExceptions;
+        private List<TradingHoursExceptionKafka> tradingHoursExceptionKafkas;
 
         public Site() {
         }
 
-        public Site(final String intlLocNo1, final String intLocNo2, final String intLocNoInd, final GoodsReceipt goodsReceipt, final List<TradingHoursException> tradingHoursExceptions) {
+        public Site(final String intlLocNo1, final String intLocNo2, final String intLocNoInd, final GoodsReceipt goodsReceipt, final List<TradingHoursExceptionKafka> tradingHoursExceptionKafkas) {
             this.intlLocNo1 = intlLocNo1;
             this.intLocNo2 = intLocNo2;
             this.intLocNoInd = intLocNoInd;
             this.goodsReceipt = goodsReceipt;
-            this.tradingHoursExceptions = tradingHoursExceptions;
+            this.tradingHoursExceptionKafkas = tradingHoursExceptionKafkas;
         }
 
         public String getIntlLocNo1() {
@@ -150,12 +150,12 @@ public class I005Message {
             this.goodsReceipt = goodsReceipt;
         }
 
-        public List<TradingHoursException> getTradingHoursExceptions() {
-            return tradingHoursExceptions;
+        public List<TradingHoursExceptionKafka> getTradingHoursExceptions() {
+            return tradingHoursExceptionKafkas;
         }
 
-        public void setTradingHoursExceptions(final List<TradingHoursException> tradingHoursExceptions) {
-            this.tradingHoursExceptions = tradingHoursExceptions;
+        public void setTradingHoursExceptions(final List<TradingHoursExceptionKafka> tradingHoursExceptionKafkas) {
+            this.tradingHoursExceptionKafkas = tradingHoursExceptionKafkas;
         }
     }
 }

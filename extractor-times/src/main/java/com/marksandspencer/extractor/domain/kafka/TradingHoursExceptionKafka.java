@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
-public class TradingHoursException {
+public class TradingHoursExceptionKafka {
 
 	@XStreamAlias("ValidFromDate")
 	private String validFromDate;
@@ -13,10 +13,10 @@ public class TradingHoursException {
 	@XStreamAlias("Validity")
 	private Validity validity;
 
-	public TradingHoursException() {
+	public TradingHoursExceptionKafka() {
 	}
 
-	public TradingHoursException(final String validFromDate, final String validToDate, final Validity validity) {
+	public TradingHoursExceptionKafka(final String validFromDate, final String validToDate, final Validity validity) {
 		this.validFromDate = validFromDate;
 		this.validToDate = validToDate;
 		this.validity = validity;

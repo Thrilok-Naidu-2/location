@@ -8,6 +8,9 @@ import java.util.List;
 
 public class LocationGroupsMetaDataFactory {
 
+	LocationGroupsMetaDataFactory() {
+	}
+
 	static List<LocationGroupsMetaData> metaDataList;
 
 	public static List<LocationGroupsMetaData> getClsmas03MetaDataList() {

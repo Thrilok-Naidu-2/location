@@ -36,6 +36,8 @@ public class LocationGroupMessageHandler {
 
     private static final String MDC_KEY_GLN_LOCATION_GROUP_ID = "glnlocationGroupId";
 
+    private static final String OFFSET = "offset";
+
     private I0006MessageParser i0006MessageParser;
 
     private LocationGroupRepository locationGroupRepository;
@@ -67,7 +69,7 @@ public class LocationGroupMessageHandler {
     }
 
     private void persistGlnLocationGroupMessageList(List<GlnLocationGroupMessage> glnLocationGroupMessageList, Map<String, Object> messageMetaData) {
-        Map<String, String> groupIdGroupNameMap = new HashMap();
+        Map<String, String> groupIdGroupNameMap = new HashMap<>();
         for (GlnLocationGroupMessage glnLocationGroupMessage : glnLocationGroupMessageList) {
             if (!hasReplacedSapSiteCodeWithGln(glnLocationGroupMessage)) {
                 continue;
@@ -79,10 +81,10 @@ public class LocationGroupMessageHandler {
             if (existingGlnLocationGroups == null) {
                 persistNewGlnLoationGroups(glnLocationGroupMessage, messageMetaData, groupIdGroupNameMap);
             } else {
-                if (CollectionUtils.isEmpty(existingGlnLocationGroups.getOffsets()) || (!existingGlnLocationGroups.getOffsets().contains(String.valueOf(messageMetaData.get("offset"))))) {
+                if (CollectionUtils.isEmpty(existingGlnLocationGroups.getOffsets()) || (!existingGlnLocationGroups.getOffsets().contains(String.valueOf(messageMetaData.get(OFFSET))))) {
                     persistUpdatedGlnLocationGroups(existingGlnLocationGroups, glnLocationGroupMessage, messageMetaData, groupIdGroupNameMap);
                 } else {
-                    logger.debug("This message, at offset is " + messageMetaData.get("offset") + " already processed");
+                    logger.debug("This message, at offset is {} already processed", messageMetaData.get(OFFSET));
                 }
             }
             MDC.remove(MDC_KEY_GLN_LOCATION_GROUP_ID);
@@ -92,7 +94,7 @@ public class LocationGroupMessageHandler {
     private boolean hasReplacedSapSiteCodeWithGln(GlnLocationGroupMessage glnLocationGroupMessage) {
         final String sapSiteCode = glnLocationGroupMessage.getGln();
         if (sapSiteCode.length() < 4) {
-            logger.warn("Invalid SAP site code " + glnLocationGroupMessage.getGln());
+            logger.warn("Invalid SAP site code {} ", glnLocationGroupMessage.getGln());
             return false;
         }
         final String trimmedSapSiteCode = StringUtils.substring(sapSiteCode,  - 4);
@@ -103,7 +105,7 @@ public class LocationGroupMessageHandler {
             cacheEntry = this.cacheLoader.getGlnToSapSiteCodeCacheList().stream()
                     .filter(glnToSapSiteCode -> glnToSapSiteCode.getValue().equals(trimmedSapSiteCode)).findFirst().orElse(null);
             if (cacheEntry == null) {
-                logger.warn("No GLN found for SAP site code " + sapSiteCode);
+                logger.warn("No GLN found for SAP site code {}", sapSiteCode);
                 return false;
             }
         }
@@ -119,10 +121,9 @@ public class LocationGroupMessageHandler {
                     currentLocationGroupMessage -> StringUtils.equals(locationGroupMessageToProcess.getLocationGroupId(), currentLocationGroupMessage.getLocationGroupId())).findAny().orElse(null);
             if (existingLocationGroupMessage == null) {         // Incoming location not existing
                 if (locationGroupMessageToProcess.getOperation() == CrudOperation.CREATE_UPDATE
-                        && locationGroupMessageToProcess.getStatus() != CrudOperation.DELETE) {   // incoming operation is to create a none existing location group
-                    if (!locationGroupMessageToProcess.getLastUpdatedSource().isBefore(existingGlnLocationGroupsMessage.getLastUpdatedSource())) {
-                        existingGlnLocationGroupsMessage.getLocationGroupMessageList().add(locationGroupMessageToProcess);
-                    }
+                        && locationGroupMessageToProcess.getStatus() != CrudOperation.DELETE
+                        && !locationGroupMessageToProcess.getLastUpdatedSource().isBefore(existingGlnLocationGroupsMessage.getLastUpdatedSource())) {   // incoming operation is to create a none existing location group
+                    existingGlnLocationGroupsMessage.getLocationGroupMessageList().add(locationGroupMessageToProcess);
                 }
             } else {
                 if (locationGroupMessageToProcess.getOperation() == CrudOperation.DELETE
@@ -189,9 +190,9 @@ public class LocationGroupMessageHandler {
         glnLocationGroup.setLastUpdatedSource((Instant) messageMetaData.get(CREATED_TIMESTAMP));
         if (CollectionUtils.isEmpty(glnLocationGroup.getOffsets())) {
             glnLocationGroup.setOffsets(new ArrayList<>());
-            glnLocationGroup.getOffsets().add(String.valueOf(messageMetaData.get("offset")));
+            glnLocationGroup.getOffsets().add(String.valueOf(messageMetaData.get(OFFSET)));
         } else {
-            String offset = String.valueOf(messageMetaData.get("offset"));
+            String offset = String.valueOf(messageMetaData.get(OFFSET));
             if (!glnLocationGroup.getOffsets().contains(offset)) {
                 glnLocationGroup.getOffsets().add(offset);
             }
@@ -257,14 +258,14 @@ public class LocationGroupMessageHandler {
         GlnLocationGroups glnLocationGroups = new GlnLocationGroups();
         glnLocationGroups.setId(glnLocationGroupMessage.getGln());
         glnLocationGroups.setOffsets(glnLocationGroupMessage.getOffsets());
-        glnLocationGroups.setParentGroups(new ArrayList());
+        glnLocationGroups.setParentGroups(new ArrayList<>());
         for (LocationGroupMessage locationGroupMessage: glnLocationGroupMessage.getLocationGroupMessageList()) {
             GlnLocationGroups.ParentGroup parentGroup = glnLocationGroups.getParentGroups().stream().filter(
                     currentParentGroup -> locationGroupMessage.getParentGroupId() == currentParentGroup.getParentGroupId()).findAny().orElse(null);
             if (parentGroup == null) {
                 parentGroup = new GlnLocationGroups.ParentGroup();
                 parentGroup.setParentGroupId(locationGroupMessage.getParentGroupId());
-                parentGroup.setGroups(new ArrayList());
+                parentGroup.setGroups(new ArrayList<>());
                 glnLocationGroups.getParentGroups().add(parentGroup);
             }
             GlnLocationGroups.ParentGroup.Group group = new GlnLocationGroups.ParentGroup.Group();
@@ -282,7 +283,7 @@ public class LocationGroupMessageHandler {
         glnLocationGroupMessage.setGln(glnLocationGroups.getId());
         glnLocationGroupMessage.setOffsets(glnLocationGroups.getOffsets());
         glnLocationGroupMessage.setLastUpdatedSource(glnLocationGroups.getLastUpdatedSource());
-        List<LocationGroupMessage> locationGroupMessageList = new ArrayList();
+        List<LocationGroupMessage> locationGroupMessageList = new ArrayList<>();
         for (GlnLocationGroups.ParentGroup parentGroup :glnLocationGroups.getParentGroups()) {
             for (GlnLocationGroups.ParentGroup.Group group : parentGroup.getGroups()) {
                 LocationGroupMessage locationGroupMessage = new LocationGroupMessage();
@@ -313,7 +314,7 @@ public class LocationGroupMessageHandler {
     private void updateLocationGroupMetaData(LocationGroup locationGroup, Map<String, Object> metaDataMap) {
         locationGroup.setMessageId((String) metaDataMap.get("messageId"));
         locationGroup.setLastUpdatedSource((Instant) metaDataMap.get(CREATED_TIMESTAMP));
-        locationGroup.setOffset((String) metaDataMap.get("offset"));
+        locationGroup.setOffset((String) metaDataMap.get(OFFSET));
     }
 
 }

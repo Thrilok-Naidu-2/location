@@ -15,6 +15,8 @@ public class LocationGroupsFactory {
 
     private static final String IDOC = "0000001973169098";
 
+    LocationGroupsFactory() {
+    }
 
     public static com.marksandspencer.extractor.domain.event.LocationGroup getLocationGroup() {
         final com.marksandspencer.extractor.domain.event.LocationGroup locationGroup = new com.marksandspencer.extractor.domain.event.LocationGroup();

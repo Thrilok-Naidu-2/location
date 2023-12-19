@@ -10,6 +10,10 @@ import java.util.Collections;
 import java.util.List;
 
 public class LocationGroupFactory {
+
+    LocationGroupFactory() {
+    }
+
     public static List<LocationGroup> getLocationGroups() {
         List<LocationGroup> locationGroups = new ArrayList<>(1);
         LocationGroup locationGroup = new LocationGroup();

@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
-import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
 import com.marksandspencer.extractor.handler.LocationGroupCreateUpdateHandler;
 import com.marksandspencer.extractor.handler.LocationGroupDeletionHandler;
 import com.marksandspencer.extractor.handler.LocationGroupMessageHandler;
@@ -12,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.kafka.KafkaException;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Service;
@@ -34,7 +34,7 @@ public class LocationGroupsExtractor {
 
     private static final String MDC_KEY_TRANSACTION_ID = "transactionId";
 
-    public static final String MDC_KEY_OFFSET = "offset";
+    public static final String OFFSET = "offset";
 
     private static final String MDC_KEY_MESSAGE_ID = "sapMessageId";
 
@@ -56,31 +56,28 @@ public class LocationGroupsExtractor {
 
 
     @KafkaListener(id = "${kafka.group}", topics = "${kafka.topic}")
-    public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
+    public void listen(final ConsumerRecord<?, ?> consumerRecord, Acknowledgment acknowledgment) {
         try {
             I0006Message i0006Message = null;
             try {
                 MDC.put(MDC_KEY_MESSAGE_TYPE, I0006_MESSAGE_TYPE);
                 MDC.put(MDC_KEY_TRANSACTION_ID, UUID.randomUUID().toString());
-                MDC.put(MDC_KEY_OFFSET, String.valueOf(record.offset()));
+                MDC.put(OFFSET, String.valueOf(consumerRecord.offset()));
 
                 logger.debug("STARTED: Reading message from Kafka for Location Group.");
 
-                i0006Message = (I0006Message) FileUtils.convertXmlStringToObject((String) record.value(), I0006Message.class);
+                i0006Message = (I0006Message) FileUtils.convertXmlStringToObject((String) consumerRecord.value(), I0006Message.class);
                 extractMessageId(i0006Message);
-                Map<String, String> metaDataMap = new HashMap(1);
-                metaDataMap.put("offset", String.valueOf(record.offset()));
+                Map<String, String> metaDataMap = new HashMap<>(1);
+                metaDataMap.put(OFFSET, String.valueOf(consumerRecord.offset()));
                 this.locationGroupMessageHandler.processMessage(i0006Message, metaDataMap);
 
                 logger.debug("Message successfully read from Kafka ");
             } catch (Exception e) {
                 logger.warn("Reading message from Kafka failed ", e);
-                throw e;
+                throw new KafkaException("Reading message from Kafka failed");
             }
 
-            /*locationGroupDeletionHandler.processMessage(i0006Message);
-            UpdateParseResultsWrapper parseResultsWrapper = getAllLocationsGroups(i0006Message);
-            locationGroupCreateUpdateHandler.processLocationGroupList(parseResultsWrapper);*/
         } finally {
             MDC.clear();
             acknowledgment.acknowledge();
@@ -97,15 +94,6 @@ public class LocationGroupsExtractor {
             MDC.put(MDC_KEY_MESSAGE_ID, messageId);
         } else {
             logger.warn("Could not retrieve message ID because there is no header.");
-        }
-    }
-
-    private UpdateParseResultsWrapper getAllLocationsGroups(I0006Message i0006Message) {
-        try {
-            return i0006MessageUpdateParser.parse(i0006Message);
-        } catch (Exception e) {
-            logger.error("Error while parsing message.", e);
-            throw e;
         }
     }
 

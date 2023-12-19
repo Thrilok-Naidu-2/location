@@ -4,12 +4,13 @@ import com.marksandspencer.dataextract.domain.location.times.LocationTimes;
 import com.marksandspencer.dataextract.domain.location.times.OperationalTimesSchedule;
 import com.marksandspencer.dataextract.domain.location.times.ScheduleTimes;
 import com.marksandspencer.dataextract.domain.location.times.WeeklySchedule;
-import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleException;
-import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleForException;
+import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleExceptionLocationTimes;
+import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleForExceptionLocationTimes;
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -18,11 +19,14 @@ import static java.util.Arrays.stream;
 
 public class LocationTimesFactory {
 
+	LocationTimesFactory() {
+	}
+
 	public static LocationTimes locationTimes(String locationId, OperationalTimesSchedule tradingHours) {
 		return new LocationTimes(locationId, tradingHours);
 	}
 
-	public static OperationalTimesSchedule tradingHours(Instant lastUpdated, WeeklySchedule base, WeeklyScheduleException... exceptions) {
+	public static OperationalTimesSchedule tradingHours(Instant lastUpdated, WeeklySchedule base, WeeklyScheduleExceptionLocationTimes... exceptions) {
 		return new OperationalTimesSchedule(lastUpdated, base, asNoNullsList(exceptions));
 	}
 
@@ -34,8 +38,8 @@ public class LocationTimesFactory {
 		return new WeeklySchedule(sunday, monday, tuesday, wednesday, thursday, friday, saturday);
 	}
 
-	public static WeeklyScheduleException exception(LocalDate validFrom, LocalDate validTo, ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
-		return new WeeklyScheduleException(validFrom, validTo, new WeeklyScheduleForException(sunday, monday, tuesday, wednesday, thursday, friday, saturday));
+	public static WeeklyScheduleExceptionLocationTimes exception(LocalDate validFrom, LocalDate validTo, ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
+		return new WeeklyScheduleExceptionLocationTimes(validFrom, validTo, new WeeklyScheduleForExceptionLocationTimes(sunday, monday, tuesday, wednesday, thursday, friday, saturday));
 	}
 
 	public static LocalDate validFrom(String validFrom) {
@@ -80,7 +84,7 @@ public class LocationTimesFactory {
 
 	private static <T> List<T> asNoNullsList(T... elements) {
 		if (elements == null) {
-			return null;
+			return Collections.emptyList();
 		}
 
 		List<T> list = stream(elements).filter(Objects::nonNull).collect(Collectors.toList());

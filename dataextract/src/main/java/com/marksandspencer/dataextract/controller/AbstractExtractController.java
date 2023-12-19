@@ -20,7 +20,7 @@ public abstract class AbstractExtractController {
 
     public static final String ERROR_MESSAGE_HEAD = "Internal Server Error. Reference: ";
 
-    public static final String APPLICATION_NAME_MISSING = "Sorry, your request is missing the 'Application-Name' header.";
+    public static final String APPLICATION_NAME_MISSING = "Sorry, your request is missing the 'Application-Name' header. {}";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -51,7 +51,7 @@ public abstract class AbstractExtractController {
     public ResponseEntity<DataExtractResponse> genericExceptionHandler(Throwable throwable) {
         UUID uuid = UUID.randomUUID();
         headers.setContentType(MediaType.APPLICATION_JSON);
-        logger.error("Caught by generic exception handler. Reference: " + uuid, throwable);
+        logger.error("Caught by generic exception handler. Reference: {}", uuid, throwable);
 
         DataExtractResponse dataExtractResponse = responseBuilder.createErrorReponse(ERROR_MESSAGE_HEAD + uuid);
 
@@ -65,7 +65,7 @@ public abstract class AbstractExtractController {
         UUID uuid = UUID.randomUUID();
         headers.setContentType(MediaType.APPLICATION_JSON);
 
-        logger.info(APPLICATION_NAME_MISSING + uuid, exception);
+        logger.info(APPLICATION_NAME_MISSING, uuid, exception);
 
         DataExtractResponse dataExtractResponse = responseBuilder.createErrorReponse(APPLICATION_NAME_MISSING);
 

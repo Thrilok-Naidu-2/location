@@ -79,35 +79,29 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 	private void reconcileLocationId(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 
 		final List<String> locationIdFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getLocationCode() != null ).map(item -> item.getLocationCode()).distinct().collect(Collectors.toList());
-		logger.debug("locationIdFromSap.. " + locationIdFromSap.size());
+		logger.debug("locationIdFromSap.. {}", locationIdFromSap.size());
 		final List<Location> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
-		logger.debug("locationIdWithSapSiteCode.. " + locationIdWithSapSiteCode.size());
+		logger.debug("locationIdWithSapSiteCode.. {}", locationIdWithSapSiteCode.size());
 
 		List<String> additionalLocationsInSap = new ArrayList<>();
 		List<String> additionalLocationsInMongo = new ArrayList<>();
 
 		for (String locationId : locationIdFromSap) {
-			logger.debug("locationIdFromSap one by one .. " + locationId);
+			logger.debug("locationIdFromSap one by one .. {}", locationId);
 		}
 		for (Location locationSapId : locationIdWithSapSiteCode) {
-			logger.debug("locationIdWithSapSiteCode one by one .. " + locationSapId.getLocationId());
+			logger.debug("locationIdWithSapSiteCode one by one .. {}", locationSapId.getLocationId());
 		}
 
-//		if (!locationIdFromSap.isEmpty()) {
-//			locationIdFromSap.removeAll(null);
-//		}
-//		if (!locationIdWithSapSiteCode.isEmpty()) {
-//			locationIdWithSapSiteCode.removeAll(null);
-//		}
 		for (String locationId : locationIdFromSap) {
-			logger.debug("locationIdFromSap one by one .. " + locationId);
+			logger.debug("locationIdFromSap one by one .. {}", locationId);
 		}
 		for (Location locationSapId : locationIdWithSapSiteCode) {
-			logger.debug("locationIdWithSapSiteCode one by one .. " + locationSapId.getLocationId());
+			logger.debug("locationIdWithSapSiteCode one by one .. {}", locationSapId.getLocationId());
 		}
 		if (!locationIdWithSapSiteCode.isEmpty()) {
 			final List<String> locationIdFromMongo = locationIdWithSapSiteCode.stream().map(item -> item.getLocationId()).distinct().collect(Collectors.toList());
-			logger.debug("locationIdFromMongo.. " + locationIdFromMongo.size());
+			logger.debug("locationIdFromMongo.. {}", locationIdFromMongo.size());
 			dataIntegrityResult.setLocationCountInSap(locationIdFromSap.size());
 			dataIntegrityResult.setLocationCountInMongo(locationIdFromMongo.size());
 			if (!locationIdFromMongo.isEmpty() && !locationIdFromSap.isEmpty()) {
@@ -122,18 +116,18 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			long windowStart = startTime.toEpochMilli();
 			long windowEnd = endTime.toEpochMilli();
 			List<String> streamData = locationTimesEventKsqlRepo.getLocationTimesFullDocEvents(windowStart, windowEnd);
-			logger.debug("streamData::"  + streamData);
-			List<String> missingLocationTimesEvents = new ArrayList<>();
-			List<FilteredLocationEvent> filteredLocationEventsList = new ArrayList<>();
+			logger.debug("streamData:: {}", streamData);
+			List<String> missingLocationTimesEvents;
+			List<FilteredLocationEvent> filteredLocationEventsList;
 			filteredLocationEventsList = filteredLocationEventRepository.findLocationByLastUpdatedBetween(startTime, endTime);
-			logger.debug("filteredLocationTimesEvents"  + filteredLocationEventsList);
+			logger.debug("filteredLocationTimesEvents {}", filteredLocationEventsList);
 			missingLocationTimesEvents = retrieveMissingLocationTimesEventsInEs(locationIdFromSap, streamData, filteredLocationEventsList);
-			logger.debug("missingLocationTimesEvents"  + missingLocationTimesEvents);
+			logger.debug("missingLocationTimesEvents {}", missingLocationTimesEvents);
 			dataIntegrityResult.setMissingLocationTimesEvents(missingLocationTimesEvents);
 
 		}
-		logger.debug("additionalLocationsInSap"  + additionalLocationsInSap);
-		logger.debug("additionalLocationsInMongo"  + additionalLocationsInMongo);
+		logger.debug("additionalLocationsInSap {}", additionalLocationsInSap);
+		logger.debug("additionalLocationsInMongo {}", additionalLocationsInMongo);
 		dataIntegrityResult.setAdditionalLocationsInSap(additionalLocationsInSap);
 		dataIntegrityResult.setAdditionalLocationsInMongo(additionalLocationsInMongo);
 	}
@@ -144,24 +138,16 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 	private void reconcileSapSiteCode(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 
 		final List<String> sapSiteCodeFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getSite() != null).map(item -> item.getSite()).distinct().collect(Collectors.toList());
-		logger.debug("sapSiteCodeFromSap " + sapSiteCodeFromSap.size());
+		logger.debug("sapSiteCodeFromSap {}", sapSiteCodeFromSap.size());
 
 		final List<Location> locationIdWithSapSiteCode = locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime);
-		logger.debug("locationIdWithSapSiteCode " + locationIdWithSapSiteCode.size());
-
-
-//		if (!sapSiteCodeFromSap.isEmpty()) {
-//			sapSiteCodeFromSap.removeAll(null);
-//		}
-//		if (!locationIdWithSapSiteCode.isEmpty()) {
-//			locationIdWithSapSiteCode.removeAll(null);
-//		}
+		logger.debug("locationIdWithSapSiteCode {}", locationIdWithSapSiteCode.size());
 
 		for (String sapSiteCode : sapSiteCodeFromSap) {
-			logger.debug("sapSiteCode one by one .. " + sapSiteCode);
+			logger.debug("sapSiteCode one by one .. {}", sapSiteCode);
 		}
 		for (Location locationSapId : locationIdWithSapSiteCode) {
-			logger.debug("locationIdWithSapSiteCode by one .. " + locationSapId.getLocationId());
+			logger.debug("locationIdWithSapSiteCode by one .. {}", locationSapId.getLocationId());
 		}
 
 
@@ -172,7 +158,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		if (!locationIdWithSapSiteCode.isEmpty()) {
 			final List<String> sapSiteCodeFromMongo = locationIdWithSapSiteCode.stream().filter(item -> item.getSapSiteCode() != null).map(item -> item.getSapSiteCode()).distinct().collect(Collectors.toList());
-			logger.debug("sapSiteCodeFromMongo " + sapSiteCodeFromMongo.size());
+			logger.debug("sapSiteCodeFromMongo {}", sapSiteCodeFromMongo.size());
 
 			dataIntegrityResult.setSapSiteCountInSap(sapSiteCodeFromSap.size());
 			dataIntegrityResult.setSapSiteCountInMongo(sapSiteCodeFromMongo.size());
@@ -189,34 +175,34 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			long windowStart = startTime.toEpochMilli();
 			long windowEnd = endTime.toEpochMilli();
 			List<String> streamData = locationEventKsqlRepo.getLocationFullDocEvents(windowStart, windowEnd);
-			logger.debug("streamData::"  + streamData);
-			List<String> missingLocationEvents = new ArrayList<>();
-			List<FilteredLocationEvent> filteredLocationeventsList = new ArrayList<>();
+			logger.debug("streamData:: {}", streamData);
+			List<String> missingLocationEvents;
+			List<FilteredLocationEvent> filteredLocationeventsList;
 			filteredLocationeventsList = filteredLocationEventRepository.findLocationByLastUpdatedBetween(startTime, endTime);
-			logger.debug("filteredLocationEvents"  + filteredLocationeventsList);
+			logger.debug("filteredLocationEvents {}", filteredLocationeventsList);
 			missingLocationEvents = retrieveMissingLocationEventsInEs(sapSiteCodeFromSap, streamData, filteredLocationeventsList);
-			logger.debug("missingLocationEvents"  + missingLocationEvents);
+			logger.debug("missingLocationEvents {}", missingLocationEvents);
 			dataIntegrityResult.setMissingLocationEvents(missingLocationEvents);
 
 		}
-		logger.debug("additionalSapSiteCountInSap"  + additionalSapSiteCountInSap);
-		logger.debug("additionalSapSiteCountInMongo"  + additionalSapSiteCountInMongo);
+		logger.debug("additionalSapSiteCountInSap {}", additionalSapSiteCountInSap);
+		logger.debug("additionalSapSiteCountInMongo {}", additionalSapSiteCountInMongo);
 		dataIntegrityResult.setAdditionalSapSiteCountInSap(additionalSapSiteCountInSap);
 		dataIntegrityResult.setAdditionalSapSiteCountInMongo(additionalSapSiteCountInMongo);
 
 	}
 
 	private List<String> retrieveMissingLocationEventsInEs(List<String> sapSiteCodeFromSap, List<String> streamData, List<FilteredLocationEvent> filteredLocationeventsList) {
-		List<String> missingLocationEventsInEs = new ArrayList<>();
+		List<String> missingLocationEventsInEs;
 		sapSiteCodeFromSap.removeAll(streamData);
 		sapSiteCodeFromSap.removeAll(filteredLocationeventsList.stream().map(sapsite -> sapsite.getSapSiteCode()).distinct().collect(Collectors.toList()));
 		missingLocationEventsInEs = sapSiteCodeFromSap;
-		logger.debug("Missing Location Event Ids : " + missingLocationEventsInEs);
+		logger.debug("Missing Location Event Ids : {}", missingLocationEventsInEs);
 		return missingLocationEventsInEs;
 	}
 
 	private List<String> retrieveMissingLocationTimesEventsInEs(List<String> locationIdFromSap, List<String> streamData, List<FilteredLocationEvent> filteredLocationeventsList) {
-		List<String> missingLocationEventsInEs = new ArrayList<>();
+		List<String> missingLocationEventsInEs;
 		locationIdFromSap.removeAll(streamData);
 		//Only one filtering condition is present in extractor times. Same scenario  was already considered for
 		//filtered event collection for location ,so same filtered collection can be used here and pick only the documents
@@ -226,11 +212,11 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			try {
 				locationIdFromSap = locationIdFromSap.stream().filter(locationId -> !locationId.substring(locationId.length() - 5, locationId.length() - 1).equals(sapId)).collect(Collectors.toList());
 			} catch (Exception e) {
-				logger.error("Error on filtering stream in times recon " + e.getMessage());
+				logger.error("Error on filtering stream in times recon {}", e.getMessage());
 			}
 		}
 		missingLocationEventsInEs = locationIdFromSap;
-		logger.debug("Missing Location Times Event Ids : " + missingLocationEventsInEs);
+		logger.debug("Missing Location Times Event Ids : {}", missingLocationEventsInEs);
 		return missingLocationEventsInEs;
 	}
 

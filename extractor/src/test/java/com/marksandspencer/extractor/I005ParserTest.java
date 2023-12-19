@@ -67,16 +67,16 @@ public class I005ParserTest {
         final Location location = locationList.get(0);
 
         assertAll("Assert the location result parsed",
-                () -> assertEquals(location.getCurrencyCode(), "EUR"),
-                () -> assertEquals(location.getLocationId(), "1234567012346" ),
-                () -> assertEquals(location.getSapSiteCode(), "1234"),
-                () -> assertEquals(location.getLocationDescription(), "SUPPLIER LONG DESC"),
-                () -> assertEquals(location.getLocationName(), "SUPPLIER"),
-                () -> assertEquals(location.getLocationStatus().getBlockingReason(), "OpenForDelivery"),
+                () -> assertEquals("EUR", location.getCurrencyCode()),
+                () -> assertEquals("1234567012346", location.getLocationId()),
+                () -> assertEquals("1234", location.getSapSiteCode()),
+                () -> assertEquals("SUPPLIER LONG DESC", location.getLocationDescription()),
+                () -> assertEquals("SUPPLIER", location.getLocationName()),
+                () -> assertEquals("OpenForDelivery", location.getLocationStatus().getBlockingReason()),
                 () -> assertEquals(location.getLastUpdatedSource().toString(),
                         DateParserUtils.formatDateTime(I0005MessageFactory.LAST_UPDATED_SOURCE).toString()),
-                () -> assertEquals(location.getLegacyShortDesc(), "042"),
-                () -> assertEquals(location.getMessageId(), I0005MessageFactory.MESSAGE_ID));
+                () -> assertEquals("042", location.getLegacyShortDesc()),
+                () -> assertEquals(I0005MessageFactory.MESSAGE_ID, location.getMessageId()));
     }
 
     @Test
@@ -119,8 +119,8 @@ public class I005ParserTest {
 
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(2, locationList.size());
-        assertThat(locationList.get(0).getLocationId(), is("1234567012346") );
-        assertThat(locationList.get(1).getLocationId(), is("7654321043210") );
+        assertThat(locationList.get(0).getLocationId(), is("1234567012346"));
+        assertThat(locationList.get(1).getLocationId(), is("7654321043210"));
     }
 
     @Test
@@ -135,8 +135,8 @@ public class I005ParserTest {
 
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(2, locationList.size());
-        assertThat(locationList.get(0).getLocationId(), is("1234567012346") );
-        assertThat(locationList.get(1).getLocationId(), is("7654321003214") );
+        assertThat(locationList.get(0).getLocationId(), is("1234567012346"));
+        assertThat(locationList.get(1).getLocationId(), is("7654321003214"));
     }
 
     @Test
@@ -211,7 +211,7 @@ public class I005ParserTest {
         final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).setIntlLocNo1(null);
         List<Location> locationList = parser.parse(siteCdf);
-        assertEquals(0 , locationList.size(), "Location should not be added when mandatory parameter is missing" );
+        assertEquals(0, locationList.size(), "Location should not be added when mandatory parameter is missing");
     }
 
     @Test
@@ -221,7 +221,7 @@ public class I005ParserTest {
         siteCdf.getPayload().getSite().get(0).setIntLocNo2("00000");
         siteCdf.getPayload().getSite().get(0).setIntLocNoInd("0");
         List<Location> locationList = parser.parse(siteCdf);
-        assertEquals(0 , locationList.size(), "Location should not be added when site number is invalid" );
+        assertEquals(0, locationList.size(), "Location should not be added when site number is invalid");
     }
 
     @Test
@@ -238,9 +238,9 @@ public class I005ParserTest {
         siteCdf.getPayload().getSite().get(0).setArticleGroupList(list);
 
         List<Location> locationList = parser.parse(siteCdf);
-        assertEquals("1000" , locationList.get(0).getSalesOrganisation(), "SalesOrg did not match");
-        assertEquals("01" , locationList.get(0).getDistributionChannel(), "DistributionChannel did not match");
-        assertEquals("41" , locationList.get(0).getPriceList(), "PriceList did not match");
+        assertEquals("1000", locationList.get(0).getSalesOrganisation(), "SalesOrg did not match");
+        assertEquals("01", locationList.get(0).getDistributionChannel(), "DistributionChannel did not match");
+        assertEquals("41", locationList.get(0).getPriceList(), "PriceList did not match");
     }
 
     @Test
@@ -249,7 +249,7 @@ public class I005ParserTest {
         siteCdf.getPayload().getSite().get(0).getContacts().setLangKey("?");
         when(m030Service.getTwoCharLangCodeFromOneCharLangKey(anyString())).thenThrow(NoSuchElementException.class);
         List<Location> locationList = parser.parse(siteCdf);
-        assertEquals("ND" , locationList.get(0).getLanguage(), "Language is not defined");
+        assertEquals("ND", locationList.get(0).getLanguage(), "Language is not defined");
     }
 
     @Test
@@ -257,7 +257,7 @@ public class I005ParserTest {
         final SiteCdf siteCdf = I0005MessageFactory.buildMockedSiteCdf();
         siteCdf.getPayload().getSite().get(0).getContacts().setLangKey(null);
         List<Location> locationList = parser.parse(siteCdf);
-        assertEquals( "EN" , locationList.get(0).getLanguage(), "Language set to default");
+        assertEquals("EN", locationList.get(0).getLanguage(), "Language set to default");
     }
 
     @Test
@@ -277,8 +277,8 @@ public class I005ParserTest {
         partner.setPartnerFuncCode("ZO");
         siteCdf.getPayload().getSite().get(0).getCustomers().get(0).setPartners(Collections.singletonList(partner));
         List<Location> locationList = parser.parse(siteCdf);
-        assertEquals( 1 , locationList.size(), 1);
-        assertEquals("N0100007" , locationList.get(0).getOperatorId(), "OperatorId validation");
+        assertEquals(1, locationList.size(), 1);
+        assertEquals("N0100007", locationList.get(0).getOperatorId(), "OperatorId validation");
     }
 
     @Test
@@ -289,8 +289,8 @@ public class I005ParserTest {
         partner.setPartnerFuncCode("AO");
         siteCdf.getPayload().getSite().get(0).getCustomers().get(0).setPartners(Collections.singletonList(partner));
         List<Location> locationList = parser.parse(siteCdf);
-        assertEquals( 1 , locationList.size(), 1);
-        assertEquals( null, locationList.get(0).getOperatorId(), "OperatorId validation");
+        assertEquals(1, locationList.size(), 1);
+        assertEquals(null, locationList.get(0).getOperatorId(), "OperatorId validation");
     }
 
     @Test
@@ -409,7 +409,7 @@ public class I005ParserTest {
         siteMessage.getPayload().getSite().get(0).setStoreTypeCode(storeTypeCode);
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(locationList.get(0).getFoodType(), foodType);
-        assertEquals( 1 , locationList.size(), 1);
+        assertEquals(1, locationList.size(), 1);
     }
 
     @Test
@@ -418,7 +418,7 @@ public class I005ParserTest {
         siteCdf.getPayload().setSite(siteCdf.getPayload().getSite());
         List<Location> locationList = parser.parse(siteCdf);
         System.out.println(siteCdf.getPayload().getSite().get(0).getStoreTypeCode());
-        assertEquals( 1 , locationList.size(), 1);
+        assertEquals(1, locationList.size(), 1);
         assertEquals(null, locationList.get(0).getFoodType(), "FoodType validation");
     }
 
@@ -486,11 +486,11 @@ public class I005ParserTest {
         siteMessage.getPayload().getSite().get(0).setLocationType(locationTypeCode);
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(locationList.get(0).getLocationType(), locationType);
-        assertEquals( 1 , locationList.size(), 1);
+        assertEquals(1, locationList.size(), 1);
     }
 
     @Test
-    public void testLocationTypeMapping() {
+    public void testLocationTypeMappingOne() {
         final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
         siteMessage.getPayload().getSite().add(I0005MessageFactory.buildMockedSite());
         checkLocationTypeMapping(siteMessage, "01", LocationType.AMBIENT_ONLY_DC);
@@ -518,6 +518,12 @@ public class I005ParserTest {
         checkLocationTypeMapping(siteMessage, "23", LocationType.MOTO);
         checkLocationTypeMapping(siteMessage, "24", LocationType.NDC);
         checkLocationTypeMapping(siteMessage, "25", LocationType.OUTLET_PART);
+    }
+
+    @Test
+    public void testLocationTypeMappingTwo() {
+        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+        siteMessage.getPayload().getSite().add(I0005MessageFactory.buildMockedSite());
         checkLocationTypeMapping(siteMessage, "26", LocationType.OUTLET_STORE);
         checkLocationTypeMapping(siteMessage, "27", LocationType.SATELLITE);
         checkLocationTypeMapping(siteMessage, "28", LocationType.SIMPLY_FOOD);
@@ -543,6 +549,12 @@ public class I005ParserTest {
         checkLocationTypeMapping(siteMessage, "48", LocationType.RESTAURANT);
         checkLocationTypeMapping(siteMessage, "49", LocationType.KITCHEN);
         checkLocationTypeMapping(siteMessage, "50", LocationType.HOT_FOOD_MOVE);
+    }
+
+    @Test
+    public void testLocationTypeMappingThree() {
+        final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
+        siteMessage.getPayload().getSite().add(I0005MessageFactory.buildMockedSite());
         checkLocationTypeMapping(siteMessage, "51", LocationType.HOT_FOOD_POD);
         checkLocationTypeMapping(siteMessage, "52", LocationType.FRANCE);
         checkLocationTypeMapping(siteMessage, "53", LocationType.PER_UNA_DC);
@@ -583,9 +595,9 @@ public class I005ParserTest {
         site.setHfssFlag("X");
         site.setHfssDate("20210719");
         final List<Location> locationList = parser.parse(siteCdf);
-        assertEquals(locationList.get(0).getHfssFlag(), "Y" );
-        assertEquals(locationList.get(0).getHfssDate(), DateParserUtils.formatDate("20210719") );
-        assertEquals( 1 , locationList.size(), 1);
+        assertEquals("Y", locationList.get(0).getHfssFlag());
+        assertEquals(locationList.get(0).getHfssDate(), DateParserUtils.formatDate("20210719"));
+        assertEquals(1, locationList.size(), 1);
     }
 
     @Test
@@ -595,6 +607,6 @@ public class I005ParserTest {
         site.setHfssFlag(INVALID_HFSS_FLAG);
         final List<Location> locationList = parser.parse(siteCdf);
         assertNull(locationList.get(0).getHfssFlag());
-        assertEquals( 1 , locationList.size(), 1);
+        assertEquals(1, locationList.size(), 1);
     }
 }

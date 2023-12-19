@@ -1,8 +1,6 @@
 package com.marksandspencer.location;
 
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import com.marksandspencer.location.service.LocationTimesUIService;
@@ -24,7 +22,6 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 

@@ -20,9 +20,9 @@ public class KafkaMessageHandler {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public void process(final ConsumerRecord<?, ?> record) {
+    public void process(final ConsumerRecord<?, ?> consumerRecord) {
         try {
-            RawLocationTimesEvent rawLocationTimesEvent = kafkaMessageParser.unmarshal(record);
+            RawLocationTimesEvent rawLocationTimesEvent = kafkaMessageParser.unmarshal(consumerRecord);
             process(rawLocationTimesEvent);
         } catch (Exception e) {
             logger.error("Processing message failed.", e);

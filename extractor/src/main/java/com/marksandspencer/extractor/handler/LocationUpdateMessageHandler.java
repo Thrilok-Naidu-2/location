@@ -46,9 +46,11 @@ public class LocationUpdateMessageHandler {
     @Autowired
     private ObjectMapper mapper;
 
-    public static final String pathToResource = "/api/locations/";
+    public static final String PATH_TO_RESOURCE = "/api/locations/";
 
-    public static final String version = "v1/";
+    public static final String VERSION = "v1/";
+
+    public static final String LOCATION_SAVE = "New Location saved successfully";
 
     @Value("${kafka.handler.baseProductUrl}")
     private String baseUrl;
@@ -109,7 +111,7 @@ public class LocationUpdateMessageHandler {
         final EventMetaData eventMetaData = new EventMetaData();
         eventMetaData.setEventMessage(UPDATE_EVENT_MESSAGE);
         eventMetaData.setLocationId(location.getLocationId());
-        final Map changedAttributes = buildChangedAttributes(location, existingLocation);
+        final Map<String, Object> changedAttributes = buildChangedAttributes(location, existingLocation);
         eventMetaData.setChangedAttributes(changedAttributes);
         event.setUrl(generateUri(location));
         event.setEventHash(generateEventHash(changedAttributes));
@@ -121,15 +123,14 @@ public class LocationUpdateMessageHandler {
         try {
             final ObjectNode objectNode = mapper.createObjectNode();
             objectNode.set("event" , new POJONode(event));
-            final String eventString = mapper.writeValueAsString(objectNode);
         } catch (Exception e) {
             e.printStackTrace();
         }
 
     }
 
-    private Map buildChangedAttributes(final Location location, final Location existingLocation) {
-        final Map changedAttributes = new HashMap();
+    private Map<String, Object> buildChangedAttributes(final Location location, final Location existingLocation) {
+        final Map<String, Object> changedAttributes = new HashMap<>();
         final Diff diff = findDelta(location, existingLocation);
         for (Change change : diff.getChanges()) {
             if (change instanceof ValueChange) {
@@ -145,7 +146,7 @@ public class LocationUpdateMessageHandler {
         return Long.toString(timeinMillis);
     }
 
-    private String generateEventHash(final Map changedAttributes) {
+    private String generateEventHash(final Map<String, Object> changedAttributes) {
         return Integer.toHexString(changedAttributes.hashCode() % Integer.MAX_VALUE);
     }
 
@@ -156,7 +157,7 @@ public class LocationUpdateMessageHandler {
     }
 
     private String generateUri(final Location location) {
-        final String apiKey = baseUrl + pathToResource + version + location.getLocationId();
+        final String apiKey = baseUrl + PATH_TO_RESOURCE + VERSION + location.getLocationId();
         return apiKey;
     }
 
@@ -191,19 +192,19 @@ public class LocationUpdateMessageHandler {
                         locationRepository.deleteById(existingLocation.getLocationId());
                         logger.info("Existing Location deleted");
                         locationRepository.save(location);
-                        logger.info("New Location saved successfully");
+                        logger.info(LOCATION_SAVE);
                     }
                 } else {
                     logger.debug("Location does not exist yet");
                     locationRepository.save(location);
-                    logger.info("New Location saved successfully");
+                    logger.info(LOCATION_SAVE);
                 }
             } else {
                 final Location existingLocation = locationRepository.findByLocationId(location.getLocationId());
                 if (existingLocation == null) {
                     logger.debug("Location does not exist yet");
                     locationRepository.save(location);
-                    logger.info("New Location saved successfully");
+                    logger.info(LOCATION_SAVE);
                 } else {
                     logger.debug("Location already exists");
                     processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);

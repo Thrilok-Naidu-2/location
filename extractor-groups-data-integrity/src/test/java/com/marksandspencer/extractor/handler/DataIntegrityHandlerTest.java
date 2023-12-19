@@ -9,6 +9,7 @@ import com.marksandspencer.extractor.util.I0882MessageCreator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import javax.validation.ValidationException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -42,7 +43,7 @@ public class DataIntegrityHandlerTest {
 	}
 
 	@Test
-	public void testProcessMessage() throws Exception {
+	public void testProcessMessage() {
 		when(i0882Parser.parseMessageToDataIntegrityResult(message)).thenReturn(defaultDataIntegrityResultsList);
 		dataIntegrityHandler.processMessage(message);
 		verify(dataIntegrityRepository, times(1)).save(defaultDataIntegrityResultsList.get(0));
@@ -51,36 +52,36 @@ public class DataIntegrityHandlerTest {
 	}
 
 	@Test
-	public void testProcessMessageWithoutMdInterface() throws Exception {
-		when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdInterface)).thenThrow(new Exception("MdInterface is missing"));
+	public void testProcessMessageWithoutMdInterface() {
+		when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdInterface)).thenThrow(new ValidationException("MdInterface is missing"));
 		dataIntegrityHandler.processMessage(messageWithoutMdInterface);
 		verify(dataIntegrityRepository, times(0)).save(defaultDataIntegrityResultsList.get(0));
 	}
 
 	@Test
-	public void testProcessMessageWithoutMdHeader() throws Exception {
-		when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdHeader)).thenThrow(new Exception("MdHeader is missing"));
+	public void testProcessMessageWithoutMdHeader() {
+		when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdHeader)).thenThrow(new ValidationException("MdHeader is missing"));
 		dataIntegrityHandler.processMessage(messageWithoutMdHeader);
 		verify(dataIntegrityRepository, times(0)).save(defaultDataIntegrityResultsList.get(0));
 	}
 
 	@Test
-	public void testGetDataIntegrityResultsFromMessage() throws Exception {
+	public void testGetDataIntegrityResultsFromMessage() {
 		when(i0882Parser.parseMessageToDataIntegrityResult(message)).thenReturn(defaultDataIntegrityResultsList);
 		final List<DataIntegrityResult> actualResults = dataIntegrityHandler.getDataIntegrityResultsFromMessage(message);
 		assertEquals(defaultDataIntegrityResultsList.get(0).getSourceTransactionId(), actualResults.get(0).getSourceTransactionId());
 	}
 
 	@Test
-	public void testGetDataIntegrityResultsFromMessageWithoutMdInterface() throws Exception {
-		when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdInterface)).thenThrow(new Exception("MdInterface is missing"));
+	public void testGetDataIntegrityResultsFromMessageWithoutMdInterface() {
+		when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdInterface)).thenThrow(new ValidationException("MdInterface is missing"));
 		final List<DataIntegrityResult> actualResults = dataIntegrityHandler.getDataIntegrityResultsFromMessage(messageWithoutMdInterface);
 		assertEquals(0, actualResults.size());
 	}
 
 	@Test
-	public void testGetDataIntegrityResultsFromMessageWithoutMdHeader() throws Exception {
-		when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdHeader)).thenThrow(new Exception("MdHeader is missing"));
+	public void testGetDataIntegrityResultsFromMessageWithoutMdHeader() {
+		when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdHeader)).thenThrow(new ValidationException("MdHeader is missing"));
 		final List<DataIntegrityResult> actualResults = dataIntegrityHandler.getDataIntegrityResultsFromMessage(messageWithoutMdHeader);
 		assertEquals(0, actualResults.size());
 	}

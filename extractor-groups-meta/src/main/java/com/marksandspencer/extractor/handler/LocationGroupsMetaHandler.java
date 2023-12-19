@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.domain.persistence.LocationGroupsMetaData;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.parser.MetaDataParser;
 import com.marksandspencer.extractor.repository.LocationGroupsMetaDataRepository;
-import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,12 +28,9 @@ public class LocationGroupsMetaHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private CommonUtils commonUtils;
-
-
-	public void process(final ConsumerRecord<?, ?> record) {
+	public void process(final ConsumerRecord<?, ?> consumerRecord) {
 		try {
-			I0006Message i0006Message = kafkaMessageParser.unmarshalI0006Message(record);
+			I0006Message i0006Message = kafkaMessageParser.unmarshalI0006Message(consumerRecord);
 			process(i0006Message);
 		} catch (Exception e) {
 			logger.error("Message processing failed.", e);

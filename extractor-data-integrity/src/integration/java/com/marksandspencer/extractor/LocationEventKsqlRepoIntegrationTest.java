@@ -75,6 +75,8 @@ public class LocationEventKsqlRepoIntegrationTest {
 
     private static final String FILE_NAME_MISSING_LOCATION = "sample-I0005-Locationmissing.xml";
 
+    private static final String SAP_SITE_CODE = "sapsitecode";
+
     @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
 
@@ -88,9 +90,9 @@ public class LocationEventKsqlRepoIntegrationTest {
     public void setUpData() throws ExecutionException, InterruptedException {
 
         List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put("sapsitecode", "0036").put("id", "1"),
-                new KsqlObject().put("sapsitecode", "0037").put("id", "2"),
-                new KsqlObject().put("sapsitecode", "2178").put("id", "3"));
+                new KsqlObject().put(SAP_SITE_CODE, "0036").put("id", "1"),
+                new KsqlObject().put(SAP_SITE_CODE, "0037").put("id", "2"),
+                new KsqlObject().put(SAP_SITE_CODE, "2178").put("id", "3"));
         insert(rows).join();
         Thread.sleep(5000);
 
@@ -104,7 +106,7 @@ public class LocationEventKsqlRepoIntegrationTest {
 
 
     @Test
-    public void shouldAddOneDataIntegrityResultsForProductFromKafkaMessageAndKsqlStream() throws Exception {
+    public void shouldAddOneDataIntegrityResultsForProductFromKafkaMessageAndKsqlStream() throws InterruptedException {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_LOCATION);
@@ -114,7 +116,7 @@ public class LocationEventKsqlRepoIntegrationTest {
     }
 
     @Test
-    public void shouldAddOneDataIntegrityResultsForMissingLocationEvent() throws Exception {
+    public void shouldAddOneDataIntegrityResultsForMissingLocationEvent() throws InterruptedException {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_MISSING_LOCATION);

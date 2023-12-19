@@ -34,7 +34,6 @@ import java.util.Map;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -67,7 +66,7 @@ public class LocationGroupFullDocEventPullQueryIntegrationTest {
     @Autowired
     Client client;
 
-    private static KafkaTemplate<DataIntegrityResult, String> template;
+    private KafkaTemplate<DataIntegrityResult, String> template;
 
     private List<DataIntegrityResult> dataIntegrityResults;
 
@@ -85,7 +84,7 @@ public class LocationGroupFullDocEventPullQueryIntegrationTest {
     }
 
     @BeforeAll
-    public void setUpData() throws ExecutionException, InterruptedException {
+    public void setUpData() throws InterruptedException {
 
         List<KsqlObject> rows = Arrays.asList(
                 new KsqlObject().put("gln", "5012068007868").put("id", "1"),
@@ -103,7 +102,7 @@ public class LocationGroupFullDocEventPullQueryIntegrationTest {
     }
 
     @Test
-    public void shouldAddOneDataIntegrityResultsFromKafkaMessageAndKsqlStream() throws Exception {
+    public void shouldAddOneDataIntegrityResultsFromKafkaMessageAndKsqlStream() throws InterruptedException {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_LOCATION_GROUP);
@@ -113,7 +112,7 @@ public class LocationGroupFullDocEventPullQueryIntegrationTest {
     }
 
     @Test
-    public void shouldAddOneDataIntegrityResultsForMissingLocationGroupEvent() throws Exception {
+    public void shouldAddOneDataIntegrityResultsForMissingLocationGroupEvent() throws InterruptedException {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_MISSING_LOCATION_GROUP);

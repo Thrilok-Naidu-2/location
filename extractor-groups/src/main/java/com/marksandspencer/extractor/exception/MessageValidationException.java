@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.parser;
+package com.marksandspencer.extractor.exception;
 
 public class MessageValidationException extends RuntimeException {
 

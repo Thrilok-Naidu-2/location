@@ -250,10 +250,8 @@ public class I005Parser {
 			}
 		}
 
-		if (site.getSiteTypePriority() != null) {
-			if (Arrays.asList(SiteConstants.LOCATION_ID).contains(site.getSiteTypePriority().getLocationTypeId())) {
-				facilities.setCH(true);
-			}
+		if (site.getSiteTypePriority() != null && Arrays.asList(SiteConstants.LOCATION_ID).contains(site.getSiteTypePriority().getLocationTypeId())) {
+		    facilities.setCH(true);
 		}
 
 		if (site.getArticleGroupList() == null) {
@@ -452,7 +450,7 @@ public class I005Parser {
 				if (isValidLegacyShortDescLength(customer.getLastName())) {
 					return customer.getLastName();
 				} else {
-					logger.warn("Incompatible length for legacyShortDesc: " + customer.getLastName() + ". Should be 2 | 3 chars, ignoring.");
+					logger.warn("Incompatible length for legacyShortDesc: {}. Should be 2 | 3 chars, ignoring.", customer.getLastName());
 				}
 			}
 		}
@@ -493,11 +491,8 @@ public class I005Parser {
 			for (final SiteCdf.Site.Customer cust : site.getCustomers()) {
 				if (cust.getPartners() != null) {
 					for (final SiteCdf.Site.Customer.Partner partner : cust.getPartners()) {
-						if (partner != null) {
-							if (SiteConstants.PARTNERFUNCCODE.equals(partner.getPartnerFuncCode())) {
-								operatorId = partner.getPartnerNo();
-							}
-
+						if (partner != null && SiteConstants.PARTNERFUNCCODE.equals(partner.getPartnerFuncCode())) {
+						    operatorId = partner.getPartnerNo();
 						}
 					}
 				}
@@ -582,10 +577,8 @@ public class I005Parser {
 
 	private String retrieveHfssFlag(SiteCdf.Site site) {
 		String hfssFlag = null;
-		if (site.getHfssFlag() != null) {
-			if (StringUtils.equals(site.getHfssFlag(), "X")) {
-				hfssFlag = "Y";
-			}
+		if (site.getHfssFlag() != null && StringUtils.equals(site.getHfssFlag(), "X")) {
+			hfssFlag = "Y";
 		}
 		return hfssFlag;
 

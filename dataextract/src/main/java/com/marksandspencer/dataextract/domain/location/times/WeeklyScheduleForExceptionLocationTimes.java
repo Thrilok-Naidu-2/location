@@ -1,14 +1,14 @@
-package com.marksandspencer.extractor.domain;
+package com.marksandspencer.dataextract.domain.location.times;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 
-public class WeeklyScheduleForException extends WeeklySchedule {
+public class WeeklyScheduleForExceptionLocationTimes extends WeeklySchedule {
 
-	public WeeklyScheduleForException() {
+	public WeeklyScheduleForExceptionLocationTimes() {
 		super();
 	}
 
-	public WeeklyScheduleForException(final ScheduleTimes sunday, final ScheduleTimes monday, final ScheduleTimes tuesday, final ScheduleTimes wednesday, final ScheduleTimes thursday, final ScheduleTimes friday, final ScheduleTimes saturday) {
+	public WeeklyScheduleForExceptionLocationTimes(final ScheduleTimes sunday, final ScheduleTimes monday, final ScheduleTimes tuesday, final ScheduleTimes wednesday, final ScheduleTimes thursday, final ScheduleTimes friday, final ScheduleTimes saturday) {
 		super(nullIfNoTimeSet(sunday), nullIfNoTimeSet(monday), nullIfNoTimeSet(tuesday), nullIfNoTimeSet(wednesday), nullIfNoTimeSet(thursday), nullIfNoTimeSet(friday), nullIfNoTimeSet(saturday));
 	}
 

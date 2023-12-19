@@ -16,7 +16,7 @@ public class GlnLocationGroupMessage {
     private List<String> offsets;
 
     public GlnLocationGroupMessage() {
-
+        //Default Constructor
     }
 
     public String getGln() {

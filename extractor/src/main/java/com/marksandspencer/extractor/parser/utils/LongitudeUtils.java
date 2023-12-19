@@ -17,6 +17,9 @@ public class LongitudeUtils {
 
     private static final String FORMAT = "\\d{7,15}[EW]";
 
+    LongitudeUtils() {
+    }
+
     public static String format(final String unformatted) {
         // example value=0003723W, we want to store as DDD.MM.SS.X
         String formatted = null;

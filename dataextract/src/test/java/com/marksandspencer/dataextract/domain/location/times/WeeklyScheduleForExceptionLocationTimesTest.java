@@ -6,7 +6,7 @@ import static java.time.LocalTime.now;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-public class WeeklyScheduleForExceptionTest {
+public class WeeklyScheduleForExceptionLocationTimesTest {
 
 	@Test
 	public void dayIsSetToNullIfNull_constructor() {
@@ -55,7 +55,7 @@ public class WeeklyScheduleForExceptionTest {
 	}
 
 	private void assertDaysAreNullIfSetViaConstructorTo(ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
-		WeeklyScheduleForException weeklySchedule = new WeeklyScheduleForException(sunday, monday, tuesday, wednesday, thursday, friday, saturday);
+		WeeklyScheduleForExceptionLocationTimes weeklySchedule = new WeeklyScheduleForExceptionLocationTimes(sunday, monday, tuesday, wednesday, thursday, friday, saturday);
 
 		assertNull(weeklySchedule.getSunday());
 		assertNull(weeklySchedule.getMonday());
@@ -67,7 +67,7 @@ public class WeeklyScheduleForExceptionTest {
 	}
 
 	private void assertDaysAreNotNullIfSetViaConstructorTo(ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
-		WeeklyScheduleForException weeklySchedule = new WeeklyScheduleForException(sunday, monday, tuesday, wednesday, thursday, friday, saturday);
+		WeeklyScheduleForExceptionLocationTimes weeklySchedule = new WeeklyScheduleForExceptionLocationTimes(sunday, monday, tuesday, wednesday, thursday, friday, saturday);
 
 		assertNotNull(weeklySchedule.getSunday());
 		assertNotNull(weeklySchedule.getMonday());
@@ -79,7 +79,7 @@ public class WeeklyScheduleForExceptionTest {
 	}
 
 	private void assertDaysAreNullIfSetViaSetterTo(ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
-		WeeklyScheduleForException weeklySchedule = getWeeklyScheduleWithDaysSetTo(sunday, monday, tuesday, wednesday, thursday, friday, saturday);
+		WeeklyScheduleForExceptionLocationTimes weeklySchedule = getWeeklyScheduleWithDaysSetTo(sunday, monday, tuesday, wednesday, thursday, friday, saturday);
 
 		assertNull(weeklySchedule.getSunday());
 		assertNull(weeklySchedule.getMonday());
@@ -91,7 +91,7 @@ public class WeeklyScheduleForExceptionTest {
 	}
 
 	private void assertDaysAreNotNullIfSetViaSetterTo(ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
-		WeeklyScheduleForException weeklySchedule = getWeeklyScheduleWithDaysSetTo(sunday, monday, tuesday, wednesday, thursday, friday, saturday);
+		WeeklyScheduleForExceptionLocationTimes weeklySchedule = getWeeklyScheduleWithDaysSetTo(sunday, monday, tuesday, wednesday, thursday, friday, saturday);
 
 		assertNotNull(weeklySchedule.getSunday());
 		assertNotNull(weeklySchedule.getMonday());
@@ -102,9 +102,9 @@ public class WeeklyScheduleForExceptionTest {
 		assertNotNull(weeklySchedule.getSaturday());
 	}
 
-	private WeeklyScheduleForException getWeeklyScheduleWithDaysSetTo(ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
+	private WeeklyScheduleForExceptionLocationTimes getWeeklyScheduleWithDaysSetTo(ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
 
-		WeeklyScheduleForException weeklySchedule = new WeeklyScheduleForException();
+		WeeklyScheduleForExceptionLocationTimes weeklySchedule = new WeeklyScheduleForExceptionLocationTimes();
 
 		weeklySchedule.setSunday(sunday);
 		weeklySchedule.setMonday(monday);

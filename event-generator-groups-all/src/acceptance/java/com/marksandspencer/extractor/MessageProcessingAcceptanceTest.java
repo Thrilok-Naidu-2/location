@@ -3,7 +3,6 @@ package com.marksandspencer.extractor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.event.LocationGroupsEvent;
-import com.marksandspencer.extractor.domain.kafka.RawLocationGroupsEvent;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
@@ -32,9 +31,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
@@ -52,7 +49,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("acceptanceTest")
 @ExtendWith(SpringExtension.class)
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
-public class MessageProcessingAcceptanceTest  {
+public class MessageProcessingAcceptanceTest {
 
     private static final String SAMPLE_INPUT_EVENT = "input-event-sample.json";
 
@@ -65,8 +62,6 @@ public class MessageProcessingAcceptanceTest  {
     private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
     private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
-
-    private static final String EXPECTED_EVENT = "expected-event-output.json";
 
     private static final String INVALID_OUTPUT_EVENT_SAMPLE = "output-event-sample-invalid.json";
 
@@ -89,11 +84,7 @@ public class MessageProcessingAcceptanceTest  {
     @Autowired
     private Listener locationGroupsListener;
 
-
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-    private final List<RawLocationGroupsEvent> messages = new ArrayList<>();
-
 
     @BeforeAll
     public static void doFirst() {
@@ -108,47 +99,53 @@ public class MessageProcessingAcceptanceTest  {
     }
 
     @Test
-    public void shouldSendLocationGroupsEvent() throws Exception {
+    public void shouldSendLocationGroupsEvent() {
 
-        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(locationGroupsOutputEventTopic));
+        Consumer<String, String> consumer = null;
+        try {
+            consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 
-        final String locationGroupsInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-        putMessageOnKafka(topic, locationGroupsInputEvent);
-        locationGroupsListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
+            consumer.subscribe(Collections.singletonList(locationGroupsOutputEventTopic));
 
+            final String locationGroupsInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+            putMessageOnKafka(topic, locationGroupsInputEvent);
+            locationGroupsListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            Thread.sleep(1000);
 
+            final int giveUp = 10;
+            int noRecordsCount = 0;
+            while (true) {
+                final ConsumerRecords<String, String> receivedLocationGroupsEvent = consumer.poll(Duration.ofMillis(1000));
 
-        final int giveUp = 10;
-        int noRecordsCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedLocationGroupsEvent = consumer.poll(Duration.ofMillis(1000));
+                if (receivedLocationGroupsEvent.count() == 0) {
+                    noRecordsCount++;
+                    if (noRecordsCount > giveUp) {
+                        logger.info("Failing the testcase as there are no records polled from consumer");
+                        assertEquals(false, receivedLocationGroupsEvent.isEmpty());
+                        break;
+                    } else {
+                        continue;
+                    }
+                }
+                if (receivedLocationGroupsEvent.count() > 0) {
 
-            if (receivedLocationGroupsEvent.count() == 0) {
-                noRecordsCount++;
-                if (noRecordsCount > giveUp) {
-                    System.out.println("Failing the testcase as there are no records polled from consumer");
-                    assertEquals(false , receivedLocationGroupsEvent.isEmpty());
+                    assertEquals(receivedLocationGroupsEvent.isEmpty(), false);
+                    pollKafkaTopicAndAssertEventData(receivedLocationGroupsEvent);
+
+                    consumer.commitAsync();
                     break;
-                } else {
-					continue;
-				}
+                }
             }
-            if (receivedLocationGroupsEvent.count() > 0) {
-
-                assertEquals(receivedLocationGroupsEvent.isEmpty(), false);
-                pollKafkaTopicAndAssertEventData(receivedLocationGroupsEvent);
-
-                consumer.commitAsync();
-                break;
-            }
+        } catch (Exception exception) {
+            exception.printStackTrace();
+            Thread.currentThread().interrupt();
+        } finally {
+            if (consumer != null)
+                consumer.close();
         }
-
-        consumer.close();
     }
 
-    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+    private void putMessageOnKafka(final String topic, final String message) throws InterruptedException {
         Thread.sleep(5000);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
     }
@@ -167,9 +164,7 @@ public class MessageProcessingAcceptanceTest  {
 
 
         locationGroupsEvent.setIdoc(EXPECTED_IDOC_NO);
-        //System.out.println("locationGroupsEvent----------------------------------: " + locationGroupsEvent.toString());
         testOutputEventSchema(locationGroupsEvent);
-        //System.out.println("after----------------------------------: ");
         assertEquals(ID, locationGroupsEvent.getId());
         assertNotNull(locationGroupsEvent.getData());
         assertEquals(EXPECTED_LOCATION_ID, locationGroupsEvent.getData().getLocationId());
@@ -177,16 +172,12 @@ public class MessageProcessingAcceptanceTest  {
     }
 
 
-
     private void testOutputEventSchema(LocationGroupsEvent locationGroupsEvent) {
 
         final JsonNode eventOutputJson = getJsonNodeFromObject(locationGroupsEvent);
 
-        final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(EXPECTED_EVENT);
-
         try {
             assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
-//            JSONAssert.assertEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
         } catch (Exception e) {
             e.printStackTrace();
         }

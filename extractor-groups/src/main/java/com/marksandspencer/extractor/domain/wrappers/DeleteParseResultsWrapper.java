@@ -15,7 +15,7 @@ public class DeleteParseResultsWrapper {
 
     public DeleteParseResultsWrapper() {
         locationGroupMasterIdList = new ArrayList<>();
-        locationIdParentGroupMap = new HashMap();
+        locationIdParentGroupMap = new HashMap<>();
     }
 
     public List<String> getLocationGroupMasterIdList() {

@@ -13,7 +13,9 @@ import java.time.ZoneOffset;
 
 
 public class CustomLocalDateEpochDeserializer extends JsonDeserializer<LocalDate> {
+
     public CustomLocalDateEpochDeserializer() {
+        //Constructor
     }
 
     public LocalDate deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JsonProcessingException {

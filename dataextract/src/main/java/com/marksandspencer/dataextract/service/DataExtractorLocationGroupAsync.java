@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.dataextract.domain.LocationGroup;
 import com.marksandspencer.dataextract.domain.LocationGroupInfo;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
@@ -16,7 +17,7 @@ import java.util.concurrent.Future;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 
-public class DataExtractorLocationGroupAsync extends DataExtractorAsync {
+public class DataExtractorLocationGroupAsync extends DataExtractorAsync<LocationGroup> {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -33,6 +34,7 @@ public class DataExtractorLocationGroupAsync extends DataExtractorAsync {
     }
 
     @Async
+    @Override
     public Future<String> startFullDataExtractAsync() {
 
         try {
@@ -45,15 +47,13 @@ public class DataExtractorLocationGroupAsync extends DataExtractorAsync {
             logger.debug("Uploading JSON file to blob store");
             blobManager.uploadFileAndWaitForCompletion(jsonExtract, WAITING_TIME_MS, SLEEPING_TIME_MS);
 
-            logger.debug("Setting extract status to " + COMPLETED);
+            logger.debug("Setting extract status to {}", COMPLETED);
             statusHelper.setExtractionStatus(COMPLETED);
-        } catch (Throwable throwable) {
-            logger.error("Extraction failed for `" + statusHelper.getExtractName() + "`", throwable);
-
-            logger.debug("Setting extract status to " + FAILED);
+        } catch (Exception exception) {
+            logger.debug("Setting extract status to {}", FAILED);
             setExtractionStatusIgnoreError(FAILED);
-
-            throw new NoExtractCreatedException(throwable.getMessage());
+            Thread.currentThread().interrupt();
+            throw new NoExtractCreatedException("Extraction failed for `" + statusHelper.getExtractName() + "`" + exception.getMessage());
         }
         return new AsyncResult<>("");
     }

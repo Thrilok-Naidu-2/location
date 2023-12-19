@@ -43,7 +43,7 @@ public class I0006MessageDeletionParser {
         i0006MessageValidator.validateMessage(i0006Message);
         I0006Message.Clsmas03 clsmas03 = i0006Message.getPayload().getClsmas03();
         I0006Message.ZmdeClfmas01Ext001 zmdeClfmas01Ext001 = i0006Message.getPayload().getZmdeClfmas01Ext001();
-        List<I0006Message.Idoc> consolidatedIdocList = new ArrayList();
+        List<I0006Message.Idoc> consolidatedIdocList = new ArrayList<>();
         if (clsmas03 != null && CollectionUtils.isNotEmpty(clsmas03.getIdocList())) {
             consolidatedIdocList.addAll(clsmas03.getIdocList());
         }
@@ -51,7 +51,7 @@ public class I0006MessageDeletionParser {
             consolidatedIdocList.addAll(zmdeClfmas01Ext001.getIdocList());
         }
         final DeleteParseResultsWrapper wrapper = new DeleteParseResultsWrapper();
-        consolidatedIdocList.stream().filter(i0006MessageValidator::isValidLocationGroup)
+        consolidatedIdocList.stream().filter(i0006MessageValidator::isValidLocationGroupOrIdoc)
                 .filter(this::isLocationGroupToDelete)
                 .forEach(idoc -> collectParseResultsToWrapper(idoc, wrapper));
         return wrapper;
@@ -66,14 +66,14 @@ public class I0006MessageDeletionParser {
         if (e1oclfm != null && CollectionUtils.isNotEmpty(e1oclfm.getE1ksskmList())) { // delete of Location's groups
             int sapSiteCodeLength = StringUtils.length(e1oclfm.getObjek());
             if (sapSiteCodeLength < 4) {
-                logger.error("invalid sapsite code " + e1oclfm.getObjek());
+                logger.error("invalid sapsite code {}", e1oclfm.getObjek());
                 return;
             }
             final String sapSiteCode = StringUtils.substring(e1oclfm.getObjek(),  - 4);
             GlnToSapSiteCodeCache cacheEntry = cacheLoader.getGlnToSapSiteCodeCacheList().stream()
                     .filter(glnToSapSiteCode -> glnToSapSiteCode.getValue().equals(sapSiteCode)).findFirst().orElse(null);
             if (cacheEntry == null) {
-                logger.error("No GLN exists in cache for sap site code " + sapSiteCode);
+                logger.error("No GLN exists in cache for sap site code {}", sapSiteCode);
                 return;
             } else {
                 String locationId = cacheEntry.getId();
@@ -91,7 +91,7 @@ public class I0006MessageDeletionParser {
                             } catch (IllegalArgumentException iae) {
                                 continue;
                             }
-                            parentGroup.setGroups(new ArrayList());
+                            parentGroup.setGroups(new ArrayList<>());
                             parentGroupList.add(parentGroup);
                         }
                         GlnLocationGroups.ParentGroup.Group group = new GlnLocationGroups.ParentGroup.Group();

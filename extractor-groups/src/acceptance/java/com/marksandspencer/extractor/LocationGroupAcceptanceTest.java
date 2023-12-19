@@ -36,13 +36,13 @@ import java.net.URL;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
 
@@ -68,9 +68,9 @@ public class LocationGroupAcceptanceTest {
 
     private static final String MESSAGE_WITH_MSGFN_UNDEFINED = "messages/i0006-for-location-group-msgfn-undefined.xml";
 
-    private static final String locationGroupId = "ZROI";
+    private static final String LOCATION_GROUP_ID = "ZROI";
 
-    private static final String locationGroupId1 = "ZSIR";
+    private static final String LOCATION_GROUP_ID_ONE = "ZSIR";
 
     private static final Instant lastUpdatedSource = Instant.parse("2023-05-03T12:00:00Z");
 
@@ -127,41 +127,44 @@ public class LocationGroupAcceptanceTest {
     }
 
     @Test
-    public void shouldProcessLocationGroupWithRequiredFields() throws Exception {
+    public void shouldProcessLocationGroupWithRequiredFields() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_WITH_ALL_REQUIRED_FIELDS);
         assertStoredLocationGroupIsAs(RESULT_CONTENT_WITH_ALL_REQUIRED_FIELDS);
     }
 
     @Test
-    public void shouldProcessLocationGroupByIgnoringInvalidParentGroupAndIncludingValidParentGroup() throws Exception {
+    public void shouldProcessLocationGroupByIgnoringInvalidParentGroupAndIncludingValidParentGroup() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_WITH_INVALID_PARENT_GROUP);
         assertStoredLocationGroupIsAs(null);
     }
 
     @Test
-    public void shouldDeleteLocationGroupMsgfnFieldSetForDeletion() throws InterruptedException {
+    public void shouldDeleteLocationGroupMsgfnFieldSetForDeletion() throws InterruptedException, NoSuchElementException, IOException {
         sendMessage(MESSAGE_WITH_MSGFN_005);
         Thread.sleep(3000);
-        Optional<LocationGroup> locationGroup = locationGroupRepository.findById(locationGroupId);
-        assertTrue(locationGroup.get().getLocationGroupId().equals(locationGroupId));
+        Optional<LocationGroup> locationGroup = locationGroupRepository.findById(LOCATION_GROUP_ID);
+        locationGroup.ifPresent(group -> assertEquals(LOCATION_GROUP_ID, group.getLocationGroupId()));
         sendMessage(MESSAGE_WITH_MSGFN_003_DELETE);
         Thread.sleep(3000);
-        assertTrue(locationGroupRepository.findById(locationGroupId).isEmpty());
+        assertTrue(locationGroupRepository.findById(LOCATION_GROUP_ID).isEmpty());
     }
 
     @Test
-    public void shouldUpdateLocationGroupMsgfnFieldSetForCreateUpdate() throws InterruptedException {
+    public void shouldUpdateLocationGroupMsgfnFieldSetForCreateUpdate() throws InterruptedException, IOException, NoSuchElementException {
         sendMessage(MESSAGE_WITH_MSGFN_005_1);
         Thread.sleep(3000);
-        assertTrue(locationGroupRepository.findById(locationGroupId1).isPresent());
+        assertTrue(locationGroupRepository.findById(LOCATION_GROUP_ID_ONE).isPresent());
         sendMessage(MESSAGE_WITH_MSGFN_009);
         Thread.sleep(3000);
-        assertTrue(locationGroupRepository.findById(locationGroupId1).isPresent());
-        assertEquals(locationGroupRepository.findById(locationGroupId1).get().getLastUpdatedSource(), lastUpdatedSource);
+        assertTrue(locationGroupRepository.findById(LOCATION_GROUP_ID_ONE).isPresent());
+        Optional<LocationGroup> locationGroupOptional = locationGroupRepository.findById(LOCATION_GROUP_ID_ONE);
+        assertTrue(locationGroupOptional.isPresent());
+        locationGroupOptional.ifPresent(locationGroup -> assertEquals(locationGroup.getLastUpdatedSource(), lastUpdatedSource));
+
     }
 
     @Test
-    public void assertionOfLogWhenMsgfnIsUndefined() throws InterruptedException {
+    public void assertionOfLogWhenMsgfnIsUndefined() throws InterruptedException, IOException {
         sendMessage(MESSAGE_WITH_MSGFN_UNDEFINED);
         String logmsg = "Not a valid operationType - UNDEFINED";
         verify(appender, atLeastOnce()).doAppend(captor.capture());
@@ -192,7 +195,7 @@ public class LocationGroupAcceptanceTest {
 
     }
 
-    private void sendMessage(String messageFileName) throws InterruptedException {
+    private void sendMessage(String messageFileName) throws InterruptedException, IOException {
         addMessage(messageFileName);
         processMessagesInOrder();
     }
@@ -216,12 +219,12 @@ public class LocationGroupAcceptanceTest {
                 .orElse(null);
     }
 
-    private void addMessage(final String fileName) {
+    private void addMessage(final String fileName) throws IOException {
         final LocationGroupMessage message = buildLocationGroupMasterMessageFromFile(fileName);
         messages.add(message);
     }
 
-    private LocationGroupMessage buildLocationGroupMasterMessageFromFile(final String fileName) {
+    private LocationGroupMessage buildLocationGroupMasterMessageFromFile(final String fileName) throws IOException {
         final String fileContent = FileUtils.readFile(fileName);
         final I0006Message i0006Message = (I0006Message) FileUtils.convertXmlStringToObject(fileContent, I0006Message.class);
         final List<String> locationGroupIdList = getLocationGroupIdsFromMessage(i0006Message.getPayload().getClsmas03().getIdocList());

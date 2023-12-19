@@ -53,16 +53,16 @@ public class I0006MessageParser {
         I0006Message.ZmdeClfmas01Ext001 zmdeClfmas01Ext001 = i0006Message.getPayload().getZmdeClfmas01Ext001();
         MessageWrapper messageWrapper = new MessageWrapper();
         if (clsmas03 != null && CollectionUtils.isNotEmpty(clsmas03.getIdocList())) {
-            clsmas03.getIdocList().stream().filter(i0006MessageValidator::isValidIdoc)
+            clsmas03.getIdocList().stream().filter(i0006MessageValidator::isValidLocationGroupOrIdoc)
                     .forEach(idoc -> collectLocationGroupMessageToWrapper(idoc, messageWrapper));
         }
         if (zmdeClfmas01Ext001 != null && CollectionUtils.isNotEmpty(zmdeClfmas01Ext001.getIdocList())) {
             Instant sourceUpdatedTime = retrieveMessageTimestamp(i0006Message.getHeader());
-            zmdeClfmas01Ext001.getIdocList().stream().filter(i0006MessageValidator::isValidIdoc)
+            zmdeClfmas01Ext001.getIdocList().stream().filter(i0006MessageValidator::isValidLocationGroupOrIdoc)
                     .forEach(idoc -> collectGlnLocationGroupMessageToWrapper(idoc, sourceUpdatedTime, messageWrapper));
         }
         if (CollectionUtils.isEmpty(messageWrapper.getLocationGroupMessageList()) && CollectionUtils.isEmpty(messageWrapper.getGlnLocationGroupMessageList())) {
-            logger.error("The I006 message with message Id '" + retrieveMessageId(i0006Message.getHeader()) + "' and timestamp " + retrieveMessageTimestamp(i0006Message.getHeader()) + " doesn't contain valid IDOC data to parse");
+            logger.error("The I006 message with message Id {} and timestamp {} doesn't contain valid IDOC data to parse", retrieveMessageId(i0006Message.getHeader()), retrieveMessageTimestamp(i0006Message.getHeader()));
         }
         return messageWrapper;
     }
@@ -153,7 +153,7 @@ public class I0006MessageParser {
     }
 
     public Map<String, Object> parseMetaData(I0006Message message) {
-        Map<String, Object> metaDataMap = new HashMap(3);
+        Map<String, Object> metaDataMap = new HashMap<>(3);
         metaDataMap.put(CREATED_TIMESTAMP, retrieveMessageTimestamp(message.getHeader()));
         metaDataMap.put("messageId", retrieveMessageId(message.getHeader()));
         return metaDataMap;

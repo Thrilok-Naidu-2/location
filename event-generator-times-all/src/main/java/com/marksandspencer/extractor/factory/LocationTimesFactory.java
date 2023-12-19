@@ -2,8 +2,8 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.ScheduleTimes;
 import com.marksandspencer.extractor.domain.WeeklySchedule;
-import com.marksandspencer.extractor.domain.WeeklyScheduleException;
-import com.marksandspencer.extractor.domain.WeeklyScheduleForException;
+import com.marksandspencer.extractor.domain.WeeklyScheduleExceptionLocationTimes;
+import com.marksandspencer.extractor.domain.WeeklyScheduleForExceptionLocationTimes;
 import com.marksandspencer.extractor.domain.event.LocationTimes;
 import com.marksandspencer.extractor.domain.event.OperationalTimesSchedule;
 import org.springframework.stereotype.Component;
@@ -28,6 +28,8 @@ public class LocationTimesFactory {
 
     private static final String DEFAULT_MESSAGE_ID = "AGO8LhELHa2NI3F7x7TgrYOYxOxR";
 
+    LocationTimesFactory() {
+    }
 
     public static LocationTimes getLocationTimes() {
 
@@ -47,15 +49,15 @@ public class LocationTimesFactory {
         base.setSaturday(scheduleTimes);
         base.setSunday(scheduleTimes);
         operationalTimesSchedule.setBase(base);
-        List<WeeklyScheduleException> exceptions = new ArrayList<>();
-        WeeklyScheduleException weeklyScheduleException = new WeeklyScheduleException();
-        weeklyScheduleException.setValidFrom(LocalDate.parse(DEFAULT_VALID_FROM));
-        weeklyScheduleException.setValidTo(LocalDate.parse(DEFAULT_VALID_TO));
-        WeeklyScheduleForException weeklyScheduleForException = new WeeklyScheduleForException();
-        weeklyScheduleForException.setMonday(scheduleTimes);
-        weeklyScheduleForException.setTuesday(scheduleTimes);
-        weeklyScheduleException.setException(weeklyScheduleForException);
-        exceptions.add(weeklyScheduleException);
+        List<WeeklyScheduleExceptionLocationTimes> exceptions = new ArrayList<>();
+        WeeklyScheduleExceptionLocationTimes weeklyScheduleExceptionLocationTimes = new WeeklyScheduleExceptionLocationTimes();
+        weeklyScheduleExceptionLocationTimes.setValidFrom(LocalDate.parse(DEFAULT_VALID_FROM));
+        weeklyScheduleExceptionLocationTimes.setValidTo(LocalDate.parse(DEFAULT_VALID_TO));
+        WeeklyScheduleForExceptionLocationTimes weeklyScheduleForExceptionLocationTimes = new WeeklyScheduleForExceptionLocationTimes();
+        weeklyScheduleForExceptionLocationTimes.setMonday(scheduleTimes);
+        weeklyScheduleForExceptionLocationTimes.setTuesday(scheduleTimes);
+        weeklyScheduleExceptionLocationTimes.setException(weeklyScheduleForExceptionLocationTimes);
+        exceptions.add(weeklyScheduleExceptionLocationTimes);
         operationalTimesSchedule.setExceptions(exceptions);
         locationTimes.setTradingHours(operationalTimesSchedule);
         return locationTimes;

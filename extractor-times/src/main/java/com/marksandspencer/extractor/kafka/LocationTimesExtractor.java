@@ -2,6 +2,8 @@ package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
+import com.marksandspencer.extractor.exception.MarshallingException;
+import com.marksandspencer.extractor.exception.MessageValidationException;
 import com.marksandspencer.extractor.handler.LocationTimesUpdateHandler;
 import com.marksandspencer.extractor.parser.I005MessageMarshaller;
 import com.marksandspencer.extractor.parser.I005MessageParser;
@@ -33,6 +35,8 @@ public class LocationTimesExtractor {
 
     private static final String I005_MESSAGE_TYPE = "I005";
 
+    private static final String UNMARSHALLING_MESSAGE = "Error while unmarshalling message.";
+
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
     private final I005MessageMarshaller i005MessageMarshaller;
@@ -50,15 +54,15 @@ public class LocationTimesExtractor {
     }
 
     @KafkaListener(id = "${kafka.group}", topics = "${kafka.topic}")
-    public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
+    public void listen(final ConsumerRecord<?, ?> consumerRecord, Acknowledgment acknowledgment) {
         try {
             MDC.put(MDC_KEY_MESSAGE_TYPE, I005_MESSAGE_TYPE);
             MDC.put(MDC_KEY_TRANSACTION_ID, UUID.randomUUID().toString());
-            MDC.put(MDC_KEY_OFFSET, String.valueOf(record.offset()));
+            MDC.put(MDC_KEY_OFFSET, String.valueOf(consumerRecord.offset()));
 
             logger.debug("STARTED: Message processing for location times.");
 
-            I005Message i005Message = unmarshal(record);
+            I005Message i005Message = unmarshal(consumerRecord);
 
             extractMessageId(i005Message);
 
@@ -75,13 +79,13 @@ public class LocationTimesExtractor {
         }
     }
 
-    private I005Message unmarshal(ConsumerRecord<?, ?> record) {
+    private I005Message unmarshal(ConsumerRecord<?, ?> consumerRecord) {
         try {
             logger.debug("Unmarshalling message.");
-            return i005MessageMarshaller.unmarshal(record);
+            return i005MessageMarshaller.unmarshal(consumerRecord);
         } catch (Exception e) {
-            logger.error("Error while unmarshalling message.", e);
-            throw e;
+            logger.error(UNMARSHALLING_MESSAGE, e);
+            throw new MarshallingException(UNMARSHALLING_MESSAGE);
         }
     }
 
@@ -102,19 +106,19 @@ public class LocationTimesExtractor {
             return i005MessageParser.parse(i005Message);
         } catch (Exception e) {
             logger.error("Error while parsing message.", e);
-            throw e;
+            throw new MessageValidationException("Error while parsing message.");
         }
     }
 
     private void processLocationTimes(List<LocationTimes> allLocationTimes) {
         try {
             int locationSize = allLocationTimes != null ? allLocationTimes.size() : 0;
-            logger.debug("Processing location times for " + locationSize + " locations.");
+            logger.debug("Processing location times for {} locations.", locationSize);
 
             locationTimesUpdateHandler.processLocationTimes(allLocationTimes);
         } catch (Exception e) {
             logger.error("Error while processing location times.", e);
-            throw e;
+            throw new MessageValidationException("Error while processing location times.");
         }
     }
 

@@ -3,7 +3,7 @@ package com.marksandspencer.dataextract.testdata;
 import com.marksandspencer.dataextract.domain.location.times.LocationTimes;
 import com.marksandspencer.dataextract.domain.location.times.OperationalTimesSchedule;
 import com.marksandspencer.dataextract.domain.location.times.WeeklySchedule;
-import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleException;
+import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleExceptionLocationTimes;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -28,7 +28,10 @@ import static java.lang.String.valueOf;
 @SuppressWarnings({"MultipleStringLiterals"})
 public class LocationTimesTestDataFactory {
 
-	private static final long LOCATION_ID_BASE = 1000000004396L;
+    LocationTimesTestDataFactory() {
+    }
+
+    private static final long LOCATION_ID_BASE = 1000000004396L;
 
 	private static final OperationalTimesSchedule NO_TRADING_HOURS = null;
 
@@ -36,9 +39,74 @@ public class LocationTimesTestDataFactory {
 
 	private static final WeeklySchedule NO_BASE = null;
 
-	private static final WeeklyScheduleException NO_EXCEPTION = null;
+	private static final WeeklyScheduleExceptionLocationTimes NO_EXCEPTION = null;
 
 	private static final String LAST_UPDATED = "2017-09-18T15:00:41Z";
+
+	private static final String SIX_ONE = "06:01";
+
+	private static final String SIX_TWO = "06:02";
+
+	private static final String SIX_THREE = "06:03";
+
+	private static final String SIX_FOUR = "06:04";
+
+	private static final String SIX_FIVE = "06:05";
+
+	private static final String SIX_SIX = "06:06";
+
+	private static final String SIX_SEVEN = "06:07";
+
+	private static final String SIXTEEN_THIRTY_ONE = "16:31";
+
+	private static final String SIXTEEN_THIRTY_TWO = "16:32";
+
+	private static final String SIXTEEN_THIRTY_THREE = "16:33";
+
+	private static final String SIXTEEN_THIRTY_FOUR = "16:34";
+
+	private static final String SIXTEEN_THIRTY_FIVE = "16:35";
+
+	private static final String SIXTEEN_THIRTY_SIX = "16:36";
+
+	private static final String SIXTEEN_THIRTY_SEVEN = "16:37";
+
+	private static final String FROM_DATE_ELEVEN = "2017-10-11";
+
+	private static final String FROM_DATE_TWELVE = "2017-11-12";
+
+	private static final String VALID_TO_SEVENTEEN = "2017-10-17";
+
+	private static final String VALID_TO_EIGHTEEN = "2017-11-18";
+
+    private static final String EIGHT_ONE = "08:01";
+
+    private static final String EIGHT_TWO = "08:02";
+
+    private static final String EIGHT_THREE = "08:03";
+
+    private static final String EIGHT_FOUR = "08:04";
+
+    private static final String EIGHT_FIVE = "08:05";
+
+    private static final String EIGHT_SIX = "08:06";
+
+    private static final String EIGHT_SEVEN = "08:07";
+
+    private static final String EIGHTEEN_THIRTY_ONE = "18:31";
+
+    private static final String EIGHTEEN_THIRTY_TWO = "18:32";
+
+    private static final String EIGHTEEN_THIRTY_THREE = "18:33";
+
+    private static final String EIGHTEEN_THIRTY_FOUR = "18:34";
+
+    private static final String EIGHTEEN_THIRTY_FIVE = "18:35";
+
+    private static final String EIGHTEEN_THIRTY_SIX = "18:36";
+
+    private static final String EIGHTEEN_THIRTY_SEVEN = "18:37";
+
 
 	public static List<LocationTimes> createDefaultTestLocationTimes() {
 
@@ -72,13 +140,13 @@ public class LocationTimesTestDataFactory {
 						tradingHours(
 								lastUpdated(LAST_UPDATED),
 								base(
-										sunday("06:01", "16:31"),
-										monday("06:02", "16:32"),
-										tuesday("06:03", "16:33"),
-										wednesday("06:04", "16:34"),
-										thursday("06:05", "16:35"),
-										friday("06:06", "16:36"),
-										saturday("06:07", "16:37")),
+										sunday(SIX_ONE, SIXTEEN_THIRTY_ONE),
+										monday(SIX_TWO, SIXTEEN_THIRTY_TWO),
+										tuesday(SIX_THREE, SIXTEEN_THIRTY_THREE),
+										wednesday(SIX_FOUR, SIXTEEN_THIRTY_FOUR),
+										thursday(SIX_FIVE, SIXTEEN_THIRTY_FIVE),
+										friday(SIX_SIX, SIXTEEN_THIRTY_SIX),
+										saturday(SIX_SEVEN, SIXTEEN_THIRTY_SEVEN)),
 								NO_EXCEPTION
 
 						)
@@ -92,13 +160,13 @@ public class LocationTimesTestDataFactory {
 						tradingHours(
 								NO_LAST_UPDATED,
 								base(
-										sunday("06:01", "16:31"),
-										monday("06:02", "16:32"),
-										tuesday("06:03", "16:33"),
-										wednesday("06:04", "16:34"),
-										thursday("06:05", "16:35"),
-										friday("06:06", "16:36"),
-										saturday("06:07", "16:37")),
+										sunday(SIX_ONE, SIXTEEN_THIRTY_ONE),
+										monday(SIX_TWO, SIXTEEN_THIRTY_TWO),
+										tuesday(SIX_THREE, SIXTEEN_THIRTY_THREE),
+										wednesday(SIX_FOUR, SIXTEEN_THIRTY_FOUR),
+										thursday(SIX_FIVE, SIXTEEN_THIRTY_FIVE),
+										friday(SIX_SIX, SIXTEEN_THIRTY_SIX),
+										saturday(SIX_SEVEN, SIXTEEN_THIRTY_SEVEN)),
 								NO_EXCEPTION
 
 						)
@@ -112,23 +180,23 @@ public class LocationTimesTestDataFactory {
 						tradingHours(
 								lastUpdated(LAST_UPDATED),
 								base(
-										sunday("06:01", "16:31"),
-										monday("06:02", "16:32"),
-										tuesday("06:03", "16:33"),
-										wednesday("06:04", "16:34"),
-										thursday("06:05", "16:35"),
-										friday("06:06", "16:36"),
-										saturday("06:07", "16:37")),
+										sunday(SIX_ONE, SIXTEEN_THIRTY_ONE),
+										monday(SIX_TWO, SIXTEEN_THIRTY_TWO),
+										tuesday(SIX_THREE, SIXTEEN_THIRTY_THREE),
+										wednesday(SIX_FOUR, SIXTEEN_THIRTY_FOUR),
+										thursday(SIX_FIVE, SIXTEEN_THIRTY_FIVE),
+										friday(SIX_SIX, SIXTEEN_THIRTY_SIX),
+										saturday(SIX_SEVEN, SIXTEEN_THIRTY_SEVEN)),
 								exception(
-										validFrom("2017-10-11"),
-										validTo("2017-10-17"),
-										sunday("08:01", "18:31"),
-										monday("08:02", "18:32"),
-										tuesday("08:03", "18:33"),
-										wednesday("08:04", "18:34"),
-										thursday("08:05", "18:35"),
-										friday("08:06", "18:36"),
-										saturday("08:07", "18:37"))
+										validFrom(FROM_DATE_ELEVEN),
+										validTo(VALID_TO_SEVENTEEN),
+										sunday(EIGHT_ONE, EIGHTEEN_THIRTY_ONE),
+										monday(EIGHT_TWO, EIGHTEEN_THIRTY_TWO),
+										tuesday(EIGHT_THREE, EIGHTEEN_THIRTY_THREE),
+										wednesday(EIGHT_FOUR, EIGHTEEN_THIRTY_FOUR),
+										thursday(EIGHT_FIVE, EIGHTEEN_THIRTY_FIVE),
+										friday(EIGHT_SIX, EIGHTEEN_THIRTY_SIX),
+										saturday(EIGHT_SEVEN, EIGHTEEN_THIRTY_SEVEN))
 						)
 				)
 		);
@@ -140,26 +208,26 @@ public class LocationTimesTestDataFactory {
 						tradingHours(
 								lastUpdated(LAST_UPDATED),
 								base(
-										sunday("06:01", "16:31"),
-										monday("06:02", "16:32"),
-										tuesday("06:03", "16:33"),
-										wednesday("06:04", "16:34"),
-										thursday("06:05", "16:35"),
-										friday("06:06", "16:36"),
-										saturday("06:07", "16:37")),
+										sunday(SIX_ONE, SIXTEEN_THIRTY_ONE),
+										monday(SIX_TWO, SIXTEEN_THIRTY_TWO),
+										tuesday(SIX_THREE, SIXTEEN_THIRTY_THREE),
+										wednesday(SIX_FOUR, SIXTEEN_THIRTY_FOUR),
+										thursday(SIX_FIVE, SIXTEEN_THIRTY_FIVE),
+										friday(SIX_SIX, SIXTEEN_THIRTY_SIX),
+										saturday(SIX_SEVEN, SIXTEEN_THIRTY_SEVEN)),
 								exception(
-										validFrom("2017-10-11"),
-										validTo("2017-10-17"),
-										sunday("08:01", "18:31"),
-										monday("08:02", "18:32"),
-										tuesday("08:03", "18:33"),
-										wednesday("08:04", "18:34"),
-										thursday("08:05", "18:35"),
-										friday("08:06", "18:36"),
-										saturday("08:07", "18:37")),
+										validFrom(FROM_DATE_ELEVEN),
+										validTo(VALID_TO_SEVENTEEN),
+										sunday(EIGHT_ONE, EIGHTEEN_THIRTY_ONE),
+										monday(EIGHT_TWO, EIGHTEEN_THIRTY_TWO),
+										tuesday(EIGHT_THREE, EIGHTEEN_THIRTY_THREE),
+										wednesday(EIGHT_FOUR, EIGHTEEN_THIRTY_FOUR),
+										thursday(EIGHT_FIVE, EIGHTEEN_THIRTY_FIVE),
+										friday(EIGHT_SIX, EIGHTEEN_THIRTY_SIX),
+										saturday(EIGHT_SEVEN, EIGHTEEN_THIRTY_SEVEN)),
 								exception(
-										validFrom("2017-11-12"),
-										validTo("2017-11-18"),
+										validFrom(FROM_DATE_TWELVE),
+										validTo(VALID_TO_EIGHTEEN),
 										sunday("09:01", "19:31"),
 										monday("09:02", "19:32"),
 										tuesday("09:03", "19:33"),
@@ -197,23 +265,23 @@ public class LocationTimesTestDataFactory {
 						tradingHours(
 								lastUpdated(LAST_UPDATED),
 								base(
-										sunday("06:01", "16:31"),
-										monday("06:02", "16:32"),
-										tuesday("06:03", "16:33"),
-										wednesday("06:04", "16:34"),
-										thursday("06:05", "16:35"),
-										friday("06:06", "16:36"),
-										saturday("06:07", "16:37")),
+										sunday(SIX_ONE, SIXTEEN_THIRTY_ONE),
+										monday(SIX_TWO, SIXTEEN_THIRTY_TWO),
+										tuesday(SIX_THREE, SIXTEEN_THIRTY_THREE),
+										wednesday(SIX_FOUR, SIXTEEN_THIRTY_FOUR),
+										thursday(SIX_FIVE, SIXTEEN_THIRTY_FIVE),
+										friday(SIX_SIX, SIXTEEN_THIRTY_SIX),
+										saturday(SIX_SEVEN, SIXTEEN_THIRTY_SEVEN)),
 								exception(
-										validFrom("2017-10-11"),
-										validTo("2017-10-17"),
-										sunday(null, "18:31"),
-										monday("08:02", null),
-										tuesday(null, "18:33"),
-										wednesday("08:04", null),
-										thursday(null, "18:35"),
-										friday("08:06", null),
-										saturday(null, "18:37"))
+										validFrom(FROM_DATE_ELEVEN),
+										validTo(VALID_TO_SEVENTEEN),
+										sunday(null, EIGHTEEN_THIRTY_ONE),
+										monday(EIGHT_TWO, null),
+										tuesday(null, EIGHTEEN_THIRTY_THREE),
+										wednesday(EIGHT_FOUR, null),
+										thursday(null, EIGHTEEN_THIRTY_FIVE),
+										friday(EIGHT_SIX, null),
+										saturday(null, EIGHTEEN_THIRTY_SEVEN))
 						)
 				)
 		);
@@ -225,23 +293,23 @@ public class LocationTimesTestDataFactory {
 						tradingHours(
 								lastUpdated(LAST_UPDATED),
 								base(
-										sunday("06:01", "16:31"),
-										monday("06:02", "16:32"),
-										tuesday("06:03", "16:33"),
-										wednesday("06:04", "16:34"),
-										thursday("06:05", "16:35"),
-										friday("06:06", "16:36"),
-										saturday("06:07", "16:37")),
+										sunday(SIX_ONE, SIXTEEN_THIRTY_ONE),
+										monday(SIX_TWO, SIXTEEN_THIRTY_TWO),
+										tuesday(SIX_THREE, SIXTEEN_THIRTY_THREE),
+										wednesday(SIX_FOUR, SIXTEEN_THIRTY_FOUR),
+										thursday(SIX_FIVE, SIXTEEN_THIRTY_FIVE),
+										friday(SIX_SIX, SIXTEEN_THIRTY_SIX),
+										saturday(SIX_SEVEN, SIXTEEN_THIRTY_SEVEN)),
 								exception(
-										validFrom("2017-10-11"),
-										validTo("2017-10-17"),
-										sunday("08:01", "18:31"),
+										validFrom(FROM_DATE_ELEVEN),
+										validTo(VALID_TO_SEVENTEEN),
+										sunday(EIGHT_ONE, EIGHTEEN_THIRTY_ONE),
 										null,
-										tuesday("08:03", "18:33"),
+										tuesday(EIGHT_THREE, EIGHTEEN_THIRTY_THREE),
 										null,
-										thursday("08:05", "18:35"),
+										thursday(EIGHT_FIVE, EIGHTEEN_THIRTY_FIVE),
 										null,
-										saturday("08:07", "18:37"))
+										saturday(EIGHT_SEVEN, EIGHTEEN_THIRTY_SEVEN))
 						)
 				)
 		);
@@ -253,23 +321,23 @@ public class LocationTimesTestDataFactory {
 						tradingHours(
 								lastUpdated(LAST_UPDATED),
 								base(
-										sunday("06:01", "16:31"),
-										monday("06:02", "16:32"),
-										tuesday("06:03", "16:33"),
-										wednesday("06:04", "16:34"),
-										thursday("06:05", "16:35"),
-										friday("06:06", "16:36"),
-										saturday("06:07", "16:37")),
+										sunday(SIX_ONE, SIXTEEN_THIRTY_ONE),
+										monday(SIX_TWO, SIXTEEN_THIRTY_TWO),
+										tuesday(SIX_THREE, SIXTEEN_THIRTY_THREE),
+										wednesday(SIX_FOUR, SIXTEEN_THIRTY_FOUR),
+										thursday(SIX_FIVE, SIXTEEN_THIRTY_FIVE),
+										friday(SIX_SIX, SIXTEEN_THIRTY_SIX),
+										saturday(SIX_SEVEN, SIXTEEN_THIRTY_SEVEN)),
 								exception(
-										validFrom("2017-10-11"),
-										validTo("2017-10-17"),
-										sunday("08:01", "18:31"),
+										validFrom(FROM_DATE_ELEVEN),
+										validTo(VALID_TO_SEVENTEEN),
+										sunday(EIGHT_ONE, EIGHTEEN_THIRTY_ONE),
 										monday(null, null),
-										tuesday("08:03", "18:33"),
+										tuesday(EIGHT_THREE, EIGHTEEN_THIRTY_THREE),
 										wednesday(null, null),
-										thursday("08:05", "18:35"),
+										thursday(EIGHT_FIVE, EIGHTEEN_THIRTY_FIVE),
 										friday(null, null),
-										saturday("08:07", "18:37"))
+										saturday(EIGHT_SEVEN, EIGHTEEN_THIRTY_SEVEN))
 						)
 				)
 		);
@@ -281,16 +349,16 @@ public class LocationTimesTestDataFactory {
 						tradingHours(
 								lastUpdated(LAST_UPDATED),
 								base(
-										sunday("06:01", "16:31"),
-										monday("06:02", "16:32"),
-										tuesday("06:03", "16:33"),
-										wednesday("06:04", "16:34"),
-										thursday("06:05", "16:35"),
-										friday("06:06", "16:36"),
-										saturday("06:07", "16:37")),
+										sunday(SIX_ONE, SIXTEEN_THIRTY_ONE),
+										monday(SIX_TWO, SIXTEEN_THIRTY_TWO),
+										tuesday(SIX_THREE, SIXTEEN_THIRTY_THREE),
+										wednesday(SIX_FOUR, SIXTEEN_THIRTY_FOUR),
+										thursday(SIX_FIVE, SIXTEEN_THIRTY_FIVE),
+										friday(SIX_SIX, SIXTEEN_THIRTY_SIX),
+										saturday(SIX_SEVEN, SIXTEEN_THIRTY_SEVEN)),
 								exception(
-										validFrom("2017-10-11"),
-										validTo("2017-10-17"),
+										validFrom(FROM_DATE_ELEVEN),
+										validTo(VALID_TO_SEVENTEEN),
 										sunday(null, null),
 										monday(null, null),
 										tuesday(null, null),
@@ -309,16 +377,16 @@ public class LocationTimesTestDataFactory {
 						tradingHours(
 								lastUpdated(LAST_UPDATED),
 								base(
-										sunday("06:01", "16:31"),
-										monday("06:02", "16:32"),
-										tuesday("06:03", "16:33"),
-										wednesday("06:04", "16:34"),
-										thursday("06:05", "16:35"),
-										friday("06:06", "16:36"),
-										saturday("06:07", "16:37")),
+										sunday(SIX_ONE, SIXTEEN_THIRTY_ONE),
+										monday(SIX_TWO, SIXTEEN_THIRTY_TWO),
+										tuesday(SIX_THREE, SIXTEEN_THIRTY_THREE),
+										wednesday(SIX_FOUR, SIXTEEN_THIRTY_FOUR),
+										thursday(SIX_FIVE, SIXTEEN_THIRTY_FIVE),
+										friday(SIX_SIX, SIXTEEN_THIRTY_SIX),
+										saturday(SIX_SEVEN, SIXTEEN_THIRTY_SEVEN)),
 								exception(
-										validFrom("2017-10-11"),
-										validTo("2017-10-17"),
+										validFrom(FROM_DATE_ELEVEN),
+										validTo(VALID_TO_SEVENTEEN),
 										null,
 										null,
 										null,

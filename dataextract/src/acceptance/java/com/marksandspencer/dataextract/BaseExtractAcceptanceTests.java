@@ -5,6 +5,7 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
+import com.mongodb.MongoException;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.ValidatableResponse;
 import org.json.JSONException;
@@ -65,10 +66,6 @@ public abstract class BaseExtractAcceptanceTests {
 
     protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 
-    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
-
-    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
-
     private static final String APPLICATION_NAME_HEADER = "Application-Name";
 
     private static final String TEST_HEADER = "Test";
@@ -106,7 +103,7 @@ public abstract class BaseExtractAcceptanceTests {
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
     @BeforeAll
-    public static void setUpEnvVars() throws Exception {
+    public static void setUpEnvVars() throws MongoException {
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
     }
 
@@ -307,6 +304,7 @@ public abstract class BaseExtractAcceptanceTests {
             } catch (InterruptedException e) {
                 e.printStackTrace();
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
+                Thread.currentThread().interrupt();
             }
         }
 

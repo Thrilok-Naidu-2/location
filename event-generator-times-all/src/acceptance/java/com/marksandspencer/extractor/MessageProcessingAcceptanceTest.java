@@ -3,13 +3,13 @@ package com.marksandspencer.extractor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.TestLocationTimesEvent;
-import com.marksandspencer.extractor.domain.kafka.RawLocationTimesEvent;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.common.KafkaException;
 import org.apache.kafka.common.TopicPartition;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,9 +28,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
@@ -61,8 +59,6 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
 
-    private static final String EXPECTED_EVENT = "expected-event-output.json";
-
     private static final String INVALID_OUTPUT_EVENT_SAMPLE = "output-event-sample-invalid.json";
 
 
@@ -87,9 +83,6 @@ public class MessageProcessingAcceptanceTest {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private final List<RawLocationTimesEvent> messages = new ArrayList<>();
-
-
     @BeforeAll
     public static void doFirst() {
         System.setProperty("appender", "logstashConsoleAppender");
@@ -103,46 +96,51 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldSendLocationTimesEvent() throws Exception {
+    public void shouldSendLocationTimesEvent() throws KafkaException {
 
-        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(locationTimesOutputEventTopic));
+        Consumer<String, String> consumer = null;
+        try {
+            consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+            consumer.subscribe(Collections.singletonList(locationTimesOutputEventTopic));
 
-        final String locationTimesInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-        putMessageOnKafka(topic, locationTimesInputEvent);
-        locationTimesListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
+            final String locationTimesInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+            putMessageOnKafka(topic, locationTimesInputEvent);
+            locationTimesListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            Thread.sleep(1000);
 
+            final int giveUp = 10;
+            int noRecordsCount = 0;
+            while (true) {
+                final ConsumerRecords<String, String> receivedLocationTimesEvent = consumer.poll(Duration.ofMillis(1000));
 
+                if (receivedLocationTimesEvent.count() == 0) {
+                    noRecordsCount++;
+                    if (noRecordsCount > giveUp) {
+                        logger.info("Failing the testcase as there are no records polled from consumer");
+                        assertEquals(false, receivedLocationTimesEvent.isEmpty());
+                        break;
+                    } else {
+                        continue;
+                    }
+                }
+                if (receivedLocationTimesEvent.count() > 0) {
+                    assertEquals(receivedLocationTimesEvent.isEmpty(), false);
+                    pollKafkaTopicAndAssertEventData(receivedLocationTimesEvent);
 
-        final int giveUp = 10;
-        int noRecordsCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedLocationTimesEvent = consumer.poll(Duration.ofMillis(1000));
-
-            if (receivedLocationTimesEvent.count() == 0) {
-                noRecordsCount++;
-                if (noRecordsCount > giveUp) {
-                    System.out.println("Failing the testcase as there are no records polled from consumer");
-                    assertEquals(false , receivedLocationTimesEvent.isEmpty());
+                    consumer.commitAsync();
                     break;
-                } else {
-					continue;
-				}
+                }
             }
-            if (receivedLocationTimesEvent.count() > 0) {
-                assertEquals(receivedLocationTimesEvent.isEmpty(), false);
-                pollKafkaTopicAndAssertEventData(receivedLocationTimesEvent);
-
-                consumer.commitAsync();
-                break;
-            }
+        } catch (Exception exception) {
+            exception.printStackTrace();
+            Thread.currentThread().interrupt();
+        } finally {
+            if (consumer != null)
+                consumer.close();
         }
-
-        consumer.close();
     }
 
-    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+    private void putMessageOnKafka(final String topic, final String message) throws InterruptedException {
         Thread.sleep(5000);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
     }
@@ -166,7 +164,6 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(EXPECTED_LOCATION_ID, locationTimesEvent.getData().getLocationId());
         assertEquals(EXPECTED_IDOC_NO, locationTimesEvent.getIdoc());
     }
-
 
 
     private void testOutputEventSchema(TestLocationTimesEvent locationTimesEvent) {

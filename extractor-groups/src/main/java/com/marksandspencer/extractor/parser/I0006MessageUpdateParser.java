@@ -13,8 +13,6 @@ import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -29,8 +27,6 @@ import java.util.List;
 public class I0006MessageUpdateParser {
 
     private static final String[] CREATE_UPDATE_FLAGS = {"004", "005", "009"};
-
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final CommonUtils commonUtils;
 
@@ -51,7 +47,7 @@ public class I0006MessageUpdateParser {
         I0006Message.Payload payload = i0006Message.getPayload();
         I0006Message.Clsmas03 clsmas03 = payload.getClsmas03();
         I0006Message.ZmdeClfmas01Ext001 zmdeClfmas01Ext001 = payload.getZmdeClfmas01Ext001();
-        List<I0006Message.Idoc> consolidatedIdocList = new ArrayList();
+        List<I0006Message.Idoc> consolidatedIdocList = new ArrayList<>();
         if (clsmas03 != null && CollectionUtils.isNotEmpty(clsmas03.getIdocList())) {
             consolidatedIdocList.addAll(clsmas03.getIdocList());
         }
@@ -61,7 +57,7 @@ public class I0006MessageUpdateParser {
         final I0006Message.Header header = i0006Message.getHeader();
         final UpdateParseResultsWrapper wrapper = new UpdateParseResultsWrapper();
         consolidatedIdocList.stream()
-                .filter(i0006MessageValidator::isValidLocationGroup).filter(this::isLocationGroupToCreateOrUpdate)
+                .filter(i0006MessageValidator::isValidLocationGroupOrIdoc).filter(this::isLocationGroupToCreateOrUpdate)
                 .forEach(idoc -> collectParseResultsToWrapper(header, idoc, wrapper));
         return wrapper;
     }
@@ -81,7 +77,7 @@ public class I0006MessageUpdateParser {
                 LocationGroup locationGroup = new LocationGroup();
                 locationGroup.setLocationGroupId((String) this.commonUtils.requiredFieldConversion(e1klahm.getClazz(), "groupId"));
                 locationGroup.setMessageId(retrieveMessageId(header));
-                locationGroup.setOffset(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
+                locationGroup.setOffset(MDC.get(LocationGroupsExtractor.OFFSET));
                 locationGroup.setIdocNumber(retrieveIdocNumber(idoc));
                 locationGroup.setLastUpdatedSource(retrieveMessageTimestamp(header));
                 locationGroup.setParentGroupId(parentGroupType);
@@ -122,7 +118,7 @@ public class I0006MessageUpdateParser {
                                 } catch (IllegalArgumentException iae) {
                                     continue;
                                 }
-                                parentGroup.setGroups(new ArrayList());
+                                parentGroup.setGroups(new ArrayList<>());
                                 parentGroupList.add(parentGroup);
                             }
                             GlnLocationGroups.ParentGroup.Group group = new GlnLocationGroups.ParentGroup.Group();
@@ -136,7 +132,7 @@ public class I0006MessageUpdateParser {
                         GlnLocationGroups glnLocationGroups = new GlnLocationGroups();
                         glnLocationGroups.setMessageId(retrieveMessageId(header));
                         glnLocationGroups.setOffsets(new ArrayList<>());
-                        glnLocationGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
+                        glnLocationGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.OFFSET));
                         glnLocationGroups.setIdocNumber(retrieveIdocNumber(idoc));
                         glnLocationGroups.setLastUpdatedSource(retrieveMessageTimestamp(header));
                         glnLocationGroups.setId((String) this.commonUtils.requiredFieldConversion(locationId, "id"));

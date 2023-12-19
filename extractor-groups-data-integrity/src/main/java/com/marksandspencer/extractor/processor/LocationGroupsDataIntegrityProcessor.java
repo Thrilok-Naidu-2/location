@@ -27,6 +27,10 @@ import java.util.stream.Collectors;
 @Qualifier("LocationGroupsDataIntegrityProcessor")
 public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProcessor {
 
+    private static final String IDOC_FROM_SAP = "IDocsFromSap.. {}";
+
+    private static final String RECON_LOCATION = "reconLocation.. {}";
+
     @Autowired
     LocationGroupsMetaDataRepository locationGroupsMetaDataRepository;
 
@@ -51,8 +55,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         boolean shouldEnableEventStreamRecon = applicationConfig.isShouldEnableEventStreamRecon();
 
         List<String> defaultList = new ArrayList<>();
-        String emptyString = new String();
-        dataIntegrityResult.setSapManifestError(emptyString);
+        dataIntegrityResult.setSapManifestError("");
         dataIntegrityResult.setOtherMinorMismatch(defaultList);
         dataIntegrityResult.setMissingIDOCsInES(defaultList);
         dataIntegrityResult.setMissingSiteIdsInES(defaultList);
@@ -63,18 +66,18 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         final List<LocationGroupsMetaData> fullLocationList = locationGroupsMetaDataRepository.findLocationGroupsMetaDataByCreatedTimeStampBetween(startTime, endTime);
         logger.debug("Count of locationGroupsMetaData updated for date range {}", fullLocationList.size());
 
-        reconcileIdocCount(mdInterface, startTime, endTime, dataIntegrityResult);
+        reconcileIdocCount(mdInterface, dataIntegrityResult);
         logger.debug("Completed reconcileIdocCount");
 
         if (!isManifestErrorSet(dataIntegrityResult)) {
 
-            reconcileSiteCount(mdInterface, startTime, endTime, dataIntegrityResult);
+            reconcileSiteCount(mdInterface, dataIntegrityResult);
             logger.debug("Completed reconcileSiteCount");
 
         }
         if (!isManifestErrorSet(dataIntegrityResult)) {
 
-            reconcileTimestamps(message, mdInterface, startTime, endTime, dataIntegrityResult);
+            reconcileTimestamps(mdInterface, startTime, endTime, dataIntegrityResult);
             logger.debug("Completed reconcileTimestamps");
 
             reconcileIdocsAndSiteIds(mdInterface, startTime, endTime, dataIntegrityResult);
@@ -111,9 +114,8 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
     public DataIntegrityResult getDataintegrityResultforClsmas(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime) {
 
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
-        String emptyString = new String();
         List<String> defaultList = new ArrayList<>();
-        dataIntegrityResult.setSapManifestError(emptyString);
+        dataIntegrityResult.setSapManifestError("");
         dataIntegrityResult.setOtherMinorMismatch(defaultList);
         dataIntegrityResult.setMissingIDOCsInES(defaultList);
         dataIntegrityResult.setMissingGroupNameDescriptionInES(defaultList);
@@ -124,18 +126,18 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         final List<LocationGroupsMetaData> fullLocationList = locationGroupsMetaDataRepository.findLocationGroupsMetaDataByCreatedTimeStampBetween(startTime, endTime);
         logger.debug("Count of location updated for date range {}", fullLocationList.size());
 
-        reconcileIdocCount(mdInterface, startTime, endTime, dataIntegrityResult);
+        reconcileIdocCount(mdInterface, dataIntegrityResult);
         logger.debug("Completed reconcileIdocCount");
 
         if (!isManifestErrorSet(dataIntegrityResult)) {
 
-            reconcileClassCount(mdInterface, startTime, endTime, dataIntegrityResult);
+            reconcileClassCount(mdInterface, dataIntegrityResult);
             logger.debug("Completed reconcileClassCount");
         }
 
         if (!isManifestErrorSet(dataIntegrityResult)) {
 
-            reconcileTimestamps(message, mdInterface, startTime, endTime, dataIntegrityResult);
+            reconcileTimestamps(mdInterface, startTime, endTime, dataIntegrityResult);
             logger.debug("Completed reconcileTimestamps");
 
             reconcileIdocsAndGroupNameDescriptions(mdInterface, startTime, endTime, dataIntegrityResult);
@@ -151,11 +153,11 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
     }
 
 
-    private void reconcileIdocCount(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
+    private void reconcileIdocCount(final I0882Message.MdInterface mdInterface, final DataIntegrityResult dataIntegrityResult) {
 
 
         final List<String> idocsFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getiDocNum() != null).map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
-        logger.debug("IDocsFromSap.. " + idocsFromSap.size());
+        logger.debug(IDOC_FROM_SAP, idocsFromSap.size());
 
         dataIntegrityResult.setIdocCount(Integer.parseInt(mdInterface.getIdocCount()));
 
@@ -168,12 +170,12 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
     }
 
 
-    private void reconcileSiteCount(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
+    private void reconcileSiteCount(final I0882Message.MdInterface mdInterface, final DataIntegrityResult dataIntegrityResult) {
 
 
         final List<String> idocsFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getiDocNum() != null).map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
         final List<String> sitesFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getSite() != null).map(item -> item.getSite()).distinct().collect(Collectors.toList());
-        logger.debug("sitesFromSap.. " + sitesFromSap.size());
+        logger.debug("sitesFromSap.. {}", sitesFromSap.size());
         dataIntegrityResult.setSiteCount(Integer.parseInt((mdInterface.getSiteCount())));
 
         if (sitesFromSap.size() != Integer.parseInt(mdInterface.getSiteCount())) {
@@ -185,11 +187,11 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
     }
 
-    private void reconcileClassCount(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
+    private void reconcileClassCount(final I0882Message.MdInterface mdInterface, final DataIntegrityResult dataIntegrityResult) {
 
         final List<String> idocsFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getiDocNum() != null).map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
         final List<String> classFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getClassDesc() != null).map(item -> item.getClassDesc()).distinct().collect(Collectors.toList());
-        logger.debug("classFromSap.. " + classFromSap.size());
+        logger.debug("classFromSap.. {}", classFromSap.size());
         dataIntegrityResult.setClassCount(Integer.parseInt(mdInterface.getClassCount()));
 
         if (classFromSap.size() != Integer.parseInt(mdInterface.getClassCount())) {
@@ -202,30 +204,18 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
     }
 
 
-    private void reconcileTimestamps(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
-
+    private void reconcileTimestamps(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 
         final List<LocationGroupsMetaData> reconLocation = locationGroupsMetaDataRepository.findLocationGroupsMetaDataByCreatedTimeStampBetween(startTime, endTime);
-        logger.debug("reconLocation.. " + reconLocation.size());
-
+        logger.debug(RECON_LOCATION, reconLocation.size());
         final List<I0882Message.MdInterfaceItem> mdInterfaceItems = mdInterface.getMdInterfaceItems();
-
         final List<String> missMatchingInstants = new ArrayList<>();
 
         for (I0882Message.MdInterfaceItem mdInterfaceItem : mdInterfaceItems) {
-
             for (LocationGroupsMetaData item : reconLocation) {
-
-                if (mdInterfaceItem.getiDocNum().equals(item.getId())) {
-
-                    if (item.getCreatedTimeStamp().compareTo(getTimeStampInstant(mdInterfaceItem)) != 0) {
-
-                        missMatchingInstants.add("created Timestamp: manifest value: " + getTimeStampInstant(mdInterfaceItem) + "  I0006 value: " + item.getCreatedTimeStamp());
-
-                    }
-
+                if (mdInterfaceItem.getiDocNum().equals(item.getId()) && item.getCreatedTimeStamp().compareTo(getTimeStampInstant(mdInterfaceItem)) != 0) {
+                    missMatchingInstants.add("created Timestamp: manifest value: " + getTimeStampInstant(mdInterfaceItem) + "  I0006 value: " + item.getCreatedTimeStamp());
                 }
-
             }
         }
 
@@ -240,10 +230,10 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
 
         final List<String> idocsFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getiDocNum() != null).map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
-        logger.debug("IDocsFromSap.. " + idocsFromSap.size());
+        logger.debug(IDOC_FROM_SAP, idocsFromSap.size());
         final List<String> sitesFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getSite() != null).map(item -> item.getSite()).distinct().collect(Collectors.toList());
         final List<LocationGroupsMetaData> reconLocation = locationGroupsMetaDataRepository.findLocationGroupsMetaDataByCreatedTimeStampBetween(startTime, endTime);
-        logger.debug("reconLocation.. " + reconLocation.size());
+        logger.debug(RECON_LOCATION, reconLocation.size());
         final List<String> siteIdsFromReconCollection = reconLocation.stream().filter(item -> item.getSiteId() != null).flatMap(item -> item.getSiteId().stream()).distinct().collect(Collectors.toList());
 
         List<String> missingSite = (List<String>) Collections.difference(sitesFromSap, siteIdsFromReconCollection);
@@ -280,10 +270,10 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
 
         final List<String> idocsFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getiDocNum() != null).map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
-        logger.debug("IDocsFromSap.. " + idocsFromSap.size());
+        logger.debug(IDOC_FROM_SAP, idocsFromSap.size());
         final List<String> classFromSap = mdInterface.getMdInterfaceItems().stream().filter(item -> item.getClassDesc() != null).map(item -> item.getClassDesc()).distinct().collect(Collectors.toList());
         final List<LocationGroupsMetaData> reconLocation = locationGroupsMetaDataRepository.findLocationGroupsMetaDataByCreatedTimeStampBetween(startTime, endTime);
-        logger.debug("reconLocation.. " + reconLocation.size());
+        logger.debug(RECON_LOCATION, reconLocation.size());
         final List<String> classFromReconCollection = reconLocation.stream().filter(item -> item.getGroupNameDescription() != null).flatMap(item -> item.getGroupNameDescription().stream()).distinct().collect(Collectors.toList());
 
         List<String> missingClass = (List<String>) Collections.difference(classFromSap, classFromReconCollection);
@@ -320,7 +310,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
 
         final List<I0882Message.MdInterfaceItem> mdInterfaceItems = mdInterface.getMdInterfaceItems();
         final List<LocationGroupsMetaData> reconLocation = locationGroupsMetaDataRepository.findLocationGroupsMetaDataByCreatedTimeStampBetween(startTime, endTime);
-        logger.debug("reconLocation.. " + reconLocation.size());
+        logger.debug(RECON_LOCATION, reconLocation.size());
 
         int count = 0;
         List<String> idocForSiteId = new ArrayList<>();
@@ -328,27 +318,19 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         Set<String> offsets = new HashSet<>();
 
         for (I0882Message.MdInterfaceItem mdInterfaceItem : mdInterfaceItems) {
-
             for (LocationGroupsMetaData item : reconLocation) {
-
                 List<String> siteIds = item.getSiteId();
-
                 if (mdInterfaceItem.getiDocNum().equals(item.getId()) && siteIds == null && mdInterfaceItem.getSite() == null) {
                     continue;
                 }
-
                 if (mdInterfaceItem.getiDocNum().equals(item.getId()) && siteIds == null && mdInterfaceItem.getSite() != null) {
-
                     missingSiteIds.add(mdInterfaceItem.getSite());
                     idocForSiteId.add(mdInterfaceItem.getiDocNum());
                     offsets.addAll(item.getOffSet());
                     continue;
                 }
-
-                if (mdInterfaceItem.getiDocNum().equals(item.getId())) {
-
+                if (siteIds != null && mdInterfaceItem.getiDocNum().equals(item.getId())) {
                     for (int i = 0; i < siteIds.size(); i++) {
-
                         if (!mdInterfaceItem.getSite().equals(item.getSiteId().get(i))) {
                             count++;
                             if (count == siteIds.size()) {
@@ -356,61 +338,44 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
                                 idocForSiteId.add(mdInterfaceItem.getiDocNum());
                                 offsets.addAll(item.getOffSet());
                             }
-
                         }
                     }
                     count = 0;
-
                 }
-
             }
         }
 
         if (!missingSiteIds.isEmpty()) {
             dataIntegrityResult.setSapManifestError("Site IDs: " + missingSiteIds + " not found in IDOC numbers: " + idocForSiteId + " at offsets: " + offsets);
-
         }
-
-
     }
 
 
     private void reconcileMissingClass(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 
-
         final List<I0882Message.MdInterfaceItem> mdInterfaceItems = mdInterface.getMdInterfaceItems();
         final List<LocationGroupsMetaData> reconLocation = locationGroupsMetaDataRepository.findLocationGroupsMetaDataByCreatedTimeStampBetween(startTime, endTime);
-        logger.debug("reconLocation.. " + reconLocation.size());
+        logger.debug(RECON_LOCATION, reconLocation.size());
 
         int count = 0;
         Set<String> missingClass = new HashSet<>();
         Set<String> offsets = new HashSet<>();
         List<String> idocForClass = new ArrayList<>();
 
-
-
         for (I0882Message.MdInterfaceItem mdInterfaceItem : mdInterfaceItems) {
-
             for (LocationGroupsMetaData item : reconLocation) {
-
                 List<String> classes = item.getGroupNameDescription();
-
                 if (mdInterfaceItem.getiDocNum().equals(item.getId()) && classes == null && mdInterfaceItem.getClassDesc() == null) {
                     continue;
                 }
-
                 if (mdInterfaceItem.getiDocNum().equals(item.getId()) && classes == null && mdInterfaceItem.getClassDesc() != null) {
-
                     missingClass.add(mdInterfaceItem.getClassDesc());
                     idocForClass.add(mdInterfaceItem.getiDocNum());
                     offsets.addAll(item.getOffSet());
                     continue;
                 }
-
-                if (mdInterfaceItem.getiDocNum().equals(item.getId())) {
-
+                if (classes != null && mdInterfaceItem.getiDocNum().equals(item.getId())) {
                     for (int i = 0; i < classes.size(); i++) {
-
                         if (!mdInterfaceItem.getClassDesc().equals(item.getGroupNameDescription().get(i))) {
                             count++;
                             if (count == classes.size()) {
@@ -418,13 +383,10 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
                                 idocForClass.add(mdInterfaceItem.getiDocNum());
                                 offsets.addAll(item.getOffSet());
                             }
-
                         }
                     }
                     count = 0;
-
                 }
-
             }
         }
 

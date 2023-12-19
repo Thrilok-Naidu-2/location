@@ -23,8 +23,7 @@ public class EventMetaData {
     private String eventMessage;
 
     @JsonProperty
-    private Map changedAttributes = new HashMap();
-
+    private Map<String, Object> changedAttributes = new HashMap<>();
 
 
     public String getLocationId() {
@@ -43,11 +42,11 @@ public class EventMetaData {
         this.eventMessage = eventMessage;
     }
 
-    public Map getChangedAttributes() {
+    public Map<String, Object> getChangedAttributes() {
         return changedAttributes;
     }
 
-    public void setChangedAttributes(final Map changedAttributes) {
+    public void setChangedAttributes(final Map<String, Object> changedAttributes) {
         this.changedAttributes = changedAttributes;
     }
 }

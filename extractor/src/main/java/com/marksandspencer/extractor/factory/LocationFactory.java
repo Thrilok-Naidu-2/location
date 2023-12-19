@@ -1,20 +1,21 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.Location;
-import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.marksandspencer.helper.location.DateParserUtils;
 
 import java.time.Instant;
 
 
 public class LocationFactory {
-    private static LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
 
     private static final Instant LAST_UPDATED_SOURCE = convertStringToInstant("2017-02-17T14:24:13");
 
     private static final Instant LAST_UPDATED_SOURCE_NEW = convertStringToInstant("2018-02-17T14:24:13");
 
     private static final Instant LAST_UPDATED_SOURCE_OLD = convertStringToInstant("2016-02-17T14:24:13");
+
+    LocationFactory() {
+    }
 
     /**
 	 * The fields of Location with mock data added.
