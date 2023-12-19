@@ -89,7 +89,7 @@ public class ApplicationConfig {
 	}
 
 	@Bean
-	public SSLContext sslContext() throws Exception {
+	public SSLContext sslContext()  {
 		String keystorePath = System.getenv("JAVAX_NET_SSL_KEYSTORE_PATH");
 		String truststorePath = System.getenv("JAVAX_NET_SSL_TRUSTSTORE_PATH");
 		var sslFactorBuilder = SSLFactory.builder();

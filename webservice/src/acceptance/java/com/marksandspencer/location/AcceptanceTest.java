@@ -6,6 +6,7 @@ import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
 import com.marksandspencer.location.service.LocationTimesUIService;
+import com.mongodb.MongoException;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -70,13 +71,15 @@ public class AcceptanceTest {
 
 	private final String sapSiteCodes = "/sapSiteCodes";
 
-	private static final String message = "message";
+	private static final String MESSAGE = "message";
 
 	private static final String BODY_POST_MALFORMED_PRODUCTID_JSON = "{\"sapSiteCode\": }\"X\"}";
 
-	private static final String errorMessageForMalformedJson = "JSON parse error: Unexpected character ('}' (code 125))";
+	private static final String ERROR_MESSAGE_FOR_MALFORMED_JSON = "JSON parse error: Unexpected character ('}' (code 125))";
 
 	private final String mockSalesOrganisation = "1000";
+
+	private static final String LOCATIONS_LOCATION_ID = "locations.locationId";
 
 	@MockBean(name = "locationService")
 	private LocationService mockLocationService;
@@ -87,10 +90,6 @@ public class AcceptanceTest {
 	private final String mockLocationId = "0000000178945";
 
 	private final String  mockSapSiteCode = "0071";
-
-	private final String mockedLocationIdForPost = "0000000222222";
-
-	private final String mockedLocationIdForDelete = "0000000333333";
 
 	private final String mockLocationId1 = "0000000378945";
 
@@ -110,23 +109,23 @@ public class AcceptanceTest {
 
 	private final String jsonFiller = "\",\"";
 
-	private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
-
-	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
-
 	private static final String APPLICATION_NAME_HEADER = "Application-Name";
 
 	private static final String TEST_HEADER = "Test";
 
-	private static final String locationServiceUpdateUri = "/api/locations/v1/times/updateLocation/";
+	private static final String LOCATION_SERVICE_UPDATE_URI = "/api/locations/v1/times/updateLocation/";
 
 	private static final String LOCATION_ID = "locations.listing.content.locationId";
+
+	private static final String LOCATION_ID_EQUAL = "?locationId=";
+
+	private static final String SALES_ORG_EQUAL = "&salesOrganisation=";
 
 	@RegisterExtension
 	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
 	@BeforeAll
-	public static void setUpEnvVars() throws Exception {
+	public static void setUpEnvVars() throws MongoException {
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
 	}
 
@@ -170,14 +169,14 @@ public class AcceptanceTest {
 				.post(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK)
-				.body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+				.body(LOCATIONS_LOCATION_ID, equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
 
 		verify(mockLocationService, times(1)).getLocationById(anyList());
 	}
 
 	@Test
 	public void shouldSearchLocationsByLocationIdAndNameAndSalesOrganisation() {
-		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&locationName=" + mockLocationName + "&salesOrganisation=" + mockSalesOrganisation;
+		final String path = baseUrl + port + locationServiceUri + searchUrl + LOCATION_ID_EQUAL + mockLocationId5 + "&locationName=" + mockLocationName + SALES_ORG_EQUAL + mockSalesOrganisation;
 		when(mockLocationService.searchLocations(anyString(), anyString(), anyString(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given()
@@ -194,7 +193,7 @@ public class AcceptanceTest {
 
     @Test
     public void shouldSearchLocationsByLocationId() {
-        final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5;
+        final String path = baseUrl + port + locationServiceUri + searchUrl + LOCATION_ID_EQUAL + mockLocationId5;
         when(mockLocationService.searchLocations(anyString(), any(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
         given()
@@ -245,7 +244,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldSearchLocationsByLocationIdAndName() {
-		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&locationName=" + mockLocationName;
+		final String path = baseUrl + port + locationServiceUri + searchUrl + LOCATION_ID_EQUAL + mockLocationId5 + "&locationName=" + mockLocationName;
 		when(mockLocationService.searchLocations(anyString(), anyString(), any(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given()
@@ -262,7 +261,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldSearchLocationsByLocationIdAndSalesOrganisation() {
-		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationId=" + mockLocationId5 + "&salesOrganisation=" + mockSalesOrganisation;
+		final String path = baseUrl + port + locationServiceUri + searchUrl + LOCATION_ID_EQUAL + mockLocationId5 + SALES_ORG_EQUAL + mockSalesOrganisation;
 		when(mockLocationService.searchLocations(anyString(), any(), anyString(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given()
@@ -279,7 +278,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldSearchLocationsByLocationNameAndSalesOrganisation() {
-		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationName=" + mockLocationName + "&salesOrganisation=" + mockSalesOrganisation;
+		final String path = baseUrl + port + locationServiceUri + searchUrl + "?locationName=" + mockLocationName + SALES_ORG_EQUAL + mockSalesOrganisation;
 		when(mockLocationService.searchLocations(any(), anyString(), anyString(), any())).thenReturn(LocationFactory.getLocationListPage());
 
 		given()
@@ -350,7 +349,7 @@ public class AcceptanceTest {
 				.post(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK)
-				.body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+				.body(LOCATIONS_LOCATION_ID, equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
 
 		verify(mockLocationService, times(1)).getLocationsBySapSiteCode(anyList());
 	}
@@ -377,7 +376,7 @@ public class AcceptanceTest {
 				.post(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK)
-				.body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+				.body(LOCATIONS_LOCATION_ID, equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
 
 		verify(mockLocationService, times(1)).getLocationById(anyList());
 	}
@@ -405,7 +404,7 @@ public class AcceptanceTest {
 				.post(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK)
-				.body("locations.locationId", equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
+				.body(LOCATIONS_LOCATION_ID, equalTo(Arrays.asList(mockLocationId1, mockLocationId2, mockLocationId3, mockLocationId4)));
 
 		verify(mockLocationService, times(1)).getLocationsBySapSiteCode(anyList());
 	}
@@ -430,7 +429,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldUpdateLocations() {
-		final String path = baseUrl + port + locationServiceUpdateUri;
+		final String path = baseUrl + port + LOCATION_SERVICE_UPDATE_URI;
 		given()
 				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
 				.config(relaxedValidationConfig)
@@ -441,30 +440,14 @@ public class AcceptanceTest {
 				.statusCode(HttpStatus.SC_OK);
 	}
 
-	private JsonNode getJsonObjectFromFile(final String fileName) {
-		final JsonNode jsonNode;
-		try {
-			jsonNode = JsonLoader.fromResource("/" + fileName);
-			return jsonNode;
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		return null;
-	}
-
 	@Test
 	public void shouldThrowExceptionForMalformedJson() {
 		final String path = baseUrl + port + locationServiceUri + getLocationByLocationsId + sapSiteCodes ;
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body(BODY_POST_MALFORMED_PRODUCTID_JSON)
 				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
-				.body(message, containsString(errorMessageForMalformedJson))
-				.and().body(message, containsString("Error Reference:"));
+				.body(MESSAGE, containsString(ERROR_MESSAGE_FOR_MALFORMED_JSON))
+				.and().body(MESSAGE, containsString("Error Reference:"));
 	}
 
-//	@Test
-//	public void shouldValidateRamlForApiConsole() {
-//		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-//		assertTrue(validationResults.isEmpty());
-//	}
 }

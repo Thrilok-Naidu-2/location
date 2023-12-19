@@ -46,6 +46,8 @@ public class MqPrimaryConfig {
     @Value("${mq.sSLCipherSuite}")
     private String sSLCipherSuite;
 
+    private static final int WMQ_CM_CLIENT = 1;
+
     @Bean
     public DefaultJmsListenerContainerFactory defaultJmsListenerContainerFactory1( @Qualifier("ConnectionFactory") ConnectionFactory mqQueueConnectionFactory1) {
         DefaultJmsListenerContainerFactory factory = new DefaultJmsListenerContainerFactory();
@@ -80,7 +82,7 @@ public class MqPrimaryConfig {
         MQQueueConnectionFactory mqQueueConnectionFactory = new MQQueueConnectionFactory();
         mqQueueConnectionFactory.setConnectionNameList(host);
         mqQueueConnectionFactory.setHostName(host);
-        mqQueueConnectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+        mqQueueConnectionFactory.setTransportType(WMQ_CM_CLIENT);
         mqQueueConnectionFactory.setCCSID(1208);
         mqQueueConnectionFactory.setChannel(channel);
         mqQueueConnectionFactory.setPort(port);

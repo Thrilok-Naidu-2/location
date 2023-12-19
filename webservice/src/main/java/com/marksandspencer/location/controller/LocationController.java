@@ -15,10 +15,13 @@ import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.service.LocationService;
 import com.marksandspencer.location.exception.ValidationException;
+import com.marksandspencer.location.service.impl.LocationServiceImpl;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.media.Schema;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -42,6 +45,8 @@ import static io.swagger.v3.oas.annotations.enums.ParameterIn.QUERY;
 public class LocationController {
 
 	private final LocationService locationService;
+
+	Logger logger = LoggerFactory.getLogger(LocationServiceImpl.class);
 
 	private final String locationsSchemaUrl = "/contract/raml/requests/details-locations-locationIds.schema.json";
 
@@ -101,7 +106,7 @@ public class LocationController {
 		if (pageable.getPageSize() > maximumPageSizeForLocation) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation);
 		}
-		return new ResponseEntity(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, salesOrgRegex, pageable)), HttpStatus.OK);
+		return new ResponseEntity<>(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, salesOrgRegex, pageable)), HttpStatus.OK);
 	}
 
     /**
@@ -123,7 +128,7 @@ public class LocationController {
 	 */
 	@Operation(summary = "This will return Location details by locationId")
 	@RequestMapping(value = {"/v1/details", "v1/ids"}, method = RequestMethod.POST , consumes = {"application/json"},  produces = {"application/json"})
-	public ResponseEntity getLocations(@Valid @RequestBody final LocationIds locationIds) {
+	public ResponseEntity<MessageResponse> getLocations(@Valid @RequestBody final LocationIds locationIds) {
 		final MessageResponse msg = new MessageResponse();
 
 		try {
@@ -151,7 +156,7 @@ public class LocationController {
 
 	@Operation(summary = "This will return Location details by sapSiteCode")
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET, produces = {"application/json"})
-	public ResponseEntity getSapCodeLocation(@RequestParam(value = "sapSiteCode", required = true) final String sapSiteCode) {
+	public ResponseEntity<MessageResponse> getSapCodeLocation(@RequestParam(value = "sapSiteCode", required = true) final String sapSiteCode) {
 	    if (sapSiteCode.length() == 4) {
             return new ResponseEntity<>(locationService.getLocationBySapSiteCode(sapSiteCode), HttpStatus.OK);
         } else {
@@ -169,7 +174,7 @@ public class LocationController {
 	 */
 	@Operation(summary = "This will return Location details by sapSiteCode or sapSiteCodes")
 	@RequestMapping(value = {"/v1/details/sapSiteCode", "/v1/details/sapSiteCodes"}, method = RequestMethod.POST , consumes = {"application/json"},  produces = {"application/json"})
-	public ResponseEntity getSapCodeLocations(@Valid @RequestBody final SapSiteCodes sapSiteCodes) {
+	public ResponseEntity<MessageResponse> getSapCodeLocations(@Valid @RequestBody final SapSiteCodes sapSiteCodes) {
 		final MessageResponse msg = new MessageResponse();
 
 		try {

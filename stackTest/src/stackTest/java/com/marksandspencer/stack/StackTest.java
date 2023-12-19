@@ -17,6 +17,8 @@ import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -81,6 +83,8 @@ public class StackTest {
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
+    Logger logger = LoggerFactory.getLogger(StackTest.class);
+
     @Value("${wait.time}")
     private int waitTime;
 
@@ -124,7 +128,7 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationWhenMessageIsPushedToMq() throws Exception {
+    public void shouldGetLocationWhenMessageIsPushedToMq() throws ParserConfigurationException, IOException, SAXException, TransformerException, InterruptedException {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
 
@@ -137,7 +141,7 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationTimesWhenMessageIsPushedToMq() throws Exception {
+    public void shouldGetLocationTimesWhenMessageIsPushedToMq() throws ParserConfigurationException, IOException, SAXException, TransformerException, InterruptedException {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_TIMES);
 
@@ -150,7 +154,7 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationGroupWhenMessageIsPushedToMq() throws Exception {
+    public void shouldGetLocationGroupWhenMessageIsPushedToMq() throws ParserConfigurationException, IOException, SAXException, TransformerException, InterruptedException {
 
         useXmlFromFile(MESSAGE_GROUPS_XML_FILENAME);
         expectLocationGroupDataFromFile(EXPECTED_RESULT_GROUPS);
@@ -195,13 +199,13 @@ public class StackTest {
         Instant start = getCurrentTime();
         Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
 
-        System.out.println("Asleep");
+        logger.info("Asleep");
         response = null;
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
             sendRequest(path);
             Thread.sleep(POLLING_INTERVAL_MS);
         }
-        System.out.println("Awake");
+        logger.info("Awake");
     }
 
     private Instant getCurrentTime() {
@@ -224,7 +228,7 @@ public class StackTest {
         Optional<LocationPlaceholder> optionalLocation = locationRepository.findById(expectedId);
 
         if (optionalLocation.isPresent()) {
-            System.out.println("WARNING: Location '" + optionalLocation.get().getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            logger.info("WARNING: Location '" + optionalLocation.get().getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
             locationRepository.deleteById(expectedId);
         }
 
@@ -236,7 +240,7 @@ public class StackTest {
         Optional<LocationGroupsPlaceHolder> optionalLocation = locationsGroupsRepository.findById(expectedId);
 
         if (optionalLocation.isPresent()) {
-            System.out.println("WARNING: Location '" + optionalLocation.get().getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            logger.info("WARNING: Location '" + optionalLocation.get().getLocationId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
             locationsGroupsRepository.deleteById(expectedId);
         }
 

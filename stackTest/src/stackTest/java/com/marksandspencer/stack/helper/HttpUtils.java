@@ -24,10 +24,11 @@ public class HttpUtils {
     @Autowired
     private SSLContext sslContext;
 
-    public HttpUtils() {}
+    public HttpUtils() {
+        //Constructor
+    }
 
     public HttpResponse sendRequest(final String url) throws AuthenticationException, IOException {
-        System.out.println(url);
         final HttpUriRequest request = buildRequest(url);
         final CloseableHttpClient client = buildClient();
         return client.execute(request);

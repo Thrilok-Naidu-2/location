@@ -22,14 +22,6 @@ public class LocationServiceImpl implements LocationService {
 
 	private final LocationRepository locationRepository;
 
-    private static final String LOCATIONAME = "LocationName";
-
-	private static final String LOCATIONID = "LocationId";
-
-    private static final String ASCENDING = "Asc";
-
-	private static final String DESCENDING = "Desc";
-
 	public LocationServiceImpl(final LocationRepository locationRepository) {
 		this.locationRepository = locationRepository;
 	}
@@ -104,10 +96,6 @@ public class LocationServiceImpl implements LocationService {
 		listing.setSalesOrganisation(location.getSalesOrganisation());
 		listing.setLocationType(location.getLocationType());
 		return listing;
-    }
-
-    private void save(final Location Location) {
-        locationRepository.save(Location);
     }
 
 }

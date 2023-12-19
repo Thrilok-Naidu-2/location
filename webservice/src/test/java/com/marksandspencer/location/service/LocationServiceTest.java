@@ -270,9 +270,9 @@ public class LocationServiceTest {
 		when(locationRepository.findByLocationIdIn(mockLocationIds)).thenReturn(LocationFactory.getLocationsList());
 
 		final List<Location> locationListings = locationService.getLocationById(mockLocationIds);
-		assertEquals(locationListings.get(0).getLocationType(), LocationEnums.LocationType.AMBIENT_ONLY_DC);
-		assertEquals(locationListings.get(1).getLocationType(), LocationEnums.LocationType.BP_STORE);
-		assertEquals(locationListings.get(2).getLocationType(), LocationEnums.LocationType.CAFE);
-		assertEquals(locationListings.get(3).getLocationType(), LocationEnums.LocationType.BP_NETHERLANDS);
+		assertEquals(LocationEnums.LocationType.AMBIENT_ONLY_DC, locationListings.get(0).getLocationType());
+		assertEquals(LocationEnums.LocationType.BP_STORE, locationListings.get(1).getLocationType());
+		assertEquals(LocationEnums.LocationType.CAFE, locationListings.get(2).getLocationType());
+		assertEquals(LocationEnums.LocationType.BP_NETHERLANDS, locationListings.get(3).getLocationType());
 	}
 }

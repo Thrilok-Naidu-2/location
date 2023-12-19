@@ -30,7 +30,6 @@ public class LocationTimesController {
 	@Operation(summary = "This will return location times by locationId.")
 	@RequestMapping(value = "/v1/times/{locationId}", method = RequestMethod.GET, produces = {"application/json"})
 	public ResponseEntity<LocationTimes> getLocationTimes(@PathVariable final String locationId) {
-		final MessageResponse msg = new MessageResponse();
 		return new ResponseEntity<LocationTimes>(locationTimesService.getLocationTimesById(locationId), HttpStatus.OK);
 	}
 

@@ -23,7 +23,7 @@ public class OperationalTimesSchedule {
 
 	@JsonProperty
 	@Schema(description = "Exception times - based on I0005/Site/TradingHoursException")
-	private List<WeeklyScheduleException> exceptions;
+	private List<WeeklyScheduleExceptionLocationTime> exceptions;
 
 	public WeeklySchedule getBase() {
 		return base;
@@ -32,7 +32,7 @@ public class OperationalTimesSchedule {
 	public OperationalTimesSchedule() {
 	}
 
-	public OperationalTimesSchedule(final WeeklySchedule base, final List<WeeklyScheduleException> exceptions) {
+	public OperationalTimesSchedule(final WeeklySchedule base, final List<WeeklyScheduleExceptionLocationTime> exceptions) {
 		this.base = base;
 		this.exceptions = exceptions;
 	}
@@ -41,11 +41,11 @@ public class OperationalTimesSchedule {
 		this.base = base;
 	}
 
-	public List<WeeklyScheduleException> getExceptions() {
+	public List<WeeklyScheduleExceptionLocationTime> getExceptions() {
 		return exceptions;
 	}
 
-	public void setExceptions(final List<WeeklyScheduleException> exceptions) {
+	public void setExceptions(final List<WeeklyScheduleExceptionLocationTime> exceptions) {
 		this.exceptions = exceptions;
 	}
 
