@@ -32,6 +32,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.beans.IntrospectionException;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Collections;
@@ -135,9 +136,11 @@ public class MessageProcessingAcceptanceTest {
                 }
 
             }
-        } catch (Exception exception) {
-            exception.printStackTrace();
+        } catch (InterruptedException interruptedException) {
+            logger.info("InterruptedException : {}", interruptedException.getMessage());
             Thread.currentThread().interrupt();
+        } catch (Exception exception) {
+            logger.info("Exception : {}", exception.getMessage());
         } finally {
             if (consumer != null) {
                 consumer.close();

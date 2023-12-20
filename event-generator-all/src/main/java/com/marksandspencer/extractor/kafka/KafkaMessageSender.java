@@ -34,11 +34,13 @@ public class KafkaMessageSender {
 			Future<SendResult<String, OutputEvent>> futureSendResult = kafkaTemplate.send(producerRecord);
 			RecordMetadata metadata = futureSendResult.get().getRecordMetadata();
 			logger.info("Recording partition: {}, offset: {} , topic: {}", metadata.partition(), metadata.offset(), metadata.topic());
-			logger.info("event generated successfully for location Id: {}", event.getData().getLocationId() + ", IDoc no: " + event.getIdoc() + ", offset: " + metadata.offset() + " , topic:" + metadata.topic());
+			logger.info("event generated successfully for location Id: {}, IDoc no: {}, offset: {}, topic: {}", event.getData().getLocationId(), event.getIdoc(), metadata.offset(), metadata.topic());
 			kafkaTemplate.flush();
-        } catch (Exception exception) {
+        } catch (InterruptedException exception) {
             logger.error("Kafka processing failed: {}", exception.getMessage());
             Thread.currentThread().interrupt();
+        } catch (Exception exception) {
+            logger.error("Kafka processing failed: {}", exception.getMessage());
         }
     }
 }

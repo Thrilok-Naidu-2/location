@@ -44,9 +44,11 @@ public class LocationEventKsqlRepo {
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
             List<Row> streamData = ksqlDbClient.executeQuery(pullQuerySql, properties).get();
             streamDataMap = streamData.stream().map(row -> row.asObject()).map(obj1 -> obj1.getString(SAPSITE_CODE)).collect(Collectors.toList());
-        } catch (Exception e) {
-            logger.error("Event recon failed", e);
+        } catch (InterruptedException interruptedException) {
+            logger.error("Event recon failed: {}", interruptedException.getMessage(), interruptedException);
             Thread.currentThread().interrupt();
+        } catch (Exception exception) {
+            logger.error("Event recon failed: {}", exception.getMessage(), exception);
         }
         logger.info("streamDataMap size: {}", streamDataMap.size());
         return streamDataMap;

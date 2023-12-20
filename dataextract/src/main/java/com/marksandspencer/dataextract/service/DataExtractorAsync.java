@@ -64,10 +64,12 @@ public class DataExtractorAsync<T> {
 
             logger.info("Extract uploaded. Number of documents in the extract : {}", entities.size());
 
-        } catch (Exception exception) {
+        } catch (InterruptedException exception) {
             setExtractionStatusIgnoreError(FAILED);
             Thread.currentThread().interrupt();
-
+            throw new NoExtractCreatedException("Extraction failed for `" + statusHelper.getExtractName() + "`" + exception.getMessage());
+        } catch (Exception exception) {
+            setExtractionStatusIgnoreError(FAILED);
             throw new NoExtractCreatedException("Extraction failed for `" + statusHelper.getExtractName() + "`" + exception.getMessage());
         }
         return new AsyncResult<>("");

@@ -38,9 +38,11 @@ public class KafkaMessageSender {
 			logger.info("Recording partition: {}, offset: {} , topic: {}", metadata.partition(), metadata.offset(), metadata.topic());
 			logger.info("event generated successfully for locationGroup Id: {}, IDoc no: {}, offset: {}, topic: {}", locationGroupsEvent.getData().getLocationId(), locationGroupsEvent.getIdoc(), metadata.offset(), metadata.topic());
 			kafkaTemplate.flush();
+		} catch (InterruptedException interruptedException) {
+			logger.error("Kafka event generation failed for locationGroup Id: {}, IDoc no: {} with exception: {}", locationGroupsEvent.getData().getLocationId(), locationGroupsEvent.getIdoc(), interruptedException.getMessage());
+			Thread.currentThread().interrupt();
 		} catch (Exception exception) {
 			logger.error("Kafka event generation failed for locationGroup Id: {}, IDoc no: {} with exception: {}", locationGroupsEvent.getData().getLocationId(), locationGroupsEvent.getIdoc(), exception.getMessage());
-			Thread.currentThread().interrupt();
 		}
 		return locationGroupsEvent;
 	}

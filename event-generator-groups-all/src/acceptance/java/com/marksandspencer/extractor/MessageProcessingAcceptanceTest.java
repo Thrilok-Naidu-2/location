@@ -136,9 +136,11 @@ public class MessageProcessingAcceptanceTest {
                     break;
                 }
             }
-        } catch (Exception exception) {
-            exception.printStackTrace();
+        } catch (InterruptedException interruptedException) {
+            logger.info("InterruptedException : {}", interruptedException.getMessage());
             Thread.currentThread().interrupt();
+        } catch (Exception exception) {
+            logger.info("Exception : {}", exception.getMessage());
         } finally {
             if (consumer != null) {
                 consumer.close();

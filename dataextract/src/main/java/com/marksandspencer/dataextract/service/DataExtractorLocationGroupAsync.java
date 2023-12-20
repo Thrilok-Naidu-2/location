@@ -49,10 +49,14 @@ public class DataExtractorLocationGroupAsync extends DataExtractorAsync<Location
 
             logger.debug("Setting extract status to {}", COMPLETED);
             statusHelper.setExtractionStatus(COMPLETED);
-        } catch (Exception exception) {
+        } catch (InterruptedException interruptedException) {
             logger.debug("Setting extract status to {}", FAILED);
             setExtractionStatusIgnoreError(FAILED);
             Thread.currentThread().interrupt();
+            throw new NoExtractCreatedException("Extraction failed for `" + statusHelper.getExtractName() + "`" + interruptedException.getMessage());
+        } catch (Exception exception) {
+            logger.debug("Setting extract status to {}", FAILED);
+            setExtractionStatusIgnoreError(FAILED);
             throw new NoExtractCreatedException("Extraction failed for `" + statusHelper.getExtractName() + "`" + exception.getMessage());
         }
         return new AsyncResult<>("");
