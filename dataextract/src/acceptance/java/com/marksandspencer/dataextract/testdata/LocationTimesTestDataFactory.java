@@ -1,9 +1,6 @@
 package com.marksandspencer.dataextract.testdata;
 
-import com.marksandspencer.dataextract.domain.location.times.LocationTimes;
-import com.marksandspencer.dataextract.domain.location.times.OperationalTimesSchedule;
-import com.marksandspencer.dataextract.domain.location.times.WeeklySchedule;
-import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleExceptionLocationTimes;
+import com.marksandspencer.dataextract.domain.location.times.*;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -190,13 +187,14 @@ public class LocationTimesTestDataFactory {
 								exception(
 										validFrom(FROM_DATE_ELEVEN),
 										validTo(VALID_TO_SEVENTEEN),
-										sunday(EIGHT_ONE, EIGHTEEN_THIRTY_ONE),
-										monday(EIGHT_TWO, EIGHTEEN_THIRTY_TWO),
-										tuesday(EIGHT_THREE, EIGHTEEN_THIRTY_THREE),
-										wednesday(EIGHT_FOUR, EIGHTEEN_THIRTY_FOUR),
-										thursday(EIGHT_FIVE, EIGHTEEN_THIRTY_FIVE),
-										friday(EIGHT_SIX, EIGHTEEN_THIRTY_SIX),
-										saturday(EIGHT_SEVEN, EIGHTEEN_THIRTY_SEVEN))
+										createScheduleTimes(
+												sunday(EIGHT_ONE, EIGHTEEN_THIRTY_ONE),
+												monday(EIGHT_TWO, EIGHTEEN_THIRTY_TWO),
+												tuesday(EIGHT_THREE, EIGHTEEN_THIRTY_THREE),
+												wednesday(EIGHT_FOUR, EIGHTEEN_THIRTY_FOUR),
+												thursday(EIGHT_FIVE, EIGHTEEN_THIRTY_FIVE),
+												friday(EIGHT_SIX, EIGHTEEN_THIRTY_SIX),
+												saturday(EIGHT_SEVEN, EIGHTEEN_THIRTY_SEVEN)))
 						)
 				)
 		);
@@ -218,23 +216,25 @@ public class LocationTimesTestDataFactory {
 								exception(
 										validFrom(FROM_DATE_ELEVEN),
 										validTo(VALID_TO_SEVENTEEN),
-										sunday(EIGHT_ONE, EIGHTEEN_THIRTY_ONE),
-										monday(EIGHT_TWO, EIGHTEEN_THIRTY_TWO),
-										tuesday(EIGHT_THREE, EIGHTEEN_THIRTY_THREE),
-										wednesday(EIGHT_FOUR, EIGHTEEN_THIRTY_FOUR),
-										thursday(EIGHT_FIVE, EIGHTEEN_THIRTY_FIVE),
-										friday(EIGHT_SIX, EIGHTEEN_THIRTY_SIX),
-										saturday(EIGHT_SEVEN, EIGHTEEN_THIRTY_SEVEN)),
+                                        createScheduleTimes(
+                                                sunday(EIGHT_ONE, EIGHTEEN_THIRTY_ONE),
+                                                monday(EIGHT_TWO, EIGHTEEN_THIRTY_TWO),
+                                                tuesday(EIGHT_THREE, EIGHTEEN_THIRTY_THREE),
+                                                wednesday(EIGHT_FOUR, EIGHTEEN_THIRTY_FOUR),
+                                                thursday(EIGHT_FIVE, EIGHTEEN_THIRTY_FIVE),
+                                                friday(EIGHT_SIX, EIGHTEEN_THIRTY_SIX),
+                                                saturday(EIGHT_SEVEN, EIGHTEEN_THIRTY_SEVEN))),
 								exception(
 										validFrom(FROM_DATE_TWELVE),
 										validTo(VALID_TO_EIGHTEEN),
-										sunday("09:01", "19:31"),
-										monday("09:02", "19:32"),
-										tuesday("09:03", "19:33"),
-										wednesday("09:04", "19:34"),
-										thursday("09:05", "19:35"),
-										friday("09:06", "19:36"),
-										saturday("09:07", "19:37"))
+                                        createScheduleTimes(
+                                                sunday("09:01", "19:31"),
+                                                monday("09:02", "19:32"),
+                                                tuesday("09:03", "19:33"),
+                                                wednesday("09:04", "19:34"),
+                                                thursday("09:05", "19:35"),
+                                                friday("09:06", "19:36"),
+                                                saturday("09:07", "19:37")))
 						)
 				)
 		);
@@ -275,13 +275,14 @@ public class LocationTimesTestDataFactory {
 								exception(
 										validFrom(FROM_DATE_ELEVEN),
 										validTo(VALID_TO_SEVENTEEN),
-										sunday(null, EIGHTEEN_THIRTY_ONE),
-										monday(EIGHT_TWO, null),
-										tuesday(null, EIGHTEEN_THIRTY_THREE),
-										wednesday(EIGHT_FOUR, null),
-										thursday(null, EIGHTEEN_THIRTY_FIVE),
-										friday(EIGHT_SIX, null),
-										saturday(null, EIGHTEEN_THIRTY_SEVEN))
+                                        createScheduleTimes(
+                                                sunday(null, EIGHTEEN_THIRTY_ONE),
+                                                monday(EIGHT_TWO, null),
+                                                tuesday(null, EIGHTEEN_THIRTY_THREE),
+                                                wednesday(EIGHT_FOUR, null),
+                                                thursday(null, EIGHTEEN_THIRTY_FIVE),
+                                                friday(EIGHT_SIX, null),
+                                                saturday(null, EIGHTEEN_THIRTY_SEVEN)))
 						)
 				)
 		);
@@ -303,13 +304,14 @@ public class LocationTimesTestDataFactory {
 								exception(
 										validFrom(FROM_DATE_ELEVEN),
 										validTo(VALID_TO_SEVENTEEN),
-										sunday(EIGHT_ONE, EIGHTEEN_THIRTY_ONE),
-										null,
-										tuesday(EIGHT_THREE, EIGHTEEN_THIRTY_THREE),
-										null,
-										thursday(EIGHT_FIVE, EIGHTEEN_THIRTY_FIVE),
-										null,
-										saturday(EIGHT_SEVEN, EIGHTEEN_THIRTY_SEVEN))
+                                        createScheduleTimes(
+                                                sunday(EIGHT_ONE, EIGHTEEN_THIRTY_ONE),
+                                                null,
+                                                tuesday(EIGHT_THREE, EIGHTEEN_THIRTY_THREE),
+                                                null,
+                                                thursday(EIGHT_FIVE, EIGHTEEN_THIRTY_FIVE),
+                                                null,
+                                                saturday(EIGHT_SEVEN, EIGHTEEN_THIRTY_SEVEN)))
 						)
 				)
 		);
@@ -331,13 +333,14 @@ public class LocationTimesTestDataFactory {
 								exception(
 										validFrom(FROM_DATE_ELEVEN),
 										validTo(VALID_TO_SEVENTEEN),
-										sunday(EIGHT_ONE, EIGHTEEN_THIRTY_ONE),
-										monday(null, null),
-										tuesday(EIGHT_THREE, EIGHTEEN_THIRTY_THREE),
-										wednesday(null, null),
-										thursday(EIGHT_FIVE, EIGHTEEN_THIRTY_FIVE),
-										friday(null, null),
-										saturday(EIGHT_SEVEN, EIGHTEEN_THIRTY_SEVEN))
+                                        createScheduleTimes(
+                                                sunday(EIGHT_ONE, EIGHTEEN_THIRTY_ONE),
+                                                monday(null, null),
+                                                tuesday(EIGHT_THREE, EIGHTEEN_THIRTY_THREE),
+                                                wednesday(null, null),
+                                                thursday(EIGHT_FIVE, EIGHTEEN_THIRTY_FIVE),
+                                                friday(null, null),
+                                                saturday(EIGHT_SEVEN, EIGHTEEN_THIRTY_SEVEN)))
 						)
 				)
 		);
@@ -359,13 +362,14 @@ public class LocationTimesTestDataFactory {
 								exception(
 										validFrom(FROM_DATE_ELEVEN),
 										validTo(VALID_TO_SEVENTEEN),
-										sunday(null, null),
-										monday(null, null),
-										tuesday(null, null),
-										wednesday(null, null),
-										thursday(null, null),
-										friday(null, null),
-										saturday(null, null))
+                                        createScheduleTimes(
+                                                sunday(null, null),
+                                                monday(null, null),
+                                                tuesday(null, null),
+                                                wednesday(null, null),
+                                                thursday(null, null),
+                                                friday(null, null),
+                                                saturday(null, null)))
 						)
 				)
 		);
@@ -387,18 +391,33 @@ public class LocationTimesTestDataFactory {
 								exception(
 										validFrom(FROM_DATE_ELEVEN),
 										validTo(VALID_TO_SEVENTEEN),
-										null,
-										null,
-										null,
-										null,
-										null,
-										null,
-										null)
+                                        createScheduleTimes(
+                                                null,
+                                                null,
+                                                null,
+                                                null,
+                                                null,
+                                                null,
+                                                null))
 						)
 				)
 		);
 
 		return result;
+	}
+
+	private static List<ScheduleTimes> createScheduleTimes(ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
+
+		List<ScheduleTimes> scheduleTimes = new ArrayList<>();
+		scheduleTimes.add(sunday);
+		scheduleTimes.add(monday);
+		scheduleTimes.add(tuesday);
+		scheduleTimes.add(wednesday);
+		scheduleTimes.add(thursday);
+		scheduleTimes.add(friday);
+		scheduleTimes.add(saturday);
+
+		return scheduleTimes;
 	}
 
 	private static String locationId(int orderNumber) {

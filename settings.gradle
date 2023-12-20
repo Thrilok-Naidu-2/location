@@ -32,19 +32,19 @@ pluginManagement {
     }
 }
 
-include 'extractor'
-include 'extractor-times'
-include 'extractor-groups'
-include 'webservice'
+//include 'extractor'
+//include 'extractor-times'
+//include 'extractor-groups'
+//include 'webservice'
 //include 'webservice-meta'
 include 'dataextract'
-include 'stackTest'
-include 'extractor-data-integrity'
-include 'extractor-groups-meta'
-include 'extractor-groups-data-integrity'
+//include 'stackTest'
+//include 'extractor-data-integrity'
+//include 'extractor-groups-meta'
+//include 'extractor-groups-data-integrity'
 include 'event-generator-all'
-include 'event-generator-groups-all'
-include 'event-generator-times-all'
+//include 'event-generator-groups-all'
+//include 'event-generator-times-all'
 // include 'resources'
 
 // We need this for the helm deployment

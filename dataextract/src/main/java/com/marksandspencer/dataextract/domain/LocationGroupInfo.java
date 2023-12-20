@@ -112,16 +112,16 @@ public class LocationGroupInfo {
 
     public static class GroupId {
 
-        private String groupId;
+        private String id;
 
         private ParentGroupID parentGroupId;
 
-        public String getGroupId() {
-            return groupId;
+        public String getId() {
+            return id;
         }
 
-        public void setGroupId(String groupId) {
-            this.groupId = groupId;
+        public void setId(String id) {
+            this.id = id;
         }
 
         public ParentGroupID getParentGroupId() {
@@ -135,7 +135,7 @@ public class LocationGroupInfo {
         @Override
         public String toString() {
             return new ToStringBuilder(this)
-                    .append("groupId", groupId)
+                    .append("id", id)
                     .append("parentGroupId", parentGroupId)
                     .toString();
         }
@@ -146,7 +146,7 @@ public class LocationGroupInfo {
             if (o == null || getClass() != o.getClass()) return false;
             GroupId that = (GroupId) o;
             return new EqualsBuilder()
-                    .append(groupId, that.groupId)
+                    .append(id, that.id)
                     .append(parentGroupId, that.parentGroupId)
                     .isEquals();
         }
@@ -154,7 +154,7 @@ public class LocationGroupInfo {
         @Override
         public int hashCode() {
             return new HashCodeBuilder(17, 37)
-                    .append(groupId)
+                    .append(id)
                     .append(parentGroupId)
                     .toHashCode();
         }

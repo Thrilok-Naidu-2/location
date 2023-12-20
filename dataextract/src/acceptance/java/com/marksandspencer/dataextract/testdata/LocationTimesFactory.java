@@ -38,8 +38,8 @@ public class LocationTimesFactory {
 		return new WeeklySchedule(sunday, monday, tuesday, wednesday, thursday, friday, saturday);
 	}
 
-	public static WeeklyScheduleExceptionLocationTimes exception(LocalDate validFrom, LocalDate validTo, ScheduleTimes sunday, ScheduleTimes monday, ScheduleTimes tuesday, ScheduleTimes wednesday, ScheduleTimes thursday, ScheduleTimes friday, ScheduleTimes saturday) {
-		return new WeeklyScheduleExceptionLocationTimes(validFrom, validTo, new WeeklyScheduleForExceptionLocationTimes(sunday, monday, tuesday, wednesday, thursday, friday, saturday));
+	public static WeeklyScheduleExceptionLocationTimes exception(LocalDate validFrom, LocalDate validTo, List<ScheduleTimes> scheduleTimes) {
+		return new WeeklyScheduleExceptionLocationTimes(validFrom, validTo, new WeeklyScheduleForExceptionLocationTimes(scheduleTimes.get(0), scheduleTimes.get(1), scheduleTimes.get(2), scheduleTimes.get(3), scheduleTimes.get(4), scheduleTimes.get(5), scheduleTimes.get(6)));
 	}
 
 	public static LocalDate validFrom(String validFrom) {
