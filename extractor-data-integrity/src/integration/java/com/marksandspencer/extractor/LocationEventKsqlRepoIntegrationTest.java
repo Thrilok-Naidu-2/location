@@ -67,7 +67,7 @@ public class LocationEventKsqlRepoIntegrationTest {
     Client client;
 
 
-    private static KafkaTemplate<DataIntegrityResult, String> template;
+    private KafkaTemplate<DataIntegrityResult, String> template;
 
     private List<DataIntegrityResult> dataIntegrityResults;
 

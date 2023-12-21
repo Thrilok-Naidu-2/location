@@ -124,6 +124,7 @@ public class LocationUpdateEventAcceptanceTest {
     public static final String FILTERED_REASON = "Found invalid GLN for the SapSiteCode";
 
     public LocationUpdateEventAcceptanceTest() throws IOException {
+        //Empty Body
     }
 
     private void assertForFilteredEvents(String sapSiteCode, FilteredLocationEvents expected) {

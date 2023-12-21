@@ -112,6 +112,7 @@ public class LocationGroupInfo {
 
     public static class GroupId {
 
+        @JsonProperty("groupId")
         private String id;
 
         private ParentGroupID parentGroupId;
