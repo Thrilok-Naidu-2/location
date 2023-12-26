@@ -10,13 +10,13 @@
       "maxLength": 13
     },
     "parentGroups": {
-      "description": "Retrieve only groups, where the parentGroup is  ZFIDIV, ZGMDIV, ZGMARE, ZGMSOC, ZFDPE, ZGMCCL, ZFDCS ",
+      "description": "Retrieve only groups, where the parentGroup is  ZFIDIV, ZGMDIV, ZGMARE, ZGMSOC, ZFDPE, ZGMCCL, ZFDCS, ZFDMG, ZFDDRS ",
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
           "parentGroupId": {
-            "description": "Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZF9 to minimum sales price",
+            "description": "Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZFDMG to minimum sales price, ZFDDRS to DRS Scheme",
             "type": "string",
             "enum": [
               "ZFIDIV",
@@ -26,7 +26,8 @@
               "ZFDPE",
               "ZGMCCL",
               "ZFDCS",
-              "ZF9"
+              "ZFDMG",
+              "ZFDDRS"
             ]
           },
           "name": {
@@ -40,7 +41,9 @@
               "ShapeOfChain",
               "PromotionEnds",
               "FoodsShapeOfChain",
-              "NotDefined"
+              "NotDefined",
+              "MinimumSalesPrice",
+              "DRSScheme"
             ]
           },
           "groups": {
