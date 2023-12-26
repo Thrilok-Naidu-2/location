@@ -26,7 +26,7 @@ public class LocationGroup {
     private String locationGroupId;
 
     @JsonProperty
-    @Schema(description = "Retrieve only groups, where the parentGroup is  ZFIDIV, ZGMDIV, ZGMARE, ZGMSOC, ZFDPE, ZGMCCL, ZFDCS, ZFDMG")
+    @Schema(description = "Retrieve only groups, where the parentGroup is  ZFIDIV, ZGMDIV, ZGMARE, ZGMSOC, ZFDPE, ZGMCCL, ZFDCS, ZFDMG, ZFDDRS")
     private List<ParentGroup> parentGroups;
 
     public String getLocationGroupId() {
@@ -79,7 +79,7 @@ public class LocationGroup {
 
         @JsonProperty
         @Schema(description = "Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, "
-                + "ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZFDMG to minimum sales price")
+                + "ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZFDMG to minimum sales price, ZFDDRS to DRS Scheme")
         private ParentGroupID parentGroupId;
 
         @JsonProperty

@@ -4,19 +4,19 @@
 	"type": "object",
 	"properties": {
 		"ID": {
-			"description": "GLN of the asscociated locations. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK",
+			"description": "GLN of the associated locations. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK",
 			"type": "string",
 			"minLength": 13,
 			"maxLength": 13
 		},
 		"parentGroups": {
-			"description": "Retrieve only groups, where the parentGroup is  ZFIDIV, ZGMDIV, ZGMARE, ZGMSOC, ZFDPE, ZGMCCL, ZFDCS, ZFDMG",
+			"description": "Retrieve only groups, where the parentGroup is  ZFIDIV, ZGMDIV, ZGMARE, ZGMSOC, ZFDPE, ZGMCCL, ZFDCS, ZFDMG, ZFDDRS",
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
 					"parentGroupId": {
-						"description": "Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZFDMG to minimum sales price",
+						"description": "Mapped from I0006/E1OCLFM/E1KSSKM/Z1MD_E1KSSKM001/KLAGR   Defines the link to any site groups. Map only following groups ZFIDIV to type Finance Division, ZGMDIV to Division, ZGMARE to Area, ZGMSOC to shape of chain, ZFDPE to promotion ends, ZGMCCL to store class. ZFDCS to Foods Shape of Chain, ZFDMG to minimum sales price, ZFDDRS to DRS Scheme",
 						"type": "string",
 						"enum": [
 							"ZFIDIV",
@@ -26,7 +26,8 @@
 							"ZFDPE",
 							"ZGMCCL",
 							"ZFDCS",
-							"ZFDMG"
+              				"ZFDMG",
+              				"ZFDDRS"
 						]
 					},
 					"name": {
@@ -41,7 +42,8 @@
 							"PromotionEnds",
 							"FoodsShapeOfChain",
 							"NotDefined",
-							"MinimumSalesPrice"
+							"MinimumSalesPrice",
+							"DRSScheme"
 						]
 					},
 					"groups": {
