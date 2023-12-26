@@ -10,17 +10,17 @@ import org.slf4j.LoggerFactory;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
-public class DataExtractServiceImpl implements DataExtractService {
+public class DataExtractServiceImpl<T> implements DataExtractService {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final DataExtractStatusHelper statusHelper;
 
-    private final DataExtractorAsync asyncExtractor;
+    private final DataExtractorAsync<T> asyncExtractor;
 
     public DataExtractServiceImpl(
             final DataExtractStatusHelper statusHelper,
-            final DataExtractorAsync asyncExtractor) {
+            final DataExtractorAsync<T> asyncExtractor) {
         this.statusHelper = statusHelper;
         this.asyncExtractor = asyncExtractor;
     }

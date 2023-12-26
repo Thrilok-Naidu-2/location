@@ -76,37 +76,42 @@ public class I0006MessageDeletionParser {
                 logger.error("No GLN exists in cache for sap site code {}", sapSiteCode);
                 return;
             } else {
-                String locationId = cacheEntry.getId();
-                List<GlnLocationGroups.ParentGroup> parentGroupList = new ArrayList<>();
-                for (I0006Message.E1ksskm e1ksskm : e1oclfm.getE1ksskmList()) {
-                    if (e1ksskm.getZ1mdE1ksskm001() != null) {
-                        GlnLocationGroups.ParentGroup parentGroup = parentGroupList.stream()
-                                .filter(currentParentGroup -> (e1ksskm.getZ1mdE1ksskm001().getKlagr().equals(currentParentGroup.getParentGroupId().name())))
-                                .findFirst().orElse(null);
-                        if (parentGroup == null) {
-                            parentGroup = new GlnLocationGroups.ParentGroup();
-                            String parentGroupId = (String) this.commonUtils.requiredFieldConversion(e1ksskm.getZ1mdE1ksskm001().getKlagr(), "parentGroupId");
-                            try {
-                                parentGroup.setParentGroupId(ParentGroupType.valueOf(parentGroupId));
-                            } catch (IllegalArgumentException iae) {
-                                continue;
-                            }
-                            parentGroup.setGroups(new ArrayList<>());
-                            parentGroupList.add(parentGroup);
-                        }
-                        GlnLocationGroups.ParentGroup.Group group = new GlnLocationGroups.ParentGroup.Group();
-                        group.setGroupId((String) this.commonUtils.requiredFieldConversion(e1ksskm.getClazz(), "groupId"));
-                        parentGroup.getGroups().add(group);
-                    } else {
-                        LoggingConstants.logRequiredAttributeMsg("locationGroup");
-                    }
-                }
-                wrapper.getLocationIdParentGroupMap().put(locationId, parentGroupList);
+                updateParentGroup(wrapper, e1oclfm, cacheEntry);
             }
         } else {
             LoggingConstants.logRequiredAttributeMsg("e1klahm");
             LoggingConstants.logRequiredAttributeMsg("e1oclfm");
         }
+    }
+
+    private void updateParentGroup(DeleteParseResultsWrapper wrapper, I0006Message.E10clfm e1oclfm, GlnToSapSiteCodeCache cacheEntry) {
+
+        String locationId = cacheEntry.getId();
+        List<GlnLocationGroups.ParentGroup> parentGroupList = new ArrayList<>();
+        for (I0006Message.E1ksskm e1ksskm : e1oclfm.getE1ksskmList()) {
+            if (e1ksskm.getZ1mdE1ksskm001() != null) {
+                GlnLocationGroups.ParentGroup parentGroup = parentGroupList.stream()
+                        .filter(currentParentGroup -> (e1ksskm.getZ1mdE1ksskm001().getKlagr().equals(currentParentGroup.getParentGroupId().name())))
+                        .findFirst().orElse(null);
+                if (parentGroup == null) {
+                    parentGroup = new GlnLocationGroups.ParentGroup();
+                    String parentGroupId = (String) this.commonUtils.requiredFieldConversion(e1ksskm.getZ1mdE1ksskm001().getKlagr(), "parentGroupId");
+                    try {
+                        parentGroup.setParentGroupId(ParentGroupType.valueOf(parentGroupId));
+                    } catch (IllegalArgumentException iae) {
+                        continue;
+                    }
+                    parentGroup.setGroups(new ArrayList<>());
+                    parentGroupList.add(parentGroup);
+                }
+                GlnLocationGroups.ParentGroup.Group group = new GlnLocationGroups.ParentGroup.Group();
+                group.setGroupId((String) this.commonUtils.requiredFieldConversion(e1ksskm.getClazz(), "groupId"));
+                parentGroup.getGroups().add(group);
+            } else {
+                LoggingConstants.logRequiredAttributeMsg("locationGroup");
+            }
+        }
+        wrapper.getLocationIdParentGroupMap().put(locationId, parentGroupList);
     }
 
     private boolean isLocationGroupToDelete(final I0006Message.Idoc idoc) {

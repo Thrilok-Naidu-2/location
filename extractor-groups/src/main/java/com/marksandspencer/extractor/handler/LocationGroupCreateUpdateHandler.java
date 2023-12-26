@@ -81,14 +81,7 @@ public class LocationGroupCreateUpdateHandler {
                 LocationGroup masterGroup = this.locationGroupRepository
                         .findById(group.getGroupId())
                         .orElse(null);
-                if (masterGroup == null) {
-                    group.setName("Not available");
-                } else if (masterGroup.getParentGroupId() == parentGroup.getParentGroupId()) {
-                    group.setName(masterGroup.getGroupName());
-                } else {
-                    parentUpdatedLocationGroupList.add(masterGroup);
-                    itGroups.remove();
-                }
+                updateGroup(masterGroup, group, parentGroup, parentUpdatedLocationGroupList, itGroups);
             }
             if (CollectionUtils.isEmpty(parentGroup.getGroups())) {
                 itParentGroup.remove();
@@ -109,6 +102,17 @@ public class LocationGroupCreateUpdateHandler {
                 newGroup.setName(parentUpdatedLocationGroup.getGroupName());
                 matchingLocationGroup.getGroups().add(newGroup);
             }
+        }
+    }
+
+    private void updateGroup(LocationGroup masterGroup, GlnLocationGroups.ParentGroup.Group group, GlnLocationGroups.ParentGroup parentGroup, List<LocationGroup> parentUpdatedLocationGroupList, Iterator<GlnLocationGroups.ParentGroup.Group> itGroups) {
+        if (masterGroup == null) {
+            group.setName("Not available");
+        } else if (masterGroup.getParentGroupId() == parentGroup.getParentGroupId()) {
+            group.setName(masterGroup.getGroupName());
+        } else {
+            parentUpdatedLocationGroupList.add(masterGroup);
+            itGroups.remove();
         }
     }
 

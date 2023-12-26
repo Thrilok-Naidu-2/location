@@ -35,8 +35,9 @@ public class KafkaMessageSender {
 			ProducerRecord<String, LocationGroupsEvent> producerRecord = new ProducerRecord<>(topic, locationGroupsEvent);
 			Future<SendResult<String, LocationGroupsEvent>> futureSendResult = kafkaTemplate.send(producerRecord);
 			RecordMetadata metadata = futureSendResult.get().getRecordMetadata();
-			logger.info("Recording partition: {}, offset: {} , topic: {}", metadata.partition(), metadata.offset(), metadata.topic());
-			logger.info("event generated successfully for locationGroup Id: {}, IDoc no: {}, offset: {}, topic: {}", locationGroupsEvent.getData().getLocationId(), locationGroupsEvent.getIdoc(), metadata.offset(), metadata.topic());
+			String topicName = metadata.topic();
+			logger.info("Recording partition: {}, offset: {} , topic: {}", metadata.partition(), metadata.offset(), topicName);
+			logger.info("event generated successfully for locationGroup Id: {}, IDoc no: {}, offset: {}, topic: {}", locationGroupsEvent.getData().getLocationId(), locationGroupsEvent.getIdoc(), metadata.offset(), topicName);
 			kafkaTemplate.flush();
 		} catch (InterruptedException interruptedException) {
 			logger.error("Kafka event generation failed for locationGroup Id: {}, IDoc no: {} with exception: {}", locationGroupsEvent.getData().getLocationId(), locationGroupsEvent.getIdoc(), interruptedException.getMessage());

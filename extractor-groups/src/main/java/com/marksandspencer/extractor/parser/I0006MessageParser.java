@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Component
 public class I0006MessageParser {
@@ -62,7 +63,8 @@ public class I0006MessageParser {
                     .forEach(idoc -> collectGlnLocationGroupMessageToWrapper(idoc, sourceUpdatedTime, messageWrapper));
         }
         if (CollectionUtils.isEmpty(messageWrapper.getLocationGroupMessageList()) && CollectionUtils.isEmpty(messageWrapper.getGlnLocationGroupMessageList())) {
-            logger.error("The I006 message with message Id {} and timestamp {} doesn't contain valid IDOC data to parse", retrieveMessageId(i0006Message.getHeader()), retrieveMessageTimestamp(i0006Message.getHeader()));
+            String retrieveMessage = retrieveMessageId(i0006Message.getHeader());
+            logger.error("The I006 message with message Id {} and timestamp {} doesn't contain valid IDOC data to parse", retrieveMessage, retrieveMessageTimestamp(i0006Message.getHeader()));
         }
         return messageWrapper;
     }
@@ -80,10 +82,7 @@ public class I0006MessageParser {
                 locationGroupMessage.setParentGroupId(parentGroupType);
             }
             if (CollectionUtils.isNotEmpty(e1klahm.getE1sworm())) {
-                String groupName = e1klahm.getE1sworm().stream()
-                        .filter(e1sworm -> StringUtils.equals(e1sworm.getSprasIso(), "EN")
-                                && StringUtils.equals(e1sworm.getKlpos(), "01")).findFirst().get().getKschl();
-                locationGroupMessage.setLocationGroupName((String) this.commonUtils.requiredFieldConversion(groupName, "name"));
+                locationGroupMessage.setLocationGroupName((String) this.commonUtils.requiredFieldConversion(getGroupName(e1klahm), "name"));
             } else {
                 locationGroupMessage.setLocationGroupName(LoggingConstants.STRING_NOT_DEFINED);
                 LoggingConstants.logRequiredAttributeMsg("groupName");
@@ -91,6 +90,19 @@ public class I0006MessageParser {
             setOperationFlag(locationGroupMessage, e1klahm.getMsgfn());
             wrapper.getLocationGroupMessageList().add(locationGroupMessage);
         }
+    }
+
+    private String getGroupName(I0006Message.E1klahm e1klahm) {
+
+        String groupName = "";
+        Optional<I0006Message.E1sworm> e1swormOptional = e1klahm.getE1sworm().stream()
+                .filter(e1sworm -> StringUtils.equals(e1sworm.getSprasIso(), "EN")
+                        && StringUtils.equals(e1sworm.getKlpos(), "01")).findFirst();
+
+        if (e1swormOptional.isPresent()) {
+            groupName = e1swormOptional.get().getKschl();
+        }
+        return groupName;
     }
 
     private void collectGlnLocationGroupMessageToWrapper(I0006Message.Idoc idoc, Instant sourceUpdatedTime, MessageWrapper wrapper) {
@@ -121,15 +133,21 @@ public class I0006MessageParser {
             gLnLocationGroupMessage.setLocationGroupMessageList(locationGroupMessageList);
             gLnLocationGroupMessage.setLastUpdatedSource(sourceUpdatedTime);
             String operation = (String) this.commonUtils.requiredFieldConversion(e10clfm.getMsgfn(), "operation");
-            if (DELETE_FLAG.equals(operation)) {
-                gLnLocationGroupMessage.setOperation(CrudOperation.DELETE);
-            } else if (ArrayUtils.contains(CREATE_UPDATE_FLAGS, operation)) {
-                gLnLocationGroupMessage.setOperation(CrudOperation.CREATE_UPDATE);
-            } else {
-                gLnLocationGroupMessage.setOperation(CrudOperation.UNDEFINED);
-            }
-            wrapper.getGlnLocationGroupMessageList().add(gLnLocationGroupMessage);
+            wrapper.getGlnLocationGroupMessageList().add(getGLnLocationGroupMessage(operation, gLnLocationGroupMessage));
         }
+    }
+
+    private GlnLocationGroupMessage getGLnLocationGroupMessage(String operation, GlnLocationGroupMessage gLnLocationGroupMessage) {
+
+        if (DELETE_FLAG.equals(operation)) {
+            gLnLocationGroupMessage.setOperation(CrudOperation.DELETE);
+        } else if (ArrayUtils.contains(CREATE_UPDATE_FLAGS, operation)) {
+            gLnLocationGroupMessage.setOperation(CrudOperation.CREATE_UPDATE);
+        } else {
+            gLnLocationGroupMessage.setOperation(CrudOperation.UNDEFINED);
+        }
+
+        return gLnLocationGroupMessage;
     }
 
     private void setOperationFlag(LocationGroupMessage locationGroupMessage, String crudFlag) {
@@ -165,7 +183,7 @@ public class I0006MessageParser {
     }
 
     private String retrieveMessageId(final I0006Message.Header header) {
-        String messageId =  header != null ? header.getMessageId() : null;
+        String messageId = header != null ? header.getMessageId() : null;
         return (String) commonUtils.requiredFieldConversion(messageId, "messageId");
     }
 }
