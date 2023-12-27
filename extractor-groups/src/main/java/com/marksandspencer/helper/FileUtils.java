@@ -1,5 +1,6 @@
 package com.marksandspencer.helper;
 
+import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 import com.thoughtworks.xstream.security.NoTypePermission;
@@ -39,7 +40,7 @@ public class FileUtils {
         }
     }
 
-    public static Object convertXmlStringToObject(final String xml, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
+    public static Object convertXmlStringToObject(final String xml, final Class<I0006Message> className, final boolean isClassAliasNeeded , final String classAliasName) {
         final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
@@ -52,16 +53,16 @@ public class FileUtils {
     }
 
     //Overloaded method
-    public static Object convertXmlStringToObject(final String xml, final Class className) {
+    public static Object convertXmlStringToObject(final String xml, final Class<I0006Message> className) {
         return convertXmlStringToObject(xml, className , false , null);
     }
 
-    public static Object convertXmlFileToObject(final String fileName, final Class className) throws IOException {
+    public static Object convertXmlFileToObject(final String fileName, final Class<I0006Message> className) throws IOException {
         return convertXmlFileToObject(fileName, className , false , null);
     }
 
     //Overloaded method
-    public static Object convertXmlFileToObject(final String fileName, final Class className, final boolean isClassAliasNeeded , final String classAliasName) throws IOException {
+    public static Object convertXmlFileToObject(final String fileName, final Class<I0006Message> className, final boolean isClassAliasNeeded , final String classAliasName) throws IOException {
         final String xml = readFile(fileName);
         return convertXmlStringToObject(xml, className, isClassAliasNeeded, classAliasName);
 

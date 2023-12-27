@@ -312,7 +312,6 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         final List<LocationGroupsMetaData> reconLocation = locationGroupsMetaDataRepository.findLocationGroupsMetaDataByCreatedTimeStampBetween(startTime, endTime);
         logger.debug(RECON_LOCATION, reconLocation.size());
 
-        int count = 0;
         List<String> idocForSiteId = new ArrayList<>();
         Set<String> missingSiteIds = new HashSet<>();
         Set<String> offsets = new HashSet<>();
@@ -329,24 +328,29 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
                     offsets.addAll(item.getOffSet());
                     continue;
                 }
-                if (siteIds != null && mdInterfaceItem.getiDocNum().equals(item.getId())) {
-                    for (int i = 0; i < siteIds.size(); i++) {
-                        if (!mdInterfaceItem.getSite().equals(item.getSiteId().get(i))) {
-                            count++;
-                            if (count == siteIds.size()) {
-                                missingSiteIds.add(mdInterfaceItem.getSite());
-                                idocForSiteId.add(mdInterfaceItem.getiDocNum());
-                                offsets.addAll(item.getOffSet());
-                            }
-                        }
-                    }
-                    count = 0;
-                }
+                updateMissingSiteIdIdocOffset(siteIds, mdInterfaceItem, item, missingSiteIds, idocForSiteId, offsets);
             }
         }
 
         if (!missingSiteIds.isEmpty()) {
             dataIntegrityResult.setSapManifestError("Site IDs: " + missingSiteIds + " not found in IDOC numbers: " + idocForSiteId + " at offsets: " + offsets);
+        }
+    }
+
+    private void updateMissingSiteIdIdocOffset(List<String> siteIds, I0882Message.MdInterfaceItem mdInterfaceItem, LocationGroupsMetaData item, Set<String> missingSiteIds, List<String> idocForSiteId, Set<String> offsets) {
+
+        if (siteIds != null && mdInterfaceItem.getiDocNum().equals(item.getId())) {
+            int count = 0;
+            for (int i = 0; i < siteIds.size(); i++) {
+                if (!mdInterfaceItem.getSite().equals(item.getSiteId().get(i))) {
+                    count++;
+                    if (count == siteIds.size()) {
+                        missingSiteIds.add(mdInterfaceItem.getSite());
+                        idocForSiteId.add(mdInterfaceItem.getiDocNum());
+                        offsets.addAll(item.getOffSet());
+                    }
+                }
+            }
         }
     }
 
@@ -357,7 +361,7 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
         final List<LocationGroupsMetaData> reconLocation = locationGroupsMetaDataRepository.findLocationGroupsMetaDataByCreatedTimeStampBetween(startTime, endTime);
         logger.debug(RECON_LOCATION, reconLocation.size());
 
-        int count = 0;
+
         Set<String> missingClass = new HashSet<>();
         Set<String> offsets = new HashSet<>();
         List<String> idocForClass = new ArrayList<>();
@@ -374,24 +378,28 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
                     offsets.addAll(item.getOffSet());
                     continue;
                 }
-                if (classes != null && mdInterfaceItem.getiDocNum().equals(item.getId())) {
-                    for (int i = 0; i < classes.size(); i++) {
-                        if (!mdInterfaceItem.getClassDesc().equals(item.getGroupNameDescription().get(i))) {
-                            count++;
-                            if (count == classes.size()) {
-                                missingClass.add(mdInterfaceItem.getClassDesc());
-                                idocForClass.add(mdInterfaceItem.getiDocNum());
-                                offsets.addAll(item.getOffSet());
-                            }
-                        }
-                    }
-                    count = 0;
-                }
+                updateMissingClassIdocOffset(classes, mdInterfaceItem, item, missingClass, idocForClass, offsets);
             }
         }
 
         if (!missingClass.isEmpty()) {
             dataIntegrityResult.setSapManifestError("Group Name-Description(s): " + missingClass + " not found in IDOC numbers: " + idocForClass + " at offsets: " + offsets);
+        }
+    }
+
+    private void updateMissingClassIdocOffset(List<String> classes, I0882Message.MdInterfaceItem mdInterfaceItem, LocationGroupsMetaData item, Set<String> missingClass, List<String> idocForClass, Set<String> offsets) {
+        if (classes != null && mdInterfaceItem.getiDocNum().equals(item.getId())) {
+            int count = 0;
+            for (int i = 0; i < classes.size(); i++) {
+                if (!mdInterfaceItem.getClassDesc().equals(item.getGroupNameDescription().get(i))) {
+                    count++;
+                    if (count == classes.size()) {
+                        missingClass.add(mdInterfaceItem.getClassDesc());
+                        idocForClass.add(mdInterfaceItem.getiDocNum());
+                        offsets.addAll(item.getOffSet());
+                    }
+                }
+            }
         }
     }
 

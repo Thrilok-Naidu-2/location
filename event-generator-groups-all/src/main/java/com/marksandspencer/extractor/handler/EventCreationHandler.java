@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;
+import java.util.concurrent.ExecutionException;
 
 @Component
 public class EventCreationHandler {
@@ -40,7 +41,10 @@ public class EventCreationHandler {
 		try {
 			logger.info("Sending LocationGroups Event to Kafka : {}", locationGroupsEvent);
 			kafkaMessageSender.sendMessage(locationGroupsEvent);
-		} catch (Exception e) {
+		} catch (InterruptedException  e) {
+			logger.error("Error occurred while sending Event.");
+			Thread.currentThread().interrupt();
+		} catch (ExecutionException  e) {
 			logger.error("Error occurred while sending Event.");
 		}
 
