@@ -80,7 +80,7 @@ public class LocationExtractConfig {
     public DataExtractService locationDataExtractService(
             DataExtractStatusHelper locationDataExtractStatusHelper,
             DataExtractorAsync<Location> locationDataExtractorAsync) {
-        return new DataExtractServiceImpl(locationDataExtractStatusHelper, locationDataExtractorAsync);
+        return new DataExtractServiceImpl<>(locationDataExtractStatusHelper, locationDataExtractorAsync);
     }
 
     @Bean
