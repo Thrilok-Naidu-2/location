@@ -23,10 +23,10 @@ jobs:
       - name: Azure Key Vault Secrets For Location service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
           keyvault: esiprodeuneskv742
           secret_keys: extractor-times-credentials
       - name: Azure Common Key vault secrets
