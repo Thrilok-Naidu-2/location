@@ -114,7 +114,7 @@ jobs:
           APP_VERSION: ${{steps.get-current-version.outputs.current_version}}
 
   set-nr-deployment-marker:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     needs: [deploy-to-kube-prod]
     continue-on-error: true
     environment: prod
