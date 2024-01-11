@@ -107,6 +107,15 @@ jobs:
     continue-on-error: true
     environment: prod
     steps:
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
+          keyvault: ets-p-common-secrets-1
+          secret_keys: prod-newrelic-api-key,prod-newrelic-account-id
       - name: Get Application ID
         id: get_nr_app_id
         run: |
