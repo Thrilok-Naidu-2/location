@@ -46,9 +46,9 @@ public class LocationSearchRepositoryImpl implements LocationSearchRepository {
 
         Query query = new Query().addCriteria(criteria).with(pageable);
 
-        long total = mongoTemplate.count(query, Location.class);
-
         List<Location> locations = mongoTemplate.find(query, Location.class);
+
+        long total = mongoTemplate.count(query.skip(-1).limit(-1), Location.class);
 
         PageImpl<Location> page = new PageImpl<Location>(locations, pageable, total);
 
