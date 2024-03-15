@@ -21,7 +21,7 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
 
     implementation "commons-validator:commons-validator:1.7"
-    implementation "com.marksandspencer:common-utils:2.7.13"
+    implementation "com.marksandspencer:common-utils:2.7.18"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
     implementation "org.apache.commons:commons-collections4:4.4"
     implementation "org.apache.commons:commons-lang3"
@@ -35,7 +35,7 @@ dependencies {
 
     testImplementation "com.github.java-json-tools:json-schema-validator:2.2.14"
 
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
 }
 

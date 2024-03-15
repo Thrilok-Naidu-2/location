@@ -18,14 +18,14 @@ jar {
 
 dependencies {
 
-    implementation "com.marksandspencer:common-utils:2.7.13"
+    implementation "com.marksandspencer:common-utils:2.7.18"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind'
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1301"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
     acceptanceTestImplementation "io.rest-assured:json-schema-validator"
 
 

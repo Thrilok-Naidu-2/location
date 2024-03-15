@@ -32,7 +32,7 @@ dependencies {
     stackTestImplementation "org.skyscreamer:jsonassert:1.5.1"
     stackTestImplementation "io.github.hakky54:sslcontext-kickstart:8.1.4"
     stackTestImplementation "org.apache.commons:commons-lang3"
-    stackTestImplementation "com.marksandspencer:common-utils:2.7.13"
+    stackTestImplementation "com.marksandspencer:common-utils:2.7.18"
     stackTestImplementation "io.rest-assured:json-schema-validator"
 
     stackTestImplementation "org.springframework.boot:spring-boot-starter-test"
