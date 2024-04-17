@@ -16,12 +16,15 @@ subprojects {
     // same for all subprojects
     repositories {
         mavenCentral()
-        maven{
+        maven {
             credentials {
                 username repoManagerUsername
                 password repoManagerPassword
             }
             url  "${repoManagerUrl}/DigitalInnovation/service-whisks/"
+        }
+        maven() {
+            url "https://packages.confluent.io/maven/"
         }
     }
 }
@@ -116,7 +119,7 @@ configure(subprojects.findAll {it.name !in ["stackTest"]}) {
     }
 
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-    def registry = lookupESRegistryHost();
+    def registry = lookupESRegistryHost
 
     jib {
         from {
