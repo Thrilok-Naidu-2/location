@@ -34,6 +34,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -42,14 +43,24 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import io.confluent.ksql.api.client.ClientOptions;
+import org.junit.jupiter.api.extension.RegisterExtension;
+import org.springframework.context.annotation.Import;
+
+import com.marksandspencer.test.utils.extensions.services.containers.KsqlContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.utils.TestKsqlDbConfig;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @ActiveProfiles("test")
+@Import({TestKsqlDbConfig.class})
 @EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = {"listeners=PLAINTEXT://localhost:9092", "port=9092"})
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class LocationEventKsqlRepoIntegrationTest {
+
+    private static final String CREATE_LOCATION_STREAM = "CREATE STREAM LOCATION_FULL_DOC_EVENTS_STREAM (ROWKEY STRING KEY, ID STRING , LOCATIONID STRING) WITH (KAFKA_TOPIC='gts-es-ds-a2030-location-full_doc_events_dev', VALUE_FORMAT='JSON', PARTITIONS=1);";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -63,9 +74,16 @@ public class LocationEventKsqlRepoIntegrationTest {
     @Autowired
     private DataIntegrityRepository dataIntegrityRepository;
 
-    @Autowired
-    Client client;
+    private ClientOptions clientOptions;
 
+    @Autowired
+    private Client client;
+
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @RegisterExtension
+    public static final KsqlContainerExtension ksqlContainerExtension = new KsqlContainerExtension();
 
     private KafkaTemplate<DataIntegrityResult, String> template;
 
@@ -77,6 +95,10 @@ public class LocationEventKsqlRepoIntegrationTest {
 
     private static final String SAP_SITE_CODE = "sapsitecode";
 
+    private static final String ROWKEY = "ROWKEY";
+
+    private static final String ID = "id";
+
     @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
 
@@ -87,21 +109,31 @@ public class LocationEventKsqlRepoIntegrationTest {
     }
 
     @BeforeAll
-    public void setUpData() throws ExecutionException, InterruptedException {
-
-        List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put(SAP_SITE_CODE, "0036").put("id", "1"),
-                new KsqlObject().put(SAP_SITE_CODE, "0037").put("id", "2"),
-                new KsqlObject().put(SAP_SITE_CODE, "2178").put("id", "3"));
-        insert(rows).join();
-        Thread.sleep(5000);
-
+    public void doFirst() throws ExecutionException, InterruptedException {
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        setUpKsqlStream();
+        setUpStreamData();
     }
 
     @BeforeEach
     public void setUp() {
         template = buildKafkaTemplate();
         template.setDefaultTopic(topic);
+    }
+
+    private void setUpStreamData() throws InterruptedException {
+        List<KsqlObject> rows = Arrays.asList( new KsqlObject().put(ROWKEY, "1").put(SAP_SITE_CODE, "0036").put(ID, "1"),
+                new KsqlObject().put(ROWKEY, "2").put(SAP_SITE_CODE, "0037").put(ID, "2"),
+                new KsqlObject().put(ROWKEY, "3").put(SAP_SITE_CODE, "2178").put(ID, "3"));
+        insert(rows).join();
+        Thread.sleep(5000);
+    }
+
+    private void setUpKsqlStream() {
+        clientOptions = ksqlContainerExtension.getClientOptions();
+        client = Client.create(clientOptions);
+        final Map<String, Object> MAP = Collections.singletonMap("auto.offset.reset", "earliest");
+        client.executeStatement(CREATE_LOCATION_STREAM, MAP).join();
     }
 
 
