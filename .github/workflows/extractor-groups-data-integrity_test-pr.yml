@@ -3,7 +3,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - 'extractor-groups-data-integrity/**'
+      - '!extractor-groups-data-integrity/**'
       - '!extractor-groups-data-integrity/deployed-versions/**'
 
 env:
