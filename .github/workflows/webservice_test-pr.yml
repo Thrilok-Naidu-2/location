@@ -95,5 +95,3 @@ jobs:
           ./snyk test --file=build.gradle
         env:
           ORG_GRADLE_PROJECT_repoManagerPassword: ${{env.pat-github}}
-
-#==========================================================================================
