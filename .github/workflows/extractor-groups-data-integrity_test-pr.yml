@@ -93,13 +93,13 @@ jobs:
             ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-test-pr-reports.tar
 
   semgrep-scanning:
-    needs: [test-pr]
+    if: ${{ always() }}
     uses: DigitalInnovation/semgrep-appsec-workflow/.github/workflows/semgrep_webapps.yml@main
     secrets:
       SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
 
   snyk-scanning:
-    needs: [test-pr]
+    if: ${{ always() }}
     runs-on: es-selfhosted
     steps:
       - name: Azure Common Key vault secrets
