@@ -10,7 +10,7 @@ import org.slf4j.LoggerFactory;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
-public class DataExtractServiceImpl<T> implements DataExtractService {
+public class DataExtractServiceImpl implements DataExtractService {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 

@@ -10,7 +10,6 @@ public class LocalDateConverter extends AbstractSingleValueConverter {
         return (type != null) && type.equals(LocalDate.class);
     }
 
-    @Override
     public String toString(final Object source) {
         return source.toString();
     }

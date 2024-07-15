@@ -81,7 +81,14 @@ public class LocationGroupCreateUpdateHandler {
                 LocationGroup masterGroup = this.locationGroupRepository
                         .findById(group.getGroupId())
                         .orElse(null);
-                updateGroup(masterGroup, group, parentGroup, parentUpdatedLocationGroupList, itGroups);
+                if (masterGroup == null) {
+                    group.setName("Not available");
+                } else if (masterGroup.getParentGroupId() == parentGroup.getParentGroupId()) {
+                    group.setName(masterGroup.getGroupName());
+                } else {
+                    parentUpdatedLocationGroupList.add(masterGroup);
+                    itGroups.remove();
+                }
             }
             if (CollectionUtils.isEmpty(parentGroup.getGroups())) {
                 itParentGroup.remove();
@@ -105,16 +112,37 @@ public class LocationGroupCreateUpdateHandler {
         }
     }
 
-    private void updateGroup(LocationGroup masterGroup, GlnLocationGroups.ParentGroup.Group group, GlnLocationGroups.ParentGroup parentGroup, List<LocationGroup> parentUpdatedLocationGroupList, Iterator<GlnLocationGroups.ParentGroup.Group> itGroups) {
-        if (masterGroup == null) {
-            group.setName("Not available");
-        } else if (masterGroup.getParentGroupId() == parentGroup.getParentGroupId()) {
-            group.setName(masterGroup.getGroupName());
-        } else {
-            parentUpdatedLocationGroupList.add(masterGroup);
-            itGroups.remove();
+
+
+
+    private void compareMatchingDeletedParentGroupsAndProcess(GlnLocationGroups existingGlnLocationGroups, GlnLocationGroups.ParentGroup currentParentGroup, GlnLocationGroups.ParentGroup existingMatchingDeletedParentGroup) {
+        List<GlnLocationGroups.ParentGroup.Group> persistableGroupList = new ArrayList<>();
+        for (GlnLocationGroups.ParentGroup.Group currentGroup : currentParentGroup.getGroups()) {
+            GlnLocationGroups.ParentGroup.Group existingMatchingDeletedGroup = existingMatchingDeletedParentGroup.getGroups().stream().filter(
+                    deletedGroup -> currentGroup.getGroupId().equals(deletedGroup.getGroupId())).findAny().orElse(null);
+            if (existingMatchingDeletedGroup == null) {
+                persistableGroupList.add(currentGroup);
+            } else {
+                existingMatchingDeletedParentGroup.getGroups().remove(existingMatchingDeletedGroup);
+            }
+        }
+        if (CollectionUtils.isNotEmpty(persistableGroupList)) {
+            currentParentGroup.setGroups(persistableGroupList);
+            updateExistingLocationsParentGroups(existingGlnLocationGroups, currentParentGroup);
         }
     }
+
+    private void updateExistingLocationsParentGroups(GlnLocationGroups existingGlnLocationGroups, GlnLocationGroups.ParentGroup currentParentGroup) {
+        GlnLocationGroups.ParentGroup existingMatchingParentGroup = existingGlnLocationGroups.getParentGroups().stream().filter(
+                parentGroup -> currentParentGroup.getParentGroupId().equals(parentGroup.getParentGroupId())).findAny().orElse(null);
+        if (existingMatchingParentGroup == null) {
+            existingGlnLocationGroups.getParentGroups().add(currentParentGroup);
+        } else {
+            existingMatchingParentGroup.getGroups().addAll(currentParentGroup.getGroups());
+        }
+
+    }
+
 
     private void processLocationGroupMaster(List<LocationGroup> locationGroupMasterMainList) {
         for (LocationGroup locationGroup : locationGroupMasterMainList) {

@@ -438,6 +438,11 @@ public class LocationTimesExtractAcceptanceTest {
         return processedLocationTimes.get(0);
     }
 
+    //Left here because very useful when adding new testcases
+    private String getSingleResultAsJson() throws JsonProcessingException {
+        return asJson(getSingleResult());
+    }
+
     protected String asJson(LocationTimes response) throws JsonProcessingException {
         return new ObjectMapper().writeValueAsString(response);
     }

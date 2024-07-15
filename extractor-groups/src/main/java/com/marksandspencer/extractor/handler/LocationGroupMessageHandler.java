@@ -119,14 +119,19 @@ public class LocationGroupMessageHandler {
             locationGroupMessageToProcess.setLocationGroupName(getLocationGroupNameForLocationId(groupIdGroupNameMap, locationGroupMessageToProcess.getLocationGroupId()));
             LocationGroupMessage existingLocationGroupMessage = existingGlnLocationGroupsMessage.getLocationGroupMessageList().stream().filter(
                     currentLocationGroupMessage -> StringUtils.equals(locationGroupMessageToProcess.getLocationGroupId(), currentLocationGroupMessage.getLocationGroupId())).findAny().orElse(null);
-            if (existingLocationGroupMessage == null && locationGroupMessageToProcess.getOperation() == CrudOperation.CREATE_UPDATE
-                    && locationGroupMessageToProcess.getStatus() != CrudOperation.DELETE
-                    && !locationGroupMessageToProcess.getLastUpdatedSource().isBefore(existingGlnLocationGroupsMessage.getLastUpdatedSource())) {         // Incoming location not existing   // incoming operation is to create a none existing location group
-                existingGlnLocationGroupsMessage.getLocationGroupMessageList().add(locationGroupMessageToProcess);
-            } else if (existingLocationGroupMessage != null) {
+            if (existingLocationGroupMessage == null) {         // Incoming location not existing
+                if (locationGroupMessageToProcess.getOperation() == CrudOperation.CREATE_UPDATE
+                        && locationGroupMessageToProcess.getStatus() != CrudOperation.DELETE) {   // incoming operation is to create a none existing location group
+                    if (!locationGroupMessageToProcess.getLastUpdatedSource().isBefore(existingGlnLocationGroupsMessage.getLastUpdatedSource())) {
+                        existingGlnLocationGroupsMessage.getLocationGroupMessageList().add(locationGroupMessageToProcess);
+                    }
+                }
+            } else {
                 if (locationGroupMessageToProcess.getOperation() == CrudOperation.DELETE
-                        || locationGroupMessageToProcess.getStatus() == CrudOperation.DELETE && !locationGroupMessageToProcess.getLastUpdatedSource().isBefore(existingLocationGroupMessage.getLastUpdatedSource())) {
-                    existingGlnLocationGroupsMessage.getLocationGroupMessageList().remove(locationGroupMessageToProcess);
+                        || locationGroupMessageToProcess.getStatus() == CrudOperation.DELETE) {
+                    if (!locationGroupMessageToProcess.getLastUpdatedSource().isBefore(existingLocationGroupMessage.getLastUpdatedSource())) {
+                        existingGlnLocationGroupsMessage.getLocationGroupMessageList().remove(locationGroupMessageToProcess);
+                    }
                 } else if (locationGroupMessageToProcess.getOperation() == CrudOperation.CREATE_UPDATE) {
                     existingLocationGroupMessage.setLastUpdatedSource(locationGroupMessageToProcess.getLastUpdatedSource());
                 }
