@@ -59,7 +59,7 @@ public class LocationGroupMasterRepositoryImpl implements LocationGroupMasterGro
 
     private LocationGroupInfo.GroupId createGroupId(final LocationGroup.ParentGroup parentGroup, final LocationGroup.Group group) {
         LocationGroupInfo.GroupId groupId = new LocationGroupInfo.GroupId();
-        groupId.setId(group.getGroupId());
+        groupId.setGroupId(group.getGroupId());
         groupId.setParentGroupId(parentGroup.getParentGroupId());
         return groupId;
     }

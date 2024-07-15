@@ -36,7 +36,7 @@ dependencies {
     testImplementation "io.rest-assured:spring-mock-mvc"
 
 
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
 
 
 }

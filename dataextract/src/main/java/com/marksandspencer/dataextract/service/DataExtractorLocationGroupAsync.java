@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.domain.LocationGroup;
 import com.marksandspencer.dataextract.domain.LocationGroupInfo;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
@@ -17,7 +16,7 @@ import java.util.concurrent.Future;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 
-public class DataExtractorLocationGroupAsync extends DataExtractorAsync<LocationGroup> {
+public class DataExtractorLocationGroupAsync extends DataExtractorAsync {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -36,7 +35,6 @@ public class DataExtractorLocationGroupAsync extends DataExtractorAsync<Location
     }
 
     @Async
-    @Override
     public Future<String> startFullDataExtractAsync() {
 
         try {

@@ -250,8 +250,10 @@ public class I005Parser {
 			}
 		}
 
-		if (site.getSiteTypePriority() != null && Arrays.asList(SiteConstants.LOCATION_ID).contains(site.getSiteTypePriority().getLocationTypeId())) {
-		    facilities.setCH(true);
+		if (site.getSiteTypePriority() != null) {
+			if (Arrays.asList(SiteConstants.LOCATION_ID).contains(site.getSiteTypePriority().getLocationTypeId())) {
+				facilities.setCH(true);
+			}
 		}
 
 		if (site.getArticleGroupList() == null) {
@@ -491,21 +493,18 @@ public class I005Parser {
 			for (final SiteCdf.Site.Customer cust : site.getCustomers()) {
 				if (cust.getPartners() != null) {
 					for (final SiteCdf.Site.Customer.Partner partner : cust.getPartners()) {
-						operatorId = extractoperationId(partner);
+						if (partner != null) {
+							if (SiteConstants.PARTNERFUNCCODE.equals(partner.getPartnerFuncCode())) {
+								operatorId = partner.getPartnerNo();
+							}
+
+						}
 					}
 				}
 			}
 		}
 		return operatorId;
 	}
-
-    private String extractoperationId(SiteCdf.Site.Customer.Partner partner) {
-        if (partner != null && SiteConstants.PARTNERFUNCCODE.equals(partner.getPartnerFuncCode())) {
-            return partner.getPartnerNo();
-        } else {
-            return null;
-        }
-    }
 
     private  boolean isValidSite(final SiteCdf.Site site) {
 		boolean isValid;
@@ -583,8 +582,10 @@ public class I005Parser {
 
 	private String retrieveHfssFlag(SiteCdf.Site site) {
 		String hfssFlag = null;
-		if (site.getHfssFlag() != null && StringUtils.equals(site.getHfssFlag(), "X")) {
-			hfssFlag = "Y";
+		if (site.getHfssFlag() != null) {
+			if (StringUtils.equals(site.getHfssFlag(), "X")) {
+				hfssFlag = "Y";
+			}
 		}
 		return hfssFlag;
 

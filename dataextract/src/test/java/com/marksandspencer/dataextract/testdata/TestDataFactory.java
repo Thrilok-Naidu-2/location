@@ -28,12 +28,12 @@ public class TestDataFactory {
 
         LocationGroupInfo.GroupId group1 = new LocationGroupInfo.GroupId();
         groups.add(group1);
-        group1.setId("ZNYORK");
+        group1.setGroupId("ZNYORK");
         group1.setParentGroupId(ParentGroupID.ZFDPE);
 
         LocationGroupInfo.GroupId group2 = new LocationGroupInfo.GroupId();
         groups.add(group2);
-        group2.setId("ZWOM1");
+        group2.setGroupId("ZWOM1");
         group2.setParentGroupId(ParentGroupID.ZFDPE);
 
         return Collections.singletonList(locationGroup);

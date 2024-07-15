@@ -21,7 +21,6 @@ public class LocationExtractController extends AbstractExtractController {
         super(dataExtractService, responseBuilder);
     }
 
-    @Override
     @RequestMapping(value = "/dataextract", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getDataExtract() {
         return super.getDataExtract();

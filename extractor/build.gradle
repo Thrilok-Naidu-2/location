@@ -35,7 +35,7 @@ dependencies {
 
     testImplementation "com.github.java-json-tools:json-schema-validator:2.2.14"
 
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
 }
 

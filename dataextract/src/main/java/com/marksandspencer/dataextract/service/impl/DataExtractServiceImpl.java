@@ -16,11 +16,11 @@ public class DataExtractServiceImpl<T> implements DataExtractService {
 
     private final DataExtractStatusHelper statusHelper;
 
-    private final DataExtractorAsync<T> asyncExtractor;
+    private final DataExtractorAsync asyncExtractor;
 
     public DataExtractServiceImpl(
             final DataExtractStatusHelper statusHelper,
-            final DataExtractorAsync<T> asyncExtractor) {
+            final DataExtractorAsync asyncExtractor) {
         this.statusHelper = statusHelper;
         this.asyncExtractor = asyncExtractor;
     }
