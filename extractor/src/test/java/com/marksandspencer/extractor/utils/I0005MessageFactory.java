@@ -154,7 +154,7 @@ public class I0005MessageFactory {
         site.setIntlLocNo1("1234567");
         site.setIntLocNo2("01234");
         site.setIntLocNoInd("6");
-        site.setSapSiteCode("1234");
+        site.setSite("1234");
 
         final SiteCdf.Site.SiteTypePriority  siteTypePriority = new SiteCdf.Site.SiteTypePriority();
         siteTypePriority.setLocationTypeId("0001");

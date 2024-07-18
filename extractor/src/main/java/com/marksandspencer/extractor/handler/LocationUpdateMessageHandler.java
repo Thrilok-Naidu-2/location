@@ -111,7 +111,7 @@ public class LocationUpdateMessageHandler {
         final EventMetaData eventMetaData = new EventMetaData();
         eventMetaData.setEventMessage(UPDATE_EVENT_MESSAGE);
         eventMetaData.setLocationId(location.getLocationId());
-        final Map<String, Object> changedAttributes = buildChangedAttributes(location, existingLocation);
+        final Map changedAttributes = buildChangedAttributes(location, existingLocation);
         eventMetaData.setChangedAttributes(changedAttributes);
         event.setUrl(generateUri(location));
         event.setEventHash(generateEventHash(changedAttributes));
@@ -129,8 +129,8 @@ public class LocationUpdateMessageHandler {
 
     }
 
-    private Map<String, Object> buildChangedAttributes(final Location location, final Location existingLocation) {
-        final Map<String, Object> changedAttributes = new HashMap<>();
+    private Map buildChangedAttributes(final Location location, final Location existingLocation) {
+        final Map changedAttributes = new HashMap();
         final Diff diff = findDelta(location, existingLocation);
         for (Change change : diff.getChanges()) {
             if (change instanceof ValueChange) {
@@ -146,7 +146,7 @@ public class LocationUpdateMessageHandler {
         return Long.toString(timeinMillis);
     }
 
-    private String generateEventHash(final Map<String, Object> changedAttributes) {
+    private String generateEventHash(final Map changedAttributes) {
         return Integer.toHexString(changedAttributes.hashCode() % Integer.MAX_VALUE);
     }
 

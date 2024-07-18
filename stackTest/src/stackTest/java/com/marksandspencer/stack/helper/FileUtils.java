@@ -39,17 +39,13 @@ public class FileUtils {
 
     public static Document getDocument(final URL url) throws ParserConfigurationException, SAXException, IOException {
         final DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-        dbf.setFeature("http://xml.org/sax/features/external-general-entities", false);
         final DocumentBuilder db = dbf.newDocumentBuilder();
         return db.parse(url.getPath());
     }
 
     public static String serialize(final Document document) throws TransformerException {
         final StringWriter writer = new StringWriter();
-        TransformerFactory factory = javax.xml.transform.TransformerFactory.newInstance();
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
-        factory.newTransformer().transform(new DOMSource(document), new StreamResult(writer));
+        TransformerFactory.newInstance().newTransformer().transform(new DOMSource(document), new StreamResult(writer));
         return writer.getBuffer().toString();
     }
 

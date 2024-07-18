@@ -58,16 +58,16 @@ public class FileUtils {
     }
 
     //Overloaded method
-    public static Object convertXmlStringToObject(final String xml, final Class<SiteCdf> className) {
+    public static Object convertXmlStringToObject(final String xml, final Class className) {
         return convertXmlStringToObject(xml, className , false , null);
     }
 
-    public static Object convertXmlFileToObject(final String fileName, final Class<SiteCdf> className) throws FileNotFoundException {
+    public static Object convertXmlFileToObject(final String fileName, final Class className) throws FileNotFoundException {
         return convertXmlFileToObject(fileName, className , false , null);
     }
 
     //Overloaded method
-    public static Object convertXmlFileToObject(final String fileName, final Class<SiteCdf> className, final boolean isClassAliasNeeded , final String classAliasName) throws FileNotFoundException {
+    public static Object convertXmlFileToObject(final String fileName, final Class className, final boolean isClassAliasNeeded , final String classAliasName) throws FileNotFoundException {
         final String xml = readFile(fileName);
         return convertXmlStringToObject(xml, className, isClassAliasNeeded, classAliasName);
 

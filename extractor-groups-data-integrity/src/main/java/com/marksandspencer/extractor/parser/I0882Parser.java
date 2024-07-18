@@ -44,6 +44,11 @@ public class I0882Parser {
 	@Qualifier("LocationGroupsDataIntegrityProcessor")
 	DataIntegrityProcessor locationDataIntegrityProcessor;
 
+	private Instant getLastUpdatedSource(final I0882Message i0882Message) {
+		String createdAt = i0882Message.getHeader() != null ? i0882Message.getHeader().getCreatedAt() : null;
+		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedAt", Instant.class);
+	}
+
 	private String getSourceTransactionId(final I0882Message i0882Message, final I0882Message.MdInterface mdInterface) {
 		String iDocNum = ParserUtils.getMessageIDocNumber(i0882Message);
 		String sourceTransactionId = mdInterface.getIdocType() + "_" + iDocNum;

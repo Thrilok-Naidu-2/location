@@ -99,7 +99,7 @@ public class I005Parser {
 			MDC.put("locationId", location.getLocationId());
 			location.setOffset(MDC.get("offset"));
 
-			location.setSapSiteCode(site.getSapSiteCode());
+			location.setSapSiteCode(site.getSite());
 			final LocalDate closingDate = DateParserUtils.formatDate(site.getClosingDate());
 			final LocalDate openingDate = DateParserUtils.formatDate(site.getOpeningDate());
 			location.setLocationClosingDate(closingDate);
@@ -510,22 +510,22 @@ public class I005Parser {
 		boolean isValid;
 		FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
 		//"\\d+" matches whether the site is number instead of string
-		if (site.getSapSiteCode() != null && site.getSapSiteCode().matches("\\d+")) {
+		if (site.getSite() != null && site.getSite().matches("\\d+")) {
 			if (site.getIntlLocNo1() == null || site.getIntLocNo2() == null || site.getIntLocNoInd() == null || site.getIntlLocNo1().matches("^0*$")) {
 				logger.warn(
 						"Found invalid GLN for the SapSiteCode {}. intlLocNo1 is {} intlLocNo2 is {} intLocNoInd is {}",
-						site.getSapSiteCode(), site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
-				filteredLocationEvents.setSapSiteCode(site.getSapSiteCode());
+						site.getSite(), site.getIntlLocNo1(), site.getIntLocNo2(), site.getIntLocNoInd());
+				filteredLocationEvents.setSapSiteCode(site.getSite());
 				filteredLocationEvents.setLastUpdated(Instant.now());
 				filteredLocationEvents.setFilteredReason(SAP_SITE_INVALID_GLN)	;
 				filteredLocationEventsList.add(filteredLocationEvents);
 
 				return false;
 			} else if (isCheckSumValid(site)) {
-				isValid = isSapSiteCodeEqualsIntLocNo2(site.getSapSiteCode(), site.getIntLocNo2(), site.getSalesOrg(), site.getLocationType(), filteredLocationEvents);
+				isValid = isSapSiteCodeEqualsIntLocNo2(site.getSite(), site.getIntLocNo2(), site.getSalesOrg(), site.getLocationType(), filteredLocationEvents);
 			} else {
 				isValid = false;
-				filteredLocationEvents.setSapSiteCode(site.getSapSiteCode());
+				filteredLocationEvents.setSapSiteCode(site.getSite());
 				filteredLocationEvents.setLastUpdated(Instant.now());
 				filteredLocationEvents.setFilteredReason(SAP_SITE_EA13_VALIDATION_FAILED);
 				filteredLocationEventsList.add(filteredLocationEvents);
@@ -534,7 +534,7 @@ public class I005Parser {
 			return isValid;
 
 		} else {
-			logger.info("Location not saved due to invalid SapSiteCode {}", site.getSapSiteCode());
+			logger.info("Location not saved due to invalid SapSiteCode {}", site.getSite());
 			return false;
 		}
 	}
@@ -552,7 +552,7 @@ public class I005Parser {
         		isCheckSumValid = true;
                 site.setIntLocNo2(validIntLocNo2);
         	} else {
-                logger.warn("EAN-13 CheckSum validation failed for GLN {} with given check digit {} for the SapSiteCode {}. Expected check digit is - {}", glnNumber, site.getIntLocNoInd(), site.getSapSiteCode(), checkDigit);
+                logger.warn("EAN-13 CheckSum validation failed for GLN {} with given check digit {} for the SapSiteCode {}. Expected check digit is - {}", glnNumber, site.getIntLocNoInd(), site.getSite(), checkDigit);
         	}
 
         } catch (CheckDigitException | NumberFormatException e) {

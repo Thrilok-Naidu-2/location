@@ -100,7 +100,7 @@ public class SiteCdf {
         private String distrChannel;
 
         @XStreamAlias("Site")
-        private String sapSiteCode;
+        private String site;
 
         @XStreamAlias("HfssFlag")
         private String hfssFlag;
@@ -624,12 +624,12 @@ public class SiteCdf {
             this.siteTypePriority = siteTypePriority;
         }
 
-        public String getSapSiteCode() {
-            return sapSiteCode;
+        public String getSite() {
+            return site;
         }
 
-        public void setSapSiteCode(final String sapSiteCode) {
-            this.sapSiteCode = sapSiteCode;
+        public void setSite(final String site) {
+            this.site = site;
         }
     }
 

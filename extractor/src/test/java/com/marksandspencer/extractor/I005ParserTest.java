@@ -114,7 +114,7 @@ public class I005ParserTest {
         site.setIntlLocNo1("7654321");
         site.setIntLocNo2("04321");
         site.setIntLocNoInd("0");
-        site.setSapSiteCode("04321");
+        site.setSite("04321");
         siteMessage.getPayload().getSite().add(site);
 
         final List<Location> locationList = parser.parse(siteMessage);
@@ -130,7 +130,7 @@ public class I005ParserTest {
         site.setIntlLocNo1("7654321");
         site.setIntLocNo2("0321");
         site.setIntLocNoInd("4");
-        site.setSapSiteCode("321");
+        site.setSite("321");
         siteMessage.getPayload().getSite().add(site);
 
         final List<Location> locationList = parser.parse(siteMessage);
@@ -430,7 +430,7 @@ public class I005ParserTest {
         site.setIntlLocNo1("7654321");
         site.setIntLocNo2("04321");
         site.setIntLocNoInd("0");
-        site.setSapSiteCode("0123");
+        site.setSite("0123");
         siteMessage.getPayload().getSite().add(site);
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(1, locationList.size());
@@ -443,7 +443,7 @@ public class I005ParserTest {
         site.setIntlLocNo1("1234567");
         site.setIntLocNo2("1234");
         site.setIntLocNoInd("6");
-        site.setSapSiteCode("1234");
+        site.setSite("1234");
         siteMessage.getPayload().getSite().add(site);
         final List<Location> locationList = parser.parse(siteMessage);
         assertEquals(2, locationList.size());
@@ -457,7 +457,7 @@ public class I005ParserTest {
         site.setIntlLocNo1("7654321");
         site.setIntLocNo2("04321");
         site.setIntLocNoInd("0");
-        site.setSapSiteCode("0123");
+        site.setSite("0123");
         site.setSalesOrg(SALE_ORG_IDS_TO_IGNORE_FOR_SITE_VALIDATION.get(0));
         siteMessage.getPayload().getSite().add(site);
         final List<Location> locationList = parser.parse(siteMessage);
@@ -472,7 +472,7 @@ public class I005ParserTest {
         site.setIntlLocNo1("7654321");
         site.setIntLocNo2("04321");
         site.setIntLocNoInd("0");
-        site.setSapSiteCode("0123");
+        site.setSite("0123");
         site.setLocationType(LOCATION_IDS_TO_IGNORE_FOR_SITE_VALIDATION.get(0));
         siteMessage.getPayload().getSite().add(site);
         final List<Location> locationList = parser.parse(siteMessage);
