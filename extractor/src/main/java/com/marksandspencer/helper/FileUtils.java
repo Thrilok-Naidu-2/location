@@ -42,7 +42,7 @@ public class FileUtils {
         }
     }
 
-    public static Object convertXmlStringToObject(final String xml, final Class<SiteCdf> className, final boolean isClassAliasNeeded , final String classAliasName) {
+    public static Object convertXmlStringToObject(final String xml, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
         final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();

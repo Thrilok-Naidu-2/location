@@ -117,8 +117,8 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			long windowEnd = endTime.toEpochMilli();
 			List<String> streamData = locationTimesEventKsqlRepo.getLocationTimesFullDocEvents(windowStart, windowEnd);
 			logger.debug("streamData:: {}", streamData);
-			List<String> missingLocationTimesEvents;
-			List<FilteredLocationEvent> filteredLocationEventsList;
+			List<String> missingLocationTimesEvents = new ArrayList<>();
+			List<FilteredLocationEvent> filteredLocationEventsList = new ArrayList<>();
 			filteredLocationEventsList = filteredLocationEventRepository.findLocationByLastUpdatedBetween(startTime, endTime);
 			logger.debug("filteredLocationTimesEvents {}", filteredLocationEventsList);
 			missingLocationTimesEvents = retrieveMissingLocationTimesEventsInEs(locationIdFromSap, streamData, filteredLocationEventsList);
@@ -176,8 +176,8 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 			long windowEnd = endTime.toEpochMilli();
 			List<String> streamData = locationEventKsqlRepo.getLocationFullDocEvents(windowStart, windowEnd);
 			logger.debug("streamData:: {}", streamData);
-			List<String> missingLocationEvents;
-			List<FilteredLocationEvent> filteredLocationeventsList;
+			List<String> missingLocationEvents = new ArrayList<>();
+			List<FilteredLocationEvent> filteredLocationeventsList = new ArrayList<>();
 			filteredLocationeventsList = filteredLocationEventRepository.findLocationByLastUpdatedBetween(startTime, endTime);
 			logger.debug("filteredLocationEvents {}", filteredLocationeventsList);
 			missingLocationEvents = retrieveMissingLocationEventsInEs(sapSiteCodeFromSap, streamData, filteredLocationeventsList);
@@ -193,7 +193,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 	}
 
 	private List<String> retrieveMissingLocationEventsInEs(List<String> sapSiteCodeFromSap, List<String> streamData, List<FilteredLocationEvent> filteredLocationeventsList) {
-		List<String> missingLocationEventsInEs;
+		List<String> missingLocationEventsInEs = new ArrayList<>();
 		sapSiteCodeFromSap.removeAll(streamData);
 		sapSiteCodeFromSap.removeAll(filteredLocationeventsList.stream().map(sapsite -> sapsite.getSapSiteCode()).distinct().collect(Collectors.toList()));
 		missingLocationEventsInEs = sapSiteCodeFromSap;
@@ -202,7 +202,7 @@ public class LocationDataIntegrityProcessor implements DataIntegrityProcessor {
 	}
 
 	private List<String> retrieveMissingLocationTimesEventsInEs(List<String> locationIdFromSap, List<String> streamData, List<FilteredLocationEvent> filteredLocationeventsList) {
-		List<String> missingLocationEventsInEs;
+		List<String> missingLocationEventsInEs = new ArrayList<>();
 		locationIdFromSap.removeAll(streamData);
 		//Only one filtering condition is present in extractor times. Same scenario  was already considered for
 		//filtered event collection for location ,so same filtered collection can be used here and pick only the documents

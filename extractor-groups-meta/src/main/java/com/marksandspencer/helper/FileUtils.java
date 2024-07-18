@@ -40,7 +40,7 @@ public class FileUtils {
         }
     }
 
-    public static Object convertXmlStringToObject(final String xml, final Class<I0006Message> className, final boolean isClassAliasNeeded , final String classAliasName) {
+    public static Object convertXmlStringToObject(final String xml, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
         final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
@@ -53,7 +53,7 @@ public class FileUtils {
     }
 
     //Overloaded method
-    public static Object convertXmlStringToObject(final String xml, final Class<I0006Message> className) {
+    public static Object convertXmlStringToObject(final String xml, final Class className) {
         return convertXmlStringToObject(xml, className , false , null);
     }
 }

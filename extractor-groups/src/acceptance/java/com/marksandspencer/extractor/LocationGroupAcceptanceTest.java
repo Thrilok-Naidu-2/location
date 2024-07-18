@@ -144,7 +144,7 @@ public class LocationGroupAcceptanceTest {
         sendMessage(MESSAGE_WITH_MSGFN_005);
         Thread.sleep(3000);
         Optional<LocationGroup> locationGroup = locationGroupRepository.findById(LOCATION_GROUP_ID);
-        locationGroup.ifPresent(group -> assertEquals(LOCATION_GROUP_ID, group.getLocationGroupId()));
+        assertTrue(locationGroup.get().getLocationGroupId().equals(LOCATION_GROUP_ID));
         sendMessage(MESSAGE_WITH_MSGFN_003_DELETE);
         Thread.sleep(3000);
         assertTrue(locationGroupRepository.findById(LOCATION_GROUP_ID).isEmpty());
@@ -158,10 +158,7 @@ public class LocationGroupAcceptanceTest {
         sendMessage(MESSAGE_WITH_MSGFN_009);
         Thread.sleep(3000);
         assertTrue(locationGroupRepository.findById(LOCATION_GROUP_ID_ONE).isPresent());
-        Optional<LocationGroup> locationGroupOptional = locationGroupRepository.findById(LOCATION_GROUP_ID_ONE);
-        assertTrue(locationGroupOptional.isPresent());
-        locationGroupOptional.ifPresent(locationGroup -> assertEquals(locationGroup.getLastUpdatedSource(), lastUpdatedSource));
-
+        assertEquals(locationGroupRepository.findById(LOCATION_GROUP_ID_ONE).get().getLastUpdatedSource(), lastUpdatedSource);
     }
 
     @Test
