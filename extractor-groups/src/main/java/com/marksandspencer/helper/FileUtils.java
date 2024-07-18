@@ -1,6 +1,5 @@
 package com.marksandspencer.helper;
 
-import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 import com.thoughtworks.xstream.security.NoTypePermission;

@@ -1,6 +1,5 @@
 package com.marksandspencer.helper;
 
-import com.marksandspencer.extractor.domain.kafka.SiteCdf;
 import com.marksandspencer.helper.date.LocalDateConverter;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.thoughtworks.xstream.XStream;
