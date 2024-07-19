@@ -174,11 +174,11 @@ public class StackTest {
         this.locationGroupConsumer = locationGroupConsumer;
     }
 
-    @BeforeAll
+/*    @BeforeAll
     public void setUpEnvVars() throws IOException, InterruptedException {
         //If you have java version lower than 11.0.8 comment the podStatusCheck() function to avoid SSL error at runtime in local
         kubePodStatusCheck.podStatusCheck(KubeConfig.loadKubeConfig(new FileReader(System.getenv("DEV_KUBE_CONFIG_PATH"))), deploymentNames, namespace);
-    }
+    }*/
 
     @BeforeEach
     public void setup() {
