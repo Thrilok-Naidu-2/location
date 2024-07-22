@@ -106,7 +106,7 @@ public class LocationController {
 		if (pageable.getPageSize() > maximumPageSizeForLocation) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation);
 		}
-		return new ResponseEntity<>(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, salesOrgRegex, pageable)), HttpStatus.OK);
+		return new ResponseEntity(new LocationListingListWrapper((PageImpl<LocationListing>) locationService.searchLocations(idRegex, nameRegex, salesOrgRegex, pageable)), HttpStatus.OK);
 	}
 
     /**
@@ -128,7 +128,7 @@ public class LocationController {
 	 */
 	@Operation(summary = "This will return Location details by locationId")
 	@RequestMapping(value = {"/v1/details", "v1/ids"}, method = RequestMethod.POST , consumes = {"application/json"},  produces = {"application/json"})
-	public ResponseEntity<MessageResponse> getLocations(@Valid @RequestBody final LocationIds locationIds) {
+	public ResponseEntity getLocations(@Valid @RequestBody final LocationIds locationIds) {
 		final MessageResponse msg = new MessageResponse();
 
 		try {
@@ -156,7 +156,7 @@ public class LocationController {
 
 	@Operation(summary = "This will return Location details by sapSiteCode")
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET, produces = {"application/json"})
-	public ResponseEntity<MessageResponse> getSapCodeLocation(@RequestParam(value = "sapSiteCode", required = true) final String sapSiteCode) {
+	public ResponseEntity getSapCodeLocation(@RequestParam(value = "sapSiteCode", required = true) final String sapSiteCode) {
 	    if (sapSiteCode.length() == 4) {
             return new ResponseEntity<>(locationService.getLocationBySapSiteCode(sapSiteCode), HttpStatus.OK);
         } else {
@@ -174,7 +174,7 @@ public class LocationController {
 	 */
 	@Operation(summary = "This will return Location details by sapSiteCode or sapSiteCodes")
 	@RequestMapping(value = {"/v1/details/sapSiteCode", "/v1/details/sapSiteCodes"}, method = RequestMethod.POST , consumes = {"application/json"},  produces = {"application/json"})
-	public ResponseEntity<MessageResponse> getSapCodeLocations(@Valid @RequestBody final SapSiteCodes sapSiteCodes) {
+	public ResponseEntity getSapCodeLocations(@Valid @RequestBody final SapSiteCodes sapSiteCodes) {
 		final MessageResponse msg = new MessageResponse();
 
 		try {

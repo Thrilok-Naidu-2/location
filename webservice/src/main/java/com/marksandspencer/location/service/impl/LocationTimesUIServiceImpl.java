@@ -41,6 +41,7 @@ public class LocationTimesUIServiceImpl implements LocationTimesUIService {
 
 	@Override
 	public MessageResponse updateLocationData(final LocationTimesUI locationTimesUI) {
+		final LocationTimesUI locationTimes = locationTimesUIRepository.save(locationTimesUI);
 		return new MessageResponse("Location has successfully been updated");
 
 	}

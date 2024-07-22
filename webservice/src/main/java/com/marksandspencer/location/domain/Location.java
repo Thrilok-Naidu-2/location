@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.domain.wrappers.StockMaintainIndicator;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -59,7 +58,7 @@ import java.util.List;
 		"stockMaintainInd"
         })
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
-public class Location extends MessageResponse {
+public class Location {
 
     @JsonProperty
     @Id
