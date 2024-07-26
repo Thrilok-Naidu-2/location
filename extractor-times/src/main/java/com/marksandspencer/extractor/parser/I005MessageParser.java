@@ -278,7 +278,7 @@ public class I005MessageParser {
 
 	private static <T> List<T> asNoNullsList(List<T> elements) {
 		if (elements == null) {
-			return Collections.emptyList();
+			return null;
 		}
 
 		List<T> list = elements.stream().filter(Objects::nonNull).collect(Collectors.toList());

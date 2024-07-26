@@ -84,7 +84,7 @@ public class LocationTimesFactory {
 
 	private static <T> List<T> asNoNullsList(T... elements) {
 		if (elements == null) {
-			return Collections.emptyList();
+			return null;
 		}
 
 		List<T> list = stream(elements).filter(Objects::nonNull).collect(Collectors.toList());

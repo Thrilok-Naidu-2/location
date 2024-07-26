@@ -97,7 +97,7 @@ public class LocationGroupMessageHandler {
             logger.warn("Invalid SAP site code {} ", glnLocationGroupMessage.getGln());
             return false;
         }
-        final String trimmedSapSiteCode = StringUtils.substring(sapSiteCode, -4);
+        final String trimmedSapSiteCode = StringUtils.substring(sapSiteCode,  - 4);
         GlnToSapSiteCodeCache cacheEntry = this.cacheLoader.getGlnToSapSiteCodeCacheList().stream()
                 .filter(glnToSapSiteCode -> glnToSapSiteCode.getValue().equals(trimmedSapSiteCode)).findFirst().orElse(null);
         if (cacheEntry == null) {

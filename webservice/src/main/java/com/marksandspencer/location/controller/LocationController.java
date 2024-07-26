@@ -15,13 +15,10 @@ import com.marksandspencer.location.domain.LocationListing;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.service.LocationService;
 import com.marksandspencer.location.exception.ValidationException;
-import com.marksandspencer.location.service.impl.LocationServiceImpl;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.media.Schema;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -45,8 +42,6 @@ import static io.swagger.v3.oas.annotations.enums.ParameterIn.QUERY;
 public class LocationController {
 
 	private final LocationService locationService;
-
-	Logger logger = LoggerFactory.getLogger(LocationServiceImpl.class);
 
 	private final String locationsSchemaUrl = "/contract/raml/requests/details-locations-locationIds.schema.json";
 

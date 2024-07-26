@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
+import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
 import com.marksandspencer.extractor.handler.LocationGroupCreateUpdateHandler;
 import com.marksandspencer.extractor.handler.LocationGroupDeletionHandler;
 import com.marksandspencer.extractor.handler.LocationGroupMessageHandler;
@@ -94,6 +95,15 @@ public class LocationGroupsExtractor {
             MDC.put(MDC_KEY_MESSAGE_ID, messageId);
         } else {
             logger.warn("Could not retrieve message ID because there is no header.");
+        }
+    }
+
+    private UpdateParseResultsWrapper getAllLocationsGroups(I0006Message i0006Message) {
+        try {
+            return i0006MessageUpdateParser.parse(i0006Message);
+        } catch (Exception e) {
+            logger.error("Error while parsing message.", e);
+            throw e;
         }
     }
 
