@@ -18,6 +18,7 @@ import java.net.URL;
 public class JsonUtil {
 
     JsonUtil() {
+        // Constructor
     }
 
     public static JsonNode getJsonFromHttpResponse(final HttpResponse response) throws IOException {
