@@ -1,60 +1,68 @@
 package com.marksandspencer.stack;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
-import com.marksandspencer.stack.configuration.MqPrimaryConfig;
 import com.marksandspencer.stack.domain.LocationGroupsPlaceHolder;
 import com.marksandspencer.stack.domain.LocationPlaceholder;
+import com.marksandspencer.stack.domain.group.event.LocationGroupsEvent;
+import com.marksandspencer.stack.domain.location.TestOutputEvent;
+import com.marksandspencer.stack.domain.times.TestLocationTimesEvent;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.LocationRepository;
 import com.marksandspencer.stack.repository.LocationsGroupsRepository;
+import com.marksandspencer.test.utils.stacktest.EventsOutputCheck;
+import com.marksandspencer.test.utils.stacktest.KubePodStatusCheck;
+import io.kubernetes.client.util.KubeConfig;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
+import org.apache.kafka.clients.consumer.Consumer;
+import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.common.TopicPartition;
 import org.json.JSONException;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
-import org.springframework.jms.core.JmsTemplate;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.SendResult;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
+import java.io.FileReader;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
 
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
-import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
+
+import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import org.junit.jupiter.api.AfterEach;
-import org.springframework.test.annotation.DirtiesContext;
-
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests for the MQ -> Webservice API connection.
+ * Tests for the Kafka -> Webservice API connection and event-generator all
  */
 @ExtendWith(SpringExtension.class)
 @DirtiesContext
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-@SpringBootTest(classes = {ApplicationConfig.class, MqPrimaryConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class})
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
@@ -64,6 +72,8 @@ public class StackTest {
     private static final String EXPECTED_RESULT_GROUPS = "expected_result_groups.json";
 
     private static final String MESSAGE_XML_FILENAME = "sample-location.xml";
+
+    private static final String MESSAGE_TIMES_XML_FILENAME = "sample-location-times.xml";
 
     private static final String MESSAGE_GROUPS_XML_FILENAME = "sample-location-groups.xml";
 
@@ -87,11 +97,32 @@ public class StackTest {
     @Autowired
     private ApplicationConfig applicationConfig;
 
-    @Autowired
-    private JmsTemplate jmsTemplateI005;
+    @Value("#{'${stackTest.deploymentNames}'.split(',')}")
+    private List<String> deploymentNames;
 
-    @Autowired
-    private JmsTemplate jmsTemplateI006;
+    @Value("${spring.kafka.sourceTopicLocation}")
+    private String sourceTopicLocation;
+
+    @Value("${spring.kafka.destinationTopicLocation}")
+    private String destinationTopicLocation;
+
+    @Value("${spring.kafka.sourceTopicLocationGroup}")
+    private String sourceTopicLocationGroup;
+
+    @Value("${spring.kafka.destinationTopicLocationGroup}")
+    private String destinationTopicLocationGroup;
+
+    @Value("${spring.kafka.sourceTopicLocationTimes}")
+    private String sourceTopicLocationTimes;
+
+    @Value("${spring.kafka.destinationTopicLocationTimes}")
+    private String destinationTopicLocationTimes;
+
+    private Consumer<String, String> locationConsumer;
+
+    private Consumer<String, String> locationTimesConsumer;
+
+    private Consumer<String, String> locationGroupConsumer;
 
     @Autowired
     private LocationRepository locationRepository;
@@ -112,6 +143,43 @@ public class StackTest {
 
     private HttpResponse response;
 
+    private String namespace = "esi-dev";
+
+    private static final String locationId = "5012068052537";
+
+    private static final String sapSiteCode = "5253";
+
+    private static final String locationGroupId = "5012068000385";
+
+    private static final String locationParentGroupId = "ZFIDIV";
+
+    private static final String locationChildGroupId = "ZFDV08";
+
+    private static final String locationTimesId = "5012068052537";
+
+    private final KafkaTemplate<String, String> locationKafkaTemplate;
+
+    private KubePodStatusCheck kubePodStatusCheck = new KubePodStatusCheck();
+
+    private EventsOutputCheck eventsOutputCheck = new EventsOutputCheck();
+
+    @Autowired
+    public StackTest(KafkaTemplate<String, String> locationKafkaTemplate,
+                     @Qualifier("locationConsumer") Consumer locationConsumer,
+                     @Qualifier("locationTimesConsumer") Consumer locationTimesConsumer,
+                     @Qualifier("locationGroupConsumer") Consumer locationGroupConsumer) {
+        this.locationKafkaTemplate = locationKafkaTemplate;
+        this.locationConsumer = locationConsumer;
+        this.locationTimesConsumer = locationTimesConsumer;
+        this.locationGroupConsumer = locationGroupConsumer;
+    }
+
+    @BeforeAll
+    public void setUpEnvVars() throws IOException, InterruptedException {
+        //If you have java version lower than 11.0.8 comment the podStatusCheck() function to avoid SSL error at runtime in local
+        kubePodStatusCheck.podStatusCheck(KubeConfig.loadKubeConfig(new FileReader(System.getenv("DEV_KUBE_CONFIG_PATH"))), deploymentNames, namespace);
+    }
+
     @BeforeEach
     public void setup() {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
@@ -124,40 +192,47 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationWhenMessageIsPushedToMq() throws Exception {
+    public void shouldGetLocationWhenMessageIsPushedToKafka() throws Exception {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
 
         assertExpectedNotInDatabase();
 
-        sendToI005Mq();
+        putMessageToKafka(sourceTopicLocation);
+        pollKafkaTopicAndAssertEventData(eventsOutputCheck.checkForEventOutput(locationConsumer, destinationTopicLocation, 5, 15000, true), destinationTopicLocation);
+
         pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();
     }
 
+
     @Test
-    public void shouldGetLocationTimesWhenMessageIsPushedToMq() throws Exception {
-        useXmlFromFile(MESSAGE_XML_FILENAME);
+    public void shouldGetLocationTimesWhenMessageIsPushedToKafka() throws Exception {
+        useXmlFromFile(MESSAGE_TIMES_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_TIMES);
 
         assertExpectedNotInDatabase();
 
-        sendToI005Mq();
+        putMessageToKafka(sourceTopicLocationTimes);
+        pollKafkaTopicAndAssertEventData(eventsOutputCheck.checkForEventOutput(locationTimesConsumer, destinationTopicLocationTimes, 5, 15000, true), destinationTopicLocationTimes);
+
         pollRequests(LOCATION_TIMES_PATH + expectedId);
 
         assertResponseAsExpected();
     }
 
     @Test
-    public void shouldGetLocationGroupWhenMessageIsPushedToMq() throws Exception {
+    public void shouldGetLocationGroupWhenMessageIsPushedToKafka() throws Exception {
 
         useXmlFromFile(MESSAGE_GROUPS_XML_FILENAME);
         expectLocationGroupDataFromFile(EXPECTED_RESULT_GROUPS);
 
         assertExpectedNotInLocationGroupsDatabase();
 
-        sendToI006Mq();
+        putMessageToKafka(sourceTopicLocationGroup);
+        pollKafkaTopicAndAssertEventData(eventsOutputCheck.checkForEventOutput(locationGroupConsumer, destinationTopicLocationGroup, 5, 15000, true), destinationTopicLocationGroup);
+
         pollRequests(LOCATION_GROUPS_PATH + expectedId);
 
         assertResponseAsExpected();
@@ -172,11 +247,6 @@ public class StackTest {
         return expected.get(FIELD_LOCATION_ID_FOR_GROUPS).asText();
     }
 
-    private void sendToI006Mq() throws TransformerException {
-        final String message = serialize(document);
-        jmsTemplateI006.send(session -> session.createTextMessage(message));
-    }
-
     private void expectFromFile(final String fileName) {
         expected = getJsonFromFile(fileName);
         expectedId = getLocationId();
@@ -184,11 +254,6 @@ public class StackTest {
 
     private void useXmlFromFile(final String fileName) throws ParserConfigurationException, SAXException, IOException {
         document = getDocumentFromFile(fileName);
-    }
-
-    private void sendToI005Mq() throws TransformerException {
-        final String message = serialize(document);
-        jmsTemplateI005.send(session -> session.createTextMessage(message));
     }
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
@@ -261,6 +326,53 @@ public class StackTest {
 
     private boolean isResponseStatusSuccess() {
         return response.getStatusLine().getStatusCode() == HttpStatus.OK.value();
+    }
+
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedLocationEvent, String destinationTopic) throws InterruptedException, IOException {
+
+        assertNotNull(receivedLocationEvent.records(new TopicPartition(destinationTopic, 0)).get(0), "Location Event not sent");
+
+        if (destinationTopic.equals(destinationTopicLocation)) {
+            TestOutputEvent testOutputEvent = new ObjectMapper().readValue(receivedLocationEvent.records(new TopicPartition(destinationTopic, 0)).get(receivedLocationEvent.count() - 1).value(), TestOutputEvent.class);
+            assertLocationEventData(testOutputEvent);
+        } else if (destinationTopic.equals(destinationTopicLocationTimes)) {
+            TestLocationTimesEvent testLocationTimesEvent = new ObjectMapper().readValue(receivedLocationEvent.records(new TopicPartition(destinationTopic, 0)).get(0).value(), TestLocationTimesEvent.class);
+            assertLocationTimesEventData(testLocationTimesEvent);
+        } else if (destinationTopic.equals(destinationTopicLocationGroup)) {
+            LocationGroupsEvent locationGroupsEvent = new ObjectMapper().readValue(receivedLocationEvent.records(new TopicPartition(destinationTopic, 0)).get(0).value(), LocationGroupsEvent.class);
+            assertLocationGroupEventData(locationGroupsEvent);
+        }
+
+
+    }
+
+    private void assertLocationEventData(TestOutputEvent testOutputEvent) {
+        assertEquals(locationId, testOutputEvent.getData().getLocationId());
+        assertNotNull(testOutputEvent.getData());
+        assertEquals(sapSiteCode, testOutputEvent.getData().getSapSiteCode());
+    }
+
+    private void assertLocationGroupEventData(LocationGroupsEvent locationGroupsEvent) {
+        assertEquals(locationGroupId, locationGroupsEvent.getData().getLocationId());
+        assertNotNull(locationGroupsEvent.getData());
+        assertEquals(locationParentGroupId, locationGroupsEvent.getData().getParentGroups().get(0).getParentGroupId().toString());
+        assertEquals(locationChildGroupId, locationGroupsEvent.getData().getParentGroups().get(0).getGroups().get(0).getGroupId());
+    }
+
+    private void assertLocationTimesEventData(TestLocationTimesEvent testLocationTimesEvent) {
+        assertEquals(locationTimesId, testLocationTimesEvent.getData().getLocationId());
+        assertNotNull(testLocationTimesEvent.getData());
+    }
+
+    private void putMessageToKafka(String sourceTopic) throws ExecutionException, InterruptedException, TransformerException {
+
+        try {
+            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic, 0, null, serialize(document));
+            Future<SendResult<String, String>> record = locationKafkaTemplate.send(producerRecord);
+            locationKafkaTemplate.flush();
+        } catch (Exception exception) {
+            throw exception;
+        }
     }
 
 }
