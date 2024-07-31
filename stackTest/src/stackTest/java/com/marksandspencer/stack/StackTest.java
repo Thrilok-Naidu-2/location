@@ -196,7 +196,7 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationWhenMessageIsPushedToKafka() throws ParserConfigurationException, IOException, SAXException, TransformerException, InterruptedException, ExecutionException, JSONException {
+    public void shouldGetLocationWhenMessageIsPushedToKafka() throws ParserConfigurationException, IOException, SAXException, TransformerException, InterruptedException, ExecutionException, JSONException, AuthenticationException {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
 
@@ -212,7 +212,7 @@ public class StackTest {
 
 
     @Test
-    public void shouldGetLocationTimesWhenMessageIsPushedToKafka() throws ParserConfigurationException, IOException, SAXException, TransformerException, InterruptedException, ExecutionException, JSONException {
+    public void shouldGetLocationTimesWhenMessageIsPushedToKafka() throws ParserConfigurationException, IOException, SAXException, TransformerException, InterruptedException, ExecutionException, JSONException, AuthenticationException {
         useXmlFromFile(MESSAGE_TIMES_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_TIMES);
 
@@ -227,7 +227,7 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationGroupWhenMessageIsPushedToKafka() throws ParserConfigurationException, IOException, SAXException, TransformerException, InterruptedException, ExecutionException, JSONException {
+    public void shouldGetLocationGroupWhenMessageIsPushedToKafka() throws ParserConfigurationException, IOException, SAXException, TransformerException, InterruptedException, ExecutionException, JSONException, AuthenticationException {
 
         useXmlFromFile(MESSAGE_GROUPS_XML_FILENAME);
         expectLocationGroupDataFromFile(EXPECTED_RESULT_GROUPS);
