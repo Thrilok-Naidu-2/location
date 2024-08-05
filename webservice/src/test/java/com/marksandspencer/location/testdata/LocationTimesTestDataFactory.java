@@ -3,7 +3,7 @@ package com.marksandspencer.location.testdata;
 import com.marksandspencer.location.domain.location.times.LocationTimes;
 import com.marksandspencer.location.domain.location.times.OperationalTimesSchedule;
 import com.marksandspencer.location.domain.location.times.WeeklySchedule;
-import com.marksandspencer.location.domain.location.times.WeeklyScheduleException;
+import com.marksandspencer.location.domain.location.times.WeeklyScheduleExceptionLocationTime;
 import com.marksandspencer.location.domain.location.times.ui.LocationTimesUI;
 
 
@@ -37,7 +37,7 @@ public class LocationTimesTestDataFactory {
 
 	private static final WeeklySchedule NO_BASE = null;
 
-	private static final WeeklyScheduleException NO_EXCEPTION = null;
+	private static final WeeklyScheduleExceptionLocationTime NO_EXCEPTION = null;
 
 	private static final String DEFAULT_LOCATION_ID = "5012068013798";
 

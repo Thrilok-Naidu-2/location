@@ -176,30 +176,6 @@ public class I0006Message {
         }
     }
 
-    /*public static class E1oclfm {
-
-        @XStreamAlias("MSGFN")
-        private String msgfn;
-
-        @XStreamAlias("OBJEK")
-        private String objek;
-
-        @XStreamImplicit(itemFieldName = "E1KSSKM")
-        private List<E1ksskm> e1ksskmList;
-
-        public String getMsgfn() {
-            return msgfn;
-        }
-
-        public String getObjek() {
-            return objek;
-        }
-
-        public List<E1ksskm> getE1ksskmList() {
-            return e1ksskmList;
-        }
-    }*/
-
     public static class E10clfm {
 
         @XStreamAlias("MSGFN")

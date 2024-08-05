@@ -62,7 +62,8 @@ public class I0006MessageParser {
                     .forEach(idoc -> collectGlnLocationGroupMessageToWrapper(idoc, sourceUpdatedTime, messageWrapper));
         }
         if (CollectionUtils.isEmpty(messageWrapper.getLocationGroupMessageList()) && CollectionUtils.isEmpty(messageWrapper.getGlnLocationGroupMessageList())) {
-            logger.error("The I006 message with message Id '" + retrieveMessageId(i0006Message.getHeader()) + "' and timestamp " + retrieveMessageTimestamp(i0006Message.getHeader()) + " doesn't contain valid IDOC data to parse");
+            String retrieveMessage = retrieveMessageId(i0006Message.getHeader());
+            logger.error("The I006 message with message Id {} and timestamp {} doesn't contain valid IDOC data to parse", retrieveMessage, retrieveMessageTimestamp(i0006Message.getHeader()));
         }
         return messageWrapper;
     }
@@ -153,7 +154,7 @@ public class I0006MessageParser {
     }
 
     public Map<String, Object> parseMetaData(I0006Message message) {
-        Map<String, Object> metaDataMap = new HashMap(3);
+        Map<String, Object> metaDataMap = new HashMap<>(3);
         metaDataMap.put(CREATED_TIMESTAMP, retrieveMessageTimestamp(message.getHeader()));
         metaDataMap.put("messageId", retrieveMessageId(message.getHeader()));
         return metaDataMap;
@@ -165,7 +166,7 @@ public class I0006MessageParser {
     }
 
     private String retrieveMessageId(final I0006Message.Header header) {
-        String messageId =  header != null ? header.getMessageId() : null;
+        String messageId = header != null ? header.getMessageId() : null;
         return (String) commonUtils.requiredFieldConversion(messageId, "messageId");
     }
 }

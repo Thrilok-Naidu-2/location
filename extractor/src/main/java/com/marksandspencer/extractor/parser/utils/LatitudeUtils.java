@@ -17,6 +17,9 @@ public class LatitudeUtils {
 
     private static final String FORMAT = "\\d{6,14}[NS]";
 
+    LatitudeUtils() {
+    }
+
     public static String format(final String unformatted) {
         // example value=003723W, we want to store as DD.MM.SS.X
         String formatted = null;

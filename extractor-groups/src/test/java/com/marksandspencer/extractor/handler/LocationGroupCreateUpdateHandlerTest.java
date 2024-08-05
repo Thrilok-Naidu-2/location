@@ -48,6 +48,8 @@ public class LocationGroupCreateUpdateHandlerTest {
         when(locationGroupRepository.findById(anyString())).thenReturn(Optional.empty());
         UpdateParseResultsWrapper parseResultsWrapper = LocationGroupFactory.createUpdateParseResultsWrapperWithLocationGroupMasterList(new UpdateParseResultsWrapper());
         locationGroupCreateUpdateHandler.processLocationGroupList(parseResultsWrapper);
+        assertEquals("Name_Of_ZFDCS_007_IN_LGM", parseResultsWrapper.getLocationGroupList().get(0).getGroupName());
+
     }
 
     @Test
@@ -55,6 +57,8 @@ public class LocationGroupCreateUpdateHandlerTest {
         UpdateParseResultsWrapper parseResultsWrapper = LocationGroupFactory.createUpdateParseResultsWrapperWithLocationGroupMasterList(new UpdateParseResultsWrapper());
         when(locationGroupRepository.findById(anyString())).thenReturn(Optional.of(parseResultsWrapper.getLocationGroupList().get(0)));
         locationGroupCreateUpdateHandler.processLocationGroupList(parseResultsWrapper);
+        assertEquals("Name_Of_ZFDCS_007_IN_LGM", parseResultsWrapper.getLocationGroupList().get(0).getGroupName());
+
     }
 
     @Test

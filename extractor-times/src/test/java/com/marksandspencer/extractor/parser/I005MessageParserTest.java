@@ -5,10 +5,10 @@ import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.kafka.I005Message.Site;
 import com.marksandspencer.extractor.domain.kafka.I005MessageFactory.SiteId;
 import com.marksandspencer.extractor.domain.kafka.TimeRange;
-import com.marksandspencer.extractor.domain.kafka.TradingHoursException;
+import com.marksandspencer.extractor.domain.kafka.TradingHoursExceptionKafka;
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
-import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleException;
+import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleExceptionLocation;
 import com.marksandspencer.extractor.exception.MessageValidationException;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.jupiter.api.BeforeEach;
@@ -86,11 +86,11 @@ public class I005MessageParserTest {
 
 	private static final GoodsReceipt NO_BASE_FOR_SITE = null;
 
-	private static final TradingHoursException NO_EXCEPTION_FOR_SITE = null;
+	private static final TradingHoursExceptionKafka NO_EXCEPTION_FOR_SITE = null;
 
 	private static final WeeklySchedule NO_BASE_FOR_LOCATION = null;
 
-	private static final WeeklyScheduleException NO_EXCEPTION_FOR_LOCATION = null;
+	private static final WeeklyScheduleExceptionLocation NO_EXCEPTION_FOR_LOCATION = null;
 
 	private static final TimeRange NO_DAILY_SCHEDULE = null;
 
@@ -986,7 +986,7 @@ public class I005MessageParserTest {
 		assertEquals(asList(expectedLocationTimes), result);
 	}
 
-	private void givenDefaultSiteWith(GoodsReceipt base, TradingHoursException... exceptions) {
+	private void givenDefaultSiteWith(GoodsReceipt base, TradingHoursExceptionKafka... exceptions) {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
@@ -1000,7 +1000,7 @@ public class I005MessageParserTest {
 		);
 	}
 
-	private void givenTwoDefaultSitesWith(GoodsReceipt base1, TradingHoursException exception1, GoodsReceipt base2, TradingHoursException exception2) {
+	private void givenTwoDefaultSitesWith(GoodsReceipt base1, TradingHoursExceptionKafka exception1, GoodsReceipt base2, TradingHoursExceptionKafka exception2) {
 		given(
 				i005_message(
 						i005_createdAt(MESSAGE_CREATED_AT),
@@ -1019,11 +1019,11 @@ public class I005MessageParserTest {
 		);
 	}
 
-	private void expectedDefaultLocationWith(WeeklySchedule base, WeeklyScheduleException... exceptions) {
+	private void expectedDefaultLocationWith(WeeklySchedule base, WeeklyScheduleExceptionLocation... exceptions) {
 		expectedDefaultLocationAs(SITE_1_ID_PARSED, base, exceptions);
 	}
 
-	private void expectedDefaultLocationAs(String locationId, WeeklySchedule base, WeeklyScheduleException... exceptions) {
+	private void expectedDefaultLocationAs(String locationId, WeeklySchedule base, WeeklyScheduleExceptionLocation... exceptions) {
 		expected(
 				locationTimes(
 						locationId,
@@ -1037,7 +1037,7 @@ public class I005MessageParserTest {
 		);
 	}
 
-	private void expectedTwoDefaultLocationsWith(WeeklySchedule base1, WeeklyScheduleException exception1, WeeklySchedule base2, WeeklyScheduleException exception2) {
+	private void expectedTwoDefaultLocationsWith(WeeklySchedule base1, WeeklyScheduleExceptionLocation exception1, WeeklySchedule base2, WeeklyScheduleExceptionLocation exception2) {
 		expected(
 				locationTimes(
 						SITE_1_ID_PARSED,
@@ -1082,7 +1082,7 @@ public class I005MessageParserTest {
 				i005_saturday("070700", "173700"));
 	}
 
-	private TradingHoursException siteException1() {
+	private TradingHoursExceptionKafka siteException1() {
 		return i005_exception(
 				i005_validFrom("20171011"),
 				i005_validTo("20171112"),
@@ -1095,7 +1095,7 @@ public class I005MessageParserTest {
 				i005_saturday("080700", "183700"));
 	}
 
-	private TradingHoursException siteException2() {
+	private TradingHoursExceptionKafka siteException2() {
 		return i005_exception(
 				i005_validFrom("20171012"),
 				i005_validTo("20171113"),
@@ -1130,7 +1130,7 @@ public class I005MessageParserTest {
 				saturday("07:07", "17:37"));
 	}
 
-	private WeeklyScheduleException locationException1() {
+	private WeeklyScheduleExceptionLocation locationException1() {
 		return exception(
 				validFrom("2017-10-11"),
 				validTo("2017-11-12"),
@@ -1143,7 +1143,7 @@ public class I005MessageParserTest {
 				saturday("08:07", "18:37"));
 	}
 
-	private WeeklyScheduleException locationException2() {
+	private WeeklyScheduleExceptionLocation locationException2() {
 		return exception(
 				validFrom("2017-10-12"),
 				validTo("2017-11-13"),

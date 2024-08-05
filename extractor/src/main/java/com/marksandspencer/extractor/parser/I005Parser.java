@@ -452,7 +452,7 @@ public class I005Parser {
 				if (isValidLegacyShortDescLength(customer.getLastName())) {
 					return customer.getLastName();
 				} else {
-					logger.warn("Incompatible length for legacyShortDesc: " + customer.getLastName() + ". Should be 2 | 3 chars, ignoring.");
+					logger.warn("Incompatible length for legacyShortDesc: {}. Should be 2 | 3 chars, ignoring.", customer.getLastName());
 				}
 			}
 		}

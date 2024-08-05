@@ -9,8 +9,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class I005MessageMarshaller {
 
-	public I005Message unmarshal(ConsumerRecord<?, ?> record) {
-		I005Message i005Message = (I005Message) FileUtils.convertXmlStringToObject((String) record.value(), I005Message.class);
+	public I005Message unmarshal(ConsumerRecord<?, ?> consumerRecord) {
+		I005Message i005Message = (I005Message) FileUtils.convertXmlStringToObject((String) consumerRecord.value(), I005Message.class);
 
 		if (i005Message == null) {
 			throw new MarshallingException("Unmarshalling returned null.");

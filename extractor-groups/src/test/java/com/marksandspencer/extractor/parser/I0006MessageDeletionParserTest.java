@@ -12,10 +12,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
@@ -35,7 +36,7 @@ public class I0006MessageDeletionParserTest {
     @InjectMocks
     private I0006MessageDeletionParser i0006MessageDeletionParser = new I0006MessageDeletionParser(new I0006MessageValidator(), new CommonUtils());
 
-    private I0006Message buildI0006MessageObjectFromI006Xml(final String xmlfileName) {
+    private I0006Message buildI0006MessageObjectFromI006Xml(final String xmlfileName) throws IOException {
         final String fileContent = FileUtils.readFile(xmlfileName);
         return (I0006Message) FileUtils.convertXmlStringToObject(fileContent, I0006Message.class);
     }
@@ -50,21 +51,21 @@ public class I0006MessageDeletionParserTest {
     }
 
     @Test
-    public void shouldCollectionLocationGroupMasterForDeletion() {
+    public void shouldCollectionLocationGroupMasterForDeletion() throws IOException {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1KLAHM_MESSAGES_MARKED_FOR_DELETION_XML);
         DeleteParseResultsWrapper wrapper = i0006MessageDeletionParser.parse(message);
-        assertTrue(wrapper.getLocationGroupMasterIdList().size() == 1);
-        assertTrue(wrapper.getLocationIdParentGroupMap().size() == 0);
+        assertEquals(1, wrapper.getLocationGroupMasterIdList().size());
+        assertEquals(0, wrapper.getLocationIdParentGroupMap().size());
     }
 
     @Test
-    public void shouldCollectionLocationsGroupsForDeletion() {
+    public void shouldCollectionLocationsGroupsForDeletion() throws IOException {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1OCLFM_MESSAGES_MARKED_FOR_DELETION_XML);
         when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(getCacheList());
         when(commonUtils.requiredFieldConversion(anyString(), anyString())).thenReturn("ZFDCS");
         DeleteParseResultsWrapper wrapper = i0006MessageDeletionParser.parse(message);
-        assertTrue(wrapper.getLocationGroupMasterIdList().size() == 0);
-        assertTrue(wrapper.getLocationIdParentGroupMap().size() == 1);
+        assertEquals(0, wrapper.getLocationGroupMasterIdList().size());
+        assertEquals(1, wrapper.getLocationIdParentGroupMap().size());
     }
 
 }

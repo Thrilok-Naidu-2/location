@@ -22,6 +22,8 @@ public class DataExtractorLocationGroupAsync extends DataExtractorAsync {
 
     private final LocationGroupMasterGroupingRepository locationGroupMasterGroupingRepository;
 
+    private static final String STATUS = "Setting extract status to {}";
+
     public DataExtractorLocationGroupAsync(
             final LocationGroupRepository locationGroupRepository,
             final LocationGroupMasterGroupingRepository locationGroupMasterGroupingRepository,
@@ -45,15 +47,17 @@ public class DataExtractorLocationGroupAsync extends DataExtractorAsync {
             logger.debug("Uploading JSON file to blob store");
             blobManager.uploadFileAndWaitForCompletion(jsonExtract, WAITING_TIME_MS, SLEEPING_TIME_MS);
 
-            logger.debug("Setting extract status to " + COMPLETED);
+            logger.debug(STATUS, COMPLETED);
             statusHelper.setExtractionStatus(COMPLETED);
-        } catch (Throwable throwable) {
-            logger.error("Extraction failed for `" + statusHelper.getExtractName() + "`", throwable);
-
-            logger.debug("Setting extract status to " + FAILED);
+        } catch (InterruptedException interruptedException) {
+            logger.debug(STATUS, FAILED);
             setExtractionStatusIgnoreError(FAILED);
-
-            throw new NoExtractCreatedException(throwable.getMessage());
+            Thread.currentThread().interrupt();
+            throw new NoExtractCreatedException("Extraction failed for `" + statusHelper.getExtractName() + "`" + interruptedException.getMessage());
+        } catch (Exception exception) {
+            logger.debug(STATUS, FAILED);
+            setExtractionStatusIgnoreError(FAILED);
+            throw new NoExtractCreatedException("Extraction failed for `" + statusHelper.getExtractName() + "`" + exception.getMessage());
         }
         return new AsyncResult<>("");
     }

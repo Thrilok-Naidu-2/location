@@ -19,6 +19,9 @@ import static com.marksandspencer.stack.helper.JsonUtil.getJsonTreeFromUri;
 
 public class FileUtils {
 
+    FileUtils() {
+    }
+
     public static URL getURL(final String fileName) {
         return FileUtils.class.getClassLoader().getResource(fileName);
     }

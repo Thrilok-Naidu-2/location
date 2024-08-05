@@ -41,9 +41,9 @@ public class FilteredLocationEventsScheduler {
         List<String> sapSiteCodes = filteredLocationEventsList.stream().map((filteredLocationEvent -> filteredLocationEvent.getSapSiteCode())).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(filteredLocationEventsList)) {
             filteredLocationRepository.deleteAll(filteredLocationEventsList);
-            logger.debug("List of deleted filtered location documents by scheduler: " + sapSiteCodes);
+            logger.debug("List of deleted filtered location documents by scheduler: {}", sapSiteCodes);
         } else {
-            logger.debug("There is no documents to delete for the  scheduler : " + sapSiteCodes);
+            logger.debug("There is no documents to delete for the  scheduler : {}", sapSiteCodes);
         }
     }
 

@@ -12,8 +12,6 @@ import java.time.LocalDate;
 
 public class LocationFactory {
 
-
-
     private static final String LOCATION_ID = "0000000012340";
 
     private static final String LOCATION_NAME = "TEST RETAIL PARK";
@@ -22,6 +20,8 @@ public class LocationFactory {
 
     private static final String SAP_SITE_CODE = "1379";
 
+    LocationFactory() {
+    }
 
     public static Location createDefaultTestLocation() {
 

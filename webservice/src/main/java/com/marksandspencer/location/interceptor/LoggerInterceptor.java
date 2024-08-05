@@ -5,7 +5,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
-import org.springframework.web.servlet.ModelAndView;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -22,21 +21,11 @@ public class LoggerInterceptor implements HandlerInterceptor {
             LOGGER.info("Application-Name header is missing in request headers {} for the URI {}",
                     request.getHeaderNames(), request.getRequestURI());
             //TODO: to be enabled once application name request header is made mandatory. Details ref. MFS-1717.
-            //throw new RequestHeaderMissingException("Application Name is missing in Request Header");
+            //throw new RequestHeaderMissingException("Application Name is missing in Request Header")
         } else {
             LOGGER.info("Application-Name is {} from request header for the URI {}",
                     applicationName, request.getRequestURI());
         }
         return true;
-    }
-
-    @Override
-    public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
-
-    }
-
-    @Override
-    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
-
     }
 }

@@ -73,7 +73,7 @@ public class LocationGroupCreateUpdateHandler {
     }
 
     private void processEachLocationsGroups(GlnLocationGroups glnLocationGroups) {
-        List<LocationGroup> parentUpdatedLocationGroupList = new ArrayList();
+        List<LocationGroup> parentUpdatedLocationGroupList = new ArrayList<>();
         for (Iterator<GlnLocationGroups.ParentGroup> itParentGroup = glnLocationGroups.getParentGroups().iterator(); itParentGroup.hasNext();) {
             GlnLocationGroups.ParentGroup parentGroup = itParentGroup.next();
             for (Iterator<GlnLocationGroups.ParentGroup.Group> itGroups = parentGroup.getGroups().iterator(); itGroups.hasNext();) {
@@ -102,7 +102,7 @@ public class LocationGroupCreateUpdateHandler {
                 if (matchingLocationGroup == null) {
                     matchingLocationGroup = new GlnLocationGroups.ParentGroup();
                     matchingLocationGroup.setParentGroupId(parentUpdatedLocationGroup.getParentGroupId());
-                    matchingLocationGroup.setGroups(new ArrayList());
+                    matchingLocationGroup.setGroups(new ArrayList<>());
                 }
                 GlnLocationGroups.ParentGroup.Group newGroup = new GlnLocationGroups.ParentGroup.Group();
                 newGroup.setGroupId(parentUpdatedLocationGroup.getLocationGroupId());
@@ -152,7 +152,7 @@ public class LocationGroupCreateUpdateHandler {
                     .findById(locationGroup.getLocationGroupId())
                     .orElse(null);
             if (existingLocationGroup == null) {
-                logger.debug("Location group does not exist yet with id " + locationGroup.getLocationGroupId());
+                logger.debug("Location group does not exist yet with id {}", locationGroup.getLocationGroupId());
                 locationGroupRepository.save(locationGroup);
                 logger.info("Location group saved successfully");
             } else {
@@ -163,7 +163,7 @@ public class LocationGroupCreateUpdateHandler {
                     locationGroupRepository.save(locationGroup);
                     logger.info("Location group updated successfully");
                 } else {
-                    logger.debug("Location group is not the most recent. Ignoring. Existing time stamp " + existingTimestamp + " and recent time stamp"  + newTimestamp);
+                    logger.debug("Location group is not the most recent. Ignoring. Existing time stamp {} and recent time stamp {}", existingTimestamp, newTimestamp);
                 }
             }
         }

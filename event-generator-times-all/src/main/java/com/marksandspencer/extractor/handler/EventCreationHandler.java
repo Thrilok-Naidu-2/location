@@ -20,10 +20,8 @@ public class EventCreationHandler {
 	@Value("${baseProductUrl}")
 	private String baseUrl;
 
-
 	@Autowired
 	private final KafkaMessageSender kafkaMessageSender;
-
 
 	private static final String SOURCE_PATH = "/api/locations/v1";
 
@@ -42,7 +40,7 @@ public class EventCreationHandler {
 
 		final LocationTimesEvent locationTimesEvent = buildEvent(rawLocationTimesEvent, locationTimes);
 		try {
-			logger.info("Sending LocationTimes Event to Kafka :" + locationTimesEvent.toString());
+			logger.info("Sending LocationTimes Event to Kafka : {}", locationTimesEvent);
 			kafkaMessageSender.sendMessage(locationTimesEvent);
 		} catch (Exception e) {
 			logger.error("Error occurred while sending Event.");

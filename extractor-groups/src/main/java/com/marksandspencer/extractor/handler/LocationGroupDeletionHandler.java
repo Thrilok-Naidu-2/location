@@ -54,7 +54,7 @@ public class LocationGroupDeletionHandler {
                     glnLocationGroupsRepository.deleteById(locationId);
                 } else {
                     glnLocationGroups.setLastUpdated(null);
-                    glnLocationGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
+                    glnLocationGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.OFFSET));
                     glnLocationGroupsRepository.save(glnLocationGroups);
                 }
             }

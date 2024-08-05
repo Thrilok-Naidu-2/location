@@ -153,115 +153,115 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldProcessNoTradingHours() throws Exception {
+    public void shouldProcessNoTradingHours() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_NO_TRADING_HOURS);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_NO_TRADING_HOURS);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithEmptyBaseOnly() throws Exception {
+    public void shouldProcessDeliveryTimeWithEmptyBaseOnly() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_EMPTY_BASE_ONLY);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_EMPTY_BASE_ONLY);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithBaseOnly() throws Exception {
+    public void shouldProcessDeliveryTimeWithBaseOnly() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_BASE_ONLY);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_BASE_ONLY);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithBaseOnlyWhenADayNotSet() throws Exception {
+    public void shouldProcessDeliveryTimeWithBaseOnlyWhenADayNotSet() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_BASE_ONLY_DAY_NOT_SET);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_BASE_ONLY_DAY_NOT_SET);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithBaseOnlyWithMissingData() throws Exception {
+    public void shouldProcessDeliveryTimeWithBaseOnlyWithMissingData() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_BASE_ONLY_WITH_MISSING_DATA);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_BASE_ONLY_WITH_MISSING_DATA);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithSingleException() throws Exception {
+    public void shouldProcessDeliveryTimeWithSingleException() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_SINGLE_EXCEPTION);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithSingleExceptionWithMissingData() throws Exception {
+    public void shouldProcessDeliveryTimeWithSingleExceptionWithMissingData() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_WITH_SINGLE_EXCEPTION_WITH_MISSING_DATA);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_SINGLE_EXCEPTION_WITH_MISSING_DATA);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithMultipleExceptions() throws Exception {
+    public void shouldProcessDeliveryTimeWithMultipleExceptions() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_MULTIPLE_EXCEPTIONS);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithMultipleExceptionsWithMissingDate() throws Exception {
+    public void shouldProcessDeliveryTimeWithMultipleExceptionsWithMissingDate() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_WITH_MULTIPLE_EXCEPTIONS_WITH_MISSING_DATE);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_MULTIPLE_EXCEPTIONS_WITH_MISSING_DATE);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithPartialWeekException() throws Exception {
+    public void shouldProcessDeliveryTimeWithPartialWeekException() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_WITH_PARTIAL_WEEK_EXCEPTION);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_PARTIAL_WEEK_EXCEPTION);
     }
 
     @Test
-    public void shouldProcessDeliveryTimeWithAllZeros() throws Exception {
+    public void shouldProcessDeliveryTimeWithAllZeros() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_ZERO_TIME);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_ZERO_TIME);
     }
 
     @Test
-    public void shouldBeAbleToAddTradingHours() throws Exception {
+    public void shouldBeAbleToAddTradingHours() throws URISyntaxException, IOException, InterruptedException {
         shouldProcessNoTradingHours();
         reset();
         shouldProcessDeliveryTimeWithSingleException();
     }
 
     @Test
-    public void shouldBeAbleToRemoveTradingHours() throws Exception {
+    public void shouldBeAbleToRemoveTradingHours() throws URISyntaxException, IOException, InterruptedException {
         shouldProcessDeliveryTimeWithSingleException();
         reset();
         shouldProcessNoTradingHours();
     }
 
     @Test
-    public void shouldBeAbleToAddExceptions() throws Exception {
+    public void shouldBeAbleToAddExceptions() throws URISyntaxException, IOException, InterruptedException {
         shouldProcessDeliveryTimeWithBaseOnly();
         reset();
         shouldProcessDeliveryTimeWithMultipleExceptions();
     }
 
     @Test
-    public void shouldBeAbleToRemoveExceptions() throws Exception {
+    public void shouldBeAbleToRemoveExceptions() throws URISyntaxException, IOException, InterruptedException {
         shouldProcessDeliveryTimeWithMultipleExceptions();
         reset();
         shouldProcessDeliveryTimeWithBaseOnly();
     }
 
     @Test
-    public void shouldBeAbleToChangeExceptionsToMore() throws Exception {
+    public void shouldBeAbleToChangeExceptionsToMore() throws URISyntaxException, IOException, InterruptedException {
         shouldProcessDeliveryTimeWithPartialWeekException();
         reset();
         shouldProcessDeliveryTimeWithMultipleExceptions();
     }
 
     @Test
-    public void shouldBeAbleToChangeExceptionsToLess() throws Exception {
+    public void shouldBeAbleToChangeExceptionsToLess() throws URISyntaxException, IOException, InterruptedException {
         shouldProcessDeliveryTimeWithMultipleExceptions();
         reset();
         shouldProcessDeliveryTimeWithPartialWeekException();
     }
 
     @Test
-    public void shouldAddLocationTime() throws InterruptedException {
+    public void shouldAddLocationTime() throws InterruptedException, IOException {
         addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
 
         processMessagesInOrder();
@@ -270,7 +270,7 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldUpdateLocationTime() throws InterruptedException {
+    public void shouldUpdateLocationTime() throws InterruptedException, IOException {
         addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
         addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_UPDATED);
 
@@ -280,7 +280,7 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldNotUpdateOutdatedLocationTimes() throws InterruptedException {
+    public void shouldNotUpdateOutdatedLocationTimes() throws InterruptedException, IOException {
         addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
         addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_OUTDATED);
 
@@ -290,7 +290,7 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldUpdateDuplicateLocationTimes() throws InterruptedException {
+    public void shouldUpdateDuplicateLocationTimes() throws InterruptedException, IOException {
         addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_INITIAL);
         addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_DUPLICATE);
 
@@ -300,7 +300,7 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldAddLocationTimeForMultipleSites() throws InterruptedException {
+    public void shouldAddLocationTimeForMultipleSites() throws InterruptedException, IOException {
         addMessage(MESSAGE_SEQUENCE_THREE_LOCATIONS_INITIAL);
 
         processMessagesInOrder();
@@ -309,7 +309,7 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldOnlyUpdateLocationTimesWithOldTimestamp() throws InterruptedException {
+    public void shouldOnlyUpdateLocationTimesWithOldTimestamp() throws InterruptedException, IOException {
         addMessage(MESSAGE_SEQUENCE_THREE_LOCATIONS_INITIAL);
         addMessage(MESSAGE_SEQUENCE_SINGLE_LOCATION_UPDATED);
         addMessage(MESSAGE_SEQUENCE_THREE_LOCATIONS_UPDATED);
@@ -320,7 +320,7 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldProcessWithDefaultValuesForMissingHeaderData() throws Exception {
+    public void shouldProcessWithDefaultValuesForMissingHeaderData() throws InterruptedException, URISyntaxException, IOException {
         sendMessage(MESSAGE_CONTENT_WITH_MISSING_HEADER_DATA);
         assertStoredLocationTimeIsAs(RESULT_CONTENT_WITH_MISSING_HEADER_DATA);
     }
@@ -330,7 +330,7 @@ public class LocationTimesExtractAcceptanceTest {
         assertThat(uniqueStartTimes.size()).isEqualTo(expectedUpdates);
     }
 
-    private void addMessage(final String fileName) {
+    private void addMessage(final String fileName) throws IOException {
         final LocationMessage message = buildLocationMessageFromFile(fileName);
         messages.add(message);
     }
@@ -340,7 +340,7 @@ public class LocationTimesExtractAcceptanceTest {
         processedLocationTimes.clear();
     }
 
-    private LocationMessage buildLocationMessageFromFile(final String fileName) {
+    private LocationMessage buildLocationMessageFromFile(final String fileName) throws IOException {
         final String fileContent = FileUtils.readFile(fileName);
         final I005Message i005Message = unmarshalMessage(fileContent);
         final List<String> locationIds = getLocationIdsFromSites(i005Message.getPayload().getSite());
@@ -414,7 +414,7 @@ public class LocationTimesExtractAcceptanceTest {
         }
     }
 
-    private void sendMessage(String messageFileName) throws InterruptedException {
+    private void sendMessage(String messageFileName) throws InterruptedException, IOException {
         addMessage(messageFileName);
         processMessagesInOrder();
     }

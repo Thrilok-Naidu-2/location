@@ -24,14 +24,14 @@ public class DataReconciliationHelperTest {
 
 	@Test
 	public void testGetInstantForDateTimeIfDateTimeIsCorrectValue() {
-		assertEquals(DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString(), TIMESTAMP);
+		assertEquals(TIMESTAMP, DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString());
 	}
 
 	@Test
 	public void testGetRoundedInstantForDateTimeIfDateTimeIsCorrectValue() {
 		assertAll("Test Ceiling & Flooring for Time Component of DateTime Instant",
-				() -> assertEquals(DataReconciliationHelper.getRoundedInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN, LocalTime.MIN).toString(), FLOORED_TIMESTAMP, "Flooring Failed"),
-				() -> assertEquals(DataReconciliationHelper.getRoundedInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN, LocalTime.MAX).toString(), CEILED_TIMESTAMP, "Ceiling Failed")
+				() -> assertEquals(FLOORED_TIMESTAMP, DataReconciliationHelper.getRoundedInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN, LocalTime.MIN).toString(), "Flooring Failed"),
+				() -> assertEquals(CEILED_TIMESTAMP, DataReconciliationHelper.getRoundedInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN, LocalTime.MAX).toString(), "Ceiling Failed")
 		);
 
 	}
@@ -39,10 +39,9 @@ public class DataReconciliationHelperTest {
 	@Test
 	public void testGetInstantForDateTimeIThrowExceptionForWrongDate() {
 		assertThrows(DateTimeParseException.class,
-				() -> assertEquals(DataReconciliationHelper
+				() -> assertEquals(TIMESTAMP, DataReconciliationHelper
 							.getInstantForDateTime("11.11.2011 11.11:11",
-									DATETIME_PATTERN).toString(),
-							TIMESTAMP));
+									DATETIME_PATTERN).toString()));
 	}
 
 	@Test

@@ -14,6 +14,9 @@ public class LocationFactory {
 
     static ProjectionFactory factory = new SpelAwareProxyProjectionFactory();
 
+    LocationFactory() {
+    }
+
     public static List<Location> getLocationIdWithSapCodeList() {
 
         List<Location> locationList = new ArrayList<>();

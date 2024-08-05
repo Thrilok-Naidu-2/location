@@ -31,7 +31,7 @@ dependencies {
     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind'
 
 
-    implementation "com.marksandspencer:common-utils:2.7.13"
+    implementation "com.marksandspencer:common-utils:2.7.18"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
     implementation "org.javers:javers-core:5.15.0"
     implementation "org.springframework.kafka:spring-kafka"
@@ -48,7 +48,7 @@ dependencies {
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
 
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
 

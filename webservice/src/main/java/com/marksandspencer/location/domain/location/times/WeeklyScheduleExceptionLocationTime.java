@@ -1,6 +1,8 @@
-package com.marksandspencer.dataextract.domain.location.times;
+package com.marksandspencer.location.domain.location.times;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
@@ -11,23 +13,31 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.time.LocalDate;
 
-public class WeeklyScheduleException {
+@JsonPropertyOrder({
+		"validFrom",
+		"validTo",
+		"exception"
+        })
+public class WeeklyScheduleExceptionLocationTime {
 
+	@JsonProperty
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate validFrom;
 
+	@JsonProperty
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate validTo;
 
 	@JsonInclude(JsonInclude.Include.NON_NULL)
-	private WeeklyScheduleForException exception;
+	@JsonProperty
+	private WeeklyScheduleForExceptionLocationTime exception;
 
-	public WeeklyScheduleException() {
+	public WeeklyScheduleExceptionLocationTime() {
 	}
 
-	public WeeklyScheduleException(final LocalDate validFrom, final LocalDate validTo, final WeeklyScheduleForException exception) {
+	public WeeklyScheduleExceptionLocationTime(final LocalDate validFrom, final LocalDate validTo, final WeeklyScheduleForExceptionLocationTime exception) {
 		this.validFrom = validFrom;
 		this.validTo = validTo;
 		setException(exception);
@@ -49,15 +59,15 @@ public class WeeklyScheduleException {
 		this.validTo = validTo;
 	}
 
-	public WeeklyScheduleForException getException() {
+	public WeeklySchedule getException() {
 		return exception;
 	}
 
-	public void setException(final WeeklyScheduleForException exception) {
+	public void setException(final WeeklyScheduleForExceptionLocationTime exception) {
 		this.exception = isAnyDaySet(exception) ? exception : null;
 	}
 
-	private static boolean isAnyDaySet(final WeeklyScheduleForException exception) {
+	private static boolean isAnyDaySet(final WeeklyScheduleForExceptionLocationTime exception) {
 		return exception != null && (exception.getSunday() != null || exception.getMonday() != null || exception.getTuesday() != null || exception.getWednesday() != null || exception.getThursday() != null || exception.getFriday() != null || exception.getSaturday() != null);
 	}
 
@@ -71,7 +81,7 @@ public class WeeklyScheduleException {
 			return false;
 		}
 
-		final WeeklyScheduleException that = (WeeklyScheduleException) o;
+		final WeeklyScheduleExceptionLocationTime that = (WeeklyScheduleExceptionLocationTime) o;
 
 		return new EqualsBuilder()
 				.append(validFrom, that.validFrom)

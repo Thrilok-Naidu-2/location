@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.io.IOException;
 import java.util.List;
 
 import static org.mockito.Mockito.mock;
@@ -32,13 +33,13 @@ public class MetaDataParserTest {
 		metaDataParser = new MetaDataParser(new CommonUtils(), locationGroupsMetaDataRepository);
 	}
 
-	private I0006Message buildI0006MessageObjectFromI006Xml(final String xmlfileName) {
+	private I0006Message buildI0006MessageObjectFromI006Xml(final String xmlfileName) throws IOException {
 		final String fileContent = FileUtils.readFile(xmlfileName);
 		return (I0006Message) FileUtils.convertXmlStringToObject(fileContent, I0006Message.class);
 	}
 
 	@Test
-	public void testMetaDataForClsmas03() {
+	public void testMetaDataForClsmas03() throws IOException {
 		I0006Message message = buildI0006MessageObjectFromI006Xml(I006_CLSMAS03_MESSAGE);
 		List<LocationGroupsMetaData> actualMetaData = metaDataParser.parse(message);
 		List<LocationGroupsMetaData> expectedMetaData = LocationGroupsMetaDataFactory.getClsmas03MetaDataList();
@@ -46,7 +47,7 @@ public class MetaDataParserTest {
 	}
 
 	@Test
-	public void testMetaDataForClfmas01() {
+	public void testMetaDataForClfmas01() throws IOException {
 		I0006Message message = buildI0006MessageObjectFromI006Xml(I006_CLFMAS01_MESSAGE);
 		List<LocationGroupsMetaData> actualMetaData = metaDataParser.parse(message);
 		List<LocationGroupsMetaData> expectedMetaData = LocationGroupsMetaDataFactory.getClfmas01MetaDataList();
@@ -54,7 +55,7 @@ public class MetaDataParserTest {
 	}
 
 	@Test
-	public void testIfGroupNameDescriptionIsSetForClsmas03() {
+	public void testIfGroupNameDescriptionIsSetForClsmas03() throws IOException {
 		I0006Message message = buildI0006MessageObjectFromI006Xml(I006_CLSMAS03_MESSAGE);
 		List<LocationGroupsMetaData> actualMetaData = metaDataParser.parse(message);
 		List<LocationGroupsMetaData> expectedMetaData = LocationGroupsMetaDataFactory.getClsmas03MetaDataList();
@@ -63,7 +64,7 @@ public class MetaDataParserTest {
 	}
 
 	@Test
-	public void testIfSiteIdIsSetForClfmas01() {
+	public void testIfSiteIdIsSetForClfmas01() throws IOException {
 		I0006Message message = buildI0006MessageObjectFromI006Xml(I006_CLFMAS01_MESSAGE);
 		List<LocationGroupsMetaData> actualMetaData = metaDataParser.parse(message);
 		List<LocationGroupsMetaData> expectedMetaData = LocationGroupsMetaDataFactory.getClfmas01MetaDataList();

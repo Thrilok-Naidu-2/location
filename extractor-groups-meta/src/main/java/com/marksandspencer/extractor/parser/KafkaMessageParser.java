@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
+import com.marksandspencer.extractor.exception.InvalidXMLException;
 import com.marksandspencer.helper.FileUtils;
 import com.thoughtworks.xstream.XStream;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -23,17 +24,17 @@ public class KafkaMessageParser {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public I0006Message unmarshalI0006Message(final ConsumerRecord<?, ?> record) {
+    public I0006Message unmarshalI0006Message(final ConsumerRecord<?, ?> consumerRecord) {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
-            MDC.put("offset", Objects.toString(record.offset()));
+            MDC.put("offset", Objects.toString(consumerRecord.offset()));
             logger.info("Reading message from Kafka");
-            I0006Message i0006Message = (I0006Message) FileUtils.convertXmlStringToObject((String) record.value(), I0006Message.class);
+            I0006Message i0006Message = (I0006Message) FileUtils.convertXmlStringToObject((String) consumerRecord.value(), I0006Message.class);
             logger.debug("Message successfully read from Kafka");
             return i0006Message;
         } catch (Exception e) {
             logger.error("Invalid XML. Unable to read message from Kafka", e);
-            throw e;
+            throw new InvalidXMLException("Invalid XML. Unable to read message from Kafka");
         }
     }
 }

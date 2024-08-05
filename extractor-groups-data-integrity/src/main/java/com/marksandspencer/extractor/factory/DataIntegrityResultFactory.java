@@ -9,12 +9,17 @@ import java.util.List;
 
 public class DataIntegrityResultFactory {
 
+	DataIntegrityResultFactory() {
+	}
+
+	public static final String CLSMAS03 = "CLSMAS03";
+
 	public static List<DataIntegrityResult> createDataIntegrityResultsList() {
 
 		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<DataIntegrityResult>();
-		dataIntegrityResults.add(createDataIntegrityResult( "CLSMAS03", "0000001261238875"));
-		dataIntegrityResults.add(createDataIntegrityResult( "CLSMAS03", "0000001261238876"));
-		dataIntegrityResults.add(createDataIntegrityResult( "CLSMAS03", "0000001261238878"));
+		dataIntegrityResults.add(createDataIntegrityResult(CLSMAS03, "0000001261238875"));
+		dataIntegrityResults.add(createDataIntegrityResult(CLSMAS03, "0000001261238876"));
+		dataIntegrityResults.add(createDataIntegrityResult(CLSMAS03, "0000001261238878"));
 		return dataIntegrityResults;
 
 	}

@@ -13,11 +13,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -39,7 +39,7 @@ public class I0006MessageUpdateParserTest {
     @InjectMocks
     private I0006MessageUpdateParser i0006MessageUpdateParser = new I0006MessageUpdateParser(new I0006MessageValidator(), new CommonUtils());
 
-    private I0006Message buildI0006MessageObjectFromI006Xml(final String xmlfileName) {
+    private I0006Message buildI0006MessageObjectFromI006Xml(final String xmlfileName) throws IOException {
         final String fileContent = FileUtils.readFile(xmlfileName);
         return (I0006Message) FileUtils.convertXmlStringToObject(fileContent, I0006Message.class);
     }
@@ -54,54 +54,54 @@ public class I0006MessageUpdateParserTest {
     }
 
     @Test
-    public void shouldParseValidI006E1klahmMessageWithLocationGroupAlone() {
+    public void shouldParseValidI006E1klahmMessageWithLocationGroupAlone() throws IOException {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1KLAHM_MESSAGES_FOR_CONTENT_WITH_REQUIRED_FIELDS_XML);
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
-        assertTrue(wrapper.getLocationGroupList().size() == 1);
-        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
+        assertEquals(1, wrapper.getLocationGroupList().size());
+        assertEquals(0, wrapper.getGlnLocationGroupsList().size());
     }
 
     @Test
-    public void shouldNotParseI006E1klahmMessageWithInvalidParentGroup() {
+    public void shouldNotParseI006E1klahmMessageWithInvalidParentGroup() throws IOException {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1KLAHM_MESSAGE_CONTENT_WITH_INVALID_PARENT_GROUP);
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
-        assertTrue(wrapper.getLocationGroupList().size() == 0);
-        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
+        assertEquals(0, wrapper.getLocationGroupList().size());
+        assertEquals(0, wrapper.getGlnLocationGroupsList().size());
     }
 
     @Test
-    public void shouldParseI006E1klahmMessageWithoutGroupName() {
+    public void shouldParseI006E1klahmMessageWithoutGroupName() throws IOException {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1KLAHM_MESSAGE_CONTENT_WITHOUT_GROUP_NAME);
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
-        assertTrue(wrapper.getLocationGroupList().size() == 1);
-        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
+        assertEquals(1, wrapper.getLocationGroupList().size());
+        assertEquals(0, wrapper.getGlnLocationGroupsList().size());
         assertEquals(LoggingConstants.STRING_NOT_DEFINED, wrapper.getLocationGroupList().get(0).getGroupName());
     }
 
     @Test
-    public void shouldParseValidI006E1oclfmMessageWithLocationsGroupsAlone() {
+    public void shouldParseValidI006E1oclfmMessageWithLocationsGroupsAlone() throws IOException {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1OCLFM_MESSAGES_FOR_CONTENT_WITH_REQUIRED_FIELDS_XML);
         when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(getCacheList());
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
-        assertTrue(wrapper.getLocationGroupList().size() == 0);
-        assertTrue(wrapper.getGlnLocationGroupsList().size() == 1);
+        assertEquals(0, wrapper.getLocationGroupList().size());
+        assertEquals(1, wrapper.getGlnLocationGroupsList().size());
         assertEquals("5012068002952", wrapper.getGlnLocationGroupsList().get(0).getId());
     }
 
     @Test
-    public void shouldNotParseValidI006E1oclfmMessageWhenCacheEntryMissing() {
+    public void shouldNotParseValidI006E1oclfmMessageWhenCacheEntryMissing() throws IOException {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1OCLFM_MESSAGES_FOR_CONTENT_WITH_REQUIRED_FIELDS_XML);
         when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(new ArrayList(0));
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
-        assertTrue(wrapper.getLocationGroupList().size() == 0);
-        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
+        assertEquals(0, wrapper.getLocationGroupList().size());
+        assertEquals(0, wrapper.getGlnLocationGroupsList().size());
     }
 
     @Test
-    public void shouldNotParseI006E1oclfmMessageWithInvalidSapsiteCode() {
+    public void shouldNotParseI006E1oclfmMessageWithInvalidSapsiteCode() throws IOException {
         I0006Message message = buildI0006MessageObjectFromI006Xml(I0006_E1OCLFM_MESSAGES_WITH_INVALID_SAPSITE_CODE_XML);
         UpdateParseResultsWrapper wrapper = i0006MessageUpdateParser.parse(message);
-        assertTrue(wrapper.getLocationGroupList().size() == 0);
-        assertTrue(wrapper.getGlnLocationGroupsList().size() == 0);
+        assertEquals(0, wrapper.getLocationGroupList().size());
+        assertEquals(0, wrapper.getGlnLocationGroupsList().size());
     }
 }

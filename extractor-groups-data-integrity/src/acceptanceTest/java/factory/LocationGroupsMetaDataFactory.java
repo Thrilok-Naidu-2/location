@@ -11,6 +11,8 @@ import java.util.Arrays;
 
 public class LocationGroupsMetaDataFactory {
 
+    LocationGroupsMetaDataFactory() {
+    }
 
     public static LocationGroupsMetaData getClsmas03MetaData() {
 

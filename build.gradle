@@ -1,7 +1,7 @@
 plugins {
     id "application"
     id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
-    id "org.springframework.boot"                           version "2.7.13"
+    id "org.springframework.boot"                           version "2.7.18"
     id "io.spring.dependency-management"                    version "1.1.2"
     id "com.marksandspencer.acceptance-test"                version "7.3.3"           apply false
     id "com.marksandspencer.integration-test"               version "7.3.3"           apply false
@@ -16,12 +16,15 @@ subprojects {
     // same for all subprojects
     repositories {
         mavenCentral()
-        maven{
+        maven {
             credentials {
                 username repoManagerUsername
                 password repoManagerPassword
             }
             url  "${repoManagerUrl}/DigitalInnovation/service-whisks/"
+        }
+        maven() {
+            url "https://packages.confluent.io/maven/"
         }
     }
 }
@@ -37,7 +40,7 @@ configure(subprojects.findAll {!it.name.isEmpty()}) {
     apply plugin: "checkstyle"
     apply plugin: "io.spring.dependency-management"
     apply plugin: "org.springframework.boot"
-    sourceCompatibility = JavaVersion.VERSION_11
+    sourceCompatibility = JavaVersion.VERSION_17
 
     dependencies {
         implementation "org.springframework.boot:spring-boot-autoconfigure"
@@ -116,11 +119,11 @@ configure(subprojects.findAll {it.name !in ["stackTest"]}) {
     }
 
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-    def registry = lookupESRegistryHost();
+    def registry = lookupESRegistryHost
 
     jib {
         from {
-            image = "gcr.io/distroless/java11-debian11:latest"
+            image = "gcr.io/distroless/java17-debian12:latest"
         }
         to {
             image = "${registry}/${rootProject.name}-${name}"

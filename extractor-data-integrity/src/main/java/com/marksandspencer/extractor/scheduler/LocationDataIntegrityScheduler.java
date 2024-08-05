@@ -40,9 +40,9 @@ public class LocationDataIntegrityScheduler {
         List<String> sourceTransactionIds = dataIntegrityResults.stream().map((dataIntegrityResult -> dataIntegrityResult.getSourceTransactionId())).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(dataIntegrityResults)) {
             dataIntegrityRepository.deleteAll(dataIntegrityResults);
-            logger.debug("List of deleted data integrity document by scheduler: " + sourceTransactionIds);
+            logger.debug("List of deleted data integrity document by scheduler: {}", sourceTransactionIds);
         } else {
-            logger.debug("There is no document to delete for scheduler : " + sourceTransactionIds);
+            logger.debug("There is no document to delete for scheduler : {}", sourceTransactionIds);
         }
     }
 }

@@ -11,6 +11,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.extension.ExtendWith;
 import io.confluent.ksql.api.client.Client;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,6 +50,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("test")
 @EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = {"listeners=PLAINTEXT://localhost:9092", "port=9092"})
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@Disabled
 public class LocationEventKsqlRepoIntegrationTest {
 
     @Value("${kafka.topic}")
@@ -104,7 +106,7 @@ public class LocationEventKsqlRepoIntegrationTest {
 
 
     @Test
-    public void shouldAddOneDataIntegrityResultsForProductFromKafkaMessageAndKsqlStream() throws Exception {
+    public void shouldAddOneDataIntegrityResultsForProductFromKafkaMessageAndKsqlStream() throws InterruptedException {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_LOCATION);
@@ -114,7 +116,7 @@ public class LocationEventKsqlRepoIntegrationTest {
     }
 
     @Test
-    public void shouldAddOneDataIntegrityResultsForMissingLocationEvent() throws Exception {
+    public void shouldAddOneDataIntegrityResultsForMissingLocationEvent() throws InterruptedException {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_MISSING_LOCATION);

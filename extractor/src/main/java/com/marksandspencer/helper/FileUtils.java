@@ -17,15 +17,18 @@ import java.net.URL;
  */
 public class FileUtils {
 
-    public static File getFile(final String fileName) {
+    FileUtils() {
+    }
+
+    public static File getFile(final String fileName) throws FileNotFoundException {
         final URL resource = FileUtils.class.getClassLoader().getResource(fileName);
         if (resource == null) {
-            throw  new RuntimeException("File \"" + fileName + "\" not found");
+            throw  new FileNotFoundException("File \"" + fileName + "\" not found");
         }
         return new File(resource.getFile());
     }
 
-    public static String readFile(final String fileName) {
+    public static String readFile(final String fileName) throws FileNotFoundException {
         final StringBuilder builder = new StringBuilder();
         try (BufferedReader br = new BufferedReader((new FileReader(getFile(fileName))))) {
             String currentLine;
@@ -33,10 +36,8 @@ public class FileUtils {
                 builder.append(currentLine);
             }
             return builder.toString();
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException(e);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new FileNotFoundException(e.toString());
         }
     }
 
@@ -60,12 +61,12 @@ public class FileUtils {
         return convertXmlStringToObject(xml, className , false , null);
     }
 
-    public static Object convertXmlFileToObject(final String fileName, final Class className) {
+    public static Object convertXmlFileToObject(final String fileName, final Class className) throws FileNotFoundException {
         return convertXmlFileToObject(fileName, className , false , null);
     }
 
     //Overloaded method
-    public static Object convertXmlFileToObject(final String fileName, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
+    public static Object convertXmlFileToObject(final String fileName, final Class className, final boolean isClassAliasNeeded , final String classAliasName) throws FileNotFoundException {
         final String xml = readFile(fileName);
         return convertXmlStringToObject(xml, className, isClassAliasNeeded, classAliasName);
 

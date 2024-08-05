@@ -49,8 +49,6 @@ public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
 
-	private static final String V2 = "v2/";
-
 	private static final String DEFAULT_LOCATION_ID = LocationFactory.DEFAULT_LOCATION_ID;
 
 	@Autowired
@@ -75,8 +73,6 @@ public class DownstreamIntegrationTest {
 
 	private final String getLocationPathId = "id/";
 
-	private final String getLocationPathName = "name/";
-
 	private final String locationTimesPath = "times/";
 
 	private final String sapSiteCodePath = "sapSiteCode/";
@@ -100,8 +96,6 @@ public class DownstreamIntegrationTest {
 	private String mockLocationName = "Do";
 
 	private String mockSalesOrganisation = "1000";
-
-	private String mockSapSiteCode = "0106";
 
 	private static final String APPLICATION_NAME_HEADER = "Application-Name";
 

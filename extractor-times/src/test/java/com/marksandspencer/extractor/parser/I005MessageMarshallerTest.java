@@ -7,6 +7,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.io.IOException;
+
 import static com.marksandspencer.helper.FileUtils.readFile;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -27,7 +29,7 @@ public class I005MessageMarshallerTest {
 	private I005MessageMarshaller i005MessageMarshaller = new I005MessageMarshaller();
 
 	@Test
-	public void successsfulUnmarshalling() {
+	public void successsfulUnmarshalling() throws IOException {
 
 		String i005MessageContent = readFile(MESSAGE_TO_UNMARSHAL);
 
@@ -39,7 +41,7 @@ public class I005MessageMarshallerTest {
 	}
 
 	@Test
-	public void unmarshallingShouldFailForEmptyMessage() {
+	public void unmarshallingShouldFailForEmptyMessage() throws IOException {
 
 		String i005MessageContent = readFile(EMPTY_MESSAGE);
 
@@ -50,7 +52,7 @@ public class I005MessageMarshallerTest {
 	}
 
 	@Test
-	public void unmarshallingShouldFailForNonXmlMessage() {
+	public void unmarshallingShouldFailForNonXmlMessage() throws IOException {
 
 		String i005MessageContent = readFile(NON_XML_MESSAGE);
 

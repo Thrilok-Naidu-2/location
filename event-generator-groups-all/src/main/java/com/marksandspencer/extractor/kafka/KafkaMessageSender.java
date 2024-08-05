@@ -11,6 +11,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
 
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 
 @Component
@@ -28,18 +29,21 @@ public class KafkaMessageSender {
 		this.kafkaTemplate = kafkaTemplate;
 	}
 
-	public LocationGroupsEvent sendMessage(final LocationGroupsEvent locationGroupsEvent) throws Exception {
+	public LocationGroupsEvent sendMessage(final LocationGroupsEvent locationGroupsEvent) throws ExecutionException, InterruptedException {
 		try {
 			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", locationGroupsEvent, topic);
 			ProducerRecord<String, LocationGroupsEvent> producerRecord = new ProducerRecord<>(topic, locationGroupsEvent);
-			Future<SendResult<String, LocationGroupsEvent>> record = kafkaTemplate.send(producerRecord);
-			RecordMetadata metadata = record.get().getRecordMetadata();
-			logger.info("Recording partition: {}, offset: {} , topic: {}", metadata.partition(), metadata.offset(), metadata.topic());
-			logger.info("event generated successfully for locationGroup Id: " + locationGroupsEvent.getData().getLocationId() + ", IDoc no: " + locationGroupsEvent.getIdoc() + ", offset: " + metadata.offset() + " , topic:" + metadata.topic());
+			Future<SendResult<String, LocationGroupsEvent>> futureSendResult = kafkaTemplate.send(producerRecord);
+			RecordMetadata metadata = futureSendResult.get().getRecordMetadata();
+			String topicName = metadata.topic();
+			logger.info("Recording partition: {}, offset: {} , topic: {}", metadata.partition(), metadata.offset(), topicName);
+			logger.info("event generated successfully for locationGroup Id: {}, IDoc no: {}, offset: {}, topic: {}", locationGroupsEvent.getData().getLocationId(), locationGroupsEvent.getIdoc(), metadata.offset(), topicName);
 			kafkaTemplate.flush();
+		} catch (InterruptedException interruptedException) {
+			logger.error("Kafka event generation failed for locationGroup Id: {}, IDoc no: {} with exception: {}", locationGroupsEvent.getData().getLocationId(), locationGroupsEvent.getIdoc(), interruptedException.getMessage());
+			Thread.currentThread().interrupt();
 		} catch (Exception exception) {
-			logger.error("Kafka event generation failed for locationGroup Id: " + locationGroupsEvent.getData().getLocationId() + ", IDoc no: " + locationGroupsEvent.getIdoc() + " with exception: " + exception.getMessage());
-			throw exception;
+			logger.error("Kafka event generation failed for locationGroup Id: {}, IDoc no: {} with exception: {}", locationGroupsEvent.getData().getLocationId(), locationGroupsEvent.getIdoc(), exception.getMessage());
 		}
 		return locationGroupsEvent;
 	}

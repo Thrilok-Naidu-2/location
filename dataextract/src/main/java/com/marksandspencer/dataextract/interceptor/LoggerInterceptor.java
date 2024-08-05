@@ -22,7 +22,7 @@ public class LoggerInterceptor implements HandlerInterceptor {
             LOGGER.info("Application-Name header is missing in request headers {} for the URI {}",
                     request.getHeaderNames(), request.getRequestURI());
             //TODO: to be enabled once application name request header is made mandatory. Details ref. MFS-1717.
-            //throw new RequestHeaderMissingException("Application Name is missing in Request Header");
+            //throw new RequestHeaderMissingException("Application Name is missing in Request Header")
         } else {
             LOGGER.info("Application-Name is {} from request header for the URI {}",
                     applicationName, request.getRequestURI());
@@ -32,11 +32,11 @@ public class LoggerInterceptor implements HandlerInterceptor {
 
     @Override
     public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
-
+       // Empty Body
     }
 
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
-
+        // Empty Body
     }
 }

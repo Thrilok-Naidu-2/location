@@ -81,7 +81,7 @@ public class I0006MessageUpdateParser {
                 LocationGroup locationGroup = new LocationGroup();
                 locationGroup.setLocationGroupId((String) this.commonUtils.requiredFieldConversion(e1klahm.getClazz(), "groupId"));
                 locationGroup.setMessageId(retrieveMessageId(header));
-                locationGroup.setOffset(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
+                locationGroup.setOffset(MDC.get(LocationGroupsExtractor.OFFSET));
                 locationGroup.setIdocNumber(retrieveIdocNumber(idoc));
                 locationGroup.setLastUpdatedSource(retrieveMessageTimestamp(header));
                 locationGroup.setParentGroupId(parentGroupType);
@@ -136,7 +136,7 @@ public class I0006MessageUpdateParser {
                         GlnLocationGroups glnLocationGroups = new GlnLocationGroups();
                         glnLocationGroups.setMessageId(retrieveMessageId(header));
                         glnLocationGroups.setOffsets(new ArrayList<>());
-                        glnLocationGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.MDC_KEY_OFFSET));
+                        glnLocationGroups.getOffsets().add(MDC.get(LocationGroupsExtractor.OFFSET));
                         glnLocationGroups.setIdocNumber(retrieveIdocNumber(idoc));
                         glnLocationGroups.setLastUpdatedSource(retrieveMessageTimestamp(header));
                         glnLocationGroups.setId((String) this.commonUtils.requiredFieldConversion(locationId, "id"));

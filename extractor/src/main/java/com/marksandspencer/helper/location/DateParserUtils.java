@@ -17,6 +17,11 @@ public class DateParserUtils {
 
     private static final  Logger logger = LoggerFactory.getLogger(DateParserUtils.class);
 
+    private static final  String EXCEPTION = "Exception : {}";
+
+    DateParserUtils() {
+    }
+
     public static LocalDate formatDate(final String dateString) {
         if ( dateString == null) {
             return  null;
@@ -26,10 +31,10 @@ public class DateParserUtils {
             try {
                 return LocalDate.parse(dateString, DateTimeFormatter.BASIC_ISO_DATE);
             } catch (DateTimeParseException parseException) {
-                logger.error("Exception :" + parseException.getMessage());
+                logger.error(EXCEPTION, parseException.getMessage());
                 return null;
             } catch (Exception exception) {
-                logger.error("Exception :" + exception.getMessage());
+                logger.error(EXCEPTION, exception.getMessage());
                 return null;
             }
         }
@@ -44,10 +49,10 @@ public class DateParserUtils {
             try {
                 return InstantUtils.fromIsoDateTime(dateTimeString);
             } catch (DateTimeParseException parseException) {
-                logger.error("Exception :" + parseException.getMessage());
+                logger.error(EXCEPTION, parseException.getMessage());
                 return null;
             } catch (Exception exception) {
-                logger.error("Exception :" + exception.getMessage());
+                logger.error(EXCEPTION, exception.getMessage());
                 return null;
             }
         }

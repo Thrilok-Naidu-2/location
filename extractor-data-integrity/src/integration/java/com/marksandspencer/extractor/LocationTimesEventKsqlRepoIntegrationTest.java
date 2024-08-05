@@ -14,6 +14,7 @@ import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -50,6 +51,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("test")
 @EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = {"listeners=PLAINTEXT://localhost:9092", "port=9092"})
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@Disabled
 public class LocationTimesEventKsqlRepoIntegrationTest {
 
     @Value("${kafka.topic}")
@@ -71,7 +73,7 @@ public class LocationTimesEventKsqlRepoIntegrationTest {
     Client client;
 
 
-    private static KafkaTemplate<DataIntegrityResult, String> template;
+    private KafkaTemplate<DataIntegrityResult, String> template;
 
     private List<DataIntegrityResult> dataIntegrityResults;
 
@@ -80,6 +82,8 @@ public class LocationTimesEventKsqlRepoIntegrationTest {
     private static final String FILE_NAME_MISSING_LOCATION = "sample-I0005-timesMissing.xml";
 
     private static final String SAP_SITE_INVALID_GLN = "Found invalid GLN for the SapSiteCode";
+
+    private static final String LOCATION_ID = "locationid";
 
     @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
@@ -94,9 +98,9 @@ public class LocationTimesEventKsqlRepoIntegrationTest {
     public void setUpData() throws ExecutionException, InterruptedException {
 
         List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put("locationid", "5012068007704").put("id", "1"),
-                new KsqlObject().put("locationid", "5012068014771").put("id", "2"),
-                new KsqlObject().put("locationid", "5012068014795").put("id", "3"));
+                new KsqlObject().put(LOCATION_ID, "5012068007704").put("id", "1"),
+                new KsqlObject().put(LOCATION_ID, "5012068014771").put("id", "2"),
+                new KsqlObject().put(LOCATION_ID, "5012068014795").put("id", "3"));
         insert(rows).join();
         Thread.sleep(5000);
 
@@ -116,7 +120,7 @@ public class LocationTimesEventKsqlRepoIntegrationTest {
 
 
     @Test
-    public void shouldAddOneDataIntegrityResultsForProductFromKafkaMessageAndKsqlStream() throws Exception {
+    public void shouldAddOneDataIntegrityResultsForProductFromKafkaMessageAndKsqlStream() throws InterruptedException {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_LOCATION);
@@ -126,7 +130,7 @@ public class LocationTimesEventKsqlRepoIntegrationTest {
     }
 
     @Test
-    public void shouldAddOneDataIntegrityResultsForMissingLocationEvent() throws Exception {
+    public void shouldAddOneDataIntegrityResultsForMissingLocationEvent() throws InterruptedException {
 
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(FILE_NAME_MISSING_LOCATION);

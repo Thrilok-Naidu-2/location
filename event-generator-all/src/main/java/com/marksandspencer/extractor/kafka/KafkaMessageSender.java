@@ -28,17 +28,20 @@ public class KafkaMessageSender {
         this.kafkaTemplate = kafkaTemplate;
     }
 
-    public void sendMessage(final OutputEvent event) throws Exception {
+    public void sendMessage(final OutputEvent event) {
         try {
 			ProducerRecord<String, OutputEvent> producerRecord = new ProducerRecord<>(topic, event);
-			Future<SendResult<String, OutputEvent>> record = kafkaTemplate.send(producerRecord);
-			RecordMetadata metadata = record.get().getRecordMetadata();
-			logger.info("Recording partition: {}, offset: {} , topic: {}", metadata.partition(), metadata.offset(), metadata.topic());
-			logger.info("event generated successfully for location Id: " + event.getData().getLocationId() + ", IDoc no: " + event.getIdoc() + ", offset: " + metadata.offset() + " , topic:" + metadata.topic());
+			Future<SendResult<String, OutputEvent>> futureSendResult = kafkaTemplate.send(producerRecord);
+			RecordMetadata metadata = futureSendResult.get().getRecordMetadata();
+            String topicName = metadata.topic();
+			logger.info("Recording partition: {}, offset: {} , topic: {}", metadata.partition(), metadata.offset(), topicName);
+			logger.info("event generated successfully for location Id: {}, IDoc no: {}, offset: {}, topic: {}", event.getData().getLocationId(), event.getIdoc(), metadata.offset(), topicName);
 			kafkaTemplate.flush();
+        } catch (InterruptedException exception) {
+            logger.error("Kafka processing failed: {}", exception.getMessage());
+            Thread.currentThread().interrupt();
         } catch (Exception exception) {
-            logger.error("Kafka processing failed: " + exception.getMessage());
-            throw exception;
+            logger.error("Kafka processing failed: {}", exception.getMessage());
         }
     }
 }

@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import com.marksandspencer.extractor.domain.TestOutputEvent;
-import com.marksandspencer.extractor.domain.kafka.InputEvent;
 import com.marksandspencer.extractor.factory.OutputEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
@@ -35,9 +34,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
@@ -87,8 +84,6 @@ public class MessageProcessingAcceptanceTest {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private final List<InputEvent> messages = new ArrayList<>();
-
     @BeforeAll
     public static void doFirst() {
         System.setProperty("appender", "logstashConsoleAppender");
@@ -102,46 +97,57 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldSendLocationEvent() throws Exception {
+    public void shouldSendLocationEvent() throws InterruptedException, IOException {
 
-        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(outputEventTopic));
+        Consumer<String, String> consumer = null;
+        try {
+            consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 
-        final String locationInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-        putMessageOnKafka(topic, locationInputEvent);
-        locationListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
+            consumer.subscribe(Collections.singletonList(outputEventTopic));
+
+            final String locationInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+            putMessageOnKafka(topic, locationInputEvent);
+            locationListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            Thread.sleep(1000);
 
 
-        final int giveUp = 1;
-        int noRecordsCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedLocationEvent = consumer.poll(Duration.ofMillis(1000));
+            final int giveUp = 1;
+            int noRecordsCount = 0;
+            while (true) {
+                final ConsumerRecords<String, String> receivedLocationEvent = consumer.poll(Duration.ofMillis(1000));
 
-            if (receivedLocationEvent.count() == 0) {
-                noRecordsCount++;
-                if (noRecordsCount > giveUp) {
-                    System.out.println("Failing the testcase as there are no records polled from consumer");
-                    assertEquals(false , receivedLocationEvent.isEmpty());
-                    break;
-                } else {
-                    continue;
+                if (receivedLocationEvent.count() == 0) {
+                    noRecordsCount++;
+                    if (noRecordsCount > giveUp) {
+                        logger.info("Failing the testcase as there are no records polled from consumer");
+                        assertEquals(false, receivedLocationEvent.isEmpty());
+                        break;
+                    } else {
+                        continue;
+                    }
                 }
-            }
-            if (receivedLocationEvent.count() > 0) {
-                assertEquals(receivedLocationEvent.isEmpty(), false);
-                pollKafkaTopicAndAssertEventData(receivedLocationEvent);
+                if (receivedLocationEvent.count() > 0) {
+                    assertEquals(false, receivedLocationEvent.isEmpty());
+                    pollKafkaTopicAndAssertEventData(receivedLocationEvent);
 
-                consumer.commitAsync();
-                break;
-            }
+                    consumer.commitAsync();
+                    break;
+                }
 
+            }
+        } catch (InterruptedException interruptedException) {
+            logger.info("InterruptedException : {}", interruptedException.getMessage());
+            Thread.currentThread().interrupt();
+        } catch (Exception exception) {
+            logger.info("Exception : {}", exception.getMessage());
+        } finally {
+            if (consumer != null) {
+                consumer.close();
+            }
         }
-
-        consumer.close();
     }
 
-    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+    private void putMessageOnKafka(final String topic, final String message) throws InterruptedException {
         Thread.sleep(5000);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
     }

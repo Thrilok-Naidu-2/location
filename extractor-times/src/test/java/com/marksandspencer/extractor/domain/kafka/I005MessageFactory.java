@@ -37,7 +37,7 @@ public class I005MessageFactory {
 		return messageId;
 	}
 
-	public static Site i005_site(SiteId siteId, GoodsReceipt base, TradingHoursException... exceptions) {
+	public static Site i005_site(SiteId siteId, GoodsReceipt base, TradingHoursExceptionKafka... exceptions) {
 		return new Site(siteId.getIntlLocNo1(), siteId.getIntLocNo2(), siteId.getIntLocNoInd(), base, asNoNullsList(exceptions));
 	}
 
@@ -49,8 +49,8 @@ public class I005MessageFactory {
 		return new GoodsReceipt(new Validity(sunday, monday, tuesday, wednesday, thursday, friday, saturday));
 	}
 
-	public static TradingHoursException i005_exception(String validFrom, String validTo, TimeRange sunday, TimeRange monday, TimeRange tuesday, TimeRange wednesday, TimeRange thursday, TimeRange friday, TimeRange saturday) {
-		return new TradingHoursException(validFrom, validTo, new Validity(sunday, monday, tuesday, wednesday, thursday, friday, saturday));
+	public static TradingHoursExceptionKafka i005_exception(String validFrom, String validTo, TimeRange sunday, TimeRange monday, TimeRange tuesday, TimeRange wednesday, TimeRange thursday, TimeRange friday, TimeRange saturday) {
+		return new TradingHoursExceptionKafka(validFrom, validTo, new Validity(sunday, monday, tuesday, wednesday, thursday, friday, saturday));
 	}
 
 	public static String i005_validFrom(String validFrom) {

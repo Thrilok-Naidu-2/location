@@ -27,7 +27,7 @@ public class OperationalTimesSchedule {
 
 	private WeeklySchedule base;
 
-	private List<WeeklyScheduleException> exceptions;
+	private List<WeeklyScheduleExceptionLocation> exceptions;
 
 	public WeeklySchedule getBase() {
 		return base;
@@ -36,7 +36,7 @@ public class OperationalTimesSchedule {
 	public OperationalTimesSchedule() {
 	}
 
-	public OperationalTimesSchedule(final Instant lastUpdatedSource, String messageId, final WeeklySchedule base, final List<WeeklyScheduleException> exceptions) {
+	public OperationalTimesSchedule(final Instant lastUpdatedSource, String messageId, final WeeklySchedule base, final List<WeeklyScheduleExceptionLocation> exceptions) {
 		this.lastUpdatedSource = lastUpdatedSource;
 		this.messageId = messageId;
 		this.base = base;
@@ -55,11 +55,11 @@ public class OperationalTimesSchedule {
 		this.base = base;
 	}
 
-	public List<WeeklyScheduleException> getExceptions() {
+	public List<WeeklyScheduleExceptionLocation> getExceptions() {
 		return exceptions;
 	}
 
-	public void setExceptions(final List<WeeklyScheduleException> exceptions) {
+	public void setExceptions(final List<WeeklyScheduleExceptionLocation> exceptions) {
 		this.exceptions = exceptions;
 	}
 

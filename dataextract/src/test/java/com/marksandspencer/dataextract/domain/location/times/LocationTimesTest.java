@@ -68,7 +68,7 @@ public class LocationTimesTest {
 	@Test
 	public void tradingHoursIsNotSetToNullIfExceptionIsSet_constructor() {
 
-		OperationalTimesSchedule tradingHours = new OperationalTimesSchedule(null, null, asList(new WeeklyScheduleException()));
+		OperationalTimesSchedule tradingHours = new OperationalTimesSchedule(null, null, asList(new WeeklyScheduleExceptionLocationTimes()));
 
 		OperationalTimesSchedule setTradingHours = getTradingHoursAfterSetViaConstructor(tradingHours);
 
@@ -78,7 +78,7 @@ public class LocationTimesTest {
 	@Test
 	public void tradingHoursIsNotSetToNullIfExceptionIsSet_setter() {
 
-		OperationalTimesSchedule tradingHours = new OperationalTimesSchedule(null, new WeeklySchedule(), asList(new WeeklyScheduleException()));
+		OperationalTimesSchedule tradingHours = new OperationalTimesSchedule(null, new WeeklySchedule(), asList(new WeeklyScheduleExceptionLocationTimes()));
 
 		OperationalTimesSchedule setTradingHours = getTradingHoursAfterSetViaSetter(tradingHours);
 

@@ -13,6 +13,9 @@ import java.util.List;
 
 public class LocationFactory {
 
+    LocationFactory() {
+    }
+
     static List<LocationGroupsMetaData> metaDataList;
 
     public static List<LocationGroupsMetaData> getClsmas03MetaDataList() {

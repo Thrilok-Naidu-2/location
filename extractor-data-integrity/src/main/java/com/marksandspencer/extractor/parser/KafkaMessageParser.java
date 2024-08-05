@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
+import com.marksandspencer.extractor.exception.DataIntegrityValidationException;
 import com.thoughtworks.xstream.XStream;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
@@ -22,17 +23,15 @@ public class KafkaMessageParser {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public I0882Message unmarshal(final ConsumerRecord<?, ?> record) {
+    public I0882Message unmarshal(final ConsumerRecord<?, ?> consumerRecord) {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
-            MDC.put("offset", Objects.toString(record.offset()));
-            //logger.info("Reading message from Kafka");
-            I0882Message i0882Message  = unmarshal((String) record.value());
-            //logger.info("Message successfully read from Kafka");
+            MDC.put("offset", Objects.toString(consumerRecord.offset()));
+            I0882Message i0882Message  = unmarshal((String) consumerRecord.value());
             return i0882Message;
         } catch (Exception e) {
             logger.error("Invalid XML. Unable to read message from Kafka", e);
-            throw e;
+            throw new DataIntegrityValidationException("Invalid XML. Unable to read message from Kafka");
         }
     }
 

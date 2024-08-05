@@ -11,6 +11,9 @@ import java.time.temporal.TemporalAccessor;
 
 public class DataReconciliationHelper {
 
+	DataReconciliationHelper() {
+	}
+
 	public static Instant getInstantForDateTime(String dateTime, String pattern) {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
 

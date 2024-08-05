@@ -24,13 +24,13 @@ public class KafkaMessageParser {
         this.objectMapper = objectMapper;
     }
 
-    public RawLocationTimesEvent unmarshal(final ConsumerRecord<?, ?> record) {
+    public RawLocationTimesEvent unmarshal(final ConsumerRecord<?, ?> consumerRecord) {
         RawLocationTimesEvent rawLocationTimesEvent = null;
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
-            MDC.put("offset", Objects.toString(record.offset()));
+            MDC.put("offset", Objects.toString(consumerRecord.offset()));
             logger.info("Reading message from Kafka");
-            rawLocationTimesEvent = objectMapper.readValue(record.value().toString(), RawLocationTimesEvent.class);
+            rawLocationTimesEvent = objectMapper.readValue(consumerRecord.value().toString(), RawLocationTimesEvent.class);
 
             logger.info("Message successfully read from Kafka");
 

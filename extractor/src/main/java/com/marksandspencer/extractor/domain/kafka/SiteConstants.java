@@ -12,6 +12,7 @@ import java.util.Map;
  * Created by c2072347 on 27/04/2017.
  */
 public class SiteConstants {
+
     public static final Map<String, String> blockingReasonMap;
 
     public static final Map<String, String> siteCatMap;
@@ -20,9 +21,11 @@ public class SiteConstants {
 
     public static final String DEP_ZSIT = "ZSIT";
 
-    public static final String[] LOCATION_ID = { "0001", "0003", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012", "0013", "0014", "0015", "0016", "0017", "0020"};
+    public static final String[] LOCATION_ID = {"0001", "0003", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012", "0013", "0014", "0015", "0016", "0017", "0020"};
 
     public static final String PARTNERFUNCCODE = "ZO";
+
+    public static final String NOT_DEFINED = "NotDefined";
 
     public static final Map<String, CHType> locationTypeIdCHTypeMap;
 
@@ -37,7 +40,7 @@ public class SiteConstants {
         blockingMap.put("03", "StockManagementApplicationLive");
         blockingMap.put("04", "TemporaryClosure");
         blockingMap.put("05", "SiteClosing");
-        blockingMap.put("NotDefined", "NotDefined");
+        blockingMap.put(NOT_DEFINED, NOT_DEFINED);
 
         blockingReasonMap = Collections.unmodifiableMap(blockingMap);
 
@@ -151,10 +154,13 @@ public class SiteConstants {
         locationTypeMap.put("70", LocationType.WHS_TRAVEL_STORES);
         locationTypeMap.put("71", LocationType.WHS_TRAVEL_STORES);
         locationTypeMap.put("99", LocationType.POS_RETAIL_REF);
-        locationTypeMap.put("NotDefined", LocationType.NOT_DEFINED);
+        locationTypeMap.put(NOT_DEFINED, LocationType.NOT_DEFINED);
 
         locationTypeNameMap = Collections.unmodifiableMap(locationTypeMap);
 
 
+    }
+
+    SiteConstants() {
     }
 }

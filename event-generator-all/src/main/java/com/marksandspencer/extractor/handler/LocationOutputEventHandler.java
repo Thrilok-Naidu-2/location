@@ -23,7 +23,7 @@ public class LocationOutputEventHandler {
 
     public void process(final OutputEvent outputEvent) {
         try {
-            logger.info("Sending Location Event to Kafka :" + outputEvent.toString());
+            logger.info("Sending Location Event to Kafka : {}", outputEvent);
             kafkaMessageSender.sendMessage(outputEvent);
         } catch (Exception e) {
             logger.error("Error occurred while sending Location Event.");

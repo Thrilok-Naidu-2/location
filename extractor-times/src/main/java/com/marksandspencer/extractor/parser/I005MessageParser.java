@@ -3,13 +3,13 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.GoodsReceipt;
 import com.marksandspencer.extractor.domain.kafka.I005Message;
 import com.marksandspencer.extractor.domain.kafka.TimeRange;
-import com.marksandspencer.extractor.domain.kafka.TradingHoursException;
+import com.marksandspencer.extractor.domain.kafka.TradingHoursExceptionKafka;
 import com.marksandspencer.extractor.domain.kafka.Validity;
 import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.domain.persistence.OperationalTimesSchedule;
 import com.marksandspencer.extractor.domain.persistence.ScheduleTimes;
 import com.marksandspencer.extractor.domain.persistence.WeeklySchedule;
-import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleException;
+import com.marksandspencer.extractor.domain.persistence.WeeklyScheduleExceptionLocation;
 import com.marksandspencer.utils.datetime.LocalTimeUtils;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -23,6 +23,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -96,7 +97,7 @@ public class I005MessageParser {
 
 		WeeklySchedule baseSchedule = retrieveBaseSchedule(site.getGoodsReceipt());
 
-		List<WeeklyScheduleException> scheduleExceptions = retrieveScheduleExceptions(site.getTradingHoursExceptions());
+		List<WeeklyScheduleExceptionLocation> scheduleExceptions = retrieveScheduleExceptions(site.getTradingHoursExceptions());
 
 		OperationalTimesSchedule operationalTimesSchedule = new OperationalTimesSchedule(messageTimestamp, messageId, baseSchedule, asNoNullsList(scheduleExceptions));
 
@@ -117,12 +118,12 @@ public class I005MessageParser {
 		return weeklySchedule;
 	}
 
-	private List<WeeklyScheduleException> retrieveScheduleExceptions(List<TradingHoursException> tradingHoursExceptions) {
-		if (tradingHoursExceptions == null) {
-			return null;
+	private List<WeeklyScheduleExceptionLocation> retrieveScheduleExceptions(List<TradingHoursExceptionKafka> tradingHoursExceptionKafkas) {
+		if (tradingHoursExceptionKafkas == null) {
+			return Collections.emptyList();
 		}
 
-		List<WeeklyScheduleException> scheduleExceptions = tradingHoursExceptions.stream().map(this::retrieveScheduleException).collect(toList());
+		List<WeeklyScheduleExceptionLocation> scheduleExceptions = tradingHoursExceptionKafkas.stream().map(this::retrieveScheduleException).collect(toList());
 
 		return scheduleExceptions;
 	}
@@ -207,15 +208,15 @@ public class I005MessageParser {
 		return new ScheduleTimes(from, to);
 	}
 
-	private WeeklyScheduleException retrieveScheduleException(TradingHoursException tradingHoursException) {
+	private WeeklyScheduleExceptionLocation retrieveScheduleException(TradingHoursExceptionKafka tradingHoursExceptionKafka) {
 
-		LocalDate validFrom = parseLocalDate(tradingHoursException.getValidFromDate());
+		LocalDate validFrom = parseLocalDate(tradingHoursExceptionKafka.getValidFromDate());
 
-		LocalDate validTo = parseLocalDate(tradingHoursException.getValidToDate());
+		LocalDate validTo = parseLocalDate(tradingHoursExceptionKafka.getValidToDate());
 
-		WeeklySchedule exceptionSchedule = retrieveWeeklyScheduleWithOptionalDays(tradingHoursException.getValidity());
+		WeeklySchedule exceptionSchedule = retrieveWeeklyScheduleWithOptionalDays(tradingHoursExceptionKafka.getValidity());
 
-		return isAnyValidExceptionDataSet(validFrom, validTo, exceptionSchedule) ?  new WeeklyScheduleException(validFrom, validTo, exceptionSchedule) : null;
+		return isAnyValidExceptionDataSet(validFrom, validTo, exceptionSchedule) ?  new WeeklyScheduleExceptionLocation(validFrom, validTo, exceptionSchedule) : null;
 	}
 
 	private boolean isAnyValidExceptionDataSet(LocalDate validFrom, LocalDate validTo, WeeklySchedule exceptionSchedule) {
@@ -226,7 +227,7 @@ public class I005MessageParser {
 		boolean hasValidDates = validFrom != null && validTo != null;
 
 		if (!hasValidDates) {
-			logger.warn("There is no valid validFrom:" + validFrom + " and/or validTo:" + validTo + " value set for trading hours exception.");
+			logger.warn("There is no valid validFrom: {} and/or validTo: {} value set for trading hours exception.", validFrom, validTo);
 		}
 
 		return hasValidDates;
@@ -236,7 +237,7 @@ public class I005MessageParser {
 		boolean hasAnyExceptionTimeSet = exceptionSchedule != null;
 
 		if (!hasAnyExceptionTimeSet) {
-			logger.warn("There is no time set for trading hours exception for period validFrom:" + validFrom + " validTo:" + validTo + ".");
+			logger.warn("There is no time set for trading hours exception for period validFrom: {} validTo: {}.", validFrom, validTo);
 		}
 
 		return hasAnyExceptionTimeSet;

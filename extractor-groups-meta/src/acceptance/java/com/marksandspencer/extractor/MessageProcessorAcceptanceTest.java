@@ -8,6 +8,7 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.LocationGroupsMetaDataRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import org.apache.kafka.common.KafkaException;
 import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -73,7 +74,7 @@ public class MessageProcessorAcceptanceTest {
 	}
 
 	@BeforeEach
-	public void setUpKafka() throws Exception {
+	public void setUpKafka() throws KafkaException {
 		KAFKA_CONTAINER_EXTENSION.createProducer();
 	}
 

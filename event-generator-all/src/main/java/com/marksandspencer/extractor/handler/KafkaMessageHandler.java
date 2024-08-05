@@ -20,9 +20,9 @@ public class KafkaMessageHandler {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public void process(final ConsumerRecord<?, ?> record) {
+    public void process(final ConsumerRecord<?, ?> consumerRecord) {
         try {
-            InputEvent inputEvent = kafkaMessageParser.unmarshal(record);
+            InputEvent inputEvent = kafkaMessageParser.unmarshal(consumerRecord);
             process(inputEvent);
         } catch (Exception e) {
             logger.error("Processing event failed.", e);
@@ -39,7 +39,7 @@ public class KafkaMessageHandler {
     }
 
     private void logWithLocationId(final InputEvent inputEvent) {
-        if (inputEvent != null && inputEvent.getFullDocument() != null && inputEvent.getFullDocument() != null) {
+        if (inputEvent != null && inputEvent.getFullDocument() != null) {
             String locationId = inputEvent.getFullDocument().getLocationId();
             MDC.put("locationId", locationId);
         } else {
