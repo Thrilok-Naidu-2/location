@@ -6,8 +6,6 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
@@ -19,8 +17,6 @@ import java.util.List;
 		"specialHours"
          })
 public class HourTypes {
-
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@JsonProperty
 	private String hourTypeId;
@@ -91,12 +87,10 @@ public class HourTypes {
 
 
 	public List<CoreHours> getCoreHours() {
-		logger.info("getCoreHours");
 		return coreHours;
 	}
 
 	public void setCoreHours(List<CoreHours> coreHours) {
-		logger.info("setCoreHours");
 		this.coreHours = coreHours;
 	}
 
