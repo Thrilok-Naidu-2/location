@@ -18,14 +18,18 @@ jar {
 
 dependencies {
 
-    implementation "com.marksandspencer:common-utils:2.7.18"
+    implementation ("com.marksandspencer:common-utils:3.3.2") {
+        exclude group: 'org.codehaus.groovy', module: 'groovy'
+    }
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind'
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
-
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
+    acceptanceTestImplementation("com.marksandspencer:common-test-utils:3.3.2") {
+        exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
+        exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
+    }
     acceptanceTestImplementation "io.rest-assured:json-schema-validator"
 
 

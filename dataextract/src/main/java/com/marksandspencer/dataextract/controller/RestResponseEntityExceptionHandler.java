@@ -4,6 +4,7 @@ package com.marksandspencer.dataextract.controller;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -24,14 +25,14 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	HttpHeaders headers = new HttpHeaders();
 
 	@Override
-	protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+	protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		String infoRef = logInfo(ex);
 		headers.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<>(new ErrorResponse(ex.getMessage() + stringLiteral + infoRef), headers, HttpStatus.METHOD_NOT_ALLOWED);
 	}
 
 	@Override
-	protected ResponseEntity<Object> handleNoHandlerFoundException(NoHandlerFoundException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+	protected ResponseEntity<Object> handleNoHandlerFoundException(NoHandlerFoundException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		HashMap<String, String> response = new HashMap<>();
 		response.put("timestamp", String.valueOf(Instant.now().toEpochMilli()));
         response.put("status", "404");

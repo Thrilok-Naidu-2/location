@@ -8,6 +8,7 @@ import com.marksandspencer.extractor.processor.DataIntegrityProcessor;
 import com.marksandspencer.helper.location.DataReconciliationHelper;
 import com.marksandspencer.helper.location.ParserUtils;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import jakarta.validation.ValidationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -16,7 +17,6 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
-import javax.validation.ValidationException;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalTime;

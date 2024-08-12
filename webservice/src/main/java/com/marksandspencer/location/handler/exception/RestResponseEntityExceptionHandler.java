@@ -1,7 +1,5 @@
 package com.marksandspencer.location.handler.exception;
 
-
-
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
@@ -17,6 +15,7 @@ import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
@@ -69,7 +68,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	}
 
 	@Override
-	protected ResponseEntity<Object> handleMissingServletRequestParameter(MissingServletRequestParameterException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+	protected ResponseEntity<Object> handleMissingServletRequestParameter(MissingServletRequestParameterException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		String errorRef = logInfo(ex);
 		headers.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), headers, HttpStatus.BAD_REQUEST);
@@ -83,39 +82,39 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@Override
 	protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body,
-															 HttpHeaders headers, HttpStatus status, WebRequest request) {
+															 HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 
 		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
 			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, WebRequest.SCOPE_REQUEST);
 		}
 		String errorRef = logError(ex);
 		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<Object>(new MessageResponse(status.getReasonPhrase() + stringLiteral + errorRef), headers, status);
+		return new ResponseEntity<Object>(new MessageResponse(status.value() + stringLiteral + errorRef), headers, status);
 	}
 
 	@Override
-	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		String infoRef = logInfo(ex);
 		headers.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), headers, HttpStatus.BAD_REQUEST);
 	}
 
 	@Override
-	protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+	protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		String infoRef = logInfo(ex);
 		headers.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), headers, HttpStatus.METHOD_NOT_ALLOWED);
 	}
 
 	@Override
-	protected ResponseEntity<Object> handleHttpMediaTypeNotSupported(HttpMediaTypeNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+	protected ResponseEntity<Object> handleHttpMediaTypeNotSupported(HttpMediaTypeNotSupportedException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		String infoRef = logInfo(ex);
 		headers.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), headers, HttpStatus.BAD_REQUEST);
 	}
 
 	@Override
-	protected ResponseEntity<Object> handleNoHandlerFoundException(NoHandlerFoundException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+	protected ResponseEntity<Object> handleNoHandlerFoundException(NoHandlerFoundException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		HashMap<String, String> response = new HashMap<>();
 		response.put("timestamp", String.valueOf(Instant.now().toEpochMilli()));
         response.put("status", "404");

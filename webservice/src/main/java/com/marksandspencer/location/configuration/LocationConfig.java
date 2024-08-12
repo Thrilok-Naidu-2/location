@@ -1,10 +1,10 @@
 package com.marksandspencer.location.configuration;
 
+import jakarta.validation.constraints.NotNull;
 import org.hibernate.validator.constraints.NotBlank;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
-import javax.validation.constraints.NotNull;
 import java.net.URI;
 
 @Configuration("LocationConfig")
