@@ -18,18 +18,19 @@ public class LocationFactory {
     }
 
     /**
-	 * The fields of Location with mock data added.
+     * The fields of Location with mock data added.
+     *
      * @return {@link Location}
-	 */
-	public static Location getLocation_001() {
-		final Location location = getLocation_001_Base();
+     */
+    public static Location getLocation_001() {
+        final Location location = getLocation_001_Base();
         location.setLocationName("Donnington");
         location.setLastUpdatedSource(LAST_UPDATED_SOURCE);
-		return location;
-	}
+        return location;
+    }
 
     public static Location getLocation_6061() {
-        final Location location =  new Location();
+        final Location location = new Location();
         location.setLocationId("001");
         location.setSapSiteCode("01");
         location.setSalesOrganisation("6061");
@@ -37,7 +38,7 @@ public class LocationFactory {
     }
 
     public static Location getNewLocation_6061() {
-        final Location location =  new Location();
+        final Location location = new Location();
         location.setLocationId("002");
         location.setSapSiteCode("01");
         location.setSalesOrganisation("6061");
@@ -46,6 +47,7 @@ public class LocationFactory {
 
     /**
      * The fields of Location with mock data Changed.
+     *
      * @return {@link Location}
      */
 

@@ -6,6 +6,6 @@ import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface LocationGroupRepository extends MongoRepository<LocationGroup, String> {
+public interface LocationGroupRepository extends PagingAndSortingRepository<LocationGroup, String>, MongoRepository<LocationGroup, String> {
     LocationGroup findByLocationGroupId(String locationGroupId);
 }

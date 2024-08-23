@@ -52,8 +52,8 @@ public class KafkaMessageHandler {
 
     private void logWithIDocNum(final GlnLocationGroups glnLocationGroups) {
         if (glnLocationGroups.getIdocNumber() != null) {
-            String iDocNum = glnLocationGroups.getIdocNumber();
-            MDC.put("sourceTransactionId", iDocNum);
+            String idocNum = glnLocationGroups.getIdocNumber();
+            MDC.put("sourceTransactionId", idocNum);
         } else {
             logger.warn("No IDocNum found for message");
         }

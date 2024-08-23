@@ -1,9 +1,10 @@
 package com.marksandspencer.extractor.repository;
 
 
-import org.springframework.data.mongodb.repository.MongoRepository;
 import com.marksandspencer.extractor.domain.persistence.Location;
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
+
 import java.time.Instant;
 import java.util.List;
 

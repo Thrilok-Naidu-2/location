@@ -1,10 +1,8 @@
 package com.marksandspencer.extractor.factory.events;
 
 import com.marksandspencer.extractor.domain.Id;
-
 import com.marksandspencer.extractor.domain.kafka.GlnLocationGroups;
 import com.marksandspencer.extractor.domain.kafka.RawLocationGroupsEvent;
-
 import com.marksandspencer.extractor.factory.LocationGroupsFactory;
 
 

@@ -8,10 +8,10 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface LocationRepository extends MongoRepository<Location, String>, LocationSearchRepository {
-	Location findByLocationId(String locationId);
+public interface LocationRepository extends PagingAndSortingRepository<Location, String>, LocationSearchRepository, MongoRepository<Location, String> {
+    Location findByLocationId(String locationId);
 
-	Location findBySapSiteCode(String sapSiteCode);
+    Location findBySapSiteCode(String sapSiteCode);
 
     List<Location> findBySapSiteCodeIn(List<String> locationId);
 

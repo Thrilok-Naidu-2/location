@@ -30,9 +30,9 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
@@ -294,7 +294,7 @@ public class I005ParserTest {
     }
 
     @Test
-    public void testCHTypeIFtLocationTypeIsNull() {
+    public void testChTypeIFtLocationTypeIsNull() {
         final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
         siteMessage.getPayload().getSite().add(I0005MessageFactory.buildMockedSite());
         siteMessage.getPayload().getSite().get(0).setSiteTypePriority(null);
@@ -307,32 +307,32 @@ public class I005ParserTest {
     }
 
     @Test
-    public void testCHTypeMapping() {
+    public void testChTypeMapping() {
         final SiteCdf siteMessage = I0005MessageFactory.buildMockedSiteCdf();
         siteMessage.getPayload().getSite().add(I0005MessageFactory.buildMockedSite());
-        checkCHTypeMapping(siteMessage, "0001", CHType.THIRD_PARTY_DC);
-        checkCHTypeMapping(siteMessage, "0002", CHType.FSV_SUPPLIER);
-        checkCHTypeMapping(siteMessage, "0003", CHType.CON_STORE);
-        checkCHTypeMapping(siteMessage, "0004", CHType.DIRECT_SUPPLIER);
-        checkCHTypeMapping(siteMessage, "0005", CHType.ECOMM_STORE);
-        checkCHTypeMapping(siteMessage, "0006", CHType.ECOM_DC);
-        checkCHTypeMapping(siteMessage, "0007", CHType.HOLDING_CENTRE);
-        checkCHTypeMapping(siteMessage, "0008", CHType.INTERNATIONAL_CM_STORE);
-        checkCHTypeMapping(siteMessage, "0009", CHType.INTERNATIONAL_DC);
-        checkCHTypeMapping(siteMessage, "0010", CHType.INTERNATIONAL_WHOLESALE_STORE);
-        checkCHTypeMapping(siteMessage, "0011", CHType.NATIONAL_DC);
-        checkCHTypeMapping(siteMessage, "0012", CHType.OUTLET_DC);
-        checkCHTypeMapping(siteMessage, "0013", CHType.OUTLET_STORE);
-        checkCHTypeMapping(siteMessage, "0014", CHType.REGIONAL_DC);
-        checkCHTypeMapping(siteMessage, "0015", CHType.MAINCHAIN_STORE);
-        checkCHTypeMapping(siteMessage, "0016", CHType.INTERNATIONAL_WHOLESALE_ACCOUNT);
-        checkCHTypeMapping(siteMessage, "0017", CHType.INTERNATIONAL_CROSSDOCK);
-        checkCHTypeMapping(siteMessage, "0018", CHType.PORT);
-        checkCHTypeMapping(siteMessage, "0019", CHType.FOODS_SITE);
-        checkCHTypeMapping(siteMessage, "0020", CHType.INTERNATIONAL_HUB);
+        checkChTypeMapping(siteMessage, "0001", CHType.THIRD_PARTY_DC);
+        checkChTypeMapping(siteMessage, "0002", CHType.FSV_SUPPLIER);
+        checkChTypeMapping(siteMessage, "0003", CHType.CON_STORE);
+        checkChTypeMapping(siteMessage, "0004", CHType.DIRECT_SUPPLIER);
+        checkChTypeMapping(siteMessage, "0005", CHType.ECOMM_STORE);
+        checkChTypeMapping(siteMessage, "0006", CHType.ECOM_DC);
+        checkChTypeMapping(siteMessage, "0007", CHType.HOLDING_CENTRE);
+        checkChTypeMapping(siteMessage, "0008", CHType.INTERNATIONAL_CM_STORE);
+        checkChTypeMapping(siteMessage, "0009", CHType.INTERNATIONAL_DC);
+        checkChTypeMapping(siteMessage, "0010", CHType.INTERNATIONAL_WHOLESALE_STORE);
+        checkChTypeMapping(siteMessage, "0011", CHType.NATIONAL_DC);
+        checkChTypeMapping(siteMessage, "0012", CHType.OUTLET_DC);
+        checkChTypeMapping(siteMessage, "0013", CHType.OUTLET_STORE);
+        checkChTypeMapping(siteMessage, "0014", CHType.REGIONAL_DC);
+        checkChTypeMapping(siteMessage, "0015", CHType.MAINCHAIN_STORE);
+        checkChTypeMapping(siteMessage, "0016", CHType.INTERNATIONAL_WHOLESALE_ACCOUNT);
+        checkChTypeMapping(siteMessage, "0017", CHType.INTERNATIONAL_CROSSDOCK);
+        checkChTypeMapping(siteMessage, "0018", CHType.PORT);
+        checkChTypeMapping(siteMessage, "0019", CHType.FOODS_SITE);
+        checkChTypeMapping(siteMessage, "0020", CHType.INTERNATIONAL_HUB);
     }
 
-    private void checkCHTypeMapping(final SiteCdf siteMessage, final String locationTypeId, final LocationEnums.CHType chType) {
+    private void checkChTypeMapping(final SiteCdf siteMessage, final String locationTypeId, final LocationEnums.CHType chType) {
         siteMessage.getPayload().getSite().get(0).setSiteTypePriority(new SiteCdf.Site.SiteTypePriority());
         siteMessage.getPayload().getSite().get(0).getSiteTypePriority().setLocationTypeId(locationTypeId);
         final List<Location> locationList = parser.parse(siteMessage);

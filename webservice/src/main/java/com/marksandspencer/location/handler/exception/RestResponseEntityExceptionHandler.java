@@ -121,9 +121,10 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
         response.put("message", "");
         response.put("error", "Not Found");
         response.put("path", ex.getRequestURL());
-        headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(response, headers, HttpStatus.NOT_FOUND);
-	}
+        HttpHeaders httpHeaders = new HttpHeaders();
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(response, httpHeaders, HttpStatus.NOT_FOUND);
+    }
 
 	private String logInfo(Exception ex) {
 		String infoRef = "Error Reference: " + UUID.randomUUID();

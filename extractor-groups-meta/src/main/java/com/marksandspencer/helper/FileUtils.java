@@ -19,7 +19,7 @@ public class FileUtils {
     public static File getFile(final String fileName) throws FileNotFoundException {
         final URL resource = FileUtils.class.getClassLoader().getResource(fileName);
         if (resource == null) {
-            throw  new FileNotFoundException("File \"" + fileName + "\" not found");
+            throw new FileNotFoundException("File \"" + fileName + "\" not found");
         }
         return new File(resource.getFile());
     }
@@ -39,12 +39,12 @@ public class FileUtils {
         }
     }
 
-    public static Object convertXmlStringToObject(final String xml, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
+    public static Object convertXmlStringToObject(final String xml, final Class className, final boolean isClassAliasNeeded, final String classAliasName) {
         final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
         xStream.addPermission(NoTypePermission.NONE); //forbid everything
-		xStream.allowTypes(new Class[]{className});
+        xStream.allowTypes(new Class[]{className});
         if (isClassAliasNeeded) {
             xStream.alias(classAliasName, className);
         }
@@ -53,6 +53,6 @@ public class FileUtils {
 
     //Overloaded method
     public static Object convertXmlStringToObject(final String xml, final Class className) {
-        return convertXmlStringToObject(xml, className , false , null);
+        return convertXmlStringToObject(xml, className, false, null);
     }
 }

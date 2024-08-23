@@ -18,58 +18,58 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @Configuration
 @EnableMongoRepositories(basePackages = "com.marksandspencer.extractor.repository")
 @ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
-public class ApplicationConfig  {
+public class ApplicationConfig {
 
-	/**
-	 * This is used in the Product persistence class when setting the name of the collection in the database.
-	 */
-	@Value("${spring.data.mongodb.locationCollectionName}")
-	private String locationCollectionName;
+    /**
+     * This is used in the Product persistence class when setting the name of the collection in the database.
+     */
+    @Value("${spring.data.mongodb.locationCollectionName}")
+    private String locationCollectionName;
 
-	@Value("${spring.data.mongodb.filteredLocationCollectionName}")
-	private String filteredLocationCollectionName;
+    @Value("${spring.data.mongodb.filteredLocationCollectionName}")
+    private String filteredLocationCollectionName;
 
-	@Value("${location.dataintegrity.shouldEnableEventStreamRecon:false}")
-	private boolean shouldEnableEventStreamRecon;
+    @Value("${location.dataintegrity.shouldEnableEventStreamRecon:false}")
+    private boolean shouldEnableEventStreamRecon;
 
-	@Value("${location.dataintegrity.shouldEnableTimesEventStreamRecon:false}")
-	private boolean shouldEnableTimesEventStreamRecon;
+    @Value("${location.dataintegrity.shouldEnableTimesEventStreamRecon:false}")
+    private boolean shouldEnableTimesEventStreamRecon;
 
-	public boolean isShouldEnableEventStreamRecon() {
-		return shouldEnableEventStreamRecon;
-	}
+    public boolean isShouldEnableEventStreamRecon() {
+        return shouldEnableEventStreamRecon;
+    }
 
-	public boolean isShouldEnableTimesEventStreamRecon() {
-		return shouldEnableTimesEventStreamRecon;
-	}
+    public boolean isShouldEnableTimesEventStreamRecon() {
+        return shouldEnableTimesEventStreamRecon;
+    }
 
 
-	public String getLocationCollectionName() {
-		return locationCollectionName;
-	}
+    public String getLocationCollectionName() {
+        return locationCollectionName;
+    }
 
-	public void setLocationCollectionName(String locationCollectionName) {
-		this.locationCollectionName = locationCollectionName;
-	}
+    public void setLocationCollectionName(String locationCollectionName) {
+        this.locationCollectionName = locationCollectionName;
+    }
 
-	public String getFilteredLocationCollectionName() {
-		return filteredLocationCollectionName;
-	}
+    public String getFilteredLocationCollectionName() {
+        return filteredLocationCollectionName;
+    }
 
-	public void setFilteredLocationCollectionName(String filteredLocationCollectionName) {
-		this.filteredLocationCollectionName = filteredLocationCollectionName;
-	}
+    public void setFilteredLocationCollectionName(String filteredLocationCollectionName) {
+        this.filteredLocationCollectionName = filteredLocationCollectionName;
+    }
 
-	@Bean
-	public XStream i0882XStream() {
-		XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
-		xStream.addPermission(NoTypePermission.NONE); //forbid everything
-		xStream.allowTypes(new Class[]{I0882Message.class});
-		return xStream;
-	}
+    @Bean
+    public XStream i0882XStream() {
+        XStream xstream = XStreamFactory.buildXStream(I0882Message.class);
+        xstream.addPermission(NoTypePermission.NONE); //forbid everything
+        xstream.allowTypes(new Class[]{I0882Message.class});
+        return xstream;
+    }
 
-	@Bean
-	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:data-integrity.schema.json");
-	}
+    @Bean
+    ValidationJsonUtils validationJsonUtils() {
+        return new ValidationJsonUtils("resource:data-integrity.schema.json");
+    }
 }

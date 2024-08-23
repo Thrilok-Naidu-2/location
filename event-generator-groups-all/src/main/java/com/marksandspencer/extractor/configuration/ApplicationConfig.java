@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -11,8 +10,8 @@ import org.springframework.context.annotation.Configuration;
 public class ApplicationConfig {
 
 
-	@Bean
-	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:/contract/raml/responses/location-groups.schema.json#/properties/parentGroups");
-	}
+    @Bean
+    ValidationJsonUtils validationJsonUtils() {
+        return new ValidationJsonUtils("resource:/contract/raml/responses/location-groups.schema.json#/properties/parentGroups");
+    }
 }

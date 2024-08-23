@@ -3,14 +3,14 @@ package com.marksandspencer.extractor;
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
-import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.persistence.LocationGroup;
 import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
 import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.helper.FileUtils;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,8 +42,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
 

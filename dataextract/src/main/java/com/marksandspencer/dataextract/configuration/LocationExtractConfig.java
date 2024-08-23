@@ -28,13 +28,13 @@ public class LocationExtractConfig {
     public static final String EXTRACT_STATUS_RECORD_NAME = "location";
 
     @Bean
-	public BlobContext locationBlobContext(@Value("${storage.blob.resourceContext.locationExtract.blobName}") final String blobName,
-										   @Value("${storage.blob.resourceContext.locationExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
-										   @Value("${storage.blob.resourceContext.locationExtract.containerName}") final String containerName,
-										   @Value("${storage.blob.resourceContext.locationExtract.extractInterval}") final int extractInterval,
-										   @Value("${storage.blob.resourceContext.locationExtract.extractIntervalUnit}") final String extractIntervalUnit) {
-		return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval), getExtractIntervalUnit(extractIntervalUnit));
-	}
+    public BlobContext locationBlobContext(@Value("${storage.blob.resourceContext.locationExtract.blobName}") final String blobName,
+                                           @Value("${storage.blob.resourceContext.locationExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
+                                           @Value("${storage.blob.resourceContext.locationExtract.containerName}") final String containerName,
+                                           @Value("${storage.blob.resourceContext.locationExtract.extractInterval}") final int extractInterval,
+                                           @Value("${storage.blob.resourceContext.locationExtract.extractIntervalUnit}") final String extractIntervalUnit) {
+        return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval), getExtractIntervalUnit(extractIntervalUnit));
+    }
 
     private int getAccessPolicyDuration(int extractInterval) {
         //We keep the access policy valid longer than the extract interval to avoid access problems due to system clock differences

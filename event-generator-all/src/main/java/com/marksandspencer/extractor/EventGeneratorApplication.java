@@ -8,7 +8,7 @@ import org.springframework.kafka.annotation.EnableKafka;
 @SpringBootApplication
 @EnableConfigurationProperties
 @EnableKafka
-public class EventGeneratorApplication  {
+public class EventGeneratorApplication {
 
     public static void main(final String[] args) {
         SpringApplication.run(EventGeneratorApplication.class, args);

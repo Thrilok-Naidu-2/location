@@ -12,9 +12,9 @@ public class BlobStorageConfig {
 
     @Bean
     public StorageAccountConfig storageAccountConfig(@Value("${storage.blob.account.defaultEndPointProtocol}") final String defaultEndPoint,
-													 @Value("${storage.blob.account.accountName}") final String accountName,
-													 @Value("${storage.blob.account.accountKey}") final String accountKey,
-													 @Value("${storage.blob.account.endPointSuffix}") final String endPointSuffix) {
+                                                     @Value("${storage.blob.account.accountName}") final String accountName,
+                                                     @Value("${storage.blob.account.accountKey}") final String accountKey,
+                                                     @Value("${storage.blob.account.endPointSuffix}") final String endPointSuffix) {
         return new StorageAccountConfig(defaultEndPoint, accountName, accountKey, endPointSuffix);
     }
 

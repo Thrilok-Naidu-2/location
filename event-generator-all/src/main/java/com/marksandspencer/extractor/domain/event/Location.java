@@ -5,12 +5,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.domain.Address;
+import com.marksandspencer.extractor.domain.Email;
 import com.marksandspencer.extractor.domain.Facilities;
 import com.marksandspencer.extractor.domain.LocationStatus;
 import com.marksandspencer.extractor.domain.StockMaintainIndicator;
 import com.marksandspencer.extractor.domain.Telephone;
-import com.marksandspencer.extractor.domain.Email;
-import com.marksandspencer.extractor.domain.Address;
 import com.marksandspencer.extractor.domain.enums.LocationEnums;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
@@ -403,9 +403,13 @@ public class Location {
 
     @Override
     public boolean equals(final Object o) {
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         final Location location = (Location) o;
 

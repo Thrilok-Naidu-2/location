@@ -3,8 +3,8 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
 import com.marksandspencer.extractor.domain.persistence.LocationGroup;
 import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
-import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.extractor.repository.GlnLocationGroupsRepository;
+import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import org.apache.commons.collections4.CollectionUtils;
 import org.slf4j.Logger;
@@ -74,9 +74,9 @@ public class LocationGroupCreateUpdateHandler {
 
     private void processEachLocationsGroups(GlnLocationGroups glnLocationGroups) {
         List<LocationGroup> parentUpdatedLocationGroupList = new ArrayList<>();
-        for (Iterator<GlnLocationGroups.ParentGroup> itParentGroup = glnLocationGroups.getParentGroups().iterator(); itParentGroup.hasNext();) {
+        for (Iterator<GlnLocationGroups.ParentGroup> itParentGroup = glnLocationGroups.getParentGroups().iterator(); itParentGroup.hasNext(); ) {
             GlnLocationGroups.ParentGroup parentGroup = itParentGroup.next();
-            for (Iterator<GlnLocationGroups.ParentGroup.Group> itGroups = parentGroup.getGroups().iterator(); itGroups.hasNext();) {
+            for (Iterator<GlnLocationGroups.ParentGroup.Group> itGroups = parentGroup.getGroups().iterator(); itGroups.hasNext(); ) {
                 GlnLocationGroups.ParentGroup.Group group = itGroups.next();
                 LocationGroup masterGroup = this.locationGroupRepository
                         .findById(group.getGroupId())
@@ -111,8 +111,6 @@ public class LocationGroupCreateUpdateHandler {
             }
         }
     }
-
-
 
 
     private void compareMatchingDeletedParentGroupsAndProcess(GlnLocationGroups existingGlnLocationGroups, GlnLocationGroups.ParentGroup currentParentGroup, GlnLocationGroups.ParentGroup existingMatchingDeletedParentGroup) {
@@ -180,7 +178,7 @@ public class LocationGroupCreateUpdateHandler {
             return false;
         }
         int cmp = newTimestamp.compareTo(existingTimestamp);
-        if (cmp == 0 ) {
+        if (cmp == 0) {
             logger.debug("Duplicate message. Overwriting.");
         }
         return cmp >= 0;

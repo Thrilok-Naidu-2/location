@@ -3,8 +3,8 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.marksandspencer.extractor.domain.Id;
 import com.marksandspencer.extractor.domain.ClusterTime;
+import com.marksandspencer.extractor.domain.Id;
 
 import java.util.Objects;
 
@@ -53,8 +53,12 @@ public class RawLocationTimesEvent {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         RawLocationTimesEvent that = (RawLocationTimesEvent) o;
         return Objects.equals(id, that.id)
                 && Objects.equals(clusterTime, that.clusterTime)

@@ -12,27 +12,27 @@ import static org.mockito.Mockito.verify;
 
 public class LocationTimesHandlerTest {
 
-	private static final RawLocationTimesEvent EVENTINPUT = LocationTimesInputEventFactory.buildInputEvent();
+    private static final RawLocationTimesEvent EVENTINPUT = LocationTimesInputEventFactory.buildInputEvent();
 
 
-	private final EventCreationHandler eventCreationHandler = mock(EventCreationHandler.class);
+    private final EventCreationHandler eventCreationHandler = mock(EventCreationHandler.class);
 
 
-	private final LocationTimesHandler locationTimesHandler = new LocationTimesHandler();
+    private final LocationTimesHandler locationTimesHandler = new LocationTimesHandler();
 
 
-	@BeforeEach
-	public void before() {
-		locationTimesHandler.setEventCreationHandler(eventCreationHandler);
-	}
+    @BeforeEach
+    public void before() {
+        locationTimesHandler.setEventCreationHandler(eventCreationHandler);
+    }
 
-	@Test
-	public void testHandlerIfLocationTimesEventHandlerIsInvoked() throws Exception {
+    @Test
+    public void testHandlerIfLocationTimesEventHandlerIsInvoked() throws Exception {
 
 
-		locationTimesHandler.processLocationTimes(EVENTINPUT);
+        locationTimesHandler.processLocationTimes(EVENTINPUT);
 
-		verify(eventCreationHandler, times(1)).process(any(), any());
-	}
+        verify(eventCreationHandler, times(1)).process(any(), any());
+    }
 
 }

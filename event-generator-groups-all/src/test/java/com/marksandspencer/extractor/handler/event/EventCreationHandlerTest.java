@@ -9,7 +9,6 @@ import com.marksandspencer.extractor.handler.EventCreationHandler;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import org.junit.jupiter.api.Test;
 
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;

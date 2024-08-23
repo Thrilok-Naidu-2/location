@@ -41,9 +41,9 @@ import java.util.List;
         "facilities",
         "salesOrganisation",
         "distributionChannel",
-        "priceList" ,
-        "hfssFlag" ,
-        "hfssDate" ,
+        "priceList",
+        "hfssFlag",
+        "hfssDate",
         "stockMaintainInd"
         })
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
@@ -156,10 +156,12 @@ public class Location {
     }
 
     public String getSapSiteCode() {
-        return sapSiteCode; }
+        return sapSiteCode;
+    }
 
     public void setSapSiteCode(final String sapSiteCode) {
-        this.sapSiteCode = sapSiteCode; }
+        this.sapSiteCode = sapSiteCode;
+    }
 
     public LocalDate getLocationOpeningDate() {
         return locationOpeningDate;
@@ -396,9 +398,13 @@ public class Location {
 
     @Override
     public boolean equals(final Object o) {
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         final Location location = (Location) o;
 
@@ -544,9 +550,13 @@ public class Location {
 
         @Override
         public boolean equals(final Object o) {
-            if (this == o) return true;
+            if (this == o) {
+                return true;
+            }
 
-            if (o == null || getClass() != o.getClass()) return false;
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
 
             final Email email = (Email) o;
 

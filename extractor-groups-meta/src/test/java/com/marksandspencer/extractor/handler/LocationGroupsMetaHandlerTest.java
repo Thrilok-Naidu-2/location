@@ -17,20 +17,20 @@ import static org.mockito.Mockito.verify;
 @ExtendWith(MockitoExtension.class)
 public class LocationGroupsMetaHandlerTest {
 
-	LocationGroupsMetaHandler locationGroupsMetaHandler = new LocationGroupsMetaHandler();
+    LocationGroupsMetaHandler locationGroupsMetaHandler = new LocationGroupsMetaHandler();
 
-	private static final List<LocationGroupsMetaData> METADATA_LIST = LocationGroupsMetaDataFactory.getClsmas03MetaDataList();
+    private static final List<LocationGroupsMetaData> METADATA_LIST = LocationGroupsMetaDataFactory.getClsmas03MetaDataList();
 
-	private final LocationGroupsMetaDataRepository locationGroupsMetaDataRepository = mock(LocationGroupsMetaDataRepository.class);
+    private final LocationGroupsMetaDataRepository locationGroupsMetaDataRepository = mock(LocationGroupsMetaDataRepository.class);
 
-	@BeforeEach
-	public void before() {
-		locationGroupsMetaHandler.setLocationGroupsMetaDataRepository(locationGroupsMetaDataRepository);
-	}
+    @BeforeEach
+    public void before() {
+        locationGroupsMetaHandler.setLocationGroupsMetaDataRepository(locationGroupsMetaDataRepository);
+    }
 
-	@Test
-	public void testIfReconciledListIsSaved() {
-		locationGroupsMetaHandler.saveLocationGroupsMetaData(METADATA_LIST);
-		verify(locationGroupsMetaDataRepository, times(1)).saveAll(METADATA_LIST);
-	}
+    @Test
+    public void testIfReconciledListIsSaved() {
+        locationGroupsMetaHandler.saveLocationGroupsMetaData(METADATA_LIST);
+        verify(locationGroupsMetaDataRepository, times(1)).saveAll(METADATA_LIST);
+    }
 }

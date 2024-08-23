@@ -12,7 +12,7 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @EnableMongoAuditing
 public class DataIntegrityExtractorGroupsApplication {
 
-	public static void main(final String[] args) {
-		SpringApplication.run(DataIntegrityExtractorGroupsApplication.class, args);
-	}
+    public static void main(final String[] args) {
+        SpringApplication.run(DataIntegrityExtractorGroupsApplication.class, args);
+    }
 }

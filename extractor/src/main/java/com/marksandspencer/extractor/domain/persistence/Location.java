@@ -410,7 +410,7 @@ public class Location {
                 .append("cHType", cHType)
                 .append("foodType", foodType)
                 .append("locationType", locationType)
-				.append("stockMaintainInd", stockMaintainInd)
+                .append("stockMaintainInd", stockMaintainInd)
                 .toString();
     }
 

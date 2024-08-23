@@ -67,7 +67,7 @@ public class DataExtractorAsyncTest {
 
         InOrder inOrder = inOrder(blobManager, statusHelper);
 
-        inOrder.verify(blobManager, times(1)).uploadFileAndWaitForCompletion(JSON_FILE_PATH , WAITING_TIME_MS, SLEEPING_TIME_MS);
+        inOrder.verify(blobManager, times(1)).uploadFileAndWaitForCompletion(JSON_FILE_PATH, WAITING_TIME_MS, SLEEPING_TIME_MS);
         inOrder.verify(statusHelper, times(1)).setExtractionStatus(COMPLETED);
     }
 
@@ -82,17 +82,17 @@ public class DataExtractorAsyncTest {
             //nop
         }
 
-        verify(blobManager, never()).uploadFileAndWaitForCompletion(anyString() , anyInt() , anyInt());
+        verify(blobManager, never()).uploadFileAndWaitForCompletion(anyString(), anyInt(), anyInt());
         verify(statusHelper, times(1)).setExtractionStatus(FAILED);
     }
 
     @Test
     @DisplayName("Fail extraction if Blob Manger throws ExtractUploadConfirmationException")
     public void shouldSetStatusFailedIfThereIsExceptionFromBlobManager() throws IOException, InterruptedException {
-        Mockito.doThrow(new ExtractUploadConfirmationException("a message")).when(blobManager).uploadFileAndWaitForCompletion(null , WAITING_TIME_MS , SLEEPING_TIME_MS);
+        Mockito.doThrow(new ExtractUploadConfirmationException("a message")).when(blobManager).uploadFileAndWaitForCompletion(null, WAITING_TIME_MS, SLEEPING_TIME_MS);
         Executable fullExtractorTestExecutable = () -> asyncExtractor.startFullDataExtractAsync();
         assertThrows(NoExtractCreatedException.class, fullExtractorTestExecutable, "a message");
-        verify(blobManager, never()).uploadFileAndWaitForCompletion(anyString() , anyInt() , anyInt());
+        verify(blobManager, never()).uploadFileAndWaitForCompletion(anyString(), anyInt(), anyInt());
         verify(statusHelper, times(1)).setExtractionStatus(FAILED);
     }
 

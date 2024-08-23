@@ -5,8 +5,8 @@ import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
 import com.marksandspencer.extractor.domain.wrappers.DeleteParseResultsWrapper;
 import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
 import com.marksandspencer.extractor.parser.I0006MessageDeletionParser;
-import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.extractor.repository.GlnLocationGroupsRepository;
+import com.marksandspencer.extractor.repository.LocationGroupRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -67,7 +67,7 @@ public class LocationGroupDeletionHandler {
         GlnLocationGroups.ParentGroup existingParentGroup = glnLocationGroups.getParentGroups().stream().filter(
                 currentParentGroup -> parentGroup.getParentGroupId().equals(currentParentGroup.getParentGroupId())).findAny().orElse(null);
         if (existingParentGroup == null) {
-            for (GlnLocationGroups.ParentGroup.Group group: parentGroup.getGroups()) {
+            for (GlnLocationGroups.ParentGroup.Group group : parentGroup.getGroups()) {
                 GlnLocationGroups.ParentGroup.Group existingGroupToDelete = existingParentGroup.getGroups().stream().filter(
                         currentDeletedGroup -> group.getGroupId().equals(currentDeletedGroup.getGroupId())).findAny().orElse(null);
                 if (existingGroupToDelete == null) {

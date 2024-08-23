@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
 import com.marksandspencer.extractor.domain.persistence.LocationGroup;
-import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import com.marksandspencer.extractor.domain.wrappers.DeleteParseResultsWrapper;
 import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
@@ -18,7 +18,7 @@ public class LocationGroupFactory {
         UpdateParseResultsWrapper parseResultsWrapper = new UpdateParseResultsWrapper();
         createUpdateParseResultsWrapperWithLocationGroupMasterList(parseResultsWrapper);
         createUpdateParseResultsWrapperWithLocationsGroupsList(parseResultsWrapper);
-        return  parseResultsWrapper;
+        return parseResultsWrapper;
     }
 
     public static UpdateParseResultsWrapper createUpdateParseResultsWrapperWithLocationGroupMasterList(UpdateParseResultsWrapper parseResultsWrapper) {
@@ -30,7 +30,7 @@ public class LocationGroupFactory {
         locationGroup.setGroupName("Name_Of_ZFDCS_007_IN_LGM");
         locationGroup.setLocationGroupId("ZFDCS_007");
         parseResultsWrapper.getLocationGroupList().add(locationGroup);
-        return  parseResultsWrapper;
+        return parseResultsWrapper;
     }
 
     public static UpdateParseResultsWrapper createUpdateParseResultsWrapperWithLocationsGroupsList(UpdateParseResultsWrapper parseResultsWrapper) {
@@ -53,7 +53,7 @@ public class LocationGroupFactory {
         parentGroupList.add(parentGroup);
         glnLocationGroups.setParentGroups(parentGroupList);
         parseResultsWrapper.getGlnLocationGroupsList().add(glnLocationGroups);
-        return  parseResultsWrapper;
+        return parseResultsWrapper;
     }
 
     public static DeleteParseResultsWrapper getDeleteParseResultsWrapperWithLocationGroupAndLocationIdsToDelte() {
@@ -65,7 +65,7 @@ public class LocationGroupFactory {
 
     public static DeleteParseResultsWrapper getDeleteParseResultsWrapperWithInvalidLocationId() {
         DeleteParseResultsWrapper wrapper = new DeleteParseResultsWrapper();
-        wrapper.getLocationIdParentGroupMap().put("904",  null);
+        wrapper.getLocationIdParentGroupMap().put("904", null);
         return wrapper;
     }
 

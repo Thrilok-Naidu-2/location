@@ -1,8 +1,5 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
-import factory.LocationGroupsMetaDataFactory;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.LocationGroupsMetaData;
 import com.marksandspencer.extractor.handler.DataIntegrityHandler;
@@ -12,7 +9,10 @@ import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.processor.LocationGroupsDataIntegrityProcessor;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.extractor.repository.LocationGroupsMetaDataRepository;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
+import factory.LocationGroupsMetaDataFactory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,7 +29,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -188,7 +187,6 @@ public class MessageProcessorAcceptanceTest {
         assertEquals(MISSING_CLASS_ERROR, dataIntegrityResults.get(0).getSapManifestError());
 
     }
-
 
 
     private void getDataIntegrityResultsList() {

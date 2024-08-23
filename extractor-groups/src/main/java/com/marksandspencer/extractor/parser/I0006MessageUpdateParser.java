@@ -1,9 +1,9 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
 import com.marksandspencer.extractor.domain.persistence.LocationGroup;
-import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import com.marksandspencer.extractor.domain.wrappers.UpdateParseResultsWrapper;
 import com.marksandspencer.extractor.kafka.LocationGroupsExtractor;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -22,7 +22,6 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
-
 
 
 @Component
@@ -101,7 +100,7 @@ public class I0006MessageUpdateParser {
                 if (sapSiteCodeLength < 4) {
                     return;
                 }
-                final String sapSiteCode = StringUtils.substring(e10clfm.getObjek(),  - 4);
+                final String sapSiteCode = StringUtils.substring(e10clfm.getObjek(), -4);
                 GlnToSapSiteCodeCache cacheEntry = cacheLoader.getGlnToSapSiteCodeCacheList().stream()
                         .filter(glnToSapSiteCode -> glnToSapSiteCode.getValue().equals(sapSiteCode)).findFirst().orElse(null);
                 if (cacheEntry == null) {
@@ -157,12 +156,12 @@ public class I0006MessageUpdateParser {
     }
 
     private String retrieveMessageId(final I0006Message.Header header) {
-        String messageId =  header != null ? header.getMessageId() : null;
+        String messageId = header != null ? header.getMessageId() : null;
         return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
     }
 
     private String retrieveIdocNumber(final I0006Message.Idoc idoc) {
-        String idocNumber =  idoc.getEdiDc40() != null ? idoc.getEdiDc40().getDocNum() : null;
+        String idocNumber = idoc.getEdiDc40() != null ? idoc.getEdiDc40().getDocNum() : null;
         return (String) commonUtils.requiredFieldConversion(idocNumber, "IdocNumber");
     }
 

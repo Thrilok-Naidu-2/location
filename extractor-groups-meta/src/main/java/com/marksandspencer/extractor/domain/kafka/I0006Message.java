@@ -127,7 +127,7 @@ public class I0006Message {
         private String messageType;
 
         @XStreamAlias("IDOCTYP")
-        private String iDocType;
+        private String idocType;
 
         @XStreamAlias("SERIAL")
         private String createdTimeStamp;
@@ -149,11 +149,11 @@ public class I0006Message {
         }
 
         public String getiDocType() {
-            return iDocType;
+            return idocType;
         }
 
-        public void setiDocType(final String iDocType) {
-            this.iDocType = iDocType;
+        public void setiDocType(final String idocType) {
+            this.idocType = idocType;
         }
 
         public String getCreatedTimeStamp() {

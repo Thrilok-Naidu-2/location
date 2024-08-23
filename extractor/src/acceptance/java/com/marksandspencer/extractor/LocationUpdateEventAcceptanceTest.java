@@ -1,35 +1,32 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvents;
-import com.marksandspencer.extractor.repository.FilteredLocationRepository;
-import com.marksandspencer.extractor.utils.I0005MessageFactory;
-import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
+import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
+import com.marksandspencer.extractor.domain.persistence.FilteredLocationEvents;
 import com.marksandspencer.extractor.kafka.LocationExtractor;
 import com.marksandspencer.extractor.parser.I005Parser;
+import com.marksandspencer.extractor.repository.FilteredLocationRepository;
+import com.marksandspencer.extractor.utils.I0005MessageFactory;
 import com.marksandspencer.helper.FileUtils;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.javers.core.metamodel.clazz.EntityDefinition;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
-
-
-import ch.qos.logback.classic.Level;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -99,7 +96,7 @@ public class LocationUpdateEventAcceptanceTest {
 
     private final String locationFileName = "sample-location.xml";
 
-    private final String locationFileNameWithInvalidGLN = "sample-location-with-invalid-GLN.xml";
+    private final String locationFileNameWithInvalidGln = "sample-location-with-invalid-GLN.xml";
 
     private final String locationFileNameWithSapSiteCode = "sample-location-with-invalid-SapSiteCode.xml";
 
@@ -213,10 +210,10 @@ public class LocationUpdateEventAcceptanceTest {
     }
 
     @Test
-    public void processKafkaMessageForInvalidGLN() throws InterruptedException, IOException {
+    public void processKafkaMessageForInvalidGln() throws InterruptedException, IOException {
         final String logmsg = "Found invalid GLN for the SapSiteCode 0429. intlLocNo1 is 0000000 intlLocNo2 is 00000 intLocNoInd is 0";
-        final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidGLN);
-        FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForInvalidGLN();
+        final String messageForLocationUpdate = FileUtils.readFile(locationFileNameWithInvalidGln);
+        FilteredLocationEvents expected = I0005MessageFactory.buildFilteredLocationEventsForInvalidGln();
         putMessageOnKafka(topic, messageForLocationUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);

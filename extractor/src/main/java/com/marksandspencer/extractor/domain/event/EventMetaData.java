@@ -11,9 +11,9 @@ import java.util.Map;
  * Created by c2072347 on 07/04/2017.
  */
 @JsonPropertyOrder(value =
-                {"locationId",
-                "changedAttributes",
-                "eventMessage"})
+        {"locationId",
+        "changedAttributes",
+        "eventMessage"})
 @JsonClassDescription(value = "eventMetaData")
 public class EventMetaData {
     @JsonProperty
@@ -24,7 +24,6 @@ public class EventMetaData {
 
     @JsonProperty
     private Map changedAttributes = new HashMap();
-
 
 
     public String getLocationId() {

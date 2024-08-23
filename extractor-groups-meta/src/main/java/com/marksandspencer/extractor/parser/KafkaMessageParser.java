@@ -20,7 +20,7 @@ public class KafkaMessageParser {
 
     @Autowired
     @Qualifier("i0006XStream")
-    private XStream xStream;
+    private XStream xstream;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 

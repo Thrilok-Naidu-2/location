@@ -82,7 +82,7 @@ public class LocationUpdateMessageHandler {
         }
 
         final int cmp = locationLastUpdatedSource.compareTo(comparisonLocationLastUpdatedSource);
-        if (cmp == 0 ) {
+        if (cmp == 0) {
             logger.debug("Duplicate location. Overwriting");
         }
 
@@ -103,7 +103,7 @@ public class LocationUpdateMessageHandler {
         }
     }
 
-    public LocationUpdateEvent buildUpdateEvent(final Location location , final Location existingLocation) {
+    public LocationUpdateEvent buildUpdateEvent(final Location location, final Location existingLocation) {
         final LocationUpdateEvent event = new LocationUpdateEvent();
         event.setEventTime(generateEventTime());
         event.setEventType(UPDATE_EVENT_TYPE);
@@ -122,7 +122,7 @@ public class LocationUpdateMessageHandler {
     private void emitUpdateEvent(final LocationUpdateEvent event) {
         try {
             final ObjectNode objectNode = mapper.createObjectNode();
-            objectNode.set("event" , new POJONode(event));
+            objectNode.set("event", new POJONode(event));
             final String eventString = mapper.writeValueAsString(objectNode);
         } catch (Exception e) {
             e.printStackTrace();
@@ -183,7 +183,7 @@ public class LocationUpdateMessageHandler {
             MDC.put("locationId", location.getLocationId());
             if (locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation().contains(location.getSalesOrganisation()) || locationConfig.getLocationTypeToIgnoreForSiteIdValidation().contains(location.getLocationType())) {
                 final Location existingLocation = locationRepository.findBySapSiteCode(location.getSapSiteCode());
-                if (existingLocation != null ) {
+                if (existingLocation != null) {
                     if (existingLocation.getLocationId().equals(location.getLocationId())) {
                         logger.debug("Location already exists");
                         processMessageIfMoreRecentOrSameAsExisting(location, existingLocation);

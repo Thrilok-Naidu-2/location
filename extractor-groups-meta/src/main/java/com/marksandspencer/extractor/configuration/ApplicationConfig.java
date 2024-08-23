@@ -16,30 +16,29 @@ import org.springframework.context.annotation.FilterType;
 @ComponentScan(basePackages = {"com.marksandspencer.utils"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
 public class ApplicationConfig {
 
-	@Value("${spring.data.mongodb.locationGroupsMetaDataCollectionName}")
-	private String locationGroupsMetaDataCollectionName;
+    @Value("${spring.data.mongodb.locationGroupsMetaDataCollectionName}")
+    private String locationGroupsMetaDataCollectionName;
 
-	public String getLocationGroupsMetaDataCollectionName() {
-		return locationGroupsMetaDataCollectionName;
-	}
+    public String getLocationGroupsMetaDataCollectionName() {
+        return locationGroupsMetaDataCollectionName;
+    }
 
-	public void setLocationGroupsMetaDataCollectionName(final String locationGroupsMetaDataCollectionName) {
-		this.locationGroupsMetaDataCollectionName = locationGroupsMetaDataCollectionName;
-	}
+    public void setLocationGroupsMetaDataCollectionName(final String locationGroupsMetaDataCollectionName) {
+        this.locationGroupsMetaDataCollectionName = locationGroupsMetaDataCollectionName;
+    }
 
 
+    @Bean
+    public XStream i0006XStream() {
+        XStream xstream = XStreamFactory.buildXStream(I0006Message.class);
+        xstream.addPermission(NoTypePermission.NONE); //forbid everything
+        xstream.allowTypes(new Class[]{I0006Message.class});
+        return xstream;
+    }
 
-	@Bean
-	public XStream i0006XStream() {
-		XStream xStream = XStreamFactory.buildXStream(I0006Message.class);
-		xStream.addPermission(NoTypePermission.NONE); //forbid everything
-		xStream.allowTypes(new Class[]{I0006Message.class});
-		return xStream;
-	}
-
-	@Bean
-	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:/contract/raml/responses/location-groups.schema.json#/properties/product");
-	}
+    @Bean
+    ValidationJsonUtils validationJsonUtils() {
+        return new ValidationJsonUtils("resource:/contract/raml/responses/location-groups.schema.json#/properties/product");
+    }
 }
 
