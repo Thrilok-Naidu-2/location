@@ -35,43 +35,49 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<MessageResponse> handleException(final Exception ex) {
 		String errorRef = logError(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + stringLiteral + errorRef), headers, HttpStatus.INTERNAL_SERVER_ERROR);
+		HttpHeaders httpHeaders = new HttpHeaders();
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + stringLiteral + errorRef), httpHeaders, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
 	@ExceptionHandler(LocationAlreadyExistsException.class)
 	public ResponseEntity<MessageResponse> locationAlreadyExistsExceptionHandler(final LocationAlreadyExistsException ex) {
 		String errorRef = logInfo(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), headers, HttpStatus.BAD_REQUEST);
+		HttpHeaders httpHeaders = new HttpHeaders();
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), httpHeaders, HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(NoLocationFoundException.class)
 	public ResponseEntity<MessageResponse> noLocationFoundExceptionHandler(final NoLocationFoundException ex) {
 		String errorRef = logInfo(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), headers, HttpStatus.NOT_FOUND);
+		HttpHeaders httpHeaders = new HttpHeaders();
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), httpHeaders, HttpStatus.NOT_FOUND);
 	}
 
 	@ExceptionHandler(NoLocationTimesFoundException.class)
 	public ResponseEntity<MessageResponse> noLocationTimesFoundExceptionHandler(final NoLocationTimesFoundException ex) {
 		String errorRef = logInfo(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), headers, HttpStatus.NOT_FOUND);
+		HttpHeaders httpHeaders = new HttpHeaders();
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), httpHeaders, HttpStatus.NOT_FOUND);
 	}
 
 	@ExceptionHandler(ValidationException.class)
 	public ResponseEntity<MessageResponse> validationExceptionHandler(final ValidationException ex) {
 		String errorRef = logInfo(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), headers, HttpStatus.BAD_REQUEST);
+		HttpHeaders httpHeaders = new HttpHeaders();
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), httpHeaders, HttpStatus.BAD_REQUEST);
 	}
 
 	@Override
 	protected ResponseEntity<Object> handleMissingServletRequestParameter(MissingServletRequestParameterException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		String errorRef = logInfo(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), headers, HttpStatus.BAD_REQUEST);
+		HttpHeaders httpHeaders = new HttpHeaders();
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), httpHeaders, HttpStatus.BAD_REQUEST);
 	}
 
 	private String logError(Exception ex) {
@@ -88,29 +94,33 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, WebRequest.SCOPE_REQUEST);
 		}
 		String errorRef = logError(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<Object>(new MessageResponse(status.value() + stringLiteral + errorRef), headers, status);
+		HttpHeaders httpHeaders = new HttpHeaders();
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<Object>(new MessageResponse(status.value() + stringLiteral + errorRef), httpHeaders, status);
 	}
 
 	@Override
 	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		String infoRef = logInfo(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), headers, HttpStatus.BAD_REQUEST);
+		HttpHeaders httpHeaders = new HttpHeaders();
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<Object>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), httpHeaders, HttpStatus.BAD_REQUEST);
 	}
 
 	@Override
 	protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		String infoRef = logInfo(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), headers, HttpStatus.METHOD_NOT_ALLOWED);
+		HttpHeaders httpHeaders = new HttpHeaders();
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), httpHeaders, HttpStatus.METHOD_NOT_ALLOWED);
 	}
 
 	@Override
 	protected ResponseEntity<Object> handleHttpMediaTypeNotSupported(HttpMediaTypeNotSupportedException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		String infoRef = logInfo(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), headers, HttpStatus.BAD_REQUEST);
+		HttpHeaders httpHeaders = new HttpHeaders();
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + infoRef), httpHeaders, HttpStatus.BAD_REQUEST);
 	}
 
 	@Override

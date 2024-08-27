@@ -17,6 +17,8 @@ import com.marksandspencer.location.domain.location.times.ui.CoreHours;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -75,7 +77,8 @@ public class LocationFactory {
 	 * @return Page {@link LocationListing}
 	 */
 	public static Page<LocationListing> getLocationListPage() {
-		return new PageImpl<LocationListing>(getLocationList());
+		Pageable pageable = PageRequest.of(0, 10);
+		return  new PageImpl<>(getLocationList(), pageable, 1);
 	}
 
 	/**
