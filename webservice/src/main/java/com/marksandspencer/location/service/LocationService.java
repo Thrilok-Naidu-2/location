@@ -9,19 +9,19 @@ import java.util.List;
 
 public interface LocationService {
 
-	Page<LocationListing> getLocationListing(final Pageable pageable);
+    Page<LocationListing> getLocationListing(final Pageable pageable);
 
-	Location getLocationById(final String locationId);
+    Location getLocationById(final String locationId);
 
-	List<Location> getLocationById(List<String> locationId);
+    List<Location> getLocationById(List<String> locationId);
 
-	Location getLocationBySapSiteCode(final String sapSiteCode);
+    Location getLocationBySapSiteCode(final String sapSiteCode);
 
-	List<Location> getLocationsBySapSiteCode(final List<String> sapSiteCode);
+    List<Location> getLocationsBySapSiteCode(final List<String> sapSiteCode);
 
-	boolean existsByLocationId(final String locationId);
+    boolean existsByLocationId(final String locationId);
 
-	void deleteByLocationId(final String locationId);
+    void deleteByLocationId(final String locationId);
 
-	Page<LocationListing> searchLocations(String idRegex, String nameRegex, String salesOrgRegex, Pageable pageable);
+    Page<LocationListing> searchLocations(String idRegex, String nameRegex, String salesOrgRegex, Pageable pageable);
 }

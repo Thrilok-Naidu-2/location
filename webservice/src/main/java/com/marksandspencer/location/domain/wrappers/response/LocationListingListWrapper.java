@@ -15,38 +15,38 @@ import org.springframework.data.domain.PageImpl;
  * Wrappers are used to be able to return XML.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder( {
-		"listing"
-		})
+@JsonPropertyOrder({
+        "listing"
+        })
 @JsonRootName(value = "locations")
 // the below two lines put a wrapper around the json
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
 @JsonTypeName("locations")
 public class LocationListingListWrapper {
 
-	@JsonProperty("listing")
-	private PageImpl<LocationListing> listing;
+    @JsonProperty("listing")
+    private PageImpl<LocationListing> listing;
 
-	public LocationListingListWrapper() {
-	}
+    public LocationListingListWrapper() {
+    }
 
-	public LocationListingListWrapper(final PageImpl<LocationListing> listing) {
-		this.listing = listing;
-	}
+    public LocationListingListWrapper(final PageImpl<LocationListing> listing) {
+        this.listing = listing;
+    }
 
-	public PageImpl<LocationListing> getListing() {
-		return listing;
-	}
+    public PageImpl<LocationListing> getListing() {
+        return listing;
+    }
 
-	public void setListing(final PageImpl<LocationListing> listing) {
-		this.listing = listing;
-	}
+    public void setListing(final PageImpl<LocationListing> listing) {
+        this.listing = listing;
+    }
 
-	@Override
-	public String toString() {
-		return "LocationListingListWrapper{"
-				+ "listing="
-				+ listing.toString()
-				+ '}';
-	}
+    @Override
+    public String toString() {
+        return "LocationListingListWrapper{"
+                + "listing="
+                + listing.toString()
+                + '}';
+    }
 }

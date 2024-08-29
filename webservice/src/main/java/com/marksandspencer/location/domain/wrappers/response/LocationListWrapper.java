@@ -14,7 +14,7 @@ import java.util.List;
  * Wrappers are used to be able to return XML responses as well as JSON.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder( {
+@JsonPropertyOrder({
         "locations"
         })
 @JsonRootName(value = "locations")

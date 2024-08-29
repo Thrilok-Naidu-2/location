@@ -10,13 +10,13 @@ import org.springframework.web.servlet.DispatcherServlet;
 
 
 public class WebAppInitializer implements WebApplicationInitializer {
-	public void onStartup(final ServletContext servletContext) throws ServletException {
-		final AnnotationConfigWebApplicationContext ctx = new AnnotationConfigWebApplicationContext();
-		ctx.register(ApplicationConfig.class);
-		ctx.setServletContext(servletContext);
-		final Dynamic dynamic = servletContext.addServlet("dispatcher", new DispatcherServlet(ctx));
-		servletContext.addListener(new ApplicationEventListener());
-		dynamic.addMapping("/");
-		dynamic.setLoadOnStartup(1);
-	}
+    public void onStartup(final ServletContext servletContext) throws ServletException {
+        final AnnotationConfigWebApplicationContext ctx = new AnnotationConfigWebApplicationContext();
+        ctx.register(ApplicationConfig.class);
+        ctx.setServletContext(servletContext);
+        final Dynamic dynamic = servletContext.addServlet("dispatcher", new DispatcherServlet(ctx));
+        servletContext.addListener(new ApplicationEventListener());
+        dynamic.addMapping("/");
+        dynamic.setLoadOnStartup(1);
+    }
 }
