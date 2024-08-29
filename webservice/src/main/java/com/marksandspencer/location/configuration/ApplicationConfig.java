@@ -37,7 +37,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     private String locationTimesCollection;
 
     @Value("${spring.data.mongodb.locationTimesUICollection}")
-    private String locationTimesUICollection;
+    private String locationTimesUiCollection;
 
     @Value("${spring.data.mongodb.locationGroupCollection}")
     private String locationGroupCollection;
@@ -85,12 +85,12 @@ public class ApplicationConfig implements WebMvcConfigurer {
         this.locationGroupCollection = locationGroupCollection;
     }
 
-    public String getLocationTimesUICollection() {
-        return locationTimesUICollection;
+    public String getLocationTimesUiCollection() {
+        return locationTimesUiCollection;
     }
 
-    public void setLocationTimesUICollection(String locationTimesUICollection) {
-        this.locationTimesUICollection = locationTimesUICollection;
+    public void setLocationTimesUiCollection(String locationTimesUiCollection) {
+        this.locationTimesUiCollection = locationTimesUiCollection;
     }
 
     @Bean

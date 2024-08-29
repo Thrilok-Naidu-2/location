@@ -98,8 +98,8 @@ public class LocationServiceImpl implements LocationService {
         return listing;
     }
 
-    private void save(final Location Location) {
-        locationRepository.save(Location);
+    private void save(final Location location) {
+        locationRepository.save(location);
     }
 
 }

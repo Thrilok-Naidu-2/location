@@ -410,7 +410,7 @@ public class AcceptanceTest {
     @Test
     public void shouldGetLocationUIDataFromSapSiteCode() {
         final String path = baseUrl + port + locationServiceUIUri + "0071";
-        when(mockLocationTimesUiService.getLocationTimesBysapSiteCode(anyString())).thenReturn(LocationFactory.getLocationTimesUIBysapSiteCode());
+        when(mockLocationTimesUiService.getLocationTimesBysapSiteCode(anyString())).thenReturn(LocationFactory.getLocationTimesUiBysapSiteCode());
 
         given()
                 .header(APPLICATION_NAME_HEADER, TEST_HEADER)
@@ -431,7 +431,7 @@ public class AcceptanceTest {
                 .header(APPLICATION_NAME_HEADER, TEST_HEADER)
                 .config(relaxedValidationConfig)
                 .contentType(ContentType.JSON)
-                .body(LocationFactory.getLocationTimesUIBysapSiteCode())
+                .body(LocationFactory.getLocationTimesUiBysapSiteCode())
                 .post(path)
                 .then()
                 .statusCode(HttpStatus.SC_OK);

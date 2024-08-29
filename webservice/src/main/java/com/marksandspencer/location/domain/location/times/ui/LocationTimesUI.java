@@ -19,7 +19,7 @@ import java.util.List;
         "services",
         "hourTypes"
         })
-@Document(collection = "#{@applicationConfig.getLocationTimesUICollection() }")
+@Document(collection = "#{@applicationConfig.getLocationTimesUiCollection() }")
 public class LocationTimesUI {
 
     @JsonProperty

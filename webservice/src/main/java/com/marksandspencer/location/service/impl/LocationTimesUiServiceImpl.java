@@ -10,16 +10,16 @@ import org.springframework.stereotype.Service;
 @Service
 public class LocationTimesUiServiceImpl implements LocationTimesUiService {
 
-    private final LocationTimesUiRepository locationTimesUIRepository;
+    private final LocationTimesUiRepository locationTimesUiRepository;
 
-    public LocationTimesUiServiceImpl(final LocationTimesUiRepository locationTimesUIRepository) {
-        this.locationTimesUIRepository = locationTimesUIRepository;
+    public LocationTimesUiServiceImpl(final LocationTimesUiRepository locationTimesUiRepository) {
+        this.locationTimesUiRepository = locationTimesUiRepository;
     }
 
 
     @Override
     public LocationTimesUI getLocationTimesBysapSiteCode(final String sapSiteCode) {
-        final LocationTimesUI locationTimes = locationTimesUIRepository.getLocationTimesBysapSiteCode(sapSiteCode);
+        final LocationTimesUI locationTimes = locationTimesUiRepository.getLocationTimesBysapSiteCode(sapSiteCode);
         if (locationTimes == null) {
             throw new NoSapSiteCodeFoundException("sapsitecode with id " + sapSiteCode + " could not be found.");
         } else {
@@ -41,7 +41,7 @@ public class LocationTimesUiServiceImpl implements LocationTimesUiService {
 
     @Override
     public MessageResponse updateLocationData(final LocationTimesUI locationTimesUI) {
-        final LocationTimesUI locationTimes = locationTimesUIRepository.save(locationTimesUI);
+        final LocationTimesUI locationTimes = locationTimesUiRepository.save(locationTimesUI);
         return new MessageResponse("Location has successfully been updated");
 
     }

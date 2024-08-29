@@ -28,7 +28,7 @@ public class SwaggerConfig {
      * @return api path built for swagger.
      */
     @Bean
-    public GlobalOpenApiCustomizer consumerTypeHeaderOpenAPICustomiser() {
+    public GlobalOpenApiCustomizer consumerTypeHeaderOpenApiCustomiser() {
         return openApi -> {
             openApi.setServers(Arrays.asList(new Server().url(stageUrl).description(description)));
             openApi.getPaths().values().stream().flatMap(pathItem -> pathItem.readOperations().stream())

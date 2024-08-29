@@ -1,20 +1,18 @@
 package com.marksandspencer.location.factory;
 
-import com.marksandspencer.location.domain.Location;
-import com.marksandspencer.location.domain.Facilities;
 import com.marksandspencer.location.domain.Address;
-import com.marksandspencer.location.domain.LocationStatus;
-
+import com.marksandspencer.location.domain.Facilities;
+import com.marksandspencer.location.domain.Location;
 import com.marksandspencer.location.domain.LocationEnums;
 import com.marksandspencer.location.domain.LocationListing;
+import com.marksandspencer.location.domain.LocationStatus;
 import com.marksandspencer.location.domain.Telephone;
+import com.marksandspencer.location.domain.location.times.ui.CoreHours;
 import com.marksandspencer.location.domain.location.times.ui.FacilitiesUI;
+import com.marksandspencer.location.domain.location.times.ui.HourTypes;
 import com.marksandspencer.location.domain.location.times.ui.LocationTimesUI;
 import com.marksandspencer.location.domain.location.times.ui.Service;
-import com.marksandspencer.location.domain.location.times.ui.HourTypes;
 import com.marksandspencer.location.domain.location.times.ui.SpecialHours;
-import com.marksandspencer.location.domain.location.times.ui.CoreHours;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -239,7 +237,7 @@ public class LocationFactory {
      *
      * @return List {@link Location for ui}
      */
-    public static LocationTimesUI getLocationTimesUIBysapSiteCode() {
+    public static LocationTimesUI getLocationTimesUiBysapSiteCode() {
 
 
         final LocationTimesUI locationTimesUI = new LocationTimesUI();

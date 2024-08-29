@@ -54,7 +54,7 @@ public class LocationTimesUiControllerTest {
     @BeforeEach
     public void setup() {
         locationTimesUiService = mock(LocationTimesUiService.class);
-        mockMvcBuilder = MockMvcBuilders.standaloneSetup(new LocationTimesUIController(locationTimesUiService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
+        mockMvcBuilder = MockMvcBuilders.standaloneSetup(new LocationTimesUiController(locationTimesUiService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mockMvcBuilder);
     }
 
