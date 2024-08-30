@@ -41,7 +41,6 @@ public class LocationGroupFactory {
         glnLocationGroups.setId("0235");
         glnLocationGroups.setOffsets(new ArrayList<>());
         glnLocationGroups.getOffsets().add("111");
-        List<GlnLocationGroups.ParentGroup> parentGroupList = new ArrayList(1);
         GlnLocationGroups.ParentGroup parentGroup = new GlnLocationGroups.ParentGroup();
         parentGroup.setParentGroupId(ParentGroupType.ZFDCS);
         List<GlnLocationGroups.ParentGroup.Group> groupList = new ArrayList<>(1);
@@ -50,6 +49,7 @@ public class LocationGroupFactory {
         group.setName("Name_Of_0235_ZFDCS_007_IN_LG");
         groupList.add(group);
         parentGroup.setGroups(groupList);
+        List<GlnLocationGroups.ParentGroup> parentGroupList = new ArrayList(1);
         parentGroupList.add(parentGroup);
         glnLocationGroups.setParentGroups(parentGroupList);
         parseResultsWrapper.getGlnLocationGroupsList().add(glnLocationGroups);
