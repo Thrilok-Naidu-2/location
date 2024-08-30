@@ -30,28 +30,28 @@ public class LocationTimesServiceUITest {
 
     @InjectMocks
     @Autowired
-    private LocationTimesUIServiceImpl locationTimesServiceUi;
+    private LocationTimesUIServiceImpl locationTimesServiceUI;
 
     @Test
     public void shouldGetLocationTimesByLocationId() {
         LocationTimesUI defaultLocationTimesUI = LocationTimesTestDataFactory.getDefaultLocationTimesUI();
         String sapSiteCode = defaultLocationTimesUI.getSapSiteCode();
         when(locationTimesUIRepository.getLocationTimesBysapSiteCode(sapSiteCode)).thenReturn(defaultLocationTimesUI);
-        final LocationTimesUI locationTimesUI = locationTimesServiceUi.getLocationTimesBysapSiteCode(sapSiteCode);
+        final LocationTimesUI locationTimesUI = locationTimesServiceUI.getLocationTimesBysapSiteCode(sapSiteCode);
         assertThat(locationTimesUI, equalTo(defaultLocationTimesUI));
     }
 
     @Test
     public void shouldGetNoLocationTimesExceptionForMissingTimes() {
         when(locationTimesUIRepository.getLocationTimesBysapSiteCode(sapSiteCode)).thenReturn(null);
-        locationTimesServiceUi = new LocationTimesUIServiceImpl(locationTimesUIRepository);
-        assertThrows(NoSapSiteCodeFoundException.class, () -> locationTimesServiceUi.getLocationTimesBysapSiteCode(sapSiteCode));
+        locationTimesServiceUI = new LocationTimesUIServiceImpl(locationTimesUIRepository);
+        assertThrows(NoSapSiteCodeFoundException.class, () -> locationTimesServiceUI.getLocationTimesBysapSiteCode(sapSiteCode));
     }
 
     @Test
     public void shouldUpdateLocation() {
         MessageResponse locationPostSuccess = new MessageResponse("Location has successfully been updated");
-        final MessageResponse messageResponse = locationTimesServiceUi.updateLocationData(LocationTimesTestDataFactory.getDefaultLocationTimesUI());
+        final MessageResponse messageResponse = locationTimesServiceUI.updateLocationData(LocationTimesTestDataFactory.getDefaultLocationTimesUI());
         assertThat(locationPostSuccess.getMessage(), equalTo(messageResponse.getMessage()));
 
     }

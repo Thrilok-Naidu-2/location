@@ -19,8 +19,8 @@ public class LocationTimesUIController {
 
     private final LocationTimesUIService locationTimesUIService;
 
-    public LocationTimesUIController(final LocationTimesUIService locationTimesUiService) {
-        this.locationTimesUIService = locationTimesUiService;
+    public LocationTimesUIController(final LocationTimesUIService locationTimesUIService) {
+        this.locationTimesUIService = locationTimesUIService;
     }
 
     /**
