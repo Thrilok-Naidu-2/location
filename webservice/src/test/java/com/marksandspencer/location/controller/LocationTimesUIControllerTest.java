@@ -3,7 +3,7 @@ package com.marksandspencer.location.controller;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.NoLocationTimesFoundException;
 import com.marksandspencer.location.handler.exception.RestResponseEntityExceptionHandler;
-import com.marksandspencer.location.service.LocationTimesUiService;
+import com.marksandspencer.location.service.LocationTimesUIService;
 import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
 import com.mongodb.MongoException;
 import io.restassured.http.ContentType;
@@ -32,7 +32,7 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-public class LocationTimesUiControllerTest {
+public class LocationTimesUIControllerTest {
 
     private static final String LOCATION_PATH = "/api/locations/v1/times/sapSiteCode/";
 
@@ -42,7 +42,7 @@ public class LocationTimesUiControllerTest {
 
     private final String message = "message";
 
-    private LocationTimesUiService locationTimesUiService;
+    private LocationTimesUIService locationTimesUIService;
 
     private StandaloneMockMvcBuilder mockMvcBuilder;
 
@@ -53,15 +53,15 @@ public class LocationTimesUiControllerTest {
 
     @BeforeEach
     public void setup() {
-        locationTimesUiService = mock(LocationTimesUiService.class);
-        mockMvcBuilder = MockMvcBuilders.standaloneSetup(new LocationTimesUiController(locationTimesUiService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
+        locationTimesUIService = mock(LocationTimesUIService.class);
+        mockMvcBuilder = MockMvcBuilders.standaloneSetup(new LocationTimesUIController(locationTimesUIService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mockMvcBuilder);
     }
 
 
     @Test
     public void shouldGetLocationTimesForJson() {
-        when(locationTimesUiService.getLocationTimesBysapSiteCode(mockedSapSiteCode)).thenReturn(LocationTimesTestDataFactory.getDefaultLocationTimesUI());
+        when(locationTimesUIService.getLocationTimesBysapSiteCode(mockedSapSiteCode)).thenReturn(LocationTimesTestDataFactory.getDefaultLocationTimesUI());
 
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
                 .when().get(LOCATION_PATH + mockedSapSiteCode).then().statusCode(HttpStatus.SC_OK);
@@ -75,7 +75,7 @@ public class LocationTimesUiControllerTest {
 
     @Test
     public void shouldGet404ForUnavailableLocationTimesByLocationId() {
-        when(locationTimesUiService.getLocationTimesBysapSiteCode(mockedSapSiteCode)).thenThrow(new NoLocationTimesFoundException("sapsitecode with id " + mockedSapSiteCode + " could not be found."));
+        when(locationTimesUIService.getLocationTimesBysapSiteCode(mockedSapSiteCode)).thenThrow(new NoLocationTimesFoundException("sapsitecode with id " + mockedSapSiteCode + " could not be found."));
 
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
                 .when().get(LOCATION_PATH + mockedSapSiteCode).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
@@ -85,7 +85,7 @@ public class LocationTimesUiControllerTest {
     @Test
     public void shouldGetGenericInternalServerErrorFromCustomExceptionHandler() {
         String errorMessage = "test error message that should be hidden from client but logged";
-        when(locationTimesUiService.getLocationTimesBysapSiteCode(anyString())).thenThrow(new MongoException(errorMessage));
+        when(locationTimesUIService.getLocationTimesBysapSiteCode(anyString())).thenThrow(new MongoException(errorMessage));
 
 
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
@@ -97,7 +97,7 @@ public class LocationTimesUiControllerTest {
 
     @Test
     public void shouldGetErrorFromResponseEntityExceptionHandler() {
-        when(locationTimesUiService.getLocationTimesBysapSiteCode(anyString())).thenThrow(new AsyncRequestTimeoutException());
+        when(locationTimesUIService.getLocationTimesBysapSiteCode(anyString())).thenThrow(new AsyncRequestTimeoutException());
 
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
                 .when().get(LOCATION_PATH + mockedSapSiteCode).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
@@ -109,7 +109,7 @@ public class LocationTimesUiControllerTest {
     @Test
     public void shouldGetErrorWithDetailFromCustomExceptionHandler() {
         String errorMessage = "test error message that should be returned to client in body";
-        when(locationTimesUiService.getLocationTimesBysapSiteCode(anyString())).thenThrow(new NoLocationTimesFoundException(errorMessage));
+        when(locationTimesUIService.getLocationTimesBysapSiteCode(anyString())).thenThrow(new NoLocationTimesFoundException(errorMessage));
 
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
                 .when().get(LOCATION_PATH + mockedSapSiteCode).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
@@ -121,7 +121,7 @@ public class LocationTimesUiControllerTest {
 
     @Test
     public void shouldUpdateLocation() {
-        when(locationTimesUiService.updateLocationData(LocationTimesTestDataFactory.getDefaultLocationTimesUI())).thenReturn(locationPostSuccess);
+        when(locationTimesUIService.updateLocationData(LocationTimesTestDataFactory.getDefaultLocationTimesUI())).thenReturn(locationPostSuccess);
         given().standaloneSetup(mockMvcBuilder).contentType(ContentType.JSON)
                 .body(LocationTimesTestDataFactory.getDefaultLocationTimesUI())
                 .when().post(LOCATION_UPDATE_PATH)

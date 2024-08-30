@@ -88,7 +88,7 @@ public class DownstreamIntegrationTest {
 
     private LocationTimes testLocationTimes = buildLocationTimesTestData();
 
-    private LocationTimesUI testLocationTimesUI = buildLocationTimesUiTestData();
+    private LocationTimesUI testLocationTimesUI = buildLocationTimesUITestData();
 
     private String mockLocationId = "0000000000001";
 
@@ -110,7 +110,7 @@ public class DownstreamIntegrationTest {
         return LocationTimesTestDataFactory.getDefaultLocationTimes();
     }
 
-    private LocationTimesUI buildLocationTimesUiTestData() {
+    private LocationTimesUI buildLocationTimesUITestData() {
         return LocationTimesTestDataFactory.getDefaultLocationTimesUI();
     }
 
@@ -232,7 +232,7 @@ public class DownstreamIntegrationTest {
                 .header(APPLICATION_NAME_HEADER, TEST_HEADER)
                 .config(relaxedValidationConfig)
                 .contentType(ContentType.JSON)
-                .body(buildLocationTimesUiTestData())
+                .body(buildLocationTimesUITestData())
                 .when()
                 .post(path + V1 + locationTimesPath + "updateLocation/")
                 .then()

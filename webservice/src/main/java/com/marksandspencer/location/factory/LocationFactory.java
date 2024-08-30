@@ -237,7 +237,7 @@ public class LocationFactory {
      *
      * @return List {@link Location for ui}
      */
-    public static LocationTimesUI getLocationTimesUiBysapSiteCode() {
+    public static LocationTimesUI getLocationTimesUIBysapSiteCode() {
 
 
         final LocationTimesUI locationTimesUI = new LocationTimesUI();

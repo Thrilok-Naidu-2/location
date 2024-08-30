@@ -3,7 +3,7 @@ package com.marksandspencer.location;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.location.factory.LocationFactory;
 import com.marksandspencer.location.service.LocationService;
-import com.marksandspencer.location.service.LocationTimesUiService;
+import com.marksandspencer.location.service.LocationTimesUIService;
 import com.mongodb.MongoException;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -81,8 +81,8 @@ public class AcceptanceTest {
     @MockBean(name = "locationService")
     private LocationService mockLocationService;
 
-    @MockBean(name = "locationTimesUiService")
-    private LocationTimesUiService mockLocationTimesUiService;
+    @MockBean(name = "locationTimesUIService")
+    private LocationTimesUIService mockLocationTimesUIService;
 
     private final String mockLocationId = "0000000178945";
 
@@ -410,7 +410,7 @@ public class AcceptanceTest {
     @Test
     public void shouldGetLocationUIDataFromSapSiteCode() {
         final String path = baseUrl + port + locationServiceUIUri + "0071";
-        when(mockLocationTimesUiService.getLocationTimesBysapSiteCode(anyString())).thenReturn(LocationFactory.getLocationTimesUiBysapSiteCode());
+        when(mockLocationTimesUIService.getLocationTimesBysapSiteCode(anyString())).thenReturn(LocationFactory.getLocationTimesUIBysapSiteCode());
 
         given()
                 .header(APPLICATION_NAME_HEADER, TEST_HEADER)
@@ -421,7 +421,7 @@ public class AcceptanceTest {
                 .statusCode(HttpStatus.SC_OK)
                 .body("sapSiteCode", equalTo(mockSapSiteCode));
 
-        verify(mockLocationTimesUiService, times(1)).getLocationTimesBysapSiteCode(anyString());
+        verify(mockLocationTimesUIService, times(1)).getLocationTimesBysapSiteCode(anyString());
     }
 
     @Test
@@ -431,7 +431,7 @@ public class AcceptanceTest {
                 .header(APPLICATION_NAME_HEADER, TEST_HEADER)
                 .config(relaxedValidationConfig)
                 .contentType(ContentType.JSON)
-                .body(LocationFactory.getLocationTimesUiBysapSiteCode())
+                .body(LocationFactory.getLocationTimesUIBysapSiteCode())
                 .post(path)
                 .then()
                 .statusCode(HttpStatus.SC_OK);

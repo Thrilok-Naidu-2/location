@@ -1,6 +1,8 @@
 package com.marksandspencer.location.controller;
 
 import com.marksandspencer.location.configuration.LocationConfig;
+import com.marksandspencer.location.service.LocationService;
+import com.marksandspencer.location.service.LocationTimesUIService;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -14,6 +16,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.web.servlet.setup.StandaloneMockMvcBuilder;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -31,6 +34,12 @@ public class ExceptionControllerTest {
     private int port;
 
     private String path;
+
+    private LocationService locationService;
+
+    private LocationTimesUIService locationTimesUIService;
+
+    private StandaloneMockMvcBuilder mockMvcBuilder;
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 

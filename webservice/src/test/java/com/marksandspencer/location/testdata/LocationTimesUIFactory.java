@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 import static java.util.Arrays.stream;
 
-public class LocationTimesUiFactory {
+public class LocationTimesUIFactory {
 
     public static HourTypes hourTypes(String hourTypeId, String hourTypeName, CoreHours coreHours, SpecialHours specialHours) {
         return new HourTypes(hourTypeId, hourTypeName, asNoNullsList(coreHours), asNoNullsList(specialHours));

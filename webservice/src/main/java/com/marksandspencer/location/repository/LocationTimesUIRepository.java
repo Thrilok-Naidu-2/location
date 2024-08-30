@@ -6,7 +6,7 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface LocationTimesUiRepository extends MongoRepository<LocationTimesUI, String> {
+public interface LocationTimesUIRepository extends MongoRepository<LocationTimesUI, String> {
 
     LocationTimesUI getLocationTimesBysapSiteCode(String sapSiteCode);
 }

@@ -3,23 +3,23 @@ package com.marksandspencer.location.service.impl;
 import com.marksandspencer.location.domain.location.times.ui.LocationTimesUI;
 import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.NoSapSiteCodeFoundException;
-import com.marksandspencer.location.repository.LocationTimesUiRepository;
-import com.marksandspencer.location.service.LocationTimesUiService;
+import com.marksandspencer.location.repository.LocationTimesUIRepository;
+import com.marksandspencer.location.service.LocationTimesUIService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class LocationTimesUiServiceImpl implements LocationTimesUiService {
+public class LocationTimesUIServiceImpl implements LocationTimesUIService {
 
-    private final LocationTimesUiRepository locationTimesUiRepository;
+    private final LocationTimesUIRepository locationTimesUIRepository;
 
-    public LocationTimesUiServiceImpl(final LocationTimesUiRepository locationTimesUiRepository) {
-        this.locationTimesUiRepository = locationTimesUiRepository;
+    public LocationTimesUIServiceImpl(final LocationTimesUIRepository locationTimesUIRepository) {
+        this.locationTimesUIRepository = locationTimesUIRepository;
     }
 
 
     @Override
     public LocationTimesUI getLocationTimesBysapSiteCode(final String sapSiteCode) {
-        final LocationTimesUI locationTimes = locationTimesUiRepository.getLocationTimesBysapSiteCode(sapSiteCode);
+        final LocationTimesUI locationTimes = locationTimesUIRepository.getLocationTimesBysapSiteCode(sapSiteCode);
         if (locationTimes == null) {
             throw new NoSapSiteCodeFoundException("sapsitecode with id " + sapSiteCode + " could not be found.");
         } else {
@@ -41,7 +41,7 @@ public class LocationTimesUiServiceImpl implements LocationTimesUiService {
 
     @Override
     public MessageResponse updateLocationData(final LocationTimesUI locationTimesUI) {
-        final LocationTimesUI locationTimes = locationTimesUiRepository.save(locationTimesUI);
+        final LocationTimesUI locationTimes = locationTimesUIRepository.save(locationTimesUI);
         return new MessageResponse("Location has successfully been updated");
 
     }
