@@ -52,6 +52,10 @@ dependencies {
     stackTestImplementation "org.springframework.kafka:spring-kafka"
     stackTestImplementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.17.2'
 
+    // Snyk fix
+    implementation "org.mozilla:rhino:1.7.12"
+    implementation "org.xmlunit:xmlunit-core:2.10.0"
+
 }
 
 task stackTest(type : Test) {

@@ -37,6 +37,11 @@ dependencies {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
     }
 
+    // Snyk fix
+    implementation "org.mozilla:rhino:1.7.12"
+    implementation "org.xmlunit:xmlunit-core:2.10.0"
+    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
+
 }
 
 bootRun {
