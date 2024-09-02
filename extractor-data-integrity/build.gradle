@@ -30,7 +30,7 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
 
 
-    implementation ("com.marksandspencer:common-utils:3.3.2") {
+    implementation ("com.marksandspencer:common-utils:3.3.3") {
         exclude group: 'org.codehaus.groovy', module: 'groovy'
     }
     implementation "com.google.guava:guava:33.2.1-jre"
@@ -48,7 +48,7 @@ dependencies {
 
     runtimeOnly "org.aspectj:aspectjweaver:1.9.22.1"
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
-    acceptanceTestImplementation("com.marksandspencer:common-test-utils:3.3.2") {
+    acceptanceTestImplementation("com.marksandspencer:common-test-utils:3.3.3") {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
     }
