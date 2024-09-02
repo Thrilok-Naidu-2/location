@@ -138,7 +138,7 @@ jobs:
           echo "----------Snyk Scanning Common Gradle-----------"
           ./snyk test --file=build.gradle
           echo "----------Navigating to Event-Generator-times Directory-----------"
-          cd event-generator-times
+          cd event-generator-times-all
           ls -lrt
           echo "----------Download Latest Snyk CLI-----------"
           curl -Lo ./snyk "https://github.com/snyk/snyk/releases/download/v1.1159.0/snyk-linux"
