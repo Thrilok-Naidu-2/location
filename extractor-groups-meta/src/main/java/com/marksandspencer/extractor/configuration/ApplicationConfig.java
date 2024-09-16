@@ -30,10 +30,10 @@ public class ApplicationConfig {
 
     @Bean
     public XStream i0006XStream() {
-        XStream xstream = XStreamFactory.buildXStream(I0006Message.class);
-        xstream.addPermission(NoTypePermission.NONE); //forbid everything
-        xstream.allowTypes(new Class[]{I0006Message.class});
-        return xstream;
+        XStream xStream = XStreamFactory.buildXStream(I0006Message.class);
+        xStream.addPermission(NoTypePermission.NONE); //forbid everything
+        xStream.allowTypes(new Class[]{I0006Message.class});
+        return xStream;
     }
 
     @Bean

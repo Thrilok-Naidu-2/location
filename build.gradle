@@ -114,7 +114,7 @@ configure(subprojects.findAll {it.name !in ["stackTest"]}) {
 
         runtimeOnly "com.newrelic.agent.java:newrelic-agent:$nrAgentVersion"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:8.0"
-        runtimeOnly "org.aspectj:aspectjweaver:1.9.22.1"
+        runtimeOnly "org.aspectj:aspectjweaver"
 
     }
 

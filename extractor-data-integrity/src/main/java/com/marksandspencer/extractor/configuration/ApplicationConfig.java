@@ -62,10 +62,10 @@ public class ApplicationConfig {
 
     @Bean
     public XStream i0882XStream() {
-        XStream xstream = XStreamFactory.buildXStream(I0882Message.class);
-        xstream.addPermission(NoTypePermission.NONE); //forbid everything
-        xstream.allowTypes(new Class[]{I0882Message.class});
-        return xstream;
+        XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
+        xStream.addPermission(NoTypePermission.NONE); //forbid everything
+        xStream.allowTypes(new Class[]{I0882Message.class});
+        return xStream;
     }
 
     @Bean

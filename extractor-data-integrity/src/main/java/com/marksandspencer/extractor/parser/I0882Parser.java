@@ -55,8 +55,8 @@ public class I0882Parser {
     }
 
     private String getSourceTransactionId(final I0882Message i0882Message, final I0882Message.MdInterface mdInterface) {
-        String idocNum = ParserUtils.getMessageIDocNumber(i0882Message);
-        String sourceTransactionId = mdInterface.getiDocType() + "_" + idocNum;
+        String iDocNum = ParserUtils.getMessageIDocNumber(i0882Message);
+        String sourceTransactionId = mdInterface.getiDocType() + "_" + iDocNum;
         return sourceTransactionId;
     }
 

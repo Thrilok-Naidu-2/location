@@ -24,12 +24,12 @@ public class DataIntegrityResultFactory {
 
     }
 
-    private static DataIntegrityResult createDataIntegrityResult(String idocType, String idocNum) {
+    private static DataIntegrityResult createDataIntegrityResult(String iDocType, String idocNum) {
 
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
         dataIntegrityResult.setStartTime(DataReconciliationHelper.getInstantForDateTime("08.08.2018 00:00:00", "dd.MM.yyyy HH:mm:ss"));
         dataIntegrityResult.setEndTime(DataReconciliationHelper.getInstantForDateTime("08.08.2018 01:00:00", "dd.MM.yyyy HH:mm:ss"));
-        dataIntegrityResult.setSourceTransactionId(idocType + "_" + idocNum);
+        dataIntegrityResult.setSourceTransactionId(iDocType + "_" + idocNum);
         return dataIntegrityResult;
 
     }

@@ -38,7 +38,7 @@ public class LocationGroupsMetaData {
     private String messageType;
 
     @JsonProperty
-    private String idocType;
+    private String iDocType;
 
     @JsonProperty
     private List<String> siteId;
@@ -95,11 +95,11 @@ public class LocationGroupsMetaData {
     }
 
     public String getiDocType() {
-        return idocType;
+        return iDocType;
     }
 
-    public void setiDocType(final String idocType) {
-        this.idocType = idocType;
+    public void setiDocType(final String iDocType) {
+        this.iDocType = iDocType;
     }
 
     public List<String> getSiteId() {
@@ -168,7 +168,7 @@ public class LocationGroupsMetaData {
                 + ", topicName='" + topicName + '\''
                 + ", offSet=" + offSet
                 + ", messageType='" + messageType + '\''
-                + ", iDocType='" + idocType + '\''
+                + ", iDocType='" + iDocType + '\''
                 + ", siteId=" + siteId
                 + ", groupNameDescription=" + groupNameDescription
                 + ", createdTimeStamp=" + createdTimeStamp

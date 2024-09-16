@@ -58,14 +58,14 @@ public class I0882Message {
     public static class IntegrationExtension {
 
         @XStreamAlias("IDocNum")
-        private String idocNum;
+        private String iDocNum;
 
         public String getiDocNum() {
-            return idocNum;
+            return iDocNum;
         }
 
-        public void setiDocNum(final String idocNum) {
-            this.idocNum = idocNum;
+        public void setiDocNum(final String iDocNum) {
+            this.iDocNum = iDocNum;
         }
     }
 
@@ -99,13 +99,13 @@ public class I0882Message {
     public static class Idoc {
 
         @XStreamAlias("EDI_DC40")
-        private IdocMetaData idocMetadata;
+        private IdocMetaData iDocMetadata;
 
         @XStreamAlias("Z1MD_HEADER_FP")
         private MdHeader mdHeader;
 
         public IdocMetaData getiDocMetadata() {
-            return idocMetadata;
+            return iDocMetadata;
         }
 
         public MdHeader getMdHeader() {
@@ -116,8 +116,8 @@ public class I0882Message {
             this.mdHeader = mdHeader;
         }
 
-        public void setiDocMetadata(final IdocMetaData idocMetadata) {
-            this.idocMetadata = idocMetadata;
+        public void setiDocMetadata(final IdocMetaData iDocMetadata) {
+            this.iDocMetadata = iDocMetadata;
 
         }
 
@@ -593,13 +593,13 @@ public class I0882Message {
     public static class MdInterfaceItem {
 
         @XStreamAlias("IDOC_NO")
-        private String idocNum;
+        private String iDocNum;
 
         @XStreamAlias("CREDAT")
-        private String idocCreationDate;
+        private String iDocCreationDate;
 
         @XStreamAlias("CRETIM")
-        private String idocCreationTime;
+        private String iDocCreationTime;
 
         @XStreamAlias("WERKS")
         private String site;
@@ -629,27 +629,27 @@ public class I0882Message {
         private List<MdArtVariant> mdArtVariants;
 
         public String getiDocNum() {
-            return idocNum;
+            return iDocNum;
         }
 
-        public void setiDocNum(final String idocNum) {
-            this.idocNum = idocNum;
+        public void setiDocNum(final String iDocNum) {
+            this.iDocNum = iDocNum;
         }
 
         public String getiDocCreationDate() {
-            return idocCreationDate;
+            return iDocCreationDate;
         }
 
-        public void setiDocCreationDate(final String idocCreationDate) {
-            this.idocCreationDate = idocCreationDate;
+        public void setiDocCreationDate(final String iDocCreationDate) {
+            this.iDocCreationDate = iDocCreationDate;
         }
 
         public String getiDocCreationTime() {
-            return idocCreationTime;
+            return iDocCreationTime;
         }
 
-        public void setiDocCreationTime(final String idocCreationTime) {
-            this.idocCreationTime = idocCreationTime;
+        public void setiDocCreationTime(final String iDocCreationTime) {
+            this.iDocCreationTime = iDocCreationTime;
         }
 
         public String getSite() {
