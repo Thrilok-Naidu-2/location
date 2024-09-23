@@ -3,7 +3,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - 'extractor-groups/**'
+      - '!extractor-groups/**'
       - '!extractor-groups/deployed-versions/**'
 
 env:
