@@ -52,8 +52,6 @@
 * Trigger
 * trigger
 * trigger
-* trigger
-* trigger
 
 
 
