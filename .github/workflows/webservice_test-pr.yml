@@ -1,8 +1,7 @@
 name: location-service-webservice-test-pr
 on:
-  push:
-    branches:
-      - MFS-9402
+  pull_request:
+    types: [opened, synchronize, reopened]
     paths:
       - 'webservice/**'
       - '!webservice/deployed-versions/**'
