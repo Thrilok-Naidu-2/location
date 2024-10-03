@@ -4,6 +4,6 @@ import com.marksandspencer.location.domain.location.times.LocationTimes;
 
 public interface LocationTimesService {
 
-	LocationTimes getLocationTimesById(final String locationId);
+    LocationTimes getLocationTimesById(final String locationId);
 
 }

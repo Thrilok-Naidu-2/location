@@ -58,7 +58,7 @@ public class LocationUpdateHandlerTest {
         final Location existingLocation = LocationFactory.getLocation_001();
         final Location newLocation = LocationFactory.getLocation_001_Changed();
         locationUpdateMessageHandler.processMessageIfMoreRecentOrSameAsExisting(newLocation, existingLocation);
-        verify(locationRepository , times(1)).save(newLocation );
+        verify(locationRepository, times(1)).save(newLocation);
     }
 
     @Test
@@ -66,11 +66,11 @@ public class LocationUpdateHandlerTest {
         final Location existingLocation = LocationFactory.getLocation_001();
         final Location newLocation = LocationFactory.getLocation_001();
         locationUpdateMessageHandler.processMessageIfMoreRecentOrSameAsExisting(newLocation, existingLocation);
-        verify(locationRepository , times(1)).save(newLocation );
+        verify(locationRepository, times(1)).save(newLocation);
     }
 
     @Test
-    public void testHandlerIfNewGLNIsUpdatedInDb() {
+    public void testHandlerIfNewGlnIsUpdatedInDb() {
         when(locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation()).thenReturn(SALE_ORG_IDS_TO_IGNORE_FOR_SITE_VALIDATION);
         final Location existingLocation = LocationFactory.getLocation_6061();
         final Location newLocation = LocationFactory.getNewLocation_6061();
@@ -80,11 +80,11 @@ public class LocationUpdateHandlerTest {
         locList.add(existingLocation);
         locList.add(newLocation);
         locationUpdateMessageHandler.processLocations(locList);
-        verify(locationRepository , times(2)).save(any());
+        verify(locationRepository, times(2)).save(any());
     }
 
     @Test
-    public void testHandlerIfOldGLNIsRemovedInDb() {
+    public void testHandlerIfOldGlnIsRemovedInDb() {
         when(locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation()).thenReturn(SALE_ORG_IDS_TO_IGNORE_FOR_SITE_VALIDATION);
         final Location existingLocation = LocationFactory.getLocation_6061();
         final Location newLocation = LocationFactory.getNewLocation_6061();
@@ -94,17 +94,17 @@ public class LocationUpdateHandlerTest {
         locList.add(existingLocation);
         locList.add(newLocation);
         locationUpdateMessageHandler.processLocations(locList);
-        verify(locationRepository , times(1)).deleteById(existingLocation.getLocationId());
+        verify(locationRepository, times(1)).deleteById(existingLocation.getLocationId());
     }
 
     @Test
-    public void testHandlerNewGLNinDb() {
+    public void testHandlerNewGlninDb() {
         when(locationConfig.getSaleOrgIdsToIgnoreForSiteIdValidation()).thenReturn(SALE_ORG_IDS_TO_IGNORE_FOR_SITE_VALIDATION);
         final Location existingLocation = LocationFactory.getLocation_6061();
         List<Location> locList = new ArrayList<>();
         locList.add(existingLocation);
         locationUpdateMessageHandler.processLocations(locList);
-        verify(locationRepository , times(1)).save(any());
+        verify(locationRepository, times(1)).save(any());
     }
 
     @Test
@@ -126,7 +126,7 @@ public class LocationUpdateHandlerTest {
     public void testHandlerIfEventObjectHasValidAttributesWhenTheProductIsChanged() {
         final Location existingLocation = LocationFactory.getLocation_001();
         final Location newLocation = LocationFactory.getLocation_001_Changed();
-        final LocationUpdateEvent event = locationUpdateMessageHandler.buildUpdateEvent(existingLocation, newLocation );
+        final LocationUpdateEvent event = locationUpdateMessageHandler.buildUpdateEvent(existingLocation, newLocation);
         assertEquals(UPDATE_EVENT_TYPE, event.getEventType(), "Event Type should be " + UPDATE_EVENT_TYPE);
         assertEquals(UPDATE_EVENT_MESSAGE, event.getEventMetaData().getEventMessage(), "EventMessage is not valid" + UPDATE_EVENT_MESSAGE);
         assertTrue(event.getEventMetaData().getChangedAttributes().size() > 0, "Changed Attributes in eventmetadata should not be empty");
@@ -134,7 +134,7 @@ public class LocationUpdateHandlerTest {
 
     @Test
     public void testHandlerIfChangedAttributesAreValidWhenTheProductIsChanged() {
-        final Location existingLocation  = LocationFactory.getLocation_001();
+        final Location existingLocation = LocationFactory.getLocation_001();
         final Location newLocation = LocationFactory.getLocation_001_Changed();
         final LocationUpdateEvent event = locationUpdateMessageHandler.buildUpdateEvent(existingLocation, newLocation);
         assertTrue(event.getEventMetaData().getChangedAttributes().size() > 0, "Changed Attributes in eventmetadata should not be empty");

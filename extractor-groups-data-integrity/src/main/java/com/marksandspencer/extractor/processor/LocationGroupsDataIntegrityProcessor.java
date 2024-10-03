@@ -306,9 +306,9 @@ public class LocationGroupsDataIntegrityProcessor implements DataIntegrityProces
                     .map(I0882Message.MdInterfaceItem::getClassDesc)
                     .distinct().collect(Collectors.toList());
 
-            List<String> missingGroupNameDescriptionsInESDistinct = (List<String>) Collections.difference(missingGroupNameDescriptionsInES, classFromReconCollection);
+            List<String> missingGroupNameDescriptionsInEsDistinct = (List<String>) Collections.difference(missingGroupNameDescriptionsInES, classFromReconCollection);
 
-            dataIntegrityResult.setMissingGroupNameDescriptionInES(missingGroupNameDescriptionsInESDistinct);
+            dataIntegrityResult.setMissingGroupNameDescriptionInES(missingGroupNameDescriptionsInEsDistinct);
 
         }
 

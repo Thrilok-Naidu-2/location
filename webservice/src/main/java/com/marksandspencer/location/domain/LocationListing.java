@@ -12,28 +12,28 @@ import io.swagger.v3.oas.annotations.media.Schema;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-		"locationId",
-		"locationName",
-		"locationDescription",
-		"legacyShortDesc",
-		"sapSiteCode",
+        "locationId",
+        "locationName",
+        "locationDescription",
+        "legacyShortDesc",
+        "sapSiteCode",
         "salesOrganisation",
         "locationType"
-		})
+        })
 @JsonRootName(value = "listing")
 public class LocationListing {
 
-	@JsonProperty
+    @JsonProperty
     @Schema(description = "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd")
-	private String locationId;
+    private String locationId;
 
-	@JsonProperty
+    @JsonProperty
     @Schema(description = "Recognised name of Location. Mapping I005/Site/Contacts/SupplierName")
-	private String locationName;
+    private String locationName;
 
-	@JsonProperty
+    @JsonProperty
     @Schema(description = "Optional description. Mapping I005/Site/Contacts/SupplierAliasName")
-	private String locationDescription;
+    private String locationDescription;
 
     @JsonProperty
     @Schema(description = "Three char legacy depot location code - ONLY to be used by legacy. Mapping I005/Site/Customer/LastName where I005/Site/Customer/DeptNo = ZSIT and I005/Site/Customer/Role = Z2 and I005/Site/sitecategory = A.")
@@ -55,8 +55,8 @@ public class LocationListing {
             + "56=NL - Full Line, 57=WH Smith, 58=Compass UK, 59=Relay France, 60=NS Stations, 61=Gift Card Partner, 62=BP Netherlands, 63=FSV Locations, 65=S.F.H Invest, 67=M&S Belgium, 68=Tourvest Inflight, 69=WH Smith High Street, 70=WHS Travel Stores, 71=Ocado Limited, 99=POS Retail Ref")
     private LocationEnums.LocationType locationType;
 
-	public LocationListing() {
-	}
+    public LocationListing() {
+    }
 
     public LocationListing(final String locationId, final String locationName, final String description) {
         this.locationId = locationId;

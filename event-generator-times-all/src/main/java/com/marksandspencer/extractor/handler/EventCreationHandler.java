@@ -15,59 +15,59 @@ import java.util.Date;
 @Component
 public class EventCreationHandler {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${baseProductUrl}")
-	private String baseUrl;
+    @Value("${baseProductUrl}")
+    private String baseUrl;
 
-	@Autowired
-	private final KafkaMessageSender kafkaMessageSender;
+    @Autowired
+    private final KafkaMessageSender kafkaMessageSender;
 
-	private static final String SOURCE_PATH = "/api/locations/v1";
+    private static final String SOURCE_PATH = "/api/locations/v1";
 
-	private static final String GET_LOCATION_TIMES_PATH = "/api/locations/v1/times/";
+    private static final String GET_LOCATION_TIMES_PATH = "/api/locations/v1/times/";
 
-	private static final String CONTENT_TYPE = "application/json";
+    private static final String CONTENT_TYPE = "application/json";
 
-	private static final String TYPE = "enterpriseservices.locationtimes.all";
+    private static final String TYPE = "enterpriseservices.locationtimes.all";
 
 
-	public EventCreationHandler(final KafkaMessageSender kafkaMessageSender ) {
-		this.kafkaMessageSender = kafkaMessageSender;
-	}
+    public EventCreationHandler(final KafkaMessageSender kafkaMessageSender) {
+        this.kafkaMessageSender = kafkaMessageSender;
+    }
 
-	public void process(final RawLocationTimesEvent rawLocationTimesEvent, LocationTimes locationTimes) {
+    public void process(final RawLocationTimesEvent rawLocationTimesEvent, LocationTimes locationTimes) {
 
-		final LocationTimesEvent locationTimesEvent = buildEvent(rawLocationTimesEvent, locationTimes);
-		try {
-			logger.info("Sending LocationTimes Event to Kafka : {}", locationTimesEvent);
-			kafkaMessageSender.sendMessage(locationTimesEvent);
-		} catch (Exception e) {
-			logger.error("Error occurred while sending Event.");
-		}
+        final LocationTimesEvent locationTimesEvent = buildEvent(rawLocationTimesEvent, locationTimes);
+        try {
+            logger.info("Sending LocationTimes Event to Kafka : {}", locationTimesEvent);
+            kafkaMessageSender.sendMessage(locationTimesEvent);
+        } catch (Exception e) {
+            logger.error("Error occurred while sending Event.");
+        }
 
-	}
+    }
 
-	public LocationTimesEvent buildEvent(RawLocationTimesEvent rawLocationTimesEvent, LocationTimes locationTimes) {
-		LocationTimesEvent locationTimesEvent = new LocationTimesEvent();
-		locationTimesEvent.setData(locationTimes);
-		locationTimesEvent.setDatacontenttype(CONTENT_TYPE);
-		if (rawLocationTimesEvent.getId() != null) {
-			locationTimesEvent.setId(rawLocationTimesEvent.getId().getData());
-		}
-		locationTimesEvent.setIdoc(rawLocationTimesEvent.getLocationTimes().getTradingHours().getMessageId());
-		locationTimesEvent.setSource(SOURCE_PATH);
-		locationTimesEvent.setSpecversion("1.0");
-		locationTimesEvent.setSubject(GET_LOCATION_TIMES_PATH + locationTimes.getLocationId());
+    public LocationTimesEvent buildEvent(RawLocationTimesEvent rawLocationTimesEvent, LocationTimes locationTimes) {
+        LocationTimesEvent locationTimesEvent = new LocationTimesEvent();
+        locationTimesEvent.setData(locationTimes);
+        locationTimesEvent.setDatacontenttype(CONTENT_TYPE);
+        if (rawLocationTimesEvent.getId() != null) {
+            locationTimesEvent.setId(rawLocationTimesEvent.getId().getData());
+        }
+        locationTimesEvent.setIdoc(rawLocationTimesEvent.getLocationTimes().getTradingHours().getMessageId());
+        locationTimesEvent.setSource(SOURCE_PATH);
+        locationTimesEvent.setSpecversion("1.0");
+        locationTimesEvent.setSubject(GET_LOCATION_TIMES_PATH + locationTimes.getLocationId());
 
-		if (null != rawLocationTimesEvent.getClusterTime()) {
-			long date = Long.parseLong(rawLocationTimesEvent.getClusterTime().getTimestamp().getT());
-			Date eventTime = new Date(date * 1000 );
-			locationTimesEvent.setTime(eventTime.toInstant());
-		}
+        if (null != rawLocationTimesEvent.getClusterTime()) {
+            long date = Long.parseLong(rawLocationTimesEvent.getClusterTime().getTimestamp().getT());
+            Date eventTime = new Date(date * 1000);
+            locationTimesEvent.setTime(eventTime.toInstant());
+        }
 
-		locationTimesEvent.setType(TYPE);
-		return locationTimesEvent;
-	}
+        locationTimesEvent.setType(TYPE);
+        return locationTimesEvent;
+    }
 
 }

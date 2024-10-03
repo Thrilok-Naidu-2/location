@@ -9,14 +9,14 @@ import org.springframework.stereotype.Component;
 @Component
 public class SiteCdfMessageMarshaller {
 
-	public SiteCdf unmarshal(ConsumerRecord<?, ?> consumerRecord) {
+    public SiteCdf unmarshal(ConsumerRecord<?, ?> consumerRecord) {
 
-		SiteCdf i005Message = (SiteCdf) FileUtils.convertXmlStringToObject((String) consumerRecord.value(), SiteCdf.class);
+        SiteCdf i005Message = (SiteCdf) FileUtils.convertXmlStringToObject((String) consumerRecord.value(), SiteCdf.class);
 
-		if (i005Message == null) {
-			throw new MarshallingException("Unmarshalling returned null.");
-		}
+        if (i005Message == null) {
+            throw new MarshallingException("Unmarshalling returned null.");
+        }
 
-		return i005Message;
-	}
+        return i005Message;
+    }
 }

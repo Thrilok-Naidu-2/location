@@ -106,7 +106,7 @@ public class LocationTimesUpdateHandler {
 
         int cmp = newTimestamp.compareTo(existingTimestamp);
 
-        if (cmp == 0 ) {
+        if (cmp == 0) {
             logger.debug("Duplicate message. Overwriting.");
         }
 

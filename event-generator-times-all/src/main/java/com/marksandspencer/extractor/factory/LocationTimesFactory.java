@@ -49,7 +49,6 @@ public class LocationTimesFactory {
         base.setSaturday(scheduleTimes);
         base.setSunday(scheduleTimes);
         operationalTimesSchedule.setBase(base);
-        List<WeeklyScheduleExceptionLocationTimes> exceptions = new ArrayList<>();
         WeeklyScheduleExceptionLocationTimes weeklyScheduleExceptionLocationTimes = new WeeklyScheduleExceptionLocationTimes();
         weeklyScheduleExceptionLocationTimes.setValidFrom(LocalDate.parse(DEFAULT_VALID_FROM));
         weeklyScheduleExceptionLocationTimes.setValidTo(LocalDate.parse(DEFAULT_VALID_TO));
@@ -57,6 +56,7 @@ public class LocationTimesFactory {
         weeklyScheduleForExceptionLocationTimes.setMonday(scheduleTimes);
         weeklyScheduleForExceptionLocationTimes.setTuesday(scheduleTimes);
         weeklyScheduleExceptionLocationTimes.setException(weeklyScheduleForExceptionLocationTimes);
+        List<WeeklyScheduleExceptionLocationTimes> exceptions = new ArrayList<>();
         exceptions.add(weeklyScheduleExceptionLocationTimes);
         operationalTimesSchedule.setExceptions(exceptions);
         locationTimes.setTradingHours(operationalTimesSchedule);

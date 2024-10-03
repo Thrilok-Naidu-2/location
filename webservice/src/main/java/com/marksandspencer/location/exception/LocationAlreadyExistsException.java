@@ -5,9 +5,9 @@ package com.marksandspencer.location.exception;
  */
 public class LocationAlreadyExistsException extends RuntimeException {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	public LocationAlreadyExistsException(final String message) {
-		super(message);
-	}
+    public LocationAlreadyExistsException(final String message) {
+        super(message);
+    }
 }

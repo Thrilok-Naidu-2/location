@@ -2,13 +2,10 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-
 import com.marksandspencer.extractor.domain.ParentGroup;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-
 
 import java.util.List;
 
@@ -75,9 +72,13 @@ public class GlnLocationGroups {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         GlnLocationGroups that = (GlnLocationGroups) o;
 

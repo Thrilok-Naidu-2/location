@@ -34,106 +34,101 @@ import static org.mockito.Mockito.when;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class LocationTimesUIControllerTest {
 
-	private static final String LOCATION_PATH = "/api/locations/v1/times/sapSiteCode/";
+    private static final String LOCATION_PATH = "/api/locations/v1/times/sapSiteCode/";
 
-	private static final String LOCATION_UPDATE_PATH = "/api/locations/v1/times/updateLocation/";
+    private static final String LOCATION_UPDATE_PATH = "/api/locations/v1/times/updateLocation/";
 
-	private final String mockedSapSiteCode = "0106";
+    private final String mockedSapSiteCode = "0106";
 
-	private final String message = "message";
+    private final String message = "message";
 
-	private LocationTimesUIService locationTimesUIService;
+    private LocationTimesUIService locationTimesUIService;
 
-	private StandaloneMockMvcBuilder mockMvcBuilder;
+    private StandaloneMockMvcBuilder mockMvcBuilder;
 
-	private static final MessageResponse locationPostSuccess = new MessageResponse("location has successfully been updated");
+    private static final MessageResponse locationPostSuccess = new MessageResponse("location has successfully been updated");
 
-	@Autowired MockMvc mvc;
+    @Autowired
+    MockMvc mvc;
 
-	@BeforeEach
-	public void setup() {
-		locationTimesUIService = mock(LocationTimesUIService.class);
-		mockMvcBuilder = MockMvcBuilders.standaloneSetup(new LocationTimesUIController(locationTimesUIService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
-		RestAssuredMockMvc.standaloneSetup(mockMvcBuilder);
-	}
-
-
-	@Test
-	public void shouldGetLocationTimesForJson() {
-		when(locationTimesUIService.getLocationTimesBysapSiteCode(mockedSapSiteCode)).thenReturn(LocationTimesTestDataFactory.getDefaultLocationTimesUI());
-
-		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
-				.when().get(LOCATION_PATH +  mockedSapSiteCode).then().statusCode(HttpStatus.SC_OK);
-	}
-
-	@Test
-	public void shouldGetNotAcceptableForGetLocationTimesByIdForXml() {
-		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(mockMvcBuilder)
-				.when().get(LOCATION_PATH + mockedSapSiteCode).then().statusCode(HttpStatus.SC_NOT_ACCEPTABLE);
-	}
-
-	@Test
-	public void shouldGet404ForUnavailableLocationTimesByLocationId() {
-		when(locationTimesUIService.getLocationTimesBysapSiteCode(mockedSapSiteCode)).thenThrow(new NoLocationTimesFoundException("sapsitecode with id " + mockedSapSiteCode + " could not be found."));
-
-		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
-				.when().get(LOCATION_PATH +  mockedSapSiteCode).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
-				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
-	}
-
-	@Test
-	public void shouldGetGenericInternalServerErrorFromCustomExceptionHandler() {
-		String errorMessage = "test error message that should be hidden from client but logged";
-		when(locationTimesUIService.getLocationTimesBysapSiteCode(anyString())).thenThrow(new MongoException(errorMessage));
+    @BeforeEach
+    public void setup() {
+        locationTimesUIService = mock(LocationTimesUIService.class);
+        mockMvcBuilder = MockMvcBuilders.standaloneSetup(new LocationTimesUIController(locationTimesUIService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
+        RestAssuredMockMvc.standaloneSetup(mockMvcBuilder);
+    }
 
 
-		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
-				.when().get(LOCATION_PATH + mockedSapSiteCode ).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR).assertThat()
-				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"))
-				.and().body(message, containsString(org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase()))
-				.and().body(message, not( containsString(errorMessage)));
-	}
+    @Test
+    public void shouldGetLocationTimesForJson() {
+        when(locationTimesUIService.getLocationTimesBysapSiteCode(mockedSapSiteCode)).thenReturn(LocationTimesTestDataFactory.getDefaultLocationTimesUI());
 
-	@Test
-	public void shouldGetErrorFromResponseEntityExceptionHandler() {
-		when(locationTimesUIService.getLocationTimesBysapSiteCode(anyString() )).thenThrow(new AsyncRequestTimeoutException());
+        given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
+                .when().get(LOCATION_PATH + mockedSapSiteCode).then().statusCode(HttpStatus.SC_OK);
+    }
 
-		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
-				.when().get(LOCATION_PATH + mockedSapSiteCode ).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
-				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"))
-				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()))
-		;
-	}
+    @Test
+    public void shouldGetNotAcceptableForGetLocationTimesByIdForXml() {
+        given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(mockMvcBuilder)
+                .when().get(LOCATION_PATH + mockedSapSiteCode).then().statusCode(HttpStatus.SC_NOT_ACCEPTABLE);
+    }
 
-	@Test
-	public void shouldGetErrorWithDetailFromCustomExceptionHandler() {
-		String errorMessage = "test error message that should be returned to client in body";
-		when(locationTimesUIService.getLocationTimesBysapSiteCode(anyString())).thenThrow(new NoLocationTimesFoundException(errorMessage));
+    @Test
+    public void shouldGet404ForUnavailableLocationTimesByLocationId() {
+        when(locationTimesUIService.getLocationTimesBysapSiteCode(mockedSapSiteCode)).thenThrow(new NoLocationTimesFoundException("sapsitecode with id " + mockedSapSiteCode + " could not be found."));
 
-		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
-				.when().get(LOCATION_PATH + mockedSapSiteCode ).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
-				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"))
-				.assertThat().body(message, containsString("Error Reference"))
-				.and().body(message, containsString(errorMessage));
-	}
+        given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
+                .when().get(LOCATION_PATH + mockedSapSiteCode).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
+                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+    }
+
+    @Test
+    public void shouldGetGenericInternalServerErrorFromCustomExceptionHandler() {
+        String errorMessage = "test error message that should be hidden from client but logged";
+        when(locationTimesUIService.getLocationTimesBysapSiteCode(anyString())).thenThrow(new MongoException(errorMessage));
 
 
+        given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
+                .when().get(LOCATION_PATH + mockedSapSiteCode).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR).assertThat()
+                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"))
+                .and().body(message, containsString(org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase()))
+                .and().body(message, not(containsString(errorMessage)));
+    }
 
-	@Test
-	public void shouldUpdateLocation() {
-		when(locationTimesUIService.updateLocationData(LocationTimesTestDataFactory.getDefaultLocationTimesUI())).thenReturn(locationPostSuccess);
-		given().standaloneSetup(mockMvcBuilder).contentType(ContentType.JSON)
-				.body(LocationTimesTestDataFactory.getDefaultLocationTimesUI())
-				.when().post(LOCATION_UPDATE_PATH)
-				.then().statusCode(200);
+    @Test
+    public void shouldGetErrorFromResponseEntityExceptionHandler() {
+        when(locationTimesUIService.getLocationTimesBysapSiteCode(anyString())).thenThrow(new AsyncRequestTimeoutException());
+
+        given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
+                .when().get(LOCATION_PATH + mockedSapSiteCode).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
+                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"))
+                .and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()))
+        ;
+    }
+
+    @Test
+    public void shouldGetErrorWithDetailFromCustomExceptionHandler() {
+        String errorMessage = "test error message that should be returned to client in body";
+        when(locationTimesUIService.getLocationTimesBysapSiteCode(anyString())).thenThrow(new NoLocationTimesFoundException(errorMessage));
+
+        given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(mockMvcBuilder)
+                .when().get(LOCATION_PATH + mockedSapSiteCode).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
+                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"))
+                .assertThat().body(message, containsString("Error Reference"))
+                .and().body(message, containsString(errorMessage));
+    }
 
 
-	}
+    @Test
+    public void shouldUpdateLocation() {
+        when(locationTimesUIService.updateLocationData(LocationTimesTestDataFactory.getDefaultLocationTimesUI())).thenReturn(locationPostSuccess);
+        given().standaloneSetup(mockMvcBuilder).contentType(ContentType.JSON)
+                .body(LocationTimesTestDataFactory.getDefaultLocationTimesUI())
+                .when().post(LOCATION_UPDATE_PATH)
+                .then().statusCode(200);
 
 
-
-
-
+    }
 
 
 }

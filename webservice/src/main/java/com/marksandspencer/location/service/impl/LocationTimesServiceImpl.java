@@ -11,19 +11,19 @@ import java.util.Optional;
 @Service
 public class LocationTimesServiceImpl implements LocationTimesService {
 
-	private final LocationTimesRepository locationTimesRepository;
+    private final LocationTimesRepository locationTimesRepository;
 
     public LocationTimesServiceImpl(final LocationTimesRepository locationTimesRepository) {
-		this.locationTimesRepository = locationTimesRepository;
-	}
+        this.locationTimesRepository = locationTimesRepository;
+    }
 
-	@Override
-	public LocationTimes getLocationTimesById(final String locationId) {
-		final Optional<LocationTimes> optionalLocationTimes = locationTimesRepository.findById(locationId);
-		if (!optionalLocationTimes.isPresent()) {
-			throw new NoLocationTimesFoundException("Location Times with location id " + locationId + " could not be found.");
-		}
-		return optionalLocationTimes.get();
-	}
+    @Override
+    public LocationTimes getLocationTimesById(final String locationId) {
+        final Optional<LocationTimes> optionalLocationTimes = locationTimesRepository.findById(locationId);
+        if (!optionalLocationTimes.isPresent()) {
+            throw new NoLocationTimesFoundException("Location Times with location id " + locationId + " could not be found.");
+        }
+        return optionalLocationTimes.get();
+    }
 
 }

@@ -11,7 +11,7 @@ import org.springframework.data.mongodb.config.EnableMongoAuditing;
 @EnableCaching
 @EnableMongoAuditing
 @Configuration
-public class ApplicationConfig  {
+public class ApplicationConfig {
 
     /**
      * This is used in the LocationTime persistence class when setting the name of the collection in the database.
@@ -26,7 +26,6 @@ public class ApplicationConfig  {
     public void setLocationTimesCollection(final String locationTimesCollection) {
         this.locationTimesCollection = locationTimesCollection;
     }
-
 
 
     @Bean

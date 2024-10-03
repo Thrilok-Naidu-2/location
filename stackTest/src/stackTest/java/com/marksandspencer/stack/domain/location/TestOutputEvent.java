@@ -115,52 +115,26 @@ public class TestOutputEvent {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         TestOutputEvent that = (TestOutputEvent) o;
 
-        return new EqualsBuilder()
-                .append(data, that.data)
-                .append(datacontenttype, that.datacontenttype)
-                .append(id, that.id)
-                .append(source, that.source)
-                .append(specversion, that.specversion)
-                .append(subject, that.subject)
-                .append(time, that.time)
-                .append(idoc, that.idoc)
-                .append(type, that.type)
-                .isEquals();
+        return new EqualsBuilder().append(data, that.data).append(datacontenttype, that.datacontenttype).append(id, that.id).append(source, that.source).append(specversion, that.specversion).append(subject, that.subject).append(time, that.time).append(idoc, that.idoc).append(type, that.type).isEquals();
     }
 
     @Override
     public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(data)
-                .append(datacontenttype)
-                .append(id)
-                .append(source)
-                .append(specversion)
-                .append(subject)
-                .append(time)
-                .append(idoc)
-                .append(type)
-                .toHashCode();
+        return new HashCodeBuilder(17, 37).append(data).append(datacontenttype).append(id).append(source).append(specversion).append(subject).append(time).append(idoc).append(type).toHashCode();
     }
 
     @Override
     public String toString() {
-        return "OutputEvent{"
-                + "data=" + data
-                + ", datacontenttype='" + datacontenttype + '\''
-                + ", id='" + id + '\''
-                + ", source='" + source + '\''
-                + ", specversion='" + specversion + '\''
-                + ", subject='" + subject + '\''
-                + ", time=" + time
-                + ", idoc='" + idoc + '\''
-                + ", type='" + type + '\''
-                + '}';
+        return "OutputEvent{" + "data=" + data + ", datacontenttype='" + datacontenttype + '\'' + ", id='" + id + '\'' + ", source='" + source + '\'' + ", specversion='" + specversion + '\'' + ", subject='" + subject + '\'' + ", time=" + time + ", idoc='" + idoc + '\'' + ", type='" + type + '\'' + '}';
     }
 }

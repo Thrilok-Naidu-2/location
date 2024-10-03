@@ -7,7 +7,7 @@ import java.time.Instant;
 
 public interface DataIntegrityProcessor {
 
-	DataIntegrityResult getDataintegrityResultforClfmas(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime);
+    DataIntegrityResult getDataintegrityResultforClfmas(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime);
 
-	DataIntegrityResult getDataintegrityResultforClsmas(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime);
+    DataIntegrityResult getDataintegrityResultforClsmas(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime);
 }

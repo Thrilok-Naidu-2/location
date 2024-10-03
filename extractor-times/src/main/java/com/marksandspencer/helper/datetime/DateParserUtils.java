@@ -20,11 +20,11 @@ public class DateParserUtils {
     DateParserUtils() {
     }
 
-    private static final  Logger logger = LoggerFactory.getLogger(DateParserUtils.class);
+    private static final Logger logger = LoggerFactory.getLogger(DateParserUtils.class);
 
     public static LocalDate formatDate(final String dateString) {
-        if ( dateString == null) {
-            return  null;
+        if (dateString == null) {
+            return null;
         } else if (StringUtils.equals(dateString, "00000000")) {
             return null;
         } else {
@@ -41,8 +41,8 @@ public class DateParserUtils {
     }
 
     public static Instant formatDateTime(final String dateTimeString) {
-        if ( dateTimeString == null) {
-            return  null;
+        if (dateTimeString == null) {
+            return null;
         } else if (StringUtils.equals(dateTimeString, "00000000")) {
             return null;
         } else {

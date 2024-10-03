@@ -13,7 +13,6 @@ public class FilteredLocationEvent {
     @JsonProperty
     @Id
     @Field(value = "_id")
-//    @SerializedName("_id")
     private String sapSiteCode;
 
     @JsonProperty

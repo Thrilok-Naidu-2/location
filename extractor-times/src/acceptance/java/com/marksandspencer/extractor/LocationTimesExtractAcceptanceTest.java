@@ -1,7 +1,5 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.I005Message;
@@ -9,6 +7,8 @@ import com.marksandspencer.extractor.domain.persistence.LocationTimes;
 import com.marksandspencer.extractor.kafka.LocationTimesExtractor;
 import com.marksandspencer.extractor.repository.LocationTimesRepository;
 import com.marksandspencer.helper.FileUtils;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -140,7 +140,7 @@ public class LocationTimesExtractAcceptanceTest {
     }
 
     @BeforeEach
-    public  void setUp() {
+    public void setUp() {
         KAFKA_CONTAINER_EXTENSION.createProducer();
     }
 

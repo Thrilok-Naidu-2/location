@@ -97,8 +97,8 @@ public class I0006MessageParser {
     private void collectGlnLocationGroupMessageToWrapper(I0006Message.Idoc idoc, Instant sourceUpdatedTime, MessageWrapper wrapper) {
         I0006Message.E10clfm e10clfm = idoc.getE10clfm();
         if (e10clfm != null && CollectionUtils.isNotEmpty(e10clfm.getE1ksskmList())) {
-            GlnLocationGroupMessage gLnLocationGroupMessage = new GlnLocationGroupMessage();
-            gLnLocationGroupMessage.setGln((String) this.commonUtils.requiredFieldConversion(e10clfm.getObjek(), "id"));
+            GlnLocationGroupMessage glnLocationGroupMessage = new GlnLocationGroupMessage();
+            glnLocationGroupMessage.setGln((String) this.commonUtils.requiredFieldConversion(e10clfm.getObjek(), "id"));
             List<LocationGroupMessage> locationGroupMessageList = new ArrayList<>();
             for (I0006Message.E1ksskm e1ksskm : e10clfm.getE1ksskmList()) {
                 LocationGroupMessage locationGroupMessage = new LocationGroupMessage();
@@ -119,17 +119,17 @@ public class I0006MessageParser {
                 setStatusFlag(locationGroupMessage, e1ksskm.getStatu());
                 locationGroupMessageList.add(locationGroupMessage);
             }
-            gLnLocationGroupMessage.setLocationGroupMessageList(locationGroupMessageList);
-            gLnLocationGroupMessage.setLastUpdatedSource(sourceUpdatedTime);
+            glnLocationGroupMessage.setLocationGroupMessageList(locationGroupMessageList);
+            glnLocationGroupMessage.setLastUpdatedSource(sourceUpdatedTime);
             String operation = (String) this.commonUtils.requiredFieldConversion(e10clfm.getMsgfn(), "operation");
             if (DELETE_FLAG.equals(operation)) {
-                gLnLocationGroupMessage.setOperation(CrudOperation.DELETE);
+                glnLocationGroupMessage.setOperation(CrudOperation.DELETE);
             } else if (ArrayUtils.contains(CREATE_UPDATE_FLAGS, operation)) {
-                gLnLocationGroupMessage.setOperation(CrudOperation.CREATE_UPDATE);
+                glnLocationGroupMessage.setOperation(CrudOperation.CREATE_UPDATE);
             } else {
-                gLnLocationGroupMessage.setOperation(CrudOperation.UNDEFINED);
+                glnLocationGroupMessage.setOperation(CrudOperation.UNDEFINED);
             }
-            wrapper.getGlnLocationGroupMessageList().add(gLnLocationGroupMessage);
+            wrapper.getGlnLocationGroupMessageList().add(glnLocationGroupMessage);
         }
     }
 

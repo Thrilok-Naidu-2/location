@@ -22,18 +22,16 @@ public class LocationGroupsFactory {
         final com.marksandspencer.extractor.domain.event.LocationGroup locationGroup = new com.marksandspencer.extractor.domain.event.LocationGroup();
         locationGroup.setLocationId(DEFAULT_LOCATION_ID);
 
-
-        List<ParentGroup> parentGroupList = new ArrayList<>();
-        List<ParentGroup.Group> groupList = new ArrayList<>();
-
         ParentGroup parentGroup = new ParentGroup();
         ParentGroup.Group group = new ParentGroup.Group();
 
         parentGroup.setParentGroupId(ParentGroupID.ZFDCS);
         group.setGroupId("ZDIV24");
         group.setName("UK FRANCHISE");
+        List<ParentGroup.Group> groupList = new ArrayList<>();
         groupList.add(group);
         parentGroup.setGroups(groupList);
+        List<ParentGroup> parentGroupList = new ArrayList<>();
         parentGroupList.add(parentGroup);
         locationGroup.setParentGroups(parentGroupList);
 
@@ -46,17 +44,16 @@ public class LocationGroupsFactory {
         glnLocationGroups.setId(DEFAULT_LOCATION_ID);
         glnLocationGroups.setIdocNumber(IDOC);
 
-        List<ParentGroup> parentGroupList = new ArrayList<>();
-        List<ParentGroup.Group> groupList = new ArrayList<>();
-
         ParentGroup parentGroup = new ParentGroup();
         ParentGroup.Group group = new ParentGroup.Group();
 
         parentGroup.setParentGroupId(ParentGroupID.ZFDCS);
         group.setGroupId("ZDIV24");
         group.setName("UK FRANCHISE");
+        List<ParentGroup.Group> groupList = new ArrayList<>();
         groupList.add(group);
         parentGroup.setGroups(groupList);
+        List<ParentGroup> parentGroupList = new ArrayList<>();
         parentGroupList.add(parentGroup);
         glnLocationGroups.setParentGroups(parentGroupList);
 

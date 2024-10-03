@@ -12,9 +12,9 @@ import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 
-import static com.marksandspencer.extractor.logging.LocationConstants.TYPE;
-import static com.marksandspencer.extractor.logging.LocationConstants.SPEC_VERSION;
 import static com.marksandspencer.extractor.logging.LocationConstants.SOURCE;
+import static com.marksandspencer.extractor.logging.LocationConstants.SPEC_VERSION;
+import static com.marksandspencer.extractor.logging.LocationConstants.TYPE;
 
 
 @Component

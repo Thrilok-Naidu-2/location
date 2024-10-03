@@ -1,13 +1,12 @@
 package com.marksandspencer.location.testdata;
 
 
-import com.marksandspencer.location.domain.location.times.ui.HourTypes;
 import com.marksandspencer.location.domain.location.times.ui.CoreHours;
-import com.marksandspencer.location.domain.location.times.ui.SpecialHours;
 import com.marksandspencer.location.domain.location.times.ui.FacilitiesUI;
-import com.marksandspencer.location.domain.location.times.ui.Service;
+import com.marksandspencer.location.domain.location.times.ui.HourTypes;
 import com.marksandspencer.location.domain.location.times.ui.LocationTimesUI;
-
+import com.marksandspencer.location.domain.location.times.ui.Service;
+import com.marksandspencer.location.domain.location.times.ui.SpecialHours;
 
 import java.util.List;
 import java.util.Objects;
@@ -53,8 +52,6 @@ public class LocationTimesUIFactory {
     public static LocationTimesUI locationTimesUI(String locationId, String sapSiteCode, String locationname, FacilitiesUI facilities, Service services, HourTypes hourTypes) {
         return new LocationTimesUI(locationId, sapSiteCode, locationname, asNoNullsList(facilities), asNoNullsList(services), asNoNullsList(hourTypes));
     }
-
-
 
 
 }

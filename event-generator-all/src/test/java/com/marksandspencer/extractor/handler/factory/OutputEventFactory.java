@@ -1,11 +1,11 @@
 package com.marksandspencer.extractor.handler.factory;
 
+import com.marksandspencer.extractor.domain.Address;
+import com.marksandspencer.extractor.domain.Email;
 import com.marksandspencer.extractor.domain.Facilities;
 import com.marksandspencer.extractor.domain.LocationStatus;
 import com.marksandspencer.extractor.domain.StockMaintainIndicator;
 import com.marksandspencer.extractor.domain.Telephone;
-import com.marksandspencer.extractor.domain.Email;
-import com.marksandspencer.extractor.domain.Address;
 import com.marksandspencer.extractor.domain.enums.LocationEnums;
 import com.marksandspencer.extractor.domain.event.Location;
 import com.marksandspencer.extractor.domain.event.OutputEvent;

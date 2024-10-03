@@ -5,8 +5,8 @@ import com.marksandspencer.location.domain.response.MessageResponse;
 
 public interface LocationTimesUIService {
 
-	LocationTimesUI getLocationTimesBysapSiteCode(final String sapSiteCode);
+    LocationTimesUI getLocationTimesBysapSiteCode(final String sapSiteCode);
 
-	MessageResponse updateLocationData(final LocationTimesUI locationTimesUI);
+    MessageResponse updateLocationData(final LocationTimesUI locationTimesUI);
 
 }

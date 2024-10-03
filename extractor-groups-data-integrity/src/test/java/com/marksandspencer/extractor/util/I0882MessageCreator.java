@@ -10,47 +10,46 @@ import com.thoughtworks.xstream.security.NoTypePermission;
 public class I0882MessageCreator {
 
 
-	public static final String FILE_NAME_MDINTERFACE_MISSING = "I0882_for_I0006_without_MdInterface.xml";
+    public static final String FILE_NAME_MDINTERFACE_MISSING = "I0882_for_I0006_without_MdInterface.xml";
 
-	private static final String FILE_NAME_MDHEADER_MISSING = "I0882_for_I0006_without_MdHeader.xml";
+    private static final String FILE_NAME_MDHEADER_MISSING = "I0882_for_I0006_without_MdHeader.xml";
 
-	public static final String FILE_NAME_SAMPLE = "I0882_for_I0006_CLFMAS.xml";
+    public static final String FILE_NAME_SAMPLE = "I0882_for_I0006_CLFMAS.xml";
 
-	public static final String CLSMAS_SAMPLE = "I0882_for_I0006_CLSMAS.xml";
-
-
-
-	public static XStream xStream;
-
-	static {
-		xStream = XStreamFactory.buildXStream(I0882Message.class);
-		xStream.addPermission(NoTypePermission.NONE); //forbid everything
-		xStream.allowTypes(new Class[]{I0882Message.class});
-	}
-
-	public static I0882Message createBareMinimumI0882MessageForI0006() {
-		String xml = FileUtils.readFile(FILE_NAME_SAMPLE);
-		return (I0882Message) xStream.fromXML(xml);
-	}
-
-	public static I0882Message createBareMinimumI0882MessageforI0006Clsmas() {
-		String xml = FileUtils.readFile(CLSMAS_SAMPLE);
-		return (I0882Message) xStream.fromXML(xml);
-	}
+    public static final String CLSMAS_SAMPLE = "I0882_for_I0006_CLSMAS.xml";
 
 
-	public static I0882Message createI0882MessageWithoutMdInterface() {
-		String xml = FileUtils.readFile(FILE_NAME_MDINTERFACE_MISSING);
-		return (I0882Message) xStream.fromXML(xml);
-	}
+    public static XStream xStream;
 
-	public static I0882Message createI0882MessageWithoutMdHeader() {
-		String xml = FileUtils.readFile(FILE_NAME_MDHEADER_MISSING);
-		return (I0882Message) xStream.fromXML(xml);
-	}
+    static {
+        xStream = XStreamFactory.buildXStream(I0882Message.class);
+        xStream.addPermission(NoTypePermission.NONE); //forbid everything
+        xStream.allowTypes(new Class[]{I0882Message.class});
+    }
+
+    public static I0882Message createBareMinimumI0882MessageForI0006() {
+        String xml = FileUtils.readFile(FILE_NAME_SAMPLE);
+        return (I0882Message) xStream.fromXML(xml);
+    }
+
+    public static I0882Message createBareMinimumI0882MessageforI0006Clsmas() {
+        String xml = FileUtils.readFile(CLSMAS_SAMPLE);
+        return (I0882Message) xStream.fromXML(xml);
+    }
 
 
-	public static I0882Message.MdInterface getMdInterfaceLocation(final I0882Message locationMessage, final int index) {
-		return ParserUtils.getMdHeaderFromI0882Message(locationMessage).getMdInterfaces().get(index);
-	}
+    public static I0882Message createI0882MessageWithoutMdInterface() {
+        String xml = FileUtils.readFile(FILE_NAME_MDINTERFACE_MISSING);
+        return (I0882Message) xStream.fromXML(xml);
+    }
+
+    public static I0882Message createI0882MessageWithoutMdHeader() {
+        String xml = FileUtils.readFile(FILE_NAME_MDHEADER_MISSING);
+        return (I0882Message) xStream.fromXML(xml);
+    }
+
+
+    public static I0882Message.MdInterface getMdInterfaceLocation(final I0882Message locationMessage, final int index) {
+        return ParserUtils.getMdHeaderFromI0882Message(locationMessage).getMdInterfaces().get(index);
+    }
 }

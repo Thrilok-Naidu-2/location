@@ -23,7 +23,7 @@ public class FileUtils {
     public static File getFile(final String fileName) throws FileNotFoundException {
         final URL resource = FileUtils.class.getClassLoader().getResource(fileName);
         if (resource == null) {
-            throw  new FileNotFoundException("File \"" + fileName + "\" not found");
+            throw new FileNotFoundException("File \"" + fileName + "\" not found");
         }
         return new File(resource.getFile());
     }
@@ -41,7 +41,7 @@ public class FileUtils {
         }
     }
 
-    public static Object convertXmlStringToObject(final String xml, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
+    public static Object convertXmlStringToObject(final String xml, final Class className, final boolean isClassAliasNeeded, final String classAliasName) {
         final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
@@ -58,15 +58,15 @@ public class FileUtils {
 
     //Overloaded method
     public static Object convertXmlStringToObject(final String xml, final Class className) {
-        return convertXmlStringToObject(xml, className , false , null);
+        return convertXmlStringToObject(xml, className, false, null);
     }
 
     public static Object convertXmlFileToObject(final String fileName, final Class className) throws FileNotFoundException {
-        return convertXmlFileToObject(fileName, className , false , null);
+        return convertXmlFileToObject(fileName, className, false, null);
     }
 
     //Overloaded method
-    public static Object convertXmlFileToObject(final String fileName, final Class className, final boolean isClassAliasNeeded , final String classAliasName) throws FileNotFoundException {
+    public static Object convertXmlFileToObject(final String fileName, final Class className, final boolean isClassAliasNeeded, final String classAliasName) throws FileNotFoundException {
         final String xml = readFile(fileName);
         return convertXmlStringToObject(xml, className, isClassAliasNeeded, classAliasName);
 

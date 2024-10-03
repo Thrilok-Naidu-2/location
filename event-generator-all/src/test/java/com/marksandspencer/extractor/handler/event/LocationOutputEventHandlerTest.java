@@ -1,15 +1,15 @@
 package com.marksandspencer.extractor.handler.event;
 
 import com.marksandspencer.extractor.domain.event.OutputEvent;
-import com.marksandspencer.extractor.handler.factory.OutputEventFactory;
 import com.marksandspencer.extractor.handler.LocationOutputEventHandler;
+import com.marksandspencer.extractor.handler.factory.OutputEventFactory;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 
 public class LocationOutputEventHandlerTest {
 

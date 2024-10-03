@@ -27,7 +27,7 @@ public class KafkaMessageParser {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", Objects.toString(consumerRecord.offset()));
-            I0882Message i0882Message  = unmarshal((String) consumerRecord.value());
+            I0882Message i0882Message = unmarshal((String) consumerRecord.value());
             return i0882Message;
         } catch (Exception e) {
             logger.error("Invalid XML. Unable to read message from Kafka", e);

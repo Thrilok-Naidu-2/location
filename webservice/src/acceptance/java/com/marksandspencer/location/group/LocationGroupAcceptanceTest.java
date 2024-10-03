@@ -40,51 +40,51 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class LocationGroupAcceptanceTest {
 
-	@LocalServerPort
-	private int port;
+    @LocalServerPort
+    private int port;
 
-	private String baseUrl = "http://localhost:";
+    private String baseUrl = "http://localhost:";
 
-	private String locationServiceUri = "/api/locations/v1/";
+    private String locationServiceUri = "/api/locations/v1/";
 
-	private final String getLocationGroupById = "locationgroup/";
+    private final String getLocationGroupById = "locationgroup/";
 
-	@MockBean(name = "locationGroupService")
-	private LocationGroupService locationGroupService;
+    @MockBean(name = "locationGroupService")
+    private LocationGroupService locationGroupService;
 
-	private final String mockLocationGroupId = "0000000001874";
+    private final String mockLocationGroupId = "0000000001874";
 
-	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+    private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-	private static final String APPLICATION_NAME_HEADER = "Application-Name";
+    private static final String APPLICATION_NAME_HEADER = "Application-Name";
 
-	private static final String TEST_HEADER = "Test";
+    private static final String TEST_HEADER = "Test";
 
-	@RegisterExtension
-	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
-	@BeforeAll
-	public static void setUpEnvVars() throws MongoException {
-		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-	}
+    @BeforeAll
+    public static void setUpEnvVars() throws MongoException {
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+    }
 
 
-	@Test
-	public void shouldGetLocationGroups() {
-		final String path = baseUrl + port + locationServiceUri + getLocationGroupById + mockLocationGroupId;
-		when(locationGroupService.getLocationGroupById(mockLocationGroupId)).thenReturn(LocationGroupFactory.getLocationGroup());
+    @Test
+    public void shouldGetLocationGroups() {
+        final String path = baseUrl + port + locationServiceUri + getLocationGroupById + mockLocationGroupId;
+        when(locationGroupService.getLocationGroupById(mockLocationGroupId)).thenReturn(LocationGroupFactory.getLocationGroup());
 
-		given()
-				.header(APPLICATION_NAME_HEADER, TEST_HEADER)
-				.config(relaxedValidationConfig)
-				.contentType(ContentType.JSON)
-				.get(path)
-				.then()
-				.statusCode(HttpStatus.SC_OK)
-				.body("ID", equalTo(mockLocationGroupId));
+        given()
+                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
+                .get(path)
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .body("ID", equalTo(mockLocationGroupId));
 
-		verify(locationGroupService, times(1)).getLocationGroupById(anyString());
-	}
+        verify(locationGroupService, times(1)).getLocationGroupById(anyString());
+    }
 
 
 }

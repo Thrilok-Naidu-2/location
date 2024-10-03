@@ -15,22 +15,22 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(value = "/api/locations", produces = {"application/json"})
 public class LocationTimesController {
 
-	private final LocationTimesService locationTimesService;
+    private final LocationTimesService locationTimesService;
 
     public LocationTimesController(final LocationTimesService locationTimesService) {
         this.locationTimesService = locationTimesService;
     }
 
-	/**
-	 * Returns  locationTimes for the given location id.
-	 *
-	 * @param locationId the location id.
-	 * @return {@link MessageResponse} containing locationTimes detail for the given location.
-	 */
-	@Operation(summary = "This will return location times by locationId.")
-	@RequestMapping(value = "/v1/times/{locationId}", method = RequestMethod.GET, produces = {"application/json"})
-	public ResponseEntity<LocationTimes> getLocationTimes(@PathVariable final String locationId) {
-		return new ResponseEntity<LocationTimes>(locationTimesService.getLocationTimesById(locationId), HttpStatus.OK);
-	}
+    /**
+     * Returns  locationTimes for the given location id.
+     *
+     * @param locationId the location id.
+     * @return {@link MessageResponse} containing locationTimes detail for the given location.
+     */
+    @Operation(summary = "This will return location times by locationId.")
+    @RequestMapping(value = "/v1/times/{locationId}", method = RequestMethod.GET, produces = {"application/json"})
+    public ResponseEntity<LocationTimes> getLocationTimes(@PathVariable final String locationId) {
+        return new ResponseEntity<LocationTimes>(locationTimesService.getLocationTimesById(locationId), HttpStatus.OK);
+    }
 
 }

@@ -53,8 +53,12 @@ public class RawLocationGroupsEvent {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         RawLocationGroupsEvent that = (RawLocationGroupsEvent) o;
         return Objects.equals(id, that.id)
                 && Objects.equals(clusterTime, that.clusterTime)

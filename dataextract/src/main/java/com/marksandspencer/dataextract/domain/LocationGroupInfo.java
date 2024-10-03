@@ -43,8 +43,12 @@ public class LocationGroupInfo {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         LocationGroupInfo that = (LocationGroupInfo) o;
         return new EqualsBuilder()
                 .append(locations, that.locations)
@@ -92,8 +96,12 @@ public class LocationGroupInfo {
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
             LocationGroup that = (LocationGroup) o;
             return new EqualsBuilder()
                     .append(id, that.id)
@@ -142,8 +150,12 @@ public class LocationGroupInfo {
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
             GroupId that = (GroupId) o;
             return new EqualsBuilder()
                     .append(groupId, that.groupId)
@@ -204,8 +216,12 @@ public class LocationGroupInfo {
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
             LocationGroupMaster that = (LocationGroupMaster) o;
             return new EqualsBuilder()
                     .append(parentGroup, that.parentGroup)
@@ -258,8 +274,12 @@ public class LocationGroupInfo {
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
             Group that = (Group) o;
             return new EqualsBuilder()
                     .append(groupId, that.groupId)

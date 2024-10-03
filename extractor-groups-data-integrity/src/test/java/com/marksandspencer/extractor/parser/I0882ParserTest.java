@@ -79,7 +79,6 @@ public class I0882ParserTest {
     }
 
 
-
     @Test
     public void testParseMessageToDataIntegrityResultWithInvalidFranchiseName() {
         when(locationGroupsIntegrityProcessor.getDataintegrityResultforClfmas(any(I0882Message.class), any(I0882Message.MdInterface.class), any(Instant.class), any(Instant.class)))

@@ -8,12 +8,12 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
  * Created by c2072347 on 07/04/2017.
  */
 @JsonPropertyOrder(value =
-                {"eventType" ,
-                "eventTime" ,
-                "eventHash" ,
-                "eventMetaData" ,
-                "url"
-                })
+        {"eventType",
+        "eventTime",
+        "eventHash",
+        "eventMetaData",
+        "url"
+        })
 public class LocationUpdateEvent {
 
     @JsonProperty

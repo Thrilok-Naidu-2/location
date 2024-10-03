@@ -53,7 +53,6 @@ import java.util.concurrent.Future;
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
-
 import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;

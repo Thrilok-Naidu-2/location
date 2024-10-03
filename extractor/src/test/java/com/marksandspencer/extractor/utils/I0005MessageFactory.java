@@ -40,7 +40,7 @@ public class I0005MessageFactory {
 
     }
 
-    public static FilteredLocationEvents buildFilteredLocationEventsForInvalidGLN() {
+    public static FilteredLocationEvents buildFilteredLocationEventsForInvalidGln() {
         FilteredLocationEvents filteredLocationEvents = new FilteredLocationEvents();
         filteredLocationEvents.setSapSiteCode(SAP_SITE_CODE);
         filteredLocationEvents.setLastUpdated(Instant.now());

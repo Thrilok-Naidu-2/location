@@ -99,7 +99,7 @@ jobs:
         if: ${{ failure() }}
         run: |
           tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-ut-at-reports.tar git-repo/${{env.APP_NAME}}/build/reports
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:
           name: ${{env.SERVICE_NAME}}-${{env.APP_NAME}}-ut-at-reports-${{ github.workflow }}-run-no-${{ github.run_number }}
@@ -162,7 +162,7 @@ jobs:
         if: ${{ failure() }}
         run: |
           tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports.tar git-repo/${{env.APP_NAME}}/build/reports
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:
           name: ${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports-${{ github.workflow }}-run-no-${{ github.run_number }}
@@ -477,7 +477,7 @@ jobs:
         if: ${{ failure() }}
         run: |
           tar -cf ./${{env.SERVICE_NAME}}-${{env.STACKTEST_APP_NAME}}-stackTest-reports.tar git-repo/${{env.STACKTEST_APP_NAME}}/build/reports
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:
           name: stackTest-reports-for-${{ github.workflow }}-run-no-${{ github.run_number }}

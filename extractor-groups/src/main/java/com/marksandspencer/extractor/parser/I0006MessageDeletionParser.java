@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import com.marksandspencer.extractor.domain.kafka.I0006Message;
 import com.marksandspencer.extractor.domain.persistence.GlnLocationGroups;
-import com.marksandspencer.extractor.domain.common.ParentGroupType;
 import com.marksandspencer.extractor.domain.wrappers.DeleteParseResultsWrapper;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
@@ -69,7 +69,7 @@ public class I0006MessageDeletionParser {
                 logger.error("invalid sapsite code {}", e1oclfm.getObjek());
                 return;
             }
-            final String sapSiteCode = StringUtils.substring(e1oclfm.getObjek(),  - 4);
+            final String sapSiteCode = StringUtils.substring(e1oclfm.getObjek(), -4);
             GlnToSapSiteCodeCache cacheEntry = cacheLoader.getGlnToSapSiteCodeCacheList().stream()
                     .filter(glnToSapSiteCode -> glnToSapSiteCode.getValue().equals(sapSiteCode)).findFirst().orElse(null);
             if (cacheEntry == null) {

@@ -15,107 +15,107 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class OperationalTimesSchedule {
 
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	private Instant lastUpdated;
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant lastUpdated;
 
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	private Instant lastUpdatedSource;
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant lastUpdatedSource;
 
-	private String messageId;
+    private String messageId;
 
-	private WeeklySchedule base;
+    private WeeklySchedule base;
 
-	private List<WeeklyScheduleExceptionLocation> exceptions;
+    private List<WeeklyScheduleExceptionLocation> exceptions;
 
-	public WeeklySchedule getBase() {
-		return base;
-	}
+    public WeeklySchedule getBase() {
+        return base;
+    }
 
-	public OperationalTimesSchedule() {
-	}
+    public OperationalTimesSchedule() {
+    }
 
-	public OperationalTimesSchedule(final Instant lastUpdatedSource, String messageId, final WeeklySchedule base, final List<WeeklyScheduleExceptionLocation> exceptions) {
-		this.lastUpdatedSource = lastUpdatedSource;
-		this.messageId = messageId;
-		this.base = base;
-		this.exceptions = exceptions;
-	}
+    public OperationalTimesSchedule(final Instant lastUpdatedSource, String messageId, final WeeklySchedule base, final List<WeeklyScheduleExceptionLocation> exceptions) {
+        this.lastUpdatedSource = lastUpdatedSource;
+        this.messageId = messageId;
+        this.base = base;
+        this.exceptions = exceptions;
+    }
 
-	public Instant getLastUpdated() {
-		return lastUpdated;
-	}
+    public Instant getLastUpdated() {
+        return lastUpdated;
+    }
 
-	public void setLastUpdated(final Instant lastUpdated) {
-		this.lastUpdated = lastUpdated;
-	}
+    public void setLastUpdated(final Instant lastUpdated) {
+        this.lastUpdated = lastUpdated;
+    }
 
-	public void setBase(final WeeklySchedule base) {
-		this.base = base;
-	}
+    public void setBase(final WeeklySchedule base) {
+        this.base = base;
+    }
 
-	public List<WeeklyScheduleExceptionLocation> getExceptions() {
-		return exceptions;
-	}
+    public List<WeeklyScheduleExceptionLocation> getExceptions() {
+        return exceptions;
+    }
 
-	public void setExceptions(final List<WeeklyScheduleExceptionLocation> exceptions) {
-		this.exceptions = exceptions;
-	}
+    public void setExceptions(final List<WeeklyScheduleExceptionLocation> exceptions) {
+        this.exceptions = exceptions;
+    }
 
-	public Instant getLastUpdatedSource() {
-		return lastUpdatedSource;
-	}
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
+    }
 
-	public void setLastUpdatedSource(Instant lastUpdatedSource) {
-		this.lastUpdatedSource = lastUpdatedSource;
-	}
+    public void setLastUpdatedSource(Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
+    }
 
-	public String getMessageId() {
-		return messageId;
-	}
+    public String getMessageId() {
+        return messageId;
+    }
 
-	public void setMessageId(String messageId) {
-		this.messageId = messageId;
-	}
+    public void setMessageId(String messageId) {
+        this.messageId = messageId;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
-		final OperationalTimesSchedule that = (OperationalTimesSchedule) o;
+        final OperationalTimesSchedule that = (OperationalTimesSchedule) o;
 
-		return new EqualsBuilder()
-				.append(lastUpdatedSource, that.lastUpdatedSource)
-				.append(messageId, that.messageId)
-				.append(base, that.base)
-				.append(exceptions, that.exceptions)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(lastUpdatedSource, that.lastUpdatedSource)
+                .append(messageId, that.messageId)
+                .append(base, that.base)
+                .append(exceptions, that.exceptions)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(lastUpdatedSource)
-				.append(messageId)
-				.append(base)
-				.append(exceptions)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(lastUpdatedSource)
+                .append(messageId)
+                .append(base)
+                .append(exceptions)
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("lastUpdatedSource", lastUpdatedSource)
-				.append("messageId", messageId)
-				.append("base", base)
-				.append("exceptions", exceptions)
-				.toString();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("lastUpdatedSource", lastUpdatedSource)
+                .append("messageId", messageId)
+                .append("base", base)
+                .append("exceptions", exceptions)
+                .toString();
+    }
 }

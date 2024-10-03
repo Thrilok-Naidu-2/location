@@ -4,21 +4,21 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 public class GoodsReceipt {
 
-	@XStreamAlias("Validity")
-	private Validity validity;
+    @XStreamAlias("Validity")
+    private Validity validity;
 
-	public GoodsReceipt() {
-	}
+    public GoodsReceipt() {
+    }
 
-	public GoodsReceipt(final Validity validity) {
-		this.validity = validity;
-	}
+    public GoodsReceipt(final Validity validity) {
+        this.validity = validity;
+    }
 
-	public Validity getValidity() {
-		return validity;
-	}
+    public Validity getValidity() {
+        return validity;
+    }
 
-	public void setValidity(final Validity validity) {
-		this.validity = validity;
-	}
+    public void setValidity(final Validity validity) {
+        this.validity = validity;
+    }
 }

@@ -18,7 +18,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
@@ -26,8 +25,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
-
-
 
 
 @ExtendWith(MockitoExtension.class)
@@ -61,9 +58,9 @@ public class LocationDataIntegrityProcessorTest {
 
     public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("27.10.2022 08:00:00", "dd.MM.yyyy HH:mm:ss");
 
-    public static I0882Message location ;
+    public static I0882Message location;
 
-    public static I0882Message.MdInterface mdInterface ;
+    public static I0882Message.MdInterface mdInterface;
 
     @BeforeAll
     public static void getMessage() {
@@ -76,9 +73,9 @@ public class LocationDataIntegrityProcessorTest {
     @Test
     public void testGetDataIntegrityResult() throws Exception {
         when(applicationConfig.isShouldEnableEventStreamRecon()).thenReturn(true);
-        when(locationRepository.findLocationByLastUpdatedSourceBetween( startTime, endTime)).thenReturn(fullLocationList);
-        when(locationEventKsqlRepo.getLocationFullDocEvents( startTime.toEpochMilli(), endTime.toEpochMilli())).thenReturn(streamDataMap);
-        when(filteredLocationEventRepository.findLocationByLastUpdatedBetween( startTime, endTime)).thenReturn(filteredLocationeventsList);
+        when(locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime)).thenReturn(fullLocationList);
+        when(locationEventKsqlRepo.getLocationFullDocEvents(startTime.toEpochMilli(), endTime.toEpochMilli())).thenReturn(streamDataMap);
+        when(filteredLocationEventRepository.findLocationByLastUpdatedBetween(startTime, endTime)).thenReturn(filteredLocationeventsList);
 
 
         DataIntegrityResult dataIntegrityResult = locationDataIntegrityProcess.getDataIntegrityResult(mdInterface, startTime, endTime);
@@ -99,9 +96,9 @@ public class LocationDataIntegrityProcessorTest {
     @Test
     public void testGetDataIntegrityResultWithNoMissingEvents() throws Exception {
         when(applicationConfig.isShouldEnableEventStreamRecon()).thenReturn(true);
-        when(locationRepository.findLocationByLastUpdatedSourceBetween( startTime, endTime)).thenReturn(fullLocationList);
-        when(locationEventKsqlRepo.getLocationFullDocEvents( startTime.toEpochMilli(), endTime.toEpochMilli())).thenReturn(streamDataMap1);
-        when(filteredLocationEventRepository.findLocationByLastUpdatedBetween( startTime, endTime)).thenReturn(filteredLocationeventsList);
+        when(locationRepository.findLocationByLastUpdatedSourceBetween(startTime, endTime)).thenReturn(fullLocationList);
+        when(locationEventKsqlRepo.getLocationFullDocEvents(startTime.toEpochMilli(), endTime.toEpochMilli())).thenReturn(streamDataMap1);
+        when(filteredLocationEventRepository.findLocationByLastUpdatedBetween(startTime, endTime)).thenReturn(filteredLocationeventsList);
 
 
         DataIntegrityResult dataIntegrityResult = locationDataIntegrityProcess.getDataIntegrityResult(mdInterface, startTime, endTime);
@@ -118,7 +115,6 @@ public class LocationDataIntegrityProcessorTest {
         assertEquals(0, dataIntegrityResult.getMissingLocationEvents().size());
 
     }
-
 
 
 }

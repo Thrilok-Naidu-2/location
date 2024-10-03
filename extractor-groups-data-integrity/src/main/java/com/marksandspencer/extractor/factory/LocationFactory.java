@@ -20,22 +20,22 @@ public class LocationFactory {
 
     public static List<LocationGroupsMetaData> getClsmas03MetaDataList() {
         metaDataList = new ArrayList<>();
-        LocalDateTime localDateTime = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").parse("20191121160014", LocalDateTime::from);
-        Instant timeStamp = localDateTime.toInstant(ZoneOffset.UTC);
         metaDataList.add(createLocationGroupsMetaData("0000002637544151"));
         metaDataList.get(0).setIdocType("CLSMAS03");
         metaDataList.get(0).setGroupNameDescription(Arrays.asList("ZINT046-SFH"));
+        LocalDateTime localDateTime = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").parse("20191121160014", LocalDateTime::from);
+        Instant timeStamp = localDateTime.toInstant(ZoneOffset.UTC);
         metaDataList.get(0).setCreatedTimeStamp(timeStamp);
         return metaDataList;
     }
 
     public static List<LocationGroupsMetaData> getClfmas01MetaDataList() {
         metaDataList = new ArrayList<>();
-        LocalDateTime localDateTime = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").parse("20191121160014", LocalDateTime::from);
-        Instant timeStamp = localDateTime.toInstant(ZoneOffset.UTC);
         metaDataList.add(createLocationGroupsMetaData("0000002661880509"));
         metaDataList.get(0).setIdocType("CLFMAS01");
         metaDataList.get(0).setSiteId(Arrays.asList("1055"));
+        LocalDateTime localDateTime = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").parse("20191121160014", LocalDateTime::from);
+        Instant timeStamp = localDateTime.toInstant(ZoneOffset.UTC);
         metaDataList.get(0).setCreatedTimeStamp(timeStamp);
         return metaDataList;
     }

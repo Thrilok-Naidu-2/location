@@ -4,7 +4,6 @@ package com.marksandspencer.location.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.location.domain.wrappers.StockMaintainIndicator;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
@@ -47,15 +46,15 @@ import java.util.List;
         "salesOrganisation",
         "distributionChannel",
         "priceList",
-        "hfssFlag" ,
-        "hfssDate" ,
+        "hfssFlag",
+        "hfssDate",
         "operatorId",
         "locationStatus",
         "facilities",
         "cHType",
         "foodType",
         "locationType",
-		"stockMaintainInd"
+        "stockMaintainInd"
         })
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class Location {
@@ -201,10 +200,12 @@ public class Location {
     }
 
     public String getSapSiteCode() {
-        return sapSiteCode; }
+        return sapSiteCode;
+    }
 
     public void setSapSiteCode(final String sapSiteCode) {
-        this.sapSiteCode = sapSiteCode; }
+        this.sapSiteCode = sapSiteCode;
+    }
 
     public LocalDate getLocationOpeningDate() {
         return locationOpeningDate;
@@ -415,12 +416,12 @@ public class Location {
     }
 
     public List<StockMaintainIndicator> getStockMaintainInd() {
-		return stockMaintainInd;
-	}
+        return stockMaintainInd;
+    }
 
-	public void setStockMaintainInd(final List<StockMaintainIndicator> stockMaintainInd) {
-		this.stockMaintainInd = stockMaintainInd;
-	}
+    public void setStockMaintainInd(final List<StockMaintainIndicator> stockMaintainInd) {
+        this.stockMaintainInd = stockMaintainInd;
+    }
 
     public String getHfssFlag() {
         return hfssFlag;
@@ -440,9 +441,13 @@ public class Location {
 
     @Override
     public boolean equals(final Object o) {
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         final Location location = (Location) o;
 
@@ -476,7 +481,7 @@ public class Location {
                 .append(cHType, location.cHType)
                 .append(foodType, location.foodType)
                 .append(locationType, location.locationType)
-				.append(stockMaintainInd, location.stockMaintainInd)
+                .append(stockMaintainInd, location.stockMaintainInd)
                 .isEquals();
     }
 
@@ -512,7 +517,7 @@ public class Location {
                 .append(cHType)
                 .append(foodType)
                 .append(locationType)
-				.append(stockMaintainInd)
+                .append(stockMaintainInd)
                 .toHashCode();
     }
 
@@ -549,7 +554,7 @@ public class Location {
                 .append("cHType", cHType)
                 .append("foodType", foodType)
                 .append("locationType", locationType)
-				.append("stockMaintainInd", stockMaintainInd)
+                .append("stockMaintainInd", stockMaintainInd)
                 .toString();
     }
 
