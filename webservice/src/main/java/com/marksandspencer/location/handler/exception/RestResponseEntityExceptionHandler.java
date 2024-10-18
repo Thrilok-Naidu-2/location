@@ -4,6 +4,7 @@ import com.marksandspencer.location.domain.response.MessageResponse;
 import com.marksandspencer.location.exception.LocationAlreadyExistsException;
 import com.marksandspencer.location.exception.NoLocationFoundException;
 import com.marksandspencer.location.exception.NoLocationTimesFoundException;
+import com.marksandspencer.location.exception.NoSapSiteCodeFoundException;
 import com.marksandspencer.location.exception.ValidationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -58,6 +59,14 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
     @ExceptionHandler(NoLocationTimesFoundException.class)
     public ResponseEntity<MessageResponse> noLocationTimesFoundExceptionHandler(final NoLocationTimesFoundException ex) {
+        String errorRef = logInfo(ex);
+        HttpHeaders httpHeaders = new HttpHeaders();
+        httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), httpHeaders, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(NoSapSiteCodeFoundException.class)
+    public ResponseEntity<MessageResponse> noSapSiteCodeFoundExceptionHandler(final NoSapSiteCodeFoundException ex) {
         String errorRef = logInfo(ex);
         HttpHeaders httpHeaders = new HttpHeaders();
         httpHeaders.setContentType(MediaType.APPLICATION_JSON);
