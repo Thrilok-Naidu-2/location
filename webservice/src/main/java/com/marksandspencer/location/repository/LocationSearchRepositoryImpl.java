@@ -36,17 +36,17 @@ public class LocationSearchRepositoryImpl implements LocationSearchRepository {
         Criteria criteria = new Criteria();
 
         if (isNotEmpty(locationId)) {
-            validateRegex(locationId);
+            validateRegex("locationId", locationId);
             criteria = criteria.and(LOCATION_FIELD_ID).regex(locationId);
         }
 
         if (isNotEmpty(locationName)) {
-            validateRegex(locationName);
+            validateRegex("locationName", locationName);
             criteria = criteria.and(LOCATION_FIELD_LOCATION_NAME).regex(locationName, "i");
         }
 
         if (isNotEmpty(salesOrganisation)) {
-            validateRegex(salesOrganisation);
+            validateRegex("locationName", salesOrganisation);
             criteria = criteria.and(LOCATION_FIELD_SALES_ORGANISATION).regex(salesOrganisation);
         }
 
@@ -62,11 +62,11 @@ public class LocationSearchRepositoryImpl implements LocationSearchRepository {
         return page;
     }
 
-    private void validateRegex(String regex) {
+    private void validateRegex(String field, String regex) {
         try {
             Pattern.compile(regex);
         } catch (PatternSyntaxException ex) {
-            throw new InvalidParameterException("Invalid parameter value: " + ex.getPattern());
+            throw new InvalidParameterException("Invalid value provided for parameter " + field);
         }
     }
 }
