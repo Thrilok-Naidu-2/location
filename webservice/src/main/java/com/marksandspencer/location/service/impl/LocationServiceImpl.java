@@ -86,10 +86,6 @@ public class LocationServiceImpl implements LocationService {
 
         pageLocation = locationRepository.findByParamsMatchRegex(idRegex, nameRegex, salesOrgRegex, pageable);
 
-        if (pageLocation.getContent().isEmpty()) {
-            throw new NoLocationFoundException("No Location found for given parameters");
-        }
-
         return pageLocation.map(this::getListing);
     }
 
