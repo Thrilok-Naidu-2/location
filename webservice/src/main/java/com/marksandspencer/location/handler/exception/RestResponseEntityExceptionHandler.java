@@ -1,11 +1,7 @@
 package com.marksandspencer.location.handler.exception;
 
 import com.marksandspencer.location.domain.response.MessageResponse;
-import com.marksandspencer.location.exception.LocationAlreadyExistsException;
-import com.marksandspencer.location.exception.NoLocationFoundException;
-import com.marksandspencer.location.exception.NoLocationTimesFoundException;
-import com.marksandspencer.location.exception.NoSapSiteCodeFoundException;
-import com.marksandspencer.location.exception.ValidationException;
+import com.marksandspencer.location.exception.*;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -71,6 +67,14 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
         HttpHeaders httpHeaders = new HttpHeaders();
         httpHeaders.setContentType(MediaType.APPLICATION_JSON);
         return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), httpHeaders, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(InvalidParameterException.class)
+    public ResponseEntity<MessageResponse> invalidParameterExceptionHandler(final InvalidParameterException ex) {
+        String errorRef = logInfo(ex);
+        HttpHeaders httpHeaders = new HttpHeaders();
+        httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + stringLiteral + errorRef), httpHeaders, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(ValidationException.class)
