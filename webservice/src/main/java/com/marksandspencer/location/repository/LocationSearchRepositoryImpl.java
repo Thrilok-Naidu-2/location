@@ -66,7 +66,7 @@ public class LocationSearchRepositoryImpl implements LocationSearchRepository {
         try {
             Pattern.compile(regex);
         } catch (PatternSyntaxException ex) {
-            throw new InvalidParameterException("Invalid value provided for parameter " + field);
+            throw new InvalidParameterException(String.format("Invalid value for parameter: '%s'.", field));
         }
     }
 }
