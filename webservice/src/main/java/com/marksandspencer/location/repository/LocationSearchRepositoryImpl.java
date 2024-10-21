@@ -11,6 +11,7 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 
 import java.util.List;
+import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
@@ -34,36 +35,19 @@ public class LocationSearchRepositoryImpl implements LocationSearchRepository {
     public Page<Location> findByParamsMatchRegex(String locationId, String locationName, String salesOrganisation, Pageable pageable) {
         Criteria criteria = new Criteria();
 
-        try {
-            if (isNotEmpty(locationId)) {
-                criteria = criteria.and(LOCATION_FIELD_ID).regex(locationId);
-            }
+        if (isNotEmpty(locationId)) {
+            validateRegex(locationId);
+            criteria = criteria.and(LOCATION_FIELD_ID).regex(locationId);
+        }
 
-            if (isNotEmpty(locationName)) {
-                criteria = criteria.and(LOCATION_FIELD_LOCATION_NAME).regex(locationName, "i");
-            }
+        if (isNotEmpty(locationName)) {
+            validateRegex(locationName);
+            criteria = criteria.and(LOCATION_FIELD_LOCATION_NAME).regex(locationName, "i");
+        }
 
-            if (isNotEmpty(salesOrganisation)) {
-                criteria = criteria.and(LOCATION_FIELD_SALES_ORGANISATION).regex(salesOrganisation);
-            }
-        } catch (PatternSyntaxException ex) {
-            // This exception is thrown when there is an attempt to compile invalid string to pattern.
-            String fieldName = null;
-            String value = ex.getPattern();
-
-            if (ex.getPattern().equals(locationName)) {
-                fieldName = "locationName";
-            } else if (ex.getPattern().equals(locationId)) {
-                fieldName = "locationId";
-            } else if (ex.getPattern().equals(salesOrganisation)) {
-                fieldName = "salesOrganisation";
-            }
-
-            String errorMessage = fieldName != null
-                    ? String.format("Parameter '%s' has an invalid value '%s'.", fieldName, value)
-                    : String.format("Invalid parameter value: '%s'.", value);
-
-            throw new InvalidParameterException(errorMessage);
+        if (isNotEmpty(salesOrganisation)) {
+            validateRegex(salesOrganisation);
+            criteria = criteria.and(LOCATION_FIELD_SALES_ORGANISATION).regex(salesOrganisation);
         }
 
 
@@ -76,5 +60,13 @@ public class LocationSearchRepositoryImpl implements LocationSearchRepository {
         PageImpl<Location> page = new PageImpl<Location>(locations, pageable, total);
 
         return page;
+    }
+
+    private void validateRegex(String regex) {
+        try {
+            Pattern.compile(regex);
+        } catch (PatternSyntaxException ex) {
+            throw new InvalidParameterException("Invalid parameter value: " + ex.getPattern());
+        }
     }
 }
