@@ -46,7 +46,7 @@ public class LocationSearchRepositoryImpl implements LocationSearchRepository {
         }
 
         if (isNotEmpty(salesOrganisation)) {
-            validateRegex("locationName", salesOrganisation);
+            validateRegex("salesOrganisation", salesOrganisation);
             criteria = criteria.and(LOCATION_FIELD_SALES_ORGANISATION).regex(salesOrganisation);
         }
 
@@ -66,7 +66,7 @@ public class LocationSearchRepositoryImpl implements LocationSearchRepository {
         try {
             Pattern.compile(regex);
         } catch (PatternSyntaxException ex) {
-            throw new InvalidParameterException(String.format("Invalid value for parameter: '%s'.", field));
+            throw new InvalidParameterException("Invalid value for parameter: " + field);
         }
     }
 }
