@@ -2,7 +2,7 @@ name: location-service-extractor-times-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-times/deployed-versions/prod.txt'
 

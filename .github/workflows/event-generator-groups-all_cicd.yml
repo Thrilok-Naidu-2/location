@@ -2,7 +2,7 @@ name: location-service-event-generator-groups-all-cicd
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'event-generator-groups-all/**'
       - '!event-generator-groups-all/deployed-versions/**'

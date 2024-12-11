@@ -2,7 +2,7 @@ name: location-service-mongowatcher-times-cd
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'mongowatcher/deployed-versions/dev.txt'
 

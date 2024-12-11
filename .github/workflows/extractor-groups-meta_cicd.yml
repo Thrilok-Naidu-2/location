@@ -2,7 +2,7 @@ name: location-service-extractor-groups-meta-cicd
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-groups-meta/**'
       - '!extractor-groups-meta/deployed-versions/**'

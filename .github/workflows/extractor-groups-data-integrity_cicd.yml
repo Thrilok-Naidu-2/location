@@ -2,7 +2,7 @@ name: location-service-extractor-groups-data-integrity-cicd
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-groups-data-integrity/**'
       - '!extractor-groups-data-integrity/deployed-versions/**'
