@@ -2,7 +2,7 @@ name: location-service-extractor-groups-deploy-stage-dr
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-groups/deployed-versions/stage_dr.txt'
 

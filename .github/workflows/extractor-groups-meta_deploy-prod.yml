@@ -2,7 +2,7 @@ name: location-service-extractor-groups-meta-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-groups-meta/deployed-versions/prod.txt'
 

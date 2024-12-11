@@ -2,7 +2,7 @@ name: location-service-event-generator-times-all-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'event-generator-times-all/deployed-versions/prod.txt'
 
