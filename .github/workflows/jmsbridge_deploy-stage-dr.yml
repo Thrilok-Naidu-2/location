@@ -2,7 +2,7 @@ name: location-service-jmsbridge-deploy-stage-dr
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'jmsbridge/deployed-versions/stage_dr.txt'
 

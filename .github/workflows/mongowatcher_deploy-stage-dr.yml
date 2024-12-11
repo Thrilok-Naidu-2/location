@@ -2,7 +2,7 @@ name: location-service-mongowatcher-deploy-stage-dr
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'mongowatcher/deployed-versions/stage_dr.txt'
 

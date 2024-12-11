@@ -2,7 +2,7 @@ name: location-service-extractor-times-cicd
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-times/**'
       - '!extractor-times/deployed-versions/**'
