@@ -29,4 +29,3 @@
 * triggering new build
 * trigger
 * trigger
-* retriggering
