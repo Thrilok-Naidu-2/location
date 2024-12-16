@@ -70,9 +70,6 @@ task stackTest(type : Test) {
 }
 
 stackTest {
-    onlyIf {
-        gradle.startParameter.taskNames.contains('stackTest')
-    }
     systemProperties = System.properties
     useJUnitPlatform()
 }
