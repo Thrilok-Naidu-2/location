@@ -1,3 +1,7 @@
+plugins {
+    id "org.sonarqube"
+}
+
 repositories {
     flatDir {
         dirs "./gradle/dependencies/mq"
@@ -66,6 +70,25 @@ task stackTest(type : Test) {
 }
 
 stackTest {
+    onlyIf {
+        gradle.startParameter.taskNames.contains('stackTest')
+    }
     systemProperties = System.properties
     useJUnitPlatform()
+}
+
+tasks.named('sonarqube'){
+    configure {
+        dependsOn -= tasks.named('stackTest')
+        //dependsOn -= tasks.named('integrationTest')
+    }
+}
+
+gradle.taskGraph.whenReady { taskGraph ->
+    if (taskGraph.hasTask(':sonarqube')) {
+        tasks.sonarqube.configure {
+            dependsOn -= tasks.stackTest
+            //dependsOn -= tasks.integrationTest
+        }
+    }
 }
