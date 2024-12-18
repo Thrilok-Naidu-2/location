@@ -67,7 +67,6 @@ acceptanceTest {
 tasks.named('sonarqube'){
     configure {
         dependsOn -= tasks.named('acceptanceTest')
-        //dependsOn -= tasks.named('integrationTest')
     }
 }
 
@@ -75,7 +74,6 @@ gradle.taskGraph.whenReady { taskGraph ->
     if (taskGraph.hasTask(':sonarqube')) {
         tasks.sonarqube.configure {
             dependsOn -= tasks.acceptanceTest
-            //dependsOn -= tasks.integrationTest
         }
     }
 }
