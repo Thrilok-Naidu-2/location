@@ -36,12 +36,12 @@ dependencies {
     stackTestImplementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     stackTestImplementation "org.junit.jupiter:junit-jupiter-engine"
     stackTestImplementation "org.skyscreamer:jsonassert:2.0-rc1"
-    stackTestImplementation "io.github.hakky54:sslcontext-kickstart:8.3.6"
+    stackTestImplementation "io.github.hakky54:sslcontext-kickstart:9.0.0"
     stackTestImplementation "org.apache.commons:commons-lang3"
-    stackTestImplementation ("com.marksandspencer:common-utils:3.3.3") {
+    stackTestImplementation ("com.marksandspencer:common-utils:3.3.603") {
         exclude group: 'org.codehaus.groovy', module: 'groovy'
     }
-    stackTestImplementation ("com.marksandspencer:common-test-utils:3.3.3") {
+    stackTestImplementation ("com.marksandspencer:common-test-utils:3.3.6") {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
     }
@@ -50,12 +50,12 @@ dependencies {
     stackTestImplementation "org.springframework.boot:spring-boot-starter-test"
     stackTestImplementation "org.springframework.boot:spring-boot-starter-web"
     stackTestImplementation "org.springframework.kafka:spring-kafka"
-    stackTestImplementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.17.2'
+    stackTestImplementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.2"
 
     // Snyk fix
-    implementation "org.mozilla:rhino:1.7.12"
+    implementation "org.mozilla:rhino:1.8.0"
     implementation "org.xmlunit:xmlunit-core:2.10.0"
-    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
+    implementation "com.nimbusds:nimbus-jose-jwt:10.0.1"
 
 }
 
