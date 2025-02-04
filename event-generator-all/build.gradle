@@ -19,7 +19,7 @@ jar {
 
 dependencies {
 
-    implementation("com.marksandspencer:common-utils:3.3.603") {
+    implementation("com.marksandspencer:common-utils:3.3.602") {
         exclude group: 'org.codehaus.groovy', module: 'groovy'
     }
     implementation "org.apache.commons:commons-lang3"

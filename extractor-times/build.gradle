@@ -21,7 +21,7 @@ dependencies {
     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind'
 
 
-    implementation ("com.marksandspencer:common-utils:3.3.603") {
+    implementation ("com.marksandspencer:common-utils:3.3.602") {
         exclude group: 'org.codehaus.groovy', module: 'groovy'
     }
     implementation "com.thoughtworks.xstream:xstream:1.4.21"
