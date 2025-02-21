@@ -27,10 +27,10 @@ dependencies {
         exclude group: 'org.apache.tomcat', module: 'tomcat-catalina'
     }
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
-    implementation("com.marksandspencer:common-utils:3.3.3") {
+    implementation("com.marksandspencer:common-utils:3.3.602") {
         exclude group: 'org.codehaus.groovy', module: 'groovy'
     }
-    implementation "org.springdoc:springdoc-openapi-starter-webmvc-api:2.6.0"
+    implementation "org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.4"
 
     runtimeOnly "org.codehaus.janino:janino"
     runtimeOnly "net.logstash.logback:logstash-logback-encoder:8.0"
@@ -38,16 +38,16 @@ dependencies {
     testImplementation 'io.rest-assured:json-schema-validator'
     testImplementation "io.rest-assured:spring-mock-mvc"
 
-    acceptanceTestImplementation("com.marksandspencer:common-test-utils:3.3.3") {
+    acceptanceTestImplementation("com.marksandspencer:common-test-utils:3.3.6") {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
     }
 
 
     // Snyk fix
-    implementation "org.mozilla:rhino:1.7.12"
+    implementation "org.mozilla:rhino:1.8.0"
     implementation "org.xmlunit:xmlunit-core:2.10.0"
-    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
+    implementation "com.nimbusds:nimbus-jose-jwt:10.0.1"
 
 
 }
