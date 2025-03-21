@@ -25,3 +25,4 @@ _ Re-rigger for MFS-4317
 * trigger
 * trigger
 * Trigger for prisma scan
+* NR agent removal

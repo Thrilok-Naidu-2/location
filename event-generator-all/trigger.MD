@@ -15,3 +15,4 @@ triggering new build
 * trigger
 * trigger
 * Trigger prisma-ci scan
+* NR agent removal

@@ -29,12 +29,6 @@ subprojects {
     }
 }
 
-def nrAgentVersion = "8.0.0"
-def nrAgentFileName = "newrelic-agent-" + nrAgentVersion + ".jar"
-def newRelicAgentContainerLocation = "/home/mns/agent"
-def nRAgentTempLocation = buildDir.name + "/agent/"
-
-
 configure(subprojects.findAll {!it.name.isEmpty()}) {
     apply plugin: "application"
     apply plugin: "checkstyle"
@@ -95,11 +89,6 @@ configure(subprojects.findAll {it.name !in ["stackTest"]}) {
     apply plugin: "de.undercouch.download"
     apply plugin: "com.google.cloud.tools.jib"
 
-    task downloadNrAgent(type: Download) {
-        src "https://repo1.maven.org/maven2/com/newrelic/agent/java/newrelic-agent/" + nrAgentVersion + "/" + nrAgentFileName
-        dest nRAgentTempLocation + nrAgentFileName
-    }
-
     repositories {
         maven {
             url "https://repository-master.mulesoft.org/nexus/content/repositories/releases"
@@ -112,7 +101,6 @@ configure(subprojects.findAll {it.name !in ["stackTest"]}) {
     dependencies {
         implementation "io.micrometer:micrometer-registry-prometheus"
 
-        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$nrAgentVersion"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:8.0"
         runtimeOnly "org.aspectj:aspectjweaver"
 
@@ -133,25 +121,14 @@ configure(subprojects.findAll {it.name !in ["stackTest"]}) {
                 password = lookupDockerRegistryPassword()
             }
         }
-        extraDirectories {
-            paths {
-                path {
-                    from = file(nRAgentTempLocation)
-                    into = newRelicAgentContainerLocation
-                }
-            }
-        }
+
         container {
             user = "5128"
             workingDirectory = "/home/mns"
             labels = ["org.opencontainers.image.source" : "https://github.com/digitalinnovation/location-service"]
-            jvmFlags = [
-                    "-javaagent:" + newRelicAgentContainerLocation + "/" + nrAgentFileName
-            ]
         }
     }
 
-    tasks.jib.dependsOn tasks.downloadNrAgent
 
     test {
         systemProperties = System.properties

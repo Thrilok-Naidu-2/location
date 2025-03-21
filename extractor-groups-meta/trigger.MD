@@ -19,3 +19,4 @@ Trigger for MFS-6104
 * trigger
 * trigger
 * Trigger for prisma scan
+* NR agent removal
