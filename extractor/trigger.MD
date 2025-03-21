@@ -24,3 +24,4 @@ _ Re-rigger for MFS-4317
 * Exposing source topic to consumers 
 * trigger
 * trigger
+* Trigger for prisma scan

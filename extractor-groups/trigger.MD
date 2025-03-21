@@ -22,4 +22,5 @@
 * Exposing source topic to consumers 
 * trigger
 * trigger
+* Trigger for prisma scan
 
