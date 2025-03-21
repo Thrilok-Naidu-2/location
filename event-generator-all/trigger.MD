@@ -14,3 +14,4 @@ triggering new build
 * trigger
 * trigger
 * trigger
+* Trigger prisma-ci scan
