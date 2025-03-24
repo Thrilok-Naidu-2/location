@@ -23,4 +23,4 @@
 * trigger
 * trigger
 * Trigger for prisma scan
-
+* NR agent removal

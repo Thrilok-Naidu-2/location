@@ -33,3 +33,4 @@ Trigger for MFS-4317
 * trigger
 * trigger
 * trigger
+* NR agent removal

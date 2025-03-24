@@ -30,3 +30,4 @@
 * trigger
 * trigger
 * re-trigger
+* NR agent removal
